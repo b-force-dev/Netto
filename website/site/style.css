@@ -38,9 +38,9 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 #ask{display:contents}
 #ask p{grid-area:1/1/2/3;align-self:end;padding-bottom:8px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 5 5}
 #ask p[data-size=medium]{font-size:21px}#ask p[data-size=long]{font-size:18px}
-#ask button{grid-row:5;height:50px;border-radius:50px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:background-color .15s,color .15s}
-#ask button:disabled{opacity:.4;cursor:default}#ask svg{width:21px;pointer-events:none}
-#ask button.down{background:var(--fg);color:var(--bg)}
+#ask>button{grid-row:5;height:50px;border-radius:50px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:background-color .15s,color .15s}
+#ask>button:disabled{opacity:.4;cursor:default}#ask svg{width:21px;pointer-events:none}
+#ask>button.down{background:var(--fg);color:var(--bg)}
 #foot{grid-area:6/1/7/3;display:flex;gap:10px;min-width:0}
 #go,#copy{flex:1;min-width:0;min-height:58px;padding:8px 16px;border-radius:58px;font-weight:700;font-size:19px;line-height:1.12;transition:background-color .16s,color .16s,transform .16s}
 #go{background:var(--fg);color:var(--bg)}#go.soft,#copy{background:var(--key);color:var(--fg)}
@@ -69,7 +69,7 @@ body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}inp
 
 /* Alleen voor de schermlezer; tijdens de onthulling staat deze tekst op de plek van de vraag. */
 [data-phase=play] #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-[data-phase=reveal] #ask p{display:none}[data-phase=reveal] #ask button{visibility:hidden}
+[data-phase=reveal] #ask p{display:none}[data-phase=reveal] #ask>button{visibility:hidden}
 [data-phase=reveal] #say{grid-area:1/1/2/3;align-self:end;min-height:64px;padding-bottom:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance}
 [data-phase=reveal] #say small{font:600 17px/1.25 var(--text);letter-spacing:0;color:var(--soft);animation:rise .35s both}
 [data-phase=reveal] .lab{font-size:13px;line-height:17px}[data-phase=reveal] .lab span{opacity:.8}
@@ -79,7 +79,7 @@ body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}inp
 
 @media (hover:hover){
   [data-phase=play] .tile:not(.on):hover{box-shadow:0 0 0 2px var(--fg)}
-  #ask button:not(.down):hover,#go.soft:hover,#copy:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
+  #ask>button:not(.down):hover,#go.soft:hover,#copy:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
   #go:enabled:hover{transform:translateY(-2px)}
 }
 
@@ -108,7 +108,7 @@ body:not([data-phase=play]) #calculator{display:none}
   #board{gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
   #ask p,[data-phase=reveal] #say{font-size:21px;padding-bottom:4px}#ask p[data-size=medium]{font-size:18px}#ask p[data-size=long]{font-size:16px}
   .num{height:42px;line-height:42px;--s:31px}.num[data-len="3"]{--s:28px}.tile{padding-block:6px 8px;border-radius:18px}
-  #ask button{height:44px}#go,#copy{min-height:50px;font-size:18px}
+  #ask>button{height:44px}#go,#copy{min-height:50px;font-size:18px}
 }
 @media (max-width:380px){
   #round-link{font-size:13px}.lab{font-size:13px}[data-phase=reveal] .lab{font-size:12px}.num[data-len="5"]{--s:18px}
@@ -118,7 +118,7 @@ body:not([data-phase=play]) #calculator{display:none}
   body.playing header{height:39px;padding-top:0}
   #board{gap:5px;padding-block:4px}#board::before{height:12px}
   [data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:16px;padding-bottom:2px}
-  #ask button{height:38px;min-height:38px}#go,#copy{min-height:42px;font-size:16px}
+  #ask>button{height:38px;min-height:38px}#go,#copy{min-height:42px;font-size:16px}
   .num{height:34px;line-height:34px}.tile{padding-block:3px 5px}
 }
 @media (max-width:859px) and (max-height:350px){.playing{overflow:auto}.playing #board{margin-block:auto}[data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:15px}}
@@ -127,7 +127,7 @@ body:not([data-phase=play]) #calculator{display:none}
   body.playing[data-keyboard] header{height:calc(38px + env(safe-area-inset-top))}
   [data-keyboard] #board{gap:5px;padding-block:4px}
   [data-keyboard] #ask p,[data-keyboard] #ask p[data-size]{font-size:17px;padding-bottom:2px}
-  [data-keyboard] #ask button{min-height:38px;height:38px}
+  [data-keyboard] #ask>button{min-height:38px;height:38px}
   [data-keyboard] #go{min-height:42px;font-size:16px}
   [data-keyboard] .num{height:36px;line-height:36px}[data-keyboard] .tile{padding-block:3px 5px}
   [data-keyboard=short] #ask p,[data-keyboard=short] #ask p[data-size]{font-size:15px}
@@ -156,7 +156,7 @@ body:not([data-phase=play]) #calculator{display:none}
 @media (min-width:860px) and (min-height:720px){
   #board{gap:14px}#ask p,[data-phase=reveal] #say{padding-bottom:26px}
   .num{--s:56px;height:84px;line-height:84px}.num[data-len="3"]{--s:46px}
-  #ask button{height:56px}#go,#copy{min-height:66px;font-size:21px}
+  #ask>button{height:56px}#go,#copy{min-height:66px;font-size:21px}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

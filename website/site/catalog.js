@@ -31,6 +31,18 @@ const sets = {
   16: { palettes:['marine','lagoon','orchid'], load:() => import('./mini/heights.js') },
   17: { palettes:['nebula','marine','sunset'], load:() => import('./mini/family.js') },
   18: { palettes:['nebula','indigo','orchid'], load:() => import('./mini/nursery.js') },
+  19: { palettes:['sunset','lagoon','nebula'], load:() => import('./mini/eggs.js') },
+  20: { palettes:['indigo','sunset','marine'], load:() => import('./mini/storms.js') },
+  21: { palettes:['orchid','summit','teal'], load:() => import('./mini/survivors.js') },
+  22: { palettes:['lagoon','nebula','altitude'], load:() => import('./mini/speeds.js') },
+  23: { palettes:['marine','summit','orchid'], load:() => import('./mini/blooms.js') },
+  24: { palettes:['sunset','lagoon','indigo'], load:() => import('./mini/bargains.js') },
+  25: { palettes:['marine','sunset','teal'], load:() => import('./mini/stretch.js') },
+  26: { palettes:['nebula','altitude','summit'], load:() => import('./mini/titans.js') },
+  27: { palettes:['sunset','indigo','teal'], load:() => import('./mini/aloft.js') },
+  28: { palettes:['sunset','orchid','marine'], load:() => import('./mini/sparks.js') },
+  29: { palettes:['indigo','lagoon','sunset'], load:() => import('./mini/days.js') },
+  30: { palettes:['nebula','altitude','teal'], load:() => import('./mini/night.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
@@ -41,6 +53,10 @@ export const library = bank.map(entry => {
   }
   return puzzle;
 });
+// Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
+export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
+  19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0 };
+
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
 // Haalt de 3D-code en modellen op. Het resultaat zet de beelden van deze puzzel op een canvas.
