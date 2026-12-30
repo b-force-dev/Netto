@@ -7,13 +7,15 @@ const TOP = 1.92, LEDGE = 2.68, FLOOR = -2.45, MID = FLOOR + .98, DECK = MID + .
 
 // Ringen op de bovenkant en op de rand eronder. Hoe meer kaarsjes, hoe dichter ze op elkaar staan.
 function slots(n, front) {
+  // Bij kleine aantallen staat de helft op de bovenkant en de helft op de rand eronder.
+  const above = n < 3 ? n : Math.ceil(n / 2);
   // Op een taart met een breed voorwerp achterop blijven kleine aantallen vooraan zichtbaar.
   if (front && n <= 10) {
-    const r=TOP-.2;
-    return {size:1,list:Array.from({length:n},(_,i)=>{
-      const a=.16+(i-(n-1)/2)*Math.min(.513,Math.PI/Math.max(1,n-1));
-      return [Math.sin(a)*r,DECK,Math.cos(a)*r];
-    })};
+    const arc=(count,r,y,step)=>Array.from({length:count},(_,i)=>{
+      const a=.16+(i-(count-1)/2)*step;
+      return [Math.sin(a)*r,y,Math.cos(a)*r];
+    });
+    return {size:1,list:[...arc(above,TOP-.2,DECK,.5),...arc(n-above,LEDGE-.36,MID,.42)]};
   }
   for (const gap of [.46,.38,.31,.25,.2,.16,.13]) {
     const rings = [];
@@ -23,10 +25,10 @@ function slots(n, front) {
     const total = room.reduce((a, b) => a + b, 0);
     if (total < n && gap > .13) continue;
     let left = Math.min(n, total), space = total;
-    const list = [], few = left <= room[0];
+    const list = [], few = left <= room[0], rim = rings.findIndex(([, y]) => y === MID);
     rings.forEach(([r, y], k) => {
-      // Weinig kaarsjes staan in één ring; meer worden eerlijk over de ringen verdeeld.
-      const here = few ? (k ? 0 : left) : Math.round(left * room[k] / space);
+      // Weinig kaarsjes staan in één ring per laag; meer worden eerlijk over de ringen verdeeld.
+      const here = few ? (k ? k === rim ? left - above : 0 : above) : Math.round(left * room[k] / space);
       if (!few) { left -= here; space -= room[k]; }
       for (let i = 0; i < here; i++) {
         const a = tau * i / here + k * 1.3 + .35;

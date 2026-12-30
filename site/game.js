@@ -251,7 +251,8 @@ export async function play(key, puzzle) {
         if (!['Enter', '='].includes(e.key) || e.isComposing) return;
         e.preventDefault();
         if (e.key === '=') makeFit(i);
-        else if (!e.repeat && !$('#go').disabled) $('#go').click();
+        // Enter verandert nooit je eigen getal.
+        else if (!e.repeat && !$('#go').disabled && !(values.every(Boolean) && !fits(puzzle, values))) $('#go').click();
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return facts(i);
@@ -262,7 +263,7 @@ export async function play(key, puzzle) {
       });
     });
   }
-  // De =-toets: dit vakje krijgt het getal waarmee de som klopt. Bestaat dat getal niet, dan verandert er niets.
+  // De =-toets en de knop: dit vakje krijgt het getal waarmee de som klopt. Bestaat dat getal niet, dan verandert er niets.
   function makeFit(i) {
     const n = target(puzzle, values, i);
     if (phase !== 'play' || !valid(n, max)) return;
@@ -281,7 +282,7 @@ export async function play(key, puzzle) {
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
       else go(tr('Type a number'), false);
-    } else if (!ok) go(tr('Make the sum fit'), false);
+    } else if (!ok) go(tr('Make the sum fit'), valid(target(puzzle, values, at), max), 'soft');
     else go(tr('Final answer'));
   }
   function getStep(dir) {
@@ -320,7 +321,9 @@ export async function play(key, puzzle) {
     } else if (phase === 'play') {
       if (fits(puzzle, values)) return submit();
       const next = [1, 2, 3].map(k => (at + k) % 3).find(i => !values[i]);
-      if (next != null) pick(next, true);
+      if (next != null) return pick(next, true);
+      makeFit(at);
+      when = performance.now() + 500; // een dubbele tik levert niet meteen in
     }
   }
 
