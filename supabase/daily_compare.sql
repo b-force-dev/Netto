@@ -19,7 +19,8 @@ create index if not exists daily_results_player on netto_private.daily_results (
 create index if not exists daily_results_created on netto_private.daily_results (created_at);
 alter table netto_private.daily_results enable row level security;
 revoke all on netto_private.daily_results from anon, authenticated;
--- Hoeveel nieuwe uitslagen één internetadres dit uur stuurde. Het adres staat er onleesbaar in en verdwijnt na dat uur.
+-- Hoeveel nieuwe uitslagen één internetadres dit uur stuurde. Het adres staat er als code in, en gaat weg
+-- bij de eerste nieuwe uitslag in een later uur.
 create table if not exists netto_private.daily_senders (
   hour timestamptz not null,
   sender text not null,
@@ -35,6 +36,7 @@ create or replace function public.netto_daily_compare(
 declare
   mine smallint;
   headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
+  address text := coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for');
   this_hour timestamptz := date_trunc('hour', now());
   sent integer;
 begin
@@ -48,10 +50,10 @@ begin
     raise exception 'Invalid result.' using errcode = '22023';
   end if;
   -- Rem per internetadres. Ruim genoeg voor een hele school achter één adres.
-  if not exists (select 1 from netto_private.daily_results where day = p_day and player = p_player) then
+  if address is not null and not exists (select 1 from netto_private.daily_results where day = p_day and player = p_player) then
     delete from netto_private.daily_senders where hour < this_hour;
     insert into netto_private.daily_senders as s (hour, sender, results)
-      values (this_hour, md5(this_hour::text || coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for', '')), 1)
+      values (this_hour, md5(this_hour::text || address), 1)
       on conflict (hour, sender) do update set results = s.results + 1
       returning results into sent;
     if sent > 300 then return null; end if;
@@ -60,7 +62,7 @@ begin
   insert into netto_private.daily_results(day, player, puzzle, g1, g2, g3, score, on_time)
     select p_day, p_player, p_puzzle, p_g1, p_g2, p_g3, p_score,
       (now() at time zone 'utc' + make_interval(mins => p_offset))::date = p_day
-    -- En een rem voor iedereen samen, zodat de database nooit volloopt.
+    -- En een rem voor iedereen samen, zodat de database niet zomaar volloopt.
     where (select count(*) from (select from netto_private.daily_results where created_at > now() - interval '1 hour' limit 20000) recent) < 20000
     on conflict do nothing;
   select score into mine from netto_private.daily_results where day = p_day and player = p_player;
