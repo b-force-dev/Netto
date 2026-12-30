@@ -1,14 +1,14 @@
-// Drie hoogtes, elk in een eigen scène. De maat blijkt uit wat het onderwerp aanraakt.
+// Drie hoogtes, elk in een eigen wereld. Naast het onderwerp staan gewone mensen en dingen op ware grootte.
 import * as THREE from 'three';
-import { V, rnd, calm, clamp } from '../worlds.js';
-import { Clay, join, orb, noise } from '../clay.js';
-import { landmark } from '../landmarks.js';
+import { calm, clamp } from '../worlds.js';
+import { join } from '../clay.js';
+import { bake } from '../craft.js';
 import { matte, blot } from '../studio.js';
-import { figure } from './people.js';
 import { ground, mood } from './growth.js';
-import { guests } from './guests.js';
-import { home, lighthouse } from './liberty.js';
-import { tau } from './kit.js';
+import { noise, place } from './anatomy.js';
+import { person } from './tailor.js';
+import { jumper } from './flop.js';
+import { david } from './marble.js';
 
 // Het getal glijdt op een verhoudingsschaal, zodat klein en groot even rustig bewegen.
 function glide(start) {
@@ -16,316 +16,159 @@ function glide(start) {
   return { set(n) { want=n||start; if (calm()||first) now=want; first=false; },
     step(dt) { now=dt?now*Math.pow(want/now,1-Math.exp(-dt*7)):want; return now; } };
 }
-const both=(a,b)=>(a**3+b**3)**(1/3);
+const both=(a,b)=>(a**4+b**4)**(1/4), made={}, once=(key,make)=>made[key]??=make();
 // Boven de vijfentwintig meter drijven er wolken langs. Hoe hoger het getal, hoe lager ze hangen.
 function skyline(root,kit,color) {
-  const layer=kit.group(root,0,0,1.3);
-  const move=kit.clouds(layer,color,[[-1.9,.35,.2,.62],[1.9,-.2,.4,.75],[.35,-.75,.9,.5],[-3.3,-.5,-.5,.6],[3.3,.5,-.6,.55]]);
+  const layer=kit.group(root,0,0,1.3), move=kit.clouds(layer,color,[[-1.9,.35,.2,.62],[1.9,-.2,.4,.75],[-3.3,-.5,-.5,.6],[3.3,.5,-.6,.55]]);
   let on=0;
-  return (n,t,k)=>{
-    on+=((n>2500?1:0)-on)*k; layer.visible=on>.02;
-    layer.scale.setScalar(Math.max(.01,on));
-    layer.position.y=2.6-5.1*clamp(Math.log10(Math.max(1,n/2500))/1.6);
-    move(t);
-  };
+  return (n,t,k)=>{ on+=((n>2500?1:0)-on)*k; layer.visible=on>.02; layer.scale.setScalar(Math.max(.01,on)); layer.position.y=2.6-5.1*clamp(Math.log10(Math.max(1,n/2500))/1.6); move(t); };
 }
-const boxOf=geo=>{ geo.computeBoundingBox(); return geo.boundingBox; };
+/* Een mens van cm lang op zijn plek, met een los hoofd dat omhoog of omlaag kan kijken. */
+function actor(parent,kit,key,cm,look) {
+  const q=once(key,()=>{ const p=person(look), head=join(p.head.map(([g,c,o])=>[g.translate(0,.06,.02),c,o])), body=join(p.body); head.computeBoundingBox(); return { head,body,at:p.at,big:p.big,tall:p.at.o[1]+(head.boundingBox.max.y-.06)*p.big }; });
+  const g=kit.group(parent), k=cm/q.tall, slim=look.slim||1, [x,y,z]=q.at.p(0,-.06*q.big,-.02*q.big), neck=kit.group(g,x*k*slim,y*k,z*k*slim), m=matte(), s=kit.group(g); s.scale.set(k*slim,k,k*slim); neck.scale.setScalar(k);
+  kit.mesh(s,q.body,m); neck.quaternion.setFromRotationMatrix(q.at.matrix()); const turn=kit.group(neck); kit.mesh(turn,q.head,m).scale.setScalar(q.big);
+  return { g,eye:.93*cm,look(up,side=0) { turn.rotation.set(-up,side,0,'YXZ'); } };
+}
 
-/* ---------- 1. de langste man bij de basketbalring ---------- */
-function hoop(parent,kit) { // in centimeters, de ring hangt op 305
-  const { group,box,rod,disc,mesh,curve,solid }=kit, g=group(parent);
-  box(g,'#2f3d73',0,8,-150,90,16,90,5); rod(g,'#3d4f91',[0,8,-150],[0,300,-150],8);
-  rod(g,'#3d4f91',[0,296,-150],[0,345,-62],7); rod(g,'#3d4f91',[0,250,-150],[0,318,-62],5);
-  box(g,'#f7f9ff',0,352,-56,180,106,5,3); 
-  for (const [x,y,w,h] of [[0,403,180,5],[0,301,180,5],[-88,352,5,106],[88,352,5,106],[0,372,60,5],[0,328,60,5],[-28,350,5,46],[28,350,5,46]]) box(g,'#e4524a',x,y,-52.5,w,h,3);
-  box(g,'#ff7a2e',0,305,-46,22,12,12,2);
-  solid(g);
-  const ring=mesh(g,new THREE.TorusGeometry(24,1.9,10,40).rotateX(Math.PI/2),'#ff7a2e',0,305,-16);
-  const net=group(g,0,305,-16);
-  for (let i=0; i<12; i++) for (const s of [-1,1]) {
-    const at=(k,y,r)=>[Math.sin(tau*k/12)*r,y,Math.cos(tau*k/12)*r];
-    curve(net,'#f4f6ff',[at(i,-1,24),at(i+s*.5,-15,19),at(i+s,-28,15),at(i+s*1.5,-42,14)],.75);
-  }
-  solid(net);
-  return { g,net,ring };
-}
-function basketball() {
-  const lines=[[Math.PI/2,0],[0,0],[0,Math.PI/2]].map(([x,y])=>[new THREE.TorusGeometry(1,.028,6,40).rotateX(x).rotateY(y),'#3b1d1d']);
-  return join([[new THREE.SphereGeometry(1,28,20),'#f0792c'],...lines]);
-}
+/* ---------- 1. de langste man ---------- */
+// De voordeur van een houten huis rond 1940: deur van 205 cm, trede, lantaarn en een klein afdak.
+const porch=()=>bake((g,{ box,ball,rod,disc,lathe,mesh })=>{
+  const wall='#f4ead6', white='#fffaf0', door='#2c7a68', deep='#205c4f', brass='#e0a93c';
+  for (let i=0;i<19;i++) box(g,i%2?wall:'#efe3cc',0,14+i*14.4,-14,158,14.2,18,1).rotation.x=.05;
+  for (const s of [-1,1]) box(g,white,s*80,144,-13,9,288,24,1.5);
+  box(g,white,0,287,-10,180,9,36,2); box(g,'#c9553f',0,294,-9,186,7,42,2);
+  box(g,'#b9b3ad',0,6,6,128,12,58,2.5); 
+  for (const s of [-1,1]) box(g,white,s*54,121,-2,13,218,12,1.5);
+  box(g,white,0,236,-1,126,13,15,2); box(g,white,0,244,1,134,5,20,1.5);
+  box(g,door,0,114,-3,95,204,7,1.5);
+  for (const x of [-22,22]) { box(g,deep,x,48,.8,34,54,1.5,.6); box(g,door,x,48,1.6,26,46,2.5,1); box(g,deep,x,102,.8,34,36,1.5,.6); box(g,door,x,102,1.6,26,28,2.5,1); }
+  for (const x of [-22,22]) for (const y of [150,182]) { box(g,deep,x,y,.8,36,29,1.5,.6); box(g,'#ffe1a0',x,y,1.7,30,23,1,.5); }
+  ball(g,brass,38,112,5,3.6); disc(g,brass,38,112,1,5,2,5,18).rotation.x=Math.PI/2; box(g,brass,0,126,1.5,24,5,1.5,.6);
+  rod(g,'#2a2f45',[69,196,-3],[69,196,10],1.4); box(g,'#ffd98a',69,186,11,8,14,8,1); box(g,'#2a2f45',69,194.5,11,12,3,12,1); box(g,'#2a2f45',69,178,11,10,2,10,.8);
+  // Buxus in een pot.
+  lathe(g,'#c86a45',[[0,0],[13,0],[17,26],[19,26],[19,31],[15,31],[14,27],[0,27]],30).position.set(66,0,34);
+  for (let i=0;i<46;i++) { const y=1-i/45*1.7, r=Math.sqrt(Math.max(0,1-y*y)), a=i*2.4; mesh(g,new THREE.SphereGeometry(6.4,10,7),['#3f8f58','#4da468','#358050'][i%3],66+Math.sin(a)*r*15,48+y*16,34+Math.cos(a)*r*15); }
+});
+const TALL={ style:'parted',hair:'#54362a',glasses:'#33271f',coat:'#a2714a',pants:'#8f6240',tie:'#8c2f38',shoes:'#43281f',buttons:'#3a261b',head:.92,slim:.87,rough:1.28,trim:.95,smile:1,pose:{
+  H:[0,1.655,.014],
+  legs:[{ knee:[.118,.505,.03],ankle:[.142,.085,.03],front:[.35,0,1] },{ knee:[-.1,.505,.014],ankle:[-.104,.085,-.02],front:[-.12,0,1] }],
+  arms:[{ elbow:[.262,1.185,.0],wrist:[.255,.945,.085],front:[.1,0,1] },{ elbow:[-.262,1.178,-.035],wrist:[-.256,.925,.02],front:[-.1,0,1] }] } };
+const WIFE={ female:true,kind:'sweater',style:'bun',hair:'#3a211f',coat:'#ef5b4a',skirt:'#f6d9a4',belt:'#7a2f35',shoes:'#7a2f35',length:.5,skin:'#e3b08d',rough:1.75,smile:1,cuff:.09,pose:{
+  H:[0,1.64,.008],
+  legs:[{ knee:[.066,.5,.015],ankle:[.07,.085,-.01],front:[.15,0,1] },{ knee:[-.07,.5,.02],ankle:[-.09,.085,.035],front:[-.25,0,1] }],
+  arms:[{ elbow:[.215,1.2,-.04],wrist:[.12,1.045,.13],front:[.3,0,1],down:[-.85,.1,.35],palm:[0,-.2,-1],hand:{ curl:[.35,.4,.45,.5] } },{ elbow:[-.215,1.2,-.04],wrist:[-.12,1.02,.12],front:[-.3,0,1],down:[.85,.05,.4],palm:[0,-.2,-1],hand:{ curl:[.35,.4,.45,.5] } }] } };
 function height(root,kit) {
   const { group,mesh }=kit;
-  mood(root,{sky:1.5,key:3,rim:2.6,from:[-6,9,7]});
-  const floor=group(root,0,-3.35,0), clay=new THREE.Color('#1c63b5'), deep=new THREE.Color('#134a94'), tone=new THREE.Color();
-  ground(floor,{rx:8,rz:5.5,fade:.6,color:(x,z)=>tone.copy(deep).lerp(clay,noise(x*.9,3,z*.9))});
-  const world=group(floor), lines=group(world);
-  kit.curve(lines,'#e8f2ff',Array.from({length:33},(_,i)=>{ const a=i/32*Math.PI; return [Math.cos(a)*300,1.5,-60+Math.sin(a)*330]; }),4);
-  const { net }=hoop(world,kit);
-  // De man staat rechtop; zijn rechterarm is los en wijst altijd naar de ring.
-  const man=group(world), skin='#efc3a2', shirt='#fff3e2'; // Robert Wadlow liep in nette kleren
-  const geo=figure({
-    hip:[0,.5,0],chest:[0,.735,0],neck:[0,.845,0],face:[0,.932,.008],big:.86,turn:[-.12,.55,0],belly:.86,thick:.84,
-    arms:[null,[[-.15,.62,.01],[-.14,.47,.05]]],legs:[[[.05,.285,.016],[.062,.05,.0]],[[-.045,.285,.012],[-.06,.05,-.02]]],toes:[[.4,1],[-.3,1]],
-    coat:'#d2563c',sleeve:shirt,trousers:'#4a2f45',shoe:'#2c1a1c',skin,hands:skin,style:'short',hair:'#5a3a28',cell:.0115,
-    extra:c=>c.paint([0,.775,.085],[.026,.066,.05],shirt,{soft:.15}).paint([0,.745,.095],[.009,.07,.05],'#ffc83a',{soft:.15}),
-  });
-  const size=boxOf(geo).max.y;
-  mesh(man,geo,matte()).scale.setScalar(1/size);
-  const arm=group(man), REACH=.42, joint=[.092/size,.783/size,0];
-  const limb=new Clay(skin,.02).limb([0,0,0],[0,.18,.0],.038,.034,{c:shirt}).limb([0,.18,0],[0,.325,.0],.034,.029,{c:shirt,edge:.004}).limb([0,.33,0],[0,.36,.0],.023,.022).ball([0,.385,.004],[.024,.034,.017],{k:.02});
-  for (let i=0; i<4; i++) limb.limb([(i-1.5)*.012,.405,.006],[(i-1.5)*.021,.446,.016],.0078,.0068,{k:.006});
-  limb.limb([-.02,.38,.01],[-.042,.408,.02],.0085,.0075,{k:.008}).ball([0,.015,0],[.046,.05,.046],{c:shirt,edge:.004,k:.012});
-  mesh(arm,limb.build({cell:.0095,box:[-.09,-.06,-.07,.09,.47,.07],shade:.7}),matte()).scale.setScalar(1/size);
-  arm.position.set(...joint);
-  const ball=mesh(world,basketball(),matte({roughness:.6}));
-  const spot=blot(world,1,1,'#07204f',.5,.4);
-  // Pas boven de vijftien meter komt er een stad om zijn voeten heen.
-  const town=group(world), paints=['#9fc7f2','#d7e8fb','#7faee2','#f3d9a8','#b8d6f5'];
-  const blocks=kit.batch(town,new THREE.BoxGeometry(1,1,1).translate(0,.5,0),'#ffffff',90);
-  blocks.update(90,(o,i)=>{
-    const row=Math.floor(i/15), tall=500+2100*rnd(i)**2+row*260;
-    o.position.set((i%15-7+(row%2)*.5)*1050,0,-1500-row*1250);
-    o.scale.set(620+300*rnd(i+5),tall,620+300*rnd(i+9));
-    return paints[i%5];
-  });
-  const puff=kit.clouds(root,'#dcecff',[[-3.5,2.2,-3.4,.7],[3.7,1.2,-4,.8]]), mist=skyline(root,kit,'#ffffff');
-  const tall=glide(178), from=V(), to=V(), up=V(0,1,0), dir=V();
-  let some=0, crowd=0;
+  mood(root,{ sky:1.35,key:3,rim:2.4,from:[-6,8,9] });
+  const floor=group(root,0,-3.35,0), a=new THREE.Color('#1f62b4'), b=new THREE.Color('#2f7bd0'), tone=new THREE.Color();
+  ground(floor,{ rx:8,rz:5.5,fade:.6,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.9,3,z*.9)) });
+  const world=group(floor), house=group(world,98,0,-52), ink='#071f4c'; house.rotation.y=-.2;
+  mesh(house,once('porch',porch),matte());
+  blot(house,150,60,ink,.55,.5).position.set(0,.5,6);
+  const man=actor(world,kit,'tall',100,TALL), wife=actor(world,kit,'wife',168,WIFE);
+  const under=blot(man.g,34,22,ink,.62,.35); under.position.z=4; blot(wife.g,46,34,ink,.55,.5);
+  const puff=kit.clouds(root,'#dcecff',[[-4.3,2.7,-3.8,.5],[4.2,3.0,-4,.5]]), mist=skyline(root,kit,'#ffffff'), tall=glide(178);
+  let some=0;
   return {
-    height:7.4,width:5.6,dir:[1.5,.9,10],look:[0,.05,0],halo:'#7fd0ff',
+    height:7.4,width:6.5,dir:[.7,.95,10],look:[0,.05,0],halo:'#7fd0ff',
     set(n) { some=n; tall.set(n); },
     update(t,dt) {
-      const n=tall.step(dt), k=dt?1-Math.exp(-dt*6):1, whole=both(n*1.06,405), fit=6.7/whole;
+      const n=tall.step(dt), k=dt?1-Math.exp(-dt*6):1, fit=6.75/both(n*1.02,300);
       world.scale.setScalar(fit);
-      const side=.29*n;
-      world.position.x=(-20+side*.35)*fit;
-      man.position.set(-side,0,24-.02*n); man.scale.setScalar(n);
-      man.rotation.y=.42+.03*Math.sin(t*.6);
-      man.updateMatrix();
-      from.set(...joint).applyMatrix4(man.matrix);
-      // Boven de ring als het kan, anders zo dicht mogelijk erbij.
-      const r=clamp(n*.075,3.5,13), grip=n*REACH/size;
-      to.set(0,n*1.24>322?322:305,-16);
-      dir.copy(to).sub(from);
-      const far=dir.length(); dir.normalize();
-      arm.quaternion.setFromUnitVectors(up,dir.clone().applyAxisAngle(up,-man.rotation.y));
-      arm.scale.setScalar(clamp(far/grip,.62,1));
-      ball.scale.setScalar(r);
-      ball.position.copy(from).addScaledVector(dir,Math.min(far,grip)+r*.2);
-      ball.rotation.y=t*.8;
-      net.scale.y=1+.05*Math.sin(t*1.7);
-      spot.scale.set(n*.24,1,n*.17); spot.position.x=man.position.x; spot.position.z=man.position.z;
-      crowd+=((some>1500?1:0)-crowd)*k; town.visible=crowd>.02; town.scale.y=Math.max(.01,crowd);
-      town.position.x=-side;
-      lines.visible=n<4000;
+      // De man staat links van zijn vrouw en schuift op naarmate hij breder wordt.
+      const x=-26-.2*n; man.g.position.set(x,0,18); man.g.scale.setScalar(n/100); man.g.rotation.y=.3;
+      wife.g.position.set(30,0,22); wife.g.rotation.y=-1.0;
+      // Zij kijken elkaar aan: hoe langer hij is, hoe verder haar hoofd omhoog gaat en het zijne omlaag.
+      const far=Math.max(60,30-x), up=Math.atan2(n*.93-wife.eye,far), sway=.02*Math.sin(t*.7);
+      wife.look(clamp(up,-.6,.78)+sway,-.3); man.look(clamp(-up,-.42,.6)-sway,.5);
+      const left=x-.17*n, right=190; world.position.x=-(left+right)/2*fit*clamp(1.15-n/1500,.15,1);
       puff(t); mist(some?n:0,t,k);
     },
   };
 }
 
 /* ---------- 2. hoogspringen ---------- */
+const mattress=()=>bake((g,{ box })=>{
+  for (let i=0;i<2;i++) box(g,i?'#2f6fe0':'#2558bd',0,16+31*i,0,400,31,250,7);
+  box(g,'#4b93ff',0,68,0,410,14,260,6); for (const y of [32,61]) box(g,'#ffd34a',0,y,0,412,3.5,262,1.5);
+  for (const x of [-150,-50,50,150]) box(g,'#e9f2ff',x,68,130,3,10,1.5,.5);
+});
+const stand=()=>bake((g,{ box,disc })=>{ box(g,'#21305a',0,4,0,58,8,72,3.5); box(g,'#ffd34a',0,8.6,0,46,1.6,60,.8); disc(g,'#21305a',0,14,0,7,14,5,18); });
+const JUDGE={ style:'short',hair:'#d9d4cd',brows:'#b5aea6',coat:'#24427f',pants:'#f0e6d2',tie:'#ef5b4a',shoes:'#f7f1e6',sole:'#c9bfae',skin:'#e0ab88',rough:1.8,pose:{
+  legs:[{ knee:[.11,.505,.018],ankle:[.125,.085,-.01],front:[.25,0,1] },{ knee:[-.11,.505,.018],ankle:[-.125,.085,-.01],front:[-.25,0,1] }],
+  arms:[{ elbow:[.275,1.2,-.09],wrist:[.09,1.0,-.185],front:[1,.2,0],down:[-.95,-.25,.0],palm:[0,0,-1] },{ elbow:[-.275,1.2,-.09],wrist:[-.09,.965,-.18],front:[-1,.2,0],down:[.95,-.2,.0],palm:[0,0,-1] }] } };
 function highJump(root,kit) {
-  const { group,mesh,box,rod,disc,solid }=kit;
-  mood(root,{sky:1.5,key:3,rim:2.4,from:[-3,9,8]});
-  const floor=group(root,0,-3.3,0), track=new THREE.Color('#d2603f'), dust=new THREE.Color('#b04a35'), tone=new THREE.Color();
-  ground(floor,{rx:8.5,rz:5.5,fade:.6,color:(x,z)=>tone.copy(dust).lerp(track,noise(x*1.1,3,z*1.1))});
-  // De lat loopt schuin de diepte in, zodat de springer dwars door het beeld gaat.
-  const world=group(floor); world.rotation.y=2.2;
-  const mat=group(world);
-  for (let i=0; i<2; i++) {
-    box(mat,i?'#3f8df0':'#2456b8',0,17.5+35*i,176,400,34,250,8);
-    box(mat,'#ffd34a',0,17.5+35*i,50,398,9,3);
-  }
-  solid(mat);
-  const posts=[-1,1].map(s=>{
-    const g=group(world,s*205,0,0);
-    box(g,'#23345f',0,5,0,50,10,70,4); solid(g);
-    return { g,pole:mesh(g,new THREE.CylinderGeometry(4.2,4.2,1,14).translate(0,.5,0),'#f4f7ff'),rest:box(g,'#ffd34a',-s*4,0,0,16,5,9,1) };
-  });
-  const bar=group(world);
-  const stripes=group(bar);
-  for (let i=0; i<11; i++) rod(stripes,i%2?'#fff7ea':'#ff4f3f',[-201+i*36.6,0,0],[-201+(i+1)*36.6,0,0],2.6);
-  solid(stripes);
-  // Achterover, met de heupen precies boven de lat.
-  const flying=figure({
-    hip:[0,.5,0],chest:[0,.475,.235],neck:[0,.425,.335],face:[0,.375,.42],turn:[-2.0,Math.PI,0],
-    arms:[[[.2,.4,.33],[.23,.27,.42]],[[-.2,.47,.13],[-.21,.44,-.03]]],
-    legs:[[[.075,.5,-.215],[.08,.285,-.3]],[[-.075,.52,-.215],[-.08,.31,-.32]]],toes:[[.05,-1],[-.05,-1]],
-    coat:'#ffd23f',sleeve:'#9a5b3f',trousers:'#9a5b3f',shoe:'#ff5a4a',skin:'#9a5b3f',hair:'#20161c',style:'short',
-    box:[-.32,.18,-.46,.32,.66,.56],
-    extra:c=>c.paint([0,.5,-.02],[.16,.12,.1],'#2b8f86',{soft:.12}),
-  });
-  const jumper=group(world), body=mesh(jumper,flying,matte());
-  body.position.set(0,-.385,0);
-  const tail=group(world), under=group(world);
-  const below=guests(under,kit,[
-    { upto:950, cm:1, make:()=>orb(0,.5,0,.001), at:[0,0,0] },
-    { upto:5200, cm:900, make:home, at:[0,0,0], y:-.7 },
-    { upto:34000, cm:4500, make:lighthouse, at:[0,0,0] },
-    { upto:84000, cm:33000, make:()=>landmark('eiffel'), at:[0,0,0], y:.2 },
-    { upto:1e9, cm:82800, make:()=>landmark('burj'), at:[0,0,0], y:.2 },
-  ]);
-  const puff=kit.clouds(root,'#bfe9f5',[[-3.9,1.9,-3.6,.75],[3.6,2.7,-3.8,.6],[3.9,-.1,-4,.5]]);
-  const shade=blot(world,1,1,'#3d0f1c',.45,.6);
-  const tall=glide(120), mist=skyline(root,kit,'#e6fbff');
+  const { group,mesh,rod,solid }=kit;
+  mood(root,{ sky:1.4,key:3,rim:2.4,from:[-3,9,8] });
+  const floor=group(root,0,-3.35,0), track=new THREE.Color('#d8643f'), dust=new THREE.Color('#bf5236'), tone=new THREE.Color();
+  ground(floor,{ rx:8.5,rz:5.6,fade:.6,color:(x,z)=>tone.copy(dust).lerp(track,noise(x*1.1,3,z*1.1)) });
+  const world=group(floor); world.rotation.y=.86; world.position.set(.35,0,-1.15); // de lat loopt schuin de diepte in, zodat de boog van de springer te zien is
+  const mat=group(world,0,0,-158); mesh(mat,once('mat',mattress),matte()); blot(mat,280,190,'#4a1420',.5,.6);
+  const posts=[-1,1].map(s=>{ const g=group(world,s*204,0,0); mesh(g,once('stand',stand),matte()); blot(g,52,58,'#4a1420',.55,.5); return { g,pole:mesh(g,new THREE.CylinderGeometry(3,3.4,1,16).translate(0,.5,0),'#f7f9ff'),rest:kit.box(g,'#ffd34a',-s*4,0,0,12,4,8,1) }; });
+  const bar=group(world), parts=group(bar); for (let i=0;i<9;i++) rod(parts,i%2?'#fff7ea':'#ff4f3f',[-201+i*44.67,0,0],[-201+(i+1)*44.67,0,0],1.9); solid(parts);
+  const flyer=group(world), body=mesh(flyer,once('jumper',jumper),matte()); body.rotation.y=Math.PI/2+.32; // +x van het lijf wijst naar de mat, iets schuin zoals bij een echte aanloop
+  const judge=actor(world,kit,'judge',178,JUDGE); blot(judge.g,44,36,'#4a1420',.55,.5);
+  const shade=blot(world,1,1,'#3d0f1c',.42,.7), puff=kit.clouds(root,'#c9eef6',[[-3.7,2.6,-3.6,.6],[3.8,3.0,-3.8,.5]]), tall=glide(150), mist=skyline(root,kit,'#e6fbff');
   return {
-    height:7.4,width:7.2,dir:[.4,1.5,10],look:[0,.0,0],halo:'#8fe6f2',
-    set(n) { below.set(n); under.visible=n>950; tall.set(n); },
+    height:7.4,width:7,dir:[.2,1.35,10],look:[-.1,-.25,0],halo:'#8fe6f2',
+    set(n) { tall.set(n); },
     update(t,dt) {
-      const n=tall.step(dt), k=dt?1-Math.exp(-dt*7):1;
-      // Bij heel hoge gokken blijft de springer nog net zichtbaar.
-      const whole=n+62, fit=6.8/both(whole,175), man=Math.max(190,.95/fit);
+      const n=tall.step(dt), k=dt?1-Math.exp(-dt*7):1, fit=6.35/both(n+70,352), size=Math.max(100,.55/fit), wide=Math.max(1,size/100*.8), thick=Math.max(1,.016/fit/1.9);
       world.scale.setScalar(fit);
-      const wide=Math.max(1,man/190*.8), beam=Math.max(1,.018/fit/2.6);
-      for (const [i,{ g,pole,rest }] of posts.entries()) {
-        g.position.x=(i?1:-1)*205*wide;
-        g.scale.set(wide,1,wide); pole.scale.set(1,n+14,1); rest.position.y=n-5;
-      }
-      bar.position.y=n-2.6; bar.scale.set(wide,beam,beam);
-      const low=Math.min(1,n/95); // de mat ligt altijd lager dan de lat
-      mat.scale.set(1,low,1); mat.visible=n<2600;
+      for (const [i,{ g,pole,rest }] of posts.entries()) { g.position.x=(i?1:-1)*204*wide; pole.scale.set(thick,n+22,thick); rest.position.y=n-6; }
+      bar.position.y=Math.max(n-1.9,1.9*thick); bar.scale.set(wide,thick,thick);
+      // De mat ligt altijd een stuk lager dan de lat.
+      const low=clamp((n-30)/110,.06,1); mat.scale.y=low;
       const drift=Math.sin(t*.9);
-      jumper.scale.setScalar(man);
-      jumper.position.set(0,n+man*(.012+.012*drift),man*.02*Math.sin(t*.6));
-      jumper.rotation.x=.07*Math.sin(t*.9+.7);
-      shade.position.z=0; shade.scale.set(man*.2,1,man*.4);
-      if (under.visible) { under.scale.setScalar(n); below.step(k,t); }
-      floor.rotation.y=.05*Math.sin(t*.35);
+      flyer.scale.setScalar(size); flyer.position.set(6*wide,Math.max(n+size*.165,89)+size*.012*drift, // bij een heel lage lat springt hij er ruim overheen
+        size*.02*Math.sin(t*.6)); flyer.rotation.x=.05*Math.sin(t*.9+.7);
+      shade.scale.set(size*.36,1,size*.75); shade.position.set(0,75*low+.8,-60);
+      judge.g.position.set(262*wide,0,34); judge.g.rotation.y=-2.05; judge.look(clamp(Math.atan2(n+10-judge.eye,250),-.45,.75),.1);
+      floor.rotation.y=.04*Math.sin(t*.35);
       puff(t); mist(n,t,k);
     },
   };
 }
 
 /* ---------- 3. David ---------- */
-// Een marmeren jongeman in contrapost, met slinger en een omgeslagen doek.
-function marble() {
-  const stone='#eeeae0', soft='#fffaf0', fold='#d9d3c8';
-  const c=new Clay(stone,.022);
-  c.limb([-.05,.52,0],[-.062,.29,.012],.062,.046).limb([-.062,.29,.012],[-.058,.06,-.01],.045,.026).ball([-.066,.2,-.014],[.036,.07,.04])
-    .limb([.05,.51,0],[.1,.3,.062],.061,.045).limb([.1,.3,.062],[.128,.066,.03],.043,.026).ball([.116,.21,.032],[.034,.068,.038]);
-  for (const [x,z,a] of [[-.06,.03,-.12],[.142,.068,.4]]) {
-    c.ball([x,.03,z],[.031,.024,.062],{rot:[0,a,0]});
-    for (let i=0; i<4; i++) c.ball([x+Math.sin(a)*.058+(i-1.5)*.013,.022,z+Math.cos(a)*.062-(i*.004)],[.0088,.011,.014],{k:.008});
-  }
-  c.ball([0,.55,0],[.1,.065,.068]).ball([.004,.625,.002],[.083,.075,.058]).ball([-.002,.725,-.002],[.108,.09,.072])
-    .ball([-.05,.752,.05],[.052,.038,.026],{k:.02}).ball([.046,.757,.05],[.052,.038,.026],{k:.02});
-  for (let i=0; i<3; i++) for (const s of [-1,1]) c.ball([.002+s*.023,.685-i*.036,.0565-i*.001],[.021,.0165,.012],{k:.012});
-  c.limb([-.12,.8,-.006],[.118,.812,-.006],.046,.046,{k:.04}).limb([0,.81,0],[.006,.875,.008],.041,.035)
-    // Zijn ene arm hangt, met de andere houdt hij de slinger op zijn schouder.
-    .ball([-.137,.79,0],[.047,.05,.046]).limb([-.142,.785,0],[-.172,.635,-.012],.038,.03).limb([-.172,.635,-.012],[-.155,.495,.03],.031,.021)
-    .ball([-.153,.465,.036],[.021,.032,.027]).ball([.135,.8,0],[.046,.049,.046]).limb([.138,.795,0],[.196,.66,.026],.037,.031)
-    .limb([.196,.66,.026],[.152,.79,.085],.032,.021).ball([.142,.818,.083],[.026,.026,.022]);
-  for (let i=0; i<4; i++) c.limb([-.158+.004*i,.45,.022+i*.012],[-.15+.003*i,.418+.004*i,.028+i*.012],.0085,.0075,{k:.007})
-    .limb([.128+.0*i,.828-i*.012,.098],[.112,.826-i*.012,.075],.0085,.0075,{k:.007});
-  c.limb([-.12,.045,-.06],[-.1,.3,-.05],.045,.03,{c:fold}).limb([-.12,.2,-.06],[-.15,.27,-.07],.018,.012,{c:fold});
-  const list=[[c.build({cell:.013,box:[-.24,-.002,-.15,.27,.92,.17],shade:.85,floor:0}),null,{gloss:.25}]];
-  // Hoofd met dikke krullen, opzij gedraaid.
-  const h=new Clay(stone,.013);
-  h.ball([0,0,0],[.054,.068,.06]).ball([0,-.034,.016],[.04,.036,.042],{k:.018}).limb([0,.012,.06],[0,-.014,.073],.0085,.0125,{k:.01})
-    .ball([0,.02,.052],[.036,.009,.012],{k:.01}).ball([0,-.036,.058],[.0155,.0055,.007],{k:.006}).ball([0,-.046,.056],[.0125,.0055,.007],{k:.006}).ball([0,-.064,.046],[.016,.012,.014],{k:.01})
-    .ball([.055,-.004,.002],[.009,.018,.013],{both:true,k:.006});
-  for (const s of [-1,1]) h.ball([s*.021,.004,.056],[.0115,.0085,.006],{cut:true,k:.008}).ball([s*.021,.003,.0525],[.0085,.007,.006],{k:.004,c:soft});
-  for (let i=0; i<52; i++) {
-    const y=1-i/51*1.35, r=Math.sqrt(Math.max(0,1-y*y)), a=i*2.4, z=Math.cos(a)*r;
-    if (z>.35&&y<.42) continue;
-    h.ball([Math.sin(a)*r*.06,.014+y*.066,z*.064-.004],[.0175,.0165,.0175],{k:.005,c:i%2?fold:stone});
-  }
-  const head=h.build({cell:.0098,box:[-.09,-.1,-.09,.09,.105,.1],shade:.9});
-  head.applyMatrix4(new THREE.Matrix4().compose(V(.012,.925,.012),new THREE.Quaternion().setFromEuler(new THREE.Euler(.02,.72,-.05,'YXZ')),V(1,1,1)));
-  list.push([head,null,{gloss:.25}]);
-  // De doek om zijn heupen, met diepe plooien en een slip opzij.
-  const pos=[], index=[], R=12, N=96;
-  for (let i=0; i<=R; i++) for (let j=0; j<N; j++) {
-    const v=i/R, a=tau*j/N, wave=Math.sin(a*13+v*2.2+Math.sin(a*3)), rx=.108+.03*v+(.004+.011*v)*wave, rz=.078+.03*v+(.004+.011*v)*wave;
-    pos.push(Math.sin(a)*rx+.012*v,.575-.018*Math.sin(a+.5)-v*(.19+.035*Math.sin(a+1.1)),Math.cos(a)*rz+.008*v);
-    if (i<R) { const p=i*N+j, q=i*N+(j+1)%N; index.push(p,p+N,q,q,p+N,q+N); }
-  }
-  const cloth=new THREE.BufferGeometry();
-  cloth.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); cloth.setIndex(index); cloth.computeVertexNormals();
-  const line=(points,r,color)=>[new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>V(...p))),40,r,8),color,{gloss:.2}];
-  list.push([cloth,'#e2dccf',{gloss:.15}],
-    line([[-.108,.585,.03],[-.05,.562,.088],[.04,.566,.092],[.112,.592,.03]],.013,soft),
-    line([[.1,.59,.05],[.135,.55,.07],[.13,.47,.085],[.145,.4,.08]],.02,fold),
-    line([[.143,.835,.075],[.1,.86,.02],[.02,.845,-.06],[-.07,.72,-.085],[-.135,.55,-.05],[-.153,.45,.02]],.0085,fold));
-  return join(list);
-}
-const sculptor=()=>figure({coat:'#e8734a',trousers:'#3c4a7a',skin:'#c58a63',cell:.0155,style:'curls',hair:'#3a2522',turn:[-.1,-.9,0],
-  arms:[[[.16,.7,.1],[.02,.78,.2]],[[-.2,.74,.08],[-.33,.84,.1]]]});
-function david(root,kit,item) {
-  const { group,mesh,box,rod,disc,solid,sign }=kit;
-  mood(root,{sky:1.25,key:3.3,rim:2.2,skyColor:'#ffeef8',groundColor:'#8a5aa0',keyColor:'#fff0d2',rimColor:'#c9a4ff',from:[-6,8,7]});
-  const floor=group(root,0,-3.35,0), a=new THREE.Color('#7a3f9c'), b=new THREE.Color('#9b62b9'), tone=new THREE.Color();
-  ground(floor,{rx:8,rz:5.5,fade:.6,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.9,1,z*.9))});
-  const world=group(floor), statue=group(world), geo=marble(), size=boxOf(geo).max.y;
-  mesh(statue,geo,matte({roughness:.6})).scale.setScalar(1/size);
-  statue.rotation.y=.12;
-  // Op het startscherm staan er twee rekentekens in de boomstronk gekerfd.
-  if (item.signs) for (const [mark,x,y] of [['+',-.126,.235],['×',-.127,.17]]) sign(statue,'#b0a498',mark,x,y,-.021,.028,.008).rotation.y=-.45;
-  const plinth=group(world);
-  disc(plinth,'#cfc3d8',0,-.02,0,.27,.04,.25,40); disc(plinth,'#a998ba',0,-.055,0,.3,.035,.3,40);
-  solid(plinth);
-  const spot=blot(world,1,1,'#2a0d40',.55,.4);
-  // Eén verdieping van de steiger is twee meter hoog en komt er los bij.
-  const floorGeo=(()=>{
-    const g=new THREE.Group(), wood='#c98a4e', dark='#94603a';
-    for (const x of [0,170]) for (const z of [-55,55]) rod(g,dark,[x,0,z],[x,208,z],4.2);
-    for (const z of [-55,55]) { rod(g,wood,[-10,192,z],[180,192,z],4); rod(g,wood,[0,20,z],[170,185,z],2.6); rod(g,wood,[-6,100,z],[176,100,z],2.6); }
-    for (const x of [0,170]) rod(g,wood,[x,192,-64],[x,192,64],4);
-    for (let i=0; i<5; i++) box(g,i%2?'#e0a868':'#d3985a',85,199,-44+i*22,196,6,20,1);
-    for (const x of [96,136]) rod(g,'#f0c48a',[x,0,62],[x,212,62],3);
-    for (let i=0; i<7; i++) rod(g,'#f0c48a',[96,16+i*29,62],[136,16+i*29,62],2.4);
-    solid(g); return g.children[0].geometry;
-  })();
-  const LEVELS=60, scaffold=new THREE.InstancedMesh(floorGeo,matte(),LEVELS), O=new THREE.Object3D();
-  scaffold.frustumCulled=false; world.add(scaffold);
-  const maker=group(world);
-  mesh(maker,sculptor(),matte()).scale.setScalar(178);
-  // Beitel en hamer.
-  rod(maker,'#dfe6f5',[-60,152,20],[-84,158,17],1.8); 
-  const mallet=group(maker,6,146,36); rod(mallet,'#8a5a36',[0,-12,0],[-6,16,0],2.2); box(mallet,'#e0b070',-8,22,0,26,14,14,3); solid(mallet);
-  const chips=kit.batch(world,new THREE.IcosahedronGeometry(1,0),'#f2ece2',26);
-  chips.update(26,(o,i)=>{
-    const q=i*2.4, r=.27+.075*Math.sqrt(i), s=.01+.03*rnd(i)**3;
-    o.position.set(Math.sin(q)*r,s*.5,Math.cos(q)*r*.6+.1); o.rotation.set(i,i*2,0); o.scale.set(s,s*.7,s);
-  });
-  const dust=kit.batch(root,new THREE.SphereGeometry(1,5,4),kit.flat('#ffe9c8'),50);
-  dust.update(50,(o,i)=>{ o.position.set((rnd(i)-.5)*8,(rnd(i+60)-.45)*7,-1.4-rnd(i+7)*3); o.scale.setScalar(.012+.018*rnd(i+3)); });
-  // Een klein beeld staat op een werkkruk, zodat de maker erbij kan.
-  const stool=group(world);
-  disc(stool,'#e0a868',0,.97,0,.5,.06,.5,28); disc(stool,'#8f5d38',0,.9,0,.4,.1,.36,28);
-  for (let i=0; i<3; i++) { const q=tau*i/3+.5; rod(stool,'#c98a4e',[Math.sin(q)*.3,.88,Math.cos(q)*.3],[Math.sin(q)*.5,0,Math.cos(q)*.5],.045); }
-  solid(stool);
-  const tall=glide(330), mist=skyline(root,kit,'#f3dcff');
-  let some=0;
+const plinth=()=>bake((g,{ lathe })=>{ lathe(g,'#cdbfd8',[[0,0],[.29,0],[.29,.03],[.275,.04],[.275,.86],[.29,.88],[.3,.9],[.3,.97],[.285,1],[0,1]],64); });
+const post=()=>bake((g,{ lathe,ball })=>{ lathe(g,'#e0b04a',[[0,0],[17,0],[17,2],[4,5],[2.4,8],[2.4,88],[4.5,90],[4.5,94],[0,95]],28); ball(g,'#e0b04a',0,97,0,4.6); });
+const GUESTS=[{ female:true,kind:'sweater',style:'bun',hair:'#6b3a22',coat:'#ffb648',skirt:'#4b2f7d',belt:'#35205c',shoes:'#35205c',length:.44,skin:'#d99f79',rough:1.9,cuff:.02,pose:{ H:[0,1.64,.004],
+    legs:[{ knee:[.066,.5,.015],ankle:[.075,.085,-.01],front:[.15,0,1] },{ knee:[-.07,.5,.02],ankle:[-.095,.085,.03],front:[-.25,0,1] }],
+    arms:[{ elbow:[.225,1.18,-.05],wrist:[.215,.93,.0],front:[.1,0,1] },{ elbow:[-.225,1.18,-.05],wrist:[-.215,.93,.0],front:[-.1,0,1] }] } },
+  { kind:'sweater',style:'short',hair:'#241a20',coat:'#35b6a5',pants:'#2f3566',shoes:'#f3ead9',sole:'#cfc4b2',skin:'#a86f4c',rough:1.9,wide:.93,pose:{ ...JUDGE.pose,legs:[{ knee:[.105,.505,.02],ankle:[.13,.085,.02],front:[.25,0,1] },{ knee:[-.105,.505,.018],ankle:[-.11,.085,-.02],front:[-.15,0,1] }] } }];
+function sculpture(root,kit,item) {
+  const { group,mesh,sign }=kit, signs=item.signs;
+  mood(root,{ sky:1.15,key:3.1,rim:2.4,skyColor:'#ffeef8',groundColor:'#8a5aa0',keyColor:'#fffaf0',rimColor:'#c9a4ff',from:[-6,9,6] });
+  const floor=group(root,0,-3.35,0), a=new THREE.Color('#7a3f9c'), b=new THREE.Color('#9058b0'), tone=new THREE.Color();
+  ground(floor,{ rx:8,rz:5.5,fade:.6,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.9,1,z*.9)) });
+  const world=group(floor), geo=once('david',()=>{ const g=david(); g.computeBoundingBox(); const { min,max }=g.boundingBox; return g.translate(0,-min.y,0).scale(1/(max.y-min.y),1/(max.y-min.y),1/(max.y-min.y)); });
+  const statue=mesh(group(world),geo,matte({ roughness:.62 })), base=mesh(world,once('plinth',plinth),matte({ roughness:.6 })), ink='#2a0d40', spot=blot(world,1,1,ink,.6,.5);
+  // Een laag koord op paaltjes van een meter, zoals in een museum.
+  const rail=group(world), N=4, poles=kit.batch(rail,once('post',post),matte({ roughness:.45 }),N), ropes=Array.from({ length:N-1 },()=>{ const m=mesh(rail,new THREE.PlaneGeometry(1,1,6,16),'#c0304a'); m.frustumCulled=false; m.material.side=THREE.DoubleSide; return m; });
+  // Op het startscherm staat hij op een hogere sokkel met rekentekens.
+  const marks=group(world); if (signs) ['+','×'].forEach((mark,i)=>{ const q=.05+(i-.5)*.62; sign(marks,'#a58fbb',mark,Math.sin(q)*.2775,0,Math.cos(q)*.2775,.13,.012).rotation.y=q; });
+  const guests=GUESTS.map((g,i)=>{ const p=actor(world,kit,'guest'+i,[166,181][i],g); blot(p.g,44,36,ink,.55,.5); return p; });
+  const tall=glide(300), mist=skyline(root,kit,'#f3dcff');
+  // Het koord hangt tussen twee paaltjes; de dikte blijft gelijk hoe ver ze ook uit elkaar staan.
+  const cords=(R,at)=>{ for (let i=0;i<N-1;i++) { const [x0,z0]=at(i), [x1,z1]=at(i+1), P=ropes[i].geometry.attributes.position, d=Math.hypot(x1-x0,z1-z0), nx=(z1-z0)/d, nz=-(x1-x0)/d; for (let j=0;j<P.count;j++) { const q=Math.floor(j/7)/16, a=(j%7)/6*6.2832; P.setXYZ(j,x0+(x1-x0)*q+nx*Math.cos(a)*2.1,88-Math.min(26,d*.18)*4*q*(1-q)+Math.sin(a)*2.1,z0+(z1-z0)*q+nz*Math.cos(a)*2.1); } P.needsUpdate=true; ropes[i].geometry.computeVertexNormals(); } };
+  let some=0, fence=0;
   return {
-    height:7.4,width:6,dir:[.9,1.25,10],look:[0,.05,0],halo:'#ffc9a0',
+    height:7.4,width:6.2,dir:[.5,1.0,10],look:[0,-.12,0],halo:'#ffc9a0',
     set(n) { some=n; tall.set(n); },
     update(t,dt) {
-      const n=tall.step(dt), k=dt?1-Math.exp(-dt*7):1;
-      // De beeldhouwer werkt altijd bij het hoofd. De steiger is zo hoog als hij nodig heeft.
-      const lift=some?Math.max(0,n*.84-150):0, desk=some?clamp(118-n*.78,0,118):0;
-      const wide=Math.max(1,n/2300), levels=lift>12?Math.max(1,Math.min(LEVELS,Math.round(lift/150/wide))):0;
-      const whole=both(n*1.03+20+desk,some?lift+185*wide:1), fit=6.8/whole;
+      const n=tall.step(dt), k=dt?1-Math.exp(-dt*7):1, step=Math.max(26+82*clamp((260-n)/220),n*.045,signs?n*.24:0), fit=6.3/both(n+step,205);
       world.scale.setScalar(fit);
-      statue.scale.setScalar(n); plinth.scale.setScalar(n);
-      statue.position.y=.004*n+desk; plinth.position.y=desk;
-      world.position.y=(desk?.0:.075*n)*fit;
-      stool.visible=desk>30; stool.scale.set(Math.max(34,n*.62),Math.max(.01,desk-.07*n),Math.max(34,n*.62));
-      const x=.21*n+16*wide;
-      scaffold.count=levels;
-      for (let i=0; i<levels; i++) { O.position.set(x,i*lift/levels,0); O.scale.set(wide,lift/levels/200,wide); O.updateMatrix(); scaffold.setMatrixAt(i,O.matrix); }
-      scaffold.instanceMatrix.needsUpdate=true;
-      maker.visible=!!some;
-      maker.position.set(x+(levels?44*wide:62),lift+(levels?2*wide:0),levels?14*wide:16); maker.scale.setScalar(wide);
-      maker.rotation.y=-.5;
-      mallet.rotation.z=.35*Math.max(0,Math.sin(t*2.2))**3;
-      spot.scale.set(Math.max(n*.36,desk*.5),1,Math.max(n*.26,desk*.36));
-      chips.mesh.scale.setScalar(n);
-      world.position.x=some?-(.09*n+(desk?38:30))*fit:0;
-      world.rotation.y=.05*Math.sin(t*.35);
-      dust.mesh.position.y=.15*Math.sin(t*.3);
+      statue.scale.setScalar(n); statue.position.y=step; statue.rotation.y=-.38+.05*Math.sin(t*.35);
+      const r=Math.max(n*.92,46); base.scale.set(r,step,r); marks.scale.setScalar(r); marks.position.y=step*.45; spot.scale.set(r*.42,1,r*.36);
+      const R=r*.3+46, at=i=>{ const q=-1.8+i*.55; return [Math.sin(q)*R,Math.cos(q)*R*.82]; };
+      rail.visible=!!some&&n>190; rail.scale.y=clamp((n-190)/60,.01,1); if (!some||Math.abs(R-fence)>.05) { fence=R; poles.update(N,(o,i)=>{ const [px,pz]=at(i); o.position.set(px,0,pz); }); cords(R,at); }
+      const x=r*.3+62; guests[0].g.position.set(x,0,34+r*.08); guests[1].g.position.set(x+66,0,4+r*.05); guests[0].g.rotation.y=-2.05; guests[1].g.rotation.y=-1.75;
+      for (const [i,g] of guests.entries()) { g.g.visible=!!some; g.look(clamp(Math.atan2(step+n*.8-g.eye,x+i*60),-.6,.72)+.02*Math.sin(t*.6+i*2),.1); }
+      world.position.x=some?-(x+90-r*.35)/2*fit*clamp(1.2-n/2500,.12,1):0;
       mist(some?n:0,t,k);
     },
   };
 }
-export default [height,highJump,david];
+export default [height,highJump,sculpture];
