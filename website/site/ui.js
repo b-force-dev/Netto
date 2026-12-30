@@ -1,4 +1,4 @@
-import { NL, LOCALE, t } from './taal.js';
+import { LOCALE, t } from './taal.js';
 import { asDate, dateKey, secondsToMidnight } from './rules.js';
 import { dailyStreak } from './store.js';
 
@@ -10,7 +10,6 @@ export const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({
 })[c]);
 export function href(page = '', args = {}) {
   const url = new URLSearchParams();
-  if (params.has('lang')) url.set('lang', NL ? 'nl' : 'en');
   if (page) url.set('page', page);
   for (const [k, v] of Object.entries(args)) if (v != null && v !== '') url.set(k, v);
   return url.size ? './?' + url : './';

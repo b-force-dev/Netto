@@ -1,5 +1,5 @@
 import { $, setupPage, title, action, href, names, icon } from './ui.js';
-import { NL, t } from './taal.js';
+import { t } from './taal.js';
 import { dateKey } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset, classic } from './address.js';
@@ -54,9 +54,6 @@ function preferences(page) {
   ];
   page.innerHTML = title(names.settings) + `
     <div class="preferences">
-      <div class="language"><h2 id="language-title">${t('Taal','Language')}</h2>
-        <div class="filters" role="group" aria-labelledby="language-title"><button lang="nl" data-lang="nl" aria-pressed="${NL}">Nederlands</button>
-          <button lang="en" data-lang="en" aria-pressed="${!NL}">English</button></div></div>
       ${switches.map(([key,label]) => `<label class="setting">${label}
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
@@ -75,10 +72,6 @@ function preferences(page) {
       <div class="page-actions"><button class="action quiet" value="cancel" autofocus>${t('Annuleren','Cancel')}</button>
       <button class="action remove" value="delete">${t('Wissen','Delete')}</button></div>
     </form></dialog>`;
-  for (const b of page.querySelectorAll('[data-lang]')) b.onclick = () => {
-    configure({lang:b.dataset.lang});
-    location.replace(href('settings',{lang:b.dataset.lang}));
-  };
   for (const input of page.querySelectorAll('[role=switch]')) input.onchange = () => {
     configure({[input.name]:input.checked});
     if (input.name === 'motion') document.documentElement.dataset.motion = input.checked ? 'on' : 'off';

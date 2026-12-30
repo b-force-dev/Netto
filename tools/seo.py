@@ -217,7 +217,7 @@ def json_ld(route: str, page: dict) -> list[dict]:
             "url": SITE_URL,
             "name": SITE_NAME,
             "description": page["description"][0],
-            "inLanguage": ["en", "nl"],
+            "inLanguage": "en",
         })
         graph.append({
             "@type": "VideoGame",
@@ -231,7 +231,7 @@ def json_ld(route: str, page: dict) -> list[dict]:
             "gamePlatform": "Web browser",
             "operatingSystem": "Any",
             "playMode": "SinglePlayer",
-            "inLanguage": ["en", "nl"],
+            "inLanguage": "en",
             "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
             "publisher": {"@type": "Organization", "name": "B-Force"},
@@ -275,7 +275,6 @@ def head_block(route: str) -> str:
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{SITE_NAME}">',
         '<meta property="og:locale" content="en_US">',
-        '<meta property="og:locale:alternate" content="nl_NL">',
         f'<meta property="og:title" content="{_attr(title_en)}"{_data_nl(title_nl, title_en)}>',
         f'<meta property="og:description" content="{_attr(desc_en)}"{_data_nl(desc_nl, desc_en)}>',
         f'<meta property="og:url" content="{_attr(url)}">',

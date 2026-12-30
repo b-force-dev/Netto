@@ -1,11 +1,5 @@
-// Een taal in de URL heeft voorrang op de voorkeur in de instellingen.
-import { read } from './store.js';
-import { params } from './address.js';
-const asked = params.get('lang');
-const old = () => { try { return localStorage.getItem('netto_language'); } catch { return null; } };
-const here = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'nl' : 'en';
-export const NL = (asked || read('options')?.lang || old() || here) === 'nl', LOCALE = NL ? 'nl-NL' : 'en-US';
-export const KEEP = asked ? `lang=${NL ? 'nl' : 'en'}&` : '';
+// Netto is sinds 30 december 2026 helemaal Engels. De Nederlandse teksten staan er nog; met true komen ze terug.
+export const NL = false, LOCALE = NL ? 'nl-NL' : 'en-US';
 export const t = (nl, en) => NL ? nl : en;
 export const local = pair => Array.isArray(pair) ? t(...pair) : pair;
 export const fmt = n => n.toLocaleString(LOCALE, { useGrouping: 'always' });
