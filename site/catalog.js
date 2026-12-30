@@ -41,6 +41,9 @@ export const library = bank.map(entry => {
   }
   return puzzle;
 });
+// Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
+export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1 };
+
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
 // Haalt de 3D-code en modellen op. Het resultaat zet de beelden van deze puzzel op een canvas.
