@@ -1,100 +1,62 @@
-import { t, fmt } from './taal.js';
-import { dailyId, dateKey } from './rules.js';
-import { read, results } from './store.js';
-import { byNumber, library, picture } from './catalog.js';
+import { t } from './taal.js';
+import { dateKey } from './rules.js';
+import { read, results, settings } from './store.js';
+import { byNumber, library, loadScenes } from './catalog.js';
+import { worldColours } from './puzzles.js';
+import { asset } from './address.js';
 import { href, icon, names, dateText, setupPage } from './ui.js';
-import { badge } from './badges.js';
+
+// Het vliegtuig op de rivier staat altijd op het startscherm, met hier en daar een rekenteken.
+const cover = { puzzle:11, at:1 };
 
 export function home() {
   const page = setupPage('');
   const today = dateKey();
   const result = read('result.daily.' + today);
   const started = read('draft.daily.' + today);
-  const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel de Daily', 'Play today’s Daily');
-  const puzzle = byNumber(library, dailyId(today));
+  const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
   const played = results('library').length;
   const games = [
-    ['library', played ? played + '/' + library.length + t(' gespeeld',' played') : t('Drie niveaus', 'Three levels')],
-    ['connection', t('Vind de som', 'Find the sum')],
-    ['race', t('Tegen de klok', 'Beat the clock')],
-    ['chain', t('Vier vragen op rij', 'Four in a row')],
+    ['library', names.library, played ? played + '/' + library.length : ''],
+    ['connection', t('Verbanden', 'Connections')], ['race', names.race], ['chain', names.chain],
   ];
+  document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
+    <picture><source media="(max-width:859px)" srcset="${asset('pics/cover-tall.webp')}">
+    <img src="${asset('pics/cover.webp')}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
   page.innerHTML = `
-    <section class="feature">
-      <div class="copy">
-        <a class="day-link" href="${href('calendar')}" title="${names.calendar}">${icon('calendar')}
-          <span>${dateText(today, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
-        <h1>${t('Drie vragen.', 'Three questions.')}<br><em>${t('Eén som.', 'One sum.')}</em></h1>
-        <a class="action primary daily-cta" href="${href('', { daily: today })}">
-          ${icon(result ? 'check' : 'play')}${cta}${result ? '<strong>' + result.score + '/100</strong>' : ''}
-        </a>
-      </div>
-      <a class="preview" href="${href('', { daily: today })}" aria-label="${cta}">
-        ${puzzle.items.map((it, i) => `${i ? `<i>${i === 2 ? '=' : puzzle.op}</i>` : ''}<span class="part" data-world="${it.palette || it.world}">
-          <img src="${picture(puzzle.id, i)}" alt="" width="390" height="520" decoding="async">
-          <b>${result ? fmt(it.truth) : '?'}</b></span>`).join('')}
-      </a>
+    <section class="intro-day">
+      <a class="day-link" href="${href('calendar')}" title="${names.calendar}">
+        <span>${dateText(today, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
+      <h1>${t('De Daily', 'The Daily')}</h1>
+      <a class="play" href="${href('', { daily: today })}">
+        ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
     </section>
-    <section class="modes" aria-labelledby="more">
-      <h2 id="more">${t('Meer spelen', 'More ways to play')}</h2>
-      <div class="choices">
-        ${games.map(([mode, sub]) => `<a class="choice ${mode}" href="${href(mode)}">
-          ${badge(mode)}<span class="choice-text"><b>${mode === 'connection' ? t('Verbanden', 'Connections') : names[mode]}</b><small>${sub}</small></span>${icon('next')}
-        </a>`).join('')}
-      </div>
-    </section>
-    <footer><a href="${href('about')}">${names.about}</a>
-      <a href="${href('calendar')}">${t('Daily-archief', 'Daily archive')}</a></footer>`;
-  animateCards(page.querySelector('.preview'), puzzle);
+    <nav class="games" aria-label="${t('Meer spelen', 'More ways to play')}">
+      ${games.map(([mode, name, note]) => `<a href="${href(mode)}">${name}${note ? `<small>${note}</small>` : ''}${icon('arrow')}</a>`).join('')}
+    </nav>`;
+  showDay(document.querySelector('.day'));
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };
   document.addEventListener('visibilitychange', checkDate);
   setInterval(checkDate, 15000);
 }
 
-function animateCards(preview, puzzle) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || document.documentElement.dataset.motion === 'off') return;
-  const controller = new AbortController();
-  const { signal } = controller;
-  const stop = () => controller.abort();
-  window.addEventListener('pagehide', stop, { once:true, signal });
-  reduced.addEventListener('change', stop, { once:true, signal });
-  const reset = () => {
-    preview.style.removeProperty('--turn');
-    preview.style.removeProperty('--lift');
+// Eerst een foto van het beeld, daarna hetzelfde beeld in 3D.
+async function showDay(box) {
+  const photo = box.querySelector('img'), canvas = box.querySelector('canvas'), puzzle = byNumber(library, cover.puzzle), item = puzzle.items[cover.at];
+  const setColour = colour => {
+    document.body.dataset.world = colour;
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
   };
-  signal.addEventListener('abort', reset);
-  // Horizontaal vegen draait de kaarten, een tik opent de Daily.
-  let startX, swiped = false;
-  preview.addEventListener('pointerdown', event => {
-    startX = event.clientX;
-    swiped = false;
-    tilt(event);
-  }, { signal });
-  preview.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' && Math.abs(event.clientX-startX) > 10) swiped = true;
-    tilt(event);
-  }, { signal });
-  preview.addEventListener('click', event => {
-    if (swiped && event.detail) event.preventDefault();
-  }, { signal });
-  for (const event of ['pointerleave','pointercancel','pointerup']) {
-    preview.addEventListener(event, reset, { signal });
-  }
-  function tilt(event) {
-    const box = preview.getBoundingClientRect();
-    preview.style.setProperty('--turn', ((event.clientX-box.left)/box.width-.5)*18 + 'deg');
-    preview.style.setProperty('--lift', (.5-(event.clientY-box.top)/box.height)*14 + 'deg');
-  }
-  // Eerst de foto's en de knop. Laad de modellen na het uitdelen.
-  if (puzzle.loadModels) {
-    const timer = setTimeout(async () => {
-      try {
-        const { playCards } = await import('./cards.js');
-        if (!signal.aborted) await playCards(preview, puzzle, signal);
-      } catch { /* De foto's blijven beschikbaar. */ }
-    }, 700);
-    signal.addEventListener('abort', () => clearTimeout(timer));
-  }
+  setColour(item.palette || worldColours[item.world]);
+  if (!settings().worlds) return;
+  try {
+    await photo.decode().catch(() => {});
+    const open = await loadScenes(puzzle);
+    const scene = open(canvas, setColour);
+    canvas.addEventListener('webglcontextlost', () => box.classList.remove('ready'), { once:true });
+    item.signs = true;
+    scene.look(item, 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
+  } catch { /* De foto blijft staan. */ }
 }

@@ -35,11 +35,12 @@ export class Stage {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
     this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.speed = 1; this.timers = [];
+    this.side = document.querySelector('#board, .intro-day'); // hier staat de tekst; het beeld krijgt de rest
     this.pr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.time = { value: 0 };
     this.resize();
     const resize = new ResizeObserver(() => { if (canvas.isConnected) this.resize(); });
     resize.observe(canvas.parentElement);
-    resize.observe(document.querySelector('#board'));
+    resize.observe(this.side);
     const interval = 1000 / fps;
     let last = performance.now() - interval;
     const loop = t => {
@@ -66,9 +67,13 @@ export class Stage {
     const parent = this.r.domElement.parentElement;
     const width = Math.max(50, parent.clientWidth), height = Math.max(50, parent.clientHeight);
     const pad = Math.min(18, height * .05);
-    const left = matchMedia('(min-width:860px)').matches ? document.querySelector('#board').offsetWidth : 0;
+    const beside = matchMedia('(min-width:860px)').matches, side = this.side.getBoundingClientRect();
+    const left = beside ? Math.round(side.right) : 0;
+    // Op het startscherm blijft het beeld ook vrij van de kop en van de spellen onderaan.
+    const home = this.side.id !== 'board', top = home ? side.top - parent.getBoundingClientRect().top : 0;
+    const foot = home && beside ? height - top - side.height : 0;
     if (this.W === width && this.H === height && this.rect.x === left + pad && this.r.getPixelRatio() === this.pr) return;
-    this.rect = { x:left + pad, y:pad, w:width - left - 2 * pad, h:height - 2 * pad };
+    this.rect = { x:left + pad, y:top + pad, w:width - left - 2 * pad, h:height - top - foot - 2 * pad };
     if (this.r.getPixelRatio() !== this.pr) this.r.setPixelRatio(this.pr);
     if (this.W !== width || this.H !== height) this.r.setSize(width, height, false);
     this.W = width;

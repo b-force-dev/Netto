@@ -5,7 +5,7 @@ A daily guessing game about surprising numbers.</p>
 
 <p align="center"><a href="https://b-force-dev.github.io/Netto/"><b>▶ Play Netto</b></a></p>
 
-<p align="center"><a href="https://b-force-dev.github.io/Netto/"><img src="docs/images/home.webp" alt="The Netto homepage with today's three subjects" width="840"></a></p>
+<p align="center"><a href="https://b-force-dev.github.io/Netto/"><img src="docs/images/home.webp" alt="The Netto homepage with The Daily and a plane on the river" width="840"></a></p>
 
 ## How it works
 

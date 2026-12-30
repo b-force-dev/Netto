@@ -45,6 +45,13 @@ export const library = bank.map(entry => {
 });
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
+// Haalt de 3D-code en modellen op. Het resultaat zet de beelden van deze puzzel op een canvas.
+export async function loadScenes(puzzle) {
+  const [{ scenes }, models] = puzzle.loadModels
+    ? await Promise.all([import('./mini/scenes.js'), puzzle.loadModels()])
+    : [await import('./scenes.js')];
+  return (canvas, setColour) => scenes(puzzle, canvas, setColour, models?.default);
+}
 export const byNumber = (list, number) => list.find(p => p.id === Number(number));
 
 // Zowel de bibliotheek als 'Volgende puzzel' gebruikt de gekozen selectie.

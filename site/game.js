@@ -4,7 +4,7 @@ import { fits, target, score, limit, valid, squares, shuffled, ops, dateKey } fr
 import { read, record, results, write, settings, dailyStreak } from './store.js';
 import { drawing } from './art.js';
 import { worldColours } from './puzzles.js';
-import { selection } from './catalog.js';
+import { loadScenes, selection } from './catalog.js';
 
 const artColours = ['nebula', 'teal', 'indigo', 'marine', 'orchid', 'sunset'];
 const paintKey = (item, i) => item.palette || worldColours[item.world] || artColours[(item.art.length + i * 2) % artColours.length];
@@ -530,13 +530,11 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     else look();
   };
   try {
-    const [{ scenes }, models] = puzzle.loadModels
-      ? await Promise.all([import('./mini/scenes.js'), puzzle.loadModels()])
-      : [await import('./scenes.js')];
+    const open = await loadScenes(puzzle);
     // Wie al antwoordt terwijl het beeld nog laadt, krijgt de scène zodra de onthulling klaar is.
     while (canvas.isConnected && phase === 'reveal') await new Promise(done => setTimeout(done, 150));
     if (!canvas.isConnected) return;
-    scene = scenes(puzzle, canvas, setColour, models?.default);
+    scene = open(canvas, setColour);
     canvas.addEventListener('webglcontextlost', fallback, { once:true });
     canvas.hidden = false;
     $('#labels').hidden = false;
