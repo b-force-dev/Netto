@@ -45,7 +45,7 @@ export function turningCube(root,kit,item) {
       const now=part>1e-4?MOVES[whole%MANY]:null;
       if (now&&twist(p,now,part)) { pos.applyQuaternion(spin); q.premultiply(spin); }
       else if (idle&&twist(p,[1,1,1],idle)) { pos.applyQuaternion(spin); q.premultiply(spin); }
-      if (loose) { const out=1+loose*1.05*p.far; pos.multiplyScalar(out).addScaledVector(p.axis,loose*(.55+.12*Math.sin(t*.9+p.far*9))); spin.setFromAxisAngle(p.axis,loose*(1.6*p.far+t*.22*p.far)); q.premultiply(spin); }
+      if (loose) { const out=1+loose*(1.25+.2*p.far); pos.multiplyScalar(out).addScaledVector(p.axis,loose*(.12+.06*Math.sin(t*.9+p.far*9))); spin.setFromAxisAngle(p.axis,loose*(1.5*p.far+.3*Math.sin(t*.5+p.far*7))); q.premultiply(spin); }
       p.frame.compose(pos,q,one);
     }
     parts.forEach((p,i)=>cubes.setMatrixAt(i,p.frame));

@@ -110,14 +110,16 @@ export function longWord(root,kit) {
     if (idle) cols=4;
     size=s;
     const rows=Math.ceil(count/cols);
+    // Bij de vouw leunen de blokken naar elkaar toe; daarom staan ze daar iets verder uit elkaar.
+    const lean=x=>Math.atan((page(x+.05)-page(x-.05))/.1)*.6, fold=.47*s*Math.max(0,Math.sin(lean(cols%2?s:s/2)));
     for (let i=0; i<count; i++) {
       const r=Math.floor(i/cols), c=i%cols, line=r<rows-1||count===cols*rows?cols:count-cols*(rows-1);
-      const x=(c-((rows>1?cols:line)-1)/2)*s, z=(r-(rows-1)/2)*s*1.02, turn=(rnd(i*3)-.5)*(idle?.34:.09), h=.01;
-      const slope=(page(x+.05)-page(x-.05))/.1, wide=s*.94;
+      const u=(c-((rows>1?cols:line)-1)/2)*s*(idle?1.09:1), x=u+Math.sign(u)*fold, z=(r-(rows-1)/2)*s*1.02, turn=(rnd(i*3)-.5)*(idle?.34:.09), h=.01;
+      const wide=s*.94;
       // Bij de onthulling draait elk blok om en staat het echte woord er.
       const k=Math.min(1,Math.max(0,flip*1.7-i/count*.7)), spin=(1-k)*Math.PI;
       o.position.set(x,Math.max(page(x),page(x-s*.4),page(x+s*.4))+h+Math.sin(spin)*s*.5,z+(rnd(i*5)-.5)*s*(idle?.16:.03));
-      o.rotation.set(0,turn,Math.atan(slope)*.6+spin,'ZYX'); o.scale.set(wide,wide*Math.min(1,.75+s),wide);
+      o.rotation.set(0,turn,lean(x)+spin,'ZYX'); o.scale.set(wide,wide*Math.min(1,.75+s),wide);
       if (spin) o.position.y+=wide*.25*(1-Math.cos(spin));
       o.updateMatrix(); mesh.setMatrixAt(i,o.matrix);
       const letter=idle?START[i]:real&&k>.5&&count===WORD.length?WORD[i]:ABC[Math.floor(rnd(i*1.7+4)*26)%26];
