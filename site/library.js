@@ -1,4 +1,4 @@
-import { $, setupPage, title, action, href, names, icon, params, esc } from './ui.js';
+import { $, setupPage, action, href, names, icon, params, esc } from './ui.js';
 import { t } from './taal.js';
 import { collection, levelName, selection, picture } from './catalog.js';
 import { gameLink } from './game.js';
@@ -33,25 +33,22 @@ export async function libraryPage(mode) {
   const view = () => ({ filter, q:$('#search').value.trim() });
   const link = (id,extra) => gameLink(mode,id,{ from:'list',...view(),...extra });
   const intro = connection
-    ? t('Zet de vragen op de goede plek, kies het rekenteken en laat je drie schattingen kloppen.', 'Swap the questions, pick the sign and make your three estimates fit.')
-    : t('Vier vragen. Reken eerst de twee getallen onder de boog uit. Gebruik die uitkomst voor de tweede stap.', 'Four questions. Start with the two numbers under the bracket. Use that result in the second step.');
-  page.innerHTML = title(names[mode], `
-    <div class="page-actions">
-      ${connection ? action(href('chain'), names.chain, 'link', 'quiet') : ''}
+    ? t('Drie vragen. Zet ze op hun plek en kies het teken.', 'Three questions. Put each one in its place and pick the sign.')
+    : chain ? t('Vier vragen, twee stappen. Begin met de som onder de boog.', 'Four questions, two steps. Start with the sum under the bracket.') : '';
+  page.innerHTML = `<div class="overview">
+    <div class="overview-top">
+      <div><h1>${names[mode]} <small title="${played.size} / ${list.length} ${t('gespeeld','played')}">${played.size}/${list.length}</small></h1>
+      ${intro ? `<p>${intro}</p>` : ''}</div>
       <span id="start"></span>
-    </div>`) +
-    (connection || chain ? `<p class="intro">${intro}</p>` : '') +
-    `<div class="library-tools">
+    </div>
+    <div class="library-tools">
       <div class="filters" role="group" aria-label="${t('Filter puzzels','Filter puzzles')}">
         ${filters.map(([id,text])=>`<button data-filter="${id}" aria-pressed="${id === filter}">${text}</button>`).join('')}
       </div>
       <button id="random" class="subtle">${icon('shuffle')}${t('Verras me','Surprise me')}</button>
+      <label class="search">${icon('search')}<input type="search" id="search" maxlength="100" placeholder="${t('Zoeken','Search')}" aria-label="${t('Zoek op nummer of onderwerp','Search by number or topic')}" autocomplete="off"></label>
     </div>
-    <div class="library-meta">
-      <label class="search">${icon('search')}<input type="search" id="search" maxlength="100" placeholder="${t('Nummer of onderwerp','Number or topic')}" aria-label="${t('Zoeken','Search')}" autocomplete="off"></label>
-      <span class="progress-label">${played.size} / ${list.length} ${t('gespeeld','played')} <progress max="${list.length}" value="${played.size}"></progress></span>
-    </div>
-    <div id="grid" class="puzzle-grid"></div>`;
+    <div id="grid" class="${mode === 'library' ? 'gallery' : 'question-list'}"></div></div>`;
   $('#search').value = (params.get('q') || '').slice(0,100);
   function show() {
     visible = selection(previews,view(),played);
@@ -59,18 +56,18 @@ export async function libraryPage(mode) {
     $('#start').hidden = !next;
     $('#start').innerHTML = next ? action(link(next.id), (played.size ? t('Verder met #', 'Continue #') : t('Begin bij #', 'Start with #')) + next.id, 'play') : '';
     $('#random').disabled = visible.length === 0;
+    let level;
     $('#grid').innerHTML = visible.map(p => {
       const result = played.get(String(p.id)), started = read('draft.' + mode + '.' + p.id);
-      const short = mode === 'library' ? p.items.map(it => it.name).join(' · ') : p.items[0].q;
-      const status = result ? icon('check') + result.score + '/100' : started ? t('Verder','Continue') : levelName(p.level);
-      return `<article id="puzzle-${p.id}" class="puzzle ${p.level} ${chain ? 'long' : ''}">
-        <a class="open-puzzle" href="${link(p.id)}">
-          <span class="puzzle-head"><b>#${p.id}</b>
-          <span class="puzzle-status ${result ? 'played' : ''}">${status}</span></span>
-          ${p.hasWorld ? photos(p) : equationArt(p,connection)}
-          <span class="puzzle-name">${esc(short)}</span>
-        </a>
-        ${result ? `<div class="puzzle-bottom"><a href="${link(p.id,{review:1})}">${t('Uitslag','Result')}</a><a href="${link(p.id)}">${t('Oefenen','Practise')}${icon('next')}</a></div>` : ''}
+      const text = mode === 'library' ? p.items.map(it => it.name).join(' · ') : p.items[0].q;
+      const note = result ? `<b>${result.score}/100</b>` : started ? t('Verder','Continue') : mode === 'library' ? levelName(p.level) : '';
+      // Kettingen staan op niveau. Eén kop per niveau is genoeg.
+      const heading = chain && !filter && p.level !== level ? `<h2>${levelName(p.level)}</h2>` : '';
+      level = p.level;
+      return `${heading}<article id="puzzle-${p.id}" class="puzzle">
+        <a class="open-puzzle" href="${link(p.id)}">${p.hasWorld ? photos(p) : ''}
+          <b>${p.id}</b><span>${esc(text)}</span></a>
+        ${note ? `<p class="puzzle-note">${note}${result ? `<a href="${link(p.id,{review:1})}">${t('Uitslag','Result')}</a><a href="${link(p.id)}">${t('Oefenen','Practise')}</a>` : ''}</p>` : ''}
       </article>`;
     }).join('') || `<div class="empty"><p>${t('Geen puzzel gevonden.', 'No puzzles found.')}</p>
       <button class="subtle" id="clear">${t('Alle puzzels tonen','Show all puzzles')}</button></div>`;
