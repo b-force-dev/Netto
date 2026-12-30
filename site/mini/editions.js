@@ -1,8 +1,8 @@
 import { blot } from '../studio.js';
 import { coins } from './coins.js';
 import { trainer } from './shoe.js';
-import { declines } from './letters.js';
-import { kittens } from './litter.js';
+import { declines } from './owlpost.js';
+import { kittens } from './brood.js';
 
 function design(root,kit) {
   const shoe=trainer(root,kit);
