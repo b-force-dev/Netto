@@ -153,7 +153,7 @@ export function firstAd(root,kit,item) {
     for (let i=0; i<count; i++) { const q=heap[i]; o.position.set(q.x+(rnd(i+4)-.5)*.05,q.y,q.z+(rnd(i+9)-.5)*.04); o.rotation.set(0,(rnd(i+14)-.5)*.09,0); put(packs,i); x=Math.max(x,Math.abs(q.x)+.5); y=Math.max(y,q.y+.2); z0=Math.min(z0,q.z); }
     for (const m of [notes,packs]) { m.instanceMatrix.needsUpdate=true; if (m.instanceColor) m.instanceColor.needsUpdate=true; }
     under.visible=count>0; under.scale.set(x*1.25,1,3.2);
-    box=[[-Math.max(2.5,x*.94),Math.max(2.5,x*.94),0,Math.max(H+.3,y),Math.max(-1.2,z0),1.2],[-1,1,0,H+1.7,-.4,-.2],[-1.6,1.6,0,.3,1,3.2]];
+    box=[[-Math.max(2.5,x*.94),Math.max(2.5,x*.94),0,Math.max(H+.3,y),Math.max(-1.2,z0),1.2],[-1,1,0,H+1.7,-.4,-.2],[-1.6,1.6,0,.3,1,item.signs?1.3:3.2]];
   }
   lay();
   return {
