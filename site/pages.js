@@ -53,13 +53,14 @@ function preferences(page) {
   const switches = [
     ['motion',t('Animaties','Animations')],
     ['worlds',t('3D-werelden','3D worlds')],
-    ['calculator',t('Rekenmachine','Calculator'),t('Rekent uit met welk getal je som klopt.','Works out which number makes your sum fit.')],
+    ['calculator',t('Rekenmachine','Calculator'),t('Staat rechtsonder tijdens het spelen.','In the bottom right corner while you play.')],
   ];
   page.innerHTML = title(names.settings) + `
     <div class="preferences">
       ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
+    <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so your sum fits.')}</p>
     <p role="status" id="saved"></p>
     <section class="data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>

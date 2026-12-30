@@ -38,6 +38,17 @@ drop policy if exists "iedereen mag vragen insturen" on public.question_submissi
 -- 5. Nieuwe tabellen beginnen zonder rechten voor de browser.
 alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated;
 
+-- 6. Gebruikscijfers: netto_track remt per bezoekersnummer, maar dat nummer kan iemand steeds nieuw verzinnen.
+--    Daarom ook een plafond voor iedereen samen. Daarboven telt die dag niets meer mee; spelen blijft gewoon werken.
+create or replace function netto_private.usage_cap()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if (select count(*) from (select from netto_private.usage_events where day = new.day limit 50000) today) >= 50000 then return null; end if;
+  return new;
+end $$;
+drop trigger if exists usage_cap on netto_private.usage_events;
+create trigger usage_cap before insert on netto_private.usage_events for each row execute function netto_private.usage_cap();
+
 commit;
 
 -- Controle: deze lijst hoort alleen is_admin, netto_admin_*, netto_daily_compare, netto_inbox_*, netto_keur_*,

@@ -5,7 +5,7 @@ export const local = pair => Array.isArray(pair) ? t(...pair) : pair;
 export const fmt = n => n.toLocaleString(LOCALE, { useGrouping: 'always' });
 const UI = {
   'Skip': 'Overslaan', 'Next': 'Volgende', 'Type a number': 'Typ een getal', 'Make the sum fit': 'Maak de som kloppend', 
-  'Up to #': 'Hooguit #', 'Fill in #': 'Vul # in', 'Change to #': 'Maak er # van',
+  'Up to #': 'Hooguit #',
   'The real answers': 'De echte antwoorden', 'Next puzzle': 'Volgende puzzel',
   'Copy result': 'Kopieer uitslag', 'Copied': 'Gekopieerd', 'Could not copy': 'Kopiëren lukt niet', 'Source': 'Bron', 'you: #': 'jij: #',
   'This is my sum': 'Dit is mijn som', 'Your sum fits. Which real answer do you want to see?': 'Je som klopt. Welk echt antwoord wil je zien?', 'Final answer': 'Dit is mijn antwoord', 'That does not fit': 'Dat past niet',

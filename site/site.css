@@ -330,6 +330,8 @@ input[role=switch] {
 input[role=switch]::after { content:""; display:block; background:white; width:22px; height:22px; border-radius:50%; transition:transform .19s }
 input[role=switch]:checked { background:#fff }
 input[role=switch]:checked::after { transform:translateX(22px); background:var(--blue) }
+#content .tip { margin:18px 4px 0; font-size:16px; line-height:1.5; color:var(--light) }
+.tip kbd { display:inline-block; min-width:1.8em; padding:0 .4em; border-radius:7px; background:var(--tile-on); color:#fff; font:700 1em/1.7 var(--text); text-align:center }
 #saved { min-height:32px; padding-top:6px; color:var(--green); font-size:14px; text-align:right }
 .data-panel, .about { display:grid; gap:16px }
 .data-panel .page-actions, .about .page-actions { gap:24px }

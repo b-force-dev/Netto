@@ -5,6 +5,7 @@ import { read, record, write, settings, dailyStreak } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
 import { compare, beaten, online } from './others.js';
+import { calculator } from './calculator.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
@@ -171,7 +172,7 @@ export async function play(key, puzzle) {
   const active = saved || read(draftKey);
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   let at = [0, 1, 2].includes(active?.at) ? active.at : 0;
-  let phase, when, tiles = [], current, auto, offer = null;
+  let phase, when, tiles = [], current, auto;
   let scene, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
@@ -247,10 +248,10 @@ export async function play(key, puzzle) {
         save();
       });
       field.addEventListener('keydown', e => {
-        if (e.key !== 'Enter' || e.isComposing) return;
+        if (!['Enter', '='].includes(e.key) || e.isComposing) return;
         e.preventDefault();
-        // Enter vervangt nooit je eigen getal door dat van de rekenmachine.
-        if (!e.repeat && !offer && !$('#go').disabled) $('#go').click();
+        if (e.key === '=') makeFit(i);
+        else if (!e.repeat && !$('#go').disabled) $('#go').click();
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return facts(i);
@@ -261,14 +262,20 @@ export async function play(key, puzzle) {
       });
     });
   }
+  // De =-toets: dit vakje krijgt het getal waarmee de som klopt. Bestaat dat getal niet, dan verandert er niets.
+  function makeFit(i) {
+    const n = target(puzzle, values, i);
+    if (phase !== 'play' || !valid(n, max)) return;
+    values[i] = n;
+    number(i, n);
+    paint();
+    save();
+  }
   function paint() {
     if (phase !== 'play') return;
     look();
     const filled = values.every(Boolean), ok = filled && fits(puzzle, values);
     const rest = values.some((x, i) => i !== at && !x);
-    // De rekenmachine: met welk getal in dit vakje klopt de som?
-    const goal = ok || !options.calculator ? null : target(puzzle, values, at);
-    offer = valid(goal, max) ? goal : null;
     $('#sum').className = ok ? 'fit' : filled ? 'bad' : '';
     say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum does not fit'));
     if (!filled) {
@@ -276,10 +283,6 @@ export async function play(key, puzzle) {
       else go(tr('Type a number'), false);
     } else if (!ok) go(tr('Make the sum fit'), false);
     else go(tr('Final answer'));
-    if (offer) {
-      go('', true, 'soft');
-      $('#go').innerHTML = icon('calculator') + tr(filled ? 'Change to #' : 'Fill in #', fmt(offer));
-    }
   }
   function getStep(dir) {
     const i = at;
@@ -316,14 +319,6 @@ export async function play(key, puzzle) {
       finish();
     } else if (phase === 'play') {
       if (fits(puzzle, values)) return submit();
-      if (offer) {
-        values[at] = offer;
-        number(at, offer);
-        paint();
-        save();
-        when = performance.now() + 500; // een dubbele tik levert niet meteen in
-        return;
-      }
       const next = [1, 2, 3].map(k => (at + k) % 3).find(i => !values[i]);
       if (next != null) pick(next, true);
     }
@@ -461,6 +456,7 @@ export async function play(key, puzzle) {
   build();
   if (saved) reveal(saved, true);
   else {
+    if (options.calculator) calculator();
     pick(at, matchMedia('(hover:hover)').matches);
     track('start');
   }
