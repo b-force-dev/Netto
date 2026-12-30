@@ -2,35 +2,26 @@ import { $, setupPage, title, action, href, names, icon, esc, copy } from './ui.
 import { NL, t } from './taal.js';
 import { dateKey } from './rules.js';
 import { read, write, settings, configure, clearProgress, canSave } from './store.js';
-import { drawing } from './art.js';
 import { asset, classic } from './address.js';
 
 function how(page) {
-  // Voorbeeld uit data/netto_practice_puzzles.js, practice-01.
   const steps = [
-    [t('Schat drie antwoorden','Estimate three answers'),
-      t('Geef per vraag een heel getal. Tik op een vakje om terug te gaan. Je mag een vraag even overslaan.',
-        'Enter a whole number for each question. Tap a tile to go back. You can skip a question and return to it later.')],
-    [t('Maak de som kloppend','Make the sum fit'),
-      t('De drie antwoorden vormen samen een som. Pas je getallen aan met het toetsenbord of houd + of − ingedrukt.',
-        'The answers form an equation. Type to adjust your numbers, or hold + or −.')],
-    [t('Lever één keer in','Submit once'),
-      t('Nu zie je de echte antwoorden. Hoe dichter je bij elk antwoord zit, hoe hoger je score. Drie keer precies goed levert 100 punten op.',
-        'The real answers are revealed. The closer each estimate, the higher your score. Get all three exactly right for 100 points.')],
+    t('Schat voor elke vraag een heel getal.', 'Estimate a whole number for each question.'),
+    t('Pas je drie antwoorden aan tot de som klopt.', 'Adjust your three answers until the equation works.'),
+    t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
+      'Submit once. The closer each guess, the higher your score.'),
   ];
   page.innerHTML = title(names.how) +
-    `<div class="split instructions"><ol class="steps">${steps.map(([heading,text],i) =>
-      `<li><b>${i+1}</b><div><h2>${heading}</h2><p>${text}</p></div></li>`).join('')}</ol>
-      <section class="panel example">
-        <h2>${t('Probeer het eens','Try it out')}</h2>
-        <p>${t('Een jaar heeft 12 maanden. Een boter-kaas-en-eierenbord heeft 9 vakjes. Hoeveel kaarten zitten er in een standaard Uno-spel?',
-          'A year has 12 months. A tic-tac-toe board has 9 squares. How many cards are in a standard Uno deck?')}</p>
+    `<div class="split instructions">
+      <ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
+      <section class="example">
+        <h2>${t('Probeer het zelf','Try it yourself')}</h2>
         <div class="sample"><b>12</b> × <b>9</b> <span id="equals">≠</span> <b id="example-count">107</b></div>
-        <div class="sample-tools"><button aria-label="${t('Minder','Less')}">−</button>
-          <strong id="feedback" aria-live="polite">${t('Maak de som kloppend','Make the sum fit')}</strong>
-          <button aria-label="${t('Meer','More')}">+</button></div>
-        ${action(href('',{daily:dateKey()}),t('Naar de Daily','Go to the Daily'),'play')}
+        <div class="sample-tools"><button aria-label="${t('Eén minder','Subtract one')}">−</button>
+          <strong id="feedback" aria-live="polite"></strong>
+          <button aria-label="${t('Eén meer','Add one')}">+</button></div>
       </section>
+      ${action(href('',{daily:dateKey()}),t('Speel de Daily','Play the Daily'),'play')}
     </div>
     <div class="questions">
       <details><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary><p>
@@ -48,43 +39,43 @@ function how(page) {
     </div>`;
   let n = 107;
   const buttons = page.querySelectorAll('.sample-tools button');
-  buttons.forEach((b,i) => b.onclick = () => {
-    n = Math.min(999, Math.max(1, n + (i ? 1 : -1)));
+  function update() {
     $('#example-count').textContent = n;
     $('#equals').textContent = n === 108 ? '=' : '≠';
-    $('#feedback').textContent = n === 108 ? t('De som klopt!', 'It fits!') : t('Maak de som kloppend','Make the sum fit');
+    $('#feedback').textContent = n === 108 ? t('De som klopt!', 'Correct!') : t('Pas het laatste getal aan','Adjust the last number');
     $('.sample').classList.toggle('correct',n === 108);
     buttons[0].disabled = n === 1;
     buttons[1].disabled = n === 999;
-  });
+  }
+  update();
+  buttons.forEach((b,i) => b.onclick = () => { n += i ? 1 : -1; update(); });
 }
 
 function preferences(page) {
   const options = settings();
   const switches = [
-    ['motion','motion',t('Animaties','Animation'),t('Beweging en de uitgebreide onthulling','Motion and the full reveal')],
-    ['worlds','cube',t('3D-werelden','3D worlds'),t('Bewegende beelden bij de vragen','Moving pictures with the questions')],
+    ['motion',t('Animaties','Animations')],
+    ['worlds',t('3D-werelden','3D worlds')],
   ];
   page.innerHTML = title(names.settings) + `
-    <div class="split preferences"><section class="panel">
-      <div class="language"><h2>${icon('globe')}${t('Taal','Language')}</h2>
-        <div class="filters"><button lang="nl" data-lang="nl" aria-pressed="${NL}">Nederlands</button>
+    <div class="preferences">
+      <div class="language"><h2 id="language-title">${t('Taal','Language')}</h2>
+        <div class="filters" role="group" aria-labelledby="language-title"><button lang="nl" data-lang="nl" aria-pressed="${NL}">Nederlands</button>
           <button lang="en" data-lang="en" aria-pressed="${!NL}">English</button></div></div>
-      ${switches.map(([key,glyph,label,note]) => `<label class="setting">${icon(glyph)}
-        <span><b>${label}</b><small>${note}</small></span><input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
-    </section>
-    <section class="panel data-panel">
+      ${switches.map(([key,label]) => `<label class="setting">${label}
+        <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
+    </div>
+    <p role="status" id="saved"></p>
+    <section class="data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
-      <p>${t('Je scores, je reeks en je instellingen blijven in deze browser. Je hebt geen account nodig.',
-        'Your scores, streak and settings stay in this browser. You don’t need an account.')}</p>
-      ${action(href('stats'),names.stats,'stats','quiet')}
-      <button class="subtle danger" id="clear-data">${t('Lokale voortgang wissen','Clear local progress')}</button>
-      <p role="status" id="saved"></p>
-    </section></div>
+      <p>${t('Deze browser bewaart je scores, reeks en instellingen.', 'This browser stores your scores, streak and settings.')}</p>
+      <div class="page-actions">${action(href('stats'),names.stats,'arrow','quiet')}
+      <button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button></div>
+    </section>
     <dialog aria-labelledby="confirm-title"><form method="dialog">
       <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
-      <p>${t('Alle scores, open spellen en je reeks gaan verloren. Je instellingen blijven bewaard.',
-        'This will remove all scores, games in progress and your streak. Your settings will be kept.')}</p>
+      <p>${t('Je wist je scores, reeks, open spellen en kladblok in deze browser. Je instellingen blijven bewaard.',
+        'This deletes your scores, streak, unfinished games and draft in this browser. Your settings will be kept.')}</p>
       <div class="page-actions"><button class="action quiet" value="cancel" autofocus>${t('Annuleren','Cancel')}</button>
       <button class="action remove" value="delete">${t('Wissen','Delete')}</button></div>
     </form></dialog>`;
@@ -106,50 +97,40 @@ function preferences(page) {
 
 function about(page) {
   page.innerHTML = title(names.about) + `
-    <div class="split">
-      <section class="panel about">
-        ${drawing('planet')}
-        <h2>${t('Een spel over schatten', 'A game of estimates')}</h2>
-        <p>${t('Wat hebben bliksemflitsen, puppy’s en Concordes met elkaar te maken? Hun aantallen vormen samen één som. Bij Netto zoek je uit welke getallen daarbij passen.',
-          'What do lightning flashes, puppies and Concordes have in common? Their numbers make an equation. In Netto you work out which numbers fit.')}</p>
-        ${action(href('how'), names.how)}
-      </section>
-      <section class="panel about">
-        <h2>${t('Goed om te weten', 'Good to know')}</h2>
-        <p>${t('Elke dag om middernacht staat er een nieuwe Daily klaar. Je hebt geen account nodig: je scores en je reeks blijven in je eigen browser.',
-          'A new Daily is ready every day at midnight. You don’t need an account: your scores and streak stay in your own browser.')}</p>
-        <p>${t('Bij elk antwoord staat de bron. Netto wordt gemaakt door B-Force.',
-          'Every answer comes with its source. Netto is made by B-Force.')}</p>
+    <section class="about">
+      <p>${t('Hoeveel maanden telt een jaar? Hoeveel vakjes heeft een boter-kaas-en-eierenbord? In Netto vormen drie antwoorden op zulke vragen samen één som.',
+        'How many months are in a year? How many squares are on a tic-tac-toe board? In Netto, three answers like these form one equation.')}</p>
+      <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord. Je scores en reeks blijven in deze browser.',
+        'A new Daily arrives at midnight. After you play, you can check the source for each answer. Your scores and streak stay in this browser.')}</p>
+      <div class="page-actions">${action(href('how'), names.how)}
+        <a class="subtle" href="${classic()}">Netto Classic ${icon('arrow')}</a></div>
+      <details><summary>${t('Makers en licenties','Credits and licenses')}</summary>
+        <p>${t('Netto is gemaakt door B-Force.', 'Netto is made by B-Force.')}</p>
         <p>${t('Gemaakt met','Made with')} <a href="${asset('vendor/three.LICENSE.txt')}">Three.js</a>, <a href="${asset('vendor/archivo-black.OFL.txt')}">Archivo Black</a> ${t('en','and')} <a href="${asset('vendor/space-grotesk.OFL.txt')}">Space Grotesk</a>. ${t('De foto van de Mona Lisa is rechtenvrij (C2RMF, Wikimedia Commons).','The photo of the Mona Lisa is in the public domain (C2RMF, Wikimedia Commons).')}</p>
-        <p>${t('Op zoek naar je account, de ranglijst of live rondes?','Looking for your account, the leaderboard or Live Rounds?')} <a href="${classic()}">${t('Open Netto Classic','Open Netto Classic')}</a></p>
-      </section>
-    </div>`;
+      </details>
+    </section>`;
 }
 
 function submit(page) {
   const draft = read('question', {});
   page.innerHTML = title(names.submit) +
-    `<div class="split"><form id="idea" class="panel form">
-      <label>${t('Vraag','Question')}<textarea required name="question" rows="3" maxlength="300">${esc(draft.question)}</textarea></label>
-      <label>${t('Antwoord','Answer')}<input type="text" name="answer" pattern="[1-9][0-9]{0,8}" required inputmode="numeric" maxlength="9" value="${esc(draft.answer)}"></label>
-      <label>${t('Bron','Source')}<input type="url" name="source" placeholder="https://" pattern="https?://.+" required maxlength="600" value="${esc(draft.source)}"></label>
+    `<form id="idea" class="form">
+      <p>${t('Noem de eenheid in je vraag. Kies een positief geheel getal als antwoord.', 'Include the unit in your question. The answer must be a positive whole number.')}</p>
+      <label>${t('Vraag','Question')}<textarea required name="question" rows="2" maxlength="300">${esc(draft.question)}</textarea></label>
+      <div class="idea-fields"><label>${t('Antwoord','Answer')}<input type="text" name="answer" pattern="[1-9][0-9]{0,8}" required inputmode="numeric" maxlength="9" value="${esc(draft.answer)}"></label>
+      <label>${t('Bron','Source')}<input type="url" name="source" placeholder="https://" pattern="https?://.+" required maxlength="600" value="${esc(draft.source)}"></label></div>
       <div class="page-actions">
         <button class="action primary">${t('Kopieer vraag','Copy question')}${icon('copy')}</button>
         <button class="subtle" type="button" id="clear-idea">${t('Leegmaken','Clear')}</button>
       </div>
       <small role="status" id="draft-status"></small>
-    </form>
-    <section class="panel about">
-      ${drawing('book')}<h2>${t('Jouw idee','Your idea')}</h2>
-      <p>${t('Bedenk een vraag met één positief, heel getal als antwoord. Noem de eenheid en voeg een betrouwbare bron toe.',
-        'Write a question with one positive whole number as the answer. Include the unit and a reliable source.')}</p>
-      <p>${t('Dit is een lokaal kladblok. Je concept blijft in deze browser. Er wordt niets verstuurd.',
-        'This is a local draft. It stays in this browser. Nothing is sent.')}</p>
-    </section></div>`;
+    </form>`;
+  const local = t('Je concept blijft in deze browser. Er wordt niets verstuurd.', 'Your draft stays in this browser. Nothing is sent.');
+  $('#draft-status').textContent = local;
   const form = $('#idea');
   form.oninput = () => {
     write('question', Object.fromEntries(new FormData(form)));
-    $('#draft-status').textContent = canSave() ? t('Concept opgeslagen','Draft saved') : '';
+    $('#draft-status').textContent = canSave() ? t('Concept opgeslagen in deze browser.','Draft saved in this browser.') : local;
   };
   form.onsubmit = e => {
     e.preventDefault();
@@ -158,7 +139,7 @@ function submit(page) {
   $('#clear-idea').onclick = () => {
     for (const field of form.querySelectorAll('input,textarea')) field.value = '';
     write('question', null);
-    $('#draft-status').textContent = '';
+    $('#draft-status').textContent = local;
     form.elements.question.focus();
   };
 }

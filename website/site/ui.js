@@ -92,11 +92,11 @@ function menuContent(page) {
     </div>
     <nav aria-label="${t('Hoofdmenu','Main menu')}">
       ${entry('', 'home', 'Home')}
-      ${entry('daily', 'play', t('Daily van vandaag', 'Today’s Daily'))}
+      ${entry('daily', 'play', t('De Daily', 'The Daily'))}
       ${entry('calendar', 'calendar')}${entry('stats', 'stats')}
       <h2>${t('Spelen', 'Play')}</h2>
-      ${entry('library', 'cube')}${entry('connection', 'link')}${entry('chain', 'swap')}
-      ${entry('race','clock')}
+      ${entry('library', 'cube')}${entry('connection', 'link')}${entry('race','clock')}
+      ${entry('chain', 'swap')}
       <h2>${t('Meer', 'More')}</h2>
       ${entry('how','how')}${entry('settings','settings')}${entry('about','info')}
     </nav>`;

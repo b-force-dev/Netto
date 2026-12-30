@@ -373,37 +373,38 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 }
 
 /* Uitleg, voorkeuren en lokaal kladblok */
-.steps { display:grid; gap:25px; padding:8px 18px 0 0; list-style:none }
-.steps li { display:flex; gap:16px }
-.steps li>b {
-  flex:none; width:45px; height:45px; display:grid; place-items:center; background:#fff;
-  color:var(--blue); border-radius:13px; font:400 21px/1 var(--head);
-}
-.steps h2 { font-size:21px; margin:4px 0 8px }
-.steps p, .panel p, .portal dialog p, .questions p { color:var(--light); line-height:1.55; text-wrap:pretty }
-.example { display:grid; gap:16px }
-.sample { display:flex; align-items:center; gap:10px; font-size:23px; color:#fba89d; font-weight:700 }
-.sample b {
-  display:block; padding:15px 3px; flex:1; background:#fff; color:var(--blue); border-radius:15px;
-  font:400 32px/1.1 var(--head); text-align:center;
-}
-.sample.correct { color:var(--green) }
-.sample.correct b:last-child { background:var(--green) }
-.sample-tools { display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:center }
-.sample-tools button { font-size:25px; font-weight:700; color:#fff; background:#ffffff21; border-radius:12px; height:45px; min-width:60px }
-.questions { margin:28px 0 }
-.questions details { border-top:1px solid var(--line) }
-.questions summary { padding:18px 4px; cursor:pointer; font-size:18px; font-weight:700 }
+:is([data-page=settings],[data-page=submit],[data-page=about]) #content { max-width:680px; margin:clamp(16px,6vh,72px) auto 0 }
+[data-page=how] #content { max-width:980px; margin:clamp(12px,4vh,50px) auto 0 }
+.instructions { grid-template-columns:1fr 1fr; gap:26px 6%; align-items:center }
+.steps { padding:0; list-style:none; display:grid; gap:20px; counter-reset:step }
+.steps li { display:flex; align-items:baseline; gap:17px; font-size:clamp(18px,1.5vw,21px); line-height:1.4; text-wrap:pretty }
+.steps li::before { counter-increment:step; content:counter(step); font:400 1em var(--head); color:var(--light) }
+.instructions .action { justify-self:start }
+.example { grid-area:1/2/3; background:var(--tile); border-radius:24px; padding:32px; text-align:center }
+.example h2 { font-size:19px }
+.sample { display:flex; align-items:center; justify-content:center; gap:.3em; font:400 clamp(36px,3.8vw,56px)/1.1 var(--head); margin:28px 0 }
+.sample b { font-weight:400 }
+.sample #example-count { background:var(--field); border-radius:14px; padding:.17em .2em; min-width:2.55em }
+.sample.correct #example-count { background:var(--green); color:var(--blue) }
+.sample-tools { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:15px }
+.sample-tools button { font-size:26px; font-weight:700; color:#fff; background:var(--tile); border-radius:50%; height:48px; min-width:48px }
+.sample-tools button:hover { background:var(--tile-on) }
+.questions { margin-top:42px }
+.questions details, .about details { border-top:1px solid var(--line) }
+.questions summary, .about summary { display:flex; align-items:center; justify-content:space-between; padding:15px 0; cursor:pointer; font-size:17px; font-weight:700 }
+:is(.questions,.about) summary::-webkit-details-marker { display:none }
+:is(.questions,.about) summary::after { content:"+"; font-size:22px; color:var(--light) }
+:is(.questions,.about) details[open] summary::after { content:"−" }
 .questions p { max-width:76ch; margin:0 0 17px }
-.preferences .panel:first-child { padding-block:5px }
-.language, .setting { display:flex; align-items:center; gap:14px; padding:21px 0; justify-content:space-between }
+.preferences { background:var(--tile); padding:0 24px; border-radius:22px }
+.language, .setting { display:flex; align-items:center; gap:10px; padding:17px 0; justify-content:space-between; font:700 19px/1.3 var(--text) }
 .language { flex-wrap:wrap }
-.language h2 { font:700 19px/1.3 var(--text); display:flex; align-items:center; gap:14px }
-.language h2 .icon, .setting .icon { width:24px; height:24px }
+.language h2 { font:inherit }
+.language .filters { border-radius:32px; background:var(--field); padding:3px; gap:0 }
+.language .filters button { border-radius:32px }
+.language button[aria-pressed=false] { background:transparent }
 .setting { cursor:pointer; border-top:1px solid var(--line) }
-.setting span { flex:1 }
-.setting b { display:block; font-size:18px }
-.setting small { display:block; margin-top:4px; line-height:1.4 }
+.panel p, .portal dialog p, .questions p, .about p, .data-panel p, #idea p { color:var(--light); line-height:1.55; text-wrap:pretty }
 input[role=switch] {
   flex:none; cursor:pointer; appearance:none; width:52px; height:30px; border-radius:25px; margin:0;
   background:var(--tile-on); padding:4px; transition:background .15s;
@@ -411,10 +412,19 @@ input[role=switch] {
 input[role=switch]::after { content:""; display:block; background:white; width:22px; height:22px; border-radius:50%; transition:transform .19s }
 input[role=switch]:checked { background:#fff }
 input[role=switch]:checked::after { transform:translateX(22px); background:var(--blue) }
-.data-panel, .about { display:flex; flex-direction:column; align-items:flex-start; gap:18px }
-.portal .danger { color:#ffb6ac; font-size:15px }
-#saved { color:var(--green); font-size:14px }
-#saved:empty, #draft-status:empty { display:none }
+#saved { min-height:32px; padding-top:6px; color:var(--green); font-size:14px; text-align:right }
+.data-panel, .about { display:grid; gap:16px }
+.data-panel .page-actions, .about .page-actions { gap:24px }
+:is(.data-panel,.about) .action { border-radius:40px; margin:0 }
+.portal .danger { font-size:15px }
+.about>p:first-child { font-size:clamp(20px,2vw,26px); line-height:1.35; color:white }
+.about>p { font-size:18px }
+.about details { margin-top:15px }
+.about details p { margin-bottom:10px }
+.idea-fields { display:grid; grid-template-columns:1fr 2fr; gap:16px }
+#idea, #idea label, .idea-fields { min-width:0 }
+#idea textarea { min-height:105px }
+#idea .primary { border-radius:40px; margin:0 }
 .portal dialog {
   width:min(415px,93%); color:#fff; background:var(--field); border-radius:24px;
   border:0; padding:25px; box-shadow:0 16px 70px #0004;
@@ -422,7 +432,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .portal dialog::backdrop { background:#04204ab8 }
 .portal dialog p { margin:15px 0 24px }
 .portal .action.remove { background:#c02e42 }
-.about .drawing { width:90px; filter:drop-shadow(0 5px #0a0c4e60) }
+.portal dialog .page-actions { justify-content:flex-end }
 .portal .about p a { color:#fff; text-decoration:underline }
 .form { display:grid; gap:17px }
 .form label { display:grid; gap:7px; font-weight:700 }
@@ -433,40 +443,57 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .form input::placeholder, .form textarea::placeholder { color:#a9c5ec }
 .form .page-actions { gap:16px }
 @media(min-width:861px) and (max-height:650px) {
-  .steps { gap:17px }
-  .steps li { gap:13px }
-  .steps p { font-size:15px }
-  .steps h2 { margin:2px 0 5px }
-  .example { gap:13px; padding:21px }
-  .setting, .language { padding:14px 0 }
-  .preferences .panel:first-child { padding-block:3px }
+  :is([data-page=settings],[data-page=submit],[data-page=about],[data-page=how]) #content { margin-top:0; padding-bottom:12px }
+  .steps { gap:12px }
+  .instructions { row-gap:18px }
+  .example { padding:21px }
+  .sample { margin:16px 0 }
+  .questions { margin-top:18px }
+  .questions summary, .about summary { padding:9px 0 }
+  .setting, .language { padding:12px 0 }
+  #idea { gap:12px }
+  #idea textarea { min-height:76px }
   [data-page=stats] #content { padding-bottom:10px }
   [data-page=stats] .numbers>div { padding-block:10px }
   [data-page=stats] .stats-foot { margin-top:3px }
   [data-page=stats] .stats-tabs { margin-bottom:13px }
   [data-page=stats] .stats-body { margin-top:15px }
 }
+@media(max-width:850px) {
+  [data-page=how] #content { max-width:590px }
+  .instructions { grid-template-columns:1fr; gap:18px }
+  .example { grid-area:auto; padding:18px }
+  .sample { margin:15px 0; font-size:clamp(29px,9vw,44px) }
+  .steps { gap:12px }
+  .steps li { gap:12px; font-size:17px }
+  .instructions .action { justify-self:stretch }
+  .questions { margin-top:24px }
+}
 @media(max-width:680px) {
-  .steps { padding:0; gap:17px }
-  .steps li { gap:11px }
-  .steps li>b { height:34px; width:34px; font-size:18px; border-radius:11px }
-  .steps h2 { font-size:18px; margin:3px 0 5px }
-  .steps p, .example p, .questions p, .panel p { font-size:15px }
-  .sample { gap:6px; font-size:20px }
-  .sample b { font-size:25px; padding-block:12px; border-radius:11px }
+  :is([data-page=settings],[data-page=submit],[data-page=about],[data-page=how]) #content { margin-top:12px; padding-bottom:20px }
+  .questions p, .panel p { font-size:15px }
+  .questions summary, .about summary { font-size:16px; padding-block:12px }
   .sample-tools { font-size:14px }
-  .sample-tools button { min-width:48px }
-  .example { gap:13px; padding-bottom:20px }
-  .questions summary { font-size:16px; padding-block:16px }
-  .setting, .language { padding-block:15px; gap:11px }
-  .setting b, .language h2 { font-size:16px }
-  .setting small { font-size:13px }
-  .language h2 .icon, .setting .icon { width:21px; height:21px }
-  .data-panel, .about { gap:15px }
-  .about .drawing { width:68px }
+  .sample-tools button { min-width:44px; height:44px }
+  .preferences { padding-inline:16px }
+  .setting, .language { font-size:16px; padding-block:14px }
+  .data-panel .page-actions, .about .page-actions { gap:15px }
+  .about>p { font-size:16px }
+  .idea-fields { grid-template-columns:1fr; gap:15px }
+  #idea { gap:15px }
+  #idea textarea { min-height:80px }
   .form { padding-bottom:20px }
   .portal dialog { padding:19px }
   .portal dialog .action { font-size:16px; padding:10px 15px }
+}
+
+@media(max-width:365px) {
+  #idea, #idea .page-actions, .idea-fields { gap:9px }
+  #idea .primary { padding-inline:12px; font-size:15px; min-height:44px }
+  #idea .subtle { font-size:14px }
+  #idea p { font-size:15px; line-height:1.35 }
+  #idea textarea { min-height:66px }
+  #idea :is(input,textarea) { padding:9px 12px }
 }
 
 /* Wedstrijden en demokamers */
