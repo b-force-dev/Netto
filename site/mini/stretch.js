@@ -1,4 +1,5 @@
-export default [0,1,2].map(() => (root,kit) => {
-    kit.ball(root,'#cdd8e8',0,0,0,1);
-    return { width:6, height:6 };
-});
+import { crates } from './crates.js';
+import { maineCoon } from './mainecoon.js';
+import { bamboo } from './bamboo.js';
+
+export default [crates,maineCoon,bamboo];
