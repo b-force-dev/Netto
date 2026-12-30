@@ -144,7 +144,9 @@ export function sunflower(root,kit) {
       earth.scale.set(Math.max(6,r*.7),Math.min(1,n/40),Math.max(6,r*.7)); earth.visible=Boolean(now);
       const own=[-r*1.05,r*1.05,now?-10:0,n+r*.42,-r*.3,r*.6];
       if (!now) { frame([[-r*1.0,r*1.0,8,n+r*.4,-5,r*.6]]); return; }
-      frame([own,[-1130,250,-10,900,-500,150]],[[-150,Math.max(60,r*1.2),-12,Math.max(196,n+r*.5),0,60],1-smooth(150,480,n),30]);
+      // Het beeld groeit van de tuinier naar het hele huis.
+      const far=smooth(110,480,n)**1.6, near=[-150,Math.max(60,r*1.2),-12,Math.max(196,n+r*.5),0,60];
+      frame([own,[-1130,250,-10,900,-500,150].map((v,i)=>near[i]+(v-near[i])*far)]);
     },
   };
 }
