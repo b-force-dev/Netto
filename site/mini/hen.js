@@ -7,7 +7,7 @@ const rgb = c => new THREE.Color(c).toArray();
 const blend = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 
 /* Eén veer van de voet (0,0,0) naar de punt (0,0,-long). edge = kleur van de rand, shaft = streep in het midden. */
-function plume(wide, long, color, { edge, shaft, point=.5, bend=0, dome=.2, rows=6, cols=4 }={}) {
+export function plume(wide, long, color, { edge, shaft, point=.5, bend=0, dome=.2, rows=6, cols=4 }={}) {
   const pos=[], clr=[], idx=[], base=rgb(color), rim=edge&&rgb(edge), mid=shaft&&rgb(shaft);
   for (let i=0; i<=rows; i++) for (let j=0; j<=cols; j++) {
     const s=Math.sin(i/rows*Math.PI/2), u=j/cols*2-1, tip=Math.sqrt(Math.max(0,1-((s-.52)/.48)**2)), w=wide/2*(s<.52?.55+.45*Math.sin(s/.52*Math.PI/2):tip**(1.5-point)), a=Math.abs(u);
@@ -28,7 +28,7 @@ function plume(wide, long, color, { edge, shaft, point=.5, bend=0, dome=.2, rows
 }
 const X=V(), Y=V(), Z=V(), M=new THREE.Matrix4();
 // Zet een veer op plek p, met n naar buiten en de punt richting flow.
-function lay(g, p, n, flow, lift=.12, size=1) {
+export function lay(g, p, n, flow, lift=.12, size=1) {
   Y.copy(n).normalize();
   Z.copy(flow).addScaledVector(Y,-flow.dot(Y)).normalize().addScaledVector(Y,lift).normalize().negate();
   X.crossVectors(Y,Z).normalize(); Y.crossVectors(Z,X);
