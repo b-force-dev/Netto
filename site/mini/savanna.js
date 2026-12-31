@@ -68,9 +68,9 @@ export function savanna(root,kit,item) {
   const food=group(land,-2.047,.042,1.355);
   const shadow=blot(food,1.51,.946,'#652810',.77);
   const sprigs=batch(food,forage(),paint(),150);
-  let fill=.4,goal=fill;
+  let fill=.2,goal=fill;
   return {width:8.22,height:6.8,dir:[0,1.54,10],halo:'#ffae46',
-    set(n){goal=n?n/(n+171):.4;},
+    set(n){goal=n?n/(n+171):.2;},
     update(t,dt) {
       fill+=(goal-fill)*glide(dt);
       elephant.pose(0,0,.087+.074*Math.sin(t*.85)+fill*.491,t);

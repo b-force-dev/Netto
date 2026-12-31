@@ -139,9 +139,9 @@ export default function kingcobra(root,kit,item) {
     sign(neck,'#ae7035','+',-.376,2.035,.78,.18,.019).rotation.x=.255;
     sign(neck,'#ae7035','=',-.211,2.34,.866,.184,.019).rotation.x=.255;
   }
-  let goal=.48,f=.48;
+  let goal=.25,f=.25;
   return {width:6.5,height:6.32,dir:[1.46,2.77,10],halo:'#ffe9a7',
-    set(n){goal=n?n/(n+540):.53;},
+    set(n){goal=n?n/(n+540):.25;},
     update(t,dt) {
       f+=(goal-f)*glide(dt);
       coil(f);

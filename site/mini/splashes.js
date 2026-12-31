@@ -3,7 +3,7 @@ import { rnd } from '../worlds.js';
 import { noise, join, wire } from '../clay.js';
 import { blot, blotMaterial } from '../studio.js';
 import { ground, mood } from './growth.js';
-import { glide } from './flow.js';
+import { glide, tamed } from './flow.js';
 import { tau } from './kit.js';
 import { light, mix, paint, surface } from './contour.js';
 import { flyingFish } from './flyingfish.js';
@@ -53,21 +53,23 @@ function ketchup(root,kit) {
   }
   const ripe=batch(table,fruit,paint({roughness:.32}),positions.length);
   const shade=batch(table,new THREE.PlaneGeometry(1.47,1.47).rotateX(-Math.PI/2),blotMaterial('#171437',.74),24);
-  shade.update(24,(o,i)=>{
-    const [x,,z]=positions[i];
-    o.position.set(x,.01,z);
-  });
   const floor=blot(table,3.94,3.54,'#132137',.64,.003);
   blot(table,1.47,1.45,'#131131',.87,.006);
-  let target=6,total=6;
+  // Eén tomaat weegt ongeveer 100 gram. De laatste is kleiner als er minder nodig is.
+  let target=.5,total=.5;
   return {width:6.84,height:6,dir:[.87,2.65,10],halo:'#ffc45c',
-    set(n){ target=n ? Math.max(1,Math.round(45*n/(n+500))):6; },
+    set(n){ target=n ? tamed(n/100,12,45):.5; },
     update(t,dt) {
       total+=(target-total)*glide(dt);
       floor.scale.x=2.2+Math.min(1,total/20)*2.6;
-      shade.mesh.count=Math.min(24,Math.round(total));
+      const part=i=>Math.cbrt(Math.min(1,Math.max(0,total-i)));
+      shade.update(Math.min(24,Math.ceil(total)),(o,i)=>{
+        const [x,,z]=positions[i];
+        o.position.set(x,.01,z);
+        o.scale.setScalar(part(i));
+      });
       ripe.update(Math.ceil(total),(o,i)=>{
-        const [x,y,z]=positions[i],size=Math.min(1,total-i);
+        const [x,y,z]=positions[i],size=part(i);
         o.position.set(x,y-(i<24?.378:.15)*(1-size),z);
         o.rotation.set(.5*(rnd(i)-.5),i*2.7,.74*(rnd(i+23)-.5));
         o.scale.setScalar(size);

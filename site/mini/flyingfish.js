@@ -60,6 +60,9 @@ export function flyingFish(root,kit,item) {
   },(u,v,x,y,z)=>mix('#064a81','#25c9ca',clamp(.24+1.5*y+.4*noise(x,1,z*2)))),paint({roughness:.26}));
   const shadow=blot(ocean,2.4,.85,'#073457',.52,.16);
   const drops=batch(ocean,new THREE.SphereGeometry(1,6,5),kit.flat('#c3faff'),240);
+  // Kringen op het water wijzen terug naar de plek waar de vis eruit sprong.
+  const rings=batch(ocean,new THREE.TorusGeometry(1,.13,6,30).rotateX(Math.PI/2),kit.flat('#e6fffb'),60);
+  const path=s=>[1.05+.5*s**.72+.85*Math.sin(s*.75)*Math.min(1,s*.3),1.5-1.12*s];
   const gleam=batch(ocean,new THREE.SphereGeometry(1,6,4),kit.flat('#fff5cc'),195);
   gleam.update(195,(o,i)=>{
     const z=4-rnd(i+120)*16,x=(rnd(i)-.5)*(i%4?2:13)-2.84;
@@ -68,21 +71,28 @@ export function flyingFish(root,kit,item) {
   });
   ball(root,kit.flat('#fff4be'),-4.23,3.32,-8,1.14);
   light(root,'#ffe79d',-4.23,3.32,-6.7,8,.73);
-  let length=.51,goal=length;
-  return {width:7.32,height:6,dir:[0,1.88,10],halo:'#52e7fb',
-    set(n){goal=n?n/(n+36):.51;},
+  let length=2.2,goal=length;
+  return {width:7.32,height:6,dir:[0,3.7,10],halo:'#52e7fb',
+    set(n){goal=n?15*n/(n+62):2.2;},
     update(t,dt){
       length+=(goal-length)*glide(dt);
-      fish.position.set(.23-1.13*length,-.24+1.5*length+.065*Math.sin(t*1.9),.24);
-      fish.rotation.set(-.096+.043*Math.sin(t*1.41),.50,-.08-.14*length,'ZYX');
+      fish.position.set(-.62,.62+.065*Math.sin(t*1.9),.24);
+      fish.rotation.set(-.096+.043*Math.sin(t*1.41),.50,-.15,'ZYX');
       shadow.position.x=fish.position.x;
       sea.position.x=.086*Math.sin(t);
       drops.update(240,(o,i)=>{
-        const u=(rnd(i+91)+t*.51)%1,k=rnd(i+4),z=(rnd(i+32)-.5)*(.4+1.3*u);
-        const x=1.79+length*.73+.87*u-(1-u)*k*.85;
-        o.position.set(x,.04+wavy(x,z)+4*u*(1-u)*(.10+(.47+length*.52)*k**4),z);
-        const r=(.015+.05*rnd(i+16))*(1-u*.75);
+        const u=(rnd(i+91)+t*.51)%1,k=rnd(i+4);let z;
+        const [px,pz]=path(length),a=i*2.4,r0=(.12+.62*u)*(1.2-k);
+        const x=px+r0*Math.cos(a);z=pz+r0*Math.sin(a);
+        o.position.set(x,.04+wavy(x,z)+4*u*(1-u)*(.2+1.35*k**2),z);
+        const r=(.024+.06*rnd(i+16))*(1-u*.6);
         o.scale.set(r*1.3,r*1.6,r);
+      });
+      const count=Math.ceil(length/.42)+1;
+      rings.update(count,(o,i)=>{
+        const end=i===count-1,[x,z]=path(end?length:i*.42),r=end?.62+.05*Math.sin(t*3):.17+.05*i**.6;
+        o.position.set(x,wavy(x,z)+.05,z);
+        o.scale.set(r*1.5,r*.5,r);
       });
     }};
 }

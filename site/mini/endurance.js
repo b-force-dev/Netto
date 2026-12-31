@@ -4,6 +4,7 @@ import { noise } from '../clay.js';
 import { blot } from '../studio.js';
 import { mood } from './growth.js';
 import { glide } from './flow.js';
+import { board } from './dayboard.js';
 import { hull, paint, mix, light, surface } from './contour.js';
 
 const red='#ca3529',ivory='#fff3d4',rubber='#262331',glass='#244659',metal='#a4b4c1';
@@ -66,13 +67,18 @@ function tanker(root,kit) {
   disc(g,metal,.516,1.078,0,.143,.091);
   rod(g,metal,[.516,1.097,0],[.516,1.291,0],.049);
   solid(g);
+  const days=board(),sign=group(g,.52,.86,.47);
+  box(sign,'#8d3a20',0,0,-.03,1.76,1.12,.05);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(1.66,1.035),new THREE.MeshBasicMaterial({map:days.map,toneMapped:false}));
+  sign.add(face);
+  return days;
 }
 
 // Vliegtuig en tankwagen blijven naast elkaar. Alleen de weg en het licht lopen door.
 export function endurance(root,kit) {
   const {group,mesh,box,ball,curve,batch}=kit;
   const propeller=cessna(root,kit);
-  tanker(root,kit);
+  const days=tanker(root,kit);
   curve(root,rubber,[[.832,-.854,.86],[1.065,-.512,.85],[1.1,.014,.693],[.84,.36,.594],[.187,.578,.236]],.031);
   const road=group(root,0,-2.14,.86);
   box(road,'#52434a',0,-.076,0,25,.15,2.54);
@@ -90,7 +96,7 @@ export function endurance(root,kit) {
   const [sky,key,rim]=root.parent.children.filter(o=>o.isLight);
   let speed=.39,goal=speed,phase=0,offset=0;
   return {width:8,height:6.42,dir:[-4.26,2.11,10],halo:'#ffaf87',
-    set(n){goal=n?n/(n+51):.39;},
+    set(n){days.show(n);goal=n?n/(n+51):.39;},
     update(t,dt) {
       speed+=(goal-speed)*glide(dt);
       phase=t?phase+dt*(.148+speed*1.34):0;

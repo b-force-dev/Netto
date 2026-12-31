@@ -51,9 +51,9 @@ function geyser(root,kit) {
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mist,transparent:true,opacity:.22,depthWrite:false,color:'#f2f1ff'}));
     shore.add(s);return s;
   });
-  let height=3.78,goal=height;
+  let height=1.75,goal=height;
   return {width:7.7,height:7.7,dir:[0,2.1,10],halo:'#ff989c',
-    set(n){goal=n ? .25+5.25*n/(n+71):3.78;},
+    set(n){goal=n ? .25+5.25*n/(n+71):1.75;},
     update(t,dt) {
       height+=(goal-height)*glide(dt);
       jet.scale.y=height;
