@@ -57,7 +57,7 @@ export function hopper(root) {
   mood(root,{ sky:1.3,skyColor:'#cfe2fb',groundColor:'#71874e',key:3.7,keyColor:'#ffe9c2',rim:.7,rimColor:'#cfe6ff' });
   const [,sun]=scene.children.filter(o=>o.isLight), S=sun.shadow.camera; sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.normalBias=.05; sun.shadow.radius=3; Object.assign(S,{ left:-46,right:46,top:46,bottom:-46,near:10,far:260 }); S.updateProjectionMatrix(); scene.add(sun.target); sun.target.position.set(0,TOP,12); sun.position.copy(sun.target.position).addScaledVector(SUN,120);
   O.sea(root,u);
-  const grass=O.clear(new THREE.MeshLambertMaterial({ vertexColors:true }),u,{ colour:`{ float d=length(vWorld-cameraPosition), a=texture2D(tex,vRest.xz/3.1).b, b=texture2D(tex,vRest.xz/11.).r; float up=smoothstep(10.,13.5,vRest.y); diffuseColor.rgb*=mix(1.,.80+.26*a+.18*b,clamp(1.5-d/260.,.0,1.)*up); diffuseColor.rgb*=1.+.07*smoothstep(-.3,.3,sin(vRest.x*1.15))*step(abs(vRest.x),8.4)*up; diffuseColor.rgb*=mix(.62,1.06,smoothstep(.38,.55,texture2D(tex,vWorld.xz/210.+vec2(time*.0035,.12)).r)); }` }), skin=O.clear(matte(),u);
+  const grass=O.clear(new THREE.MeshLambertMaterial({ vertexColors:true }),u,{ colour:`{ float d=length(vWorld-cameraPosition), a=texture2D(tex,vRest.xz/3.1).b, b=texture2D(tex,vRest.xz/11.).r; float up=smoothstep(10.,13.5,vRest.y); diffuseColor.rgb*=mix(1.,.80+.26*a+.18*b,clamp(1.5-d/260.,.0,1.)*up); diffuseColor.rgb*=mix(.52+.55*texture2D(tex,vec2(vRest.x*.9+vRest.z*.4,vRest.y*2.6)/17.).r+.45*texture2D(tex,vec2((vRest.x+vRest.z)*1.6,vRest.y)/6.).b,1.,up); diffuseColor.rgb*=1.+.07*smoothstep(-.3,.3,sin(vRest.x*1.15))*step(abs(vRest.x),8.4)*up; diffuseColor.rgb*=mix(.62,1.06,smoothstep(.38,.55,texture2D(tex,vWorld.xz/210.+vec2(time*.0035,.12)).r)); }` }), skin=O.clear(matte(),u);
   const put=(parent,g,m=skin,shadow=true)=>{ const q=new THREE.Mesh(g,m); q.castShadow=shadow; q.receiveShadow=true; q.frustumCulled=false; parent.add(q); return q; };
   put(root,O.island(1,NEAR[0],NEAR[1],NEARZ),grass,false); put(root,O.nearThings(NEARZ)); O.meadow(root,u,NEARZ);
   const over=new THREE.Group(); root.add(over); put(over,O.island(-1,FAR[0],FAR[1],FARZ),grass,false); put(over,O.farThings(FARZ),skin,false); const keel=put(over,O.keel(FAR[0],FAR[1],FARZ),new THREE.MeshLambertMaterial({ vertexColors:true,flatShading:true }),false); keel.visible=false;
@@ -82,15 +82,15 @@ export function hopper(root) {
     #include <colorspace_fragment>
   }` })); bank.position.set(0,66,-430); bank.renderOrder=6; bank.frustumCulled=false; root.add(bank);
 
-  const s={ l:0,on:0,fog:1,pos:0 }; let n=0, first=true, p=0, way=1, wait=0, fresh=false, gap=0, high=0;
+  const s={ l:0,on:0,fog:1,pos:0 }; let n=0, first=true, p=0, way=1, wait=0, fresh=false, gap=0, slim=0;
   const at=V(), ahead=V(), q=V(), eye=V(0,40,80), A=V(), B=V(), M=V();
   /* De vlucht duurt echt zo lang als de gok, tot een minuut. Daarboven gaat hij sneller, anders zie je hem nooit aankomen. */
   const time=()=>n<=60?Math.max(1,n):60-34*(1-Math.exp(-Math.log10(n/60)));
   const path=(k,out)=>{ // van strook naar strook, met een boog; hoog en ver bij een lange vlucht
     A.set(0,TOP,EDGE+9); B.set(0,TOP,EDGE-9).applyMatrix4(over.matrixWorld); const far=A.distanceTo(B), top=mix(Math.min(170,2.4+far*.085),far*.03,u.space.value); M.lerpVectors(A,B,k); const e=smooth(0,1,Math.min(1,k/.42))*smooth(0,1,Math.min(1,(1-k)/.42)); return out.copy(M).setY(M.y+top*(far<60?Math.sin(Math.PI*k):e)); };
   lens(scene,{ near:.8,far:120000,
-    fit:h=>{ const l=s.l*s.on, low=smooth(0,1.4,l), up=smooth(HIDE,4.6,l), a=s.on, W=mix(mix(17.5,12.5,h),mix(23,15.5,h),a), pts=[[-W,TOP,6],[W,TOP,6],[0,TOP-.5,mix(17,19,a)],[0,TOP+mix(mix(8.5,11,h),mix(11,15,h),a),-8],[-W*.7,TOP+5,3]];
-      return { dir:[mix(.20,.12,h),mix(.135,mix(.40,mix(.19,.12,up),low),a),1],pts,lift:mix(.8,mix(.45,.8,low),a) }; },
+    fit:h=>{ slim=h; const l=s.l*s.on, low=smooth(0,1.4,l), up=smooth(HIDE,4.6,l), a=s.on, W=mix(mix(17.5,12.5,h),mix(23,15.5,h),a), pts=[[-W,TOP,6],[W,TOP,6],[0,TOP-.5,mix(17,19,a)],[0,TOP+mix(mix(8.5,11,h),mix(11,15,h),a),-8],[-W*.7,TOP+5,3]];
+      return { dir:[mix(mix(.20,.12,h),mix(.16,.035,h),low*a),mix(.135,mix(.40,mix(.19,.12,up),low),a),1],pts,lift:mix(.8,mix(.45,.8,low),a) }; },
     after:c=>{ eye.copy(c.position); } });
 
   return { width:50,height:34,dir:[.2,.3,1],look:[0,TOP,0],
@@ -103,9 +103,9 @@ export function hopper(root) {
       u.space.value=smooth(HIDE,5.6,l); u.ball.value=10**mix(6.3,3.95,smooth(2.6,5.2,l)); u.time.value=t;
       // De overkant: eerst eerlijk verder weg en achter de kim, daarna komt hij als een eigen wereldje boven de horizon uit.
       keel.visible=gone;
-      if (!gone) { gap=n||s.on>.02?SPEED*secs-3:620; gap=mix(620,gap,s.on); const drop=gap*gap/(2*u.ball.value); over.position.set(gap*.045,-drop,-gap); over.rotation.set(0,0,0); over.scale.setScalar(1); u.far.value.set(over.position.x,FARZ-gap,1); }
-      else { const e=smooth(HIDE+.12,4.7,l), lift=mix(-.13,.075+.055*smooth(4.7,9,l),e), size=mix(.34,.21,smooth(4.4,9,l)), D=2600, w=size*D/(FAR[0]*2), dip=Math.sqrt(2*Math.max(5,eye.y)/u.ball.value); over.scale.setScalar(w); over.rotation.set(.30,.16*Math.sin(t*.13)-.25,.05*Math.sin(t*.21)-.06); q.set(0,30,FARZ).multiplyScalar(w).applyEuler(over.rotation); over.position.set(eye.x+D*(.03+.06*s.on),eye.y+(lift-dip*(1-e))*D,eye.z-D).sub(q); u.far.value.set(0,1e6,1); }
-      over.updateMatrixWorld(true);
+      if (!gone) { gap=n||s.on>.02?SPEED*secs-3:620; gap=mix(620,gap,s.on); const drop=gap*gap/(2*u.ball.value); over.position.set(gap*.045*(1-.8*slim),-drop,-gap); over.rotation.set(0,0,0); over.scale.setScalar(1); u.far.value.set(over.position.x,FARZ-gap,1); }
+      else { const e=smooth(HIDE+.12,4.7,l), lift=mix(-.13,.075+.055*smooth(4.7,9,l),e), size=mix(.34,.21,smooth(4.4,9,l)), D=2600, w=size*D/(FAR[0]*2), dip=Math.sqrt(2*Math.max(5,eye.y)/u.ball.value); over.scale.setScalar(w); over.rotation.set(.30,.16*Math.sin(t*.13)-.25,.05*Math.sin(t*.21)-.06); q.set(0,30,FARZ).multiplyScalar(w).applyEuler(over.rotation); over.position.set(eye.x+D*mix(.09,.035,slim),eye.y+(lift-dip*(1-e))*D,eye.z-D).sub(q); u.far.value.set(0,1e6,1); }
+      over.visible=s.on>.02; over.updateMatrixWorld(true);
 
       // Taxiën, opstijgen, overvliegen, landen, keren en weer terug.
       if (fresh) { fresh=false; p=-.3; way=1; wait=0; }
