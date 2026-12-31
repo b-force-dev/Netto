@@ -155,3 +155,13 @@ test('Zonder server blijft alles speelbaar', async () => {
   assert.equal(await session.sync(true), null);
   assert.equal(results('daily').length, 1);
 });
+
+test('Twee keer tegelijk ophalen geeft één verzoek, en beide horen welke dagen erbij kwamen', async () => {
+  await session.login('Mila', 'lang genoeg');
+  write('synced', null);
+  server.days.set(day(1), { day:day(1), puzzle:1, guesses:[1, 2, 3], score:50, own:true });
+  const calls = server.calls.length;
+  const [one, two] = await Promise.all([session.sync(), session.sync()]);
+  assert.equal(server.calls.length, calls + 1);
+  assert.deepEqual([one.added, two.added], [[day(1)], [day(1)]]);
+});

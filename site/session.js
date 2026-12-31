@@ -33,7 +33,13 @@ async function mine(name, args = {}) {
 
 // Stuurt dagen die de server mist en vult hier dagen aan die op een ander apparaat zijn gespeeld.
 // Antwoord: { status:'ok', saved, added } of { status:'expired' }; null als het niet lukte of nog niet nodig was.
+let running = null;
 export async function sync(now = false) {
+  // Eén tegelijk. Wie nu alles veilig wil hebben, wacht op de vorige en doet het daarna zelf nog eens.
+  if (now) await running;
+  return running ??= exchange(now).finally(() => { running = null; });
+}
+async function exchange(now) {
   if (!loggedIn()) return null;
   const today = dateKey(), waiting = read('result.daily.' + today) && read('sent') !== today;
   if (!now && !waiting && Math.abs(Date.now() - read('synced', 0)) < 600000) return null;
