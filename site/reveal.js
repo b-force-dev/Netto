@@ -17,7 +17,7 @@ export function reveals(stage, canvas, show, made) {
       r.setScissorTest(true);
       for (const [i,part] of parts.entries()) {
         const width = i === parts.length - 1 ? W - x : Math.round(room * part.size / total);
-        if (this.signs[i]) this.signs[i].style.transform = `translate(${x + width}px,${H / 2}px) translate(-50%,-50%)`;
+        if (this.signs[i]) Object.assign(this.signs[i].style, { transform:`translate(${x + width}px,${H / 2}px) translate(-50%,-50%)`, visibility:'' });
         if (width > 1) {
           const { world, cam } = part, tan = Math.tan(cam.fov * Math.PI / 360);
           // Een wereld die naar de maat van het beeld kijkt, ziet hier alleen haar eigen strook.
@@ -49,12 +49,13 @@ export function reveals(stage, canvas, show, made) {
     if (stage.world !== sum) {
       sum.parts = items.map((item,i) => {
         show(item, truth[i], true);
+        made(item).rest?.(); // een grapje is hier klaar
         return { world:made(item), size:opening && i < items.length - 1 ? 0 : 1, rect:{}, cam:new THREE.PerspectiveCamera(36, 1, .1, 900) };
       });
       document.querySelector('#signs')?.remove();
       const box = document.createElement('div');
       box.id = 'signs';
-      box.innerHTML = [op, '='].map(sign => `<b>${sign}</b>`).join('');
+      box.innerHTML = [op, '='].map(sign => `<b style="visibility:hidden">${sign}</b>`).join('');
       canvas.parentElement.append(box);
       sum.signs = [...box.children];
       stage.names([]);

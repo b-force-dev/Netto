@@ -8,7 +8,6 @@ import { heaven, wetland, Water, beams, mist, height, beside, HAZE } from './day
 
 const cache = new Map(), once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, tau = Math.PI * 2;
-const LIFT = 46; // meters boven het platform bij de onthulling
 export const TALL = 110.6; // meters van motor tot punt, de maat van het model
 
 /* ---------- toren en platform, in meters rond de voet van de raket ---------- */
@@ -226,9 +225,10 @@ export class LaunchWorld {
     this.reset();
   }
   reset() { this.n = 0; this.r = null; this.h = this.life = 0; this.up = EMPTY; this.go = -1; }
-  // Bij het echte getal stijgt de raket kort op, tot halverwege de toren. Daar blijft hij hangen, zodat je hem naast de toren blijft zien.
+  // Bij het echte getal vertrekt de raket en vliegt hij het beeld uit. In het overzicht erna staat hij weer naast zijn toren.
   set(n, real = false) { this.n = n; if (!real) this.go = -1; else if (this.go < 0) this.go = 0; }
-  get party() { return 2.4; }
+  rest() { this.go = -1; }
+  get party() { return 3; }
   engine() {
     const all = this.set_.all, z = 13;
     this.smoke = mist(all, Array.from({ length:44 }, (_, i) => { const a = i * 2.39996; return { from:[Math.cos(a) * .3, .1, Math.sin(a) * .3], go:[Math.cos(a) * (2.6 + 2 * rnd(i)), .5 * rnd(i + 9), Math.sin(a) * 1.7], size:[.5, 1.7], pace:.3 + .2 * rnd(i), soft:.75 }; }), { color:'#ffe9cf', shade:'#8c7694' });
@@ -240,10 +240,10 @@ export class LaunchWorld {
     this.fire.scale.setScalar(z); all.add(this.fire);
   }
   launch(dt, still) {
-    if (this.go >= 0) this.go = still ? 9 : this.go + dt;
-    const go = Math.max(0, this.go), lift = this.lift = LIFT * smooth(.35, 2.6, go) + (still || go < 2.6 ? 0 : Math.sin((go - 2.6) * .9) * .8), on = clamp(go / .3);
+    if (this.go >= 0) this.go = still ? -1 : this.go + dt;
+    const go = Math.max(0, this.go), lift = 34 * Math.max(0, go - .4) ** 2, on = clamp(go / .3);
     this.rocket.position.y = lift; this.fire.position.y = lift + 1; this.fire.visible = on > 0; this.fire.scale.y = 13 * on;
-    this.smoke.mesh.visible = on > 0; this.smoke.uniforms.power.value = on * (1 - .45 * smooth(2, 5, go)); this.smoke.uniforms.time.value = still ? 3 : go;
+    this.smoke.mesh.visible = on > 0; this.smoke.uniforms.power.value = on * (1 - .6 * smooth(1.6, 3.4, go)); this.smoke.uniforms.time.value = still ? 3 : go;
     this.smoke.mesh.scale.setScalar(13 * (.3 + .7 * smooth(0, 1.6, go))); this.cold.uniforms.power.value = 1 - on;
   }
   warm(r, cam) { return this.water.warm(r, cam); }
@@ -265,7 +265,7 @@ export class LaunchWorld {
     this.up += ((empty ? EMPTY : drawn(n)) - this.up) * k(5); this.life += ((empty ? 0 : 1) - this.life) * k(empty ? 12 : 6);
     const metres = Math.exp(this.h), s = this.s = this.up / metres, all = this.set_.all, q = this.up / TALL, base = FOOT + GROUND * q;
     all.scale.setScalar(q); all.position.set(0, base, 0);
-    this.launch(dt, still); this.tip = base + this.up + this.lift * q;
+    this.launch(dt, still); this.tip = base + this.up;
     // Alles op ware grootte krimpt als de raket groeit. Een plant wijkt als hij niet meer tussen zijn buren past.
     const life = this.life; if (this.last !== s * 1e6 + life) {
       this.last = s * 1e6 + life;
@@ -281,8 +281,6 @@ export class LaunchWorld {
     const e = this.empty, g = this.stage.rect, sway = calm() ? 0 : Math.sin(this.sky.time.value * .13) * .035, small = clamp((9 - this.up) / 6);
     this.sky.moon.value.set(-Math.min(.2, .16 * g.w / g.h), .4, -1).normalize(); // op een telefoon dichter bij de raket
     if (e) return { look:V(.6, 5, 0), dir:V(-.03 + sway, -.15, 1), fitH:11.9, fitW:6.4, snap:4 };
-    const high = this.lift / LIFT;
-    if (high > 0) return { look:V(.35 - small * .2, 4.85 - small * 1.5 + high * 1.9, 0), dir:V(-.03 + sway, -.15 + small * .11, 1), fitH:13 - small * 3.4 + high * 4.4, fitW:7 + small * 2.6, snap:5 };
     return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, -.15 + small * .11, 1), fitH:13 - small * 3.4, fitW:7 + small * 2.6, snap:5 };
   }
 }
