@@ -146,7 +146,7 @@ export function person(o={}) {
     g.rough((x,y,z)=>.017*clamp((P.o[1]-.02-y)/.35)*Math.sin(Math.atan2(x-P.o[0],z-P.o[2])*13+Math.sin(y*9))); L.push([g.build({ cell,box:[P.o[0]-.29,low-.03,P.o[2]-.29,P.o[0]+.29,W+.03,P.o[2]+.31],shade:.95 }),null]);
     const b=new Body(o.stockings||skin,.03); p.legs.forEach((l,i)=>{ const s=i?-1:1, K=frame(l.ankle,sub(l.knee,l.ankle),l.front), k=len(sub(l.knee,l.ankle)); bar(b,K,[0,k+.12,-.0],[0,k,0],.052,.04,.03); bar(b,K,[0,k,0],[0,-.01,0],.04,.024,.03); bar(b,K,[0,-.01,0],[0,-.045,.07],.027,.024,.02); b.ball(K.p(0,-.03,-.022),[.024,.03,.026],{ k:.02 }); egg(b,K,[0,k*.7,-.02],[.037,.1,.034],.025); });
     const xs=p.legs.flatMap(l=>[l.knee[0],l.ankle[0]]), zs=p.legs.flatMap(l=>[l.knee[2],l.ankle[2]]); L.push([b.build({ cell,box:[Math.min(...xs)-.09,.03,Math.min(...zs)-.09,Math.max(...xs)+.09,.62,Math.max(...zs)+.09],shade:.8 }),null]);
-  } else L.push([trousers(p,pants,{ under:o.hem||(kind==='jacket'?.8:.915),...o,cell })[1],null]);
+  } else L.push([trousers(p,pants,{ under:o.hem||(kind==='jacket'?.8:.915),...o,hem:o.cuffs??o.hem,cell })[1],null]);
   for (const l of p.legs) L.push(...shoe(l.ankle,l.toes||l.front,shoes,o.sole||(o.female?shoes:undefined),q,undefined,o.female));
   // Handen, met een randje overhemd uit de mouw.
   p.arms.forEach((a,i)=>{

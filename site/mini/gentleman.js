@@ -33,7 +33,7 @@ const drape={
   },
   pants(x,y,z) {
     const l=POSE.legs[x>.03?0:1], K=l.knee, A=l.ankle, side=x-(A[0]+(K[0]-A[0])*Math.min(1,Math.max(0,(y-A[1])/(K[1]-A[1])))), bent=x>.03; let w=0;
-    if (y<.34) w+=.0075*crease(y*27+side*(bent?15:-9)+z*7+2*noise(x*6,y*3,z*6))*bump(y-.19,.07);                             // breekt op de schoen
+    if (y<.34) w+=.0055*(.5+.5*Math.cos(y*46+side*(bent?18:-14)+z*9+2*noise(x*6,y*3,z*6)))*bump(y-.2,.06);                             // breekt op de schoen
     if (y>.24&&y<.74) w+=(bent?.0085:.004)*crease(y*24-side*20-z*10+noise(x*8,y*4,z*8))*bump(y-.49,.1);                              // knie
     if (y>.58) w+=.0065*crease((y-1.1*Math.abs(side))*19+(bent?.8:2)+noise(x*6,y*5,z*6))*bump(y-.77,.08);                    // lies
     if (y<.66) w+=.0045*Math.sin(side*46+noise(x*5,y*2,z*5)*3)*bump(y-.33,.14);
@@ -60,14 +60,15 @@ function hat(q=1) {
 function dress(p) {
   const linen=new THREE.Color(LINEN).toArray(), ratio=linen[0]/linen[2], list=p.body.filter((_,i)=>i!==p.body.length-6);
   return list.map(([g,c,o],i)=>{
-    if (i>1&&i<12) { const [x,,z]=POSE.legs[i<7?0:1].ankle; g.translate(-x,0,-z).scale(1.13,1.06,1.2).translate(x,0,z); }
+    if (i>1&&i<12) { const { ankle:[x,,z],front }=POSE.legs[i<7?0:1], a=Math.atan2(front[0],front[2]), thin=i===3||i===8?.83:1; g.translate(-x,0,-z).rotateY(-a).scale(1.13*thin,1.06,1.2).rotateY(a).translate(x,0,z); } // de zool blijft onder de schoen
+    if (i===list.length-5) g.translate(0,0,-.0018);                                                                                // de sluiting ligt vlak op de jas
     const a=g.attributes.color?.array; if (!a||o?.gloss) return [g,c,o]; let d=0; for (let k=0;k<a.length;k+=3) d+=Math.abs(a[k]/(a[k+2]+.004)-ratio); if (d/(a.length/3)>.3) return [g,c,o];
     for (let k=0;k<a.length;k++) a[k]=linen[k%3]*(.42+.58*Math.min(1,a[k]/linen[k%3])); return [g,null,{ gloss:CLOTH }];
   });
 }
 
 export function gentleman(q=1.12) {
-  const p=person({ style:'crop',hair:'#4a3020',coat:LINEN,pants:LINEN,wide:1.1,tie:'#8a2531',shirt:'#f7f2e6',shoes:'#5a321d',sole:'#2a1812',buttons:'#2c2f3a',skin:SKIN,lips:'#b06a57',head:.98,rough:q,trim:1,smile:1.6,hem:.79,pose:POSE,drape });
+  const p=person({ style:'crop',hair:'#4a3020',coat:LINEN,pants:LINEN,wide:1.1,tie:'#8a2531',shirt:'#f7f2e6',shoes:'#5a321d',sole:'#2a1812',buttons:'#2c2f3a',skin:SKIN,lips:'#b06a57',head:.98,rough:q,trim:1,smile:1.6,hem:.79,cuffs:.03,pose:POSE,drape });
   const head=p.head.map(([g,c,o])=>[place(g,p.at,p.big),c,o]), cap=hat(q).map(([g,c,o])=>[place(g.rotateZ(-.05).rotateX(.19).translate(0,-.002,.006),p.at,p.big*1.03),c,o]);
   return join([...dress(p),...head,...cap]);
 }

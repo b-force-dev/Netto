@@ -130,10 +130,9 @@ function puff() {
 function plain() { const g=new THREE.RingGeometry(0,1,72,40), p=g.attributes.position; for (let i=0;i<p.count;i++) { const x=p.getX(i), y=p.getY(i), r=Math.hypot(x,y); if (r>0) { const k=(Math.exp(r*13.7)-1)/r*.0101; p.setXY(i,x*k,y*k); } } return g.rotateX(-Math.PI/2); }
 const drawn=cm=>{ const h=cm/100; return h<=200?h:200*6**(1-Math.exp(-.62*Math.log10(h/200))); };
 // Beeldhoogte in meters bij zijn lengte in meters: het deel dat hij vult groeit vloeiend mee.
-const SHOTS=[[.01,.17],[.05,.42],[.2,1.32],[.6,2.55],[1,3.15],[1.72,4.3],[2.6,5.2],[4,6.5],[8,10.4],[30,35.5],[100,116],[200,226],[400,300],[1200,440]].map(p=>p.map(Math.log));
+const SHOTS=[[.01,.17],[.05,.42],[.2,1.32],[.6,2.55],[1,3.15],[1.72,4.3],[2.6,5.2],[4,6.5],[8,10.4],[30,35.5],[100,116],[200,226],[400,320],[1200,600]].map(p=>p.map(Math.log));
 function shot(h) { const x=clamp(Math.log(h),SHOTS[0][0],SHOTS.at(-1)[0]), n=SHOTS.length; let i=0; while (i<n-2&&x>SHOTS[i+1][0]) i++; const [a,b]=[SHOTS[i],SHOTS[i+1]], s=j=>j<1||j>n-2?0:(SHOTS[j+1][1]-SHOTS[j-1][1])/(SHOTS[j+1][0]-SHOTS[j-1][0]), w=b[0]-a[0], t=(x-a[0])/w, u=t*t, v=u*t; return Math.exp((2*v-3*u+1)*a[1]+(v-2*u+t)*(i?s(i):.55)*w+(3*u-2*v)*b[1]+(v-u)*(i<n-2?s(i+1):.35)*w); }
 
-export const parts={ row:()=>row().geo,town,treeGeo };
 let made;
 export function giant(root,kit) {
   const { group,mesh }=kit, scene=root.parent, sky=evening();
