@@ -2,7 +2,6 @@ import { $, setupPage, title, action, href, names, params } from './ui.js';
 import { fmt, t } from './taal.js';
 import { dateKey, firstDay } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
-import { asset } from './address.js';
 import { account } from './session.js';
 import { practice } from './practice.js';
 import { startTryout, tryout } from './tryout.js';
@@ -83,22 +82,22 @@ function preferences(page) {
 
 function about(page) {
   // De eerste Daily, met de Concorde. Komt die puzzel vandaag terug, dan staat hier de oefenpuzzel: zo verklapt de pagina niets.
-  const first = puzzleOf(firstDay), today = dateKey();
-  const [puzzle, at, asked] = today > firstDay && puzzleOf(today).id !== first.id ? [first, covers[first.id], [0, 1]] : [practice, 2, [1, 2]];
+  const first = puzzleOf(firstDay), today = dateKey(), plane = today > firstDay && puzzleOf(today).id !== first.id;
+  const [puzzle, at] = plane ? [first, covers[first.id]] : [practice, 2];
   page.innerHTML = `
     <section class="intro-day">
       <h1>${names.about}</h1>
-      <p>${asked.map(i => puzzle.items[i].q).join(' ')} ${t('In Netto vormen drie antwoorden op zulke vragen samen één som.', 'In Netto, three answers like these have to add up.')}</p>
+      <p>${puzzle.items[at].q} ${t('Netto stelt elke dag drie van zulke vragen. Je antwoorden vormen samen één som, dus een getal dat je zeker weet, helpt je bij de rest.',
+        'Netto asks three questions like this every day. Your answers must form one sum, so a number you are sure of helps you guess the rest.')}</p>
       <h2>${t('Zo maken we een Daily', 'How we make a Daily')}</h2>
-      <p>${t('We zoeken getallen waar je over kunt nadenken, met een bron. We kiezen er drie die samen precies een som vormen en maken bij elke vraag een 3D-beeld. Elke nacht om twaalf uur staat er een nieuwe.',
-        'We look for numbers you can reason about, each with a source. We pick three that add up exactly and make a 3D picture for each question. A new one arrives at midnight.')}</p>
+      <p>${t('We zoeken getallen waar je over kunt nadenken, elk met een bron. We kiezen er drie die precies één som vormen en maken bij elke vraag een 3D-beeld. Om middernacht op jouw klok staat er een nieuwe.',
+        'We look for numbers you can reason about, each with a source. We choose three that form one exact sum and make a 3D picture for each question. A new Daily starts at midnight, your time.')}</p>
+      <h2>${t('Gratis', 'Free to play')}</h2>
+      <p>${t(`Netto is gratis en heeft geen advertenties. Het is gemaakt door B‑Force. Wat we bewaren, staat op de pagina <a href="${href('privacy')}">Privacy</a>.`,
+        `Netto is free and has no ads. It is made by B‑Force. The <a href="${href('privacy')}">Privacy page</a> says what we save.`)}</p>
       <div class="page-actions">${action(href('how'), names.how)}${action(href('submit'), names.submit, 'pen', 'quiet')}</div>
-    </section>
-    <footer class="credits">
-      <a href="${href('privacy')}">${names.privacy}</a>
-      <p>${t('Gemaakt door B-Force','Made by B-Force')}</p>
-    </footer>`;
-  backdrop(puzzle, at);
+    </section>`;
+  backdrop(puzzle, at, plane ? { photo:'about' } : {});
 }
 
 // Termijnen komen uit supabase/accounts.sql, daily_compare.sql en submit_question.sql. Verander je die, dan ook deze tekst.
