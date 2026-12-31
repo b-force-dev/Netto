@@ -2,22 +2,23 @@
    Alles rekent met dezelfde vier getallen (zie weather), zodat straat, gevels en wolken samen van kleur veranderen. */
 import * as THREE from 'three';
 import { rnd } from '../worlds.js';
+import { speckles, SPECK } from './speckle.js';
 
 export const CEIL = 14.2, TIP = 8.86; // onderkant van de wolken, punt van de antenne
 
 export const weather = () => ({
-  t:{ value:0 },
+  t:{ value:0 }, speckles:speckles(),
   light:{ value:0 },   // licht van de inslagen op de omgeving
   surge:{ value:0 },   // 0..1: hoeveel stroom de stad extra krijgt bij een heel grote gok
   far:{ value:1 },     // het verre onweer, alleen zonder gok
   spots:{ value:Array.from({ length:8 }, () => new THREE.Vector4(0, 0, 0, 1)) }, // plek op het wolkendek, kracht, straal
 });
 
-export const GLSL = `
+export const GLSL = SPECK + `
   uniform float t, light, surge, far;
   float h1(float p){ return fract(sin(p * 127.1 + 11.7) * 43758.5453); }
   float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-  float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+  float n2(vec2 p){ return speck(p); }
   // Kleur van de regenlucht aan de horizon. Lucht en verre huizen lossen in dezelfde kleur op.
   vec3 veil(vec3 d){
     float low = exp(-abs(d.y) * 9.), mid = max(0., dot(normalize(d.xz + 1e-5), vec2(.21, -.978)));
@@ -103,9 +104,10 @@ function jagged(a, b, rough, depth, seed) {
   }
   return line;
 }
-function boltShape(seed) {
+// step 2: de helft van de knikjes, voor als er toch al tientallen naast elkaar staan.
+function boltShape(seed, step = 1) {
   const at = [], to = [], side = [], kind = [], idx = [];
-  const put = (line, wide, dim) => { for (let i = 1; i < line.length; i++) {
+  const put = (whole, wide, dim) => { const line = whole.filter((_, i) => i % step === 0); for (let i = 1; i < line.length; i++) {
     const n = at.length / 3, k0 = (i - 1) / (line.length - 1), k = dim(k0);
     for (const [x, y] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { at.push(...line[i - 1]); to.push(...line[i]); side.push(x, y); kind.push(wide * (.45 + .55 * k), k); }
     idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
@@ -124,10 +126,10 @@ function boltShape(seed) {
   set('position', at, 3); set('to', to, 3); set('side', side, 2); set('kind', kind, 2); g.setIndex(idx);
   return g;
 }
-const SORTS = 12;
-let sorts;
+const SORTS = 12, CLOSE = SORTS * 5;
+let sorts, rough;
 export function bolts(parent, u, most) {
-  sorts ??= Array.from({ length:SORTS }, (_, i) => boltShape(i + 3));
+  sorts ??= Array.from({ length:SORTS }, (_, i) => boltShape(i + 3)); if (most > CLOSE) rough ??= Array.from({ length:SORTS }, (_, i) => boltShape(i + 3, 2));
   const look = { core:{ value:.03 }, wide:{ value:.4 } };
   // Per lijnstuk de afstand tot de kern. MaxEquation: waar stukken elkaar raken wordt het licht niet dubbel.
   const m = paint({ ...u, ...look },
@@ -139,19 +141,20 @@ export function bolts(parent, u, most) {
         float hot = smoothstep(w + px * .7, w - px * .5, d) * min(1., r.x / (px * .4)); vec3 c = vec3(1.9, 2.1, 2.6) * hot + vec3(.30, .30, 1.05) * halo * .62 + vec3(.7, .75, 1.4) * pow(halo, 5.) * .7;
         gl_FragColor = vec4(c * f.y, 1.);
       }`, { transparent:true, depthWrite:false, blending:THREE.CustomBlending, blendEquation:THREE.MaxEquation, blendSrc:THREE.OneFactor, blendDst:THREE.OneFactor, side:THREE.DoubleSide });
-  const each = Math.ceil(most / SORTS), o = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0), way = new THREE.Vector3(), twist = new THREE.Quaternion();
-  const fans = sorts.map(g => { const own = g.clone(), life = new THREE.InstancedBufferAttribute(new Float32Array(each * 2), 2); own.setAttribute('life', life);
-    const mesh = new THREE.InstancedMesh(own, m, each); mesh.frustumCulled = false; mesh.renderOrder = 6; mesh.count = 0; parent.add(mesh); return { mesh, life }; });
+  const o = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0), way = new THREE.Vector3(), twist = new THREE.Quaternion();
+  const fan = (g, each) => { const own = g.clone(), life = new THREE.InstancedBufferAttribute(new Float32Array(each * 2), 2); own.setAttribute('life', life);
+    const mesh = new THREE.InstancedMesh(own, m, each); mesh.frustumCulled = false; mesh.renderOrder = 6; mesh.count = 0; parent.add(mesh); return { mesh, life }; };
+  const fans = [...sorts.map(g => fan(g, Math.ceil(Math.min(most, CLOSE) / SORTS))), ...most > CLOSE ? rough.map(g => fan(g, Math.ceil((most - CLOSE) / SORTS))) : []], seat = i => [fans[i % SORTS + (i < CLOSE ? 0 : SORTS)], Math.floor((i < CLOSE ? i : i - CLOSE) / SORTS)];
   return {
     look,
     // Inslag i loopt van punt a naar punt b.
     place(i, a, b) {
-      const { mesh } = fans[i % SORTS]; way.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = way.length();
+      const [{ mesh }, k] = seat(i); way.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = way.length();
       o.position.set(...a); o.quaternion.setFromUnitVectors(up, way.normalize()).multiply(twist.setFromAxisAngle(up, rnd(i * 5.1 + 2) * 6.283)); o.scale.setScalar(l); o.updateMatrix();
-      mesh.setMatrixAt(Math.floor(i / SORTS), o.matrix); mesh.instanceMatrix.needsUpdate = true;
+      mesh.setMatrixAt(k, o.matrix); mesh.instanceMatrix.needsUpdate = true;
     },
-    glow(i, bright, wide) { const { life } = fans[i % SORTS], k = Math.floor(i / SORTS); life.array[k * 2] = bright; life.array[k * 2 + 1] = wide; },
-    show(count) { fans.forEach(({ mesh, life }, k) => { mesh.count = Math.max(0, Math.ceil((count - k) / SORTS)); mesh.visible = mesh.count > 0; life.needsUpdate = true; }); },
+    glow(i, bright, wide) { const [{ life }, k] = seat(i); life.array[k * 2] = bright; life.array[k * 2 + 1] = wide; },
+    show(count) { fans.forEach(({ mesh, life }, k) => { const here = k < SORTS ? Math.min(count, CLOSE) : count - CLOSE; mesh.count = Math.max(0, Math.ceil((here - k % SORTS) / SORTS)); mesh.visible = mesh.count > 0; life.needsUpdate = true; }); },
   };
 }
 

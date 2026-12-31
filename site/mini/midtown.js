@@ -2,6 +2,7 @@
    -x is oost, -z is zuid. De straten liggen op hun echte afstand; de huizen zijn verzonnen, alleen het verre eiland Downtown lijkt. */
 import * as THREE from 'three';
 import { rnd, clamp } from '../worlds.js';
+import { join } from '../clay.js';
 import { bake } from '../craft.js';
 import { paint } from './downpour.js';
 
@@ -122,6 +123,14 @@ const tank = () => bake((g, { disc, rod, lathe }) => {
   for (const y of [.098, .122, .146]) disc(g, '#3f3338', 0, y, 0, .0502, .004, .0495, 18);
   lathe(g, '#6d5a5e', [[.056, .166], [.03, .188], [.004, .204], [0, .205]], 18); rod(g, '#5a6076', [.05, 0, 0], [.05, .17, 0], .003);
 });
+// Dezelfde toren voor verder weg: daar is hij hoogstens twintig beeldpunten hoog, dus blijven alleen poten, vat en kap over.
+const farTank = sides => {
+  const tube = (r0, r1, h, x, y, z, n, open = true) => new THREE.CylinderGeometry(r1, r0, h, n, 1, open).translate(x, y, z), list = [];
+  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) list.push([tube(.0052, .0052, .075, x * .032, .0375, z * .032, 3), '#5a6076']);
+  if (sides > 6) list.push([tube(.052, .052, .007, 0, .078, 0, sides, false), '#4a4f64']);
+  list.push([tube(.049, .046, .086, 0, .124, 0, sides), '#8f6449'], [tube(.056, .001, .038, 0, .185, 0, sides), '#6d5a5e']);
+  return join(list);
+};
 
 /* ---------- Downtown ----------
    De hoogste toren aan de horizon: acht driehoeken tussen een vierkante voet en een gedraaid vierkant dak. */
@@ -142,7 +151,9 @@ export function city(parent, u) {
   still(new THREE.Mesh(blocks(made.spire, [[1.5, 0, -101, 1.5, 8.35, 1.5, .3, .5, .9, 1]]), material));
   still(new THREE.Mesh(new THREE.PlaneGeometry(420, 260).rotateX(-Math.PI / 2).translate(0, 0, -90), asphalt(u)));
   const stuff = plain(u), o = new THREE.Object3D(), many = (g, rows, pose) => { const m = still(new THREE.InstancedMesh(g, stuff, rows.length)); rows.forEach((r, i) => { o.rotation.set(0, 0, 0); pose(r, i); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); return m; };
-  many(made.tank, tanks, ([x, y, z, s], i) => { o.position.set(x, y, z); o.scale.setScalar(s * .95); o.rotation.y = i; });
+  const away = ([x, , z]) => Math.hypot(x - EYE[0], z - EYE[1]), turned = tanks.map((q, i) => [...q, i]);
+  for (const [g, from, to] of [[made.tank, 0, 13], [made.mid ??= farTank(10), 13, 28], [made.low ??= farTank(6), 28, 1e9]])
+    many(g, turned.filter(q => away(q) >= from && away(q) < to), ([x, y, z, s, i]) => { o.position.set(x, y, z); o.scale.setScalar(s * .95); o.rotation.y = i; });
   many(made.unit ??= bake((g, k) => k.box(g, '#6a7088', 0, .5, 0, 1, 1, 1)), units, ([x, y, z, w, h, d]) => { o.position.set(x, y, z); o.scale.set(w, h, d); });
   // Rode waarschuwingslampen op de hoogste daken.
   const p = new THREE.BufferGeometry(); p.setAttribute('position', new THREE.Float32BufferAttribute(lamps.flat(), 3));
