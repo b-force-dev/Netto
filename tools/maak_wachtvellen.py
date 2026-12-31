@@ -43,7 +43,7 @@ WORTEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(WORTEL, 'fotos', 'assets', 'wachtrij')
 VELLEN = os.path.join(WORTEL, 'fotos', 'wachtvellen')
 KOLOMMEN, RIJEN, CEL = 5, 4, 300
-AGENT = 'Netto-fotocontrole/1.0 (penoftafel@gmail.com)'
+AGENT = 'photo-check/1.0'
 
 try:
     import certifi

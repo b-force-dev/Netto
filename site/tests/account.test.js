@@ -106,7 +106,7 @@ test('Een kapotte uitslag telt als niet gespeeld en kan opnieuw', () => {
   }
 });
 
-test('Uitloggen zonder verbinding laat alles staan', async () => {
+test('Uitloggen zonder verbinding laat staan wat nog niet op de server staat', async () => {
   play(day(3));
   await session.login('Mila', 'lang genoeg');
   play(day(2));
@@ -114,12 +114,13 @@ test('Uitloggen zonder verbinding laat alles staan', async () => {
   assert.equal(await session.logout(), null);
   assert.equal(results('daily').length, 2);
   assert.ok(session.loggedIn());
-  // Alleen de laatste stap mislukt: ook dan blijft alles staan.
+  // Alles staat op de server en alleen het laatste antwoord valt weg: dan blijft er niets achter op een gedeelde computer.
   server.down = false;
   const ask = window.nettoUsageClient.ask;
   window.nettoUsageClient.ask = (name, body) => name === 'netto_account_logout' ? null : ask(name, body);
-  assert.equal(await session.logout(), null);
-  assert.equal(results('daily').length, 2);
+  assert.equal(await session.logout(), 'ok');
+  assert.equal(results('daily').length, 0);
+  assert.equal(session.account(), null);
   assert.ok(server.days.has(day(2)));
 });
 

@@ -89,16 +89,19 @@ export async function changePassword(old, fresh) {
 }
 // Pas als elke uitslag op de server staat, gaat de voortgang hier weg. Anders blijft alles zoals het was.
 export async function logout() {
-  const state = await sync(true);
+  const me = account(), state = await sync(true);
   if (state?.status !== 'ok') return state?.status ?? null;
   if (unsaved(state.saved).length) return null;
-  const answer = await mine('logout');
-  if (answer?.status !== 'ok') return null;
-  forget(state.saved.map(r => r.day));
+  // Alles staat op de server. Ook als het antwoord nu wegblijft, moet het van een gedeelde computer af.
+  await mine('logout');
+  if (account()?.id === me.id) forget(state.saved.map(r => r.day));
   return 'ok';
 }
 export async function remove(password) {
-  const data = await mine('delete', { p_password:password });
+  const me = account();
+  let data = await mine('delete', { p_password:password });
+  // Geen antwoord, maar de sleutel werkt niet meer: dan is het account wel verwijderd.
+  if (!data && me && account()?.id === me.id && (await mine('progress'))?.status === 'expired') data = { status:'ok' };
   if (data?.status === 'ok') forget(results('daily').map(r => r.key));
   return data?.status ?? null;
 }

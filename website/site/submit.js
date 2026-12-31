@@ -5,6 +5,7 @@ import { online } from './others.js';
 import { poster } from './home.js';
 import { practice } from './practice.js';
 import { asset } from './address.js';
+import { remember } from './news.js';
 
 // Voor elke ingestuurde vraag valt er een knikker in de pot. Er zijn er twee; daarna vallen ze opnieuw.
 let sent = 0;
@@ -50,10 +51,11 @@ export function showSubmit() {
     button.disabled = false;
     if (!form.isConnected) return;
     if (result === 'busy') return wrong(t('Er komen nu veel vragen binnen. Probeer het over een uur opnieuw.', 'We are getting a lot of questions. Please try again in an hour.'));
-    if (result !== 'ok') return wrong(t('Versturen lukt niet. Je vraag staat er nog; probeer het later opnieuw.', 'Could not send. Your question is still here, so please try again later.'));
+    if (!/^[0-9a-f-]{36}$/.test(result)) return wrong(t('Versturen lukt niet. Je vraag staat er nog; probeer het later opnieuw.', 'Could not send. Your question is still here, so please try again later.'));
+    remember(result, asked);
     form.reset();
     dropMarble();
     say.className = 'sent';
-    say.textContent = t('Bedankt! Je vraag is binnen.', 'Thanks. We’ve got your question.');
+    say.textContent = t('Bedankt! Je vraag is binnen. Keuren we hem goed, dan zie je dat hier op het startscherm.', 'Thanks. We’ve got your question. If we approve it, you’ll see a note on the home page.');
   };
 }

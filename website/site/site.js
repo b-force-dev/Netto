@@ -26,6 +26,12 @@ if (window.visualViewport) {
 // Ook bij terugnavigeren moet de net gespeelde puzzel als gespeeld tellen.
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 
+// In een ander tabblad uitgelogd of een ander account: deze pagina laat dan niets van de vorige speler meer zien.
+addEventListener('storage', ({ key, oldValue, newValue }) => {
+  const id = value => JSON.parse(value)?.id;
+  if (key === 'netto.site.1.account' && oldValue && id(oldValue) !== id(newValue)) location.reload();
+});
+
 // Deze twee zweven over de pagina waar je bent. Hun eigen adres toont ze boven het startscherm.
 const floats = ['account', 'settings'];
 const home = async () => (await import('./home.js')).home();

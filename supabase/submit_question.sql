@@ -46,7 +46,8 @@ begin
 end $$;
 revoke all on function netto_private.controleer_inzending() from public, anon, authenticated;
 
--- 'ok', 'busy' (te veel in een uur) of 'invalid'.
+-- Geeft de code van de vraag terug, of 'busy' (te veel in een uur) of 'invalid'. Met die code hoort alleen deze
+-- browser later of de vraag is goedgekeurd (news.sql).
 create or replace function public.netto_submit_question(p_question text, p_answer numeric default null, p_source text default '')
 returns text language plpgsql security definer set search_path = '' as $$
 declare
@@ -54,6 +55,7 @@ declare
   address text := netto_private.visitor();
   this_hour timestamptz := date_trunc('hour', now());
   sent integer;
+  code uuid;
 begin
   if length(question) not between 8 and 200 or length(coalesce(p_source, '')) > 300
     or (p_answer is not null and not (p_answer between 0 and 999999999999999 and p_answer = trunc(p_answer))) then
@@ -68,9 +70,10 @@ begin
   if sent > 10 then return 'busy'; end if;
   perform set_config('netto.vraag_van_speler', 'ja', true);
   insert into public.question_submissions (type, q1, a1, note)
-    values ('vraag', question, p_answer, nullif(btrim(coalesce(p_source, '')), ''));
+    values ('vraag', question, p_answer, nullif(btrim(coalesce(p_source, '')), ''))
+    returning id into code;
   perform set_config('netto.vraag_van_speler', '', true);
-  return 'ok';
+  return code::text;
 exception when sqlstate 'P0001' then return 'busy';
 end $$;
 revoke all on function public.netto_submit_question(text, numeric, text) from public;

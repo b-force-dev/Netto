@@ -5,6 +5,7 @@ import { covers, loadScenes, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
 import { resend } from './others.js';
+import { news } from './news.js';
 import { $, afterFloat, href, icon, names, dateText, params, seeResult, setupPage } from './ui.js';
 
 // Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
@@ -41,6 +42,7 @@ export function home() {
   setupPage('').innerHTML = '<section class="intro-day"></section>';
   const today = dateKey(), puzzle = puzzleOf(words());
   resend();
+  news();
   backdrop(puzzle, covers[puzzle.id], { signs:true });
   if (watching) return;
   watching = true;

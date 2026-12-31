@@ -2,7 +2,7 @@
 export const NL = false, LOCALE = NL ? 'nl-NL' : 'en-GB';
 export const t = (nl, en) => NL ? nl : en;
 export const local = pair => Array.isArray(pair) ? t(...pair) : pair;
-export const fmt = n => n.toLocaleString(LOCALE, { useGrouping: 'always' });
+export const fmt = n => Number(n).toLocaleString(LOCALE, { useGrouping: 'always' });
 const UI = {
   'Skip': 'Overslaan', 'Next': 'Volgende', 'Enter a number': 'Typ een getal', 'Make the sum fit': 'Maak de som kloppend',
   'Up to #': 'Hooguit #',

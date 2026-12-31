@@ -7,7 +7,7 @@ De [README](../README.md) laat het spel zien. Hier staat hoe het in elkaar zit.
 | Adres | Bestanden | Wat |
 |---|---|---|
 | `/` | `index.html` + `site/` | Het spel: elke dag één Daily, met kalender, statistieken en ranglijst |
-| `/admin.html` | `js/admin.js`, `js/usage-admin.js`, `css/admin.css` | Inloggen, beveiliging en bezoekersmeting |
+| `/admin.html` | `js/admin.js`, `js/usage-admin.js`, `js/news-admin.js`, `css/admin.css` | Inloggen, beveiliging, berichten aan spelers en cijfers |
 | `/keuren.html` | `js/keuren.js`, `js/keuren-inbox.js`, `css/keuren.css` | De Vragenbank |
 
 Netto Classic is dicht sinds december 2026. Oude links openen de startpagina (`tools/bouw_routes.py`), en de link

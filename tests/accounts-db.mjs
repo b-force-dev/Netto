@@ -55,6 +55,7 @@ await db.exec(`
   create trigger controleer_inzending before insert on public.question_submissions for each row execute function netto_private.controleer_inzending();
   ${['puzzles','scores','user_plays','profiles','library_puzzles','library_plays','archive_plays','user_notifications','daily_replacement_history','daily_quality_history']
     .map(name => `create table public.${name} (id bigint);`).join('\n')}
+  create table netto_private.vraag_inbox (id uuid primary key default gen_random_uuid(), inzending_id uuid unique references public.question_submissions(id) on delete cascade, status text not null default 'nieuw');
   create function public.is_admin() returns boolean language sql as $$ select false $$;
   create function public.leaderboard_dag() returns integer language sql as $$ select 1 $$;
   create function public.netto_daily_questions() returns integer language sql as $$ select 1 $$;`);
@@ -66,7 +67,7 @@ await db.exec(`
   insert into netto_private.daily_results values ('2026-12-27', '00000000-0000-4000-8000-000000000001', 1, 1, 2, 3, 50, true), ('2026-12-27', '00000000-0000-4000-8000-000000000002', 1, 1, 2, 3, 50, false);
   create function public.netto_leaderboard_name(p_player uuid, p_name text) returns text language sql as $$ select 'ok' $$`);
 
-const order = ['daily_compare', 'accounts', 'submit_question', 'beveilig'];
+const order = ['daily_compare', 'accounts', 'submit_question', 'news', 'beveilig'];
 let allowed;
 async function runAll() { for (const name of order) allowed = (await db.exec(sql(name))).at(-1).rows; }
 await runAll();
@@ -104,7 +105,7 @@ const [yesterday, before] = [await day(-1), await day(-2)];
 
 test('Zonder rechten op tabellen en hulpfuncties', async () => {
   for (const role of ['anon', 'authenticated']) {
-    for (const table of ['accounts', 'account_sessions', 'account_tries', 'daily_results', 'daily_senders', 'usage_events']) {
+    for (const table of ['accounts', 'account_sessions', 'account_tries', 'daily_results', 'daily_senders', 'usage_events', 'usage_counts', 'messages']) {
       await db.exec('set role ' + role);
       await assert.rejects(db.query(`select * from netto_private.${table}`), /permission denied/);
       await db.exec('reset role');
@@ -122,8 +123,8 @@ test('Zonder rechten op tabellen en hulpfuncties', async () => {
 test('Alleen de bedoelde functies staan open', async () => {
   const open = allowed.filter(row => row.zonder_inloggen).map(row => row.functie);
   assert.deepEqual(open, ['netto_account_create', 'netto_account_delete', 'netto_account_login', 'netto_account_logout', 'netto_account_password',
-    'netto_account_picture', 'netto_account_progress', 'netto_account_rename', 'netto_daily_compare', 'netto_leaderboard', 'netto_submit_question', 'netto_track']);
-  assert.deepEqual(allowed.filter(row => !row.zonder_inloggen).map(row => row.functie), ['is_admin', 'netto_admin_usage']);
+    'netto_account_picture', 'netto_account_progress', 'netto_account_rename', 'netto_count', 'netto_daily_compare', 'netto_leaderboard', 'netto_news', 'netto_submit_question', 'netto_track']);
+  assert.deepEqual(allowed.filter(row => !row.zonder_inloggen).map(row => row.functie), ['is_admin', 'netto_admin_counts', 'netto_admin_message_add', 'netto_admin_message_remove', 'netto_admin_messages', 'netto_admin_usage']);
   // Een nieuwe functie of tabel begint dicht, ook met de ruime standaardrechten van Supabase.
   await db.exec('create function public.later() returns integer language sql as $$ select 1 $$; create table public.later_table (id integer)');
   assert.equal(await one(`select has_function_privilege('anon', 'public.later()', 'execute')`), false);
@@ -457,14 +458,14 @@ test('Vraag insturen zonder account', async () => {
   const send = (p_question, p_answer = null, p_source = '') => call('netto_submit_question', { p_question, p_answer, p_source });
   assert.equal(await send('kort'), 'invalid');
   assert.equal(await send('How many testing ducks are there?', 1.5), 'invalid');
-  assert.equal(await send('How many  testing ducks are there?', 12, 'https://example.org'), 'ok');
+  assert.equal(await send('How many  testing ducks are there?', 12, 'https://example.org'), await one('select id::text from public.question_submissions'));
   assert.deepEqual(await rows('select type, q1, a1::text, note, status, email, user_id from public.question_submissions'),
     [{ type:'vraag', q1:'How many testing ducks are there?', a1:'12', note:'https://example.org', status:'nieuw', email:null, user_id:null }]);
-  for (let i = 0; i < 9; i++) assert.equal(await send('How many testing ducks are there now?'), 'ok');
+  for (let i = 0; i < 9; i++) assert.match(await send('How many testing ducks are there now?'), /^[0-9a-f-]{36}$/);
   assert.equal(await send('How many testing ducks are there now?'), 'busy');
   await from('192.0.2.21');
   await db.exec(`insert into netto_private.daily_senders select date_trunc('hour', now()) - interval '2 hours', 'oud', 1`);
-  for (let i = 0; i < 90; i++) { await from('203.0.113.' + (i >> 3)); assert.equal(await send('How many testing ducks are there now?'), 'ok', String(i)); }
+  for (let i = 0; i < 90; i++) { await from('203.0.113.' + (i >> 3)); assert.match(await send('How many testing ducks are there now?'), /^[0-9a-f-]{36}$/, String(i)); }
   await from('203.0.113.99');
   assert.equal(await send('How many testing ducks are there now?'), 'busy'); // 100 per uur voor iedereen samen
   assert.equal(await one(`select count(*)::integer from netto_private.daily_senders where sender = 'oud'`), 0);
@@ -509,6 +510,74 @@ test('Bezoeken tellen werkt nog, met een plafond per dag', async () => {
     alter table netto_private.usage_events enable trigger usage_cap`);
   await visit();
   assert.equal(await count(), 20000);
+});
+
+async function asAdmin(run) {
+  const admin = uuid();
+  await db.query('insert into public.admin_users values ($1)', [admin]);
+  await db.query(`select set_config('test.uid', $1, false)`, [admin]);
+  await db.exec('set role authenticated');
+  try { return await run((name, ...values) => one(`select public.${name}(${values.map((_, i) => '$' + (i + 1)).join(', ')})`, values)); }
+  finally { await db.exec(`reset role; select set_config('test.uid', '', false)`); }
+}
+
+test('Tellen: alleen dagtotalen, en onzin komt er niet in', async () => {
+  const count = (p_event, p_mode = '', p_referrer = '') => call('netto_count', { p_event, p_mode, p_device:'mobile', p_referrer });
+  await count('visit', '', 'news.example');
+  await count('visit', '', 'news.example');
+  await count('visit', '', '<script>');
+  await count('daily_finish', 'daily', 'news.example');
+  await count('share', 'daily');
+  for (const [event, mode] of [['visit', 'daily'], ['daily_start', ''], ['daily_start', null], ['race_start', ''], [null, '']]) await assert.rejects(count(event, mode), /Invalid count/);
+  assert.deepEqual(await rows('select event, mode, referrer, total from netto_private.usage_counts order by 1, 2, 3'), [
+    { event:'daily_finish', mode:'daily', referrer:'', total:1 }, { event:'share', mode:'daily', referrer:'', total:1 },
+    { event:'visit', mode:'', referrer:'', total:1 }, { event:'visit', mode:'', referrer:'news.example', total:2 }]);
+  // Duizenden verzonnen sites vullen de tabel niet.
+  await db.exec(`insert into netto_private.usage_counts select (now() at time zone 'Europe/London')::date, 'visit', '', 'mobile', 'x' || i, 1 from generate_series(1, 500) i`);
+  await count('visit', '', 'nieuw.example');
+  await count('visit', '', 'news.example');
+  assert.equal(await one(`select count(*)::integer from netto_private.usage_counts where referrer = 'nieuw.example'`), 0);
+  assert.equal(await one(`select total from netto_private.usage_counts where referrer = 'news.example'`), 3);
+  await assert.rejects(call('netto_admin_counts', {}), /permission denied/);
+  const data = await asAdmin(run => run('netto_admin_counts'));
+  assert.equal(data.days.length, 30);
+  assert.equal(data.days[0].finished, 1);
+  assert.equal(data.days[0].visits, 505);
+  assert.equal(data.referrers.length, 20);
+  await db.exec(`delete from netto_private.usage_counts where referrer like 'x%'`);
+});
+
+test('Berichten: alleen de beheerder plaatst ze, en je hoort alleen over je eigen vragen', async () => {
+  const news = (p_questions = []) => call('netto_news', { p_questions });
+  assert.deepEqual(await news(), { message:null, questions:{} });
+  assert.deepEqual(await news(null), { message:null, questions:{} });
+  for (const [name, args] of [['netto_admin_messages', {}], ['netto_admin_message_remove', { p_id:1 }], ['netto_admin_message_add', { p_text:'x', p_from:today, p_until:today }]]) await assert.rejects(call(name, args), /permission denied/);
+  // Ingelogd bij Supabase, maar geen beheerder.
+  await db.exec('set role authenticated');
+  await assert.rejects(db.query(`select public.netto_admin_message_add('x', current_date, current_date)`), /Admin only/);
+  await assert.rejects(db.query('select public.netto_admin_messages()'), /Admin only/);
+  await assert.rejects(db.query('select public.netto_admin_counts()'), /Admin only/);
+  await db.exec('reset role');
+  const london = await one(`select (now() at time zone 'Europe/London')::date::text`);
+  await asAdmin(async run => {
+    await run('netto_admin_message_add', '  Thanks for   <b>playing</b>! ', london, london);
+    await run('netto_admin_message_add', 'Later', await day(5), await day(6));
+    await assert.rejects(run('netto_admin_message_add', ' ', london, london), /check/);
+    await assert.rejects(run('netto_admin_message_add', 'Achterstevoren', await day(5), london), /check/);
+  });
+  const { message } = await news();
+  assert.equal(message.text, 'Thanks for <b>playing</b>!');
+  const [a, b, c, d] = (await rows('select id from public.question_submissions limit 4')).map(row => row.id);
+  assert.deepEqual((await news([a, b, c, d])).questions, {});
+  await db.query(`insert into netto_private.vraag_inbox (inzending_id, status) values ($1, 'verwerkt'), ($2, 'weg'), ($3, 'bespreken')`, [a, b, c]);
+  await db.query(`update public.question_submissions set status = 'geaccepteerd' where id = $1`, [d]);
+  const lost = uuid();
+  assert.deepEqual((await news([a, b, c, d, lost, null])).questions, { [a]:'yes', [b]:'no', [d]:'yes', [lost]:'no' });
+  await asAdmin(async run => {
+    assert.equal((await run('netto_admin_messages')).messages.length, 2);
+    await run('netto_admin_message_remove', message.id);
+  });
+  assert.equal((await news()).message, null);
 });
 
 test('Alles nog een keer draaien wist niets', async () => {
