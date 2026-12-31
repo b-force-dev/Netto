@@ -46,7 +46,7 @@ NOSCRIPT_RE = re.compile(re.escape(NOSCRIPT_BEGIN) + r".*?" + re.escape(NOSCRIPT
 # Routes die in de sitemap komen: de blijvende pagina's, geen losse puzzels of datums.
 # Volgorde = volgorde in de sitemap. Elke route staat ook in PAGES hieronder.
 SITEMAP_ROUTES = (
-    "", "daily", "how-to-play", "daily-archive", "about",
+    "", "daily", "how-to-play", "daily-archive", "about", "privacy",
 )
 
 # Zoekwoorden staan in gewone zinnen, niet als lijstje: ze zijn bedoeld voor mensen.
@@ -111,8 +111,8 @@ PAGES: dict[str, dict] = {
         "title": ("Leaderboard – see how you rank | Netto",
                   "Ranglijst – zie hoe jij scoort | Netto"),
         "description": (
-            "Today's best scores and the longest streaks in Netto. Pick a name and join.",
-            "De beste scores van vandaag en de langste reeksen in Netto. Kies een naam en doe mee.",
+            "Today's best scores and the longest streaks in Netto. Create an account and join.",
+            "De beste scores van vandaag en de langste reeksen in Netto. Maak een account en doe mee.",
         ),
         "h1": "Leaderboard",
         "body": ["Today's best scores and the longest streaks."],
@@ -130,6 +130,15 @@ PAGES: dict[str, dict] = {
             "B-Force writes and checks the questions. Every answer comes with its source.",
         ],
     },
+    "privacy": {
+        "title": ("Privacy | Netto", "Privacy | Netto"),
+        "description": (
+            "What Netto saves when you play, what an account adds, and how to remove it. No ads, no cookies.",
+            "Wat Netto bewaart als je speelt, wat er bij een account bijkomt en hoe je het weghaalt. Geen advertenties, geen cookies.",
+        ),
+        "h1": "Privacy",
+        "body": ["What Netto saves when you play, what an account adds, and how to remove it."],
+    },
 }
 
 # Pagina's die bestaan maar geen zoekresultaat horen te zijn.
@@ -145,6 +154,7 @@ UTILITY_PAGES: dict[str, dict] = {
         ),
         "h1": "Practice puzzle",
     },
+    "account": {"title": ("Account | Netto", "Account | Netto"), "h1": "Account"},
     "stats": {"title": ("Statistics | Netto", "Statistieken | Netto"), "h1": "Statistics"},
     "admin": {"title": ("Admin | Netto", "Beheer | Netto"), "h1": "Admin"},
 }

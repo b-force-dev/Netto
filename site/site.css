@@ -297,7 +297,7 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 }
 
 /* Uitleg en voorkeuren */
-:is([data-page=settings],[data-page=about]) #content { max-width:680px; margin:clamp(12px,4vh,50px) 0 0 }
+:is([data-page=settings],[data-page=about],[data-page=account],[data-page=privacy]) #content { max-width:680px; margin:clamp(12px,4vh,50px) 0 0 }
 [data-page=how] #content { margin-top:clamp(12px,4vh,50px) }
 .steps { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:20px clamp(28px,4vw,64px); counter-reset:step }
 .steps li { display:grid; align-content:start; gap:10px; font-size:clamp(18px,1.5vw,21px); line-height:1.4; text-wrap:pretty }
@@ -333,6 +333,8 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .about>p:first-child { font-size:clamp(20px,2vw,26px); line-height:1.35; color:white }
 .about>p { font-size:18px }
 .about details { margin-top:15px }
+.privacy { gap:10px }
+.privacy h2:not(:first-child) { margin-top:16px }
 .about details p { margin-bottom:10px }
 .portal dialog {
   width:min(415px,93%); color:#fff; background:var(--field); border-radius:24px;
@@ -355,7 +357,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   [data-page=stats] .stats-body { margin-top:15px }
 }
 @media(max-width:850px) {
-  :is([data-page=how],[data-page=settings],[data-page=about]) #content { max-width:none }
+  :is([data-page=how],[data-page=settings],[data-page=about],[data-page=account],[data-page=privacy]) #content { max-width:none }
   .steps { grid-template-columns:1fr; gap:16px }
   .steps li { grid-template-columns:22px 1fr; gap:12px; font-size:17px; align-items:baseline }
   .steps li::before { font-size:22px }
@@ -364,7 +366,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .questions { margin-top:24px }
 }
 @media(max-width:680px) {
-  :is([data-page=settings],[data-page=about],[data-page=how]) #content { margin-top:12px; padding-bottom:20px }
+  :is([data-page=settings],[data-page=about],[data-page=how],[data-page=account],[data-page=privacy]) #content { margin-top:12px; padding-bottom:20px }
   .questions p, .panel p { font-size:15px }
   .questions summary, .about summary { font-size:16px; padding-block:12px }
   .preferences { padding-inline:16px }
@@ -380,14 +382,35 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .ranking .lead h1 { font-size:clamp(44px,5vw,70px) }
 #mine { width:100%; margin-top:clamp(18px,4svh,34px) }
 .ranking #mine .play { margin-top:0 }
-.join { display:grid; gap:10px; max-width:440px }
+.join { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; max-width:440px }
 .join label { font-size:18px; font-weight:700 }
 .join div { display:flex; gap:10px }
 .join input { flex:1; min-width:0; height:54px; padding:0 18px; border:0; border-radius:16px; color:#fff; background:var(--field); font:600 19px/1 var(--text) }
 .join .action { min-height:54px }
 .join p { font-size:15px; font-weight:500; color:var(--light) }
 .join .wrong { color:#ffd0a8 }
-.join #leave { justify-self:start }
+/* Account maken, inloggen en wijzigen */
+.join .field { display:grid; grid-template-columns:minmax(0,1fr); gap:7px }
+.join .field p:empty, .join>p:empty { display:none }
+.join .field .wrong, .join [data-form] { font-size:16px; font-weight:600 }
+.join [aria-invalid] { box-shadow:0 0 0 2px #ffd0a8 }
+.join .reveal { min-width:72px; border-radius:16px; background:var(--tile); font-size:16px; font-weight:700 }
+.join #switch { justify-self:start }
+.join p a { color:#fff; text-decoration:underline; display:inline-block; padding:11px 0 }
+.portal dialog .join p { margin:0 }
+.portal dialog .join { gap:16px }
+.portal dialog .join input { background:var(--blue) }
+.portal dialog .join .action { min-height:50px }
+.change+.change { border-top:1px solid var(--line) }
+.change summary { display:flex; align-items:center; gap:14px; min-height:62px; cursor:pointer; font-size:19px; font-weight:700; list-style:none }
+.change summary::-webkit-details-marker { display:none }
+.change summary b { margin-left:auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500 }
+.change summary .icon { width:19px; height:19px; color:var(--light) }
+.change summary span:only-of-type+.icon { margin-left:auto }
+.change .join { padding:4px 0 24px }
+.change .action { justify-self:start }
+.leave { justify-content:space-between }
+#log-in { margin-top:8px; padding:0 4px }
 .portal .me .subtle { min-width:44px; justify-content:center }
 /* Een vraag insturen */
 .join.send { gap:20px; max-width:620px }

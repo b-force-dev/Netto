@@ -33,7 +33,7 @@ export function nextDaily(timer, onNewDay) {
 export const names = {
   stats: t('Statistieken', 'Statistics'), settings: t('Instellingen', 'Settings'), calendar: t('Daily-kalender', 'Daily calendar'),
   leaderboard: t('Ranglijst', 'Leaderboard'), how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
-  submit: t('Stuur een vraag in', 'Submit a question'),
+  submit: t('Stuur een vraag in', 'Submit a question'), account: 'Account', privacy: 'Privacy',
 };
 const paths = {
   menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
@@ -55,6 +55,7 @@ const paths = {
   pen: '<path d="m4 16 12-12a2.83 2.83 0 1 1 4 4L8 20l-5 1Z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
   calculator: '<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.1m3.35 0h.1m3.35 0h.1M8.5 16.8h.1m3.35 0h.1m3.35 0h.1"/>',
+  user: '<circle cx="12" cy="8" r="4.25"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
   trophy: '<path d="M7 3h10v6a5 5 0 1 1-10 0zM7 5H3c0 4 1 7 5 7m9-7h4c0 4-1 7-5 7m-4 2v6m-5 1h10"/>',
 };
 export const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
@@ -101,7 +102,7 @@ function menuContent(page) {
         <ol class="top" aria-busy="true"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ol>
       </section>
       <div class="pair">${link('stats', 'stats')}${link('how', 'how')}</div>
-      <div class="rest">${small('submit')}${small('settings')}${small('about', t('Over', 'About'))}</div>
+      <div class="rest">${small('account', esc(read('account')?.name || names.account))}${small('submit')}${small('settings')}${small('about', t('Over', 'About'))}${small('privacy')}</div>
     </nav>`;
 }
 // De top drie van vandaag. Zonder server of zonder namen blijft alleen de link naar de ranglijst over.

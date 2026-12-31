@@ -25,6 +25,8 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 - `rules.js` — som, score, datums en de volgorde van de Dailies;
 - `others.js` — vergelijken met andere spelers en de ranglijst (server: `supabase/daily_compare.sql`);
 - `board.js` — de pagina met de ranglijst;
+- `session.js` — accounts: inloggen, uitslagen samenvoegen, uitloggen (server: `supabase/accounts.sql`);
+- `account.js` — de pagina Account en het formulier voor aanmaken en inloggen;
 - `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
 - `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet;
@@ -67,6 +69,7 @@ python -m http.server 8765
 node --test site/tests/site.test.js
 node tests/daily-reliability.cjs
 node tests/daily-server.cjs
+node tests/accounts-db.mjs <map met node_modules/@electric-sql/pglite>   # alle SQL voor spelers, in een echte Postgres
 ```
 
 ## Website-kopie synchroniseren
