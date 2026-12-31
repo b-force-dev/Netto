@@ -143,7 +143,7 @@ export function single(root,kit) {
   const REST=.065, ON=-.485, OFF=.2;               // stand van de arm: in de steun, op de plaat, weggeslingerd
   let want=0, pace=0, wild=0, yaw=REST, angle=.5;
   return {
-    width:9.6,height:8.2,dir:[.55,8.2,6.9],look:[-.08,-.12,.1],halo:'#ffb27a',
+    width:10.7,height:8.2,dir:[.55,8.2,6.9],look:[-.2,-.12,.1],halo:'#ffb27a',
     set(n) { want=n; },
     update(t,dt) {
       const k=glide(dt,4);
