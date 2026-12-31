@@ -21,17 +21,14 @@ const PUZZEL = {
   1: { items: [
     { name: 'Flitsen', lab: 'per seconde', q: 'Hoeveel bliksemflitsen zijn er elke seconde op aarde?', is: 'bliksemflitsen per seconde', fact: 'Dat zijn er 2.640 per minuut.' },
     { name: 'Puppy’s', lab: 'in één nest', q: 'Hoeveel puppy’s zaten er in het grootste nest ooit?', is: 'puppy’s in één nest', fact: 'Allemaal van Tia, een Mastino Napoletano, in 2004.' },
-    { name: 'Concordes', lab: 'ooit gebouwd', q: 'Hoeveel Concorde-vliegtuigen zijn er ooit gebouwd?', is: 'Concordes gebouwd', fact: '14 daarvan gingen in de lijndienst vliegen.' }],
-    beats: { a: '44 flitsen', b: 'Elke puppy pakt een flits', lift: 'Er blijven 20 flitsen over', done: '44 − 24 = 20' } },
+    { name: 'Concordes', lab: 'ooit gebouwd', q: 'Hoeveel Concorde-vliegtuigen zijn er ooit gebouwd?', is: 'Concordes gebouwd', fact: '14 daarvan gingen in de lijndienst vliegen.' }] },
   13: { items: [
     { name: 'Honden', lab: 'gered', q: 'Hoeveel honden overleefden de ondergang van de Titanic?', is: 'honden overleefden de Titanic', fact: 'Ze waren allemaal klein en zaten in de hut bij hun baasje.' },
     { name: 'Eerste vlucht', lab: 'meter', q: 'Hoeveel meter vloog de Wright Flyer bij zijn eerste gemotoriseerde vlucht in 1903?', is: 'meter, de eerste motorvlucht', fact: 'Dat is korter dan de spanwijdte van een Boeing 747.' },
-    { name: 'Maanraket', lab: 'meter', q: 'Hoe hoog was de Saturnus V, de raket die voor het eerst mensen naar de maan bracht?', is: 'meter, de maanraket', fact: 'De Saturn V was hoger dan het Vrijheidsbeeld met sokkel.' }],
-    beats: { a: '3 honden, elk één vlucht', b: 'De eerste vlucht', lift: 'Drie vluchten op elkaar', done: '3 × 37 = 111' } },
+    { name: 'Maanraket', lab: 'meter', q: 'Hoe hoog was de Saturnus V, de raket die voor het eerst mensen naar de maan bracht?', is: 'meter, de maanraket', fact: 'De Saturn V was hoger dan het Vrijheidsbeeld met sokkel.' }] },
   5: { items: [
     { name: 'Eerste video', lab: 'seconden', q: 'Hoe lang duurt de eerste video die ooit op YouTube werd gezet?', is: 'seconden, de eerste YouTube-video', fact: 'YouTube-oprichter Jawed Karim vertelt in de dierentuin van San Diego over olifanten.' },
     { name: 'Eerste vlucht', lab: 'seconden', q: 'Hoeveel seconden duurde de eerste geslaagde motorvlucht van de gebroeders Wright?', is: 'seconden, de eerste motorvlucht', fact: 'Dat was op 17 december 1903.' },
-    { name: 'Vliegtuigje', lab: 'seconden', q: 'Wat is de langste tijd dat een papieren vliegtuigje in de lucht bleef?', is: 'seconden, de langste vlucht van een papieren vliegtuigje', fact: 'Gehaald door een team uit China in 2026.' }],
-    beats: { a: 'Eerst de video', lift: 'Dan de vlucht', done: '19 + 12 = 31' } },
+    { name: 'Vliegtuigje', lab: 'seconden', q: 'Wat is de langste tijd dat een papieren vliegtuigje in de lucht bleef?', is: 'seconden, de langste vlucht van een papieren vliegtuigje', fact: 'Gehaald door een team uit China in 2026.' }] },
 };
-export const translate = list => NL ? list.map(p => PUZZEL[p.id] ? { ...p, beats: PUZZEL[p.id].beats, items: p.items.map((it, i) => ({ ...it, ...PUZZEL[p.id].items[i] })) } : p) : list;
+export const translate = list => NL ? list.map(p => PUZZEL[p.id] ? { ...p, items: p.items.map((it, i) => ({ ...it, ...PUZZEL[p.id].items[i] })) } : p) : list;

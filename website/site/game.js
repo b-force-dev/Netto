@@ -73,7 +73,6 @@ function makeArt(puzzle) {
   container.hidden = false;
   $('#c').hidden = true;
   $('#labels').hidden = true;
-  document.body.classList.remove('story');
   return item => {
     const next = picture(puzzle.id, puzzle.items.indexOf(item));
     if (shown === next) return;
@@ -573,7 +572,6 @@ export async function play(key, puzzle) {
       canvas.addEventListener('webglcontextlost', fallback, { once:true });
       canvas.hidden = false;
       $('#labels').hidden = false;
-      body.classList.toggle('story', Boolean(puzzle.finale));
       if (phase === 'done') {
         const ready = scene.skip(current);
         // Er kan al een getal gekozen zijn voordat het beeld klaar was.

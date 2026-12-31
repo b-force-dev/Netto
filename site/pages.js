@@ -11,7 +11,7 @@ function how(page) {
   const vs = params.get('vs');
   const steps = [
     t('Schat voor elke vraag een heel getal.', 'Guess a whole number for each question.'),
-    t('Verander je antwoorden tot de som klopt: +, −, × of ÷.', 'Change your answers until the sum is right: +,\u00a0−,\u00a0×\u00a0or\u00a0÷.'),
+    t('Verander je antwoorden tot de som klopt: +, −, × of ÷. Tip bij ÷: begin met vraag 2 en 3 en vermenigvuldig ze.', 'Change your answers until the sum is right: +,\u00a0−,\u00a0×\u00a0or\u00a0÷. Tip for\u00a0÷: start with questions 2 and 3, then multiply them.'),
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
       'Submit once. The closer each guess, the higher your score.'),
   ];

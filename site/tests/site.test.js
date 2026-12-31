@@ -25,7 +25,7 @@ test('De puzzels volgen de nummers, vragen en antwoorden van de bron', () => {
       const q = 'q'+(i+1), field = row[q], label = row[q+'_label'];
       assert.equal(item.truth,field ? field.answer : row[q+'_answer']);
       assert.ok(item.q);
-      if (!puzzle.finale) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
+      if (puzzle.loadModels) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
       if (item.src) assert.match(item.src,/^https?:\/\//);
     });
   }

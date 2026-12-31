@@ -368,7 +368,7 @@ export class JetWorld {
     const white = () => C.set('#ffffff'); ahead(steps);
     this.guess = new Crowd(s, steps, mat, white, fly); this.real = new Crowd(s, steps, mat, white, fly);
     this.ghost = new Crowd(s, steps.slice(1), new THREE.MeshBasicMaterial({ color: '#8d2a5c' }), white, (i, t, o) => { put(i, o); return true; });
-    this.cl = Array.from({ length: 130 }, (_, i) => ({ x: (rnd(i) - .5) * 170, z: rnd(i + 500) * 200, s: .8 + rnd(i + 900) ** 2 * 2.1 })); this.warm = 0;
+    this.cl = Array.from({ length: 130 }, (_, i) => ({ x: (rnd(i) - .5) * 170, z: rnd(i + 500) * 200, s: .8 + rnd(i + 900) ** 2 * 2.1 }));
   }
   reset() { this.guess.clear(); this.real.clear(); this.ghost.clear(); this.mode = 'guess'; this.gone = false; }
   // Eén Concorde vliegt altijd voorop, ook als er nog niets is ingevuld.
