@@ -1,5 +1,6 @@
-/* Een zonnebloem naast een huis, op ware grootte zo hoog als de gok. Bij 1 centimeter is het een kiemplantje met een mier ernaast,
-   daarna groeit hij boven de tuin, het dak, het dorp en de wolken uit, tot de hele aarde zijn bloempot is. Alles in meters. */
+/* Een zonnebloem in een tuin met een huis, zo hoog als de gok. Bij 1 centimeter is het een kiemplantje met een mier ernaast,
+   daarna groeit hij boven de tuin, het dak, het dorp en de wolken uit, tot de hele aarde zijn bloempot is. Alles in meters.
+   Van een halve tot honderd meter groeit de tuin een stuk mee: je kunt de hoogte dus niet aan het huis afmeten. */
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
 import { join, noise, orb } from '../clay.js';
@@ -9,11 +10,12 @@ import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { clouds, planet, shared } from './earthview.js';
 import { lens } from './optics.js';
-import { AIR, SOIL, SUN, homestead, pieces as yard, sunlit } from './homestead.js';
+import { AIR, HOME, SOIL, SUN, homestead, pieces as yard, sunlit } from './homestead.js';
 
 const R=6.371e6, IDLE=1.72, mix=(a,b,k)=>a+(b-a)*k, C=new THREE.Color();
 // Verhoudingen bij elke hoogte in meters, vloeiend ertussen.
 const along=list=>{ const L=list.map(([h,v])=>[Math.log10(h),v]); return h=>{ const x=Math.log10(h); let i=1; while (i<L.length-1&&L[i][0]<x) i++; const [a,b]=[L[i-1],L[i]]; return a[1]+(b[1]-a[1])*clamp((x-a[0])/(b[0]-a[0])); }; };
+const LOG=[[-3,-3],[-.301,-.301],[2,1.31],[7,7],[9,9]], drawn=l=>{ let i=1; while (LOG[i][0]<l) i++; const [a,b]=[LOG[i-1],LOG[i]]; return a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]); }; // log van de gok naar log van de getekende hoogte
 const HEAD=along([[.03,.05],[.12,.10],[.5,.15],[1.7,.115],[4,.090],[14,.070],[60,.064],[2e3,.080],[1e5,.10],[1e7,.19]]);
 const THICK=along([[.01,.060],[.05,.036],[.2,.018],[.6,.0125],[1.7,.0105],[6,.0080],[30,.0070],[2e3,.0085],[1e7,.016]]);
 const LEAF=along([[.02,.10],[.08,.22],[.5,.235],[1.7,.165],[5,.115],[20,.078],[1e3,.078],[1e7,.115]]);
@@ -84,13 +86,13 @@ export function skyFlower(root,kit,item) {
     set(v) { n=v; },
     update(t,dt) {
       if (begin) { const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
-      const lg=n?Math.log10(n/100):Math.log10(IDLE), aim=n?0:1; s.l+=(lg-s.l)*(begin?1:glide(dt,3.6)); if (Math.abs(lg-s.l)<.0008) s.l=lg; s.idle+=(aim-s.idle)*(begin?1:glide(dt,4)); if (Math.abs(aim-s.idle)<.004) s.idle=aim; begin=false;
-      const h=s.l===lg&&n?n/100:10**s.l, idle=s.idle, r=h*HEAD(h), unit=8/h; u.time.value=t; u.unit.value=unit; all.scale.setScalar(unit); grow(h); wave(h,t);
+      const lg=n?drawn(Math.log10(n/100)):Math.log10(IDLE), aim=n?0:1; s.l+=(lg-s.l)*(begin?1:glide(dt,3.6)); if (Math.abs(lg-s.l)<.0008) s.l=lg; s.idle+=(aim-s.idle)*(begin?1:glide(dt,4)); if (Math.abs(aim-s.idle)<.004) s.idle=aim; begin=false;
+      const h=10**s.l, idle=s.idle, r=h*HEAD(h), unit=8/h; u.time.value=t; u.unit.value=unit; all.scale.setScalar(unit); grow(h); wave(h,t);
       plant.rotation.set(.006*Math.sin(t*.61),0,.010*Math.sin(t*.73)); head.rotation.set(-.10+.025*Math.sin(t*.9),-.26+.05*Math.sin(t*.5),.03*Math.sin(t*.7),'YXZ');
       // De mier loopt kleine rondjes en kijkt dan omhoog.
       bug.visible=h<.35; bug.rotation.x=-.16-.06*Math.sin(t*2.3); bug.position.x=.0105+.0007*Math.sin(t*.6);
       const space=smooth(2.5e4,5e5,h), th=h*THICK(h); u.thin.value=smooth(2.5e3,3e4,h); clear.thin.value=smooth(150,4e3,h); garden.near.visible=h<90; garden.crumbs.castShadow=h<.4; garden.crumbs.count=h<.7?garden.crumbs.instanceMatrix.count:170; garden.wide.visible=h<2500; garden.all.visible=h<6000; heap.visible=h>9; heap.scale.setScalar(th*mix(.3,1,smooth(9,60,h))); heap.scale.y*=mix(1,.7,smooth(1e4,1e6,h));
-      home??=garden.wide.children[0]; { const far=Math.max(0,th*3.0-3.4), d=Math.hypot(-5.8,-6.4); home.position.set(-5.8*(1+far/d),0,-6.4*(1+far/d)); }
+      home??=garden.wide.children[0]; { const far=Math.max(0,th*3.0-3.4), d=Math.hypot(HOME[0],HOME[1]); home.position.set(HOME[0]*(1+far/d),0,HOME[1]*(1+far/d)); }
       deck.see(smooth(90,600,h)*(1-smooth(9e3,1.8e4,h))); u.cloudy.value=.06*smooth(3e3,8e3,h)*(1-smooth(4e5,3e6,h));
       hemi.intensity=mix(1.3,.55,space); sun.intensity=mix(4.3,4.4,space); rim.intensity=mix(.9,1.5,space); sun.color.set('#ffd08a').lerp(C.set('#fff6e6'),space);
 

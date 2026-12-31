@@ -21,7 +21,7 @@ export const SOIL=`float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.23
     float rv=abs(p.y+880.-190.*sin(p.x*.0016+.4)); land=mix(land,hex(150.,184.,190.),smoothstep(30.+px,28.,rv));
     // Gazon met maaibanen, een grindpad en een bed met zwarte aarde.
     float r=length(p*vec2(1.,.92)+vec2(3.,4.)), mow=smoothstep(-.12,.12,sin(p.x*3.6+p.y*.9)); vec3 lawn=mix(hex(74.,118.,40.),hex(140.,172.,66.),clamp(.26+.18*mow+.45*(c.r-.5)+.5*(b.r-.5)+.5*(d.a-.5)+.35,0.,1.)); land=mix(lawn,land,smoothstep(33.,36.,r));
-    float path=abs(p.x+4.4+.5*sin(p.y*.35))-.62+(c.r-.5)*.3; if (p.y>-2.2) land=mix(land,mix(hex(196.,176.,140.),hex(150.,130.,104.),d.r*.8+e.r*.3),smoothstep(.10,-.04,path)*smoothstep(34.,28.,r));
+    float path=abs(p.x+4.9-.28*p.y+.3*sin(p.y*.35))-.62+(c.r-.5)*.3; if (p.y>-11.2) land=mix(land,mix(hex(196.,176.,140.),hex(150.,130.,104.),d.r*.8+e.r*.3),smoothstep(.10,-.04,path)*smoothstep(34.,28.,r));
     float bed=length(p*vec2(.62,1.))-.92+.16*(c.g-.5)+.10*(d.r-.5); vec3 dirt=mix(hex(66.,42.,28.),hex(142.,98.,64.),clamp(.15+.45*d.r+.30*(d.a-.5)+.55*(e.r-.3)+.8*(z.r-.5)+.4*(z.a-.5),0.,1.)); dirt*=1.-.35*smoothstep(.12,.0,z.b)*smoothstep(.0008,.0001,px); land=mix(land,dirt,smoothstep(.05,-.05,bed)); land*=1.-.4*smoothstep(.12,.0,abs(bed-.04)); return land; }`;
 
 /* Gewoon licht en echte schaduw, met de nevel van de middag erover. glsl mag de kleur veranderen; vM is de plek in meters. */
@@ -45,8 +45,8 @@ function floor(parent,u) { // een schijf die aan de rand overgaat in het land va
   const g=new THREE.RingGeometry(.0001,1,96,60), P=g.attributes.position, K=[]; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), r=Math.hypot(x,y), q=62*r**4.2; P.setXYZ(i,x/r*q,y/r*q,0); K.push(1,1,1,1-smooth(38,60,q)); } g.rotateX(-Math.PI/2); g.setAttribute('color',new THREE.Float32BufferAttribute(K,4)); g.deleteAttribute('uv');
   const m=new THREE.Mesh(g,sunlit(u,{ key:'grond',options:{ roughness:1,transparent:true },glsl:'vec2 p=vM.xz; diffuseColor.rgb=soil(p,length(fwidth(p))*.7)*.92;' })); m.receiveShadow=true; m.frustumCulled=false; m.renderOrder=-5; parent.add(m); return m;
 }
-const bedAt=(x,z)=>Math.hypot(x*.62,z)-.92, pathAt=(x,z)=>Math.abs(x+4.4+.5*Math.sin(z*.35))-.62;
-const HOME=[-5.8,-6.4,.34]; // plek en draaiing van het huis
+const bedAt=(x,z)=>Math.hypot(x*.62,z)-.92, pathAt=(x,z)=>Math.abs(x+4.9-.28*z+.3*Math.sin(z*.35))-.62;
+export const HOME=[-9.6,-15,.34]; // plek en draaiing van het huis
 const inHouse=(x,z,m)=>{ const dx=x-HOME[0], dz=z-HOME[1], c=Math.cos(HOME[2]), s=Math.sin(HOME[2]), a=dx*c-dz*s, b=dx*s+dz*c; return Math.abs(a)<3.4+m&&b>-2.6-m&&b<4.1+m; };
 function grass(parent,u) {
   const pos=[], nor=[], rgb=[]; for (let i=0; i<9; i++) { const a=i*2.4, r=.060*Math.sqrt((i+.5)/9), x=Math.sin(a)*r, z=Math.cos(a)*r, h=.045+.045*rnd(i+2), b=a+1.2+rnd(i), lx=x+Math.sin(b)*h*.55, lz=z+Math.cos(b)*h*.55, w=.0048, wx=Math.cos(b)*w, wz=-Math.sin(b)*w, my=h*.6, mx=x+(lx-x)*.35, mz=z+(lz-z)*.35, P=[[x-wx,0,z-wz],[x+wx,0,z+wz],[mx+wx*.8,my,mz+wz*.8],[mx-wx*.8,my,mz-wz*.8],[lx,h,lz]], T=[.5,.5,.95,.95,1.45]; for (const q of [0,1,2,0,2,3,3,2,4]) { pos.push(...P[q]); nor.push(Math.sin(b)*.25,.95,Math.cos(b)*.25); rgb.push(.225*T[q],.36*T[q],.055*T[q]); } }
@@ -100,7 +100,7 @@ export function homestead(root,u) {
   for (const f of pieces) f(); const all=new THREE.Group(), near=new THREE.Group(), wide=new THREE.Group(); all.add(near,wide); root.add(all); floor(all,u); grass(near,u); const crumbs=clods(near,u);
   const paint=sunlit(u,{ key:'huis',options:{ roughness:.8 },glsl:'vec4 a=texture2D(grain,vL.xy*.37+vL.z*.21), b=texture2D(grain,vL.zy*1.3+vL.x*.7); diffuseColor.rgb*=.84+.20*a.r+.16*b.a;' }), home=new THREE.Mesh(made.home,paint), pots=new THREE.Mesh(made.boxes,paint); home.castShadow=home.receiveShadow=true; home.add(pots); home.position.set(HOME[0],0,HOME[1]); home.rotation.y=HOME[2]; wide.add(home);
   const leaf=leafy(sunlit(u,{ key:'loof',options:{ roughness:1,side:2 },glsl:'if (vColor.g>vColor.r*1.2) { float g=texture2D(grain,vL.xz*3.1+vL.y*vec2(2.7,1.5)).a*.6+texture2D(grain,vL.xy*7.+vL.z).a*.4; diffuseColor.rgb*=.50+1.9*g*g; }' }));
-  many(wide,made.trees[0],leaf,[[4.8,-13,6.4],[9.6,-9.5,5.4],[-14.5,-11,7.4],[14.5,-17,7.6],[-2.4,-19,7.0],[21,-10,6.2],[-22,-7,6.6],[-11,-22,8.0]].map(([x,z,s],i)=>[x,0,z,i*1.7,s,s*(.92+.16*rnd(i))]),true);
+  many(wide,made.trees[0],leaf,[[8.6,-15,6.4],[14.8,-10.5,5.4],[-20,-12,7.4],[2.2,-27,7.2],[-2.4,-19,7.0],[21,-10,6.2],[-22,-7,6.6],[-11,-22,8.0]].map(([x,z,s],i)=>[x,0,z,i*1.7,s,s*(.92+.16*rnd(i))]),true);
   const far=[]; for (let i=0; i<2600&&far.length<100; i++) { const a=rnd(i*3+2)*tau, r=72+870*rnd(i*5+3)**1.6, x=Math.sin(a)*r, z=Math.cos(a)*r; if (noise(x*.013+40,3,z*.013+40)<.52) continue; const s=6+4*rnd(i+4); far.push([x,-.2,z,rnd(i)*tau,s*1.1,s,['#ffffff','#e6f0c0','#fff2c8'][i%3]]); } many(wide,made.trees[1],leaf,far);
   const rails=[]; for (let i=0; i<15; i++) rails.push([-1.1+i*2.72,0,-4.6-.0*i,0,1]); many(wide,made.fence,paint,rails,true);
   const beds=[[],[]]; for (let i=0; i<34; i++) { const x=-1.6+11*rnd(i*3+1), z=-4.05+.75*(rnd(i*5+2)-.5), k=rnd(i+3)<.45?0:1, s=.85+.5*rnd(i+6); beds[k].push([x,0,z,rnd(i+2)*tau,s,s*(.9+.3*rnd(i+8)),k?['#ffffff','#ffd2de','#f59ab8','#fff3c4','#f0785a'][i%5]:'#ffffff']); }
