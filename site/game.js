@@ -236,7 +236,7 @@ export async function play(key, puzzle) {
   function number(i, value, keep = false) {
     const el = tiles[i].querySelector('.num');
     if (!keep) {
-      if (el.tagName === 'INPUT') el.value = value || '';
+      if (el.tagName === 'INPUT') el.value = value && tapping ? fmt(value) : value || '';
       else el.textContent = value == null ? '?' : fmt(value);
     }
     el.dataset.len = String(value ?? '').length;
