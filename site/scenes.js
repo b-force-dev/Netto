@@ -1,6 +1,7 @@
 // Alleen laden voor de drie puzzels met een eigen wereld.
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
 import { LaunchWorld } from './launchpad.js';
+import { LitterWorld } from './litter.js';
 import { FlightWorld } from './firstflight.js';
 import { reveals } from './reveal.js';
 import { ZooWorld, face, board } from './zoo.js';
@@ -45,7 +46,7 @@ export function scenes(puzzle, canvas, setColour) {
   const stage = new Stage(canvas, 30);
   const types = {
     rate: () => new EarthWorld(stage),
-    litter: () => new PuppyWorld(stage),
+    litter: () => new LitterWorld(stage),
     fleet: () => new JetWorld(stage),
     dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
     flight: () => new FlightWorld(stage),
