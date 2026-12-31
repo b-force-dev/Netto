@@ -18,7 +18,7 @@ const PINS=[[.86,.02],[.70,.16],[.68,-.13],[.48,.19],[.44,-.17],[.26,.12],[.22,-
 const curve=()=>new THREE.CatmullRomCurve3(SOLE.map(([x,z])=>new THREE.Vector3(x,z,0)),true).getPoints(70);
 const rise=x=>.16*Math.max(0,x-.45)**1.6+.10*Math.max(0,-x-.1)**1.3;
 
-// Sprintspike: van felroze hak naar gele neus, met witte strepen, donkere kraag, dunne zool en stalen noppen.
+// Sprintspike: van felroze hak naar gele neus, met een witte bliksemflits, donkere kraag, dunne zool en stalen noppen.
 function spike() {
   const f=new Clay('#e9a51c',.12), list=[], dark='#1c1830';
   f.ball([-.76,.25,0],[.20,.24,.165]).ball([-.46,.24,0],[.40,.22,.155]).ball([.02,.20,0],[.46,.20,.195]).ball([.46,.145,0],[.42,.135,.245]).ball([.76,.115,-.01],[.20,.095,.17]);
@@ -30,7 +30,7 @@ function spike() {
   for (let i=0; i<P.count; i++) {
     const x=P.getX(i), y=P.getY(i)-rise(x), z=Math.abs(P.getZ(i)); if (C.getX(i)<.12&&C.getZ(i)>C.getX(i)*.8) continue; // de kraag blijft donker
     const shade=clamp(C.getX(i)/base.r,.25,1.1); c.copy(heel).lerp(toe,smooth(-.55,.75,x+y*.35));
-    const u=(x+.62*y+.52)/.155, line=smooth(.30,.20,Math.abs(u-Math.floor(u)-.5))*(u>0&&u<4?1:0)*smooth(.07,.11,z)*smooth(.045,.075,y)*smooth(.40,.33,y); c.lerp(white,line);
+    const v=clamp((y-.08)/.28), up=v>.5, wide=.03+.13*(up?1-v:v), line=smooth(wide+.02,wide-.02,Math.abs(x+.16-1.3*(y-.22)-(up?-.05:.05)))*smooth(.07,.11,z)*smooth(.06,.09,y)*smooth(.38,.34,y); c.lerp(white,line); // een bliksemflits op de zijkant
     c.lerp(white,smooth(.075,.055,y)).multiplyScalar(shade); C.setXYZ(i,c.r,c.g,c.b);
   }
   list.push([g,null,{gloss:.7}]);
