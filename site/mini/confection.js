@@ -9,7 +9,7 @@ import { smooth } from './diorama.js';
 import { HEX } from './optics.js';
 
 export const TALL=1.16, STEP=.80, STAGE=1.46, radius=i=>2.12+STEP*i;
-const rgb=c=>new THREE.Color(c).toArray(), blend=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+export const rgb=c=>new THREE.Color(c).toArray(), blend=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 
 /* Zoet en glanzend spul: aGloss is de glans. gleam(richting) is wat er in de zaal te spiegelen valt; uFire is het licht van de kaarsjes. */
 export const GLEAM=`${HEX} uniform float uFire, uTime; uniform vec3 uTint;
@@ -27,7 +27,7 @@ export function sweet(U,options={}) {
 }
 
 // Een rond vlak uit banen: at(baan,hoek) geeft [straal, hoogte, kleur, glans].
-function turned(rows,sides,at,down=false) {
+export function turned(rows,sides,at,down=false) {
   const P=[], C=[], G=[], I=[]; for (let j=0; j<rows; j++) for (let i=0; i<sides; i++) { const a=i/sides*tau, [r,y,c,g=0]=at(j,a); P.push(Math.sin(a)*r,y,Math.cos(a)*r); C.push(...c); G.push(g); if (j<rows-1) { const p=j*sides+i, q=j*sides+(i+1)%sides; down?I.push(p,p+sides,q,q,p+sides,q+sides):I.push(p,q,p+sides,q,q+sides,p+sides); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('aGloss',new THREE.Float32BufferAttribute(G,1)); g.setIndex(I); g.computeVertexNormals(); return g;
 }

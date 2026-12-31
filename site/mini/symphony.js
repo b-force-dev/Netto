@@ -19,7 +19,7 @@ const room=(T,gap)=>{ let n=0; for (let i=0; i<T; i++) for (const r of ring(i,ga
 const HALL=[]; for (let T=2; T<=FLOORS; T++) HALL.push(room(T,.31));
 const levels=n=>{ const k=HALL.findIndex(h=>h>=n); return k<0?FLOORS:k+2; };
 function plan(n,T) {
-  if (n<=12) { const up=n<3?n:Math.ceil(n/2), arc=(many,r,y,most)=>Array.from({ length:many },(_,i)=>{ const step=Math.min(.42,most/Math.max(1,many-1)), a=.05+(i-(many-1)/2)*step; return [Math.sin(a)*r,y,Math.cos(a)*r,1]; }); return [...arc(up,radius(0)-.24,DECK,2.3),...arc(n-up,radius(1)-.27,DECK-TALL,2.2)]; }
+  if (n<=26) { const up=n<3?n:Math.ceil(n/2), arc=(many,r,y,most)=>Array.from({ length:many },(_,i)=>{ const step=Math.min(.42,most/Math.max(1,many-1)), a=.05+(i-(many-1)/2)*step; return [Math.sin(a)*r,y,Math.cos(a)*r,1]; }); return [...arc(up,radius(0)-.24,DECK,2.3),...arc(n-up,radius(1)-.27,DECK-TALL,2.2)]; }
   let gap=.46; for (const g of [.46,.40,.35,.31,.27,.235,.20,.175,.15,.13]) { gap=g; if (room(T,g)>=n) break; } const rings=[]; for (let i=0; i<T; i++) for (const r of ring(i,gap)) rings.push([r,DECK-i*TALL,Math.floor(tau*r/gap)]); const all=rings.reduce((s,q)=>s+q[2],0); let left=Math.min(n,all), space=all; const out=[], size=mix(.42,1,smooth(.13,.42,gap));
   rings.forEach(([r,y,most],k)=>{ const here=Math.min(left,k===rings.length-1?left:Math.round(left*most/space)); left-=here; space-=most; for (let i=0; i<here; i++) { const a=i/here*tau+(k%2)*Math.PI/here+.02; out.push([Math.sin(a)*r,y,Math.cos(a)*r,size]); } }); return out;
 }
