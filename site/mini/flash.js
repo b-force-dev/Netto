@@ -8,6 +8,7 @@ import { rnd } from '../worlds.js';
 import { glide } from './flow.js';
 import { ground, mood } from './growth.js';
 import { smooth } from './diorama.js';
+const tau=Math.PI*2;
 
 const TOP=1.25, FLOOR=-3.05;
 
@@ -105,9 +106,16 @@ const farm = () => bake((g,{group,box,plate,rod,ball,disc})=>{
   for (let i=0; i<9; i++) box(g,'#cfc8e2',-1.05+i*.13,.05,.34,.014,.1,.014); box(g,'#cfc8e2',-.53,.075,.34,1.08,.014,.01);
 });
 
+const stopwatch=()=>bake((g,{disc,ring,box,ball})=>{
+  const flat=m=>{ m.rotation.x=Math.PI/2; return m; };
+  shine(flat(disc(g,'#c9c4e6',0,.72,0,.68,.18,.68,48)),.7); shine(ring(g,'#e9e5fa',0,.72,.09,.63,.045),.8); 
+  for (let i=0; i<12; i++) { const a=i/12*tau, m=box(g,'#3b356b',Math.sin(a)*.545,.72+Math.cos(a)*.545,.12,i%3?.018:.035,i%3?.05:.08,.012); m.rotation.z=-a; }
+  shine(disc(g,'#c9c4e6',0,1.46,0,.075,.14,.075,18),.7); shine(disc(g,'#e9e5fa',0,1.56,0,.13,.09,.13,22),.7);
+});
+
 let shapes;
 export function flash(root,kit) {
-  shapes ??= { cloud:cloud(), farm:farm() };
+  shapes ??= { cloud:cloud(), farm:farm(), watch:stopwatch() };
   mood(root,{sky:.95,key:1.7,rim:2.4,skyColor:'#c9d0ff',groundColor:'#3b3a86',keyColor:'#f3e6ff',rimColor:'#8aa0ff',from:[-5,8,5]});
   const { group,mesh }=kit, sky=group(root,0,TOP+.1,-.2);
   const vapour=matte({roughness:1,color:'#7d83bd'}); vapour.emissive=new THREE.Color('#6f5cff'); vapour.emissiveIntensity=0;
@@ -126,15 +134,19 @@ export function flash(root,kit) {
   const u=lightning(root);
   const pool=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:'#8d7bff',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
   pool.position.set(-.05,FLOOR+.1,.4); root.add(pool);
-  let n=0, reach=.2, age=9;
+  // Een stopwatch in het gras: het gele vlak is de gok, de wijzer loopt mee zolang de bliksem staat.
+  const watch=group(land,-2.35,.02,1.0); watch.rotation.y=.24; mesh(watch,shapes.watch,matte()); mesh(watch,new THREE.CircleGeometry(.6,56),new THREE.MeshBasicMaterial({ color:'#e6e1fb' }),0,.72,.105);
+  const wedge=mesh(watch,new THREE.RingGeometry(.09,.5,120,1,Math.PI/2,-tau),new THREE.MeshBasicMaterial({ color:'#ffce4d',side:THREE.DoubleSide }),0,.72,.115), hand=group(watch,0,.72,.135); kit.box(hand,'#c8344e',0,.2,0,.028,.56,.014); kit.ball(hand,'#c8344e',0,0,0,.055,.055,.02);
+  let n=0, reach=.2, age=9, part=0;
   return {
     height:7.5,width:7.4,dir:[0,.7,10],look:[0,-.15,0],halo:'#7d74ff',
     set(v) { if (v&&v!==n) age=0; n=v; },
     update(t,dt) {
       age+=dt;
-      // De gok bepaalt hoe ver hij reikt; zo lang als de gok (hooguit twaalf seconden) blijft hij staan.
-      const size=n?Math.min(1.12,.1+.62*Math.log10(1+n)/1.62*.82+Math.max(0,Math.log10(n/60))*.09):.36, hold=n?Math.min(12,n):6, cycle=hold+1.6, k=n?age%cycle:t%cycle;
+      // De gok bepaalt hoe ver hij reikt; zo lang als de gok blijft hij staan.
+      const size=n?Math.min(1.12,.1+.62*Math.log10(1+n)/1.62*.82+Math.max(0,Math.log10(n/60))*.09):.36, hold=n||6, cycle=hold+1.6, k=n?age%cycle:t%cycle;
       reach+=(size-reach)*glide(dt,9);
+      part+=((n?Math.min(60,n)/60:0)-part)*glide(dt,7); wedge.geometry.setDrawRange(0,Math.round(120*part)*6); hand.rotation.z=n&&dt?-Math.min(k,hold)/60*tau:0;
       const grow=dt?smooth(0,.35,k):1, fade=dt?1-.93*smooth(hold,hold+.9,k):1;
       const flick=dt?.94+.06*Math.sin(t*23)*Math.sin(t*9.3)+.25*Math.exp(-k*7):1;
       u.reach.value=reach*grow; u.power.value=fade*flick; u.bold.value=1.15;

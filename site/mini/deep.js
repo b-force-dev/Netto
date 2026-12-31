@@ -102,7 +102,7 @@ export function whaleDive(root,kit,item) {
   const snow=batch(root,new THREE.SphereGeometry(1,6,5),new THREE.MeshBasicMaterial({color:'#cfeaff',transparent:true,opacity:.55}),190);
   const spark=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:glowTexture(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),46); spark.frustumCulled=false; root.add(spark);
   // Een donkere waas achter het dier maakt het water met de diepte nachtelijk; de randen lossen op in de pagina.
-  const night=new THREE.Sprite(new THREE.SpriteMaterial({map:blotTexture(),color:'#010618',transparent:true,depthWrite:false,opacity:0})); night.position.z=-4.5; night.scale.set(36,30,1); night.renderOrder=-4; root.add(night);
+  const night=new THREE.Sprite(new THREE.SpriteMaterial({map:blotTexture(),color:'#010618',transparent:true,depthWrite:false,opacity:0})); night.position.z=-4.5; night.scale.set(36,25,1); night.renderOrder=-4; root.add(night);
   // Pas voorbij de diepste trog komt de bodem in zicht.
   const floor=mesh(root,new THREE.CircleGeometry(8,64).rotateX(-Math.PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:u,vertexShader:'varying vec2 p; void main(){ p=position.xz; vec3 q=position; q.y+=.18*sin(p.x*1.3)*cos(p.y*1.1); gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.); }',fragmentShader:'varying vec2 p; void main(){ float r=.5+.5*sin(p.y*5.+sin(p.x*1.7)*1.4); gl_FragColor=vec4(mix(vec3(.19,.24,.42),vec3(.3,.36,.55),r),smoothstep(1.,.25,length(p)/8.)); }'}));
   const walk=follow(6), o=new THREE.Object3D(), tint=new THREE.Color(), cold=['#7dffe0','#7fc4ff','#b79bff'];
@@ -112,16 +112,16 @@ export function whaleDive(root,kit,item) {
     set(n) { walk.set(n); },
     update(t,dt) {
       time.value=t; const now=walk.step(dt), n=now||60;
-      // 0 = vlak onder het oppervlak, 1 = zo diep als er licht te bedenken is.
-      const k=Math.min(1,Math.log10(1+n/8)/2.75), deep=smooth(.0,1,k), bottom=smooth(9000,12500,n);
+      // 0 = vlak onder het oppervlak, 1 = volledig donker. Elke keer tien keer zo diep is een even grote stap.
+      const k=Math.min(1,Math.log10(1+n/8)/3.9), deep=smooth(.0,1,k), bottom=smooth(9000,12500,n);
       fall+=dt*(now?.55+.5*k:.25);
       u.near.value=1-k; u.dim.value=.1+.9*(1-deep)**1.5;
       rays.position.y=-1.0+1.2*k;
-      const away=1/(1+7*k**1.7); top.position.set(-.35*k,1.9+1.75*k,-9*k); top.scale.setScalar(.35+.65*away); ship.scale.setScalar(.78*(.25+.75*away)); ship.rotation.set(.04*Math.sin(t*.9),-.35,.05*Math.sin(t*1.1)); ship.visible=k<.93;
-      night.material.opacity=.86*deep;
+      const away=1/(1+7*k**1.7); top.position.set(-.35*k,1.9+2.9*k**1.25,-9*k); top.scale.setScalar(.35+.65*away); ship.scale.setScalar(.78*(.25+.75*away)*Math.max(.001,1-smooth(.72,1,k))); ship.rotation.set(.04*Math.sin(t*.9),-.35,.05*Math.sin(t*1.1)); ship.visible=k<.995;
+      night.material.opacity=Math.min(1,1.12*deep);
       const [hemi,sun,back]=lamps; hemi.intensity=1.45-.95*deep; sun.intensity=3.1-2.15*deep; back.intensity=1.7+1.5*deep;
       // Steil naar beneden, neus linksonder. Op de bodem hangt hij met zijn snavel net boven het zand.
-      const pitch=.62+.32*smooth(0,.55,k)+.02*Math.sin(t*.6);
+      const pitch=.62+.45*k+.02*Math.sin(t*.6);
       beast.rotation.set(0,-1.08,0); swim.rotation.set(pitch,0,.08*Math.sin(t*.37)-.2);
       beast.position.set(.15+.12*Math.sin(t*.31),-.28+.1*Math.sin(t*.55)-.1*k,0); beast.scale.setScalar(1.17);
       tail.position.y=.12+.24*.93*Math.sin(t*1.7-1.42); tail.rotation.x=-.42*Math.cos(t*1.7-1.75);
