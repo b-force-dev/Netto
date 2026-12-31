@@ -164,7 +164,7 @@ export async function play(key, puzzle) {
   const body = document.body;
   const from = params.get('from');
   setup(label, practice ? href('how', { vs }) : ['stats', 'leaderboard'].includes(from) ? href(from) : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href());
-  const options = settings(), tapping = options.keys && coarse; // dan komt er nooit een toetsenbord in beeld
+  let options = settings(), tapping = options.keys && coarse, noDigits; // dan komt er nooit een toetsenbord in beeld
   const active = saved || round.draft;
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   const friend = asked(key); // de vraag die een vriend stuurde
@@ -520,46 +520,72 @@ export async function play(key, puzzle) {
   if (saved) reveal(saved, true);
   else {
     if (options.calculator) calculator();
-    if (options.keys) digits(press);
+    if (options.keys) noDigits = digits(press);
     pick(at, matchMedia('(hover:hover)').matches);
     round.track('start');
   }
-  // De vraag is meteen speelbaar. Alleen het beeld wacht op de 3D-modellen.
-  if (!options.worlds) return;
-  const canvas = $('#c'), view = $('#view');
+  // Een instelling die tijdens het spel verandert, geldt meteen. Je getallen en de vraag blijven staan.
+  document.addEventListener('netto:change', ({ detail:what }) => {
+    if (what === 'account') return;
+    options = settings();
+    tapping = options.keys && coarse;
+    if (what === 'calculator' && phase === 'play') {
+      $('#calculator')?.remove();
+      if (options.calculator) calculator();
+    }
+    if (what === 'keys' && phase === 'play') {
+      noDigits?.();
+      noDigits = options.keys ? digits(press) : null;
+      values.forEach((n, i) => { if (n) number(i, n); });
+      renew();
+    }
+    if (what === 'worlds') options.worlds ? live() : still();
+  });
+  const view = $('#view');
   view.onclick = e => {
     if (phase === 'done' && scene?.partAt) choose(scene.partAt(e.clientX));
   };
-  view.classList.add('loading');
-  const fallback = () => {
-    if (!canvas.isConnected) return;
+  function still() {
+    const old = $('#c');
+    old.replaceWith(old.cloneNode()); // het 3D-toneel stopt zodra zijn canvas weg is
+    $('#labels').replaceChildren();
+    view.classList.remove('loading');
+    flat();
+  }
+  function flat() {
     scene = null;
     $('#signs')?.remove();
     illustrate = makeArt(puzzle);
     if (phase === 'reveal') finish();
     else look();
-  };
-  try {
-    const open = await loadScenes(puzzle);
-    // Wie al antwoordt terwijl het beeld nog laadt, krijgt de scène zodra de onthulling klaar is.
-    while (canvas.isConnected && phase === 'reveal') await new Promise(done => setTimeout(done, 150));
-    if (!canvas.isConnected) return;
-    scene = open(canvas, setColour);
-    canvas.addEventListener('webglcontextlost', fallback, { once:true });
-    canvas.hidden = false;
-    $('#labels').hidden = false;
-    body.classList.toggle('story', Boolean(puzzle.finale));
-    if (phase === 'done') {
-      const ready = scene.skip(current);
-      // Er kan al een getal gekozen zijn voordat het beeld klaar was.
-      if (chosen >= 0) scene.together?.(current, chosen);
-      await ready;
-    }
-    else await look();
-    requestAnimationFrame(() => { if (canvas.isConnected && scene) $('#picture').hidden = true; });
-  } catch {
-    fallback();
-  } finally {
-    view.classList.remove('loading');
   }
+  // De vraag is meteen speelbaar. Alleen het beeld wacht op de 3D-modellen.
+  async function live() {
+    const canvas = $('#c'), fallback = () => { if (canvas.isConnected) flat(); };
+    view.classList.add('loading');
+    try {
+      const open = await loadScenes(puzzle);
+      // Wie al antwoordt terwijl het beeld nog laadt, krijgt de scène zodra de onthulling klaar is.
+      while (canvas.isConnected && phase === 'reveal') await new Promise(done => setTimeout(done, 150));
+      if (!canvas.isConnected) return;
+      scene = open(canvas, setColour);
+      canvas.addEventListener('webglcontextlost', fallback, { once:true });
+      canvas.hidden = false;
+      $('#labels').hidden = false;
+      body.classList.toggle('story', Boolean(puzzle.finale));
+      if (phase === 'done') {
+        const ready = scene.skip(current);
+        // Er kan al een getal gekozen zijn voordat het beeld klaar was.
+        if (chosen >= 0) scene.together?.(current, chosen);
+        await ready;
+      }
+      else await look();
+      requestAnimationFrame(() => { if (canvas.isConnected && scene) $('#picture').hidden = true; });
+    } catch {
+      fallback();
+    } finally {
+      if (canvas.isConnected) view.classList.remove('loading');
+    }
+  }
+  if (options.worlds) await live();
 }
