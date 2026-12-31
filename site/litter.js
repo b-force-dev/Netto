@@ -7,7 +7,7 @@ import { bake } from './craft.js';
 import { matte } from './studio.js';
 import { V, calm, clamp, rnd } from './worlds.js';
 import { farmhouse, hill, ROOM, HEARTH, RUG, SUN } from './farmhouse.js';
-import { makeMother, newborn, morsel, pelt, REST } from './mastino.js';
+import { makeMother, newborn, morsel, pelt, plump, REST } from './mastino.js';
 
 const EXACT = 3000, FIRST = 320, LONG = .27, tau = Math.PI * 2, HOME = [.2, .46]; // HOME: het warmste plekje, tegen haar buik
 const COATS = ['#c39a6c', '#4a4650', '#8a5f45', '#d8bd95', '#8f93a0', '#a9805a', '#5f4a42', '#e3d3b8'].map(c => new THREE.Color(c));
@@ -115,7 +115,7 @@ export class LitterWorld {
     this.tide = { value:-99 }; this.live = { value:1 }; const u = { uT:this.time, uTide:this.tide, uLive:this.live }, fur = this.fur = pupMatter(u, 'pup', 2.6), rough = pupMatter(u, 'ver', 2.6);
     this.room = new THREE.Group(); s.add(this.room);
     const batch = (geo, mat, cap, cast) => { const g = geo.clone(), m = new THREE.InstancedMesh(g, mat, cap), born = new THREE.InstancedBufferAttribute(new Float32Array(cap).fill(-99), 1); const low = new THREE.InstancedBufferAttribute(new Float32Array(cap), 1); g.setAttribute('aBorn', born); g.setAttribute('aFloor', low); m.setColorAt(0, COATS[0]); m.count = 0; m.frustumCulled = false; m.castShadow = cast; m.receiveShadow = !cast; this.room.add(m); return { m, born, low, cap }; };
-    this.near = [0, 1, 2].map(p => batch(newborn(p, 0), fur, 30, false)); this.mid = [0, 1, 2].map(p => batch(newborn(p, 1), fur, 190, false)); this.far = batch(morsel(), rough, EXACT, false); this.cast = batch(morsel(.9), rough, 900, true);
+    this.near = [0, 1, 2].map(p => batch(newborn(p, 0), fur, 30, false)); this.mid = [0, 1, 2].map(p => batch(newborn(p, 1), fur, 280, false)); this.round = batch(plump(), fur, 800, false); this.far = batch(morsel(), rough, EXACT, false); this.cast = batch(morsel(.9), rough, 900, true);
     this.born = new Float32Array(EXACT).fill(-99);
     this.pillow = new THREE.Mesh(cushion(), matte({ roughness:.8 })); this.pillow.castShadow = this.pillow.receiveShadow = true; s.add(this.pillow); this.pillow.position.set(.27, .02, .56); this.pillow.rotation.y = -.25;
     const solo = { x:.27, y:.092, z:.555, a:.35, s:LONG, pitch:.04, roll:0 }; this.solo = { ...solo, m:matrixOf(solo) };
@@ -131,7 +131,7 @@ export class LitterWorld {
   }
   warm(r) {
     const s = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.85, .85, .85, -.85, .1, 9), w = 1.7; cam.position.y = 5; cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0);
-    const mats = COATS.map(c => { const m = new THREE.MeshLambertMaterial({ vertexColors:true, color:c }); return m; }); s.background = new THREE.Color('#2c2422'); s.add(new THREE.AmbientLight('#ffffff', 1.1)); const d = new THREE.DirectionalLight('#ffffff', 2.4); d.position.set(-.5, 2, -.2); s.add(d);
+    const mats = COATS.map(c => { const m = new THREE.MeshLambertMaterial({ vertexColors:true, color:c }); return m; }); s.background = new THREE.Color('#6e513b'); s.add(new THREE.AmbientLight('#ffffff', 1.1)); const d = new THREE.DirectionalLight('#ffffff', 2.4); d.position.set(-.5, 2, -.2); s.add(d);
     for (let i = 0; i < 120; i++) { const x = (rnd(i * 3) - .5) * w, z = (rnd(i * 5 + 2) - .5) * w, g = newborn(i % 5 === 1 ? 1 : i % 5 === 3 ? 2 : 0, 1), a = rnd(i * 7) * tau; for (const p of [-w, 0, w]) for (const q of [-w, 0, w]) { if (Math.abs(x + p) > 1.05 || Math.abs(z + q) > 1.05) continue; const m = new THREE.Mesh(g, mats[Math.floor(rnd(i * 11) * COATS.length)]); m.position.set(x + p, i * .004, z + q); m.rotation.y = a; m.scale.setScalar(LONG); s.add(m); } }
     const old = r.getRenderTarget(), shadow = r.shadowMap.autoUpdate; r.setRenderTarget(this.tile); r.clear(); r.render(s, cam); r.setRenderTarget(old); r.shadowMap.autoUpdate = shadow;
   }
@@ -148,10 +148,10 @@ export class LitterWorld {
     const seen = q => { at.set(q.x - cam.x, q.y + lift - cam.y, q.z - cam.z); const f = at.dot(look); return f > .2 && Math.abs(at.dot(side)) < f * wide + .2 && Math.abs(at.dot(over)) < f * high + .2; };
     if (!sea && n > FIRST) for (let i = 0; i < count; i++) { const k = spot(list[i]); top.set(k, Math.max(top.get(k) ?? 0, list[i].y)); }
     const order = []; for (let i = 0; i < count; i++) if (sea ? seen(list[i]) : !(top.get(spot(list[i])) > list[i].y + .17)) order.push(i); order.sort((a, b) => away[a] - away[b]);
-    const all = [...this.near, ...this.mid, this.far, this.cast]; all.forEach(b => { b.m.count = 0; });
+    const all = [...this.near, ...this.mid, this.round, this.far, this.cast]; all.forEach(b => { b.m.count = 0; });
     const put = (b, i) => { const k = b.m.count++; b.m.instanceMatrix.array.set(list[i].m, k * 16); b.m.setColorAt(k, COATS[one ? 3 : Math.floor(rnd(i * 1.37 + 3) * COATS.length)]); b.born.array[k] = sea ? -99 : this.born[i]; b.low.array[k] = sea ? list[i].low : 0; };
-    const fine = count > 400 ? 12 : count > 60 ? 24 : 34, some = sea ? 84 : count > 1500 ? 24 : count > 400 ? 64 : 110;
-    order.forEach((i, rank) => { const v = one ? 1 : i % 6 === 2 ? 1 : i % 6 === 4 ? 2 : 0, a = this.near[v], b = this.mid[v]; if (rank < fine && a.m.count < a.cap) put(a, i); else if (rank < fine + some && b.m.count < b.cap) put(b, i); else put(this.far, i); if (this.cast.m.count < (count > 400 ? 360 : 900)) put(this.cast, i); });
+    const fine = sea ? 14 : count > 400 ? 16 : count > 60 ? 24 : 34, some = sea ? 200 : count > 400 ? 90 : 150;
+    order.forEach((i, rank) => { const v = one ? 1 : i % 6 === 2 ? 1 : i % 6 === 4 ? 2 : 0, a = this.near[v], b = this.mid[v]; if (rank < fine && a.m.count < a.cap) put(a, i); else if (rank < fine + some && b.m.count < b.cap) put(b, i); else if (this.round.m.count < 800) put(this.round, i); else put(this.far, i); if (this.cast.m.count < (count > 400 ? 360 : 900)) put(this.cast, i); });
     all.forEach(b => { b.m.instanceMatrix.needsUpdate = b.born.needsUpdate = b.low.needsUpdate = true; if (b.m.instanceColor) b.m.instanceColor.needsUpdate = true; });
     this.tide.value = sea ? 0 : -99;
   }

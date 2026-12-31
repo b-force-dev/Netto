@@ -100,6 +100,16 @@ export const morsel = (k = 1) => once('worstje' + k, () => {
   return g;
 });
 
+// Een paar meter weg: bol lijfje met kop, snuit, oren en vier stompjes.
+export const plump = () => once('propje', () => {
+  const ring = [[-.50, .03, .03, .14, .9], [-.44, .13, .12, .155, .95], [-.28, .2, .185, .185, 1], [-.08, .215, .2, .195, 1], [.1, .17, .16, .175, .9], [.2, .13, .13, .17, .66], [.3, .165, .155, .185, 1], [.41, .15, .135, .18, 1], [.5, .088, .078, .145, .72], [.575, .07, .06, .13, .55], [.605, .03, .028, .14, .16]], S = 8, pos = [], col = [], idx = [];
+  const blob = (list, n, x = 0) => { const o = pos.length / 3; list.forEach(([z, w, h, y, v], i) => { for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2 + .39, c = (Math.sin(a) * .22 + .78) * v; pos.push(x + Math.cos(a) * w, Math.max(0, y + Math.sin(a) * h), z); col.push(c, c, c); if (i) { const p = o + (i - 1) * n + j, q = o + (i - 1) * n + (j + 1) % n; idx.push(p, q, p + n, q, q + n, p + n); } } }); };
+  blob(ring, S); for (const s of [-1, 1]) { blob([[-.36, .04, .04, .05, .8], [-.22, .05, .045, .045, .85], [-.12, .012, .012, .03, .7]], 4, s * .2); blob([[.02, .04, .04, .05, .8], [.16, .045, .04, .04, .85], [.27, .012, .012, .03, .7]], 4, s * .19); const o = pos.length / 3; pos.push(s * .1, .315, .3, s * .205, .13, .22, s * .2, .11, .33, s * .13, .29, .37); for (const v of [.7, .4, .4, .7]) col.push(v, v, v); idx.push(...(s > 0 ? [o, o + 2, o + 1, o, o + 3, o + 2] : [o, o + 1, o + 2, o, o + 2, o + 3])); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const n = pos.length / 3; g.setAttribute('aGloss', new THREE.BufferAttribute(new Float32Array(n), 1)); g.setAttribute('aOwn', new THREE.BufferAttribute(new Float32Array(n), 1));
+  return g;
+});
+
 /* ---------- de moeder ----------
    Lijf dwars op de camera, heupen opzij gerold, kop tussen de voorpoten op de deken. Losse huid, dus overal plooien. */
 const body = () => once('lijf', () => {
