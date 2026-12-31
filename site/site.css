@@ -594,3 +594,6 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   #tryout .num:is([data-len="4"],[data-len="5"],[data-len="6"]) { --s:21px }
   #verdict { margin-top:8px; font-size:15px }
 }
+/* 404.html: het startscherm zonder Daily. */
+.lost h1 { font-size:clamp(46px,min(5.8vw,12svh),84px); white-space:normal; text-wrap:balance }
+@media(max-width:859px) { .lost h1 { font-size:clamp(38px,min(11.6vw,7.4svh),72px); line-height:1.04 } }

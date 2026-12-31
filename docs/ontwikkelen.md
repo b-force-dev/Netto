@@ -22,6 +22,7 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 - `home.js`, `stats.js` (kalender en statistieken), `pages.js` — de pagina's;
 - `game.js` — het speelbord: vraag voor vraag, som kloppend maken, onthulling, uitslag;
 - `practice.js` — de oefenpuzzel van How to play (`?practice=1`); `round.js` — wat een ronde bewaart en meetelt: de Daily wel, oefenen niet;
+- `tryout.js` — het stukje spel op How to play; `lost.js` — het kaartenhuis van `404.html`;
 - `rules.js` — som, score, datums en de volgorde van de Dailies;
 - `others.js` — vergelijken met andere spelers en de ranglijst (server: `supabase/daily_compare.sql`);
 - `board.js` — de pagina met de ranglijst;
@@ -29,7 +30,8 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 - `account.js` — de pagina Account en het formulier voor aanmaken en inloggen;
 - `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
-- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet;
+- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage en About, `N-i` voor wie 3D uitzet,
+  `how` en `lost` voor How to play en `404.html`;
 - `taal.js` — het spel is Engels; de Nederlandse teksten staan uit; `store.js` — localStorage; `live.js` — alleen online.
 
 **De Daily** wordt in de browser gekozen: vanaf 27 december 2026 (`firstDay`) komen de puzzels uit
