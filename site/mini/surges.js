@@ -108,7 +108,12 @@ function teeth(root,kit) {
   curve(tool,metal,[[1.16,0,0],[.75,0,0],[.51,.045,-.13],[.43,.063,-.08],[.48,.065,.07]],.032);
   ball(tool,metal,2.67,0,0,.11);
   solid(tray);
-  const enamel=batch(root,molar(),paint({roughness:.36}),780);
+  // Bij honderden kiezen blijft alleen het silhouet nog zichtbaar.
+  const contour=new THREE.Shape();
+  contour.moveTo(-.396,.25);
+  for(const [x,y] of [[-.31,.412],[-.16,.437],[0,.358],[.16,.437],[.31,.412],[.396,.25],[.38,.02],[.265,-.54],[.173,-.566],[0,-.116],[-.173,-.566],[-.265,-.54],[-.38,.02]]) contour.lineTo(x,y);
+  const small=join([[new THREE.ExtrudeGeometry(contour,{depth:.38,bevelEnabled:false}).translate(0,0,-.19),'#fff4d9']]);
+  const large=molar(),enamel=batch(root,large,paint({roughness:.36}),780);
   const shadow=batch(root,new THREE.PlaneGeometry(1.34,1.85).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#032f4b',transparent:true,map:glowTexture(),depthWrite:false}),780);
   let count=-1;
   return {width:7.85,height:5.7,dir:[1.2,9,5],halo:'#5fe1db',
@@ -116,6 +121,7 @@ function teeth(root,kit) {
       const amount=Math.round(tamed(n||12,540,780));
       if(count===amount)return;
       count=amount;
+      enamel.mesh.geometry=count>100?small:large;
       const cols=Math.ceil(Math.sqrt(count*2.23)),rows=Math.ceil(count/cols);
       const size=Math.min(1.45,5.7/Math.min(count,cols),2.49/rows);
       const pose=(o,i)=>{
@@ -126,7 +132,7 @@ function teeth(root,kit) {
       };
       shadow.update(count,pose);
       enamel.update(count,(o,i)=>{
-        pose(o,i);o.position.y+=size*.34;
+        pose(o,i);o.position.y+=size*(count>100 ? .19:.34);
         o.rotation.order='YXZ';o.rotation.x=Math.PI/2;
       });
     }};
