@@ -76,7 +76,7 @@ export function turningCube(root,kit,item) {
   shapes ??= { body:rounded(1,1,1,.12),tile:rounded(.84,.84,.05,.024,3),slab:rounded(SQ*8+4,2.4,SQ*8+4,.35,3),robin:robin(),cap:cap(),tufts:tufts(),leaf:leafGeo(),leafMap:leafMap() };
   const { group,mesh,sign,batch }=kit, scene=root.parent, tex=grit(), map={ value:tex }, clock={ value:0 };
   mood(root,{ sky:1,key:5,rim:1.2,rimColor:'#ffdcae' }); const [hemi,sun,fill]=scene.children.filter(o=>o.isLight); fill.position.set(6,3.5,9); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0008; sun.shadow.normalBias=.02; sun.shadow.radius=4; Object.assign(sun.shadow.camera,{ left:-12,right:12,top:12,bottom:-12,near:4,far:60 }); sun.position.copy(SUN).multiplyScalar(30); root.add(sun.target);
-  const shot=lens(scene,{ look:V(0,1.8,0),turn:0,up:.3,w:8,h:8 },(ratio,r,cam)=>{ cam.near=.4; cam.far=5000; cam.updateProjectionMatrix(); }), aim=scene.onBeforeRender, soft=softfocus(root,{ tall:430,glow:1.1 }), far=soft.far; soft.radius=.019; let first=true;
+  const shot=lens(scene,{ look:V(0,1.8,0),turn:0,up:.3,w:8,h:8 },(ratio,r,cam)=>{ cam.near=.4; cam.far=5000; cam.updateProjectionMatrix(); shot.w=base*mix(.78,1,smooth(.3,.9,ratio)); }), aim=scene.onBeforeRender, soft=softfocus(root,{ tall:430,glow:1.1 }), far=soft.far; soft.radius=.019; let first=true, base=7;
   scene.onBeforeRender=(r,s,cam)=>{ aim(r,s,cam); if (first) { first=false; for (const o of scene.children) if (o.isSprite) o.visible=false; } soft.draw(r,cam); };
 
   /* ---------- het park, onscherp ---------- */
@@ -168,7 +168,7 @@ export function turningCube(root,kit,item) {
       crownOf.rotation.y=turned; const snow=smooth(.35,.95,U.snow.value), green=smooth(.12,.95,U.moss.value), nest=smooth(7.75,7.95,x); hat.visible=snow>.02; hat.scale.set(1,snow,1); hat.position.y=.40*snow; bird.visible=nest>.01; bird.scale.setScalar(.98*nest); bird.rotation.x=.02*Math.sin(t*2.3); weeds.visible=green>.02; weeds.scale.set(1,Math.max(.02,green),1); flakes.mesh.visible=snow>.05;
       if (flakes.mesh.visible) flakes.update(90,(o,i)=>{ const p=(rnd(i)+t*(.05+.03*rnd(i+3)))%1; o.position.set((rnd(i+7)-.5)*17+.7*Math.sin(t*.8+i),mix(9.5,0,p),6-13*rnd(i+5)); o.scale.setScalar(snow*(.6+.9*rnd(i+9))); });
       // Camera: van bovenaf als er streepjes te tellen zijn, lager als het park het verhaal vertelt.
-      const count2=raw?smooth(-.3,.55,x)*(1-smooth(3.0,4.0,x)):0, tall=nest; shot.up=mix(mix(.27,.46,count2),.25,tall); shot.look.set(mix(.35,.1,count2),mix(mix(1.85,1.05,count2),3.0,tall),mix(0,1.35,count2)); shot.w=mix(mix(6.9,8.6,count2),8.6,tall); shot.h=mix(mix(7.2,9.0,count2),10.2,tall);
+      const count2=raw?smooth(-.3,.55,x)*(1-smooth(3.0,4.0,x)):0, tall=nest; shot.up=mix(mix(.27,.46,count2),.25,tall); shot.look.set(mix(.35,.1,count2),mix(mix(1.85,1.05,count2),3.0,tall),mix(0,1.35,count2)); base=mix(mix(6.9,8.6,count2),8.6,tall); shot.h=mix(mix(7.2,9.0,count2),10.2,tall);
     },
   };
 }
