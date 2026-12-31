@@ -26,7 +26,7 @@ function lots(from,count) {
       if (j===i) continue;
       const dx=points[j][0]-x, dz=points[j][1]-z, d=Math.hypot(dx,dz), nx=dx/d, nz=dz/d;
       if (j<i && d<best) { best=d; near=j; }
-      const cut=d/2-.11-(bank(...points[j])!==shore?.13:rnd(Math.min(i,j)*7+Math.max(i,j))>.8?.05:0), next=[];
+      const cut=d/2-.205-(bank(...points[j])!==shore?.17:rnd(Math.min(i,j)*7+Math.max(i,j))>.8?.05:0), next=[];
       for (let q=0; q<shape.length; q++) {
         const A=shape[q], B=shape[(q+1)%shape.length], p=A[0]*nx+A[1]*nz-cut, r=B[0]*nx+B[1]*nz-cut;
         if (p<=0) next.push(A);
@@ -139,7 +139,7 @@ function city(from,to) {
     }
     // Een boogbrug naar het dichtstbijzijnde eiland dat er al ligt.
     if (near!==null) {
-      const T=centre(near), dx=T[0]-x, dz=T[1]-z, l=Math.hypot(dx,dz), nx=dx/l, nz=dz/l, mx=(x+T[0])/2, mz=(z+T[1])/2, half=bank(x,z)!==bank(...T)?.3:.19, w=.042, parts=fine?7:3;
+      const T=centre(near), dx=T[0]-x, dz=T[1]-z, l=Math.hypot(dx,dz), nx=dx/l, nz=dz/l, mx=(x+T[0])/2, mz=(z+T[1])/2, half=bank(x,z)!==bank(...T)?.43:.29, w=.042, parts=fine?7:3;
       const p=(k,s,y)=>{ const u=-half+2*half*k; return [mx+nx*u-nz*s*w,quay+y+.1*Math.sin(Math.PI*k),mz+nz*u+nx*s*w]; };
       for (let k=0; k<parts; k++) {
         const a=k/parts, b=(k+1)/parts;
@@ -275,10 +275,10 @@ export function venice(root,kit,item) {
       if (few>NEAR && parts.length===1) build(NEAR,MAX);
       for (const { geo,starts,from,to } of parts) geo.setDrawRange(0,starts[clamp(Math.ceil(few),from,to)-from]);
       // De stad vult het beeld steeds verder. Binnen die ruimte worden de eilanden kleiner.
-      const size=Math.log10(Math.max(1,n)), wide=1.7+2.1*Math.min(1,size/2)+.3*Math.max(0,size-2);
+      const size=Math.log10(Math.max(1,n)), wide=2.05+.5*Math.min(5,size);
       const goal=Math.min(2.7,wide/(STEP*.93*Math.sqrt(few+.5)+.35)), k=dt&&!first?1-Math.exp(-dt*6):1;
       zoom+=(goal-zoom)*k;
-      town.scale.set(zoom,zoom*(1+.17*Math.min(2,size)),zoom);
+      town.scale.set(zoom,zoom,zoom);
       // De gondel ligt eerst midden in beeld en maakt dan plaats voor de stad.
       const aim=n>.5?1:0;
       away+=(aim-away)*k;
