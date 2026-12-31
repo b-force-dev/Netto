@@ -61,10 +61,12 @@ test('Score en kleurgrenzen', () => {
 });
 
 test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargrenzen', () => {
+  // Deze vier staan nog in de bibliotheek, maar komen niet meer als Daily.
+  const used = library.filter(p => ![7,29,31,38].includes(p.id));
   for (const start of ['2024-02-25','2026-03-20','2026-10-23','2026-12-27']) {
-    const ids = library.map((_,i)=>dailyId(shiftDay(start,i))).sort((a,b)=>a-b);
-    assert.deepEqual(ids,library.map(p=>p.id));
-    assert.equal(dailyId(start),dailyId(shiftDay(start,library.length)));
+    const ids = used.map((_,i)=>dailyId(shiftDay(start,i))).sort((a,b)=>a-b);
+    assert.deepEqual(ids,used.map(p=>p.id));
+    assert.equal(dailyId(start),dailyId(shiftDay(start,used.length)));
   }
   // Al gespeelde dagen mogen niet veranderen als er puzzels bij komen.
   assert.deepEqual([0,1,2,3,4,5].map(i => dailyId(shiftDay(firstDay,i))),[1,5,13,2,6,14]);
