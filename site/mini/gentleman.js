@@ -7,7 +7,7 @@ import { person } from './tailor.js';
 import { loft } from '../craft.js';
 
 export const TALL=1.785;                                         // kruin van het hoofd, zonder hoed
-const LINEN='#7f91a8', HAT='#8a6a4a', BAND='#33221c', SKIN='#d9a27c', CLOTH=10, FELT=11;
+const LINEN='#5c6a80', HAT='#8a6a4a', BAND='#33221c', SKIN='#d9a27c', CLOTH=10, FELT=11;
 const crease=u=>{ const q=1-Math.abs(Math.sin(u)); return q*q; }, bump=(d,w)=>Math.exp(-d*d/(w*w));
 
 const POSE={
@@ -33,7 +33,7 @@ const drape={
   },
   pants(x,y,z) {
     const l=POSE.legs[x>.03?0:1], K=l.knee, A=l.ankle, side=x-(A[0]+(K[0]-A[0])*Math.min(1,Math.max(0,(y-A[1])/(K[1]-A[1])))), bent=x>.03; let w=0;
-    if (y<.34) w+=.009*crease(y*36+side*(bent?16:-9)+z*8+2*noise(x*6,y*3,z*6))*bump(y-.155,.075);                             // breekt op de schoen
+    if (y<.34) w+=.0075*crease(y*27+side*(bent?15:-9)+z*7+2*noise(x*6,y*3,z*6))*bump(y-.19,.07);                             // breekt op de schoen
     if (y>.24&&y<.74) w+=(bent?.0085:.004)*crease(y*24-side*20-z*10+noise(x*8,y*4,z*8))*bump(y-.49,.1);                              // knie
     if (y>.58) w+=.0065*crease((y-1.1*Math.abs(side))*19+(bent?.8:2)+noise(x*6,y*5,z*6))*bump(y-.77,.08);                    // lies
     if (y<.66) w+=.0045*Math.sin(side*46+noise(x*5,y*2,z*5)*3)*bump(y-.33,.14);
@@ -62,7 +62,7 @@ function dress(p) {
   return list.map(([g,c,o],i)=>{
     if (i>1&&i<12) { const [x,,z]=POSE.legs[i<7?0:1].ankle; g.translate(-x,0,-z).scale(1.13,1.06,1.2).translate(x,0,z); }
     const a=g.attributes.color?.array; if (!a||o?.gloss) return [g,c,o]; let d=0; for (let k=0;k<a.length;k+=3) d+=Math.abs(a[k]/(a[k+2]+.004)-ratio); if (d/(a.length/3)>.3) return [g,c,o];
-    for (let k=0;k<a.length;k++) a[k]=linen[k%3]*(.36+.64*Math.min(1,a[k]/linen[k%3])); return [g,null,{ gloss:CLOTH }];
+    for (let k=0;k<a.length;k++) a[k]=linen[k%3]*(.42+.58*Math.min(1,a[k]/linen[k%3])); return [g,null,{ gloss:CLOTH }];
   });
 }
 

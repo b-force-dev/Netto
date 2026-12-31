@@ -69,7 +69,7 @@ function row() {
     // Kapperspaal: glazen koker met een draaiende streep, tussen twee koperen kappen.
     const [px,py,pz]=pole.toArray(); kind(disc(g,'#ffffff',px,py,pz,.105,.86,.105,28),POLE); for (const s of [-1,1]) { shine(disc(g,'#d8b46a',px,py+s*.47,pz,.13,.1,.13,28),.9); shine(ball(g,s>0?'#fbf3e0':'#d8b46a',px,py+s*.56,pz,.105,.1,.105),.7); rod(g,'#d8b46a',[px,py+s*.47,pz],[px,py+s*.47,FRONT],.03); }
     // Straatlantaarns van gietijzer.
-    for (const [X,Z,turn] of [[-.85,-.5,0],[-17.5,-.55,0],[18,-.55,0]]) { const s=(m,q=.35)=>shine(m,q), c='#26382f'; const l=k.group(g,X,CURB,Z); s(lathe(l,c,[[0,0],[.2,0],[.2,.09],[.165,.13],[.15,.5],[.11,.62],[.115,.68],[.072,.76],[.058,1.6],[.075,1.64],[.058,1.7],[.045,3.15],[.085,3.2],[.05,3.27],[.09,3.4],[.13,3.46],[0,3.47]],24)); for (let i=0;i<8;i++) { const a=i/8*tau; s(box(l,c,Math.sin(a)*.155,.3,Math.cos(a)*.155,.03,.34,.03,.01)); } s(lathe(l,'#fdf1d6',[[.1,3.46],[.17,3.58],[.185,3.7],[.15,3.86],[.09,3.96],[0,3.98]],26),.85); s(lathe(l,c,[[.1,3.95],[.06,4.0],[.02,4.06],[0,4.12]],16)); }
+    for (const [X,Z,turn] of [[-.3,-.5,0],[-17.5,-.55,0],[18,-.55,0]]) { const s=(m,q=.35)=>shine(m,q), c='#26382f'; const l=k.group(g,X,CURB,Z); s(lathe(l,c,[[0,0],[.2,0],[.2,.09],[.165,.13],[.15,.5],[.11,.62],[.115,.68],[.072,.76],[.058,1.6],[.075,1.64],[.058,1.7],[.045,3.15],[.085,3.2],[.05,3.27],[.09,3.4],[.13,3.46],[0,3.47]],24)); for (let i=0;i<8;i++) { const a=i/8*tau; s(box(l,c,Math.sin(a)*.155,.3,Math.cos(a)*.155,.03,.34,.03,.01)); } s(lathe(l,'#fdf1d6',[[.1,3.46],[.17,3.58],[.185,3.7],[.15,3.86],[.09,3.96],[0,3.98]],26),.85); s(lathe(l,c,[[.1,3.95],[.06,4.0],[.02,4.06],[0,4.12]],16)); }
     // Kleine dingen in de goot, voor wie heel klein gokt: een kroonkurk, een cent en een eikel.
     const cap=k.group(g,-.075,.002,.088); cap.rotation.z=.1; for (let i=0;i<21;i++) { const a=i/21*tau; shine(ball(cap,'#b9362d',Math.sin(a)*.0142,.0028,Math.cos(a)*.0142,.0021,.0032,.0021),.6); } shine(disc(cap,'#c93d32',0,.0045,0,.0142,.004,.0125,30),.6); shine(disc(cap,'#f3e6c8',0,.0067,0,.0075,.0004,.0075,24),.5);
     const cent=shine(disc(g,'#b5713c',.012,.0016,.105,.0095,.0015,.0095,40),.75); cent.rotation.z=.05; shine(k.ring(g,'#c98650',.012,.0026,.105,.0089,.0005),.8).rotation.x=Math.PI/2;
@@ -120,7 +120,7 @@ for (let i=0;i<8;i++) TREES.push([-70-i*12,-6.5,1+.25*rnd(i+70),i]);
 function puff() {
   const n=192, c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'), im=x.createImageData(n,n), B=[]; for (let i=0;i<22;i++) { const a=rnd(i)*tau, r=Math.sqrt(rnd(i+40)); B.push([.5+Math.cos(a)*r*.27,.52+Math.sin(a)*r*.13-(rnd(i+7)>.6?.05:0),.09+.11*rnd(i+20)]); }
   const dens=(u,v)=>{ let d=0; for (const [a,b,r] of B) { const q=((u-a)**2+(v-b)**2)/(r*r); if (q<1) d+=(1-q)**2; } return d; }, warm=[255,243,226], cool=[206,193,206];
-  for (let j=0;j<n;j++) for (let i=0;i<n;i++) { const u=i/n, v=j/n, w=.018*(Math.sin(u*41+v*23)+Math.sin(v*57-u*19)), d=dens(u+w,v+w*.7), away=dens(u+w-.055,v+w*.7-.05), k=clamp(.62+(d-away)*.55+(.5-v)*.9), p=4*(j*n+i); for (let q=0;q<3;q++) im.data[p+q]=cool[q]+(warm[q]-cool[q])*k; im.data[p+3]=245*smooth(.02,1.15,d); }
+  for (let j=0;j<n;j++) for (let i=0;i<n;i++) { const u=i/n, v=j/n, w=.010*(Math.sin(u*31+v*17+2*Math.sin(v*23))+Math.sin(v*47-u*13)+.6*Math.sin(u*83+v*71)), d=dens(u+w,v+w*.7), away=dens(u+w-.055,v+w*.7-.05), k=clamp(.62+(d-away)*.55+(.5-v)*.9), p=4*(j*n+i); for (let q=0;q<3;q++) im.data[p+q]=cool[q]+(warm[q]-cool[q])*k; im.data[p+3]=245*smooth(.0,1.7,d)*smooth(.98,.62,v); }
   x.putImageData(im,0,0); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
 }
 
@@ -130,7 +130,7 @@ function puff() {
 function plain() { const g=new THREE.RingGeometry(0,1,72,40), p=g.attributes.position; for (let i=0;i<p.count;i++) { const x=p.getX(i), y=p.getY(i), r=Math.hypot(x,y); if (r>0) { const k=(Math.exp(r*13.7)-1)/r*.0101; p.setXY(i,x*k,y*k); } } return g.rotateX(-Math.PI/2); }
 const drawn=cm=>{ const h=cm/100; return h<=200?h:200*6**(1-Math.exp(-.62*Math.log10(h/200))); };
 // Beeldhoogte in meters bij zijn lengte in meters: het deel dat hij vult groeit vloeiend mee.
-const SHOTS=[[.01,.17],[.05,.42],[.2,1.2],[.6,2.55],[1,3.15],[1.72,4.3],[2.6,5.2],[4,6.5],[8,10.4],[30,35.5],[100,116],[200,226],[400,300],[1200,440]].map(p=>p.map(Math.log));
+const SHOTS=[[.01,.17],[.05,.42],[.2,1.32],[.6,2.55],[1,3.15],[1.72,4.3],[2.6,5.2],[4,6.5],[8,10.4],[30,35.5],[100,116],[200,226],[400,300],[1200,440]].map(p=>p.map(Math.log));
 function shot(h) { const x=clamp(Math.log(h),SHOTS[0][0],SHOTS.at(-1)[0]), n=SHOTS.length; let i=0; while (i<n-2&&x>SHOTS[i+1][0]) i++; const [a,b]=[SHOTS[i],SHOTS[i+1]], s=j=>j<1||j>n-2?0:(SHOTS[j+1][1]-SHOTS[j-1][1])/(SHOTS[j+1][0]-SHOTS[j-1][0]), w=b[0]-a[0], t=(x-a[0])/w, u=t*t, v=u*t; return Math.exp((2*v-3*u+1)*a[1]+(v-2*u+t)*(i?s(i):.55)*w+(3*u-2*v)*b[1]+(v-u)*(i<n-2?s(i+1):.35)*w); }
 
 export const parts={ row:()=>row().geo,town,treeGeo };
@@ -145,8 +145,8 @@ export function giant(root,kit) {
   many(root,S.row); many(root,S.town); const signs=still(mesh(root,S.names.g,sky.letters(S.names.map))); signs.renderOrder=2;
   const trees=many(root,S.tree,TREES.length), o=O; TREES.forEach(([x,z,s,i],j)=>{ o.position.set(x,-.05,z); o.rotation.y=i*2.1; o.scale.set(s,s*(.9+.25*rnd(i+8)),s); o.updateMatrix(); trees.setMatrixAt(j,o.matrix); trees.setColorAt(j,tint.set(['#ffffff','#f3d79a','#d8e0b4','#ffc987'][i%4])); });
   const cars=many(root,S.car,4); [[-8.6,1.32,Math.PI/2,'#ffffff'],[-18.4,1.3,Math.PI/2,'#ffd9a8'],[12.5,1.3,Math.PI/2,'#e8b0a0'],[-37,9.7,-Math.PI/2,'#cfd6de']].forEach(([x,z,a,c],i)=>{ o.position.set(x,0,z); o.rotation.set(0,a,0); o.scale.setScalar(1); o.updateMatrix(); cars.setMatrixAt(i,o.matrix); cars.setColorAt(i,tint.set(c)); });
-  const ink='#2a1a1c', soft=(p,x,y,z,w,d,q)=>{ const m=blot(p,w,d,ink,q,y); m.position.x=x; m.position.z=z; m.renderOrder=3; return m; }, decals=[]; for (const [x,z] of [[-8.6,1.32],[-18.4,1.3],[12.5,1.3]]) decals.push(soft(root,x,.012,z,2.5,1.15,.75)); decals.push(soft(root,-.85,CURB+.006,-.5,.36,.36,.6));
-  const dog=group(root,.34,CURB,-.5), head=group(dog,0,.425,.062); many(dog,S.dog.body); many(head,S.dog.head); const tail=many(dog,S.dog.tail); tail.position.set(0,.075,-.205); dog.rotation.y=-.3; decals.push(soft(dog,0,.004,-.02,.2,.24,.7));
+  const ink='#2a1a1c', soft=(p,x,y,z,w,d,q)=>{ const m=blot(p,w,d,ink,q,y); m.position.x=x; m.position.z=z; m.renderOrder=3; return m; }, decals=[]; for (const [x,z] of [[-8.6,1.32],[-18.4,1.3],[12.5,1.3]]) decals.push(soft(root,x,.012,z,2.5,1.15,.75)); decals.push(soft(root,-.3,CURB+.006,-.5,.36,.36,.6));
+  const dog=group(root,.66,CURB,-.44), head=group(dog,0,.425,.062); many(dog,S.dog.body); many(head,S.dog.head); const tail=many(dog,S.dog.tail); tail.position.set(0,.075,-.205); dog.rotation.y=-.52; decals.push(soft(dog,0,.004,-.02,.2,.24,.7));
   const man=group(root); many(man,S.man); decals.push(soft(man,-.1,.004,0,.17,.24,.75),soft(man,.2,.004,.12,.17,.24,.7));
   const mist=group(root), P=[]; for (let i=0;i<34;i++) { const front=i%2===0, m=new THREE.Sprite(new THREE.SpriteMaterial({ map:S.puff,transparent:true,depthWrite:false,rotation:(rnd(i)-.5)*.4 })); m.renderOrder=front?9:4; mist.add(m); P.push({ m,front,x:(rnd(i*3)-.5)*2.5,y:rnd(i*5+1),s:.55+.5*rnd(i+2),pace:.3+.7*rnd(i+6) }); }
   scene.background=null; sky.u.uPole.value.set(pole.x,pole.z);
@@ -162,7 +162,7 @@ export function giant(root,kit) {
     const wide=Math.max(1,(.86/aspect)**.7), f=F*wide, d=f/(2*tan*high), giantly=mood1(12,90), yaw=YAW-.62*giantly, pitch=.045+.13*(1-mood1(.02,.6))-.045*mood1(1.2,2.4)*(1-mood1(4,12))+.05*mood1(6,40)+.13*mood1(60,500);
     side.set(Math.cos(yaw),0,-Math.sin(yaw)); look.copy(foot).addScaledVector(side,-f*(.035+.03*smooth(.7,1.2,aspect))); look.y=f*(.405-.02*giantly)-(wide-1)*f*.02; way.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
     cam.position.copy(look).addScaledVector(way,d); cam.position.y=Math.max(cam.position.y,.02*f); cam.lookAt(look); cam.near=d*.03; cam.far=14000; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
-    sky.u.uHaze.value.set(d*1.15,110+11*f,.94);
+    sky.u.uHaze.value.set(d*1.15,165+12*f,.92);
     busy=true; eye.copy(foot).addScaledVector(side,-f*.1); eye.y=f*.35; sky.shadow(r,scene,eye,f*(h>40?1.25:1.75)+1.5*Math.min(1,f),[sky.dome,ground,mist,signs,...decals]); busy=false;
   };
   scene.onAfterRender=(r,s,cam)=>{ if (busy||!kept||!cam.isPerspectiveCamera) return; cam.near=kept.near; cam.far=kept.far; cam.position.copy(kept.p); cam.quaternion.copy(kept.q); cam.updateProjectionMatrix(); kept=null; };
@@ -174,10 +174,10 @@ export function giant(root,kit) {
       h=size.step(dt)/100; F=shot(h); sky.u.uTime.value=t;
       // Hij staat in de goot en stapt verder de straat op naarmate zijn schoenen groter worden.
       foot.set(0,0,.05+.3*smooth(0,1.2,h)+.14*h+2*smooth(2.4,7,h)); man.position.copy(foot); man.scale.setScalar(h/TALL); man.rotation.set(0,.92-.5*mood1(12,90),.003*Math.sin(t*.7)); 
-      const sway=.05*Math.sin(t*.8); dog.visible=h<60; head.rotation.set(clamp(-Math.atan2(h*.93-.55,Math.hypot(foot.z+.45,.4)),-1.02,.62)+.02*Math.sin(t*1.3),sway,.06+.05*Math.sin(t*.55),'YXZ'); tail.rotation.set(-.25,0,.35*Math.sin(t*7)*(.4+.6*Math.max(0,Math.sin(t*.6))));
+      const sway=.05*Math.sin(t*.8); dog.visible=h<60; head.rotation.set(clamp(-Math.atan2(h*.93-.55,Math.hypot(foot.z+.45,.66)),-1.02,.62)+.02*Math.sin(t*1.3),sway,.06+.05*Math.sin(t*.55),'YXZ'); tail.rotation.set(-.25,0,.35*Math.sin(t*7)*(.4+.6*Math.max(0,Math.sin(t*.6))));
       // Wolken op de hoogte waar hij uit beeld verdwijnt.
       const up=smooth(Math.log(70),Math.log(260),Math.log(h)), over=smooth(Math.log(190),Math.log(420),Math.log(h)); mist.visible=up>.01; if (mist.visible) { const yaw=YAW-.62*mood1(12,90), f=F*1.15, a=V(Math.cos(yaw),0,-Math.sin(yaw)), b=V(Math.sin(yaw),0,Math.cos(yaw));
-        for (const [i,{ m,front,x,y,s,pace }] of P.entries()) { const X=((x+t*.012*pace+1.5)%3)-1.5, near=front?.19*h:-.35*h-f*.3*y; m.position.copy(foot).addScaledVector(a,X*f*.62*(front?.8:1.5)).addScaledVector(b,near); m.position.y=front?f*(.74+.16*y+.16*(1-over)):f*(.62+.42*y); const w=f*s*(front?.62:.72); m.scale.set(w,w*.72,1); m.material.opacity=(front?over:up*.85)*smooth(1.5,1.2,Math.abs(X)); m.visible=m.material.opacity>.01; } }
+        for (const [i,{ m,front,x,y,s,pace }] of P.entries()) { const X=((x+t*.012*pace+1.5)%3)-1.5, near=front?.19*h:-.35*h-f*.3*y; m.position.copy(foot).addScaledVector(a,X*f*.62*(front?.8:1.5)).addScaledVector(b,near); m.position.y=front?f*(.68+.24*y+.16*(1-over)):f*(.62+.42*y); const w=f*s*(front?.62:.72); m.scale.set(w,w*.72,1); m.material.opacity=(front?over:up*.85)*smooth(1.5,1.2,Math.abs(X)); m.visible=m.material.opacity>.01; } }
     },
   };
 }

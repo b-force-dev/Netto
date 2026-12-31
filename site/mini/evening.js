@@ -54,8 +54,8 @@ export function evening() {
     else if(k<3.5){ // glas: bovenin spiegelt de lucht, beneden kijk je de verlichte winkel in
       R=reflect(look,normalize(N+vec3(.025*(n2(q*1.7)-.5),.05*(n2(q*1.3+4.)-.5),.0))); R.y=abs(R.y); sheen=min(.9,.10+.9*pow(edge,4.)); inside=col*.16;
       if(k>2.5){ vec3 v=look; v.z=min(v.z,-.04); float t=2.6/-v.z; vec3 p=vObj+v*t; float ceil_=step(3.05,p.y); if(ceil_>.5){ t=(3.05-vObj.y)/max(v.y,.001); p=vObj+v*t; } float floor_=step(p.y,.2);
-        vec2 s=vec2(p.x/.17,p.y/.44), id=floor(s), f=fract(s); float high=.34+.5*h2(id), good=step(f.y,high)*step(.09,f.x)*step(f.x,.91)*step(.18,h2(id+7.)); vec3 ware=mix(mix(${hex('#c2492f')},${hex('#e6c46a')},h2(id+3.)),mix(${hex('#3f7d6c')},${hex('#efe2c4')},h2(id+5.)),step(.5,h2(id+1.)));
-        vec3 back_=mix(${hex('#6d3f22')},ware*.9,good*(1.-ceil_)*(1.-floor_)); back_=mix(back_,${hex('#e8c795')},ceil_*.8); back_*=.5+.8*exp(-pow((p.y-2.3)*.8,2.)); inside=back_*vec3(1.25,.92,.58)*.62*exp(-t*.05); }
+        vec2 s=vec2(p.x/.3,p.y/.56), id=floor(s), f=fract(s); float high=.24+.5*h2(id), slim=.1+.2*h2(id+11.), good=smoothstep(high+.03,high-.03,f.y)*smoothstep(slim-.03,slim+.03,f.x)*smoothstep(1.-slim+.03,1.-slim-.03,f.x)*step(.42,h2(id+7.)); vec3 ware=mix(mix(${hex('#c2492f')},${hex('#e6c46a')},h2(id+3.)),mix(${hex('#3f7d6c')},${hex('#efe2c4')},h2(id+5.)),step(.5,h2(id+1.)));
+        vec3 back_=mix(${hex('#6d3f22')},ware*.9,good*(1.-ceil_)*(1.-floor_)); back_=mix(back_,${hex('#e8c795')},ceil_*.8); back_*=.30+.75*exp(-pow((p.y-2.45)*1.05,2.)); inside=back_*vec3(1.3,.9,.52)*.5*exp(-t*.06); }
       col*=.05; }
     else if(k<4.5){ float f1=clamp(1.2-fw.x*60.,0.,1.); col*=.86+.24*blur+f1*.2*(n2(q*70.)-.5); }
     else if(k<5.5){ col*=.78+.5*n2(vObj.xy*9.+vObj.z*7.); own=col*.05*vec3(1.2,1.,.4); }
