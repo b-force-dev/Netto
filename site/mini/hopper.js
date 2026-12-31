@@ -90,7 +90,7 @@ export function hopper(root) {
     A.set(0,TOP,EDGE+9); B.set(0,TOP,EDGE-9).applyMatrix4(over.matrixWorld); const far=A.distanceTo(B), top=mix(Math.min(170,2.4+far*.085),far*.03,u.space.value); M.lerpVectors(A,B,k); const e=smooth(0,1,Math.min(1,k/.42))*smooth(0,1,Math.min(1,(1-k)/.42)); return out.copy(M).setY(M.y+top*(far<60?Math.sin(Math.PI*k):e)); };
   lens(scene,{ near:.8,far:120000,
     fit:h=>{ const l=s.l*s.on, low=smooth(0,1.4,l), up=smooth(HIDE,4.6,l), a=s.on, W=mix(mix(17.5,12.5,h),mix(23,15.5,h),a), pts=[[-W,TOP,6],[W,TOP,6],[0,TOP-.5,mix(17,19,a)],[0,TOP+mix(mix(8.5,11,h),mix(11,15,h),a),-8],[-W*.7,TOP+5,3]];
-      return { dir:[mix(.20,.12,h),mix(.135,mix(.40,mix(.19,.12,up),low),a),1],pts,room:1 }; },
+      return { dir:[mix(.20,.12,h),mix(.135,mix(.40,mix(.19,.12,up),low),a),1],pts,lift:mix(.8,mix(.45,.8,low),a) }; },
     after:c=>{ eye.copy(c.position); } });
 
   return { width:50,height:34,dir:[.2,.3,1],look:[0,TOP,0],
