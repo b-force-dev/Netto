@@ -44,7 +44,12 @@
 
 [data-phase=done] #foot { grid-area:4/1 }
 [data-phase=done] #foot button { display:flex; align-items:center; justify-content:center; min-height:56px; padding:8px 12px; font-size:18px }
+/* De oefenpuzzel nog eens doen: een kleine knop naast de grote. */
+[data-phase=done] #foot #retry { flex:none; padding-inline:20px; border-radius:58px; background:var(--key); color:var(--fg); font-size:16px; font-weight:700 }
 #ask .friend { min-height:50px; border-radius:50px; background:var(--blue); color:#fff; font-size:17px; font-weight:700; position:sticky; bottom:0; box-shadow:0 0 0 12px #fff }
+
+/* Onder de grafiek, op het blauw */
+[data-phase=done]:not(.open) #ask .friend { margin-top:9px; background:#fff; color:var(--blue); box-shadow:none; position:static }
 
 /* Alle spelers: per tiental een balk. */
 .graph { display:grid; grid-template-columns:repeat(10,1fr); gap:5px; align-items:end; height:var(--tall,74px); padding-top:20px }
@@ -130,7 +135,7 @@
   [data-phase=done] #say>b { font-size:54px }
   [data-phase=done] #sum .tile { padding:8px 3px 9px; gap:1px }
   [data-phase=done] output.num { padding:0; font-size:min(30px,var(--s)) }
-  [data-phase=done].open #ask p { gap:8px; padding:13px 15px 14px; max-height:42svh; font-size:14px; line-height:1.36 }
+  [data-phase=done].open #ask p { gap:8px; padding:13px 15px 14px; font-size:14px; line-height:1.36 }
   [data-phase=done].open #ask p>strong { font-size:16px }
   [data-phase=done] #foot button { min-height:48px; font-size:17px }
   #tomorrow:not(.open,.new) { padding-block:9px; margin-bottom:max(12px,env(safe-area-inset-bottom)) }

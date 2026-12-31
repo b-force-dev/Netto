@@ -1,16 +1,16 @@
 // Netto is sinds 30 december 2026 helemaal Engels. De Nederlandse teksten staan er nog; met true komen ze terug.
-export const NL = false, LOCALE = NL ? 'nl-NL' : 'en-US';
+export const NL = false, LOCALE = NL ? 'nl-NL' : 'en-GB';
 export const t = (nl, en) => NL ? nl : en;
 export const local = pair => Array.isArray(pair) ? t(...pair) : pair;
 export const fmt = n => n.toLocaleString(LOCALE, { useGrouping: 'always' });
 const UI = {
-  'Skip': 'Overslaan', 'Next': 'Volgende', 'Type a number': 'Typ een getal', 'Make the sum fit': 'Maak de som kloppend', 
+  'Skip': 'Overslaan', 'Next': 'Volgende', 'Enter a number': 'Typ een getal', 'Make it add up': 'Maak de som kloppend', 
   'Up to #': 'Hooguit #',
   'The real answers': 'De echte antwoorden', 'Next puzzle': 'Volgende puzzel',
-  'Copy result': 'Kopieer uitslag', 'Copied': 'Gekopieerd', 'Could not copy': 'Kopiëren lukt niet', 'Source': 'Bron', 'you: #': 'jij: #',
+  'Copy result': 'Kopieer uitslag', 'Copied': 'Gekopieerd', 'Couldn’t copy': 'Kopiëren lukt niet', 'Source': 'Bron', 'you: #': 'jij: #',
   'This is my sum': 'Dit is mijn som', 'Your sum fits. Which real answer do you want to see?': 'Je som klopt. Welk echt antwoord wil je zien?', 'Final answer': 'Dit is mijn antwoord', 'That does not fit': 'Dat past niet',
   '# out of 100': '# van de 100', '# better than your own sum': '# beter dan je eigen som',
-  'The sum fits': 'De som klopt', 'The sum does not fit': 'De som klopt niet',
+  'It adds up': 'De som klopt', 'It doesn’t add up': 'De som klopt niet',
   'Less': 'Minder', 'More': 'Meer', 'Your numbers': 'Je getallen', 'This game needs 3D graphics (WebGL), and this browser has it switched off.': 'Dit spel heeft 3D-beeld (WebGL) nodig, en dat staat uit in deze browser.',
 };
 export const tr = (s, ...v) => { let k = 0; return (NL && UI[s] || s).replace(/#/g, () => v[k++]); };

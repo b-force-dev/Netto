@@ -90,8 +90,8 @@ export function brickCar(root,kit) {
     height:6.0,width:7.6,look:[0,.05,0],dir:[4.6,3.5,8.2],halo:'#91e7ff',
     set:n=>count.set(tamed(n,EXACT,MOST)),
     update(t,dt) {
-      const n=count.step(dt), v=Math.min(n,420)/3.6, k=smooth(6,120,n), first=!fit, g=dt&&!first?1-Math.exp(-dt*6):1;
-      run=(run+v*dt*.55)%1000; spin-=Math.min(v*dt/WHEEL,.9); base.uniforms.run.value=run%2.2*1; base.uniforms.speed.value=smooth(8,90,n);
+      const n=count.step(dt), v=Math.min(n,420)/3.6, k=smooth(.7,2.7,Math.log10(1+n)), first=!fit, g=dt&&!first?1-Math.exp(-dt*6):1;
+      run=(run+v*dt*.55)%1000; spin-=Math.min(v*dt/WHEEL,.9); base.uniforms.run.value=run%2.2*1; base.uniforms.speed.value=smooth(.9,2.6,Math.log10(1+n));
       for (const [w,s] of wheels) w.rotation.z=spin*s; car.position.y=(n?.006*Math.sin(t*41)*k:0)+.0; car.rotation.z=-.010*k;
       // De slipstroom: hoe harder, hoe langer en wijder de staart met steentjes.
       const long=1.1+4.6*smooth(0,2.9,Math.log10(1+n)), broad=.35+.95*smooth(.5,3,Math.log10(1+n)); swarm.count=Math.ceil(n);

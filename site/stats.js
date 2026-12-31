@@ -36,8 +36,8 @@ function calendar(page) {
         <div class="weekdays" aria-hidden="true">${Array.from({length:7},(_,i) =>
           `<span>${dateText(shiftDay('2026-01-05',i),{weekday:'short'})}</span>`).join('')}</div>
         <div class="dates" id="dates"></div>
-        <div class="legend"><span class="on-time">${t('Op de dag zelf, telt voor je reeks','On the day, counts for your streak')}</span>
-          <span class="late">${t('Ingehaald','Caught up')}</span><span>${t('Te spelen','To play')}</span></div>
+        <div class="legend"><span class="on-time">${t('Op de dag zelf, telt voor je reeks','On the day, counts towards your streak')}</span>
+          <span class="late">${t('Ingehaald','Played late')}</span><span>${t('Te spelen','To play')}</span></div>
       </section>
     </div>`;
   function move(delta) {
@@ -63,7 +63,7 @@ function calendar(page) {
         days.push(`<span class="inactive">${n}</span>`);
         continue;
       }
-      const label = dateText(key) + (result ? ' · ' + result.score + '/100 · ' + (played ? t('op de dag zelf','on the day') : t('ingehaald','caught up')) : '');
+      const label = dateText(key) + (result ? ' · ' + result.score + '/100 · ' + (played ? t('op de dag zelf','on the day') : t('ingehaald','played late')) : '');
       // Dagen op rij lopen als één band door binnen de week.
       const linked = played && n > 1 && (offset+n-1)%7 && playedOnTime.has(shiftDay(key,-1));
       const state = played ? 'on-time' + (linked ? ' linked' : '') : result ? 'late' : '';

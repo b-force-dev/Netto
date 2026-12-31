@@ -33,7 +33,7 @@ export function nextDaily(timer, onNewDay) {
 export const names = {
   stats: t('Statistieken', 'Statistics'), settings: t('Instellingen', 'Settings'), calendar: t('Daily-kalender', 'Daily calendar'),
   leaderboard: t('Ranglijst', 'Leaderboard'), how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
-  submit: t('Stuur een vraag in', 'Submit a question'), account: 'Account', privacy: 'Privacy',
+  submit: t('Stuur een vraag in', 'Suggest a question'), account: 'Account', privacy: 'Privacy',
 };
 const paths = {
   menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
@@ -154,7 +154,7 @@ export function setupPage(page, titleText = names[page], backLink = page ? href(
   document.body.className = 'portal';
   document.body.dataset.page = page || 'home';
   document.body.innerHTML = `<div class="shell">${header(page)}<main id="content"></main></div>
-    <p class="storage-warning" role="status">${t('Opslag staat uit. Voortgang kan verloren gaan.', 'Storage is off. Progress may be lost.')}</p>`;
+    <p class="storage-warning" role="status">${t('Opslag staat uit. Voortgang kan verloren gaan.', 'Your browser is blocking storage, so your progress won’t be saved.')}</p>`;
   navigation(page, backLink);
   return $('#content');
 }
@@ -164,7 +164,7 @@ export async function copy(button, text) {
     await navigator.clipboard.writeText(text);
     button.textContent = t('Gekopieerd', 'Copied');
   } catch {
-    button.textContent = t('Kopiëren lukt niet', 'Could not copy');
+    button.textContent = t('Kopiëren lukt niet', 'Couldn’t copy');
   }
   setTimeout(() => { button.innerHTML = old; }, 1800);
 }

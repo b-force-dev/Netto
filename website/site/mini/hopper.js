@@ -116,8 +116,8 @@ export function hopper(root,kit) {
     set(v,real) { if (!n!==!v||real) { p=.5; turned=0; } n=v; },
     update(t,dt) {
       swell(t);
-      const goal=n?.1+2.8*Math.log10(1+n/3.6):1.2;
-      gap+=(Math.min(13,goal)-gap)*glide(dt,5);
+      const goal=n?.1+20*n/(n+160):1.2;
+      gap+=(goal-gap)*glide(dt,5);
       const far=LONG*.96+gap/2, scale=3.8/(far*DX+LONG*.86);
       map.scale.setScalar(scale); map.position.set(-.4,0,-.1);
       west.position.set(-far*DX,0,-far*DZ); east.position.set(far*DX,0,far*DZ);

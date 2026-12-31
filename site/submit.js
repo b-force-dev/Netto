@@ -20,7 +20,7 @@ export function showSubmit() {
     event.preventDefault();
     const { question, answer, source } = form.elements;
     const asked = question.value.trim().replace(/\s+/g, ' '), digits = answer.value.trim().replace(/[\s,.](?=\d{3}(\D|$))/g, '');
-    if (asked.length < 8) return wrong(t('Schrijf je vraag voluit.', 'Please write out your question.'), question);
+    if (asked.length < 8) return wrong(t('Schrijf je vraag voluit.', 'Please write your question in full.'), question);
     if (digits && !/^\d{1,15}$/.test(digits)) return wrong(t('Het antwoord moet een heel getal zijn.', 'The answer must be a whole number.'), answer);
     button.disabled = true;
     let result = null;
@@ -34,6 +34,6 @@ export function showSubmit() {
     if (result !== 'ok') return wrong(t('Versturen lukt niet. Je vraag staat er nog; probeer het later opnieuw.', 'Could not send. Your question is still here, so please try again later.'));
     form.reset();
     say.className = 'sent';
-    say.textContent = t('Bedankt! Je vraag is binnen.', 'Thank you! We have your question.');
+    say.textContent = t('Bedankt! Je vraag is binnen.', 'Thanks. We’ve got your question.');
   };
 }

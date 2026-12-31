@@ -60,7 +60,7 @@ export async function showBoard() {
     box.removeAttribute('aria-busy');
     if (!rows?.length) {
       box.innerHTML = `<p class="nobody">${data ? t('Nog niemand. Word de eerste.', 'Nobody here yet. Be the first.')
-        : t('De ranglijst is nu niet bereikbaar.', 'The leaderboard is not available right now.')}</p>${data ? '' : `<button class="subtle" id="again">${t('Probeer opnieuw', 'Try again')}</button>`}`;
+        : t('De ranglijst is nu niet bereikbaar.', 'The leaderboard isn’t available right now.')}</p>${data ? '' : `<button class="subtle" id="again">${t('Probeer opnieuw', 'Try again')}</button>`}`;
       if ($('#again')) $('#again').onclick = load;
       return;
     }

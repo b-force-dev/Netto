@@ -9,8 +9,8 @@ function how(page) {
   // Wie een uitdaging kreeg en eerst de uitleg leest, gaat daarna verder met diezelfde uitdaging.
   const vs = params.get('vs');
   const steps = [
-    t('Schat voor elke vraag een heel getal.', 'Estimate a whole number for each question.'),
-    t('Pas je drie antwoorden aan tot de som klopt.', 'Adjust your three answers until the sum fits.'),
+    t('Schat voor elke vraag een heel getal.', 'Answer each question with a whole number.'),
+    t('Pas je drie antwoorden aan tot de som klopt.', 'Adjust your three answers until they add up.'),
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
       'Submit once. The closer each guess, the higher your score.'),
   ];
@@ -23,11 +23,11 @@ function how(page) {
     <div class="questions">
       <details><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary><p>
         ${t('Per vraag delen we het kleinste getal door het grootste. Een schatting van 9 bij een antwoord van 12 is dus 75%. Het gemiddelde van de drie percentages is je score. Alleen met alle antwoorden precies goed krijg je 100.',
-          'For each question, divide the smaller number by the larger one. A guess of 9 for an answer of 12 is 75%. Your score is the average of all three percentages. Only an exact match on every question earns 100.')}
-      </p><p>🟩 ${t('Precies goed','Exact')} · 🟨 ${t('Minstens 80%','At least 80%')} · ⬛ ${t('Onder 80%','Below 80%')}</p></details>
+          'For each question, we divide the smaller number by the larger one: your guess and the answer. A guess of 9 for an answer of 12 is 75%. Your score is the average of all three percentages. Only an exact match on every question earns 100.')}
+      </p><p>🟩 ${t('Precies goed','Spot on')} · 🟨 ${t('Minstens 80%','At least 80%')} · ⬛ ${t('Onder 80%','Below 80%')}</p></details>
       <details><summary>${t('Wat telt voor mijn reeks?', 'What counts towards my streak?')}</summary>
       <p>${t('Maak de Daily af vóór middernacht op je eigen klok. Elke dag telt één keer, ongeacht je score. Eerdere dagen kun je nog spelen via de kalender.',
-       'Finish the Daily before local midnight. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
+       'Finish the Daily before midnight, your time. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
     </div>`;
 }
 
@@ -44,7 +44,7 @@ function preferences(page) {
       ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
-    <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so your sum fits.')}</p>
+    <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so it all adds up.')}</p>
     <p role="status" id="saved"></p>
     <section class="data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
@@ -78,12 +78,12 @@ function about(page) {
   page.innerHTML = title(names.about) + `
     <section class="about">
       <p>${t('Hoe vaak bliksemt het elke seconde op aarde? Hoeveel puppy’s had het grootste nest? In Netto vormen drie antwoorden op zulke vragen samen één som.',
-        'How many times does lightning strike Earth every second? How many puppies were in the biggest litter? In Netto, three answers like these make one sum.')}</p>
+        'How many lightning flashes happen on Earth every second? How many puppies were in the biggest litter? In Netto, three answers like these have to add up.')}</p>
       <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord.',
         'A new Daily arrives at midnight. After you play, you can check the source for each answer.')}</p>
       <div class="page-actions">${action(href('how'), names.how)}${action(href('submit'), names.submit, 'pen', 'quiet')}</div>
       <p><a href="${href('privacy')}">Privacy</a></p>
-      <details><summary>${t('Makers en licenties','Credits and licenses')}</summary>
+      <details><summary>${t('Makers en licenties','Credits and licences')}</summary>
         <p>${t('Netto is gemaakt door B-Force.', 'Netto is made by B-Force.')}</p>
         <p>${t('Gemaakt met','Made with')} <a href="${asset('vendor/three.LICENSE.txt')}">Three.js</a>, <a href="${asset('vendor/archivo-black.OFL.txt')}">Archivo Black</a> ${t('en','and')} <a href="${asset('vendor/space-grotesk.OFL.txt')}">Space Grotesk</a>. ${t('De foto van de Mona Lisa is rechtenvrij (C2RMF, Wikimedia Commons).','The photo of the Mona Lisa is in the public domain (C2RMF, Wikimedia Commons).')}</p>
       </details>

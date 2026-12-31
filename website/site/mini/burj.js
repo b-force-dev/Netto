@@ -74,11 +74,12 @@ const spire=()=>bake((g,{ disc })=>{
 const palm=()=>bake((g,{ rod,curve })=>{ rod(g,'#8a6a46',[0,0,0],[.3,7,0],.32); for (let i=0; i<8; i++) { const a=i/8*tau; curve(g,['#4e9a52','#3f8648'][i%2],[[.3,7,0],[.3+Math.sin(a)*1.8,7.9,Math.cos(a)*1.8],[.3+Math.sin(a)*3.4,6.6,Math.cos(a)*3.4]],.28); } });
 const house=()=>bake((g,{ box })=>{ box(g,'#ffffff',0,.5,0,1,1,1); for (let i=0; i<5; i++) for (const [x,z,w,d] of [[0,.502,.86,.01],[.502,0,.01,.86],[-.502,0,.01,.86]]) box(g,'#8199b8',x,.14+i*.18,z,w,.08,d); box(g,'#ece4d8',0,1.01,0,1.04,.03,1.04); });
 
+const IDLE=58; // verdiepingen zonder gok
 export function burjKhalifa(root,kit) {
   shapes??={tower:tower(),spire:spire(),palm:palm(),house:house()};
   mood(root,{sky:1.5,key:3.0,rim:2.7,keyColor:'#ffeccb',rimColor:'#bfe0ff',from:[-6,7,6]});
   const { group,mesh,batch,disc }=kit, view={width:6.6,height:7.4,dir:[1.6,1.9,10],look:[0,0,0],halo:'#9fd3ff'};
-  const all=group(root), frame=framing(all,view.dir,6.2,7.0), walk=follow(8), glow=farGlow(root), floors={value:80}, lines={value:0}, skin=matte();
+  const all=group(root), frame=framing(all,view.dir,6.2,7.0), walk=follow(8), glow=farGlow(root), floors={value:IDLE}, lines={value:0}, skin=matte();
   const tone=new THREE.Color(), a=new THREE.Color('#d9b67f'), b=new THREE.Color('#f0d7a6');
   ground(all,{rx:560,rz:430,fade:.7,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.012+30,1,z*.016+30))});
   // Voet, waterpartij, palmen en lage bouw geven maat.
@@ -94,15 +95,15 @@ export function burjKhalifa(root,kit) {
   const clouds=group(all), drift=kit.clouds(clouds,'#f4f9ff',[[-2.6,.1,-1.4,.9],[2.5,-.7,1.3,.75],[1.7,1.3,-1.6,.7]]);
   return {
     ...view,
-    set(n) { walk.set(tamed(n,420,1100)); lines.value=n?1:0; },
+    set(n) { walk.set(tamed(n,420,1100)); lines.value=1; },
     update(t,dt) {
       glow(); drift(t);
-      const n=walk.step(dt), show=n||200, H=show*FLOOR, wide=1+.9*smooth(400,1100,show);
-      floors.value=n?Math.max(1,Math.round(n)):400;
+      const n=walk.step(dt), show=n||IDLE, H=show*FLOOR, wide=1+.9*smooth(400,1100,show);
+      floors.value=Math.max(1,Math.round(show));
       body.scale.set(wide,H,wide);
       const tip=Math.min(H*.415,.415*H); top.position.y=H; top.scale.set(wide*Math.min(1,.35+show/90),tip,wide*Math.min(1,.35+show/90));
       // Boven de duizend meter prikt de toren door de wolken.
-      const sky=smooth(230,420,show); clouds.visible=sky>.01; clouds.position.y=1250; clouds.scale.setScalar(Math.max(.01,sky)*190);
+      const sky=smooth(330,700,show); clouds.visible=sky>.01; clouds.position.y=1250; clouds.scale.setScalar(Math.max(.01,sky)*190);
       all.rotation.y=.02*Math.sin(t*.3);
       const all2=[[-80*wide,80*wide,0,H+tip,-70,70],[-190,190,0,60,-120,190]];
       frame(all2,[[-88,88,0,Math.max(40,H+tip),-70,95],1-smooth(20,90,show),2.6]);

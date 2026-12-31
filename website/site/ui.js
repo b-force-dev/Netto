@@ -1,6 +1,6 @@
-import { LOCALE, t } from './taal.js';
-import { asDate, dateKey, secondsToMidnight } from './rules.js';
-import { dailyStreak } from './store.js';
+import { LOCALE, fmt, t } from './taal.js';
+import { asDate, dateKey, firstDay, secondsToMidnight, shiftDay } from './rules.js';
+import { dailyStreak, read } from './store.js';
 
 export const $ = selector => document.querySelector(selector);
 import { params } from './address.js';
@@ -33,6 +33,7 @@ export function nextDaily(timer, onNewDay) {
 export const names = {
   stats: t('Statistieken', 'Statistics'), settings: t('Instellingen', 'Settings'), calendar: t('Daily-kalender', 'Daily calendar'),
   leaderboard: t('Ranglijst', 'Leaderboard'), how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
+  submit: t('Stuur een vraag in', 'Suggest a question'), account: 'Account', privacy: 'Privacy',
 };
 const paths = {
   menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
@@ -47,12 +48,14 @@ const paths = {
   flame: '<g stroke="none"><path fill="#ff8048" d="M12 1C13.5 7 4 8.5 4 15a8 8 0 1 0 16 0c0-3.4-1.5-6.1-3.8-8.6.1 2.1-.1 3.4-1.4 4.4C15 7 14.8 3 12 1Z"/><path fill="#ffdd4b" d="M12 11c0 3-4 3.7-4 7a4 4 0 1 0 8 0c0-2.8-1.7-5-4-7Z"/></g>',
   check: '<path d="m4 12 5 5L20 6"/>',
   exit: '<path d="m6 6 12 12M6 18 18 6"/>',
+  erase: '<path d="M9 5h11v14H9l-6-7zM12 9.5l5 5M12 14.5l5-5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   home: '<path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',
   pen: '<path d="m4 16 12-12a2.83 2.83 0 1 1 4 4L8 20l-5 1Z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
   calculator: '<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.1m3.35 0h.1m3.35 0h.1M8.5 16.8h.1m3.35 0h.1m3.35 0h.1"/>',
+  user: '<circle cx="12" cy="8" r="4.25"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
   trophy: '<path d="M7 3h10v6a5 5 0 1 1-10 0zM7 5H3c0 4 1 7 5 7m9-7h4c0 4-1 7-5 7m-4 2v6m-5 1h10"/>',
 };
 export const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
@@ -63,27 +66,52 @@ export function header(page) {
     `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''}>${content}</a>`;
   return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     <nav aria-label="${t('Snel naar', 'Shortcuts')}">
-    ${page ? tool('how', names.how, icon('how') + '<span>' + names.how + '</span>') : ''}
-    ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), icon('flame') + days, 'streak')}
+    ${tool('how')}
+    ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), days ? icon('flame') + days : icon('calendar'), days ? 'streak' : '')}
     ${tool('leaderboard', names.leaderboard, icon('trophy'))}${tool('stats')}</nav></header>`;
 }
+// Het menu laat meteen iets zien: de Daily van vandaag, deze week en de top drie.
 function menuContent(page) {
-  const entry = (id, glyph, label = names[id]) => {
-    const url = id === 'daily' ? href('', { daily:dateKey() }) : href(id);
-    return `<a href="${url}" ${id === page ? 'aria-current="page"' : ''}>
-      ${icon(glyph)}${label}</a>`;
-  };
+  const today = dateKey(), days = dailyStreak().current, score = read('result.daily.' + today)?.score;
+  const here = id => page === id ? 'aria-current="page"' : '';
+  const monday = shiftDay(today, -((asDate(today).getDay() + 6) % 7));
+  const week = Array.from({ length:7 }, (_, i) => {
+    const key = shiftDay(monday, i), result = read('result.daily.' + key), letter = dateText(key, { weekday:'narrow' });
+    const body = `<small>${letter}</small><b>${result ? result.score : asDate(key).getDate()}</b>`;
+    if (key > today || key < firstDay && !result) return `<span>${body}</span>`;
+    return `<a href="${href('', { daily:key })}" ${result ? 'class="done"' : ''} ${key === today ? 'data-today' : ''} aria-label="${dateText(key, { weekday:'long', month:'long', day:'numeric' })}${result ? ', ' + result.score + '/100' : ''}">${body}</a>`;
+  }).join('');
+  const link = (id, glyph) => `<a href="${href(id)}" ${here(id)}>${icon(glyph)}${names[id]}</a>`;
+  const small = (id, name = names[id]) => `<a href="${href(id)}" ${here(id)}>${name}</a>`;
   return `<div class="drawer-head">
-      <a href="${href()}" aria-label="Netto · Home">Netto</a>
       <button class="nav-key" aria-label="${t('Menu sluiten','Close menu')}" autofocus>${icon('exit')}</button>
+      <a href="${href()}" aria-label="Netto · Home">Netto</a>
     </div>
     <nav aria-label="${t('Hoofdmenu','Main menu')}">
-      ${entry('', 'home', 'Home')}
-      ${entry('daily', 'play', t('De Daily', 'The Daily'))}
-      ${entry('calendar', 'calendar')}${entry('leaderboard', 'trophy')}${entry('stats', 'stats')}
-      <h2>${t('Meer', 'More')}</h2>
-      ${entry('how','how')}${entry('settings','settings')}${entry('about','info')}
+      <a class="today" href="${href('', { daily:today })}">
+        <span><small>${dateText(today, { weekday:'long', month:'long', day:'numeric' })}</small>${t('De Daily', 'The Daily')}</span>
+        ${score == null ? `<b>${icon('play')}</b>` : `<b>${score}<small>/100</small></b>`}</a>
+      <section>
+        <a class="more" href="${href('calendar')}" ${here('calendar')}>${icon('calendar')}${t('Deze week', 'This week')}
+          <span>${days ? icon('flame') + days : t('Kalender', 'Calendar')}${icon('next')}</span></a>
+        <div class="week">${week}</div>
+      </section>
+      <section>
+        <a class="more" href="${href('leaderboard')}" ${here('leaderboard')}>${icon('trophy')}${names.leaderboard}
+          <span>${t('Bekijk alles', 'See all')}${icon('next')}</span></a>
+        <ol class="top" aria-busy="true"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ol>
+      </section>
+      <div class="pair">${link('stats', 'stats')}${link('how', 'how')}</div>
+      <div class="rest">${small('account', esc(read('account')?.name || names.account))}${small('submit')}${small('settings')}${small('about', t('Over', 'About'))}${small('privacy')}</div>
     </nav>`;
+}
+// De top drie van vandaag. Zonder server of zonder namen blijft alleen de link naar de ranglijst over.
+async function menuTop(list) {
+  const { board } = await import('./others.js');
+  const rows = (await board(dateKey()).catch(() => null))?.today?.slice(0, 3);
+  if (!rows?.length) return list.remove();
+  list.removeAttribute('aria-busy');
+  list.innerHTML = rows.map(row => `<li ${row.you ? 'class="you"' : ''}><span>${fmt(row.place)}</span><b>${esc(row.name)}</b><strong>${fmt(row.value)}</strong></li>`).join('');
 }
 
 export function navigation(page, backLink) {
@@ -102,7 +130,8 @@ export function navigation(page, backLink) {
     document.body.append(drawer);
     drawer.querySelector('button').onclick = () => drawer.close();
     drawer.onclick = event => {
-      if (event.target === drawer && event.clientX >= drawer.getBoundingClientRect().right) drawer.close();
+      const box = drawer.getBoundingClientRect();
+      if (event.target === drawer && (event.clientX > box.right || event.clientX < box.left || event.clientY > box.bottom || event.clientY < box.top)) drawer.close();
     };
     drawer.onclose = () => {
       trigger.setAttribute('aria-expanded', 'false');
@@ -111,6 +140,7 @@ export function navigation(page, backLink) {
     };
     trigger.setAttribute('aria-expanded', 'true');
     drawer.showModal();
+    menuTop(drawer.querySelector('.top'));
   };
 }
 export const action = (url, label, glyph = 'arrow', cls = 'primary') =>
@@ -124,7 +154,7 @@ export function setupPage(page, titleText = names[page], backLink = page ? href(
   document.body.className = 'portal';
   document.body.dataset.page = page || 'home';
   document.body.innerHTML = `<div class="shell">${header(page)}<main id="content"></main></div>
-    <p class="storage-warning" role="status">${t('Opslag staat uit. Voortgang kan verloren gaan.', 'Storage is off. Progress may be lost.')}</p>`;
+    <p class="storage-warning" role="status">${t('Opslag staat uit. Voortgang kan verloren gaan.', 'Your browser is blocking storage, so your progress won’t be saved.')}</p>`;
   navigation(page, backLink);
   return $('#content');
 }
@@ -134,7 +164,7 @@ export async function copy(button, text) {
     await navigator.clipboard.writeText(text);
     button.textContent = t('Gekopieerd', 'Copied');
   } catch {
-    button.textContent = t('Kopiëren lukt niet', 'Could not copy');
+    button.textContent = t('Kopiëren lukt niet', 'Couldn’t copy');
   }
   setTimeout(() => { button.innerHTML = old; }, 1800);
 }

@@ -209,7 +209,7 @@ export function manhattan(root,kit,item) {
   const vessel=group(all,-1.2,.04,2.75); vessel.rotation.y=.55; vessel.scale.setScalar(1.05);
   const wake=blot(vessel,2.3,.8,'#dffaff',.5,.02); wake.position.x=.2;
   const sailing=ship(vessel,kit,item.signs);
-  const drift=kit.clouds(root,'#dff3f4',[[-3.2,2.9,-5.2,.62],[3.7,3.2,-5.6,.5]]);
+  const drift=kit.clouds(root,'#dff3f4',[[-3.2,1.95,-5.2,.62],[3.7,2.15,-5.6,.5]]);
   const glow=farGlow(root);
   let plan=null, grown=0;
   function lay() {

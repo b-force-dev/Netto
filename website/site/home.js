@@ -29,13 +29,15 @@ export function home() {
       <a class="day-link" href="${href('calendar')}" title="${names.calendar}">
         <span>${dateText(day, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
       <h1>${t('De Daily', 'The Daily')}</h1>
-      <p>${friend ? t(`Je vriend haalde ${friend.score} van de 100. Kun jij dat ${friend.score < 100 ? 'beter' : 'ook'}?`,
+      <p>${friend && result ? t(`Je vriend haalde ${friend.score}, jij ${result.score}.`, `Your friend scored ${friend.score}. You scored ${result.score}.`)
+        : friend ? t(`Je vriend haalde ${friend.score} van de 100. Kun jij dat ${friend.score < 100 ? 'beter' : 'ook'}?`,
         `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
-        : t('Schat drie getallen die samen één som vormen.', 'Guess three numbers that make one sum.')}</p>
+        : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must add up.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
-        ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
-        <a class="how-link" href="${href('how', { vs:friend && params.get('vs') })}">${names.how}</a></div>
+        ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a></div>
     </section>`;
+  // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
+  if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
   resend();
   showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.

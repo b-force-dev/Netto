@@ -1,0 +1,24 @@
+import { icon } from './ui.js';
+import { t } from './taal.js';
+import { coarse } from './store.js';
+
+// Eigen cijfers onder de som. Het toetsenbord van een telefoon zou het halve beeld bedekken.
+// Op een pc zijn ze aan te zetten bij Instellingen; daar blijft het gewone toetsenbord ook werken.
+export function digits(press) {
+  document.body.toggleAttribute('data-digits', true);
+  document.querySelector('#ask').insertAdjacentHTML('afterend', `<div id="keys" role="group" aria-label="${t('Cijfers', 'Digits')}">${[...'1234567890'].map(n =>
+    `<button type="button" data-key="${n}">${n}</button>`).join('')}<button type="button" data-key="" aria-label="${t('Wissen', 'Delete')}">${icon('erase')}</button></div>`);
+  for (const field of document.querySelectorAll('.tile input')) {
+    field.inputMode = 'none';
+    if (coarse) field.addEventListener('mousedown', e => e.preventDefault());
+  }
+  const box = document.querySelector('#keys');
+  box.addEventListener('pointerdown', e => {
+    const button = e.target.closest('button');
+    if (button && !e.button) press(button.dataset.key);
+  });
+  box.addEventListener('mousedown', e => e.preventDefault()); // het vakje houdt de cursor
+  // Een klik van een toetsenbord of schermlezer heeft geen aanraking vooraf.
+  box.addEventListener('click', e => { if (!e.detail && e.target.closest('button')) press(e.target.closest('button').dataset.key); });
+  box.addEventListener('contextmenu', e => e.preventDefault());
+}

@@ -54,7 +54,7 @@ async function route() {
 route().catch(error => {
   console.error(error);
   const el = setupPage('error', 'Netto');
-  el.innerHTML = `<div class="empty"><p>${t('Deze pagina kon niet laden.', 'This page could not load. Your scores are safe on this device.')}</p>
+  el.innerHTML = `<div class="empty"><p>${t('Deze pagina kon niet laden.', 'This page couldn’t load. Your scores are safe on this device.')}</p>
     <button class="action primary">${t('Opnieuw proberen', 'Try again')}</button>
     <a class="action" href="${href()}">Home</a></div>`;
   el.querySelector('button').onclick = () => location.reload();

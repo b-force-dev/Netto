@@ -1,7 +1,9 @@
-// Leeftijd = een taart met zoveel kaarsjes. Jaren op Neptunus = zoveel rondjes van de aarde op zijn baan.
+// Leeftijd = een taart met zoveel kaarsjes.
 import * as THREE from 'three';
-import { V, calm } from '../worlds.js';
+import { calm } from '../worlds.js';
 import { tau } from './kit.js';
+import { goldfish } from './goldfish.js';
+import { neptune } from './neptune.js';
 
 const TOP = 1.92, LEDGE = 2.68, FLOOR = -2.45, MID = FLOOR + .98, DECK = MID + .8;
 
@@ -130,148 +132,6 @@ function oldest(root, kit) {
       all.rotation.y = -.5 + .16 * Math.sin(t * .4);
     },
   };
-}
-
-// De oudste goudvis: zijn kom staat op de taart.
-function goldfish(root, kit) {
-  const { group, ball, plate, lathe, ring, curve, solid, gloss } = kit;
-  const all = group(root), top = cake(all, kit, { cream:'#e9fbff', sponge:'#3fa7b8', accent:'#ffab4d' });
-  const bowl = group(all, 0, DECK + 1.06, 0);
-  const inside = group(bowl);
-  lathe(inside, '#e8c68d', [[0,-.99],[.5,-.94],[.78,-.7],[.72,-.64],[.3,-.6],[0,-.62]]);
-  for (let i = 0; i < 26; i++) {
-    const a = i * 2.4, r = Math.sqrt(i / 26) * .7;
-    ball(inside, ['#ffffff','#f59c7a','#8fd8d2','#ffd98c'][i % 4], Math.sin(a)*r, -.63 + .02 * (i % 3), Math.cos(a)*r, .06, .045, .06);
-  }
-  for (const [x, z, h] of [[-.42,-.3,.95],[-.3,-.42,.7],[.46,-.34,.62]])
-    curve(inside, '#2f9d5a', [[x,-.66,z],[x+.07,-.66+h*.35,z],[x-.05,-.66+h*.7,z],[x+.05,-.66+h,z]], .035);
-  solid(inside);
-  const glass = new THREE.MeshPhongMaterial({ color:'#cdf3ff', transparent:true, opacity:.13, shininess:120, specular:'#ffffff', depthWrite:false });
-  const water = new THREE.MeshPhongMaterial({ color:'#5fd2f5', transparent:true, opacity:.15, shininess:60, specular:'#bfefff', depthWrite:false, side:THREE.DoubleSide });
-  const profile = (r, to) => Array.from({ length:19 }, (_, i) => { const a = -Math.PI/2 + (to + Math.PI/2) * i / 18; return [Math.max(0, Math.cos(a) * r), Math.sin(a) * r]; });
-  lathe(bowl, water, [...profile(1.02, .5), [0, 1.02 * Math.sin(.5)]], 48);
-  lathe(bowl, glass, profile(1.09, .92), 48);
-  ring(bowl, '#e6fbff', 0, 1.09 * Math.sin(.92), 0, 1.09 * Math.cos(.92), .045).rotation.x = Math.PI / 2;
-  const fish = group(bowl), swim = group(fish, 0, 0, .34), shine = gloss('#ff7a10', 50);
-  shine.emissive.set('#c23c00');
-  ball(swim, shine, 0, 0, 0, .46, .29, .18);
-  ball(swim, gloss('#ffc06a', 40), .02, -.09, 0, .31, .16, .135);
-  const fin = (pts, x, y, z) => plate(swim, '#ff6a13', pts, .025, .008).position.set(x, y, z);
-  fin([[-.2,0],[-.02,.2],[.2,.17],[.17,0]], -.02, .19, 0);
-  fin([[-.12,0],[-.16,-.15],[.05,0]], -.08, -.2, 0);
-  const tail = group(swim, -.36, 0, 0);
-  plate(tail, '#ff6a13', [[.05,0],[-.12,.13],[-.4,.27],[-.34,.05],[-.36,-.04],[-.42,-.25],[-.12,-.12]], .025, .01);
-  for (const s of [-1, 1]) {
-    ball(swim, '#ffffff', .24, .06, s*.125, .062, .062, .035);
-    ball(swim, '#141a33', .255, .06, s*.152, .034, .036, .018);
-    const side = plate(swim, '#ff6a13', [[0,0],[-.18,.05],[-.2,-.09]], .02, .006);
-    side.position.set(.04, -.06, s*.16);
-    side.rotation.y = s*.6;
-  }
-  const bubbles = [0,1,2,3].map(i => ball(bowl, glass, 0, 0, 0, .035 + .012 * (i % 3)));
-  return {
-    ...frame, halo:'#6fe0ff',
-    set(n) { top.set(n); },
-    update(t, dt) {
-      top.update(t, dt);
-      all.rotation.y = .15 * Math.sin(t * .35);
-      fish.rotation.y = .1 + .55 * Math.sin(t * .5);
-      fish.position.y = -.02 + .07 * Math.sin(t * 1.1);
-      tail.rotation.y = .45 * Math.sin(t * 6);
-      swim.rotation.y = .1 * Math.sin(t * 6 + 1);
-      bubbles.forEach((b, i) => { const k = (t * .33 + i * .27) % 1; b.position.set(.42 + .05 * Math.sin(t * 3 + i * 2), -.5 + k, .18 + i * .05); b.visible = k < .97; });
-    },
-  };
-}
-
-// Neptunus loopt één keer rond de zon. Elk aardje op zijn baan is één jaar bij ons.
-function neptune(root, kit, item) {
-  const { group, ball, flat, batch, mesh } = kit;
-  const all = group(root);
-  all.rotation.x = .1;
-  const A = 3.75, B = 3.35;
-  const at = (a, out = 0) => [Math.sin(a) * (A + out), 0, Math.cos(a) * (B + out)];
-  const path = (rx, rz, color, thick) => mesh(all, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length:64 }, (_, i) => V(Math.sin(tau*i/64)*rx, 0, Math.cos(tau*i/64)*rz)), true), 160, thick, 6, true), flat(color));
-  path(A, B, '#8d74d8', .018);
-  path(1.35, 1.2, '#7aa2ff', .013);
-  ball(all, flat('#ffc83d'), 0, 0, 0, .62);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map:disc(), color:'#ffb33a', transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));
-  glow.scale.setScalar(3.4);
-  all.add(glow);
-  const earth = group(all);
-  const small = new THREE.SphereGeometry(1, 16, 12);
-  mesh(earth, small, new THREE.MeshStandardMaterial({ map:planetSkin(['#2b6df0','#2b6df0'], true), roughness:.7 })).scale.setScalar(.17);
-  const giant = group(all);
-  const skin = mesh(giant, new THREE.SphereGeometry(.88, 48, 32), new THREE.MeshStandardMaterial({ map:planetSkin(['#2749c9','#3f74ee','#5d98ff','#3a6be6','#2f58d8','#4c86f7','#274bc4'], false, item.signs), roughness:.62 }));
-  giant.rotation.z = .42;
-  const beads = batch(all, new THREE.SphereGeometry(1, 12, 9), new THREE.MeshStandardMaterial({ map:planetSkin(['#2b6df0','#2b6df0'], true), roughness:.7 }), 900);
-  const start = .62;
-  let want = 0, now = 0;
-  return {
-    height:7.5, width:9.4, dir:[0,6.2,10], look:[0,0,0], halo:'#9a7bff',
-    set(n) { want = Math.min(900, Math.max(0, n || 0)); now = Math.min(now, want); if (calm()) now = want; },
-    update(t, dt) {
-      now += (want - now) * (1 - Math.exp(-dt * 4));
-      if (want - now < .05 || !dt) now = want;
-      // Veel aardjes komen in meer rijen naast elkaar, zodat je ze blijft zien.
-      const rows = Math.min(5, Math.ceil(want / 130)), size = Math.max(.055, Math.min(.17, tau * 3.5 * rows / Math.max(want, 1) * .42));
-      const p = at(start);
-      giant.position.set(...p);
-      skin.rotation.y = t * .25;
-      const e = t * 1.1;
-      earth.position.set(Math.sin(e) * 1.35, 0, Math.cos(e) * 1.2);
-      earth.rotation.y = t;
-      beads.update(Math.ceil(now), (o, i) => {
-        o.position.set(...at(start + tau * (i + .5) / Math.max(want, 1), (i % rows - (rows - 1) / 2) * size * 2.15));
-        o.scale.setScalar(size * Math.min(1, now - i + .001));
-        o.rotation.y = t * .6 + i;
-      });
-    },
-  };
-}
-
-function disc() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 14, 64, 64, 64);
-  g.addColorStop(0, '#fffd'); g.addColorStop(.3, '#fff5'); g.addColorStop(1, '#fff0');
-  x.fillStyle = g;
-  x.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(c);
-}
-function planetSkin(bands, land, signs) {
-  const c = document.createElement('canvas');
-  const k = signs ? 4 : 1;
-  c.width = 256 * k; c.height = 128 * k;
-  const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
-  x.scale(k, k);
-  bands.forEach((color, i) => g.addColorStop(i / (bands.length - 1), color));
-  x.fillStyle = g;
-  x.fillRect(0, 0, 256, 128);
-  if (land) {
-    x.fillStyle = '#62c47c';
-    for (const [a, b, r, s] of [[52,42,20,.8],[72,78,13,1.5],[142,50,17,1.4],[176,36,30,.6],[214,88,14,.7]]) { x.beginPath(); x.ellipse(a, b, r, r * s, .3, 0, tau); x.fill(); }
-    x.fillStyle = '#f4faff';
-    x.fillRect(0, 0, 256, 9); x.fillRect(0, 118, 256, 10);
-  } else {
-    x.globalAlpha = .2; x.fillStyle = '#dcebff';
-    for (let i = 0; i < 9; i++) { x.beginPath(); x.ellipse((i * 67) % 256, 20 + (i * 37) % 90, 26, 1.8, 0, 0, tau); x.fill(); }
-    x.globalAlpha = .55; x.fillStyle = '#1c36a0';
-    x.beginPath(); x.ellipse(96, 78, 17, 8, 0, 0, tau); x.fill();
-  }
-  // Op het startscherm drijven de witte wolken van Neptunus als rekentekens voorbij.
-  if (signs) {
-    x.globalAlpha = .5; x.strokeStyle = '#dcebff'; x.lineCap = 'round'; x.lineWidth = 3.4;
-    const bar = (a, b, u, v) => { x.beginPath(); x.moveTo(a - u, b - v); x.lineTo(a + u, b + v); x.stroke(); };
-    for (const a of [0, 128]) {
-      bar(a + 22, 60, 8, 0); bar(a + 22, 60, 0, 8);
-      bar(a + 64, 46, 8, 0); bar(a + 64, 54, 8, 0);
-      bar(a + 106, 62, 6, 6); bar(a + 106, 62, 6, -6);
-    }
-  }
-  const map = new THREE.CanvasTexture(c);
-  map.colorSpace = THREE.SRGBColorSpace;
-  return map;
 }
 
 export default [oldest, goldfish, neptune];

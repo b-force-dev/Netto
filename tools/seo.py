@@ -33,7 +33,7 @@ SITE_URL = os.environ.get("NETTO_URL", "https://b-force-dev.github.io/Netto/").r
 SERVER_URL = "https://bqatnnouxkjdzvvhqbly.supabase.co"  # het enige andere adres waar de site mee praat
 SITE_NAME = "Netto"
 SOCIAL_IMAGE = "og-image.jpg"          # 1200 x 630
-SOCIAL_IMAGE_ALT_EN = "Netto: guess three numbers that make one sum. A new one every day."
+SOCIAL_IMAGE_ALT_EN = "Netto: guess three numbers that add up. A new puzzle every day."
 SOCIAL_IMAGE_ALT_NL = "Netto: schat drie getallen die samen één som vormen. Elke dag een nieuwe."
 
 HEAD_BEGIN = "<!-- seo:begin (gegenereerd door tools/seo.py, niet met de hand wijzigen) -->"
@@ -52,20 +52,20 @@ SITEMAP_ROUTES = (
 # Zoekwoorden staan in gewone zinnen, niet als lijstje: ze zijn bedoeld voor mensen.
 PAGES: dict[str, dict] = {
     "": {
-        "title": ("Netto – guess three numbers that make one sum",
+        "title": ("Netto: guess three numbers that add up",
                   "Netto – schat drie getallen die samen één som vormen"),
         "description": (
-            "A free daily guessing game. Three surprising questions, three numbers, and your answers have to make the sum work. One new puzzle every day.",
+            "A free daily guessing game. Three surprising questions, and your answers have to add up. One new puzzle every day.",
             "Een gratis dagelijks schatspel. Drie verrassende vragen, drie getallen, en jouw antwoorden moeten samen de som kloppend maken. Elke dag een nieuwe.",
         ),
-        "h1": "Netto: a daily estimation game",
+        "h1": "Netto: a daily guessing game",
         "body": [
-            "Every day Netto asks three questions that each have a number as the answer. Together the three answers make one sum, such as 8 × 11 = 88. Guess all three, make your sum fit and see how close you were.",
+            "Every day Netto asks three questions that each have a number as the answer. Together the three answers add up, as in 8 × 11 = 88. Guess all three, make your own numbers add up and see how close you were.",
             "There is one new puzzle every day. Missed one? You can still play earlier days from the calendar.",
         ],
     },
     "daily": {
-        "title": ("Today's Netto – guess three numbers that make one sum",
+        "title": ("Today's Netto: guess three numbers that add up",
                   "De Netto van vandaag – schat drie getallen die samen één som vormen"),
         "description": (
             "Today's Netto: three surprising questions and one sum that has to fit. One try. How close can you get?",
@@ -145,7 +145,7 @@ PAGES: dict[str, dict] = {
 # Zelfde vorm als PAGES; ontbrekende velden vallen terug op de startpagina.
 UTILITY_PAGES: dict[str, dict] = {
     "settings": {"title": ("Settings | Netto", "Instellingen | Netto"), "h1": "Settings"},
-    "submit-question": {"title": ("Submit a question | Netto", "Stuur een vraag in | Netto"), "h1": "Submit a question"},
+    "submit-question": {"title": ("Suggest a question | Netto", "Stuur een vraag in | Netto"), "h1": "Suggest a question"},
     "practice": {
         "title": ("Practice puzzle – learn to play Netto", "Oefenpuzzel – leer Netto spelen"),
         "description": (

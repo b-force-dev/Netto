@@ -5,7 +5,7 @@ import { dateKey } from './rules.js';
 import { clearProgress, results } from './store.js';
 import { account, changePassword, create, login, loggedIn, logout, remove, rename } from './session.js';
 
-const later = t('Dit werkt nu even niet. Probeer het later opnieuw.', 'This is not working right now. Please try again later.');
+const later = t('Dit werkt nu even niet. Probeer het later opnieuw.', 'This isn’t working right now. Please try again later.');
 const busy = t('Te veel pogingen. Wacht een kwartier.', 'Too many tries. Please wait 15 minutes.');
 const shortName = t('Gebruik 2 tot 16 letters of cijfers.', 'Use 2 to 16 letters or numbers.');
 const taken = t('Die naam is al bezet.', 'That name is taken.');

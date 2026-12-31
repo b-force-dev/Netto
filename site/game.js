@@ -93,7 +93,7 @@ const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
 function difference(guess, truth) {
   const delta = guess - truth;
-  if (!delta) return t('Precies goed', 'Exact');
+  if (!delta) return t('Precies goed', 'Spot on');
   return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
 }
 
@@ -138,7 +138,7 @@ function bars(rows) {
 export function hint(puzzle, values, at) {
   const [a, b] = values, full = values.every(Boolean);
   if (full && fits(puzzle, values)) return '';
-  if (at < 2) return full ? t('Nu moet je som nog kloppen.', 'Now make your sum fit.') : at ? t('Deze ook wel.', 'And this one too.') : t('Deze weet je vast.', 'You probably know this one.');
+  if (at < 2) return full ? t('Nu moet je som nog kloppen.', 'Now make it add up.') : at ? t('Deze ook wel.', 'And this one too.') : t('Deze weet je vast.', 'You probably know this one.');
   return a && b ? t(`Geen idee? Je som weet het: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`, `No idea? Your sum knows: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`) : t('Doe eerst de andere twee.', 'Do the other two first.');
 }
 
@@ -204,7 +204,7 @@ export async function play(key, puzzle) {
     highlight(i);
     const question = items[i].q;
     $('#ask p').textContent = question;
-    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}${newcomer ? ' ' + t('Jouw drie antwoorden moeten samen één som vormen.', 'Your three answers must make one sum.') : ''}</small>`);
+    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}${newcomer ? ' ' + t('Jouw drie antwoorden moeten samen één som vormen.', 'Your three answers must add up.') : ''}</small>`);
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
@@ -298,11 +298,11 @@ export async function play(key, puzzle) {
     const filled = values.every(Boolean), ok = filled && fits(puzzle, values);
     const rest = values.some((x, i) => i !== at && !x);
     $('#sum').className = ok ? 'fit' : filled ? 'bad' : '';
-    say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum does not fit'));
+    say(!filled ? '' : tr(ok ? 'It adds up' : 'It doesn’t add up'));
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
-      else go(tr('Type a number'), false);
-    } else if (!ok) go(tr(fixable() == null ? 'The sum does not fit' : 'Make the sum fit'), fixable() != null, 'soft');
+      else go(tr('Enter a number'), false);
+    } else if (!ok) go(tr(fixable() == null ? 'It doesn’t add up' : 'Make it add up'), fixable() != null, 'soft');
     else go(tr('Final answer'));
   }
   function getStep(dir) {
@@ -387,7 +387,7 @@ export async function play(key, puzzle) {
       close() {
         tiles.forEach(tile => tile.classList.remove('on'));
         $('#sum').className = 'whole';
-        say(tr('The sum fits'));
+        say(tr('It adds up'));
       },
     };
     current.fresh = !instant && options.motion;
@@ -423,7 +423,7 @@ export async function play(key, puzzle) {
   }
   function detail() {
     const box = $('#ask p'), it = items[chosen];
-    const friendButton = practice ? '' : `<button type="button" class="friend">${t('Vraag het een vriend', 'Ask a friend')}</button>`;
+    const friendButton = practice ? '' : `<button type="button" class="friend">${t('Vraag het een vriend', 'Challenge a friend')}</button>`;
     if (!it) {
       if (others) { box.innerHTML = graph(others.bands, current.result.score) + friendButton; return; }
       // Nog geen andere spelers? Op een laptop staan hier dan de drie vragen zelf.

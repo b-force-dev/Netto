@@ -70,7 +70,7 @@ export function turningCube(root,kit,item) {
       // Onthulling: begin door elkaar en draai terug naar een nette kubus.
       if (real&&n) { now=top; want=0; solved=true; } else { if (solved) now=0; want=top; solved=false; }
       if (!n) now=0;
-      speed=clamp(Math.abs(want-now)/(real?4.4:1.9),real?1.5:2.6,48);
+      speed=clamp(Math.abs(want-now)/(real?5:3.8),real?1.4:2.2,40);
     },
     update(t,dt) {
       if (item.signs) pose(HOME+.05*Math.sin(t*.5),0,t,0);

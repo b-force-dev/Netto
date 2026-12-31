@@ -117,11 +117,11 @@ const pan=()=>bake((g,{ lathe,ring,rod,ball })=>{
     for (let k=0;k<n;k++) { const p=mid(top,low,(k+.5)/n), m=s(ring(g,k%2?BRASS:DEEP,...p,.036,.0095)); m.scale.y=1.45; m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(...add(low,top,-1)).normalize()); m.rotateY(k%2?Math.PI/2:0); }
   }
 });
-const weights=()=>bake((g,{ lathe,group })=>{
-  const rim=q=>q<.84?Math.max(-.045,-.03+(q-.5)*.147):.02+(q-.84)*.354; // de schaal loopt naar de rand toe op
-  const one=(x,z,r,h,c)=>shine(lathe(group(g,x,rim(Math.hypot(x,z)+r)+.004,z),c,[[0,0],[r,0],[r*1.02,h*.06],[r,h*.92],[r*.9,h],[r*.34,h*1.03],[r*.26,h*1.14],[r*.4,h*1.25],[r*.4,h*1.36],[r*.24,h*1.44],[0,h*1.46]],36),.7);
-  one(-.25,-.28,.44,1,'#c9913a'); one(.47,-.02,.3,.74,BRASS); one(.06,.6,.24,.52,'#e4b456'); one(-.42,.6,.165,.34,BRASS); one(.44,.6,.125,.25,'#e4b456');
-});
+// Honderd gelijke gewichtjes samen zijn het hele lijf. Ivoorwit zijn de botten, koper is de rest.
+const token=c=>bake((g,{ lathe })=>{ shine(lathe(g,c,[[0,0],[.15,0],[.162,.012],[.162,.058],[.15,.07],[.11,.07],[.1,.06],[0,.06]],24),.6); });
+const LAYER=.074, SPOTS=[]; for (let i=-2;i<=2;i++) for (let j=-2;j<=2;j++) if (Math.abs(i+j)<3) SPOTS.push([(i+j/2)*.345,j*.299]);
+SPOTS.sort((p,q)=>Math.hypot(...p)-Math.hypot(...q)||Math.atan2(...p)-Math.atan2(...q));
+const stack=(o,i)=>{ const [x,z]=SPOTS[i%19], l=Math.floor(i/19); o.position.set(x+.012*Math.sin(l*2+i),-DROP+.035+l*LAYER,z+.012*Math.cos(l*3+i)); };
 
 export function skeleton(root,kit) {
   mood(root,{ sky:1.35,key:3,rim:2.6,keyColor:'#fff0d2',rimColor:'#8fb6ff' });
@@ -130,23 +130,24 @@ export function skeleton(root,kit) {
   const arm=kit.group(all,0,4.36,0); kit.mesh(arm,beam(),metal);
   const shape=pan(), left=kit.group(all), right=kit.group(all);
   kit.mesh(left,shape,metal); kit.mesh(right,shape,metal);
-  const load=kit.mesh(right,weights(),metal,0,-DROP,0);
+  const shine1=matte({ roughness:.5 }), share=kit.batch(left,token(BONE),shine1,114), rest=kit.batch(right,token('#d49a3f'),metal,100);
   const sitter=kit.group(left,-.04,-DROP+.03,.46), skin=matte({ roughness:.62 });
   sitter.scale.setScalar(2.02); sitter.rotation.y=.12; kit.mesh(sitter,body(),skin);
   const head=kit.group(sitter,0,.86,.03); kit.mesh(head,skull(),skin,0,.045,.03).scale.setScalar(1.12);
-  let want=0, tip=0, speed=0, over=0, first=true;
+  let want=0, tip=0, speed=0, part=50, goal=50, seat=0, drawn=-1, first=true;
   return {
     height:5.9,width:6.2,dir:[-1.1,1.25,10],look:[0,-.45,0],halo:'#8ea6ff',
-    // Bij vijftig procent zou het in evenwicht zijn; meer dan honderd kan niet, dan vliegen de gewichten omhoog.
-    set(n) { want=n?Math.max(-1,Math.min(1,(n-50)/50))*.27:0; over=n>100?Math.min(1,.35+Math.log10(n/100)*.3):0; },
+    // Zonder gok zijn beide helften gelijk. Meer dan honderd kan niet: dan is de rechterschaal gewoon leeg.
+    set(n) { want=n?Math.max(-1,Math.min(1,(n-50)/50))*.27:0; goal=n?Math.min(114,n):50; },
     update(t,dt) {
       if (dt&&!first) { for (let i=0;i<3;i++) { const d=Math.min(dt,.05)/3; speed+=((want-tip)*26-speed*3.4)*d; tip+=speed*d; } } else { tip=want; speed=0; }
-      first=false;
+      part+=(goal-part)*(first?1:glide(dt,6)); if (Math.abs(goal-part)<.3) part=goal; const bones=Math.max(goal?1:0,Math.round(part));
+      if (bones!==drawn) { drawn=bones; share.update(bones,stack); rest.update(Math.max(0,100-bones),stack); }
+      const up=(Math.floor((Math.max(7,bones)-7)/19)+1)*LAYER; seat+=(up-seat)*(first?1:glide(dt,8)); sitter.position.y=-DROP+.03+seat; first=false;
       const a=tip+.008*Math.sin(t*.9);
       arm.rotation.z=a;
       left.position.set(-Math.cos(a)*ARM,4.36-Math.sin(a)*ARM-.08,0); right.position.set(Math.cos(a)*ARM,4.36+Math.sin(a)*ARM-.08,0);
       left.rotation.z=.02*Math.sin(t*.8)-speed*.06; right.rotation.z=.02*Math.sin(t*.7+1)-speed*.06;
-      load.position.y+=(-DROP+over*(.15+.05*Math.sin(t*2.4))-load.position.y)*glide(dt,6); load.rotation.z=over*.03*Math.sin(t*1.7+.6);
       head.rotation.set(.1+.03*Math.sin(t*.7),-.08+.14*Math.sin(t*.43),.07+.025*Math.sin(t*.9),'YXZ');
     },
   };

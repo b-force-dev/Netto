@@ -24,7 +24,7 @@ const sets = {
   8: { palettes:['sunset','lagoon','indigo'], load:() => import('./mini/ages.js') },
   9: { palettes:['marine','nebula','sunset'], load:() => import('./mini/editions.js') },
   10: { palettes:['teal','nebula','marine'], load:() => import('./mini/athletics.js') },
-  11: { palettes:['lagoon','marine','indigo'], load:() => import('./mini/water.js') },
+  11: { palettes:['lagoon','marine','sunset'], load:() => import('./mini/water.js') },
   12: { palettes:['nebula','sunset','teal'], load:() => import('./mini/devices.js') },
   14: { palettes:['indigo','summit','teal'], load:() => import('./mini/italy.js') },
   15: { palettes:['indigo','sunset','orchid'], load:() => import('./mini/liberty.js') },
@@ -43,6 +43,18 @@ const sets = {
   28: { palettes:['sunset','orchid','marine'], load:() => import('./mini/sparks.js') },
   29: { palettes:['indigo','lagoon','sunset'], load:() => import('./mini/days.js') },
   30: { palettes:['nebula','altitude','teal'], load:() => import('./mini/night.js') },
+  31: { palettes:['orchid','indigo','altitude'], load:() => import('./mini/giants.js') },
+  32: { palettes:['teal','marine','sunset'], load:() => import('./mini/bidders.js') },
+  33: { palettes:['indigo','lagoon','nebula'], load:() => import('./mini/falling.js') },
+  34: { palettes:['lagoon','sunset','indigo'], load:() => import('./mini/climbs.js') },
+  35: { palettes:['nebula','altitude','summit'], load:() => import('./mini/bunches.js') },
+  36: { palettes:['marine','indigo','teal'], load:() => import('./mini/heights2.js') },
+  37: { palettes:['sunset','altitude','indigo'], load:() => import('./mini/rides.js') },
+  38: { palettes:['lagoon','nebula','marine'], load:() => import('./mini/coils.js') },
+  39: { palettes:['altitude','summit','teal'], load:() => import('./mini/surges.js') },
+  40: { palettes:['marine','lagoon','indigo'], load:() => import('./mini/splashes.js') },
+  41: { palettes:['sunset','altitude','summit'], load:() => import('./mini/wings.js') },
+  42: { palettes:['summit','indigo','sunset'], load:() => import('./mini/storm.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
@@ -55,7 +67,8 @@ export const library = bank.map(entry => {
 });
 // Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
 export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
-  19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0 };
+  19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0,
+  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2 };
 
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);

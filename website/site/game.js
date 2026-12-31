@@ -1,12 +1,14 @@
 import { $, href, names, dateText, esc, copy, navigation, params } from './ui.js';
 import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, near, dateKey, shiftDay, firstDay } from './rules.js';
-import { read, record, write, settings } from './store.js';
+import { read, results, settings, coarse } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
-import { compare, beaten } from './others.js';
-import { amount, asked, dare, tomorrow } from './invite.js';
+import { beaten } from './others.js';
+import { dailyRound, practiceRound } from './round.js';
+import { against, amount, asked, dare, tomorrow } from './invite.js';
 import { calculator } from './calculator.js';
+import { digits } from './keys.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
@@ -91,7 +93,7 @@ const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
 function difference(guess, truth) {
   const delta = guess - truth;
-  if (!delta) return t('Precies goed', 'Exact');
+  if (!delta) return t('Precies goed', 'Spot on');
   return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
 }
 
@@ -132,6 +134,14 @@ function bars(rows) {
     `<span class="${cls}">${name}</span><i class="${cls}" style="--n:${n / most}"></i><b class="${cls}">${fmt(n)}</b>`).join('')}</div>`;
 }
 
+// Eén regel boven de som. Bij de laatste vraag wijst hij op wat je som al zegt, met je eigen getallen.
+export function hint(puzzle, values, at) {
+  const [a, b] = values, full = values.every(Boolean);
+  if (full && fits(puzzle, values)) return '';
+  if (at < 2) return full ? t('Nu moet je som nog kloppen.', 'Now make it add up.') : at ? t('Deze ook wel.', 'And this one too.') : t('Deze weet je vast.', 'You probably know this one.');
+  return a && b ? t(`Geen idee? Je som weet het: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`, `No idea? Your sum knows: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`) : t('Doe eerst de andere twee.', 'Do the other two first.');
+}
+
 function countUp(el, goal) {
   const start = performance.now(), say = $('#say');
   say.ariaBusy = 'true'; // een schermlezer noemt alleen de eindscore
@@ -145,29 +155,30 @@ function countUp(el, goal) {
 }
 
 // Het speelbord: vraag voor vraag, de som kloppend maken, één kans.
+// Zonder dag is het de oefenpuzzel: hetzelfde bord, maar met aanwijzingen en zonder dat het meetelt.
 export async function play(key, puzzle) {
-  const track = event => {
-    window.nettoTrack?.('daily_' + event, { mode:key === dateKey() ? 'daily' : 'archive', once:key });
-  };
-  const label = 'Daily · ' + dateText(key);
-  const saved = read('result.daily.' + key);
-  const draftKey = 'draft.daily.' + key;
+  const practice = !key, vs = params.get('vs');
+  const round = practice ? practiceRound() : dailyRound(key), { saved } = round;
+  const label = practice ? t('Oefenpuzzel', 'Practice puzzle') : 'Daily · ' + dateText(key);
   const max = limit(puzzle);
   const body = document.body;
   const from = params.get('from');
-  setup(label, ['stats', 'leaderboard'].includes(from) ? href(from) : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href());
-  const options = settings();
-  const active = saved || read(draftKey);
+  setup(label, practice ? href('how', { vs }) : ['stats', 'leaderboard'].includes(from) ? href(from) : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href());
+  const options = settings(), tapping = options.keys && coarse; // dan komt er nooit een toetsenbord in beeld
+  const active = saved || round.draft;
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   const friend = asked(key); // de vraag die een vriend stuurde
+  const newcomer = !results('daily').length;
   let at = [0, 1, 2].includes(active?.at) ? active.at : friend?.at ?? 0;
+  let fresh = true; // het volgende cijfer begint een nieuw getal
   let phase, when, tiles = [], current, auto, chosen = -1, others;
   let scene, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
+  if (practice) $('#ask').insertAdjacentHTML('beforebegin', '<p id="hint" aria-live="polite"></p>');
   const updatePhase = p => { phase = body.dataset.phase = p; when = performance.now(); };
   const save = () => {
-    if (phase === 'play') write(draftKey, { guesses:values, at });
+    if (phase === 'play') round.keep({ guesses:values, at });
   };
   function say(text, extra = '') {
     const html = esc(text) + (extra && `<small>${esc(extra)}</small>`);
@@ -193,11 +204,34 @@ export async function play(key, puzzle) {
     highlight(i);
     const question = items[i].q;
     $('#ask p').textContent = question;
-    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}</small>`);
+    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}${newcomer ? ' ' + t('Jouw drie antwoorden moeten samen één som vormen.', 'Your three answers must add up.') : ''}</small>`);
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
-    if (focus) input(i).focus({ preventScroll:true });
+    renew();
+    if (focus && !tapping) input(i).focus({ preventScroll:true });
+  }
+  // Zoals een geselecteerd getal op een laptop: het vakje kleurt en een cijfer vervangt alles.
+  function renew(on = true) {
+    fresh = on;
+    tiles.forEach((tile, i) => tile.toggleAttribute('data-fresh', on && i === at && values[i] > 0));
+  }
+  function press(key) {
+    if (phase !== 'play' || fresh && key === '0') return;
+    const old = String(values[at] || '');
+    const text = key ? (fresh ? '' : old) + key : old.slice(0, -1);
+    renew(false);
+    enter(at, text);
+  }
+  function enter(i, text, keep) {
+    const all = text.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '');
+    const s = all.slice(0, String(max).length);
+    if (keep && input(i).value !== s) input(i).value = s;
+    values[i] = Number(s) || 0;
+    number(i, values[i], keep);
+    paint();
+    if (s !== all) say(tr('Up to #', fmt(max)));
+    save();
   }
   function number(i, value, keep = false) {
     const el = tiles[i].querySelector('.num');
@@ -226,17 +260,7 @@ export async function play(key, puzzle) {
       const field = input(i);
       number(i, values[i]);
       field.addEventListener('focus', () => { pick(i); field.select(); });
-      field.addEventListener('input', () => {
-        if (phase !== 'play') return;
-        const digits = field.value.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '');
-        const s = digits.slice(0, String(max).length);
-        if (field.value !== s) field.value = s;
-        values[i] = Number(s) || 0;
-        number(i, values[i], true);
-        paint();
-        if (s !== digits) say(tr('Up to #', fmt(max)));
-        save();
-      });
+      field.addEventListener('input', () => { if (phase === 'play') { renew(false); enter(i, field.value, true); } });
       field.addEventListener('keydown', e => {
         if (!['Enter', '='].includes(e.key) || e.isComposing) return;
         e.preventDefault();
@@ -246,7 +270,9 @@ export async function play(key, puzzle) {
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return choose(i);
-        if (phase === 'play' && e.target !== field) field.focus({ preventScroll:true });
+        if (phase !== 'play') return;
+        if (tapping) pick(i);
+        else if (e.target !== field) field.focus({ preventScroll:true });
       });
       tile.addEventListener('keydown', e => {
         if (phase === 'done' && ['Enter',' '].includes(e.key)) { e.preventDefault(); choose(i); }
@@ -259,20 +285,24 @@ export async function play(key, puzzle) {
     if (phase !== 'play' || !valid(n, max)) return;
     values[i] = n;
     number(i, n);
+    renew();
     paint();
     save();
   }
+  // Het vakje dat de knop aanpast: het gekozen vakje, of anders het eerste waar een heel getal uitkomt.
+  const fixable = () => [at, 2, 0, 1].find(i => valid(target(puzzle, values, i), max));
   function paint() {
     if (phase !== 'play') return;
     look();
+    if (practice) $('#hint').textContent = hint(puzzle, values, at);
     const filled = values.every(Boolean), ok = filled && fits(puzzle, values);
     const rest = values.some((x, i) => i !== at && !x);
     $('#sum').className = ok ? 'fit' : filled ? 'bad' : '';
-    say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum does not fit'));
+    say(!filled ? '' : tr(ok ? 'It adds up' : 'It doesn’t add up'));
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
-      else go(tr('Type a number'), false);
-    } else if (!ok) go(tr('Make the sum fit'), valid(target(puzzle, values, at), max), 'soft');
+      else go(tr('Enter a number'), false);
+    } else if (!ok) go(tr(fixable() == null ? 'It doesn’t add up' : 'Make it add up'), fixable() != null, 'soft');
     else go(tr('Final answer'));
   }
   function getStep(dir) {
@@ -292,6 +322,7 @@ export async function play(key, puzzle) {
       if (x === old) return false;
       values[i] = x;
       number(i, x);
+      renew();
       paint();
       save();
       return !stop;
@@ -312,7 +343,9 @@ export async function play(key, puzzle) {
       if (fits(puzzle, values)) return submit();
       const next = [1, 2, 3].map(k => (at + k) % 3).find(i => !values[i]);
       if (next != null) return pick(next, true);
-      makeFit(at);
+      const i = fixable();
+      if (i !== at) pick(i, document.activeElement?.matches('.num'));
+      makeFit(i);
       when = performance.now() + 500; // een dubbele tik levert niet meteen in
     }
   }
@@ -321,15 +354,16 @@ export async function play(key, puzzle) {
     if (phase !== 'play' || !fits(puzzle, values)) return;
     // Leg de ene kans vast vóór de animatie, ook als iemand het venster meteen sluit.
     const result = { id:puzzle.id, score:score(values, truth), guesses:values.slice() };
-    if (read('result.daily.' + key)) { location.reload(); return; }
-    record('daily', key, result);
-    track('finish');
+    if (!round.finish(result)) { location.reload(); return; }
+    round.track('finish');
     reveal(result, false);
   }
   // Eerst de Daily van een dag eerder, als die nog open staat. Anders de kalender.
-  const before = shiftDay(key, -1);
-  const open = before >= firstDay && !read('result.daily.' + before);
-  const onward = () => open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
+  const before = practice ? null : shiftDay(key, -1);
+  const open = !practice && before >= firstDay && !read('result.daily.' + before);
+  const today = dateKey(), catchUp = !practice && (friend || challenge(key)) && key !== today && !read('result.daily.' + today);
+  // Wie een uitdaging kreeg, gaat na het oefenen terug naar die uitdaging.
+  const onward = () => practice ? vs ? href('', { vs }) : gameLink(today) : catchUp ? gameLink(today) : open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
 
   function reveal(result, instant) {
     updatePhase('reveal');
@@ -342,7 +376,7 @@ export async function play(key, puzzle) {
       c.querySelector('.lab span').textContent = tr('you: #', fmt(values[i]));
     });
     current = {
-      result, others:compare(key, result), items, op:puzzle.op, guesses:values.slice(), truth, say, done:finish,
+      result, others:round.compare(result), items, op:puzzle.op, guesses:values.slice(), truth, say, done:finish,
       on(i) { highlight(i); say(items[i].name); if (!scene) look(); },
       set: (i, n) => fix(i, n, n === truth[i]),
       land(i) {
@@ -353,7 +387,7 @@ export async function play(key, puzzle) {
       close() {
         tiles.forEach(tile => tile.classList.remove('on'));
         $('#sum').className = 'whole';
-        say(tr('The sum fits'));
+        say(tr('It adds up'));
       },
     };
     current.fresh = !instant && options.motion;
@@ -389,10 +423,11 @@ export async function play(key, puzzle) {
   }
   function detail() {
     const box = $('#ask p'), it = items[chosen];
+    const friendButton = practice ? '' : `<button type="button" class="friend">${t('Vraag het een vriend', 'Challenge a friend')}</button>`;
     if (!it) {
-      if (others) { box.innerHTML = graph(others.bands, current.result.score); return; }
+      if (others) { box.innerHTML = graph(others.bands, current.result.score) + friendButton; return; }
       // Nog geen andere spelers? Op een laptop staan hier dan de drie vragen zelf.
-      box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}">${esc(item.q)}<b>${amount(item, truth[i])}</b></button>`).join('');
+      box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}">${esc(item.q)}<b>${amount(item, truth[i])}</b></button>`).join('') + friendButton;
       return;
     }
     const fact = it.src ? it.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : it.fact; // de bron staat er al als link achter
@@ -402,25 +437,30 @@ export async function play(key, puzzle) {
     box.innerHTML = `<strong>${esc(it.q)}</strong>${bars([
       [t('Antwoord', 'Answer'), truth[chosen], 'real'], ...guess ? [[t('Jij', 'You'), guess]] : [],
       ...other > 0 ? [[t('Anderen', 'Others'), other]] : []])}<span class="fact">${esc(fact || '')}${source}</span>
-      <button type="button" class="friend">${t('Vraag het een vriend', 'Ask a friend')}</button>`;
+      ${friendButton}`;
     box.scrollTop = 0;
   }
-  // Een vriend krijgt een vraag, geen score.
+  // Een vriend krijgt een vraag, geen score. Zonder keuze is dat de vraag waar je het dichtst bij zat.
+  const missed = i => Math.abs(current.guesses[i] - truth[i]);
+  const nearness = i => Math.min(current.guesses[i], truth[i]) / Math.max(current.guesses[i], truth[i]);
   function ask(button) {
-    const off = Math.abs(current.guesses[chosen] - truth[chosen]);
-    share(button, [items[chosen].q, dare(items[chosen], off), new URL('./', document.baseURI) + `?ask=${chosen + 1}.${off}.${key}`].join('\n'));
+    const i = chosen >= 0 ? chosen : [0, 1, 2].reduce((best, k) => nearness(k) > nearness(best) ? k : best);
+    share(button, [items[i].q, dare(items[i], missed(i)), new URL('./', document.baseURI) + `?ask=${i + 1}.${missed(i)}.${key}`].join('\n'));
   }
   function finish() {
     if (phase !== 'reveal') return;
     clearTimeout(auto);
     updatePhase('done');
     setColour(body.dataset.world);
-    const { result, guesses } = current, rival = challenge(key);
+    $('#sum').className = '';
+    const { result, guesses } = current, rival = practice ? null : challenge(key);
+    const versus = rival ? [t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`)]
+      : friend && guesses[friend.at] ? against(items[friend.at], missed(friend.at), friend.off) : null;
     const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
       : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
         : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
     $('#say').innerHTML = `<b aria-label="${tr('# out of 100', result.score)}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
-      <span id="others"><span>${rival ? t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`) : praise}</span></span>`;
+      <span id="others">${(versus || [praise]).map(line => `<span>${esc(line)}</span>`).join('')}</span>`;
     if (current.fresh) countUp($('#say i'), result.score);
     body.classList.toggle('fresh', Boolean(current.fresh));
     tiles.forEach((tile, i) => {
@@ -433,10 +473,14 @@ export async function play(key, puzzle) {
       tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), guesses[i] ? difference(guesses[i], truth[i]) : ''].filter(Boolean).join(' · '));
     });
     document.querySelectorAll('#ask button').forEach(button => { button.hidden = true; });
-    if (key === dateKey()) {
+    if (practice) {
+      go(vs ? t('Speel de Daily', 'Play the Daily') : read('result.daily.' + today) ? t('Bekijk je Daily van vandaag', 'See today’s Daily') : t('Speel de Daily van vandaag', 'Play today’s Daily'));
+      $('#foot').insertAdjacentHTML('beforeend', `<button id="retry" type="button">${t('Opnieuw', 'Try again')}</button>`);
+      $('#retry').onclick = () => location.reload();
+    } else if (key === dateKey()) {
       $('#foot').hidden = true;
       tomorrow(key, hold);
-    } else go(!open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
+    } else go(catchUp ? t('Speel de Daily van vandaag', 'Play today’s Daily') : !open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
     $('#ask p').onclick = e => { const button = e.target.closest('button');
       if (button?.dataset.i) choose(+button.dataset.i);
       else if (button) ask(button);
@@ -447,7 +491,7 @@ export async function play(key, puzzle) {
     current.others.then(data => {
       if (!$('#others')) return;
       others = data;
-      if (data && !rival) showOthers(data);
+      if (data && !versus) showOthers(data);
       detail();
     });
   }
@@ -465,8 +509,9 @@ export async function play(key, puzzle) {
   if (saved) reveal(saved, true);
   else {
     if (options.calculator) calculator();
+    if (options.keys) digits(press);
     pick(at, matchMedia('(hover:hover)').matches);
-    track('start');
+    round.track('start');
   }
   // De vraag is meteen speelbaar. Alleen het beeld wacht op de 3D-modellen.
   if (!options.worlds) return;

@@ -1,8 +1,10 @@
 import { href, icon, params, setupPage } from './ui.js';
 import { NL, t } from './taal.js';
-import { read, settings } from './store.js';
+import { canSave, read, settings } from './store.js';
 import { dateKey, dailyId, firstDay, isDate } from './rules.js';
 import { byNumber, library } from './catalog.js';
+import { practice } from './practice.js';
+import { sync } from './session.js';
 
 document.documentElement.lang = NL ? 'nl' : 'en';
 document.documentElement.dataset.motion = settings().motion ? 'on' : 'off';
@@ -36,15 +38,32 @@ async function route() {
     const { play } = await import('./game.js');
     return play(day, byNumber(library, dailyId(day)));
   }
+  if (params.has('practice')) {
+    // Van oefenen gaat niets naar de server, ook geen bezoekersmeting. js/usage.js staat klaar zodra de pagina gelezen is.
+    addEventListener('DOMContentLoaded', () => { window.nettoTrack = () => {}; });
+    return (await import('./game.js')).play(null, practice);
+  }
   if (page === 'leaderboard') return (await import('./board.js')).showBoard();
   if (['calendar','stats'].includes(page)) return (await import('./stats.js')).showProgress(page);
-  if (['how','settings','about'].includes(page)) return (await import('./pages.js')).showPage(page);
+  if (['how','settings','about','privacy'].includes(page)) return (await import('./pages.js')).showPage(page);
+  if (page === 'account') return (await import('./account.js')).showAccount();
+  if (page === 'submit') return (await import('./submit.js')).showSubmit();
   return home();
 }
 
 route().catch(error => {
   console.error(error);
   const el = setupPage('error', 'Netto');
-  el.innerHTML = `<div class="empty"><p>${t('Deze pagina kon niet laden.', 'This page could not load.')}</p>
-    <a class="action primary" href="${href()}">${icon('home')} Home</a></div>`;
+  el.innerHTML = `<div class="empty"><p>${t('Deze pagina kon niet laden.', 'This page couldn’t load. Your scores are safe on this device.')}</p>
+    <button class="action primary">${t('Opnieuw proberen', 'Try again')}</button>
+    <a class="action" href="${href()}">Home</a></div>`;
+  el.querySelector('button').onclick = () => location.reload();
+});
+
+// Ingelogd? Dan komen dagen van een ander apparaat erbij. Alleen een pagina die ze laat zien, laadt opnieuw.
+sync().then(state => {
+  if (!state?.added?.length || !canSave()) return;
+  const day = params.get('daily') || params.has('daily') && dateKey(), page = document.body.dataset.page;
+  const waiting = document.body.dataset.phase === 'play' && state.added.includes(day);
+  if (waiting || document.body.classList.contains('portal') && ['home', 'calendar', 'stats', 'leaderboard'].includes(page)) location.reload();
 });

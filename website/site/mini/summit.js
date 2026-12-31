@@ -108,10 +108,10 @@ export function everest(root,kit) {
   let want=0, now=0, walk=0, goal=0, first=true;
   return {
     height:6.5,width:6.3,dir:[.6,1.5,10],look:[0,-.35,0],halo:'#bfe2ff',
-    set(n) { want=n?n/(n+75):0; goal=n?414*n/(n+190):0; },
+    set(n) { want=n?n/(n+24):0; goal=n?414*n/(n+70):0; },
     update(t,dt) {
       const k=first?1:glide(dt,3.2); first=false; now+=(want-now)*k; walk+=(goal-walk)*k;
-      const dusk=smooth(.22,.6,now), night=smooth(.7,.93,now), low=smooth(0,.78,now), sx=-4.4+10.5*low, sy=5.0-9.6*low**1.25;
+      const dusk=smooth(.34,.72,now), night=smooth(.77,.95,now), low=Math.min(1,now/.84), sx=-4.4+10.5*low, sy=5.0-9.6*low**1.25;
       dusky(0,dusk,night,fluff.color); dusky(1,dusk,night,sun.color); dusky(2,dusk,night,hemi.color); dusky(3,dusk,night,hemi.groundColor);
       sun.position.set(night>.5?-6:sx*1.6,night>.5?7:Math.max(2,sy+1.5),5); sun.intensity=2.35-.2*dusk-.45*night; hemi.intensity=1.0-.1*dusk+.35*night; back.intensity=2.2+1.2*dusk-1.4*night; back.color.set('#a1dcff').lerp(c1.set('#ff9d6a'),dusk).lerp(c1.set('#8ea6ff'),night);
       air.material.color.set('#4fa9ea').lerp(c1.set('#7d4a9a'),dusk).lerp(c1.set('#0b1450'),night); air.material.opacity=.55+.25*dusk+.15*night;
@@ -119,7 +119,7 @@ export function everest(root,kit) {
       ball.position.set(sx,sy,-19.5); ball.scale.setScalar(.8+.5*dusk); ball.material.color.set('#fff6d8').lerp(c1.set('#ffb45c'),dusk); ball.visible=night<.98; glare.position.set(sx,sy,-20); glare.material.color.set('#fff0c0').lerp(c1.set('#ff9a4a'),dusk); glare.material.opacity=(.7-.25*dusk)*(1-night);
       for (const b of bank) b.material.color.copy(fluff.color).multiplyScalar(.94); // wolkenbank voor de voet van de berg, te zien in een hoog beeld
       moon.material.opacity=stars.mesh.material.opacity=night; moon.visible=stars.mesh.visible=night>.01;
-      camp.visible=now>.62; camp.scale.setScalar(Math.max(.01,.9*smooth(.62,.78,now))); hut.material.emissiveIntensity=.55*night*(1+.06*Math.sin(t*7));
+      camp.visible=now>.68; camp.scale.setScalar(Math.max(.01,.9*smooth(.68,.84,now))); hut.material.emissiveIntensity=.55*night*(1+.06*Math.sin(t*7));
       prints.mesh.count=26+Math.round(walk); prints.mesh.material.color.set('#7f9dd2').lerp(c1.set('#8a5f8e'),dusk).lerp(c1.set('#2c3a86'),night); roll(t*.09+now*7);
       for (let i=0;i<rest.count;i++) { const x=rest.getX(i); cloth.attributes.position.setZ(i,.11*x/.34*Math.sin(x*17-t*5.2)); cloth.attributes.position.setY(i,rest.getY(i)-.09*x*x+.02*Math.sin(x*9-t*4)); } cloth.attributes.position.needsUpdate=true; cloth.computeVertexNormals();
       people.forEach((m,i)=>{ m.rotation.z=.012*Math.sin(t*1.1+i*2); m.rotation.y=[.22,-.3][i]+.05*Math.sin(t*.5+i); });

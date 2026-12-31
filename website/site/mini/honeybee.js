@@ -157,7 +157,7 @@ export function honeybee(root,kit,item) {
   function eyes(n) {
     one.visible=n===1; pair.forEach(m=>{ m.visible=n>1; });
     const heads=[], rest=[], extra=Math.max(0,n-2);
-    if (extra<=9) [...BROW,...MORE].slice(0,extra).forEach(([x,y,z])=>{ dir.set(x/FACE[0],y/FACE[1],z/FACE[2]).normalize(); heads.push([V(x,y,z),V(dir.x*.7,dir.y,dir.z).normalize(),extra<=3?.115:.1]); });
+    if (extra<=9) [...BROW,...MORE].slice(0,extra).forEach(([x,y,z])=>{ dir.set(x/FACE[0],y/FACE[1],z/FACE[2]).normalize(); heads.push([V(x,y,z),V(dir.x*.7,dir.y,dir.z).normalize(),.115]); });
     else {
       const total=Math.round(tamed(extra,260,600)), size=Math.min(.17,2.5/Math.sqrt(total+60)), top=Math.min(total,Math.round(9+(total-9)*.12));
       for (let i=0; i<top; i++) { const y=1-(i+.5)/top*1.5, w=Math.sqrt(1-y*y), a=((i*.618+.5)%1-.5)*2.6; dir.set(Math.sin(a)*w*.8,y,Math.cos(a)*w).normalize(); heads.push(spot([0,.02,.02],FACE,dir.clone(),size*.72,.09)); }

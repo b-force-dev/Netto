@@ -24,7 +24,7 @@ export const PUZZLES = [
       { world: 'flight', name: 'First flight', lab: 'metres', q: 'How many metres did the Wright Flyer fly on its first powered flight in 1903?', truth: 37, u: 'metres', one: 'metre', is: 'metres, the first powered flight', fact: 'By the Wright brothers, on 17 December 1903.', src: 'https://en.wikipedia.org/wiki/Wright_Flyer' },
       { world: 'tower', name: 'Moon rocket', lab: 'metres', q: 'How tall was the rocket that took people to the Moon?', truth: 111, u: 'metres', one: 'metre', is: 'metres, the Moon rocket', fact: 'The Saturn V was taller than the Statue of Liberty including its pedestal.', src: 'https://en.wikipedia.org/wiki/Saturn_V' },
     ],
-    beats: { a: '3 dogs, one flight each', b: 'The first flight', lift: 'Three flights on top of each other', done: '3 × 37 = 111' },
+    beats: { a: '3 dogs, one flight each', b: 'The first flight', lift: 'Three flights, stacked', done: '3 × 37 = 111' },
   },
   {
     id: 5, hint: 0, op: '+', fix: 'lanes', finale: 'relay', gap: ' s', acts: ['elephant', 'flyer', 'paper'], time: { lap: 60, rate: 1, unit: ' s' },
