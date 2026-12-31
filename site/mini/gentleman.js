@@ -67,7 +67,7 @@ function dress(p) {
   });
 }
 
-export function gentleman(q=1.12) {
+export function gentleman(q=1.35) {
   const p=person({ style:'crop',hair:'#4a3020',coat:LINEN,pants:LINEN,wide:1.1,tie:'#8a2531',shirt:'#f7f2e6',shoes:'#5a321d',sole:'#2a1812',buttons:'#2c2f3a',skin:SKIN,lips:'#b06a57',head:.98,rough:q,trim:1,smile:1.6,hem:.79,cuffs:.03,pose:POSE,drape });
   const head=p.head.map(([g,c,o])=>[place(g,p.at,p.big),c,o]), cap=hat(q).map(([g,c,o])=>[place(g.rotateZ(-.05).rotateX(.19).translate(0,-.002,.006),p.at,p.big*1.03),c,o]);
   return join([...dress(p),...head,...cap]);

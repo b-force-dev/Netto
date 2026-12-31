@@ -81,14 +81,14 @@ export function evening() {
     float gut=smoothstep(.46+w,.45,q.y)*step(0.,q.y); tar=mix(tar,${hex('#a19c95')}*(.86+.22*fbm(q*3.)+.22*gr)*(1.-.3*smoothstep(.014+w,.01,abs(fract(q.x/3.)-.5)*3.)),gut);
     col=mix(land,tar,road*town); float edge=exp(-max(0.,q.y)*9.)*step(-.05,q.y)*step(abs(q.x-4.),26.); col*=1.-.32*edge*clamp(1.-w*3.,0.,1.);
   `,'earth');
-  const dome=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({ side:THREE.BackSide,depthTest:false,depthWrite:false,uniforms:u,
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({ side:THREE.BackSide,depthWrite:false,uniforms:u,
     vertexShader:'varying vec3 vDir; void main(){ vDir=position; gl_Position=(projectionMatrix*vec4(mat3(viewMatrix)*position,1.)).xyww; }',
     fragmentShader:`varying vec3 vDir; ${LIB} void main(){ vec3 d=normalize(vDir); vec3 c=heaven(d); float h=max(d.y,0.), a=atan(d.x,-d.z);
       vec2 q=vec2(a*2.6,h*9.+d.x*.6)+vec2(uTime*.003,2.); float body=fbm(q)*.75+fbm(q*2.7+4.)*.3, s=smoothstep(.55,.78,body)*smoothstep(.02,.1,h)*smoothstep(.75,.3,h), under=smoothstep(.52,.8,fbm(q+vec2(-.05,.16))*.75+fbm(q*2.7+vec2(3.9,4.35))*.3);
       c=mix(c,mix(${hex('#ffe9cf')},${hex('#b9a3b8')},under*.8),s*.82);
       float hill=.012+.017*n2(vec2(a*5.,1.))+.006*n2(vec2(a*19.,5.)); c=mix(c,mix(heaven(vec3(d.x,.03,d.z)),${hex('#8792a8')},.5),smoothstep(hill+.0015,hill-.0015,d.y)); gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
-      gl_FragColor.rgb+=(h2(gl_FragCoord.xy*.013)-.5)/255.; }` })); dome.frustumCulled=false; dome.renderOrder=-20;
+      gl_FragColor.rgb+=(h2(gl_FragCoord.xy*.013)-.5)/255.; }` })); dome.frustumCulled=false; dome.renderOrder=1; // na de straat: dan rekent de videokaart alleen de lucht die je ziet
   return { u,solid,earth,letters,dome,
     // Tekent de schaduwkaart opnieuw zodra er iets van plaats of maat veranderde.
     touch() { stale=true; },
