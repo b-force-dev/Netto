@@ -260,7 +260,7 @@ export class LaunchWorld {
   warm(r, cam) { return this.water.warm(r, cam); }
   nature(s) {
     const plant = (list, shapes, far, wide) => { const skin = matte({ side:THREE.DoubleSide, roughness:.9 }); return [list.filter(p => p.room >= 2), list.filter(p => p.room < 2)].map((group, i) => { const m = new THREE.InstancedMesh(i ? far : shapes[0], skin, group.length); m.frustumCulled = false; s.add(m); return { m, group, wide, shapes:i ? [far] : shapes }; }); };
-    this.green = [...plant(groves(), [palm(2), palm(1), palm(0)], palm(0), 4.6), ...plant(bushes(), [scrub(true)], scrub(false), 2)];
+    this.green = [...plant(groves(), [palm(2), palm(1), palm(0)], palm(0), 4.6), ...plant(bushes(), [scrub(true), scrub(false)], scrub(false), 2)];
   }
   // plek: hoek rond de lanceerheuvel, met zoveel meter ruimte tot de rand
   things(s) {
