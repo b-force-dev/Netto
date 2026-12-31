@@ -213,7 +213,7 @@ export class LaunchWorld {
     this.stage = stage; this.shake = 0; this.labels = [];
     const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog(HAZE, 19, 105);
     this.sky = heaven(s); this.water = new Water(s); wetland(s); floodlight(s);
-    this.set_ = launchSet(s); this.rocket = this.set_.rocket; this.cold = coldAir(this.set_.all);
+    this.set_ = launchSet(s); this.rocket = this.set_.rocket; this.cold = coldAir(this.set_.all); this.engine();
     this.beams = beams(s, [
       { at:[-8.6, .2, -5], to:[6.5, 13, -8], wide:1, long:22, dim:.2 }, { at:[-5.2, .2, -7.5], to:[.4, 13, -10], wide:.8, long:20, dim:.12 },
       { at:[9.6, .2, -5.4], to:[-1.4, 13, -8], wide:1, long:22, dim:.18 }]);
@@ -224,11 +224,28 @@ export class LaunchWorld {
     this.puffs = mist(this.clouds, Array.from({ length:46 }, (_, i) => { const front = i % 6 === 0, x = (rnd(i * 3) - .5) * 34; return { from:[front && Math.abs(x) < 3 ? x + 5 : x, (rnd(i + 2) - .5) * 1.3, front ? 2.6 : -1.6 - 13 * rnd(i + 7)], go:[0, 0, 0], size:[1.5 + 1.6 * rnd(i + 1), 1.5 + 1.6 * rnd(i + 1)], pace:0, soft:front ? .5 : .72 }; }), { color:'#f3b9b0', shade:'#4b4a92' });
     this.reset();
   }
-  reset() { this.n = 0; this.r = null; this.h = this.life = 0; this.up = EMPTY; }
-  set(n) { this.n = n; }
-  freeze() { this.r = 0; }
-  add(i) { this.r = i + 1; }
-  poof() {}
+  reset() { this.n = 0; this.r = null; this.h = this.life = 0; this.up = EMPTY; this.go = -1; }
+  // Bij het echte getal vertrekt de raket en vliegt hij het beeld uit. In het overzicht erna staat hij weer naast zijn toren.
+  set(n, real = false) { this.n = n; if (!real) this.go = -1; else if (this.go < 0) this.go = 0; }
+  rest() { this.go = -1; }
+  get party() { return 3; }
+  engine() {
+    const all = this.set_.all, z = 13;
+    this.smoke = mist(all, Array.from({ length:44 }, (_, i) => { const a = i * 2.39996; return { from:[Math.cos(a) * .3, .1, Math.sin(a) * .3], go:[Math.cos(a) * (2.6 + 2 * rnd(i)), .5 * rnd(i + 9), Math.sin(a) * 1.7], size:[.5, 1.7], pace:.3 + .2 * rnd(i), soft:.75 }; }), { color:'#ffe9cf', shade:'#8c7694' });
+    this.smoke.mesh.scale.setScalar(z);
+    // Vlam met een witte kern en een oranje rand, die naar onderen oplost.
+    this.fire = new THREE.Mesh(new THREE.CylinderGeometry(.34, .06, 2.6, 24, 12, true).translate(0, -1.3, 0), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, uniforms:{ t:this.stage.time },
+      vertexShader:'varying vec3 n; varying vec3 v; varying float h; uniform float t; void main(){ h = -position.y / 2.6; vec3 p = position; p.xz *= 1. + .22 * sin(h * 14. - t * 38.) * h; n = normalMatrix * normal; vec4 q = modelViewMatrix * vec4(p, 1.); v = -q.xyz; gl_Position = projectionMatrix * q; }',
+      fragmentShader:'varying vec3 n; varying vec3 v; varying float h; void main(){ float k = pow(abs(dot(normalize(n), normalize(v))), 1.4) * pow(1. - h, 1.1); gl_FragColor = vec4(mix(vec3(1., .38, .06), vec3(1., .93, .7), k * (1. - h)) * k * 1.5, 1.); }' }));
+    this.fire.scale.setScalar(z); all.add(this.fire);
+  }
+  launch(dt, still) {
+    if (this.go >= 0) this.go = still ? -1 : this.go + dt;
+    const go = Math.max(0, this.go), lift = 34 * Math.max(0, go - .4) ** 2, on = clamp(go / .3);
+    this.rocket.position.y = lift; this.fire.position.y = lift + 1; this.fire.visible = on > 0; this.fire.scale.y = 13 * on;
+    this.smoke.mesh.visible = on > 0; this.smoke.uniforms.power.value = on * (1 - .6 * smooth(1.6, 3.4, go)); this.smoke.uniforms.time.value = still ? 3 : go;
+    this.smoke.mesh.scale.setScalar(13 * (.3 + .7 * smooth(0, 1.6, go))); this.cold.uniforms.power.value = 1 - on;
+  }
   warm(r, cam) { return this.water.warm(r, cam); }
   nature(s) {
     const open = (x, z, room) => beside(x, z) > 1.15 + room * .3 && !(room > 1.5 && z > -1 && Math.hypot(x, z) < 8.4) && Math.hypot(x - .4, z) > 4.7 + room * .2 && !(z < 20 && x / (20 - z) > -.13 && x / (20 - z) < .19 + (z > 0 ? .1 : 0) && z > -46);
@@ -248,7 +265,7 @@ export class LaunchWorld {
     this.up += ((empty ? EMPTY : drawn(n)) - this.up) * k(5); this.life += ((empty ? 0 : 1) - this.life) * k(empty ? 12 : 6);
     const metres = Math.exp(this.h), s = this.s = this.up / metres, all = this.set_.all, q = this.up / TALL, base = FOOT + GROUND * q;
     all.scale.setScalar(q); all.position.set(0, base, 0);
-    this.tip = base + this.up;
+    this.launch(dt, still); this.tip = base + this.up;
     // Alles op ware grootte krimpt als de raket groeit. Een plant wijkt als hij niet meer tussen zijn buren past.
     const life = this.life; if (this.last !== s * 1e6 + life) {
       this.last = s * 1e6 + life;

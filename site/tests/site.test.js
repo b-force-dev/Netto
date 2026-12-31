@@ -25,7 +25,7 @@ test('De puzzels volgen de nummers, vragen en antwoorden van de bron', () => {
       const q = 'q'+(i+1), field = row[q], label = row[q+'_label'];
       assert.equal(item.truth,field ? field.answer : row[q+'_answer']);
       assert.ok(item.q);
-      if (!puzzle.finale) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
+      if (puzzle.loadModels) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
       if (item.src) assert.match(item.src,/^https?:\/\//);
     });
   }
@@ -61,9 +61,9 @@ test('Score en kleurgrenzen', () => {
 });
 
 test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargrenzen', () => {
-  // Deze vier staan nog in de bibliotheek, maar komen niet meer als Daily.
-  const used = library.filter(p => ![7,29,31,38].includes(p.id));
-  for (const start of ['2024-02-25','2026-03-20','2026-10-23','2026-12-27']) {
+  // Deze staan in de bibliotheek, maar komen niet als Daily. 43 en 44 wachten nog op hun beelden.
+  const used = library.filter(p => ![7,8,29,31,38,41,43,44].includes(p.id));
+  for (const start of ['2027-01-11','2027-03-20','2027-10-23','2028-02-25']) {
     const ids = used.map((_,i)=>dailyId(shiftDay(start,i))).sort((a,b)=>a-b);
     assert.deepEqual(ids,used.map(p=>p.id));
     assert.equal(dailyId(start),dailyId(shiftDay(start,used.length)));
