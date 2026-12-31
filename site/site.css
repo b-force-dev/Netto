@@ -221,7 +221,7 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 .legend span::before { content:""; width:16px; height:16px; border-radius:5px }
 /* Statistieken */
 [data-page=stats] .page-heading { align-items:center }
-[data-page=stats] .figures { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin:clamp(24px,5svh,46px) 0 }
+[data-page=stats] .figures { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin:clamp(20px,3.2svh,30px) 0 }
 .stats-body { align-items:stretch }
 .stats-body h2 { margin-bottom:12px }
 .distribution { display:flex; flex-direction:column }
@@ -297,7 +297,7 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 }
 
 /* Uitleg en voorkeuren */
-:is([data-page=how],[data-page=settings],[data-page=about],[data-page=account],[data-page=privacy],[data-page=submit]) #content { margin-top:clamp(12px,4vh,50px) }
+:is([data-page=how],[data-page=settings],[data-page=about],[data-page=account],[data-page=privacy],[data-page=submit],[data-page=stats]) #content { margin-top:clamp(12px,4vh,50px) }
 .steps { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:20px clamp(28px,4vw,64px); counter-reset:step }
 .steps li { display:grid; align-content:start; gap:10px; font-size:clamp(18px,1.5vw,21px); line-height:1.4; text-wrap:pretty }
 .steps li::before { counter-increment:step; content:counter(step); font:400 clamp(34px,3vw,46px)/1 var(--head); color:var(--light) }
@@ -358,7 +358,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .portal dialog .page-actions { justify-content:flex-end }
 .portal .about p a { padding-block:12px; color:#fff; text-decoration:underline }
 @media(min-width:861px) and (max-height:650px) {
-  :is([data-page=settings],[data-page=about],[data-page=how]) #content { margin-top:0; padding-bottom:12px }
+  :is([data-page=settings],[data-page=about],[data-page=how],[data-page=stats]) #content { margin-top:0; padding-bottom:12px }
   .steps { gap:12px }
   .questions { margin-top:18px }
   .questions summary, .about summary { padding:9px 0 }
@@ -494,7 +494,9 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .past small { display:block; margin:10px 0 2px }
 .small-print { margin-top:28px; gap:0 }
 .about.small-print>p { font-size:17px }
-.sides .nothing { padding-top:clamp(20px,6svh,64px) }
+.sides .nothing { gap:22px; padding-top:24px }
+.sides .nothing h2 { font:700 26px/1.2 var(--text); letter-spacing:-.02em; margin:0 }
+.about .page-actions .action { margin:0; min-height:48px }
 .missed { width:100%; max-width:420px; margin-top:clamp(24px,5svh,48px) }
 .missed h2 { font-size:16px; letter-spacing:0; color:var(--light) }
 .panel .figures { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:12px }
@@ -512,7 +514,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 @media(max-width:859px) {
   .sides { grid-template-columns:minmax(0,1fr); gap:28px }
   .sides .steps { gap:16px }
-  .sides .nothing { padding-top:16px }
+  .sides .nothing { gap:16px; padding-top:4px }
   .missed { display:none }
   [data-page=settings] .sides { gap:0 }
   .past>div { grid-template-columns:1fr 1fr; gap:22px 14px }
