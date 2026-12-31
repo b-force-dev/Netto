@@ -20,8 +20,8 @@ html:has(.portal) { height:auto; min-height:100%; background:var(--blue) }
   height:auto; min-height:100vh; min-height:100dvh; overflow:visible; display:block;
   --fg:#fff; background:var(--bg); color:var(--fg);
 }
-/* Alleen het startscherm krijgt de kleur van de Daily. */
-.portal:not([data-page=home]) { --bg:var(--blue) }
+/* Alleen het startscherm en de statistieken krijgen de kleur van hun beeld. */
+.portal:not([data-page=home],[data-page=stats][data-world]) { --bg:var(--blue) }
 .portal a { color:inherit; text-decoration:none }
 .portal :is(h1,h2,h3,ul,ol,figure) { margin:0 }
 .portal h1 { font:400 clamp(36px,4.6vw,58px)/1.05 var(--head); letter-spacing:-.03em; text-wrap:balance }
@@ -519,3 +519,33 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .ranking .play+.subtle { margin:6px 0 0 18px; vertical-align:middle }
 .ranking .play:has(+ .subtle) { vertical-align:middle }
 @media(max-width:859px) { .ranking .play+.subtle { display:flex; margin:8px auto 0 } }
+
+/* Statistieken: je wildste gok vult het scherm zoals het beeld op het startscherm, de cijfers staan eronder. */
+[data-page=stats]:has(.intro-day) { --hero:max(430px,100svh - 130px); --bar:calc(clamp(72px,10.5vh,98px) + env(safe-area-inset-top)); overflow-x:clip }
+[data-page=stats][data-world] { --light:var(--soft) }
+[data-page=stats][data-world=pups] { --fg:#2b1606 }
+[data-page=stats][data-world=flight] { --fg:#10244a }
+[data-page=stats]:is([data-world=pups],[data-world=flight]) { --tile:#ffffff59; --tile-on:#ffffff80; --line:#00000024 }
+[data-page=stats]:has(.intro-day) #content { margin-top:0 }
+[data-page=stats] .day { bottom:auto; height:var(--hero) }
+[data-page=stats] .day::after { inset:0 0 -1px;
+  background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 8%,transparent 18%),
+    linear-gradient(90deg,var(--bg) 30%,transparent 56%),linear-gradient(transparent 80%,var(--bg)) }
+[data-page=stats] .day img { left:auto; right:5%; width:auto; mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) }
+[data-page=stats] .day canvas { transition-duration:.5s }
+[data-page=stats] .intro-day { min-height:calc(var(--hero) - var(--bar)); padding:0 0 24px }
+[data-page=stats] .intro-day h1 { font-size:clamp(36px,4.6vw,58px); line-height:1.05; margin:0 0 clamp(18px,5svh,48px) }
+[data-page=stats] .intro-day h2 { font-size:18px; letter-spacing:0; color:var(--light) }
+[data-page=stats] .intro-day p { margin:8px 0 0; font-size:clamp(20px,1.7vw,24px) }
+[data-page=stats] .intro-day .said { margin:clamp(16px,3.4svh,30px) 0 10px }
+.said b { display:block; margin-bottom:8px; font:400 clamp(34px,4.2vw,56px)/1.05 var(--head); letter-spacing:-.03em }
+[data-page=stats] .distribution i { background:var(--fg) }
+[data-page=stats] .panel.guess { margin-top:20px }
+[data-page=stats] .panel.guess h2 { margin-bottom:10px }
+@media(max-width:859px) {
+  [data-page=stats]:has(.intro-day) { --hero:min(52svh,460px); --bar:63px }
+  [data-page=stats] .day::after { background:linear-gradient(color-mix(in srgb,var(--bg) 45%,transparent),transparent 20%),linear-gradient(transparent 70%,var(--bg)) }
+  [data-page=stats] .day img { inset:0; width:100%; mask:none }
+  [data-page=stats] .intro-day { min-height:0; padding:calc(var(--hero) - var(--bar) + 6px) 0 0 }
+  [data-page=stats] .intro-day h1 { margin-bottom:18px }
+}

@@ -46,6 +46,7 @@ export class Stage {
         return;
       }
       requestAnimationFrame(loop);
+      if (canvas.hasAttribute('data-away')) { last = t; return; } // uit beeld gescrold (statistieken)
       if (!this.dirty && t - last < interval - 1) return;
       // Een stil model hoeft zonder beweging pas na nieuwe invoer weer te tekenen.
       if (!this.dirty && this.world?.still && !this.timers.length && calm()) { last = t; return; }
