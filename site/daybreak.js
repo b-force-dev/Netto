@@ -26,7 +26,7 @@ export function heaven(scene) {
         vec3 c = mix(low, rose, smoothstep(0., .06, h)); c = mix(c, plum, smoothstep(.03, .14, h)); c = mix(c, hex(42., 58., 132.), smoothstep(.09, .26, h)); c = mix(c, hex(21., 32., 92.), smoothstep(.2, .5, h)); c = mix(c, hex(9., 14., 50.), smoothstep(.55, 1., h));
         c += hex(255., 150., 80.) * .5 * exp(-h * 26.) * pow(max(side, 0.), 26.);
         // Dunne wolkenstrepen, van onderen aangelicht.
-        vec2 q = vec2(atan(d.x, -d.z) * 3.2, h * 21. + d.x * .9); float s = smoothstep(.5, .78, fbm(q + vec2(time * .004, 3.))) * smoothstep(.012, .06, h) * smoothstep(.36, .15, h);
+        vec2 q = vec2(atan(d.x, -d.z) * 3.2, h * 21. + d.x * .9); float s = h > .36 ? 0. : smoothstep(.5, .78, fbm(q + vec2(time * .004, 3.))) * smoothstep(.012, .06, h) * smoothstep(.36, .15, h);
         c = mix(c, mix(hex(70., 58., 118.), hex(250., 142., 118.), near * smoothstep(.2, .03, h)), s * .5);
         c = mix(c, mix(hex(70., 120., 205.) * exp(-h * 9.), hex(3., 5., 20.), smoothstep(0., .4, h)), high);
         // Sterren, helderder naarmate de ochtend verder weg is.
@@ -36,10 +36,10 @@ export function heaven(scene) {
         vec3 mx = normalize(cross(vec3(0, 1, 0), moon)), my = cross(moon, mx); vec2 o = vec2(dot(d, mx), dot(d, my)) / size; float r2 = dot(o, o);
         if (r2 < 1.35 && dot(d, moon) > 0.) {
           float e = fwidth(o.x) * 1.5, in_ = 1. - smoothstep(1. - e, 1. + e, sqrt(r2)); vec3 n = vec3(o, sqrt(max(0., 1. - r2)));
-          float lit = smoothstep(-.02, .3, dot(n, normalize(vec3(-.66, -.52, -.42 + high * 1.2)))), spot = .72 + .4 * smoothstep(.3, .7, fbm(o * 2.2 + 5.));
-          c = mix(c, c * .9 + hex(120., 135., 190.) * .1 * spot + vec3(1.15, 1.02, .82) * lit * spot, in_);
+          float lit = smoothstep(-.02, .3, dot(n, normalize(vec3(-.66, -.52, -.42 + high * 1.2)))), spot = .62 + .34 * smoothstep(.28, .72, fbm(o * 2.4 + 5.)) + .1 * (n2(o * 13.) - .5);
+          c = mix(c, c * .9 + hex(120., 135., 190.) * .1 * spot + vec3(1.08, .98, .82) * lit * spot * (1. - .28 * high), in_);
         }
-        c += hex(255., 226., 180.) * .05 * exp(-sqrt(r2) * .55);
+        c += hex(255., 226., 180.) * .05 * exp(-sqrt(r2) * .55) * step(0., dot(d, moon));
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
         ${GRAIN}
@@ -111,7 +111,7 @@ function track() {
    De spiegeling is het echte beeld, van onder het water gezien, met een zachte rimpel erover. */
 export class Water {
   constructor(scene) {
-    this.scene = scene;
+    this.scene = scene; this.hide = []; this.turn = 0; // hide: te klein om in het water te zien
     this.target = new THREE.WebGLRenderTarget(512, 512, { type:THREE.HalfFloatType, samples:0 });
     this.eye = new THREE.PerspectiveCamera();
     this.uniforms = { map:{ value:this.target.texture }, place:{ value:new THREE.Matrix4() }, time:{ value:0 } };
@@ -125,7 +125,7 @@ export class Water {
           vec2 uv = at.xy / at.w + r * vec2(.016, .05) * k;
           // Een lange, zachte veeg: licht rekt uit op stil water.
           vec3 c = vec3(0.); float sum = 0.;
-          for (int i = -3; i <= 3; i++) { float f = float(i), a = 1. - abs(f) * .24; c += texture2D(map, clamp(uv + vec2(0., f * .006 * (.5 + k)), .002, .998)).rgb * a; sum += a; }
+          for (int i = -2; i <= 2; i++) { float f = float(i), a = 1. - abs(f) * .3; c += texture2D(map, clamp(uv + vec2(0., f * .008 * (.5 + k)), .002, .998)).rgb * a; sum += a; }
           c /= sum; float edge = pow(1. - clamp(normalize(v).y, 0., 1.), 3.);
           c = mix(vec3(.006, .012, .045), c, .5 + .42 * edge) + vec3(.02, .03, .07) * smoothstep(.56, .8, r.x + .5) * k;
           gl_FragColor = vec4(c, 1.);
@@ -135,9 +135,9 @@ export class Water {
     mesh.frustumCulled = false;
     const plane = new THREE.Plane(), cut = new THREE.Vector4(), q = new THREE.Vector4(), flip = new THREE.Matrix4().makeScale(1, -1, 1), size = new THREE.Vector2();
     mesh.onBeforeRender = (r, s, cam) => {
-      if (cam === this.eye || s !== this.scene) return;
+      if (cam === this.eye || s !== this.scene || this.turn++ % 2) return; // om het andere beeldje is genoeg voor stil water
       r.getDrawingBufferSize(size);
-      const f = Math.min(1, 900 / Math.max(size.x, size.y)); this.target.setSize(Math.round(size.x * f), Math.round(size.y * f));
+      const f = Math.min(1, 640 / Math.max(size.x, size.y)); this.target.setSize(Math.round(size.x * f), Math.round(size.y * f));
       // Dezelfde camera, gespiegeld in het vlak y = 0. Een tweede spiegeling in beeld houdt de voorkanten vooraan.
       const eye = this.eye; eye.matrixWorld.copy(flip).multiply(cam.matrixWorld).multiply(flip); eye.matrixWorldInverse.copy(eye.matrixWorld).invert(); eye.matrixAutoUpdate = eye.matrixWorldAutoUpdate = false;
       const P = eye.projectionMatrix.copy(cam.projectionMatrix), e = P.elements; e[9] *= -1;
@@ -147,7 +147,7 @@ export class Water {
       q.set((Math.sign(cut.x) + e[8]) / e[0], (Math.sign(cut.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); cut.multiplyScalar(2 / cut.dot(q));
       e[2] = cut.x; e[6] = cut.y; e[10] = cut.z + 1; e[14] = cut.w;
       eye.projectionMatrixInverse.copy(P).invert(); eye.layers.disableAll(); eye.layers.enable(0);
-      const old = r.getRenderTarget(); mesh.visible = false; r.setRenderTarget(this.target); r.clear(); r.render(s, eye); r.setRenderTarget(old); mesh.visible = true;
+      const old = r.getRenderTarget(), away = this.hide.filter(m => m.visible); for (const m of away) m.visible = false; mesh.visible = false; r.setRenderTarget(this.target); r.clear(); r.render(s, eye); r.setRenderTarget(old); mesh.visible = true; for (const m of away) m.visible = true;
     };
     scene.add(mesh);
   }

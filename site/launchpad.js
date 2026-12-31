@@ -217,14 +217,14 @@ export class LaunchWorld {
     this.beams = beams(s, [
       { at:[-8.6, .2, -5], to:[6.5, 13, -8], wide:1, long:22, dim:.2 }, { at:[-5.2, .2, -7.5], to:[.4, 13, -10], wide:.8, long:20, dim:.12 },
       { at:[9.6, .2, -5.4], to:[-1.4, 13, -8], wide:1, long:22, dim:.18 }]);
-    this.nature(s); this.things(s);
+    this.nature(s); this.things(s); this.water.hide = this.green.map(g => g.m).filter((m, i) => i !== 0);
     // Lage nevel over het water, en wolken voor heel hoge gokken.
     this.low = mist(s, Array.from({ length:16 }, (_, i) => ({ from:[(rnd(i) - .5) * 44, .25, -9 - 20 * rnd(i + 5)], go:[2.5, 0, 0], size:[3.4, 7], pace:.012 + .008 * rnd(i), soft:.42 })), { color:'#d79aa0', shade:'#5a5590', rise:.05 });
     this.clouds = new THREE.Group(); s.add(this.clouds);
     this.puffs = mist(this.clouds, Array.from({ length:46 }, (_, i) => { const front = i % 6 === 0, x = (rnd(i * 3) - .5) * 34; return { from:[front && Math.abs(x) < 3 ? x + 5 : x, (rnd(i + 2) - .5) * 1.3, front ? 2.6 : -1.6 - 13 * rnd(i + 7)], go:[0, 0, 0], size:[1.5 + 1.6 * rnd(i + 1), 1.5 + 1.6 * rnd(i + 1)], pace:0, soft:front ? .5 : .72 }; }), { color:'#f3b9b0', shade:'#4b4a92' });
     this.reset();
   }
-  reset() { this.n = 0; this.r = null; this.h = 0; this.life = 0; }
+  reset() { this.n = 0; this.r = null; this.h = this.life = 0; this.up = EMPTY; }
   set(n) { this.n = n; }
   freeze() { this.r = 0; }
   add(i) { this.r = i + 1; }
@@ -243,7 +243,7 @@ export class LaunchWorld {
   update(now, dt) {
     const still = calm(), t = still ? 3 : now, k = rate => still ? 1 : 1 - Math.exp(-dt * rate), n = this.r ?? this.n, empty = this.empty = !n;
     const goal = empty ? 0 : Math.log(n);
-    if (!this.h || still) { this.h = empty ? 0 : goal || 1e-6; this.up = empty ? EMPTY : drawn(n); this.life = empty ? 0 : 1; }
+    if (!this.h || still) this.h = empty ? 0 : goal || 1e-6;
     if (!empty) this.h += (goal - this.h) * k(7);
     this.up += ((empty ? EMPTY : drawn(n)) - this.up) * k(5); this.life += ((empty ? 0 : 1) - this.life) * k(empty ? 12 : 6);
     const metres = Math.exp(this.h), s = this.s = this.up / metres, all = this.set_.all, q = this.up / TALL, base = FOOT + GROUND * q;
@@ -258,12 +258,12 @@ export class LaunchWorld {
     this.cold.uniforms.time.value = this.low.uniforms.time.value = this.sky.time.value = this.water.uniforms.time.value = t; this.beams.aim(t);
     // Wolken hangen op zevenhonderd meter; wie veel hoger gokt, ziet ze als een laag onder zich.
     const lg = empty ? 0 : this.h / Math.LN10, up = smooth(2.55, 2.95, lg) * life, far = smooth(3.2, 5.4, lg) * life; this.clouds.visible = up > .01; this.puffs.uniforms.power.value = up; this.clouds.position.set(still ? 0 : Math.sin(t * .04) * .7, Math.max(1.5, Math.min(8, 700 * s)), 0); this.clouds.scale.setScalar(1);
-    this.sky.high.value = far * .92; this.sky.size.value = .021 + .085 * smooth(4, 6, lg) * life; this.beams.power.value = 1 - .8 * far;
+    this.sky.high.value = far * .92; this.sky.size.value = .0135 + .062 * smooth(4, 6, lg) * life; this.beams.power.value = 1 - .8 * far;
   }
   view() {
     const e = this.empty, g = this.stage.rect, sway = calm() ? 0 : Math.sin(this.sky.time.value * .13) * .035, small = clamp((9 - this.up) / 6);
     this.sky.moon.value.set(-Math.min(.2, .16 * g.w / g.h), .4, -1).normalize(); // op een telefoon dichter bij de raket
     if (e) return { look:V(.6, 5, 0), dir:V(-.03 + sway, -.15, 1), fitH:11.9, fitW:6.4, snap:4 };
-    return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, -.15 + small * .11, 1), fitH:13 - small * 3.4, fitW:7, snap:5 };
+    return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, -.15 + small * .11, 1), fitH:13 - small * 3.4, fitW:7 + small * 2.6, snap:5 };
   }
 }

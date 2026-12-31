@@ -38,7 +38,11 @@ export class StackFinale {
     this.reset();
   }
   reset() { this.V = 0; this.p = null; this.end = 0; }
-  after() { this.end = this.now; } // eindbeeld: rondjes om de maan
+  // Eindbeeld: rondjes om de maan. Wie het slot overslaat, ziet de raket daar meteen staan.
+  after() {
+    this.end = this.now;
+    if (this.now - this.t0 < this.T.go) { this.t0 = this.now - this.T.land - 6; this.ev = 3; }
+  }
   warm(r, cam) { return this.water.warm(r, cam); }
   play([a, b, c], mine, on) {
     this.p = { a, b, c }; this.on = on; this.t0 = null; this.ev = 0; this.V = 0; this.nb = this.nc = this.na = 0;
