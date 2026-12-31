@@ -10,6 +10,9 @@ function soft(w,h,d,radius) {
   for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i); n.set(edge(x),edge(y),edge(z)).normalize(); P.setXYZ(i,Math.sign(x)*(w/2-r)+n.x*r,Math.sign(y)*(h/2-r)+n.y*r,Math.sign(z)*(d/2-r)+n.z*r); N.setXYZ(i,n.x,n.y,n.z); }
   return g;
 }
+/* Eén vorm met twee stukken: a punten om te zien, de n punten daarna alleen voor de schaduw. */
+export const size=g=>(g.index??g.attributes.position).count;
+export const casting=(m,a,from=a,n=size(m.geometry)-from)=>{ const g=m.geometry; g.setDrawRange(0,a); m.onBeforeShadow=()=>g.setDrawRange(from,n); m.onAfterShadow=()=>g.setDrawRange(0,a); return m; };
 /* round: dozen waarvan de kleinste maat kleiner is dan dit krijgen scherpe randen. */
 export const lean=({ round=.1,ball=[18,12,10,7],rod=7,ring=[6,26],tube=5 }={})=>(build,extra)=>bake((g,T)=>build(g,{ ...T,
   box:(p,c,x,y,z,w,h,d,r=0)=>T.mesh(p,once(['b',w,h,d,r&&Math.min(w,h,d)>=round?r:0].join('/'),()=>r&&Math.min(w,h,d)>=round?soft(w,h,d,r):new THREE.BoxGeometry(w,h,d)),c,x,y,z),
