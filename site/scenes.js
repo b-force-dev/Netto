@@ -4,6 +4,7 @@ import { TowerWorld, StackFinale } from './lengths.js';
 import { FlightWorld } from './firstflight.js';
 import { FetchFinale } from './sums.js';
 import { DialWorld, RelayFinale } from './time.js';
+import { ZooWorld, face } from './zoo.js';
 import { fmt } from './taal.js';
 import { worldColours } from './puzzles.js';
 import { tools } from './mini/kit.js';
@@ -24,11 +25,11 @@ const signs = {
       jet.matrixWorldNeedsUpdate = true;
     };
   },
-  // Stopwatch: een rode plus op de plek van een stip, en twee tekens in de wijzerplaat naast de 60.
+  // Dierentuin: in vier palen van het hek gebrand.
   'time-elephant'(world, { sign }) {
-    for (const [minute, mark, r, color] of [[50, '+', 3.71, '#d9503f'], [54.6, '×', 1.95, '#c9a765'], [5.4, '÷', 1.95, '#c9a765']]) {
-      const a = minute / 60 * Math.PI * 2;
-      sign(world.scene, color, mark, Math.sin(a) * r, .012, -Math.cos(a) * r, .28, .03).rotation.x = -Math.PI / 2;
+    for (const [post, mark] of [[2, '+'], [3, '×'], [5, '÷'], [6, '−']]) {
+      const { x, y, z, a } = face(post);
+      sign(world.fence, '#5b3420', mark, x, y, z, .19, .012).rotation.y = a;
     }
   },
   // Maanraket: rode tekens rond de tweede trap, geschilderd zoals de letters eronder. Maten in meters.
@@ -52,7 +53,7 @@ export function scenes(puzzle, canvas, setColour) {
     dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
     flight: () => new FlightWorld(stage),
     tower: () => new TowerWorld(stage),
-    'time-elephant': dial('elephant', '#5b35c8'),
+    'time-elephant': () => new ZooWorld(stage),
     'time-flyer': dial('flyer', '#b4472a'),
     'time-paper': dial('paper', '#1763c7'),
     relay: () => new RelayFinale(stage, puzzle),
