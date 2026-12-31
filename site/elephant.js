@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Clay, join, orb, wire, mirror, noise } from './clay.js';
 import { matte } from './studio.js';
+import { slow } from './slow.js';
 
 const cache = new Map();
 const once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
@@ -12,11 +13,11 @@ const GREY = '#8d847d', DARK = '#6d6560', DUST = '#b3936f', PINK = '#b48d80', HO
 
 /* ---------- huid ----------
    Een netwerk van kreukels: rood en groen zijn de helling, blauw de hoogte. Naadloos te herhalen. */
-const creases = () => once('creases', () => {
+const creases = slow(function* () {
   const n = 256, h = new Float32Array(n * n), rnd = (i, j, s) => { const q = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return q - Math.floor(q); };
   for (const [cells, amount, wide, seed] of [[11, .62, .2, 1], [27, .38, .26, 5]]) {
     const spots = Array.from({ length:cells * cells }, (_, k) => [rnd(k % cells, k / cells | 0, seed), rnd(k % cells, k / cells | 0, seed + 2)]);
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    for (let y = 0; y < n; y++) { if (y % 24 === 23) yield; for (let x = 0; x < n; x++) {
       const u = x / n * cells, v = y / n * cells, i = Math.floor(u), j = Math.floor(v);
       let a = 9, b = 9;
       for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) {
@@ -24,7 +25,8 @@ const creases = () => once('creases', () => {
         if (d < a) { b = a; a = d; } else if (d < b) b = d;
       }
       h[y * n + x] += amount * smooth(0, wide, b - a);
-    }
+    } }
+    yield;
   }
   const data = new Uint8Array(n * n * 4), at = (x, y) => h[(y + n) % n * n + (x + n) % n];
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
@@ -93,7 +95,7 @@ const JOINTS = [ // naam, ouder, plek
 const NECK = V(0, 2.5, 1.15), ROOT = V(0, 2.4, 2.2); // draaipunt van de kop en begin van de slurf
 const EAR = V(.37, 2.6, 1.52);
 
-const flesh = () => once('flesh', () => {
+const flesh = slow(function* () {
   const c = new Clay(GREY, .2);
   c.ball([0, 1.98, -.28], [.83, .78, 1.3]).ball([0, 2.22, .6], [.62, .74, .62]).ball([0, 2.18, -1.04], [.67, .74, .64])
     .tube([[0, 2.68, 1.0], [0, 2.83, .52], [0, 2.67, -.2], [0, 2.76, -.88], [0, 2.42, -1.5]], [.2, .2, .22, .2, .18], { k:.3 })
@@ -128,7 +130,7 @@ const flesh = () => once('flesh', () => {
   c.paint([0, .1, -.2], [1.4, .62, 2.2], DUST, { soft:.8, power:.62 }).paint([0, 3.05, -.3], [.7, .42, 1.5], DUST, { soft:.7, power:.42 })
     .paint([0, 3.2, 1.7], [.4, .3, .4], DUST, { soft:.7, power:.36 }).paint([0, 1.25, -.25], [.6, .22, 1.1], DARK, { soft:.7, power:.45 })
     .paint([.4, 2.5, 1.96], [.13, .11, .14], DARK, { both:true, soft:.7, power:.5 }).paint([0, 1.9, 2.05], [.13, .12, .16], PINK, { soft:.6, power:.6 });
-  const skin = c.build({ cell:.062, box:[-1.02, -.04, -2.12, 1.02, 3.42, 2.62], floor:0, shade:.92, reach:6, soft:.07 });
+  const skin = yield* c.sculpt({ cell:.062, box:[-1.02, -.04, -2.12, 1.02, 3.42, 2.62], floor:0, shade:.92, reach:6, soft:.07 });
   // Het oog ligt op de huid: zoek de plek van buiten naar binnen.
   let x = .8;
   for (let i = 0; i < 60; i++) x -= c.distance(x, 2.5, 1.95) * .7;
@@ -137,11 +139,12 @@ const flesh = () => once('flesh', () => {
 });
 
 // Slagtanden, nagels en ogen: glad en een beetje glanzend.
-const horn = () => once('horn', () => {
+const horn = slow(function* () {
   const L = [], { eye, n } = flesh();
   for (const [z, b, w, d, turns] of [[.735, 5, .245, .275, [-.95, -.48, 0, .48, .95]], [-1.16, 7, .218, .255, [-.8, -.28, .28, .8]]]) for (const s of [-1, 1]) for (const a of turns) {
     L.push([orb(s * .46 + Math.sin(a) * w * 1.08, .082, z + Math.cos(a) * d * 1.07, .068, .078, .034, [-.12, a, 0], 12), HORN, { bone:s < 0 ? b : b + 1, gloss:.12 }]);
   }
+  yield;
   const line = new THREE.CatmullRomCurve3([V(.27, 2.18, 2.12), V(.345, 1.93, 2.34), V(.385, 1.75, 2.62), V(.36, 1.74, 2.93)]), tusk = new THREE.TubeGeometry(line, 24, .074, 14), P = tusk.attributes.position;
   for (let i = 0; i < P.count; i++) {
     const t = Math.floor(i / 15) / 24, m = line.getPointAt(t), k = Math.sqrt(1 - t ** 2.4 * .985);
@@ -150,6 +153,7 @@ const horn = () => once('horn', () => {
   tusk.computeVertexNormals();
   L.push([tusk, '#efe3c6', { bone:9, gloss:.4 }], [mirror(tusk), '#efe3c6', { bone:9, gloss:.4 }]);
   for (const s of [-1, 1]) {
+    yield;
     const at = (a, r) => { const q = eye.clone().addScaledVector(n, a); return orb(s * q.x, q.y, q.z, r, r, r, [0, 0, 0], 18); };
     L.push([at(0, .06), '#6b3b18', { bone:9, gloss:1 }], [at(.027, .038), '#080506', { bone:9, gloss:1 }]);
     const g = eye.clone().addScaledVector(n, .063).add(V(-.012, .008, .012));
@@ -159,6 +163,7 @@ const horn = () => once('horn', () => {
       L.push([wire([[s * p.x, p.y, p.z], [s * (p.x + q.x) / 2, (p.y + q.y) / 2 + .003, (p.z + q.z) / 2], [s * q.x, q.y, q.z]], .0028, 4, 4), '#2b2322', { bone:9 }]);
     }
   }
+  yield;
   return join(L);
 });
 
@@ -218,13 +223,13 @@ const tubeGeo = () => once('tube', () => {
   return g;
 });
 // De punt van een Afrikaanse slurf: twee neusgaten tussen twee 'vingers'. z = naar buiten, y = bovenkant.
-const nib = () => once('nib', () => {
+const nib = slow(function* () {
   const c = new Clay(GREY, .035);
   c.limb([0, 0, -.12], [0, 0, 0], .1, .098).ball([0, 0, .025], [.108, .106, .05])
     .limb([0, .062, .01], [0, .092, .13], .05, .03).limb([0, -.066, .01], [0, -.09, .095], .055, .034)
     .ball([.043, .002, .07], [.032, .042, .055], { both:true, cut:true, k:.018 });
   c.paint([0, 0, .09], [.085, .05, .06], '#a87a70', { soft:.5, power:.75 }).paint([.043, .002, .045], [.034, .042, .045], '#2c1d1d', { both:true, soft:.35, power:.95 });
-  return c.build({ cell:.016, box:[-.15, -.17, -.24, .15, .17, .2], shade:.8 });
+  return yield* c.sculpt({ cell:.016, box:[-.15, -.17, -.24, .15, .17, .2], shade:.8 });
 });
 
 // Zoals een touw blijft liggen: eerst de punt, dan een spiraal naar binnen, en daar bovenop weer naar buiten. Punten om de .02.
@@ -356,6 +361,11 @@ export class Trunk {
   bow(t, out) { const u = 1 - t; return out.copy(P0).multiplyScalar(u * u * u).addScaledVector(this.c1, 3 * u * u * t).addScaledVector(this.c2, 3 * u * t * t).addScaledVector(P3, t * t * t); }
   ground(q, out) { lookup(q, out); const x = out.x - this.touch.x, z = out.z - this.touch.z; return out.set(this.spot.x + x * this.cos + z * this.sin, out.y, this.spot.z + z * this.cos - x * this.sin); }
 }
+
+// Alles wat vooraf in hapjes klaar kan, zie slow.js.
+export const tuskerPieces = [creases, flesh, horn, ear, tubeGeo, nib, coil];
+
+export const tuskerSkin = () => flesh().skin;
 
 export function makeTusker() {
   const { skin, eye, n } = flesh(), g = new THREE.Group();
