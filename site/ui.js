@@ -48,6 +48,7 @@ const paths = {
   flame: '<g stroke="none"><path fill="#ff8048" d="M12 1C13.5 7 4 8.5 4 15a8 8 0 1 0 16 0c0-3.4-1.5-6.1-3.8-8.6.1 2.1-.1 3.4-1.4 4.4C15 7 14.8 3 12 1Z"/><path fill="#ffdd4b" d="M12 11c0 3-4 3.7-4 7a4 4 0 1 0 8 0c0-2.8-1.7-5-4-7Z"/></g>',
   check: '<path d="m4 12 5 5L20 6"/>',
   exit: '<path d="m6 6 12 12M6 18 18 6"/>',
+  erase: '<path d="M9 5h11v14H9l-6-7zM12 9.5l5 5M12 14.5l5-5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   home: '<path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',

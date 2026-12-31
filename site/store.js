@@ -32,10 +32,12 @@ function keys() {
   } catch { offline(); }
   return [...memory.keys()];
 }
+export const coarse = matchMedia('(pointer:coarse)').matches;
 export const settings = () => ({
   motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   worlds: true,
   calculator: true,
+  keys: coarse,
   ...read('options', {}),
 });
 export const configure = change => write('options', { ...settings(), ...change });

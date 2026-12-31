@@ -54,6 +54,7 @@ function preferences(page) {
     ['motion',t('Animaties','Animations')],
     ['worlds',t('3D-werelden','3D worlds')],
     ['calculator',t('Rekenmachine','Calculator'),t('Staat rechtsonder tijdens het spelen.','In the bottom right corner while you play.')],
+    ['keys',t('Cijfers op het scherm','Number keys on screen'),t('Handig op een aanraakscherm.','Handy on a touchscreen.')],
   ];
   page.innerHTML = title(names.settings) + `
     <div class="preferences">

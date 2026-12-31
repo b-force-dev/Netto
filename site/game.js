@@ -1,12 +1,13 @@
 import { $, href, names, dateText, esc, copy, navigation, params } from './ui.js';
 import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, near, dateKey, shiftDay, firstDay } from './rules.js';
-import { read, record, results, write, settings } from './store.js';
+import { read, record, results, write, settings, coarse } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
 import { compare, beaten } from './others.js';
 import { against, amount, asked, dare, tomorrow } from './invite.js';
 import { calculator } from './calculator.js';
+import { digits } from './keys.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
@@ -156,12 +157,13 @@ export async function play(key, puzzle) {
   const body = document.body;
   const from = params.get('from');
   setup(label, ['stats', 'leaderboard'].includes(from) ? href(from) : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href());
-  const options = settings();
+  const options = settings(), tapping = options.keys && coarse; // dan komt er nooit een toetsenbord in beeld
   const active = saved || read(draftKey);
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   const friend = asked(key); // de vraag die een vriend stuurde
   const newcomer = !results('daily').length;
   let at = [0, 1, 2].includes(active?.at) ? active.at : friend?.at ?? 0;
+  let fresh = true; // het volgende cijfer begint een nieuw getal
   let phase, when, tiles = [], current, auto, chosen = -1, others;
   let scene, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
@@ -198,7 +200,30 @@ export async function play(key, puzzle) {
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
-    if (focus) input(i).focus({ preventScroll:true });
+    renew();
+    if (focus && !tapping) input(i).focus({ preventScroll:true });
+  }
+  // Zoals een geselecteerd getal op een laptop: het vakje kleurt en een cijfer vervangt alles.
+  function renew(on = true) {
+    fresh = on;
+    tiles.forEach((tile, i) => tile.toggleAttribute('data-fresh', on && i === at && values[i] > 0));
+  }
+  function press(key) {
+    if (phase !== 'play' || fresh && key === '0') return;
+    const old = String(values[at] || '');
+    const text = key ? (fresh ? '' : old) + key : old.slice(0, -1);
+    renew(false);
+    enter(at, text);
+  }
+  function enter(i, text, keep) {
+    const all = text.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '');
+    const s = all.slice(0, String(max).length);
+    if (keep && input(i).value !== s) input(i).value = s;
+    values[i] = Number(s) || 0;
+    number(i, values[i], keep);
+    paint();
+    if (s !== all) say(tr('Up to #', fmt(max)));
+    save();
   }
   function number(i, value, keep = false) {
     const el = tiles[i].querySelector('.num');
@@ -227,17 +252,7 @@ export async function play(key, puzzle) {
       const field = input(i);
       number(i, values[i]);
       field.addEventListener('focus', () => { pick(i); field.select(); });
-      field.addEventListener('input', () => {
-        if (phase !== 'play') return;
-        const digits = field.value.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '');
-        const s = digits.slice(0, String(max).length);
-        if (field.value !== s) field.value = s;
-        values[i] = Number(s) || 0;
-        number(i, values[i], true);
-        paint();
-        if (s !== digits) say(tr('Up to #', fmt(max)));
-        save();
-      });
+      field.addEventListener('input', () => { if (phase === 'play') { renew(false); enter(i, field.value, true); } });
       field.addEventListener('keydown', e => {
         if (!['Enter', '='].includes(e.key) || e.isComposing) return;
         e.preventDefault();
@@ -247,7 +262,9 @@ export async function play(key, puzzle) {
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return choose(i);
-        if (phase === 'play' && e.target !== field) field.focus({ preventScroll:true });
+        if (phase !== 'play') return;
+        if (tapping) pick(i);
+        else if (e.target !== field) field.focus({ preventScroll:true });
       });
       tile.addEventListener('keydown', e => {
         if (phase === 'done' && ['Enter',' '].includes(e.key)) { e.preventDefault(); choose(i); }
@@ -260,6 +277,7 @@ export async function play(key, puzzle) {
     if (phase !== 'play' || !valid(n, max)) return;
     values[i] = n;
     number(i, n);
+    renew();
     paint();
     save();
   }
@@ -295,6 +313,7 @@ export async function play(key, puzzle) {
       if (x === old) return false;
       values[i] = x;
       number(i, x);
+      renew();
       paint();
       save();
       return !stop;
@@ -477,6 +496,7 @@ export async function play(key, puzzle) {
   if (saved) reveal(saved, true);
   else {
     if (options.calculator) calculator();
+    if (options.keys) digits(press);
     pick(at, matchMedia('(hover:hover)').matches);
     track('start');
   }
