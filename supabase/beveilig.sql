@@ -54,7 +54,7 @@ create trigger usage_cap before insert on netto_private.usage_events for each ro
 commit;
 
 -- Controle: deze lijst hoort alleen is_admin, netto_admin_*, netto_daily_compare, netto_inbox_*, netto_keur_*,
--- netto_leaderboard, netto_leaderboard_name en netto_track te tonen.
+-- netto_leaderboard, netto_leaderboard_name, netto_submit_question en netto_track te tonen.
 select p.proname as functie, has_function_privilege('anon', p.oid, 'execute') as zonder_inloggen
 from pg_proc p where p.pronamespace = 'public'::regnamespace
   and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))

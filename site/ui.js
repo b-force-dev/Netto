@@ -33,6 +33,7 @@ export function nextDaily(timer, onNewDay) {
 export const names = {
   stats: t('Statistieken', 'Statistics'), settings: t('Instellingen', 'Settings'), calendar: t('Daily-kalender', 'Daily calendar'),
   leaderboard: t('Ranglijst', 'Leaderboard'), how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
+  submit: t('Stuur een vraag in', 'Submit a question'),
 };
 const paths = {
   menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
@@ -64,7 +65,7 @@ export function header(page) {
   return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     <nav aria-label="${t('Snel naar', 'Shortcuts')}">
     ${page ? tool('how', names.how, icon('how') + '<span>' + names.how + '</span>') : ''}
-    ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), icon('flame') + days, 'streak')}
+    ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), days ? icon('flame') + days : icon('calendar'), days ? 'streak' : '')}
     ${tool('leaderboard', names.leaderboard, icon('trophy'))}${tool('stats')}</nav></header>`;
 }
 function menuContent(page) {
@@ -82,7 +83,7 @@ function menuContent(page) {
       ${entry('daily', 'play', t('De Daily', 'The Daily'))}
       ${entry('calendar', 'calendar')}${entry('leaderboard', 'trophy')}${entry('stats', 'stats')}
       <h2>${t('Meer', 'More')}</h2>
-      ${entry('how','how')}${entry('settings','settings')}${entry('about','info')}
+      ${entry('how','how')}${entry('submit','pen')}${entry('settings','settings')}${entry('about','info')}
     </nav>`;
 }
 

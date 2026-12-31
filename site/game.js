@@ -1,11 +1,11 @@
 import { $, href, names, dateText, esc, copy, navigation, params } from './ui.js';
 import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, near, dateKey, shiftDay, firstDay } from './rules.js';
-import { read, record, write, settings } from './store.js';
+import { read, record, results, write, settings } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
 import { compare, beaten } from './others.js';
-import { amount, asked, dare, tomorrow } from './invite.js';
+import { against, amount, asked, dare, tomorrow } from './invite.js';
 import { calculator } from './calculator.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
@@ -160,6 +160,7 @@ export async function play(key, puzzle) {
   const active = saved || read(draftKey);
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   const friend = asked(key); // de vraag die een vriend stuurde
+  const newcomer = !results('daily').length;
   let at = [0, 1, 2].includes(active?.at) ? active.at : friend?.at ?? 0;
   let phase, when, tiles = [], current, auto, chosen = -1, others;
   let scene, illustrate = makeArt(puzzle);
@@ -193,7 +194,7 @@ export async function play(key, puzzle) {
     highlight(i);
     const question = items[i].q;
     $('#ask p').textContent = question;
-    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}</small>`);
+    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}${newcomer ? ' ' + t('Jouw drie antwoorden moeten samen één som vormen.', 'Your three answers must make one sum.') : ''}</small>`);
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
@@ -262,6 +263,8 @@ export async function play(key, puzzle) {
     paint();
     save();
   }
+  // Het vakje dat de knop aanpast: het gekozen vakje, of anders het eerste waar een heel getal uitkomt.
+  const fixable = () => [at, 2, 0, 1].find(i => valid(target(puzzle, values, i), max));
   function paint() {
     if (phase !== 'play') return;
     look();
@@ -272,7 +275,7 @@ export async function play(key, puzzle) {
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
       else go(tr('Type a number'), false);
-    } else if (!ok) go(tr('Make the sum fit'), valid(target(puzzle, values, at), max), 'soft');
+    } else if (!ok) go(tr(fixable() == null ? 'The sum does not fit' : 'Make the sum fit'), fixable() != null, 'soft');
     else go(tr('Final answer'));
   }
   function getStep(dir) {
@@ -312,7 +315,9 @@ export async function play(key, puzzle) {
       if (fits(puzzle, values)) return submit();
       const next = [1, 2, 3].map(k => (at + k) % 3).find(i => !values[i]);
       if (next != null) return pick(next, true);
-      makeFit(at);
+      const i = fixable();
+      if (i !== at) pick(i, document.activeElement?.matches('.num'));
+      makeFit(i);
       when = performance.now() + 500; // een dubbele tik levert niet meteen in
     }
   }
@@ -329,7 +334,8 @@ export async function play(key, puzzle) {
   // Eerst de Daily van een dag eerder, als die nog open staat. Anders de kalender.
   const before = shiftDay(key, -1);
   const open = before >= firstDay && !read('result.daily.' + before);
-  const onward = () => open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
+  const today = dateKey(), catchUp = (friend || challenge(key)) && key !== today && !read('result.daily.' + today);
+  const onward = () => catchUp ? gameLink(today) : open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
 
   function reveal(result, instant) {
     updatePhase('reveal');
@@ -389,10 +395,11 @@ export async function play(key, puzzle) {
   }
   function detail() {
     const box = $('#ask p'), it = items[chosen];
+    const friendButton = `<button type="button" class="friend">${t('Vraag het een vriend', 'Ask a friend')}</button>`;
     if (!it) {
-      if (others) { box.innerHTML = graph(others.bands, current.result.score); return; }
+      if (others) { box.innerHTML = graph(others.bands, current.result.score) + friendButton; return; }
       // Nog geen andere spelers? Op een laptop staan hier dan de drie vragen zelf.
-      box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}">${esc(item.q)}<b>${amount(item, truth[i])}</b></button>`).join('');
+      box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}">${esc(item.q)}<b>${amount(item, truth[i])}</b></button>`).join('') + friendButton;
       return;
     }
     const fact = it.src ? it.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : it.fact; // de bron staat er al als link achter
@@ -402,25 +409,30 @@ export async function play(key, puzzle) {
     box.innerHTML = `<strong>${esc(it.q)}</strong>${bars([
       [t('Antwoord', 'Answer'), truth[chosen], 'real'], ...guess ? [[t('Jij', 'You'), guess]] : [],
       ...other > 0 ? [[t('Anderen', 'Others'), other]] : []])}<span class="fact">${esc(fact || '')}${source}</span>
-      <button type="button" class="friend">${t('Vraag het een vriend', 'Ask a friend')}</button>`;
+      ${friendButton}`;
     box.scrollTop = 0;
   }
-  // Een vriend krijgt een vraag, geen score.
+  // Een vriend krijgt een vraag, geen score. Zonder keuze is dat de vraag waar je het dichtst bij zat.
+  const missed = i => Math.abs(current.guesses[i] - truth[i]);
+  const nearness = i => Math.min(current.guesses[i], truth[i]) / Math.max(current.guesses[i], truth[i]);
   function ask(button) {
-    const off = Math.abs(current.guesses[chosen] - truth[chosen]);
-    share(button, [items[chosen].q, dare(items[chosen], off), new URL('./', document.baseURI) + `?ask=${chosen + 1}.${off}.${key}`].join('\n'));
+    const i = chosen >= 0 ? chosen : [0, 1, 2].reduce((best, k) => nearness(k) > nearness(best) ? k : best);
+    share(button, [items[i].q, dare(items[i], missed(i)), new URL('./', document.baseURI) + `?ask=${i + 1}.${missed(i)}.${key}`].join('\n'));
   }
   function finish() {
     if (phase !== 'reveal') return;
     clearTimeout(auto);
     updatePhase('done');
     setColour(body.dataset.world);
+    $('#sum').className = '';
     const { result, guesses } = current, rival = challenge(key);
+    const versus = rival ? t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`)
+      : friend && guesses[friend.at] ? against(items[friend.at], missed(friend.at), friend.off) : '';
     const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
       : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
         : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
     $('#say').innerHTML = `<b aria-label="${tr('# out of 100', result.score)}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
-      <span id="others"><span>${rival ? t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`) : praise}</span></span>`;
+      <span id="others"><span>${versus ? esc(versus) : praise}</span></span>`;
     if (current.fresh) countUp($('#say i'), result.score);
     body.classList.toggle('fresh', Boolean(current.fresh));
     tiles.forEach((tile, i) => {
@@ -436,7 +448,7 @@ export async function play(key, puzzle) {
     if (key === dateKey()) {
       $('#foot').hidden = true;
       tomorrow(key, hold);
-    } else go(!open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
+    } else go(catchUp ? t('Speel de Daily van vandaag', 'Play today’s Daily') : !open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
     $('#ask p').onclick = e => { const button = e.target.closest('button');
       if (button?.dataset.i) choose(+button.dataset.i);
       else if (button) ask(button);
@@ -447,7 +459,7 @@ export async function play(key, puzzle) {
     current.others.then(data => {
       if (!$('#others')) return;
       others = data;
-      if (data && !rival) showOthers(data);
+      if (data && !versus) showOthers(data);
       detail();
     });
   }

@@ -136,6 +136,7 @@ PAGES: dict[str, dict] = {
 # Zelfde vorm als PAGES; ontbrekende velden vallen terug op de startpagina.
 UTILITY_PAGES: dict[str, dict] = {
     "settings": {"title": ("Settings | Netto", "Instellingen | Netto"), "h1": "Settings"},
+    "submit-question": {"title": ("Submit a question | Netto", "Stuur een vraag in | Netto"), "h1": "Submit a question"},
     "stats": {"title": ("Statistics | Netto", "Statistieken | Netto"), "h1": "Statistics"},
     "admin": {"title": ("Admin | Netto", "Beheer | Netto"), "h1": "Admin"},
 }

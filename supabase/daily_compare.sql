@@ -109,7 +109,7 @@ begin
     return 'ok';
   end if;
   if clean !~ '^[[:alnum:]][[:alnum:] _.-]{0,14}[[:alnum:]]$'
-    or plain ~ '(fuck|shit|cunt|bitch|nazi|hitler|nigg|fagg|rapist|porn|penis|vagina|kanker|hoer|neuk|kutwijf)'
+    or plain ~ '(fuck|(^|bull|holy|eat)shit|cunt|bitch|nazis?$|hitler|nigg|fagg|rapist|^rape|porn|penis|vagina|whore|slut|pussy|retard|tranny|asshole|^cock|^kkk|kanker|^hoer|neuk|kutwijf)'
     or plain in ('admin', 'netto', 'moderator')
     -- Alleen wie een Daily heeft gespeeld, kan een naam kiezen.
     or not exists (select 1 from netto_private.daily_results where player = p_player) then
