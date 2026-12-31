@@ -21,11 +21,16 @@
 [data-phase=done] .lab { color:var(--soft) }
 [data-phase=done] .tile.on .lab { color:inherit; opacity:.78 }
 [data-phase=done] .lab::first-letter { text-transform:uppercase }
+/* Een pijltje: hier zit meer achter. Open wijst het omhoog en sluit een tik het blad weer. */
+[data-phase=done] #sum .tile::after { content:''; width:8px; height:8px; margin:auto auto 3px; border:solid; border-width:0 2px 2px 0; transform:rotate(45deg); opacity:.6 }
+[data-phase=done] #sum .tile.on::after { margin-bottom:-2px; transform:rotate(225deg) }
 [data-phase=done] output.num { height:auto; padding:2px 0; font:400 min(34px,var(--s))/38px var(--head) }
 
 /* De gekozen vraag: een wit blad onder het getal. */
 [data-phase=done]:not(.open) #ask p { grid-area:3/1; display:grid; align-content:end; gap:5px; padding:0; letter-spacing:0; font:500 15px/1.3 var(--text) }
-[data-phase=done]:not(.open) #ask p:not(:has(.graph)) { display:none }
+/* Zonder andere spelers blijft op een telefoon alleen de deelknop over. */
+[data-phase=done]:not(.open) #ask p:not(:has(.graph,.friend)) { display:none }
+[data-phase=done]:not(.open) #ask button[data-i] { display:none }
 [data-phase=done].open #ask p {
   --gap:28px; --third:calc((100% - 2 * var(--gap)) / 3); grid-area:3/1; position:relative; align-self:start; display:grid; gap:12px; margin-top:-2px; padding:17px 18px 18px; border-radius:22px;
   color:var(--blue); background:#fff; font:500 15px/1.42 var(--text); letter-spacing:0; text-wrap:pretty; hyphens:manual;
@@ -181,7 +186,7 @@
   .graph i { border-radius:9px }
   .graph .me::before { font-size:18px; bottom:calc(100% + 4px) }
   .scale { font-size:16px }
-  #ask p button[data-i] { display:flex; justify-content:space-between; align-items:center; gap:22px; min-height:clamp(46px,8vh,70px); padding:8px 4px; border-top:1px solid #ffffff2e; background:none; color:var(--soft); text-align:left; text-wrap:pretty }
+  [data-phase=done]:not(.open) #ask p button[data-i] { display:flex; justify-content:space-between; align-items:center; gap:22px; min-height:clamp(46px,8vh,70px); padding:8px 4px; border-top:1px solid #ffffff2e; background:none; color:var(--soft); text-align:left; text-wrap:pretty }
   #ask p button[data-i]:first-child { border-top:0 }
   #ask p button[data-i] b { flex:none; color:#fff; font-weight:700; font-variant-numeric:tabular-nums }
   #ask p button[data-i]:hover { color:#fff }

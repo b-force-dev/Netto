@@ -89,7 +89,9 @@ export function tomorrow(today, hold) {
       requestAnimationFrame(() => requestAnimationFrame(() => mine.classList.add('ready')));
     } catch { fallback(); }
   }
+  let fresh = true; // het eerste cijfer begint een nieuw getal, net als in het spel
   function show(on) {
+    fresh = true;
     box.classList.toggle('open', on);
     // De terugknop van Android sluit dit scherm en verlaat de uitslag niet.
     watcher?.destroy();
@@ -104,7 +106,6 @@ export function tomorrow(today, hold) {
     if (field.value !== digits) field.value = digits;
     set(Math.min(max, Number(digits) || 0), true);
   };
-  let fresh = true; // het eerste cijfer begint een nieuw getal, net als in het spel
   if (tapping) digits(key => {
     const old = String(value || ''), text = key ? (fresh ? '' : old) + key : old.slice(0, -1);
     if (fresh && key === '0' || text.length > String(max).length) return;

@@ -127,10 +127,10 @@ export function graph(bands, mine, label, you) {
 }
 
 // Je gok, het echte antwoord en die van anderen, op dezelfde schaal.
-function bars(rows) {
+function bars(item, rows) {
   const most = Math.max(...rows.map(([, n]) => n));
   return `<div class="bars">${rows.map(([name, n, cls = '']) =>
-    `<span class="${cls}">${name}</span><i class="${cls}" style="--n:${n / most}"></i><b class="${cls}">${fmt(n)}</b>`).join('')}</div>`;
+    `<span class="${cls}">${name}</span><i class="${cls}" style="--n:${n / most}"></i><b class="${cls}">${cls ? amount(item, n) : fmt(n)}</b>`).join('')}</div>`;
 }
 
 // Eén regel boven de som. Bij de laatste vraag wijst hij op wat je som al zegt, met je eigen getallen.
@@ -233,8 +233,18 @@ export async function play(key, puzzle) {
     values[i] = Number(s) || 0;
     number(i, values[i], keep);
     paint();
-    if (s !== all) say(tr('Up to #', fmt(max)));
+    if (s !== all) warn(i, tr('Up to #', fmt(max)));
+    else if (/[-−]|\.$/.test(text)) warn(i, t('hele getallen', 'whole numbers'));
     save();
+  }
+  // Kan een getal niet, dan staat dat even op de plek van de eenheid.
+  function warn(i, text) {
+    say(text);
+    const unit = tiles[i].querySelector('.lab span');
+    unit.textContent = text;
+    unit.className = 'warn';
+    clearTimeout(warn.timer);
+    warn.timer = setTimeout(() => { if (phase === 'play') tiles.forEach((tile, k) => { const el = tile.querySelector('.lab span'); el.textContent = items[k].lab; el.className = ''; }); }, 2200);
   }
   function number(i, value, keep = false) {
     const el = tiles[i].querySelector('.num');
@@ -298,6 +308,12 @@ export async function play(key, puzzle) {
   }
   // Het vakje dat de knop aanpast: het gekozen vakje, of anders het eerste waar een heel getal uitkomt.
   const fixable = () => [at, 2, 0, 1].find(i => valid(target(puzzle, values, i), max));
+  // Verandert de knop een ander vakje dan het gekozen, dan zegt hij welk getal.
+  function repair() {
+    const i = fixable();
+    return i == null ? tr('The sum doesn’t fit') : i === at ? tr('Make the sum fit')
+      : t(`Maak van ${fmt(values[i])} ${fmt(target(puzzle, values, i))}`, `Change ${fmt(values[i])} to ${fmt(target(puzzle, values, i))}`);
+  }
   function paint() {
     if (phase !== 'play') return;
     look();
@@ -309,7 +325,7 @@ export async function play(key, puzzle) {
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
       else go(tr('Enter a number'), false);
-    } else if (!ok) go(tr(fixable() == null ? 'The sum doesn’t fit' : 'Make the sum fit'), fixable() != null, 'soft');
+    } else if (!ok) go(repair(), fixable() != null, 'soft');
     else go(tr('Final answer'));
   }
   function getStep(dir) {
@@ -444,7 +460,7 @@ export async function play(key, puzzle) {
     const source = it.src ? ` <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('Source')}</a>` : '';
     const guess = current.guesses[chosen], other = others?.middle?.[chosen];
     box.style.setProperty('--at', chosen);
-    box.innerHTML = `<strong>${esc(it.q)}</strong>${bars([
+    box.innerHTML = `<strong>${esc(it.q)}</strong>${bars(it, [
       [t('Antwoord', 'Answer'), truth[chosen], 'real'], ...guess ? [[t('Jij', 'You'), guess]] : [],
       ...other > 0 ? [[t('Anderen', 'Others'), other]] : []])}<span class="fact">${esc(fact || '')}${source}</span>
       ${friendButton}`;

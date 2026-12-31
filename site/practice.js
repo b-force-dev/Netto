@@ -5,7 +5,7 @@ export const practice = {
   id:'practice', op:'+',
   loadModels:() => import('./mini/practice.js'),
   items:[
-    { q:t('Hoeveel vakjes heeft een schaakbord?', 'How many squares are on a chessboard?'), truth:64, palette:'sunset',
+    { q:t('Hoeveel zwarte en witte vakjes heeft een schaakbord?', 'How many black and white squares are on a chessboard?'), truth:64, palette:'sunset',
       name:t('Schaakbord', 'Chessboard'), lab:t('vakjes', 'squares'), src:'https://en.wikipedia.org/wiki/Chessboard',
       fact:t('Acht rijen van acht. Tel je ook alle grotere vierkanten op het bord mee, dan zijn het er 204.', 'Eight rows of eight. Count the bigger squares they form as well, and there are 204.') },
     { q:t('Hoeveel kaarten zitten er in een spel, zonder jokers?', 'How many cards are in a deck, without jokers?'), truth:52, palette:'teal',

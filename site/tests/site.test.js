@@ -69,7 +69,7 @@ test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargr
     assert.equal(dailyId(start),dailyId(shiftDay(start,used.length)));
   }
   // Al gespeelde dagen mogen niet veranderen als er puzzels bij komen.
-  assert.deepEqual([0,1,2,3,4,5].map(i => dailyId(shiftDay(firstDay,i))),[1,5,13,2,6,14]);
+  assert.deepEqual([0,1,2,3,4,5].map(i => dailyId(shiftDay('2026-12-27',i))),[1,5,13,2,6,14]);
   assert.equal(isDate('2026-02-29'),false);
   assert.equal(isDate('2024-02-29'),true);
   assert.equal(isDate('2026-12-00'),false);

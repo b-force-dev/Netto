@@ -102,7 +102,7 @@ function menuContent(page) {
   const monday = shiftDay(today, -((asDate(today).getDay() + 6) % 7));
   const week = Array.from({ length:7 }, (_, i) => {
     const key = shiftDay(monday, i), result = read('result.daily.' + key), letter = dateText(key, { weekday:'narrow' });
-    const body = `<small>${letter}</small><b>${result ? result.score : asDate(key).getDate()}</b>`;
+    const body = `<small>${letter}</small><b>${asDate(key).getDate()}</b>`;
     if (key > today || key < firstDay && !result) return `<span>${body}</span>`;
     return `<a href="${href('', { daily:key })}" ${result ? 'class="done"' : ''} ${key === today ? 'data-today' : ''} aria-label="${dateText(key, { weekday:'long', month:'long', day:'numeric' })}${result ? ', ' + result.score + '/100' : ''}">${body}</a>`;
   }).join('');

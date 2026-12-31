@@ -8,8 +8,8 @@ import { asset } from './address.js';
 import { practice } from './practice.js';
 import { digits } from './keys.js';
 
-// Gokken voor de andere twee vragen, niet de antwoorden. De som klopt bij 40; ook dat is niet het antwoord.
-const at = 1, others = [60, 0, 100], item = practice.items[at];
+// Gokken voor de andere twee vragen, niet de antwoorden. De som klopt bij 52: wie het weet, ziet het meteen groen worden.
+const at = 1, others = [60, 0, 112], item = practice.items[at];
 
 export function tryout() {
   const tile = (it, i) => `<div class="tile ${i === at ? 'on' : ''}">${i === at
@@ -35,7 +35,7 @@ export function startTryout() {
     const [a, , c] = others, ok = value && fits(practice, [a, value, c]);
     sum.className = 'sum ' + (ok ? 'fit' : value ? 'bad' : '');
     $('#verdict').textContent = !value ? t(`Vul een getal in. ${a} en ${c} zijn een voorbeeld.`, `Type a number. ${a} and ${c} are examples.`)
-      : ok ? t('Je som klopt. Maar is het ook goed?', 'The sum fits. But is it right?')
+      : ok ? t('Je som klopt.', 'The sum fits.')
       : t(`${a} + ${fmt(value)} is ${fmt(a + value)}, geen ${c}.`, `${a} + ${fmt(value)} is ${fmt(a + value)}, not ${c}.`);
     scene?.look(item, value);
   }

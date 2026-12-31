@@ -64,7 +64,7 @@ body:not([data-phase=play]) #hint{display:none}
 input.num::placeholder{color:inherit;opacity:.5}input.num:focus{outline:0}input.num:focus::placeholder{color:transparent}input.num::selection{background:color-mix(in srgb,var(--on) 14%,transparent)}
 .fit .num{color:#08754f}.bad .num{color:#cf1f2c}
 .lab{font-weight:600;font-size:14px;line-height:18px;white-space:nowrap}.lab i{font-style:normal}.lab span{display:block}
-[data-phase=play] .lab i{display:none}
+[data-phase=play] .lab i{display:none}[data-phase=play] .lab .warn{font-size:12px;letter-spacing:-.03em}
 .op{display:grid;place-items:center;height:32px;margin:0 -6px;font:700 25px/1 var(--text);border-radius:50%;transition:background-color .18s}
 :is(.fit,.bad) .op{position:relative;z-index:2;background:#fff;box-shadow:0 0 0 3px var(--bg)}
 .fit .op{color:#08754f}.bad .op{color:#cf1f2c}

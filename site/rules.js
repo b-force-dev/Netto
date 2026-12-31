@@ -40,12 +40,14 @@ export function shiftDay(key, n) {
   return dateKey(d);
 }
 
-// De eerste Daily. Een nieuwe volgorde krijgt een eigen begindag, zodat gespeelde dagen niet veranderen.
-export const firstDay = '2026-12-27';
+// De eerste Daily. Op de dag van de lancering begint de kalender opnieuw: de proefdagen ervoor verklappen anders antwoorden van later.
+const trial = '2026-12-27', launch = '2027-01-11';
+export const firstDay = dateKey() >= launch ? launch : trial;
+// Een nieuwe volgorde krijgt een eigen begindag, zodat gespeelde dagen niet veranderen.
 const orders = [
   // Vanaf de lancering: de sterkste eerst, en hetzelfde onderwerp of rekenteken niet vlak na elkaar.
-  ['2027-01-11', [1, 3, 9, 19, 36, 42, 13, 2, 12, 18, 25, 26, 40, 6, 10, 28, 35, 21, 5, 32, 37, 14, 17, 23, 30, 11, 24, 16, 34, 4, 22, 7, 15, 33, 27, 20, 39]],
-  [firstDay, [1, 5, 13, 2, 6, 14, 3, 10, 17, 4, 15, 37, 11, 18, 12]],
+  [launch, [1, 3, 9, 19, 36, 42, 13, 2, 12, 18, 25, 26, 40, 6, 10, 28, 35, 21, 5, 32, 37, 14, 17, 23, 30, 11, 24, 16, 34, 4, 22, 7, 15, 33, 27, 20, 39]],
+  [trial, [1, 5, 13, 2, 6, 14, 3, 10, 17, 4, 15, 37, 11, 18, 12]],
 ];
 export function dailyId(key) {
   const [start, ids] = orders.find(([day]) => key >= day) || orders.at(-1);
