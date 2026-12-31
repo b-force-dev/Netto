@@ -14,10 +14,10 @@ const NOISE = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p
 
 /* ---------- lucht, sterren en aarde in één koepel ---------- */
 function dome(scene) {
-  const uniforms = { sun:{ value:SUN }, high:{ value:0 }, earth:{ value:0 }, far:{ value:1.01 }, down:{ value:new THREE.Vector3(0, -1, -.35).normalize() }, time:{ value:0 } };
+  const uniforms = { sun:{ value:SUN }, high:{ value:0 }, earth:{ value:0 }, far:{ value:1.01 }, down:{ value:new THREE.Vector3(0, -1, -.35).normalize() }, moon:{ value:new THREE.Vector3(-.3, .02, -1).normalize() }, full:{ value:0 }, time:{ value:0 } };
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), new THREE.ShaderMaterial({ side:THREE.BackSide, depthTest:false, depthWrite:false, uniforms,
     vertexShader:'varying vec3 dir; void main(){ dir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); gl_Position = p.xyww; }',
-    fragmentShader:`varying vec3 dir; uniform vec3 sun, down; uniform float high, earth, far, time; ${NOISE}
+    fragmentShader:`varying vec3 dir; uniform vec3 sun, down, moon; uniform float high, earth, far, full, time; ${NOISE}
       vec3 hex(float r, float g, float b){ return pow(vec3(r, g, b) / 255., vec3(2.2)); }
       void main(){
         vec3 d = normalize(dir); float h = max(d.y, 0.), near = pow(max(dot(normalize(d.xz + 1e-5), normalize(sun.xz)) * .5 + .5, 0.), 3.);
@@ -25,14 +25,14 @@ function dome(scene) {
         c = mix(c, hex(62., 118., 200.), smoothstep(.08, .34, h)); c = mix(c, hex(22., 66., 146.), smoothstep(.3, .9, h));
         vec2 q = vec2(atan(d.x, -d.z) * 3., h * 17.); float s = smoothstep(.5, .8, n2(q + time * .006) * .6 + n2(q * vec2(2.3, 2.) + 5.) * .4) * smoothstep(.01, .06, h) * smoothstep(.42, .16, h);
         c = mix(c, hex(255., 214., 184.), s * .6);
-        c = mix(c, mix(hex(20., 44., 104.) * exp(-h * 3.), hex(4., 7., 26.), smoothstep(0., .5, h)), high);
+        c = mix(c, mix(hex(13., 32., 86.), hex(4., 9., 36.), smoothstep(-.35, .25, d.y)), high);
         vec3 a = abs(d); vec2 sp = a.x > a.y && a.x > a.z ? d.yz / a.x : a.y > a.z ? d.xz / a.y : d.xy / a.z; sp *= 34.; vec2 id = floor(sp), p = fract(sp) - .5 - (vec2(h2(id + a.x * 0.), h2(id + 9.)) - .5) * .7; float b = h2(id + 31.);
         c += vec3(.85, .9, 1.) * smoothstep(.06, 0., length(p) / (.4 + b * b)) * step(.62, b) * high * (.75 + .25 * sin(time * 1.2 + b * 60.));
         if (earth > 0.) { // de aarde, van bovenaf bekeken op afstand 'far' (in aardstralen)
           float k = dot(d, down), miss = sqrt(max(0., 1. - k * k)) * far, disc = k > 0. ? 1. - miss : -1.;
-          vec3 air = hex(120., 180., 255.) * exp(-max(miss - 1., 0.) * 26. / max(.3, far - 1.)) * step(0., k) * (miss > 1. ? .75 : 0.);
+          vec3 air = hex(120., 180., 255.) * exp(-max(miss - 1., 0.) * 26. / max(.3, far - 1.)) * step(0., k) * .8;
           vec3 e = c + air * step(0., k);
-          if (disc > 0. && k > 0.) {
+          if (disc > 0.) {
             float t = k * far - sqrt(max(0., 1. - miss * miss)); vec3 n = d * t - down * far, g = n + vec3(time * .0008, 0., 0.);
             float land = smoothstep(.5, .55, fbm(g * 2.3 + 11.)), dry = fbm(g * 5. + 2.), cloud = smoothstep(.48, .74, fbm(g * 3.4 + vec3(fbm(g * 4.) * 1.3) + 20.));
             vec3 ground = mix(mix(hex(16., 62., 140.), hex(34., 104., 176.), dry), mix(hex(70., 112., 62.), hex(190., 158., 104.), smoothstep(.35, .7, dry)), land); ground = mix(ground, vec3(.95, .93, .9), cloud * .88);
@@ -40,6 +40,9 @@ function dome(scene) {
             e = mix(e, ground * (.06 + 1.05 * light) + hex(110., 175., 255.) * edge * (.15 + .85 * light), smoothstep(0., .006, disc));
           }
           c = mix(c, e, earth);
+          // De maan komt in zicht voor wie echt overdrijft.
+          vec3 mx = normalize(cross(vec3(0, 1, 0), moon)), my = cross(moon, mx); vec2 o = vec2(dot(d, mx), dot(d, my)) / .042; float r = length(o);
+          if (dot(d, moon) > 0. && r < 1.2) { float e2 = fwidth(o.x) * 1.5; vec3 n = vec3(o, sqrt(max(0., 1. - r * r))); float lit = smoothstep(-.05, .5, dot(n, normalize(vec3(.75, .3, .35)))), spot = .62 + .4 * smoothstep(.3, .7, n2(o * 1.9 + 5.)) - .2 * smoothstep(.55, .75, n2(o * 6.)); c = mix(c, vec3(.95, .92, .84) * spot * (.05 + lit), (1. - smoothstep(1. - e2, 1. + e2, r)) * full); }
         }
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
@@ -138,7 +141,7 @@ export class Aloft {
     s.add(this.soft = new THREE.HemisphereLight('#b5d0ff', '#8a6a58', 1.15));
     const sun = new THREE.DirectionalLight('#ffca86', 3.4); sun.position.copy(SUN).multiplyScalar(20); s.add(sun);
     this.clouds = new THREE.Group(); s.add(this.clouds);
-    this.puffs = mist(this.clouds, Array.from({ length:120 }, (_, i) => { const far = 5 + 46 * rnd(i * 3) ** 1.5, a = (rnd(i + 5) - .5) * 2.2, big = 2.2 + far * .1; return { from:[Math.sin(a) * far * 1.25, (rnd(i + 2) - .5) * 1.2, 5 - Math.cos(a) * far], go:[0, 0, 0], size:[big, big], pace:0, soft:.8 }; }).sort((a, b) => a.from[2] - b.from[2]), { color:'#ffe9d2', shade:'#8d97c4', rise:0 });
+    this.puffs = mist(this.clouds, Array.from({ length:120 }, (_, i) => { const far = 4 + 50 * rnd(i * 3) ** 1.6, a = (rnd(i + 5) - .5) * 2.2, big = 1.5 + far * .085; return { from:[Math.sin(a) * far * 1.25, (rnd(i + 2) - .5) * 1.2, 5 - Math.cos(a) * far], go:[0, 0, 0], size:[big, big], pace:0, soft:.92 }; }).sort((a, b) => a.from[2] - b.from[2]), { color:'#fff3e2', shade:'#6f80bd', rise:0 });
   }
   // lg: aantal nullen in de gok. 2,5 = net buiten, 9 = halverwege de maan.
   update(lg, t) {
@@ -148,6 +151,7 @@ export class Aloft {
     const c = smooth(3.7, 4.7, lg) * smooth(7.1, 6.3, lg); this.clouds.visible = c > .01; this.puffs.uniforms.power.value = c; this.clouds.position.set(Math.sin(t * .03) * 1.2, -4.6 - 3 * smooth(5, 6.8, lg), 0);
     this.birds.time.value = t; this.birds.place(t, 1, smooth(2.95, 3.3, lg) * smooth(5, 4.4, lg));
     this.sky.time.value = t; this.sky.high.value = smooth(5.3, 7, lg); this.sky.earth.value = 1 - near;
-    this.sky.far.value = 1.03 + 2.6 * Math.max(0, (lg - 6) / 3) ** 1.7; const tip = .1 + .5 * smooth(6, 9, lg); this.sky.down.value.set(-.1 * tip, -1 + tip * .25, -tip * 1.5).normalize();
+    const over = clamp((lg - 6) / 3, 0, 1), wide = 1.36 * Math.exp(-over * 2.15), dip = wide + .14 + .06 * over; // hoe groot de aarde nog is, en hoe ver haar midden onder de horizon ligt
+    this.sky.far.value = 1 / Math.sin(wide); this.sky.down.value.set(-.12 * over * Math.cos(dip), -Math.sin(dip), -Math.cos(dip)).normalize(); this.sky.full.value = smooth(7.6, 8.6, lg);
   }
 }

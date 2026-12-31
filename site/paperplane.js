@@ -24,13 +24,13 @@ function point(side, x, y, hurt, out) {
   if (hurt) {
     // De neus schuift als een harmonica in elkaar en knikt omhoog.
     const nose = smooth(.86, L, y) * hurt, k = Math.max(0, y - .86);
-    Z -= nose * k * .62;
-    Y += nose * (.1 + k * .34) + Math.abs(((k * 13) % 2) - 1) * .062 * nose - .02 * nose;
-    X += (noise(y * 14, side * 3, 2) - .5) * .11 * nose;
+    Z -= nose * k * .66;
+    Y += nose * k * .3 + (Math.abs(((k * 12) % 2) - 1) - .5) * .13 * nose;
+    X += ((noise(y * 14, side * 3, 2) - .5) * .12 + k * .16 + x * .22) * nose;
     // Eén vleugel is dubbelgeslagen, de andere hangt.
     if (x > c) {
-      const s = x - c, bend = side > 0 ? s - .17 - (y - .2) * .22 : s - .26;
-      if (bend > 0) { X -= bend * (side > 0 ? .5 : .12) * hurt; Y += bend * (side > 0 ? .86 : -.5) * hurt; }
+      const s = x - c, bend = side > 0 ? s - .13 - y * .2 : s - .24;
+      if (bend > 0) { X -= bend * (side > 0 ? .62 : .1) * hurt; Y += bend * (side > 0 ? .8 : -.34) * hurt; }
       Y += (noise(x * 9 + side * 5, y * 7, 4) - .5) * .06 * hurt * smooth(0, .15, s);
     }
   }
@@ -78,18 +78,18 @@ export function makePaper() {
         vec2 q = vec2(f.x, nose - f.y); const vec2 k = vec2(.382683, .92388); vec2 b = 2. * dot(q, k) * k - q; b.y = nose - b.y;
         layers = 1. + flap + step(.91421, f.y) + flap * step(.91421, b.y);
         float ink = mix(rule(f.y - .02, .0012), rule(b.y - .02, .0012), flap);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.33, .5, .8), ink * .42);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.33, .5, .8), ink * .5);
         float red = 1. - smoothstep(.0014, .0014 + fwidth(f.x) * 1.3, abs(f.x - .335)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.85, .3, .3), red * .5 * (1. - flap) * step(vLeaf.z, 0.));
         diffuseColor.rgb *= .97 + .05 * pn(f * 60.) - .035 * pn(f * 9.);
         // De losse rand van de flap: een dun licht randje en een zachte schaduw op het vel eronder.
-        diffuseColor.rgb *= 1. - .34 * (1. - flap) * exp(free / .011) * step(free, 0.) - .13 * (1. - flap) * exp(free / .05) * step(free, 0.);
+        diffuseColor.rgb *= 1. - .46 * (1. - flap) * exp(free / .011) * step(free, 0.) - .2 * (1. - flap) * exp(free / .05) * step(free, 0.);
         float fold = abs(f.x - (.012 + .125 * (1. - f.y / nose))); diffuseColor.rgb *= 1. - .16 * exp(-fold / .006);`)
       .replace('#include <opaque_fragment>', `
         { vec3 V0 = normalize(vViewPosition), N0 = normalize(normal), S0 = normalize((viewMatrix * vec4(sun, 0.)).xyz);
           float face = dot(N0, S0), front = max(face, 0.), through = max(-face, 0.);
           vec3 thin = mix(vec3(1.), vec3(1., .86, .62), clamp((layers - 1.) * .5, 0., 1.)) * pow(.6, layers - 1.);
           float fibre = .9 + .2 * pn(vLeaf.xy * 26.);
-          outgoingLight += diffuseColor.rgb * glow * lit * (front * .95 + (through * .8 + .1) * thin * fibre); }
+          outgoingLight += diffuseColor.rgb * glow * lit * (front * .9 + (through * .85 + .06) * thin * fibre); }
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'gevouwen';

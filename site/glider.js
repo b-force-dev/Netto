@@ -36,11 +36,11 @@ export class PaperWorld {
     const to = out ? this.aloft.scene : this.inside; if (to === this.scene) return;
     this.scene = to; to.add(this.plane.mesh, this.trail.mesh, this.flash); this.jump = true; this.flash.material.uniforms.a.value = calm() ? 0 : .9;
   }
-  // Buiten: uit het open raam van de zaal, in steeds wijdere bochten omhoog.
+  // Buiten: uit het open raam van de zaal, en dan in ruime rondjes omhoog.
   climb(v, out) {
-    const o = this.aloft, w = 1 - v, a = -.4 + w * TAU * 3.6, r = 3.1 * Math.sin(Math.PI * Math.min(1, w * 1.15 + .001) ** .7) * (.35 + .65 * v), k = v ** 1.25;
-    const x = WINDOW.x * o.size, y = WINDOW.y * o.size - o.deep, z = WINDOW.z * o.size;
-    return out.set(mix(x, 0, k) + Math.sin(a) * r * w ** .25, mix(y, 0, k), mix(z, 0, k) - (Math.cos(a) + .2) * r * .75 * w ** .25);
+    const o = this.aloft, u = (1 - v) / .7, far = u * TAU * 3.1, a = A + far, r = 2.1 + .35 * Math.sin(far * .4), k = smooth(0, .34, v);
+    out.set(Math.sin(a) * r * 1.2 - Math.sin(A) * 2.52 + .5 * Math.sin(far * .19), -4.9 * u ** 1.05, (Math.cos(A) * 2.1 - Math.cos(a) * r) * .9);
+    return out.lerp(R.set(WINDOW.x, WINDOW.y, WINDOW.z).multiplyScalar(o.size).setY(WINDOW.y * o.size - o.deep), 1 - k);
   }
   // Plek op de baan. v = 0: net los uit de hand, v = 1: nu.
   route(h, v, out) {
@@ -73,11 +73,11 @@ export class PaperWorld {
     // Niets ingevuld: groot vooraan, recht in het licht.
     p.lerp(R.set(.3 + Math.sin(t * .5) * .08, 3.5 + Math.sin(t * .9) * .07, -5.4), 1 - life);
     F.lerp(R.set(-.78, .06, .62), 1 - life).normalize(); bank = mix(-.62 + Math.sin(t * .7) * .05, bank, life);
-    if (land) { F.lerp(R.set(-.8, -.03, .6), land).normalize(); bank = mix(bank, .3, land); p.y = mix(p.y, .27, land); }
+    if (land) { F.lerp(R.set(-.8, -.03, .6), land).normalize(); bank = mix(bank, -.3, land); p.y = mix(p.y, .24, land); }
     const m = this.plane.mesh; R.crossVectors(Y.set(0, 1, 0), F).normalize(); Y.crossVectors(F, R);
     m.quaternion.setFromRotationMatrix(M.makeBasis(R, Y, F)).multiply(QB.setFromAxisAngle(V(0, 0, 1), bank)); m.position.copy(p);
     this.plane.hurt(hurt);
-    this.plane.uniforms.lit.value = mix(.5, 1.9, sunAt(p));
+    this.plane.uniforms.lit.value = mix(mix(.7, 1.25, sunAt(p)), mix(1.55, 2, sunAt(p)), life);
     const u = this.hall.under; u.plane.value.copy(p); u.way.value.set(F.x, F.z).normalize();
     // Het lint: alleen opnieuw rekenen als er iets beweegt.
     const tr = this.trail; tr.mesh.visible = life > .02; tr.uniforms.power.value = life;
@@ -97,8 +97,8 @@ export class PaperWorld {
     const snap = this.jump ? 1e4 : 3.4; this.jump = false;
     if (this.scene !== this.inside) return { look:this.look.set(.1, -1.15, 0), dir:V(-.06, .2, 1), fitH:6.2, fitW:4.6, snap };
     const h = this.n ? Math.min(Math.log(this.n), OUT) : 0, tall = this.high ? 1 : 0;
-    if (!this.n) return { look:this.look.set(.2, 3.35, -5.4), dir:V(-.1, .16, 1), fitH:4.4, fitW:3.5, snap };
+    if (!this.n) return { look:this.look.set(.2, 3.35, -5.4), dir:V(-.1, .16, 1), fitH:3.7, fitW:3.05, snap };
     const low = smooth(1.6, .5, h), y = lift(h), k = clamp(h / OUT);
-    return { look:this.look.set(mix(.9, 1, low), mix(mix(y - .4, y - 1.9, k), 1.05, low), mix(CZ, -3.6, low)), dir:V(-.1, mix(mix(.26, .1, k), .3, low), 1), fitH:mix(mix(5.6, 8, k), 4.4, low), fitW:mix(mix(6, 7.2, k), 4.4, low), snap };
+    return { look:this.look.set(mix(.9, 1, low), mix(mix(y - .4, y - 1.9, k), mix(.55, .75, tall), low), mix(CZ, -3.6, low)), dir:V(-.1, mix(mix(.3, .25, k), .62, low), 1), fitH:mix(mix(5.4, 7.4, k), 4.2, low), fitW:mix(mix(6, 7.2, k), 4.2, low), snap };
   }
 }
