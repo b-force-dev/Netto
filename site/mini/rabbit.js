@@ -13,7 +13,7 @@ const reach = n => n <= 0 ? IDLE : n <= 3000 ? n : 3000 * (n / 3000) ** .2;
 // Schaduwen staan standaard uit. Dit onzichtbare stipje wordt als eerste klaargezet en zet ze aan voor de rest.
 function shades(root) {
   const m = new THREE.MeshBasicMaterial();
-  m.onBeforeCompile = (sh, r) => { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; };
+  m.onBeforeCompile = (sh, r) => { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false; };
   m.customProgramCacheKey = () => 'schaduw-aan';
   const dot = new THREE.Mesh(new THREE.BoxGeometry(1e-4, 1e-4, 1e-4), m);
   dot.position.y = -3;
@@ -43,7 +43,7 @@ export function rabbit(root, kit) {
   let frame = 0, drawn = 0;
   scene.onBeforeRender = (r, s, cam) => {
     // Ligt hij stil, dan is een nieuwe schaduw om de paar beeldjes genoeg.
-    if (drawn !== shared.lying.value.x || frame++ % 5 === 0) { r.shadowMap.needsUpdate = true; drawn = shared.lying.value.x; }
+    if (drawn !== shared.lying.value.x || frame++ % 8 === 0) { r.shadowMap.needsUpdate = true; drawn = shared.lying.value.x; }
     light.before.value.copy(from).normalize().transformDirection(cam.matrixWorldInverse);
     light.behind.value.copy(back).normalize().transformDirection(cam.matrixWorldInverse);
   };

@@ -164,10 +164,10 @@ export function flemish(parent, kit, hazy, light) {
   Object.assign(light, { fluff:{ value:1 }, coarse:{ value:1 }, twitch:{ value:0 } });
   // De neus en de lip trillen als één stukje; dezelfde regel geldt voor de vacht en voor de losse deeltjes.
   const wiggle = 'transformed.y+=twitch*smoothstep(.40,.50,position.z)*smoothstep(.13,.06,abs(position.x))*smoothstep(-.09,-.02,position.y); transformed.z-=abs(twitch)*.4*smoothstep(.46,.52,position.z);';
-  const coat = fur(hazy, light, { length:.1, fine:[76, 76, 40], comb:[0, -.42, -1.05], where:'smoothstep(.0,.1,position.y)*.85+.15', layers:9 });
-  const down = fur(hazy, light, { length:.05, fine:[96, 96, 62], comb:[0, -.25, -1.05], layers:7, warp:wiggle,
+  const coat = fur(hazy, light, { length:.1, fine:[76, 76, 40], comb:[0, -.42, -1.05], where:'smoothstep(.0,.1,position.y)*.85+.15', layers:7 });
+  const down = fur(hazy, light, { length:.05, fine:[96, 96, 62], comb:[0, -.25, -1.05], layers:6, warp:wiggle,
     where:'smoothstep(.535,.42,position.z)*smoothstep(.052,.072,length((position-vec3(sign(position.x)*.156,.087,.21))*vec3(.8,1.,1.)))' });
-  const nap = fur(hazy, light, { length:.026, fine:[95, 60, 95], comb:[0, .9, 0], layers:4, ear:true });
+  const nap = fur(hazy, light, { length:.026, fine:[95, 60, 95], comb:[0, .9, 0], layers:3, ear:true });
   const face = hazy(matte({ roughness:.7 }, { key:'snuit', uniforms:light, head:'uniform float twitch;\n', body:wiggle }));
 
   const all = kit.group(parent), trunk = kit.group(all), head = kit.group(all), skull = kit.group(head);

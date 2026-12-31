@@ -82,12 +82,14 @@ export function lawn(scene, hazy, shared) {
         float hairy=oct(c*vec2(1.,.22),.16,w), a=oct(c,1.1,w), b=oct(c,5.,w), d=oct(c,32.,w), e=oct(c,210.,w), g=oct(c,1500.,w), h=oct(c,9000.,w);
         vec3 grass=mix(${L('#1f4f25')},${L('#639a3c')},clamp(a*.3+b*.25+d*.35+e*.3-.16+(g-.5)*.4+(hairy-.5)*.55,0.,1.));
         grass=mix(grass,${L('#a9b552')},smoothstep(.55,.9,d*.5+e*.5)*.3);
+        diffuseColor.rgb=grass;
         // Akkers en weiden met heggen, vanaf een meter of dertig van de tuin.
+        float away=length(c-vec2(-200.,-300.)); if (away>1500.) {
         vec2 f=c/vec2(6400.,5000.)+vec2(gn(c/9000.),gn(c/8000.+9.))*.5; f.x+=.37*floor(f.y); vec2 id=floor(f), q=fract(f); float half_=step(.45,gh(id+7.)); if (half_>.5) { q.x=fract(q.x*2.); id.x+=.5*step(.5,fract(f.x)); } vec2 t=abs(q-.5);
         float kind=gh(id+3.), rows=.5+.5*sin((kind>.5?c.x:c.y)/150.*6.283); rows=mix(.5,rows,clamp(1.5-w/60.,0.,1.));
         vec3 field=kind<.18?${L('#c9b266')}:kind<.5?${L('#6f9c45')}:kind<.75?${L('#4f8640')}:${L('#92a956')}; field*=.84+.2*h+.12*rows+.12*(a+b-1.);
         float hedge=max(smoothstep(half_>.5?.455:.4775,half_>.5?.47:.485,t.x),smoothstep(.472,.482,t.y))*(.55+.45*gn(c/260.)); field=mix(field,${L('#2c5a2c')},hedge*.85);
-        diffuseColor.rgb=mix(grass,field,smoothstep(1500.,3600.,length(c-vec2(-200.,-300.))));
+        diffuseColor.rgb=mix(grass,field,smoothstep(1500.,3600.,away)); }
         // Aarde met kluiten en een rafelige rand.
         float s=min(bed(c,vec4(${BEDS[0].map(v => v.toFixed(1))})),bed(c,vec4(${BEDS[1].map(v => v.toFixed(1))})));
         float soil=smoothstep(3.,-1.,s+(b-.5)*9.+(d-.5)*10.); vec3 earth=mix(${L('#3b2417')},${L('#8a5f3d')},a*.5+b*.35+d*.25-.05);
