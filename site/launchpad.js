@@ -289,8 +289,9 @@ export class LaunchWorld {
   }
   view() {
     const e = this.empty, g = this.stage.rect, sway = calm() ? 0 : Math.sin(this.sky.time.value * .13) * .035, small = clamp((9 - this.up) / 6);
+    const flat = Math.min(1, g.w / g.h / .54); // in een smalle strook staat de camera ver weg en zakt hij anders onder het water
     this.sky.moon.value.set(-Math.min(.2, .16 * g.w / g.h), .4, -1).normalize(); // op een telefoon dichter bij de raket
-    if (e) return { look:V(.6, 5, 0), dir:V(-.03 + sway, -.15, 1), fitH:11.9, fitW:6.4, snap:4 };
-    return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, -.15 + small * .11, 1), fitH:13 - small * 3.4, fitW:7 + small * 2.6, snap:5 };
+    if (e) return { look:V(.6, 5, 0), dir:V(-.03 + sway, -.15 * flat, 1), fitH:11.9, fitW:6.4, snap:4 };
+    return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, (-.15 + small * .11) * flat, 1), fitH:13 - small * 3.4, fitW:7 + small * 2.6, snap:5 };
   }
 }

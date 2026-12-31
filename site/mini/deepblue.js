@@ -6,6 +6,7 @@ import { join, noise } from '../clay.js';
 import { matte, blotTexture } from '../studio.js';
 import { glowTexture } from '../models.js';
 import { tau } from './kit.js';
+import { retreat } from './haze.js';
 import { mood } from './growth.js';
 import { smooth } from './diorama.js';
 import { glide } from './flow.js';
@@ -49,7 +50,7 @@ export function descent(root,kit,item) {
   const net=life.caustics(), { sand,cloud }=textures();
   mood(root,{ sky:1.2,key:2.6,rim:1.6,skyColor:'#d8f4ff',groundColor:'#3b6f8c',keyColor:'#fff2d8',rimColor:'#8fd8ff',from:[2.2,11,3.2] });
   const [hemi,sun,back]=scene.children.filter(o=>o.isLight); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera,{ left:-8,right:8,top:8,bottom:-8,near:1,far:26 }); sun.shadow.bias=-.0006; sun.shadow.normalBias=.03; sun.shadow.radius=4;
-  scene.fog=new THREE.FogExp2('#0f6eae',.03);
+  scene.fog=new THREE.FogExp2('#0f6eae',.03); retreat(scene,13.5);
   const U={ time:{ value:0 },ys:{ value:2 },lift:{ value:1 },top:{ value:new THREE.Color() },mid:{ value:new THREE.Color() },low:{ value:new THREE.Color() },sunny:{ value:1 },rays:{ value:1 },dark:{ value:0 },hot:{ value:0 },space:{ value:0 },net:{ value:net },sand:{ value:sand },cloud:{ value:cloud },ground:{ value:new THREE.Color() },murk:{ value:.3 } };
 
   /* ---------- water en lucht ---------- */
@@ -195,7 +196,7 @@ export function descent(root,kit,item) {
       const lift=1-smooth(0,.22,x), sit=1-smooth(1.6,5,n), water=n<8?n*STEP:8*STEP+7*Math.log(n/8); U.lift.value=lift; U.ys.value=FLOOR+water;
       U.sunny.value=day*(1-lift*.35); U.rays.value=smooth(.55,1.0,x+lift)*(1-smooth(1.9,2.75,x))*(1-.2*lift); U.dark.value=Math.max(dark,smooth(4.3,5,x)*.5); U.hot.value=hot; U.space.value=space; U.murk.value=.05+.05*Math.min(n,8);
       roof.visible=x<2.6&&!(space>0); shafts.visible=U.rays.value>.01; shafts.position.y=Math.min(mix(U.ys.value,cam.y,lift),5.6)-8.4;
-      scene.fog.color.copy(U.mid.value); scene.fog.density=mix(.030,.062,smooth(1.5,3.2,x))+.012*hot-.018*(raw?1-smooth(4,9,n):0); if (space>.5) scene.fog.density=0;
+      scene.fog.color.copy(U.mid.value); scene.fog.thick=mix(.030,.062,smooth(1.5,3.2,x))+.012*hot-.018*(raw?1-smooth(4,9,n):0); if (space>.5) scene.fog.thick=0;
       hemi.intensity=mix(.72,1.12,day)+.35*hot; hemi.color.set('#d8f4ff').lerp(A.set('#6b97e6'),1-day); hemi.groundColor.set('#4d8fa8').lerp(A.set(hot>.02?'#ff5a14':'#0c1a3c'),hot>.02?hot:1-day); sun.intensity=2.55*day+space*2.6; back.intensity=mix(1.9,1.7,day)+hot; back.color.set('#8fd8ff').lerp(A.set('#ff7a30'),hot);
       sun.shadow.autoUpdate=day>.02||space>0; spot.shadow.autoUpdate=day<.75; floor.receiveShadow=true;
       spot.intensity=lamp*88*(1-space); warm.intensity=2+lamp*8; beam.material.uniforms.power.value=(.18+.82*lamp)*(1-.75*space)*smooth(-.1,.5,mix(U.ys.value,2,lift)+.95+sit*1.6); flares.forEach((s,i)=>{ s.material.opacity=(i===3?.10:.30)+lamp*(i===3?.26:.5); });

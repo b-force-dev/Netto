@@ -161,7 +161,7 @@ export class LitterWorld {
     if (this.shown !== n) { if (n > FIRST) this.rest_(); if (n > EXACT) this.flood(); this.pose = this.frame(n); this.arrange(this.pose.eye); this.shown = n; }
     const sea = n > EXACT, lg = Math.log10(n + 1); this.rise += ((sea ? tide(n) : 0) - this.rise) * k(4); if (!sea && this.rise < .002) this.rise = 0;
     this.top.position.y = this.rise; this.room.position.y = this.rise; this.tide.value = sea ? this.rise : -99; this.sheet.visible = this.rise > .3 && sea; this.sheet.position.y = this.rise;
-    const near = this.pose.d < 4.2; this.house.out.visible = !near; this.mum.hair.forEach(m => { m.visible = this.pose.d < 7; }); this.house.low.forEach(q => { q.visible = this.rise < 1.6; });
+    const near = this.pose.d < 4.2 || this.pose.strip; this.house.out.visible = !near; this.house.tall.visible = !!this.pose.strip; this.mum.hair.forEach(m => { m.visible = this.pose.d < 7; }); this.house.low.forEach(q => { q.visible = this.rise < 1.6; });
     const P = this.pillow, want = n === 1 ? 1 : 0; P.k = (P.k ?? 0) + (want - (P.k ?? 0)) * k(9); P.visible = P.k > .02; P.scale.setScalar(Math.max(.01, P.k));
     // Moeder: doezelt, kijkt op als er pups bij komen, en slaakt een diepe zucht bij het echte aantal.
     const m = this.mum, sigh = still ? 0 : Math.sin(clamp((now - this.joy) / 1.7) * Math.PI), t = still ? 0 : now, blink = still ? 0 : smooth(.93, .97, (t * .17) % 1) * smooth(1, .975, (t * .17) % 1);
@@ -177,7 +177,10 @@ export class LitterWorld {
     const [w, z, h] = n > 1 ? this.pups[Math.min(n, this.pups.length) - 1].reach : [.5, .74, .4], q = smooth(1.5, 3.3, lg);
     const W = Math.max(.9, Math.min(w, 4.2)), F = Math.max(.72, Math.min(z, 4)), T = Math.max(.5, h), up = mix(.30, .52, q) + slim * .05, dir = V(mix(.1, .22, q), up, 1).normalize();
     const look = V(mix(-.01, .2, q), mix(.3, .35, q) + (T - .5) * .4, mix(.1, (F - 1.2) * .42, q)), tan = Math.tan(18 * Math.PI / 180) * .93, half = Math.max(.84, W + .04), deep = (F + .5) * dir.y * .5 + T * .62;
-    const dv = Math.max(half / (tan * g.w / this.stage.H), deep / (tan * g.h / this.stage.H)) + F * .62 * dir.z; return { look, dir, d:dv, eye:look.clone().addScaledVector(dir, dv), shade:clamp(half * 1.35, 1.5, 7), snap:3.4 };
+    let dv = Math.max(half / (tan * g.w / this.stage.H), deep / (tan * g.h / this.stage.H)) + F * .62 * dir.z;
+    // In een smalle strook niet zo ver weg dat je de kamer als een doosje in het veld ziet staan.
+    const strip = g.w / g.h < .7 && dv > 5 && n <= 60; if (strip) dv = Math.min(dv, 9.5);
+    return { look, dir, strip, d:dv, eye:look.clone().addScaledVector(dir, dv), shade:clamp(half * 1.35, 1.5, 7), snap:3.4 };
   }
   view() { const g = this.stage.rect, key = `${this.n}/${Math.round(g.w)}/${Math.round(g.h)}`; if (this.key !== key) { this.key = key; this.pose = this.frame(this.n); } return this.pose; }
 }

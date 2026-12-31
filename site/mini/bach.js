@@ -234,6 +234,9 @@ export function bach(root,kit) {
   const night=new THREE.SphereGeometry(180,24,16), NP=night.attributes.position, nc=[], a=new THREE.Color(), b=new THREE.Color('#27478f'), z=new THREE.Color('#070d33'); for (let i=0;i<NP.count;i++) { a.copy(b).lerp(z,smooth(-.02,.62,NP.getY(i)/180)); nc.push(a.r,a.g,a.b); } night.setAttribute('color',new THREE.Float32BufferAttribute(nc,3)); mesh(outside,night,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false})).renderOrder=-5;
   const stars=[]; for (let i=0;i<420;i++) { const q=rnd(i)*tau, y=.12+.85*rnd(i*3+1), r=Math.sqrt(1-y*y); stars.push(Math.cos(q)*r*170,y*170,-Math.abs(Math.sin(q))*r*170); } const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(stars,3)); outside.add(new THREE.Points(sg,new THREE.PointsMaterial({color:'#dfe8ff',size:1.7,sizeAttenuation:false,fog:false,transparent:true,opacity:.8})));
   mesh(outside,new THREE.SphereGeometry(5,24,16),new THREE.MeshBasicMaterial({color:'#fff4cf',fog:false}),-40,62,-150); const ring=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:'#8fb0ff',transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); ring.position.set(-40,62,-149); ring.scale.setScalar(60); outside.add(ring);
+  // Een hoge smalle strook kijkt van ver: dan gaat de gevel weg en lopen wand en vloer door, zodat het een kamer blijft.
+  const tall=group(root); tall.visible=false; mesh(tall,new THREE.PlaneGeometry(8.8,14),new THREE.MeshStandardMaterial({color:'#3f7378',roughness:.8}),0,12,-4.62); mesh(tall,new THREE.CylinderGeometry(.012,.012,14,6),GOLD,0,12,-.4);
+  for (const k of [1,2,3]) mesh(tall,floor.geometry,floor.material,0,0,10.1*k);
   // De zee van schoenen: een golvende ondergrond met een laag losse schoenen erop.
   const sea=new THREE.PlaneGeometry(90,60,60,40).rotateX(-Math.PI/2).translate(0,0,24), seaMesh=mesh(outside,sea,new THREE.MeshStandardMaterial({map:paint(512,512,(c,w)=>{ c.fillStyle='#140c10'; c.fillRect(0,0,w,w); const tint=new THREE.Color(), rib='rgba(0,0,0,.6)';
     for (let i=0;i<620;i++) { const X=rnd(i)*w, Y=rnd(i*3+1)*w, a=rnd(i*7)*7, z=.62+.38*i/620; for (const ox of [-w,0,w]) for (const oy of [-w,0,w]) { const x=X+ox, y=Y+oy; if (x<-40||x>w+40||y<-40||y>w+40) continue; c.save(); c.translate(x,y); c.rotate(a); c.scale(1.15,1.15);
@@ -250,7 +253,7 @@ export function bach(root,kit) {
   const father=m=>{ for (const s of [0,1]) put(m,s,(s?1:-1)*.105,0,0,.47,(s?1:-1)*.13+.12,'#3a2c30',.4,s?1:0); };
   const done=m=>{ m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.tik.needsUpdate=true; };
   const heap=(x,z,h)=>DROP+h*(.80+Math.min(1,5/h)*.42*(noise(x*.16+3,1,z*.16)-.5)+.2)+.25*Math.min(1,h)*noise(x*.7,4,z*.7)+h*.34*Math.exp(-(x*x)/26-((z-6)**2)/22)*Math.min(1,3/h);
-  let foot=22, flood=0, power=88;
+  let foot=22, flood=0, power=88, spill=150;
   function lay(n) {
     const racks=[fine,mids,lows]; for (const m of racks) m.count=0; seaMesh.visible=n>EXACT; flood=0;
     if (n<=EXACT) {
@@ -263,9 +266,9 @@ export function bach(root,kit) {
       let c=0; for (let i=0;c<FLOOD&&i<FLOOD*2;i++) { const d=2.6*Math.exp(rnd(i*1.7+1)**.78*2.2), q=(rnd(i*2.9+7)-.5)*1.9, x=Math.sin(q)*d*1.1, z=foot-Math.cos(q)*d; if (z<FRONT+.6&&Math.abs(x)>ARCH-.2||z<1) continue; const s=(.24+.13*rnd(i*3))*(1+d*.04); put(lows,c++,x,heap(x,z,flood)+s*.04,z,s,rnd(i*11)*tau,LEATHER[Math.floor(rnd(i*13)*10)],i,0,(rnd(i*5)-.5)*1.5,(rnd(i*7)-.5)*2.6); } lows.count=c; done(lows);
     }
     // Hoe voller de kamer, hoe hoger de lamp: van de kandelaar naar de kroonluchter.
-    const w=smooth(1.5,5,Math.sqrt(Math.min(n,400)*.12)); key.position.set(mix(-2.9,-1.1,w),mix(2.5,4.6,w),mix(2.5,1.2,w)); key.target.position.set(.2,0,mix(-.4,1.4,w)); key.angle=mix(.86,1.22,w); power=mix(88,125,w); street.intensity=1.5*smooth(5.5,11,Math.sqrt(Math.min(n,EXACT)*.12))+.9*(n>EXACT?1:0); door.intensity=n>EXACT?90/(1+flood*.8):150; key.shadow.needsUpdate=true;
+    const w=smooth(1.5,5,Math.sqrt(Math.min(n,400)*.12)); key.position.set(mix(-2.9,-1.1,w),mix(2.5,4.6,w),mix(2.5,1.2,w)); key.target.position.set(.2,0,mix(-.4,1.4,w)); key.angle=mix(.86,1.22,w); power=mix(88,125,w); street.intensity=1.5*smooth(5.5,11,Math.sqrt(Math.min(n,EXACT)*.12))+.9*(n>EXACT?1:0); spill=n>EXACT?90/(1+flood*.8):150; key.shadow.needsUpdate=true;
   }
-  const shot=lens(scene,{ look:V(0,.8,-.4),turn:-.2,up:.2,w:3,h:3 }), goal={ look:V(),turn:0,up:0,w:3,h:3 };
+  const shot=lens(scene,{ look:V(0,.8,-.4),turn:-.2,up:.2,w:3,h:3 },wide=>{ tall.visible=wide<.45&&shot.w<5.2; outside.visible=!tall.visible; door.intensity=tall.visible?0:spill; }), goal={ look:V(),turn:0,up:0,w:3,h:3 };
   function aim(n) {
     const R=Math.sqrt(Math.min(n,EXACT)*PITCH*PITCH*2/Math.PI), big=clamp((Math.log10(Math.max(1,n))-2)/1.2);
     if (n<=0) { goal.look.set(.22,.72,-.7); Object.assign(goal,{ turn:-.16,up:.19,w:3.0,h:2.6 }); }

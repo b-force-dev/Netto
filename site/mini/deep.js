@@ -87,7 +87,7 @@ export function whaleDive(root,kit,item) {
     vec2 p=vec2((v.x-.46)*15.,(1.-v.y)*17.-2.); float a=p.x/(max(p.y,-1.)+2.4), s=0.;
     for(int i=0;i<5;i++){ float f=float(i); s+=pow(max(0.,sin(a*(7.+f*4.3)+f*2.1+time*(.11+.03*f)*(mod(f,2.)<1.?1.:-1.))),6.)*(.34-.04*f); }
     float fall=exp(-p.y*(.16+.5*(1.-near)))*smoothstep(1.25,.1,abs(a)), glow=exp(-p.y*.42)*exp(-p.x*p.x*.045);
-    gl_FragColor=vec4((vec3(.35,.78,1.)*s*fall*.75+vec3(.3,.72,.95)*glow*.55)*dim*smoothstep(0.,.08,v.x)*smoothstep(1.,.92,v.x),1.);
+    gl_FragColor=vec4((vec3(.35,.78,1.)*s*fall*.75+vec3(.3,.72,.95)*glow*.55)*dim*smoothstep(0.,.08,v.x)*smoothstep(1.,.92,v.x)*(1.-smoothstep(.86,1.,v.y)),1.);
   }`);
   rays.position.set(0,-1.0,-3.2);
   // Het wateroppervlak van onderen, met het bootje erop.

@@ -5,6 +5,7 @@ import { blot } from '../studio.js';
 import { mood } from './growth.js';
 import { tau } from './kit.js';
 import { glide } from './flow.js';
+import { retreat } from './haze.js';
 import { surface, paint, mix, light } from './contour.js';
 
 const gold='#c9873a',foil='#fff0c5',silver='#a7a5a4',tyre='#392e34',lens='#152039';
@@ -150,7 +151,7 @@ function sand(distance,landing) {
 export function opportunity(root,kit) {
   const {group,mesh,batch,ball}=kit;
   mood(root,{keyColor:'#ffdfb4',skyColor:'#f6cecf',rimColor:'#ffd486',key:2.68,sky:1.04});
-  root.parent.fog=new THREE.FogExp2('#dc8872',.026);
+  root.parent.fog=new THREE.FogExp2('#dc8872',.026); retreat(root.parent,11.5);
   const mars=group(root),car=rover(mars,kit),platform=lander(mars,kit),distance={value:0};
   car.rotation.y=Math.atan2(1,slope(0));
   mesh(mars,surface(182,178,(u,v)=>{
@@ -164,6 +165,8 @@ export function opportunity(root,kit) {
     }
     return tint;
   }),sand(distance,{value:platform.position}));
+  // Voor een hoge smalle strook loopt het zand naar voren door.
+  mesh(mars,surface(60,40,(u,v)=>[(u-.5)*80,-.2,46-37.4*v],(u,v,x,y,z)=>mix('#963926','#ee9148',noise(x*1.8,4,z*2.7)*.477+.523*noise(x*.441,2,z*.776))),paint());
   const rocks=batch(mars,new THREE.DodecahedronGeometry(1,0),'#ffffff',346);
   rocks.update(346,(o,i)=>{
     const size=.04+.284*rnd(i+92)**4;

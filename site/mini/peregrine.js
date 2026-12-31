@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { retreat } from './haze.js';
 import { rnd, clamp } from '../worlds.js';
 import { noise, join } from '../clay.js';
 import { mood } from './growth.js';
@@ -19,7 +20,7 @@ function plumage(u,v,x,y,z) {
 export function peregrine(root,kit,item) {
   const {group,mesh,ball,curve,solid,sign,batch}=kit;
   mood(root,{keyColor:'#ffe5c0',rimColor:'#a5e8ff',key:3.1});
-  root.parent.fog=new THREE.FogExp2('#9ad9ef',.029);
+  root.parent.fog=new THREE.FogExp2('#9ad9ef',.029); retreat(root.parent,13);
   const dive=group(root),bird=group(dive),detail=group(bird);
   bird.rotation.y=.46;
   bird.rotation.x=-.04;
