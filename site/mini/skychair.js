@@ -91,7 +91,7 @@ export function skyChair(root,kit,item) {
     update(t,dt) {
       if (first) { const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const go=(v,to,q)=>first?to:Math.abs(to-v)<.0008?to:v+(to-v)*glide(dt,q), lg=n?Math.log10(Math.max(1,n)):0; if (!s.on&&n&&!first&&dt) s.l=0; s.l=go(s.l,lg,4.2); s.on=go(s.on,n?1:0,5); first=false;
-      const count=!s.on?0:s.l===lg&&n?n:n?10**s.l*Math.min(1,s.on+.2):s.on, k=tamed(count,EXACT,MOST), l=s.l, orbit=l>ORBIT, high=climb(Math.min(l,ORBIT))*s.on, id=k.toFixed(2); if (id!==seen) { seen=id; hang(k); }
+      const count=!s.on?0:s.l===lg&&n?n:n?10**s.l*Math.min(1,s.on+.2):s.on, k=tamed(count,EXACT,MOST), l=s.l, orbit=l>ORBIT, high=climb(Math.min(l,ORBIT))*s.on, id=k&&k.toFixed(2); if (id!==seen) { seen=id; hang(k); }
       u.uTime.value=t; land.visible=!orbit; space.visible=orbit; u.uDrop.value=high; u.uHigh.value=orbit?2:smooth(2.45,3.35,l)*.95; place.near.visible=high<900; place.turf.visible=high<13; place.town.visible=high<900; place.cord.visible=high<900;
       // Eén ballon wipt de voorpoten op; daarna hangt de stoel vrij en wiegt hij zacht.
       const free=smooth(.12,.35,l)*s.on, tug=s.on*(1-free)*(.20+.05*Math.sin(t*1.9)), sway=free*Math.sin(t*.7); air.rotation.set(-tug+.016*free*Math.sin(t*.53),.10*free*Math.sin(t*.31),.026*sway,'YXZ'); air.position.set(.05*sway,Math.sin(tug)*.27+.05*free*Math.sin(t*1.1),-.28*(1-Math.cos(tug)));
