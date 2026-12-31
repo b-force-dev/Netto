@@ -2,9 +2,10 @@
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
 import { LaunchWorld } from './launchpad.js';
 import { FlightWorld } from './firstflight.js';
-import { DialWorld } from './time.js';
 import { reveals } from './reveal.js';
 import { ZooWorld, face, board } from './zoo.js';
+import { KittyHawkWorld } from './kittyhawk.js';
+import { PaperWorld } from './glider.js';
 import { worldColours } from './puzzles.js';
 import { tools } from './mini/kit.js';
 
@@ -42,7 +43,6 @@ const signs = {
 
 export function scenes(puzzle, canvas, setColour) {
   const stage = new Stage(canvas, 30);
-  const dial = (who, bg) => () => new DialWorld(stage, who, puzzle.time, bg);
   const types = {
     rate: () => new EarthWorld(stage),
     litter: () => new PuppyWorld(stage),
@@ -51,8 +51,8 @@ export function scenes(puzzle, canvas, setColour) {
     flight: () => new FlightWorld(stage),
     tower: () => new LaunchWorld(stage),
     'time-elephant': () => new ZooWorld(stage),
-    'time-flyer': dial('flyer', '#b4472a'),
-    'time-paper': dial('paper', '#1763c7'),
+    'time-flyer': () => new KittyHawkWorld(stage),
+    'time-paper': () => new PaperWorld(stage),
   };
   const made = new Map();
   function make({ world:key, signs:marks }) {

@@ -24,7 +24,7 @@ export const PUZZLES = [
     ],
   },
   {
-    id: 5, hint: 0, op: '+', time: { lap: 60, rate: 1, unit: ' s' },
+    id: 5, hint: 0, op: '+',
     items: [
       { world: 'time-elephant', name: 'First video', lab: 'seconds', q: 'How long is the first video ever uploaded to YouTube?', truth: 19, u: 'seconds', one: 'second', is: 'seconds, the first YouTube video', fact: 'YouTube co-founder Jawed Karim talks about elephants at San Diego Zoo.', speed: 6, src: 'https://blog.youtube/news-and-events/youtube-to-z-happybirthdayyoutube/' },
       { world: 'time-flyer', name: 'First flight', lab: 'seconds', q: 'How many seconds did the Wright brothers’ first successful powered flight last?', truth: 12, u: 'seconds', one: 'second', is: 'seconds, the first powered flight', fact: 'It was 17 December 1903.', src: 'https://www.nps.gov/articles/firstflight.htm' },

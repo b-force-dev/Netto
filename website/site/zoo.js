@@ -109,9 +109,7 @@ export class ZooWorld {
   }
   reset() { this.n = 0; this.length = IDLE; this.nod = 0; this.wide = 0; }
   set(n) { this.n = n; }
-  freeze() {}
   add(i) { this.n = i + 1; }
-  poof() {}
   update(now, dt, cam) {
     const goal = reach(this.n), n = this.n, k = s => calm() || !dt ? 1 : 1 - Math.exp(-dt * s);
     const most = calm() || !dt ? 1e3 : 30 * dt; // een lange slurf rolt zichtbaar uit

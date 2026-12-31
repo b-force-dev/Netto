@@ -264,9 +264,7 @@ export class KittyHawkWorld {
   }
   reset() { this.n = 0; this.lg = 0; this.go = 0; this.wide = 0; this.last = -1; }
   set(n) { this.n = n; }
-  freeze() {}
   add(i) { this.n = i + 1; }
-  poof() {}
   update(now, dt) {
     const still = calm(), t = still ? 2 : now, k = r => still ? 1 : 1 - Math.exp(-dt * r), n = this.n;
     // go: 0 = nog op de rail, 1 = weg. lg: de gok in stappen van tien keer, zodat elke sprong even lang duurt.
