@@ -8,6 +8,7 @@ import { matte, blot } from '../studio.js';
 import { mood, ground } from './growth.js';
 import { glide, tamed } from './flow.js';
 import { giraffe, tortoise } from './herd.js';
+import { retreat } from './haze.js';
 
 const DOOR=3.55, DECK=2.3, WALL=1.12, PEAK=.86, HALF=1.27, FIRST=2.25;
 const round=t=>{ t=clamp(t); return Math.sqrt(1-(1-t)**2); };
@@ -124,7 +125,7 @@ function sky(scene,haze) {
 export function ark(root,kit) {
   mood(root,{ sky:1.35,key:3.1,rim:1.9,skyColor:'#fff6e2',groundColor:'#5d7f4e',keyColor:'#ffe2b0',rimColor:'#ffd79a',from:[2,8,9] });
   const scene=root.parent, FLOOR=-2.75, all=kit.group(root,0,FLOOR,0), haze=scene.background.clone().lerp(new THREE.Color('#a9dcbb'),.42);
-  scene.fog=new THREE.FogExp2(haze,.0135);
+  scene.fog=new THREE.FogExp2(haze,.0135); retreat(scene,16);
   sky(scene,haze);
   const { group,mesh,batch }=kit, skin=matte();
   const mead=ground(all,{ rx:120,rz:120,rings:70,sides:110,fade:.3,height:()=>0,color:(x,z)=>{ const k=noise(x*.24+5,1,(z-60)*.24)*.75+noise(x*.8,4,z*.8)*.25; return new THREE.Color('#5c8a3c').lerp(new THREE.Color('#a9ae4e'),k*.9); } }); mead.position.z=-60;
