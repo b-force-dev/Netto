@@ -28,7 +28,7 @@ export async function compare(day, result) {
 }
 // Het deel van de andere spelers met een lagere score, in hele procenten.
 export function beaten({ players, lower }) {
-  return players > 1 && Number.isInteger(lower) ? Math.floor(100 * lower / (players - 1)) : null;
+  return players > 1 && Number.isInteger(lower) ? Math.min(99, Math.floor(100 * lower / (players - 1))) : null;
 }
 
 // De ranglijst: { today:[{ place, name, value, you }], streaks:[…] }, of null zonder server.

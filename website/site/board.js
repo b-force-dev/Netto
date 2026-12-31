@@ -4,9 +4,9 @@ import { dateKey } from './rules.js';
 import { read } from './store.js';
 import { board } from './others.js';
 import { account } from './session.js';
-import { signForm } from './account.js';
 import { gameLink } from './game.js';
 import { face } from './catalog.js';
+import { poster } from './home.js';
 
 const first = 10;
 
@@ -14,6 +14,7 @@ export async function showBoard() {
   // Wie van de uitslag komt, gaat met de terugknop daar ook weer heen.
   const fromResult = params.get('from') === 'daily' && read('result.daily.' + dateKey());
   const page = setupPage('leaderboard', names.leaderboard, fromResult ? gameLink(dateKey()) : href()), today = dateKey(), result = read('result.daily.' + today);
+  if (!document.querySelector('.day')) poster('leaderboard'); // na het inloggen staat hij er al
   let data = null, tab = 'today', all = false, latest = 0;
   page.innerHTML = `<div class="stage ranking">
     <section class="lead">
@@ -29,23 +30,13 @@ export async function showBoard() {
       <div id="ranks" aria-live="polite"></div>
     </section></div>`;
 
-  // Net ingelogd: de hele pagina opnieuw, want ook de reeks bovenin kan veranderd zijn.
-  function inside() {
-    showBoard();
-    const me = $('#mine .me');
-    if (!me) return;
-    me.tabIndex = -1;
-    me.focus({ preventScroll:true });
-  }
   function mine() {
     const me = account(), box = $('#mine');
     if (me?.token) box.innerHTML = `<p class="me">${face(me.name, me.picture)}<span>${esc(me.name)}</span><a class="subtle" href="${href('account')}" aria-label="${names.account}" title="${names.account}">${icon('settings')}</a></p>
         ${read('result.daily.' + today) ? '<dl class="figures"></dl>' : playLink()}`;
-    else if (me || result) signForm(box, 'create', inside);
-    else {
-      box.innerHTML = playLink() + `<button class="subtle" id="log-in">${t('Inloggen', 'Log in')}</button>`;
-      $('#log-in').onclick = () => signForm(box, 'login', inside, true);
-    }
+    // Al gespeeld, nog zonder account: de knop opent het paneel van Account. Inloggen staat rechtsboven.
+    else box.innerHTML = !result ? playLink() : `<a class="play" href="${href('account')}" data-mode="${me ? 'login' : 'create'}" aria-haspopup="dialog">${me
+      ? t('Log in', 'Log in') : t('Zet mij op de ranglijst', 'Join the leaderboard')}</a>`;
   }
   const playLink = () => `<a class="play" href="${gameLink(today, { from:'leaderboard' })}">${icon('play')}${t('Speel de Daily', 'Play the Daily')}</a>`;
 

@@ -1,10 +1,10 @@
-// Account, in het zwevende paneel. Het formulier om een account te maken of in te loggen staat ook op de ranglijst.
+// Account, in het zwevende paneel.
 import { $, names, esc, href, icon, renewTools } from './ui.js';
 import { t } from './taal.js';
 import { dateKey } from './rules.js';
 import { clearProgress, dailyStreak, results } from './store.js';
 import { covers, face, myPortraits } from './catalog.js';
-import { begin, changed, close, isOpen, open, up, view } from './float.js';
+import { begin, changed, isOpen, up, view } from './float.js';
 import { account, changePassword, choosePicture, create, login, loggedIn, logout, remove, rename } from './session.js';
 
 const later = t('Dit werkt nu even niet. Probeer het later opnieuw.', 'This isn’t working right now. Please try again later.');
@@ -80,16 +80,16 @@ function onSubmit(form, run) {
   };
 }
 
-// Zonder account: aanmaken of inloggen. done() volgt als de speler binnen is. In het paneel kies je bovenin met twee tabs.
-export function signForm(box, mode, done, focus, tabs) {
+// Zonder account: aanmaken of inloggen. done() volgt als de speler binnen is. Bovenin kies je met twee tabs.
+function signForm(box, mode, done) {
   const old = account(), making = mode === 'create' && !old, played = results('daily').length > 0;
-  const choice = tabs && !old ? `<div class="tabs">${[['login', t('Inloggen', 'Log in')], ['create', t('Account maken', 'Create account')]].map(([id, label]) =>
+  const choice = !old ? `<div class="tabs">${[['login', t('Inloggen', 'Log in')], ['create', t('Account maken', 'Create account')]].map(([id, label]) =>
     `<button type="button" data-mode="${id}" aria-pressed="${(id === 'create') === making}">${label}</button>`).join('')}</div>` : '';
   const why = choice && making ? `<p class="lead-in why">${t('Je naam komt op de ranglijst en je uitslagen staan op al je apparaten.', 'Your name appears on the leaderboard, and your results are on all your devices.')}</p>` : '';
   const pick = () => box.querySelectorAll('.tabs button').forEach(button => {
     button.onclick = () => {
       const had = box.querySelector('[name=password]')?.value;
-      signForm(box, typed.mode = button.dataset.mode, done, false, tabs);
+      signForm(box, typed.mode = button.dataset.mode, done);
       const secret = box.querySelector('[name=password]');
       if (secret && had) secret.value = had;
       box.querySelector('[aria-pressed=true]').focus({ preventScroll:true });
@@ -103,7 +103,7 @@ export function signForm(box, mode, done, focus, tabs) {
     return pick();
   }
   box.innerHTML = choice + `<form class="join" method="post" novalidate data-keep="sign">
-    ${why}${tabs ? '' : `<h2>${making ? t('Maak een account', 'Create an account') : old ? t('Log opnieuw in', 'Log in again') : t('Inloggen', 'Log in')}</h2>`}
+    ${why}
     ${old ? `<p>${t('Je bent uitgelogd. Je voortgang staat hier nog.', 'You were logged out. Your progress is still here.')}</p>` : ''}
     ${field('username', t('Naam', 'Name'), `autocomplete="username" autocapitalize="words" ${making ? 'maxlength="16"' : ''}`, typed.sign ?? old?.name)}
     ${secret('password', t('Wachtwoord', 'Password'), making ? 'new-password' : 'current-password')}
@@ -112,13 +112,11 @@ export function signForm(box, mode, done, focus, tabs) {
       : played && !old ? t('De uitslagen in deze browser komen bij je account.', 'The results in this browser will be added to your account.') : ''}</p>
     <button class="action primary">${making ? t('Account maken', 'Create account') : t('Inloggen', 'Log in')}</button>
     <p class="wrong" data-form role="alert"></p>
-    ${choice ? '' : `<button type="button" class="subtle" data-switch>${making ? t('Ik heb al een account', 'I already have an account')
-      : old ? t(`Niet ${esc(old.name)}?`, `Not ${esc(old.name)}?`) : played ? t('Maak een account', 'Create an account') : ''}</button>`}
+    ${old ? `<button type="button" class="subtle" data-switch>${t(`Niet ${esc(old.name)}?`, `Not ${esc(old.name)}?`)}</button>` : ''}
   </form>`;
   pick();
   const form = box.querySelector('form'), other = box.querySelector('[data-switch]');
-  if (other && !making && !old && !played) other.outerHTML = `<p>${t('Nog geen account?', 'No account yet?')} <a href="${href('', { daily:dateKey() })}">${t('Speel eerst een Daily', 'Play a Daily first')}</a></p>`;
-  if (other) other.onclick = () => old ? startOver(other, old.name, done) : signForm(box, making ? 'login' : 'create', done, true);
+  if (other) other.onclick = () => startOver(old.name, done);
   onSubmit(form, async ({ username, password }) => {
     if (making) {
       const wrong = { username:goodName(username) ? '' : shortName, password:badPassword(password, username) };
@@ -138,7 +136,6 @@ export function signForm(box, mode, done, focus, tabs) {
       busy:{ form:busy },
     })[status] ?? { form:later };
   });
-  if (focus) form.elements.username.focus();
 }
 
 // Een vraag vooraf, in het paneel. run() geeft null als het gelukt is, anders de foutmelding(en).
@@ -150,16 +147,14 @@ export function ask({ heading, text, button, danger, fields = '', run, back }) {
   body.querySelector('.quiet').onclick = () => back();
   onSubmit(body.querySelector('form'), run);
 }
-// Vanaf de ranglijst gaat het paneel hiervoor even open, en daarna weer dicht.
-function startOver(from, name, done) {
-  const had = isOpen() && from.closest('#float');
-  open('account', from, () => ask({
+function startOver(name, done) {
+  ask({
     heading:t(`Voortgang van ${name} weghalen?`, `Remove ${name}’s progress?`), danger:true, button:t('Weghalen', 'Remove'),
     text:t('Wat al in het account staat, blijft daar. Wat daarna in deze browser is gespeeld, ben je kwijt.',
       'Results already saved in the account stay there. Anything played in this browser since then is lost.'),
-    back:had ? main : close,
-    run() { clearProgress(); delete typed.sign; done(); if (!had) close(); return null; },
-  }));
+    back:main,
+    run() { clearProgress(); delete typed.sign; done(); return null; },
+  });
 }
 
 // Je eigen cijfers onder je naam.
@@ -189,7 +184,7 @@ function main(message = '') {
     const old = account(), played = results('daily').length > 0;
     resume = null;
     const body = view(old ? t('Log opnieuw in', 'Log in again') : names.account, `${status}<div class="sign"></div>`, { back:up() });
-    signForm(body.querySelector('.sign'), typed.mode ?? (played ? 'create' : 'login'), () => news(), false, true);
+    signForm(body.querySelector('.sign'), typed.mode ?? (played ? 'create' : 'login'), () => news());
     return begin(body.querySelector('input') ?? undefined);
   }
   const { name, picture = null } = account();
@@ -282,4 +277,8 @@ const leaveForGood = () => ask({
   },
 });
 
-export const show = () => loggedIn() && resume && typed.rename != null ? resume() : main();
+// De knop waarmee je binnenkomt bepaalt de tab: inloggen of een account maken.
+export const show = from => {
+  if (from?.dataset?.mode) typed.mode = from.dataset.mode;
+  loggedIn() && resume && typed.rename != null ? resume() : main();
+};

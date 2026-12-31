@@ -119,11 +119,11 @@ function showOthers(data) {
   $('#others').innerHTML = lines.map(line => `<span>${line}</span>`).join('');
 }
 
-// Hoeveel spelers er in elk tiental scoorden, met jouw balk erin.
-function graph(bands, mine) {
+// Hoe vaak elk tiental voorkomt. Eén balk valt op: jouw score tussen die van anderen, of bij Statistieken je laatste.
+export function graph(bands, mine, label, you) {
   const most = Math.max(...bands), me = Math.min(9, Math.floor(mine / 10));
-  return `<span class="graph" role="img" aria-label="${t('Scores van alle spelers', 'Scores of all players')}">${bands.map((n, i) =>
-    `<i ${i === me ? `class="me" data-you="${t('Jij', 'You')}"` : ''} style="--n:${n / most}"></i>`).join('')}</span>
+  return `<span class="graph" role="img" aria-label="${label}">${bands.map((n, i) =>
+    `<i ${i === me ? `class="me" data-you="${you}"` : ''} style="--n:${n / most};--up:${Math.max(n, bands[i - 1] || 0, bands[i + 1] || 0) / (n || most)}"></i>`).join('')}</span>
     <span class="scale"><span>0</span><span>50</span><span>100</span></span>`;
 }
 
@@ -431,11 +431,12 @@ export async function play(key, puzzle) {
     else look();
     detail();
   }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && chosen >= 0 && !document.querySelector('dialog[open]')) choose(chosen); });
   function detail() {
     const box = $('#ask p'), it = items[chosen];
     const friendButton = practice ? '' : `<button type="button" class="friend">${t('Vraag het een vriend', 'Challenge a friend')}</button>`;
     if (!it) {
-      if (others) { box.innerHTML = graph(others.bands, current.result.score) + friendButton; return; }
+      if (others) { box.innerHTML = graph(others.bands, current.result.score, t('Scores van alle spelers', 'Scores of all players'), t('Jij', 'You')) + friendButton; return; }
       // Nog geen andere spelers? Op een laptop staan hier dan de drie vragen zelf.
       box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}">${esc(item.q)}<b>${amount(item, truth[i])}</b></button>`).join('') + friendButton;
       return;

@@ -17,12 +17,12 @@ export function show(message) {
   const body = view(names.settings, `<div class="rows">${switches.map(([key, label, about]) => `<label class="setting"><span>${label}<small>${about}</small></span>
       <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked' : ''}></label>`).join('')}</div>
     ${coarse ? '' : `<p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.', 'Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so the sum fits.')}</p>`}
-    <div class="rows"><a class="row" href="${href('account')}">${names.account}<span>${me ? esc(me.name) : t('Inloggen', 'Log in')}</span>${icon('next')}</a></div>
+    <div class="rows"><a class="row" href="${href('account')}" ${me ? '' : 'data-mode="login"'}>${names.account}<span>${me ? esc(me.name) : t('Inloggen', 'Log in')}</span>${icon('next')}</a></div>
     <p class="kept">${me ? t('Deze browser bewaart je scores, reeks en instellingen. Je uitslagen staan ook in je account.', 'This browser stores your scores, streak and settings. Your results are also saved in your account.')
       : t('Deze browser bewaart je scores, reeks en instellingen. Om je uitslag met andere spelers te vergelijken, sturen we je antwoorden en score zonder naam mee.',
         'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without a name.')}
       <a href="${href('privacy')}">${names.privacy}</a></p>
-    <p role="status" class="saved">${message || ''}</p>
+    <p role="status" class="saved">${typeof message === 'string' ? message : ''}</p>
     ${me ? '' : `<button type="button" class="subtle danger">${t('Voortgang wissen', 'Clear progress')}</button>`}`);
   for (const input of body.querySelectorAll('[role=switch]')) input.onchange = () => {
     configure({ [input.name]:input.checked });

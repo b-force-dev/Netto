@@ -77,12 +77,14 @@ const label = id => id === 'about' ? t('Over', 'About') : names[id];
 
 function tools(page) {
   const days = dailyStreak().current, me = read('account');
+  const login = t('Inloggen', 'Log in');
   const tool = (id, label = names[id], content = icon(id), extra = '') =>
-    `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''} ${id === 'account' ? 'aria-haspopup="dialog"' : ''}>${content}</a>`;
+    `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''} ${id === 'account' ? 'aria-haspopup="dialog" data-mode="login"' : ''}>${content}</a>`;
   return `<nav aria-label="${t('Snel naar', 'Shortcuts')}">
     ${['how', 'calendar', 'leaderboard', 'account'].map(id => id === 'calendar'
       ? tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), days ? icon('flame') + days : icon('calendar'), days ? 'streak' : '')
-      : tool(id, id === 'account' ? esc(me?.name || names.account) : names[id], id === 'account' && me?.token ? face(me.name, me.picture) : icon(glyphs[id] || id))).join('')}</nav>`;
+      : id !== 'account' ? tool(id, names[id], icon(glyphs[id] || id))
+        : me?.token ? tool(id, esc(me.name), face(me.name, me.picture)) : tool(id, login, login, 'enter')).join('')}</nav>`;
 }
 export const header = page => `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     ${tools(page)}</header>`;

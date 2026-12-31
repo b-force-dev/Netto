@@ -2,8 +2,8 @@ import { $, seeResult, setupPage, title, href, names, icon, params, dateText, ne
 import { fmt, t } from './taal.js';
 import { dateKey, asDate, firstDay, isDate, near, shiftDay, valid } from './rules.js';
 import { read, results, settings, dailyStreak, dailyDays } from './store.js';
-import { gameLink } from './game.js';
-import { glow, setColour } from './home.js';
+import { gameLink, graph } from './game.js';
+import { backdrop, glow, setColour } from './home.js';
 import { amount } from './invite.js';
 import { covers, loadScenes, picture, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
@@ -179,17 +179,15 @@ function statistics(page) {
     [t('Precies goed','Perfect'),data.filter(r => r.score === 100).length],
     [t('Beste score','Best score'),Math.max(...data.map(r => r.score))],
   ];
-  const bands = [[0,19],[20,39],[40,59],[60,79],[80,99],[100,100]].map(([from,to]) =>
-    [from === to ? from : from+'–'+to, data.filter(r => r.score >= from && r.score <= to).length]);
-  const most = Math.max(...bands.map(([,n]) => n));
-  const distribution = bands.map(([label,n]) =>
-    `<li><i style="height:${most ? 100*n/most : 0}%"><b>${n || ''}</b></i><span>${label}</span></li>`).join('');
+  // Dezelfde grafiek als na een Daily, maar dan met al je eigen scores.
+  const bands = Array(10).fill(0);
+  for (const { score } of data) bands[Math.min(9,Math.floor(score/10))]++;
   const history = [...data].sort((a,b) => b.key.localeCompare(a.key)).map(r => `<a href="${gameLink(r.key,{from:'stats'})}"><span>${dateText(r.key,{day:'numeric',month:'long',year:'numeric'})}</span>
     <strong>${r.score}/100</strong>${icon('next')}</a>`).join('');
   const all = guesses(data), wild = all.at(-1), close = all[0], perfect = wild?.ratio === 1;
   const link = guess => gameLink(guess.day,{from:'stats'});
   if (wild) document.body.insertAdjacentHTML('afterbegin','<div class="day" aria-hidden="true"><canvas></canvas><div id="labels"></div></div>');
-  page.innerHTML = !count ? title(names.stats) + `<section class="nothing"><h2>${t('Nog geen uitslagen','No results yet')}</h2>
+  page.innerHTML = !count ? `<section class="intro-day none"><h1>${names.stats}</h1><p>${t('Nog geen uitslagen.','No results yet.')}</p>
        <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${read('draft.daily.' + dateKey()) ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily')}</a></section>`
     : (wild ? `<section class="intro-day"><h1>${names.stats}</h1>
        <h2>${perfect ? t('Je beste gok','Your best guess') : t('Je wildste gok','Your wildest guess')}</h2>
@@ -197,12 +195,16 @@ function statistics(page) {
        <p class="said"><b>${said(wild)[0]}</b> ${said(wild)[1]}</p>
        <a class="subtle" href="${link(wild)}">${dateText(wild.day,{day:'numeric',month:'long',year:'numeric'})}${icon('next')}</a></section>` : title(names.stats)) +
      figures(figureList) + `<div class="split stats-body">
-       <section class="panel distribution"><h2>${t('Scores','Scores')}</h2><ol>${distribution}</ol></section>
+       <section class="panel distribution"><h2>${t('Scores','Scores')}</h2>${graph(bands,data[0]?.score,t('Hoe vaak je elke score haalde','How often you got each score'),t('Laatste','Latest'))}</section>
        <section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div>
          ${count > 5 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
      </div>` + (wild && !perfect ? `<section class="panel guess"><h2>${t('Dichtstbij','Your closest guess')}</h2>${photoRow(close.puzzle.id, close.i,
        `${esc(close.item.q)}<small>${said(close).join(' ')}</small>`, icon('next'), link(close))}</section>` : '');
   if (wild) showGuess($('.day'), wild);
+  if (!count) { // het beeld van vandaag, net als op het startscherm
+    const puzzle = puzzleOf(dateKey());
+    backdrop(puzzle, covers[puzzle.id]);
+  }
   if ($('#all-results')) $('#all-results').onclick = e => {
     const list = $('.history');
     list.classList.add('all');

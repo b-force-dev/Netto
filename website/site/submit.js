@@ -35,7 +35,13 @@ export function showSubmit() {
     <button class="action primary">${t('Verstuur', 'Send')}</button></form></section>`;
   poster('submit');
   const form = $('.send'), say = form.querySelector('[role=status]'), button = form.querySelector('button');
-  const wrong = (text, field) => { say.className = 'wrong'; say.textContent = text; field?.focus(); };
+  // Een fout staat bij zijn veld, zodat je hem ook op een kleine telefoon ziet.
+  const wrong = (text, field) => {
+    if (field) field.closest('label').append(say); else button.before(say);
+    say.className = 'wrong';
+    say.textContent = text;
+    (field || button).focus();
+  };
   form.onsubmit = async event => {
     event.preventDefault();
     const { question, answer, source } = form.elements;
@@ -54,8 +60,11 @@ export function showSubmit() {
     if (!/^[0-9a-f-]{36}$/.test(result)) return wrong(t('Versturen lukt niet. Je vraag staat er nog; probeer het later opnieuw.', 'Could not send. Your question is still here, so please try again later.'));
     remember(result, asked);
     form.reset();
-    dropMarble();
+    form.prepend(say); // bovenaan, bij de knikker die valt
     say.className = 'sent';
     say.textContent = t('Bedankt! Je vraag is binnen. Keuren we hem goed, dan zie je dat hier op het startscherm.', 'Thanks. We’ve got your question. If we approve it, you’ll see a note on the home page.');
+    say.tabIndex = -1;
+    say.focus({ preventScroll:true });
+    dropMarble();
   };
 }

@@ -43,7 +43,7 @@ export async function open(id, from, show) {
   if (box && !box.open) tidy(); // net met Escape gesloten; de browser meldt dat soms pas later
   if (box) {
     if (id === 'account' && from?.closest('#float')) box.dataset.via = 'settings';
-    return void show();
+    return void show(from);
   }
   const menu = $('#sidebar'), opener = from?.closest('#sidebar') ? null : from;
   box = document.createElement('dialog');
@@ -80,7 +80,7 @@ export async function open(id, from, show) {
     }
     [opener, id === 'account' && $('.tool.account'), $('#nav-open')].find(el => el && el.isConnected && el.checkVisibility?.() !== false)?.focus({ preventScroll:true });
   };
-  show();
+  show(from);
   steady();
   root.dataset.still = ''; // het 3D-beeld erachter staat stil
   box.showModal();

@@ -41,7 +41,7 @@ export function tomorrow(today, hold) {
   const day = shiftDay(today, 1), key = 'draft.daily.' + day;
   const puzzle = puzzleOf(day), i = covers[puzzle.id], item = puzzle.items[i], max = limit(puzzle);
   let value = openGame(day, puzzle.id)?.guesses?.[i] || 0, scene, canvas, watcher;
-  const wide = matchMedia('(min-width:860px)'), tapping = coarse && settings().keys;
+  const wide = matchMedia('(min-width:860px)'), tapping = coarse && settings().keys && !wide.matches; // breed is er geen plek voor eigen cijfers
   document.body.insertAdjacentHTML('beforeend', `<section id="tomorrow" data-world="marine" aria-label="${t('Morgen', 'Tomorrow')}">
     <div class="scene" aria-hidden="true"></div>
     <div class="words"><p class="when">${t('Morgen', 'Tomorrow')} <span>${icon('clock')}<i role="timer"></i></span></p>
