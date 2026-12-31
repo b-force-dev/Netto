@@ -12,10 +12,10 @@ export function asked(day) {
   return on === day ? { at:at - 1, off:Number(off) } : null;
 }
 
-const words = { sec:'seconds', min:'minutes', volt:'volts', liter:'litres', 'beats/min':'beats per minute' };
+const words = { sec:'seconds', min:'minutes', 'beats/min':'beats per minute' };
 function unit(item, n) {
   const word = item.u || words[item.lab] || item.lab || '';
-  return n === 1 ? item.one || word.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : word;
+  return n === 1 ? item.one || { children:'child', people:'person', 'beats per minute':'beat per minute' }[word] || word.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : word;
 }
 export const amount = (item, n) => fmt(n) + ' ' + unit(item, n);
 // Zegt hoe ver iemand ernaast zat, maar niet of het te hoog of te laag was. Dat zou het antwoord verklappen.
@@ -25,6 +25,12 @@ export function dare(item, off, friend = false) {
     : t('Je vriend had dit precies goed. En jij?', 'Your friend got this exactly right. And you?');
   return off ? t(`Ik zat er ${far} naast. Wat denk jij?`, `I was ${far} off. Your guess?`)
     : t('Ik had het precies goed. Wat denk jij?', 'I got it exactly right. Your guess?');
+}
+
+// Wie zat er dichter bij? Beiden hebben deze vraag al gespeeld.
+export function against(item, mine, theirs) {
+  const off = n => n ? t(`${amount(item, n)} ernaast`, `${amount(item, n)} off`) : t('precies goed', 'exact');
+  return [t(`Jij: ${off(mine)}`, `You: ${off(mine)}`), t(`Je vriend: ${off(theirs)}`, `Your friend: ${off(theirs)}`)];
 }
 
 // De schatting wordt het begin van de Daily van morgen. Je kunt hem dan nog veranderen.

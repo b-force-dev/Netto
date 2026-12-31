@@ -58,6 +58,19 @@ const upto=(value,key,options)=>{
   m.onBeforeCompile=sh=>{ base(sh); sh.uniforms.uTop=value; sh.fragmentShader='uniform float uTop; varying float vTall;\n'+sh.fragmentShader.replace('#include <color_fragment>','if(vTall>uTop) discard;\n#include <color_fragment>'); };
   return m;
 };
+// Het bouwbord telt de dagen van je gok. Zo zie je dat het om de bouwtijd gaat.
+const board=()=>{
+  const c=document.createElement('canvas'), x=c.getContext('2d'); c.width=640; c.height=400;
+  const map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=8;
+  let shown;
+  return { map,show(n) {
+    const text=n?n.toLocaleString('en-US',{ useGrouping:'always' }):'?'; if (text===shown) return; shown=text;
+    x.fillStyle='#fff7e6'; x.fillRect(0,0,640,400); x.fillStyle='#d4562f'; x.fillRect(0,0,640,128);
+    x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff7e6'; x.font='78px "Archivo Black",sans-serif'; x.fillText('DAY',320,70);
+    x.fillStyle='#1b2a5c'; let size=210; do { x.font=size+'px "Archivo Black",sans-serif'; size-=8; } while (x.measureText(text).width>570);
+    x.fillText(text,320,272); map.needsUpdate=true;
+  } };
+};
 let shapes;
 export function girders(root,kit) {
   shapes??={ walls:walls(),dark:panes(false),lit:panes(true),crown:crown(),frame:frame(),crane:crane(),block:block() };
@@ -73,11 +86,14 @@ export function girders(root,kit) {
     const a=i*2.399963, r=2.35+.37*Math.sqrt(i), x=Math.sin(a)*r*1.12, z=Math.cos(a)*r*.92;
     o.position.set(x,0,z); o.scale.set(.52+.2*rnd(i),(.35+.95*rnd(i+8))*(z>1?.42:1),.5+.2*rnd(i+3)); return ['#ffffff','#d5dcff','#b9c6f6'][i%3];
   });
+  const days=board(), sign=kit.group(city,-.95,0,2.72); sign.rotation.y=.3;
+  for (const x of [-.72,.72]) kit.box(sign,'#5a4a3a',x,.55,-.05,.09,1.1,.09);
+  kit.box(sign,'#8d3a20',0,1.25,-.03,1.94,1.24,.07); const face=new THREE.Mesh(new THREE.PlaneGeometry(1.84,1.15),new THREE.MeshBasicMaterial({ map:days.map,toneMapped:false })); face.position.set(0,1.25,.012); sign.add(face);
   let want=ROOF, now=ROOF, done=1, whole=true, first=true;
   return {
     height:8.5,width:6.4,dir:[3.4,1.75,10],look:[0,0,0],halo:'#9aa8ff',
     // Zonder getal en bij het antwoord staat het gebouw er helemaal. Daartussen blijft het altijd in aanbouw.
-    set(n,real) { whole=!n||real; want=whole?ROOF:.32+4.55*n/(n+300); if (!whole&&done>.99&&now>=ROOF-.01) now=want; },
+    set(n,real) { days.show(n); whole=!n||real; want=whole?ROOF:.32+4.55*n/(n+300); if (!whole&&done>.99&&now>=ROOF-.01) now=want; },
     update(t,dt) {
       const k=first?1:glide(dt,4); first=false;
       now+=(want-now)*k; done+=((whole&&now>ROOF-.12?1:0)-done)*(whole?k:1);

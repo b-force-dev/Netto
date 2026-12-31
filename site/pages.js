@@ -9,7 +9,7 @@ function how(page) {
   const vs = params.get('vs');
   const steps = [
     t('Schat voor elke vraag een heel getal.', 'Estimate a whole number for each question.'),
-    t('Pas je drie antwoorden aan tot de som klopt.', 'Adjust your three answers until the equation works.'),
+    t('Pas je drie antwoorden aan tot de som klopt.', 'Adjust your three answers until the sum fits.'),
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
       'Submit once. The closer each guess, the higher your score.'),
   ];
@@ -91,11 +91,15 @@ function preferences(page) {
 function about(page) {
   page.innerHTML = title(names.about) + `
     <section class="about">
-      <p>${t('Hoeveel maanden telt een jaar? Hoeveel vakjes heeft een boter-kaas-en-eierenbord? In Netto vormen drie antwoorden op zulke vragen samen één som.',
-        'How many months are in a year? How many squares are on a tic-tac-toe board? In Netto, three answers like these form one equation.')}</p>
+      <p>${t('Hoe vaak bliksemt het elke seconde op aarde? Hoeveel puppy’s had het grootste nest? In Netto vormen drie antwoorden op zulke vragen samen één som.',
+        'How many times does lightning strike Earth every second? How many puppies were in the biggest litter? In Netto, three answers like these make one sum.')}</p>
       <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord.',
         'A new Daily arrives at midnight. After you play, you can check the source for each answer.')}</p>
-      <div class="page-actions">${action(href('how'), names.how)}</div>
+      <div class="page-actions">${action(href('how'), names.how)}${action(href('submit'), names.submit, 'pen', 'quiet')}</div>
+      <details><summary>Privacy</summary>
+        <p>${t('Netto telt bezoeken, gespeelde spellen en gedeelde uitslagen. Daarbij horen een willekeurige code, het soort apparaat, je taal en de site waar je vandaan kwam.', 'Netto counts visits, games and shares, along with a random code, your type of device, your language and the site you came from.')}</p>
+        <p>${t('Je antwoorden en score bewaren we onder een willekeurig spelernummer, om ze te vergelijken met die van anderen. Tegen misbruik bewaren we kort een onleesbare code van je internetadres.', 'Your answers and score are saved under a random player number, to compare them with other players. To stop abuse, a scrambled form of your IP address is kept for a short time.')}</p>
+      </details>
       <details><summary>${t('Makers en licenties','Credits and licenses')}</summary>
         <p>${t('Netto is gemaakt door B-Force.', 'Netto is made by B-Force.')}</p>
         <p>${t('Gemaakt met','Made with')} <a href="${asset('vendor/three.LICENSE.txt')}">Three.js</a>, <a href="${asset('vendor/archivo-black.OFL.txt')}">Archivo Black</a> ${t('en','and')} <a href="${asset('vendor/space-grotesk.OFL.txt')}">Space Grotesk</a>. ${t('De foto van de Mona Lisa is rechtenvrij (C2RMF, Wikimedia Commons).','The photo of the Mona Lisa is in the public domain (C2RMF, Wikimedia Commons).')}</p>

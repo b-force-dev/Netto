@@ -23,7 +23,7 @@ export async function showBoard() {
         <button data-tab="today" aria-pressed="true">${t('Vandaag', 'Today')}</button>
         <button data-tab="streaks" aria-pressed="false">${t('Reeksen', 'Streaks')}</button>
       </div>
-      <div id="ranks" aria-live="polite" aria-busy="true"></div>
+      <div id="ranks" aria-live="polite"></div>
     </section></div>`;
 
   function form(old = '') {
@@ -80,18 +80,22 @@ export async function showBoard() {
     box.removeAttribute('aria-busy');
     if (!rows?.length) {
       box.innerHTML = `<p class="nobody">${data ? t('Nog niemand. Word de eerste.', 'Nobody here yet. Be the first.')
-        : t('De ranglijst is nu niet bereikbaar.', 'The leaderboard is not available right now.')}</p>`;
+        : t('De ranglijst is nu niet bereikbaar.', 'The leaderboard is not available right now.')}</p>${data ? '' : `<button class="subtle" id="again">${t('Probeer opnieuw', 'Try again')}</button>`}`;
+      if ($('#again')) $('#again').onclick = load;
       return;
     }
     const shown = all ? rows : rows.filter((row, i) => i < first || row.you);
     box.innerHTML = `<ol>${shown.map((row, i) => `<li ${row.you ? 'class="you" aria-current="true"' : ''} ${rows.indexOf(row) > i ? 'data-gap' : ''}>
       <span>${fmt(row.place)}</span><b>${esc(row.name)}</b>
       <strong>${fmt(row.value)}${tab === 'streaks' ? `<small> ${row.value === 1 ? t('dag', 'day') : t('dagen', 'days')}</small>` : ''}</strong></li>`).join('')}</ol>
-      ${rows.length > shown.length ? `<button class="subtle" id="all-ranks">${t('Toon alles', 'Show all')}${icon('down')}</button>` : ''}`;
+      ${rows.length > shown.length ? `<button class="subtle" id="all-ranks">${t('Toon de top 50', 'Show top 50')}${icon('down')}</button>` : ''}`;
     if ($('#all-ranks')) $('#all-ranks').onclick = () => { all = true; list(); };
   }
   async function load() {
-    const nr = ++latest, answer = await board(today);
+    const nr = ++latest;
+    $('#ranks').ariaBusy = 'true';
+    $('#ranks').innerHTML = `<p class="nobody">${t('Laden…', 'Loading…')}</p>`;
+    const answer = await board(today);
     if (nr !== latest || !page.isConnected) return;
     data = answer;
     list();

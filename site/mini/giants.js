@@ -1,4 +1,5 @@
-export default [0,1,2].map(() => (root,kit) => {
-    kit.ball(root,'#cdd8e8',0,0,0,1);
-    return { width:6, height:6 };
-});
+import { whaleHeart } from './whaleheart.js';
+import { louvre } from './louvre.js';
+import { superjumbo } from './superjumbo.js';
+
+export default [whaleHeart,louvre,superjumbo];

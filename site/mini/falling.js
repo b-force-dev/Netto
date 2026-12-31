@@ -1,4 +1,6 @@
-export default [0,1,2].map(() => (root,kit) => {
-    kit.ball(root,'#cdd8e8',0,0,0,1);
-    return { width:6, height:6 };
-});
+// De val van de rand van de ruimte, een niesbui en stenen van de maan.
+import { stratodive } from './stratodive.js';
+import { sneezes } from './sneezes.js';
+import { moonrocks } from './moonrocks.js';
+
+export default [stratodive,sneezes,moonrocks];

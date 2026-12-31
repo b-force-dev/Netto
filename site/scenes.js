@@ -1,6 +1,7 @@
 // Alleen laden voor de drie puzzels met een eigen wereld.
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
-import { FlightWorld, TowerWorld, StackFinale } from './lengths.js';
+import { TowerWorld, StackFinale } from './lengths.js';
+import { FlightWorld } from './firstflight.js';
 import { FetchFinale } from './sums.js';
 import { DialWorld, RelayFinale } from './time.js';
 import { fmt } from './taal.js';

@@ -15,7 +15,7 @@ const UI = {
 };
 export const tr = (s, ...v) => { let k = 0; return (NL && UI[s] || s).replace(/#/g, () => v[k++]); };
 // naambordjes in het beeld
-const LABEL = [['Christ the<br>Redeemer', 'Christusbeeld<br>in Rio'], ['Statue of<br>Liberty', 'Vrijheids-<br>beeld'], ['Statue of Liberty', 'Vrijheidsbeeld'], ['Eiffel Tower', 'Eiffeltoren'], ['tennis court', 'tennisbaan'], ['double-decker', 'dubbeldekker'], ['lying down', 'liggend'], ['× speed', '× zo snel']];
+const LABEL = [['Christ the<br>Redeemer', 'Christusbeeld<br>in Rio'], ['Statue of<br>Liberty', 'Vrijheids-<br>beeld'], ['Statue of Liberty', 'Vrijheidsbeeld'], ['Eiffel Tower', 'Eiffeltoren'], ['double-decker', 'dubbeldekker'], ['× speed', '× zo snel']];
 export const label = s => NL ? s === 'you' ? 'jij' : LABEL.reduce((t, [a, b]) => t.replace(a, b), s) : s;
 const PUZZEL = {
   1: { items: [

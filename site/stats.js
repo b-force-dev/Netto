@@ -1,4 +1,4 @@
-import { $, setupPage, title, href, names, icon, params, dateText, copy, nextDaily } from './ui.js';
+import { $, setupPage, title, href, names, icon, params, dateText, nextDaily } from './ui.js';
 import { t } from './taal.js';
 import { dateKey, asDate, firstDay, isDate, shiftDay } from './rules.js';
 import { read, results, dailyStreak, dailyDays } from './store.js';
@@ -36,7 +36,7 @@ function calendar(page) {
         <div class="weekdays" aria-hidden="true">${Array.from({length:7},(_,i) =>
           `<span>${dateText(shiftDay('2026-01-05',i),{weekday:'short'})}</span>`).join('')}</div>
         <div class="dates" id="dates"></div>
-        <div class="legend"><span class="on-time">${t('Op de dag zelf','On the day')}</span>
+        <div class="legend"><span class="on-time">${t('Op de dag zelf, telt voor je reeks','On the day, counts for your streak')}</span>
           <span class="late">${t('Ingehaald','Caught up')}</span><span>${t('Te spelen','To play')}</span></div>
       </section>
     </div>`;
@@ -91,24 +91,23 @@ function statistics(page) {
     [from === to ? from : from+'–'+to, data.filter(r => r.score >= from && r.score <= to).length]);
   const most = Math.max(...bands.map(([,n]) => n));
   const distribution = bands.map(([label,n]) =>
-    `<li><b>${n || ''}</b><i style="height:${most ? 100*n/most : 0}%"></i><span>${label}</span></li>`).join('');
-  const history = data.map(r => `<a href="${gameLink(r.key,{from:'stats'})}"><span>${dateText(r.key,{day:'numeric',month:'long',year:'numeric'})}</span>
+    `<li><i style="height:${most ? 100*n/most : 0}%"><b>${n || ''}</b></i><span>${label}</span></li>`).join('');
+  const history = [...data].sort((a,b) => b.key.localeCompare(a.key)).map(r => `<a href="${gameLink(r.key,{from:'stats'})}"><span>${dateText(r.key,{day:'numeric',month:'long',year:'numeric'})}</span>
     <strong>${r.score}/100</strong>${icon('next')}</a>`).join('');
-  page.innerHTML = title(names.stats, count ? `<button class="subtle" id="copy-stats">${icon('copy')}${t('Kopieer','Copy')}</button>` : '') +
+  page.innerHTML = title(names.stats) +
     (count ? figures(figureList) + `<div class="split stats-body">
        <section class="panel distribution"><h2>${t('Scores','Scores')}</h2><ol>${distribution}</ol></section>
        <section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div>
          ${count > 5 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
      </div>` :
      `<section class="nothing"><h2>${t('Nog geen uitslagen','No results yet')}</h2>
-       <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${t('Speel de Daily','Play the Daily')}</a></section>`);
+       <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${read('draft.daily.' + dateKey()) ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily')}</a></section>`);
   if ($('#all-results')) $('#all-results').onclick = e => {
     const list = $('.history');
     list.classList.add('all');
     e.currentTarget.remove();
     list.querySelector('a:nth-child(6)').focus({ preventScroll:true });
   };
-  if (count) $('#copy-stats').onclick = e => copy(e.currentTarget,'Netto · Daily\n'+figureList.map(([name,value])=>name+' '+value).join(' · '));
 }
 
 export function showProgress(page) {

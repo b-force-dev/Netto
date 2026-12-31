@@ -39,6 +39,7 @@ async function route() {
   if (page === 'leaderboard') return (await import('./board.js')).showBoard();
   if (['calendar','stats'].includes(page)) return (await import('./stats.js')).showProgress(page);
   if (['how','settings','about'].includes(page)) return (await import('./pages.js')).showPage(page);
+  if (page === 'submit') return (await import('./submit.js')).showSubmit();
   return home();
 }
 
