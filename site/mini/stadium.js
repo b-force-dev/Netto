@@ -5,11 +5,12 @@ import { join } from '../clay.js';
 import { rnd } from '../worlds.js';
 import { beams, mist } from '../daybreak.js';
 import { matte } from '../studio.js';
+import { SPECK, speckles } from './speckle.js';
 
 export const LONG=36, LANE=2.06;
 const LEFT=-3.5*LANE, RIGHT=4.5*LANE, SIDE=12.4, FAR=-55, WEST=-46, BEND=15;
-const NOISE=`float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-  float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+const NOISE=SPECK+`float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+  float n2(vec2 p){ return speck(p); }
   float fbm(vec2 p){ return n2(p)*.53+n2(p*2.1+7.)*.28+n2(p*4.3+3.)*.19; }`;
 const END=`
   #include <colorspace_fragment>
@@ -19,9 +20,9 @@ const HAZE='vec3(.052,.075,.30)';
 // Masten: plek en hoogte. De lampen kijken naar het veld en spiegelen in de vochtige baan.
 export const MASTS=[[2.6,-68,15.2],[-17,-70,15.6],[-41,-62,16],[25,-46,16.5]];
 
-function sky(root) {
-  const uniforms={time:{value:0}};
-  const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthTest:false,depthWrite:false,uniforms,
+function sky(root) { // na alles wat vast staat: dan rekent de videokaart alleen de lucht die je ziet
+  const uniforms={time:{value:0},speckles:speckles()};
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms,
     vertexShader:'varying vec3 dir; void main(){ dir=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww; }',
     fragmentShader:`varying vec3 dir; uniform float time; ${NOISE}
       void main(){
@@ -34,14 +35,14 @@ function sky(root) {
         c+=vec3(.7,.8,1.)*smoothstep(.055,0.,length(p)/(.35+b*b))*step(.72,b)*smoothstep(.11,.3,h)*.7*(.75+.25*sin(time*1.2+b*60.));
         gl_FragColor=vec4(c,1.); ${END}
       }`}));
-  m.frustumCulled=false; m.renderOrder=-10; root.add(m);
+  m.frustumCulled=false; m.renderOrder=2; root.add(m);
   return uniforms;
 }
 
 /* Grond: kunststof baan met lijnen, gras, en de sleuf die belachelijk veel passen erin slijten.
    sleuf: halve breedte, diepte, gloed. Je kijkt er echt in: de straal loopt door tot wand of bodem. */
 function ground(root) {
-  const lamps=MASTS.map(([x,z,y])=>new THREE.Vector3(x,y,z)), uniforms={time:{value:0},lamps:{value:lamps},rut:{value:new THREE.Vector3()}};
+  const lamps=MASTS.map(([x,z,y])=>new THREE.Vector3(x,y,z)), uniforms={time:{value:0},speckles:speckles(),lamps:{value:lamps},rut:{value:new THREE.Vector3()}};
   const m=new THREE.Mesh(new THREE.PlaneGeometry(170,150).rotateX(-Math.PI/2).translate(-15,0,-25),new THREE.ShaderMaterial({uniforms,
     vertexShader:'varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',
     fragmentShader:`varying vec3 w; uniform float time; uniform vec3 lamps[${lamps.length}], rut; ${NOISE}
@@ -78,7 +79,7 @@ function ground(root) {
         c=mix(c,${HAZE}*.85,smoothstep(26.,95.,far)*.5);
         gl_FragColor=vec4(c,1.); ${END}
       }`}));
-  m.renderOrder=-5; root.add(m);
+  m.renderOrder=1; root.add(m);
   return uniforms;
 }
 
@@ -101,7 +102,7 @@ function stands(root) {
     if (i<EDGE.length-1&&j<w-1&&CUT[j+1][2]===k) { const a=i*w+j, b=a+w; idx.push(a,b,a+1,a+1,b,b+1); }
   }));
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('info',new THREE.Float32BufferAttribute(info,3)); g.setIndex(idx);
-  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({side:THREE.DoubleSide,vertexShader:'attribute vec3 info; varying vec3 q,w; void main(){ q=info; vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{speckles:speckles()},vertexShader:'attribute vec3 info; varying vec3 q,w; void main(){ q=info; vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',
     fragmentShader:`varying vec3 q,w; ${NOISE}
       void main(){
         float far=length(w-cameraPosition), row=q.y/.42, seat=q.x/.30; vec2 f=vec2(fwidth(seat),fwidth(row)); float near=clamp(1.6-max(f.x,f.y)*1.1,0.,1.); vec3 c;

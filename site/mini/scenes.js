@@ -31,7 +31,7 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     const view = { look,dir,fitW:model.width || 8,fitH:model.height || 8,snap:6 };
     let shown = null, revealed = false;
     return {
-      scene, labels:[], still:true,
+      scene, labels:[], still:true, warm:model.warm,
       view:() => view,
       set(n, real) {
         if (shown === n && revealed === real) return;

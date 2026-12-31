@@ -24,6 +24,7 @@ export function rabbit(root, kit) {
   shades(root);
   const scene = root.parent, view = { width:8, height:7.4, dir:[0, .2, 1], look:[0, 0, 0], halo:'#000000' };
   mood(root, { sky:.95, skyColor:'#cfeee6', groundColor:'#4d6b2e', key:0, rim:0 });
+  for (const o of scene.children) if (o.isLight && !o.intensity) o.visible = false; // een lamp die uit staat, kost anders toch rekenwerk
   // Laag zonlicht van linksvoor op zijn kop, en warm tegenlicht van rechtsachter door de oren en de vacht.
   const from = V(-5.2, 6.4, 7.2), back = V(5.5, 4.6, -8), sun = new THREE.DirectionalLight('#ffe0b0', 2.9), glow = new THREE.DirectionalLight('#ffb765', 3.1);
   sun.position.copy(from); glow.position.copy(back);
@@ -39,9 +40,11 @@ export function rabbit(root, kit) {
   dawn(scene, air);
   const floor = lawn(scene, hazy, shared), world = kit.group(root), animal = kit.group(world), bunny = flemish(animal, kit, hazy, light);
   animal.rotation.y = -Math.PI / 2 + LEAN;
-  const settle = garden(world, kit, hazy, shared);
-  let frame = 0, drawn = 0;
+  const { settle, cull } = garden(world, kit, hazy, shared);
+  let frame = 0, drawn = 0, seen = '';
   scene.onBeforeRender = (r, s, cam) => {
+    const now = [shared.lying.value.x, ...cam.position, cam.aspect, cam.view?.offsetX, cam.view?.offsetY].map(v => (v || 0).toFixed(3)).join();
+    if (now !== seen) { seen = now; cull(cam); }
     // Ligt hij stil, dan is een nieuwe schaduw om de paar beeldjes genoeg.
     if (drawn !== shared.lying.value.x || frame++ % 8 === 0) { r.shadowMap.needsUpdate = true; drawn = shared.lying.value.x; }
     light.before.value.copy(from).normalize().transformDirection(cam.matrixWorldInverse);
