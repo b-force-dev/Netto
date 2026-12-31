@@ -18,6 +18,7 @@ export const back = t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
 export const rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 const X = V(), Y = V(), Z = V(), T = V(), T2 = V(), C = new THREE.Color();
+const FLIP = { [THREE.FrontSide]:THREE.BackSide, [THREE.BackSide]:THREE.FrontSide, [THREE.DoubleSide]:THREE.DoubleSide };
 
 export function lights(scene, sky, ground, key = 2.4) {
   scene.add(new THREE.HemisphereLight(sky, ground, 1.5));
@@ -103,22 +104,72 @@ export class Stage {
     // De achtergrond volgt de kleur van de pagina, zodat paneel en beeld altijd in elkaar overlopen.
     world.scene?.userData.paper?.(getComputedStyle(document.body).getPropertyValue('--bg').trim());
     const all = world.parts ? world.parts.map(part => part.world) : [world], { classList } = this.r.domElement;
-    this.ready = all.every(w => w.compiled);
+    this.ready = all.every(w => w.compiled && w.drawn);
     classList.toggle('wait', !this.ready);
-    return Promise.all(all.map(w => this.prepare(w))).then(() => {
+    return Promise.all(all.map(w => this.prepare(w))).then(async () => {
       if (this.world !== world) return;
+      if (!this.ready) {
+        // Het eerste beeld is het traagst: dan gaan alle vormen en plaatjes naar de videokaart. Dat gebeurt nog onzichtbaar.
+        this.ready = true; this.step(1e-4); this.ready = false;
+        await this.settled();
+        for (const w of all) w.drawn = true;
+        if (this.world !== world) return;
+      }
       this.ready = this.dirty = true;
       classList.remove('wait');
+      if (world.later) (window.requestIdleCallback || setTimeout)(() => world.later(this));
     });
+  }
+  // Een beeld dat straks ineens nodig is, tekent één keer mee in één beeldpunt. Meteen daarna staat het gewone beeld er weer overheen.
+  async rehearse(world) {
+    await this.prepare(world);
+    if (!this.ready || this.world?.draw) return;
+    const { r } = this;
+    r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(world.scene, this.cam); r.setScissorTest(false);
+    this.step(1e-4);
   }
   // Shaders compileren duurt soms seconden. De videokaart doet dat naast de pagina, zodat typen gewoon doorgaat.
   prepare(world) {
     if (!world.compiling) {
+      const { shadowMap } = this.r;
+      if (world.scene.userData.shadows) { shadowMap.enabled = true; shadowMap.type = world.scene.userData.shadows; }
       this.advance(world, 0);
-      world.compiling = Promise.resolve(world.warm?.(this.r, this.cam)).then(() => this.r.compileAsync(world.scene, this.cam)).then(() => { world.compiled = true; });
+      world.compiling = Promise.all([world.warm?.(this.r, this.cam), this.r.compileAsync(world.scene, this.cam), this.shades(world)]).then(() => this.settled()).then(() => { world.compiled = true; });
       this.busy = Promise.all([this.busy, world.compiling]);
     }
     return world.compiling;
+  }
+  // De schaduwkaart tekent met eigen shaders. Three maakt die pas in het eerste beeld en houdt dan alles op; zo staan ze klaar.
+  shades(world) {
+    const { r } = this, known = new Set(), kit = new THREE.Group();
+    if (r.shadowMap.enabled) world.scene.traverse(m => {
+      const q = m.material;
+      if (!m.castShadow || !q || Array.isArray(q)) return;
+      const own = m.customDepthMaterial, cut = q.alphaToCoverage ? .5 : q.alphaTest, side = q.shadowSide ?? FLIP[q.side];
+      const key = [own?.uuid, side, cut, cut && q.map?.uuid, m.isSkinnedMesh, m.isInstancedMesh, !!m.instanceColor, !!m.morphTargetInfluences].join();
+      if (known.has(key)) return;
+      known.add(key);
+      const material = own || new THREE.MeshDepthMaterial({ depthPacking:THREE.RGBADepthPacking });
+      Object.assign(material, { side, alphaMap:q.alphaMap, alphaTest:cut, map:q.map });
+      kit.children.push(Object.assign(Object.create(m), { material, children:[] }));
+    });
+    if (!kit.children.length) return;
+    world.shades = kit; // vasthouden, anders gooit three de shaders weer weg
+    const old = r.getRenderTarget(), other = new THREE.WebGLRenderTarget(1, 1);
+    r.setRenderTarget(other);
+    const done = r.compileAsync(kit, this.cam, world.scene);
+    r.setRenderTarget(old); other.dispose();
+    return done;
+  }
+  // Wacht tot de videokaart klaar is, zonder de pagina op te houden.
+  settled() {
+    const gl = this.r.getContext(), mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    return new Promise(done => {
+      let k = 0;
+      const ask = () => { if (!mark || ++k > 150 || gl.isContextLost() || gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.SIGNALED) { gl.deleteSync(mark); done(); } else setTimeout(ask, 16); };
+      setTimeout(ask, 8);
+    });
   }
   advance(world, dt) {
     world.high = this.rect.h > this.rect.w * .95;
