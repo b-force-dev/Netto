@@ -23,6 +23,7 @@ export function alcatraz(root,kit) {
   disc(buildings,'#585a4c',0,.865,0,3.54,.254,3.34).scale.z=.547;
   // Het cellenblok en de lichtstraten op het platte dak.
   const house=group(buildings,-.12,.969,-.24);
+  house.scale.y=1.38;
   box(house,wall,0,.554,0,4.648,1.108,1.592);
   box(house,roof,0,1.113,0,4.764,.084,1.706);
   for(const z of [-.47,0,.47]){
@@ -56,18 +57,27 @@ export function alcatraz(root,kit) {
   solid(buildings);
   disc(island,flat('#fff2b0'),2.51,3.47,.69,.179,.311);
   const beam=light(island,'#ffc466',2.51,3.47,.92,2.16);
-  ball(root,flat('#e5efff'),-4.9,2.733,-9,.98);
-  light(root,'#8ebeff',-4.9,2.733,-7.75,7);
+  ball(root,flat('#e5efff'),-4.96,2.113,-9,.926);
+  light(root,'#8ebeff',-4.96,2.113,-7.75,7);
   const windows=[];
   for(let row=0;row<4;row++) {
     for(let j=0;j<30;j++)windows.push([-.12+(j%6-2.5)*.136+(Math.floor(j/6)-2)*.914,1.143+row*.251,.562,0]);
     for(let j=0;j<9;j++)windows.push([2.211,1.143+row*.251,-.904+j*.167,Math.PI/2]);
   }
+  const bars=group(island);
+  for(const p of windows){
+    p[1]=.969+(p[1]-.969)*house.scale.y;
+    const [x,y,z,turn]=p;
+    const frame=group(bars,x,y,z);
+    frame.rotation.y=turn;
+    box(frame,roof,0,.033,.015,.11,.013,.012);
+  }
+  solid(bars);
   const order=p=>rnd(p[0]+p[1]*9+p[2]);
   windows.sort((a,b)=>order(a)-order(b));
-  const panes=batch(island,new THREE.BoxGeometry(.091,.143,.019),flat('#ffffff'),windows.length);
+  const panes=batch(island,new THREE.BoxGeometry(.104,.232,.019),flat('#ffffff'),windows.length);
   const sparkles=batch(island,new THREE.SphereGeometry(1,6,4),flat('#a0dbfa'),165);
-  return {width:9.94,height:7.3,dir:[3.67,2.93,10],halo:'#6d9cff',
+  return {width:6.3,height:5.7,dir:[2.98,2.33,10],look:[-.096,.106,0],halo:'#6d9cff',
     set(n) {
       const on=n?Math.max(1,Math.round(windows.length*n/(n+232))):17;
       panes.update(windows.length,(o,i)=>{
