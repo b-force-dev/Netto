@@ -36,19 +36,24 @@ export function home() {
   // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
   if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
   resend();
-  backdrop(puzzle, covers[puzzle.id]);
+  backdrop(puzzle, covers[puzzle.id], { signs:true });
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };
   document.addEventListener('visibilitychange', checkDate);
   setInterval(checkDate, 15000);
 }
 
-// Eén vraag van een puzzel vult de pagina, achter de tekst in .intro-day.
-export function backdrop(puzzle, at) {
+// Eén vraag van een puzzel vult de pagina, achter de tekst in .intro-day. Alleen het startscherm verstopt er rekentekens in.
+export function backdrop(puzzle, at, { photo = 'cover-' + puzzle.id, signs = false } = {}) {
+  poster(photo).insertAdjacentHTML('beforeend', '<canvas></canvas><div id="labels" hidden></div>');
+  showDay(document.querySelector('.day'), puzzle, puzzle.items[at], signs);
+}
+// Alleen een foto op die plek, zonder 3D.
+export function poster(photo) {
   document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
-    <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
-    <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
-  showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
+    <picture><source media="(max-width:859px)" srcset="${asset(`pics/${photo}-tall.webp`)}">
+    <img src="${asset(`pics/${photo}.webp`)}" alt="" width="1600" height="750"></picture></div>`);
+  return document.querySelector('.day');
 }
 // De pagina krijgt de kleur van een beeld.
 export function setColour(colour) {
@@ -66,7 +71,7 @@ export function glow(puzzle) {
 }
 
 // Eerst een foto van het beeld, daarna hetzelfde beeld in 3D.
-async function showDay(box, puzzle, item) {
+async function showDay(box, puzzle, item, signs) {
   const photo = box.querySelector('img'), canvas = box.querySelector('canvas');
   setColour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return;
@@ -75,7 +80,7 @@ async function showDay(box, puzzle, item) {
     const open = await loadScenes(puzzle);
     const scene = open(canvas, setColour);
     canvas.addEventListener('webglcontextlost', () => box.classList.remove('ready'), { once:true });
-    item.signs = true;
+    item.signs = signs;
     await scene.look(item, 0);
     // Uit beeld gescrold staat het beeld stil.
     new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) delete canvas.dataset.away; else canvas.dataset.away = 1; }).observe(canvas);

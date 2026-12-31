@@ -1,38 +1,25 @@
 // Een speler stuurt een vraag in. Die komt in de Vragenbank bij Inbox, na supabase/submit_question.sql.
-import { $, setupPage, title, names } from './ui.js';
+import { $, setupPage, names } from './ui.js';
 import { t } from './taal.js';
 import { online } from './others.js';
-import { pastDays, photoRow, practiceRow } from './photos.js';
-
-// Vragen die een goed voorbeeld zijn: [puzzel, vraag]. Ze komen pas op de pagina als hun dag voorbij is.
-const wanted = [[1,2], [13,0], [2,1]];
-function examples() {
-  const past = new Map(pastDays().map(({ puzzle }) => [puzzle.id, puzzle]));
-  const rows = wanted.filter(([id]) => past.has(id)).map(([id, i]) => photoRow(id, i, past.get(id).items[i].q));
-  return [...rows, ...[0,1,2].map(practiceRow)].slice(0, 3).join('');
-}
+import { poster } from './home.js';
+import { practice } from './practice.js';
 
 export function showSubmit() {
   const page = setupPage('submit');
-  page.innerHTML = title(names.submit) + `<div class="sides"><form class="join send">
+  page.innerHTML = `<section class="intro-day"><h1>${names.submit}</h1>
+    <p>${t('Een goede vraag heeft één heel getal als antwoord. Je kunt erover nadenken, en over tien jaar is het antwoord nog hetzelfde.',
+      'A good question has one whole number as its answer. You can reason about it, and the answer will be the same in ten years.')}</p>
+    <form class="join send">
     <label>${t('Je vraag', 'Your question')}
-      <textarea name="question" rows="3" maxlength="200" required placeholder="${t('Hoeveel ballonnen tilden een man in een tuinstoel op?', 'How many balloons lifted a man in a lawn chair?')}"></textarea></label>
-    <label>${t('Antwoord', 'Answer')} <small>${t('een heel getal, mag leeg', 'a whole number, optional')}</small>
+      <textarea name="question" rows="2" maxlength="200" required placeholder="${practice.items[0].q}"></textarea></label>
+    <div class="pair"><label>${t('Antwoord', 'Answer')} <small>${t('een heel getal, mag leeg', 'a whole number, optional')}</small>
       <input name="answer" inputmode="numeric" autocomplete="off" maxlength="20"></label>
     <label>${t('Waar vond je dit?', 'Where did you find it?')} <small>${t('een link of boek, mag leeg', 'a link or book, optional')}</small>
-      <input name="source" autocomplete="off" maxlength="300"></label>
+      <input name="source" autocomplete="off" maxlength="300"></label></div>
     <p role="status">${t('Vul geen persoonlijke gegevens in.', 'Please leave out personal details.')}</p>
-    <button class="action primary">${t('Verstuur', 'Send')}</button></form>
-    <section class="panel">
-      <h2>${t('Wat is een goede vraag?', 'What makes a good question?')}</h2>
-      <ul class="plain">
-        <li>${t('Het antwoord is één heel getal.', 'The answer is one whole number.')}</li>
-        <li>${t('Je kunt erover nadenken, ook als je het niet weet.', 'You can reason about it, even if you don’t know it.')}</li>
-        <li>${t('Het antwoord is over tien jaar nog hetzelfde.', 'The answer will be the same in ten years.')}</li>
-      </ul>
-      <h3>${t('Bijvoorbeeld', 'For example')}</h3>
-      ${examples()}
-    </section></div>`;
+    <button class="action primary">${t('Verstuur', 'Send')}</button></form></section>`;
+  poster('submit');
   const form = $('.send'), say = form.querySelector('[role=status]'), button = form.querySelector('button');
   const wrong = (text, field) => { say.className = 'wrong'; say.textContent = text; field?.focus(); };
   form.onsubmit = async event => {
