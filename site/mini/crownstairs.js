@@ -102,7 +102,8 @@ export function crownStairs(root,kit,item) {
 
   /* ---- beeld ---- */
   const lady=group(root); lady.scale.setScalar(U); const plain=matte({ roughness:.62 }), shine=new THREE.MeshBasicMaterial({ vertexColors:true }), shell=mesh(lady,S.robe,copper(u)), extra=mesh(lady,S.regalia,plain), iron=mesh(lady,S.frame,matte({ roughness:.6 })), lamps=mesh(lady,S.lights,shine), foot=group(lady); foot.rotation.y=TURN+.20; const base=mesh(foot,S.base,matte({ roughness:.92 })); for (const m of [shell,extra,base]) m.castShadow=m.receiveShadow=true;
-  if (item.signs) for (const [m,x] of [['+',-.100],['×',0],['=',.100]]) { const q=sign(foot,'#8fd6bd',m,x,-.352,.176,.062,.016); q.rotation.x=-.09; }
+  // Op het startscherm hangen er rekentekens waar straks de trap komt.
+  if (item.signs) { const g=group(lady); g.rotation.y=TURN; for (const [m,y] of [['+',.415],['×',.285],['=',.155]]) { sign(g,'#ffd98f',m,-.004,y,0,.082,.022); mesh(g,new THREE.CylinderGeometry(.0009,.0009,.060,5),new THREE.MeshStandardMaterial({ color:'#5b4247' }),-.004,y+.066,0); } }
   { const q=new THREE.PlaneGeometry(.142,.112), g=[]; for (let s=0; s<4; s++) g.push([q.clone().translate(0,-.180,.1507).rotateY(s*Math.PI/2),'#ffb45c']); mesh(foot,join(g),shine); }
   const isle=mesh(root,S.island,matte({ roughness:.95 }),0,GROUND+.12,0); isle.receiveShadow=true;
   // Gloed om de lampen en de vlam.
