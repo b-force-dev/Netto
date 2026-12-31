@@ -14,7 +14,7 @@ import { HEX, grit, shadows } from './optics.js';
 import { earthMap } from './sealife.js';
 import { softfocus } from './softfocus.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, S=.0405, WALL=Math.log10(3500), ESCAPE=Math.log10(40000), KEY=V(-.30,.86,-.42).normalize(), LAMP=V(4.6,3.75,-4.4), AIRY=-1.24; // S: meters per eenheid van de shuttle; hij vliegt naar +z
+const mix=(a,b,k)=>a+(b-a)*k, S=.0405, WALL=Math.log10(6500), ESCAPE=Math.log10(40000), KEY=V(-.30,.86,-.42).normalize(), LAMP=V(4.6,3.75,-4.4), AIRY=-1.24; // S: meters per eenheid van de shuttle; hij vliegt naar +z
 let shapes;
 
 /* ---------- vormen ---------- */
@@ -160,8 +160,8 @@ export function smash(root,kit) {
     set(n) { n=n||0; if (!!n!==!!raw) since=0; raw=n; goal=n?Math.log10(n):0; },
     update(t,dt) {
       U.uTime.value=t%600; since+=dt; const k=began?1:glide(dt,5), there=raw?1:0; began=false; x+=(goal-x)*k; if (Math.abs(goal-x)<.001) x=goal; on+=(there-on)*k; if (Math.abs(there-on)<.002) on=there;
-      const zone=x>=ESCAPE?2:x>=WALL?1:0, fast=smooth(1.3,3.1,x), lift=smooth(.25,1.6,x)*on, heat=smooth(3.12,3.6,x)*on; soft.plate.visible=patch.visible=things.visible=zone===0; yard.visible=zone===1; space.visible=zone===2;
-      squeeze.value=on*(.12*smooth(1,2,x)+.80*smooth(1.9,3.2,x)); open.value=on*(1-smooth(.8,1.6,x)); hot.value=heat; wake.value=on*smooth(.9,3.3,x);
+      const zone=x>=ESCAPE?2:x>=WALL?1:0, fast=smooth(1.3,3.1,x), lift=smooth(.25,1.6,x)*on, heat=smooth(3.42,3.85,x)*on; soft.plate.visible=patch.visible=things.visible=zone===0; yard.visible=zone===1; space.visible=zone===2;
+      squeeze.value=on*(.10*smooth(.9,2,x)+.82*smooth(1.5,3.7,x)); open.value=on*(1-smooth(.8,1.6,x)); hot.value=heat; wake.value=on*smooth(.9,3.3,x);
       // Plek: van het racket omhoog, de baan in.
       const calmly=1-smooth(1.2,2.2,x), shiver=.0009*smooth(2.6,3.4,x);
       if (zone) P.set(0,0,0); else { P.set(mix(REST.x,AIRY,on),mix(.0178,mix(.066,1.30,lift),on),mix(REST.z,mix(2.42,2.75,lift),on)); P.y+=on*.004*Math.sin(t*1.4)*calmly*(.3+lift); }
@@ -173,9 +173,9 @@ export function smash(root,kit) {
       // Lucht, vuur en losse veren.
       u.from.value.set(P.x,P.y,P.z-.06); u.span.value=mix(.10,.62,smooth(.8,3.0,x)); u.power.value=on*(.10*smooth(.3,.9,x)+.95*smooth(.9,3,x))*(zone===2?.6:1); u.rush.value=mix(4,34,fast); u.wide.value=1-.25*fast; streaks.visible=u.power.value>.01;
       ghosts.forEach(({ g,m,i })=>{ g.position.z=-i*mix(.012,.058,fast); g.rotation.z=bird.rotation.z-.35*i; g.scale.setScalar(S*(1-.03*i)); m.opacity=on*smooth(1.25,2.7,x)*(1-heat*.8)*[.26,.15,.08][i-1]; g.visible=m.opacity>.004; });
-      const torn=on*smooth(3.0,3.45,x)*(zone<2?1:0); loose.mesh.visible=torn>.01; if (torn>.01) loose.update(14,(o,i)=>{ const q=(rnd(i)+t*.10*(.6+rnd(i+4)))%1, a=i*2.4, r=(.03+.085*q)*(.6+.8*rnd(i+7)); o.position.set(P.x+Math.cos(a)*r,P.y+Math.sin(a)*r,P.z-.09-.30*q); o.rotation.set(i+t*(1+rnd(i)),i*2.1+t*.8,i*.7); o.scale.setScalar(S*.72*torn*smooth(0,.12,q)*smooth(1,.8,q)); });
-      fire.from.value.copy(P); fire.heat.value=heat*(zone===2?.85:1); fire.span.value=mix(.12,.42,smooth(3.2,4.4,x)); fire.fat.value=mix(.022,.036,heat); flames.visible=heat>.01;
-      const bang=on*smooth(3.09,3.2,x)*(zone===2?0:1); shock.visible=bang>.01; shock.position.set(P.x,P.y,P.z-.055); boom.value=bang*(.85+.1*Math.sin(t*23)); glow.position.set(P.x,P.y,P.z+.01); glow.material.opacity=.34*heat; glow.scale.setScalar(.20+.01*Math.sin(t*19));
+      const torn=on*smooth(3.32,3.7,x)*(zone<2?1:0); loose.mesh.visible=torn>.01; if (torn>.01) loose.update(14,(o,i)=>{ const q=(rnd(i)+t*.10*(.6+rnd(i+4)))%1, a=i*2.4, r=(.03+.085*q)*(.6+.8*rnd(i+7)); o.position.set(P.x+Math.cos(a)*r,P.y+Math.sin(a)*r,P.z-.09-.30*q); o.rotation.set(i+t*(1+rnd(i)),i*2.1+t*.8,i*.7); o.scale.setScalar(S*.72*torn*smooth(0,.12,q)*smooth(1,.8,q)); });
+      fire.from.value.copy(P); fire.heat.value=heat*(zone===2?.85:1); fire.span.value=mix(.12,.42,smooth(3.4,4.4,x)); fire.fat.value=mix(.022,.036,heat); flames.visible=heat>.01;
+      const bang=on*smooth(3.24,3.55,x)*(zone===2?0:1); shock.visible=bang>.01; shock.position.set(P.x,P.y,P.z-.055); boom.value=bang*(.85+.1*Math.sin(t*23)); glow.position.set(P.x,P.y,P.z+.01); glow.material.opacity=.34*heat; glow.scale.setScalar(.20+.01*Math.sin(t*19));
 
       if (zone===0) { soft.radius=mix(.012,.0085,lift); shot.look.set(P.x+mix(.016,.004,on),P.y+mix(.016,mix(-.022,.006,lift),on),P.z+mix(-.030,mix(-.020,-.022-.040*smooth(.8,2.6,x),lift),on)); shot.turn=mix(-.99,mix(-1.08,-.98,lift),on); shot.up=mix(.215,mix(.17,.03,lift),on); shot.w=mix(.225,mix(.185,.205,fast),on); shot.h=mix(.185,mix(.172,.155,lift),on); }
       if (zone===1) { const s=clamp((x-WALL)/(ESCAPE-WALL)), b=hole.value=mix(.62,1.05,s); yard.position.set(1.64+.38*s,.34,-4.57-.9*s); shot.look.set(0,.004,-.055); shot.turn=-.50; shot.up=.02; shot.w=.24; shot.h=.185;
