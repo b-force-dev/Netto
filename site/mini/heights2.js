@@ -1,4 +1,6 @@
-export default [0,1,2].map(() => (root,kit) => {
-    kit.ball(root,'#cdd8e8',0,0,0,1);
-    return { width:6, height:6 };
-});
+// Een toren van ijs, een bungeejump en een huisje in de regen.
+import { iceCream } from './icecream.js';
+import { bungee } from './bungee.js';
+import { ranch } from './ranch.js';
+
+export default [iceCream,bungee,ranch];
