@@ -106,6 +106,7 @@ const sitting=([coat,hair,face],seat)=>bake((g,{ box,ball })=>{
   ball(g,face,.05,1.24,0,.19,.21,.18); ball(g,hair,.1,1.3,0,.19,.19,.2);
 });
 
+const FULL=2600; // pas ver boven elk echt aantal is er binnen geen plek meer
 let hullParts;
 export const jumbo=()=>hullParts??=parts(); // ook voor de landing op de baan
 let shapes;
@@ -118,15 +119,15 @@ export function superjumbo(root,kit,item) {
   mesh(inner,shapes.shell,paint); const rooms=mesh(inner,shapes.cabin,paint), lid=mesh(inner,shapes.lid,cover); lid.renderOrder=2;
   float.rotation.set(.0,.7,.035,'YXZ');
   if (item.signs) for (const [m,x,y,s] of [['+',63.6,8.2,2.5],['×',67.2,12.9,1.9]]) sign(inner,'#7fb2ef',m,x,y,.62,s,.1);
-  const kinds=LOOK.length, crowd=shapes.seated.map(g=>batch(inner,g,paint,240)), outside=shapes.loose.map(g=>batch(inner,g,paint,170));
+  const kinds=LOOK.length, crowd=shapes.seated.map(g=>batch(inner,g,paint,440)), outside=shapes.loose.map(g=>batch(inner,g,paint,170));
   const drift=clouds(root,'#e9f3ff',[[-3.4,2.9,-6,1.05],[-1.2,-3.5,-4,1.25],[4.6,3.3,-6,.75]]);
   // Iedereen verdeelt zich over beide dekken: weinig mensen zitten ruim, veel mensen zitten krap.
   function seats(n) {
-    const inside=Math.min(n,1180), out=[]; if (!inside) return out;
-    const up=inside<3?0:Math.round(inside*.37), space=Math.sqrt(853/inside);
-    for (const [count,y,half,most] of [[inside-up,MAIN,2.86,10],[up,UPPER,2.55,8]]) {
+    const inside=Math.min(n,FULL), out=[]; if (!inside) return out;
+    const up=inside<3?0:Math.round(inside*.37), space=Math.sqrt(1400/inside);
+    for (const [count,y,half,most] of [[inside-up,MAIN,2.86,13],[up,UPPER,2.55,10.4]]) {
       if (!count) continue;
-      const abreast=Math.max(1,Math.min(most,Math.round(most/Math.max(1,space)**.9))), rows=Math.ceil(count/abreast), pitch=Math.min(3.4,(X1-X0-2.6)/rows), start=(X0+X1)/2-pitch*(rows-1)/2;
+      const abreast=Math.max(1,Math.round(most/space**.9)), rows=Math.ceil(count/abreast), pitch=Math.min(3.4,(X1-X0-2.6)/rows), start=(X0+X1)/2-pitch*(rows-1)/2;
       for (let i=0; i<count; i++) { const r=Math.floor(i/abreast), q=i%abreast, u=abreast===1?.75:1-q/(abreast-1)*2, aisle=abreast>5?Math.sign(u)*(Math.abs(u)>.42?.16:-.12):0; out.push([start+r*pitch,y,Math.max(-half,Math.min(half,u*(half-.16)+aisle))]); }
     }
     return out;
@@ -140,7 +141,7 @@ export function superjumbo(root,kit,item) {
     height:6.6,width:tall?8.7:9.5,dir:[-.6,2.6,10],look:[.5,.2,0],halo:'#9fd4ff',
     set(n) {
       want=n; if (n===shown) return; shown=n;
-      const list=seats(n), more=Math.max(0,Math.min(spare.length,Math.round(1000*Math.max(0,n-1180)/(Math.max(0,n-1180)+1100))));
+      const list=seats(n), more=Math.max(0,Math.min(spare.length,Math.round(1000*Math.max(0,n-FULL)/(Math.max(0,n-FULL)+2200))));
       crowd.forEach((b,k)=>b.update(Math.ceil((list.length-k)/kinds),(o,j)=>{ const i=j*kinds+k; o.position.set(...list[i]); o.rotation.y=(rnd(i+3)-.5)*.3; o.scale.setScalar(.94+.14*rnd(i*7)); }));
       outside.forEach((b,k)=>b.update(Math.ceil((more-k)/kinds),(o,j)=>{ const i=j*kinds+k; o.position.set(...spare[i]); o.position.y-=.3; o.rotation.y=(rnd(i+3)-.5)*1.4; o.scale.setScalar(1.1); }));
     },
