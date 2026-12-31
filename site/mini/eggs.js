@@ -1,5 +1,5 @@
-import { layingHen } from './nest.js';
+import { recordHen } from './recordhen.js';
 import { hopper } from './hopper.js';
 import { bastille } from './bastille.js';
 
-export default [layingHen,hopper,bastille];
+export default [recordHen,hopper,bastille];
