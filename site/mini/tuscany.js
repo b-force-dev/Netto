@@ -33,7 +33,7 @@ const sunny=(u,inst)=>new THREE.ShaderMaterial({ vertexColors:true,uniforms:u,de
       float s=max(dot(n,SUN),0.); c*=hex(196.,212.,236.)*(.46+.26*n.y)+hex(255.,240.,212.)*s*1.12+hex(214.,176.,140.)*.14*max(0.,-n.y+.4); gl_FragColor=vec4(misty(c,v,max(cam.y,0.)),1.);
       #include <colorspace_fragment>
     }` });
-function house() { // muren tot hoogte 1, zadeldak met overstek tot 1,34
+export function house() { // muren tot hoogte 1, zadeldak met overstek tot 1,34
   const P=[], C=[], N=[], G=[], tri=(a,b,c,w,g)=>{ const n=V(...b).sub(V(...a)).cross(V(...c).sub(V(...a))).normalize(); for (const q of [a,b,c]) { P.push(...q); N.push(n.x,n.y,n.z); C.push(...w); G.push(g); } }, quad=(a,b,c,d,w,g)=>{ tri(a,b,c,w,g); tri(a,c,d,w,g); }, W=[1,1,1], T=[.52,.20,.115], h=.5, o=.56;
   quad([-h,0,h],[h,0,h],[h,1,h],[-h,1,h],W,0); quad([h,0,-h],[-h,0,-h],[-h,1,-h],[h,1,-h],W,0); quad([h,0,h],[h,0,-h],[h,1,-h],[h,1,h],W,0); quad([-h,0,-h],[-h,0,h],[-h,1,h],[-h,1,-h],W,0); tri([h,1,h],[h,1,-h],[h,1.3,0],W,0); tri([-h,1,-h],[-h,1,h],[-h,1.3,0],W,0);
   quad([-o,.97,o],[o,.97,o],[o,1.32,0],[-o,1.32,0],T,1); quad([o,.97,-o],[-o,.97,-o],[-o,1.32,0],[o,1.32,0],T,1); quad([-o,.97,-o],[o,.97,-o],[o,.97,o],[-o,.97,o],[.25,.2,.16],0);
