@@ -99,9 +99,11 @@ function parts() {
 function mirrorZ(g) { return mirror(g.clone().rotateY(Math.PI/2)).rotateY(-Math.PI/2); }
 
 // Eén reiziger in een stoel, met het gezicht naar de neus (-x). Maten in meters.
+// Een hoofd is in beeld hooguit een paar pixels breed en er zitten er honderden, dus met weinig vlakken.
 const LOOK=[['#e2574c','#5a3322','#efc19b'],['#ffc248','#2a1c1a','#8f5a3b'],['#3fa79a','#d9a04a','#f3cdaa'],['#f4f1ea','#38241d','#c98f66'],['#5a7be0','#8f8b8b','#edbd98'],['#ef8a5a','#1f1716','#a86f4b']];
-const sitting=([coat,hair,face],seat)=>bake((g,{ box,ball })=>{
-  if (seat) { box(g,'#33508c',.3,.62,0,.16,1.12,.5,.06); box(g,'#33508c',.02,.36,0,.56,.16,.5,.06); box(g,'#f3ead6',.2,1.08,0,.05,.2,.34,.02); }
+const sitting=([coat,hair,face],seat)=>bake((g,{ box,mesh })=>{
+  const ball=(g,color,x,y,z,...size)=>mesh(g,new THREE.SphereGeometry(1,10,7),color,x,y,z).scale.set(...size);
+  if (seat) { box(g,'#33508c',.3,.62,0,.16,1.12,.5); box(g,'#33508c',.02,.36,0,.56,.16,.5); box(g,'#f3ead6',.2,1.08,0,.05,.2,.34); }
   ball(g,coat,.08,.72,0,.2,.36,.25); ball(g,'#33405f',-.16,.47,0,.32,.12,.22);
   ball(g,face,.05,1.24,0,.19,.21,.18); ball(g,hair,.1,1.3,0,.19,.19,.2);
 });
