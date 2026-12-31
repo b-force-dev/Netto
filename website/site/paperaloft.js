@@ -4,17 +4,18 @@ import { join } from './clay.js';
 import { mist } from './daybreak.js';
 import { SUN } from './paperhall.js';
 import { clamp, rnd } from './worlds.js';
+import { ruis, RUIS } from './ruis.js';
 
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, O = new THREE.Object3D(), C = new THREE.Color();
-const NOISE = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-  float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+// De ruis in de ruimte van de aarde, wolken en maan is uitgerekend: zo houdt de aarde haar landen.
+const NOISE = RUIS + `
   float h3(vec3 p){ p = fract(p * vec3(.1031, .1130, .0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
   float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
   float fbm(vec3 p){ return n3(p) * .5 + n3(p * 2.03 + 3.) * .27 + n3(p * 4.1 + 7.) * .15 + n3(p * 8.3) * .08; }`;
 
 /* ---------- lucht, sterren en aarde in één koepel ---------- */
 function dome(scene) {
-  const uniforms = { sun:{ value:SUN }, high:{ value:0 }, earth:{ value:0 }, far:{ value:1.01 }, down:{ value:new THREE.Vector3(0, -1, -.35).normalize() }, moon:{ value:new THREE.Vector3(-.3, .02, -1).normalize() }, full:{ value:0 }, time:{ value:0 } };
+  const uniforms = { sun:{ value:SUN }, high:{ value:0 }, earth:{ value:0 }, far:{ value:1.01 }, down:{ value:new THREE.Vector3(0, -1, -.35).normalize() }, moon:{ value:new THREE.Vector3(-.3, .02, -1).normalize() }, full:{ value:0 }, time:{ value:0 }, ruis };
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), new THREE.ShaderMaterial({ side:THREE.BackSide, depthTest:false, depthWrite:false, uniforms,
     vertexShader:'varying vec3 dir; void main(){ dir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); gl_Position = p.xyww; }',
     fragmentShader:`varying vec3 dir; uniform vec3 sun, down, moon; uniform float high, earth, far, full, time; ${NOISE}
@@ -56,7 +57,9 @@ function dome(scene) {
 const HALL = { x:1.5, z:-13.5, w:3.1, d:9, wall:3.4, rise:1.7 }; // de gymzaal van buiten
 export const WINDOW = new THREE.Vector3(HALL.x, 2.1, HALL.z + HALL.d / 2 + .1);
 const river = z => -15 + Math.sin(z * .055) * 9 + Math.sin(z * .021 + 1) * 14;
-function plan() {
+let map;
+const plan = () => map ??= layout();
+function layout() {
   const list = [], trees = [], turn = .22, c = Math.cos(turn), s = Math.sin(turn);
   for (let i = -26; i <= 26; i++) for (let j = -40; j <= 10; j++) {
     const k = i * 97 + j * 31, street = (i % 4 === 0 ? 1 : 0) + (j % 5 === 0 ? 1 : 0), u = i * 1.72, w = j * 1.72, x = u * c - w * s, z = u * s + w * c - 6;
@@ -68,10 +71,30 @@ function plan() {
   }
   return { list, trees };
 }
+// De gymzaal, met het open raam waar het lint uit komt, en twee kerktorens voor het silhouet.
+let built;
+const school = () => {
+  if (built) return built;
+  const L = [], { x, z, w, d, wall:hw, rise } = HALL, front = new THREE.Shape(); front.moveTo(-w, 0); front.lineTo(w, 0); front.lineTo(w, hw); for (let i = 1; i <= 20; i++) { const a = i / 20 * Math.PI; front.lineTo(Math.cos(a) * w, hw + Math.sin(a) * rise); }
+  const hole = new THREE.Path(); hole.moveTo(-1.2, 1.3); hole.lineTo(-1.2, 2.9); hole.absarc(0, 2.9, 1.2, Math.PI, 0, true); hole.lineTo(1.2, 1.3); front.holes.push(hole);
+  L.push([new THREE.ExtrudeGeometry(front, { depth:d, bevelEnabled:false, curveSegments:16 }).translate(x, 0, z - d / 2), '#b8694a']);
+  const cap = new THREE.Shape(); for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; cap[i ? 'lineTo' : 'moveTo'](Math.cos(a) * (w + .18), hw + Math.sin(a) * (rise + .16)); } for (let i = 20; i >= 0; i--) { const a = i / 20 * Math.PI; cap.lineTo(Math.cos(a) * w, hw + Math.sin(a) * rise); }
+  L.push([new THREE.ExtrudeGeometry(cap, { depth:d + .5, bevelEnabled:false }).translate(x, 0, z - d / 2 - .25), '#4d6f86']);
+  for (const s of [-1, 1]) for (let i = 0; i < 5; i++) L.push([new THREE.CylinderGeometry(.5, .5, .06, 18, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(s > 0 ? 0 : 0).translate(x + s * w, 2.3, z - 3.4 + i * 1.7), '#ffd58a'], [new THREE.BoxGeometry(.06, 1.3, 1).translate(x + s * w, 1.68, z - 3.4 + i * 1.7), '#ffd58a']);
+  // Boven vaste ruitjes, onder twee ramen die wijd openstaan: daar vliegt het naar buiten.
+  const pane = (px, py, w, h, turn = 0, at = x) => L.push([new THREE.BoxGeometry(w, h, .06).translate(px, py, 0).rotateY(turn).translate(at, 0, z + d / 2 + .02), '#efe4cc']);
+  for (const q of [-.6, 0, .6]) pane(q, 3.45, .06, 1.1); pane(0, 2.9, 2.4, .08);
+  for (const s of [-1, 1]) { const turn = s * 1.9, at = x + s * 1.2; for (const q of [.03, .57, 1.1]) pane(-s * q, 2.1, .07, 1.6, turn, at); for (const y of [1.33, 2.1, 2.87]) pane(-s * .57, y, 1.14, .07, turn, at); }
+  for (const [cx, cz, k] of [[-9, -31, 1], [17, -40, .85]]) L.push([new THREE.BoxGeometry(2 * k, 7 * k, 2 * k).translate(cx, 3.5 * k, cz), '#d8c3a2'], [new THREE.ConeGeometry(1.5 * k, 5 * k, 4).rotateY(Math.PI / 4).translate(cx, 9.5 * k, cz), '#4d6f86'], [new THREE.BoxGeometry(3 * k, 3 * k, 6.4 * k).translate(cx, 1.5 * k, cz - 4 * k), '#d8c3a2'], [new THREE.CylinderGeometry(.01, 2.2 * k, 2 * k, 4).rotateY(Math.PI / 4).scale(1, 1, 2).translate(cx, 4 * k, cz - 4 * k), '#8f4434']);
+  return built = join(L);
+};
+// Alles wat vooraf in hapjes klaar kan, zie slow.js.
+export const aloftPieces = [plan, school];
 function town(scene) {
   const all = new THREE.Group(), { list, trees } = plan(); scene.add(all);
   const wall = new THREE.MeshStandardMaterial({ roughness:.9 });
   wall.onBeforeCompile = s => {
+    s.uniforms.ruis = ruis;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vBrick, vSide;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvec3 big = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); vBrick = position * big; vSide = normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vBrick, vSide; ${NOISE}`).replace('#include <color_fragment>', `#include <color_fragment>
       vec2 g = vec2(abs(vSide.x) > .5 ? vBrick.z : vBrick.x, vBrick.y) / vec2(.37, .46), at = abs(fract(g) - .5); float ew = max(fwidth(g.x), fwidth(g.y)), win = (1. - smoothstep(.2 - ew, .2 + ew, at.x)) * (1. - smoothstep(.29 - ew, .29 + ew, at.y)) * clamp(1.6 - ew * 2.5, 0., 1.);
@@ -90,24 +113,13 @@ function town(scene) {
   });
   const green = many(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness:1, flatShading:true }), trees.length);
   trees.forEach(([x, z, r], i) => { O.position.set(x, r * 1.1, z); O.rotation.set(i, i * 2, 0); O.scale.set(r, r * 1.15, r); O.updateMatrix(); green.setMatrixAt(i, O.matrix); green.setColorAt(i, C.set(['#4f7a45', '#6b8c48', '#8a9a4c'][i % 3])); });
-  // De gymzaal, met het open raam waar het lint uit komt, en twee kerktorens voor het silhouet.
-  const L = [], { x, z, w, d, wall:hw, rise } = HALL, front = new THREE.Shape(); front.moveTo(-w, 0); front.lineTo(w, 0); front.lineTo(w, hw); for (let i = 1; i <= 20; i++) { const a = i / 20 * Math.PI; front.lineTo(Math.cos(a) * w, hw + Math.sin(a) * rise); }
-  const hole = new THREE.Path(); hole.moveTo(-1.2, 1.3); hole.lineTo(-1.2, 2.9); hole.absarc(0, 2.9, 1.2, Math.PI, 0, true); hole.lineTo(1.2, 1.3); front.holes.push(hole);
-  L.push([new THREE.ExtrudeGeometry(front, { depth:d, bevelEnabled:false, curveSegments:16 }).translate(x, 0, z - d / 2), '#b8694a']);
-  const cap = new THREE.Shape(); for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; cap[i ? 'lineTo' : 'moveTo'](Math.cos(a) * (w + .18), hw + Math.sin(a) * (rise + .16)); } for (let i = 20; i >= 0; i--) { const a = i / 20 * Math.PI; cap.lineTo(Math.cos(a) * w, hw + Math.sin(a) * rise); }
-  L.push([new THREE.ExtrudeGeometry(cap, { depth:d + .5, bevelEnabled:false }).translate(x, 0, z - d / 2 - .25), '#4d6f86']);
-  for (const s of [-1, 1]) for (let i = 0; i < 5; i++) L.push([new THREE.CylinderGeometry(.5, .5, .06, 18, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(s > 0 ? 0 : 0).translate(x + s * w, 2.3, z - 3.4 + i * 1.7), '#ffd58a'], [new THREE.BoxGeometry(.06, 1.3, 1).translate(x + s * w, 1.68, z - 3.4 + i * 1.7), '#ffd58a']);
-  // Boven vaste ruitjes, onder twee ramen die wijd openstaan: daar vliegt het naar buiten.
-  const pane = (px, py, w, h, turn = 0, at = x) => L.push([new THREE.BoxGeometry(w, h, .06).translate(px, py, 0).rotateY(turn).translate(at, 0, z + d / 2 + .02), '#efe4cc']);
-  for (const q of [-.6, 0, .6]) pane(q, 3.45, .06, 1.1); pane(0, 2.9, 2.4, .08);
-  for (const s of [-1, 1]) { const turn = s * 1.9, at = x + s * 1.2; for (const q of [.03, .57, 1.1]) pane(-s * q, 2.1, .07, 1.6, turn, at); for (const y of [1.33, 2.1, 2.87]) pane(-s * .57, y, 1.14, .07, turn, at); }
-  for (const [cx, cz, k] of [[-9, -31, 1], [17, -40, .85]]) L.push([new THREE.BoxGeometry(2 * k, 7 * k, 2 * k).translate(cx, 3.5 * k, cz), '#d8c3a2'], [new THREE.ConeGeometry(1.5 * k, 5 * k, 4).rotateY(Math.PI / 4).translate(cx, 9.5 * k, cz), '#4d6f86'], [new THREE.BoxGeometry(3 * k, 3 * k, 6.4 * k).translate(cx, 1.5 * k, cz - 4 * k), '#d8c3a2'], [new THREE.CylinderGeometry(.01, 2.2 * k, 2 * k, 4).rotateY(Math.PI / 4).scale(1, 1, 2).translate(cx, 4 * k, cz - 4 * k), '#8f4434']);
-  all.add(new THREE.Mesh(join(L), new THREE.MeshStandardMaterial({ vertexColors:true, roughness:.85 })));
+  const { x, z, d } = HALL;
+  all.add(new THREE.Mesh(school(), new THREE.MeshStandardMaterial({ vertexColors:true, roughness:.85 })));
   const inside = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.9).translate(x, 2.7, z + d / 2 - .4), new THREE.MeshBasicMaterial({ color:'#ffcf85' })); all.add(inside);
   return all;
 }
 function land(scene) {
-  const uniforms = { size:{ value:1 }, fade:{ value:1 } }, m = new THREE.Mesh(new THREE.CircleGeometry(700, 64).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent:true, uniforms,
+  const uniforms = { size:{ value:1 }, fade:{ value:1 }, ruis }, m = new THREE.Mesh(new THREE.CircleGeometry(700, 64).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent:true, uniforms,
     vertexShader:'varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
     fragmentShader:`varying vec3 w; uniform float size, fade; ${NOISE}
       void main(){

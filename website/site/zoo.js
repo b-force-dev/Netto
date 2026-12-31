@@ -1,11 +1,12 @@
 // De eerste video ooit ging over olifanten en hun heel lange slurven. Dus: hoe langer je video, hoe langer de slurf.
 import * as THREE from 'three';
 import { Clay, join, noise } from './clay.js';
-import { bake } from './craft.js';
-import { makeTusker } from './elephant.js';
+import { baking } from './craft.js';
+import { makeTusker, tuskerPieces } from './elephant.js';
 import { matte, halo } from './studio.js';
 import { ground } from './mini/growth.js';
 import { V, clamp, rnd, calm } from './worlds.js';
+import { slow } from './slow.js';
 
 const O = new THREE.Object3D(), C = new THREE.Color(), mix = (a, b, k) => a + (b - a) * k;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -21,7 +22,7 @@ const line = x => -4.15 + .045 * (x - 1) ** 2, POSTS = [-7.1, -5.2, -3.3, -1.4, 
 export const face = i => { const x = POSTS[i], z = line(x), a = -Math.atan(.09 * (x - 1)); return { x:x + Math.sin(a) * .15, y:1.02, z:z + Math.cos(a) * .15, a }; };
 // En een plek op de bovenste plank, midden tussen paal i en de volgende.
 export const board = i => { const x = POSTS[i], X = POSTS[i + 1], z = line(x), Z = line(X); return { x:(x + X) / 2, y:.98 + (rnd(i * 5 + .98) - .5) * .05, z:(z + Z) / 2 + .03, a:-Math.atan2(Z - z, X - x) }; };
-const fence = () => bake((g, { box, rod, disc }) => {
+const fence = slow(() => baking((g, { box, rod, disc }) => {
   POSTS.forEach((x, i) => {
     const z = line(x), a = -Math.atan(.09 * (x - 1)), h = 1.42 + .1 * rnd(i * 3), p = box(g, ['#a77a52', '#9c7049', '#b0845b'][i % 3], x, h / 2 - .05, z, .3, h, .28, .045);
     p.rotation.set((rnd(i) - .5) * .04, a, (rnd(i + 4) - .5) * .05);
@@ -32,15 +33,23 @@ const fence = () => bake((g, { box, rod, disc }) => {
       r.rotation.set(0, -Math.atan2(Z - z, X - x), (rnd(i * 7 + y) - .5) * .035);
     }
   });
-});
-const rocks = () => {
+}));
+const rocks = slow(function* () {
   const c = new Clay('#b89a80', .06);
   for (const [x, z, s, i] of [[-4.5, -2.75, .72, 1], [-3.62, -2.5, .42, 2], [-5.5, -2.3, .5, 3], [4.85, -2.6, .62, 4], [5.6, -2.15, .42, 5]]) {
     c.ball([x, s * .3, z], [s * 1.05, s * .66, s * .8], { rot:[.1 * i, i, .16 * (i % 3 - 1)], c:['#b89a80', '#a98b74', '#c2a68b'][i % 3] }).ball([x + s * .4, s * .3, z + s * .2], [s * .6, s * .45, s * .6], { rot:[0, i * 2, .2] });
   }
   c.rough((x, y, z) => (noise(x * 2.4, y * 3.4, z * 2.4) - .5) * .2 + (noise(x * 7, y * 12, z * 7) - .5) * .05);
-  return join([[c.build({ cell:.11, box:[-6.4, -.1, -3.7, 6.4, 1.05, -1.4], floor:0, shade:.8 })]]);
-};
+  return join([[yield* c.sculpt({ cell:.11, box:[-6.4, -.1, -3.7, 6.4, 1.05, -1.4], floor:0, shade:.8 })]]);
+});
+
+// Een berg hooi.
+const heap = slow(function* () {
+  const c = new Clay('#d8b25a', .1);
+  c.ball([0, .02, 0], [.52, .27, .4]).ball([.2, .05, .1], [.36, .3, .3]).rough((x, y, z) => (noise(x * 9, y * 9, z * 9) - .5) * .12);
+  return join([[yield* c.sculpt({ cell:.055, box:[-.8, -.05, -.7, .8, .55, .7], floor:0, shade:.8 })]]);
+});
+export const zooPieces = [...tuskerPieces, fence, rocks, heap];
 
 // Het kader van een zoeker met een rood opnamelampje, zoals een camera uit 2005 (4 bij 3).
 function viewfinder(scene) {
@@ -96,9 +105,8 @@ export class ZooWorld {
     this.reset();
   }
   hay() {
-    const g = new THREE.Group(), c = new Clay('#d8b25a', .1);
-    c.ball([0, .02, 0], [.52, .27, .4]).ball([.2, .05, .1], [.36, .3, .3]).rough((x, y, z) => (noise(x * 9, y * 9, z * 9) - .5) * .12);
-    g.add(new THREE.Mesh(join([[c.build({ cell:.055, box:[-.8, -.05, -.7, .8, .55, .7], floor:0, shade:.8 })]]), matte()));
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(heap(), matte()));
     const n = 620, m = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, 1, 4), new THREE.MeshStandardMaterial({ roughness:.8 }), n);
     for (let i = 0; i < n; i++) {
       const a = rnd(i) * 6.283, r = Math.sqrt(rnd(i + .3)) * (i % 7 ? 1 : 1.55), x = Math.sin(a) * r * .58 + .07, z = Math.cos(a) * r * .46 + .03;

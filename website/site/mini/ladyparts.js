@@ -5,21 +5,20 @@ import { bake } from '../craft.js';
 import { matte } from '../studio.js';
 import { rnd } from '../worlds.js';
 import { tau } from './kit.js';
+import { SPECK3, speckles3 } from './speckle.js';
 
 export const GREEN='#74bfa6', DEEP='#3c8372', PALE='#a5dcc5';
 
 /* Groen uitgeslagen koper met strepen van de regen, naden en klinknagels; waar het vaak is aangeraakt, komt het bruine koper erdoor. */
 export function copper(grain) {
   const m=matte({ roughness:.5,metalness:.18,side:THREE.DoubleSide }), base=m.onBeforeCompile;
-  m.onBeforeCompile=s=>{ base(s);
+  m.onBeforeCompile=s=>{ base(s); s.uniforms.speckles3=speckles3();
     s.vertexShader='varying vec3 vAt,vN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;vN=normal;');
     s.fragmentShader=`varying vec3 vAt,vN;
-      float hh(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
-      float nn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
-      `+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      if (vGloss<.5) { vec3 p=vAt/${grain.toFixed(3)}; float streak=nn(vec3(p.x*7.,p.y*.8,p.z*7.))*.6+nn(vec3(p.x*17.,p.y*2.,p.z*17.))*.4, fine=nn(p*22.);
-        vec3 c=diffuseColor.rgb*mix(.78,1.2,streak); c=mix(c,c*vec3(1.2,1.1,1.05)+vec3(.04,.06,.05),smoothstep(.55,.8,nn(p*2.3+4.))*.5);
-        c=mix(c,vec3(.36,.15,.06),smoothstep(.60,.80,nn(p*1.5+11.)*.72+streak*.3)*.55); c*=.93+.14*fine;
+      ${SPECK3}`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      if (vGloss<.5) { vec3 p=vAt/${grain.toFixed(3)}; float streak=speck3(vec3(p.x*7.,p.y*.8,p.z*7.))*.6+speck3(vec3(p.x*17.,p.y*2.,p.z*17.))*.4, fine=speck3(p*22.);
+        vec3 c=diffuseColor.rgb*mix(.78,1.2,streak); c=mix(c,c*vec3(1.2,1.1,1.05)+vec3(.04,.06,.05),smoothstep(.55,.8,speck3(p*2.3+4.))*.5);
+        c=mix(c,vec3(.36,.15,.06),smoothstep(.60,.80,speck3(p*1.5+11.)*.72+streak*.3)*.55); c*=.93+.14*fine;
         float row=p.y+.10*sin(p.x*2.+1.), w=fwidth(row)*1.1+.012, k=floor(row), line=smoothstep(.5-w,.5,abs(fract(row)-.5)); c*=1.-.36*line;
         float riv=smoothstep(.05,.02,length(vec2(fract(row)-.09,(fract(atan(vN.x,vN.z)*14.)-.5)*.2)))*smoothstep(.12,.04,fwidth(row)); c=mix(c,c*1.4+.03,riv*.6);
         diffuseColor.rgb=c; }`); };

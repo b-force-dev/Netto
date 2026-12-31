@@ -57,6 +57,8 @@ const sets = {
   40: { palettes:['marine','lagoon','indigo'], load:() => import('./mini/splashes.js') },
   41: { palettes:['sunset','altitude','summit'], load:() => import('./mini/wings.js') },
   42: { palettes:['summit','indigo','sunset'], load:() => import('./mini/storm.js') },
+  43: { palettes:['marine','teal','sunset'], load:() => import('./mini/depths.js') },
+  44: { palettes:['nebula','lagoon','sunset'], load:() => import('./mini/heaps.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
@@ -70,13 +72,13 @@ export const library = bank.map(entry => {
 // Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
 export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
   19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0,
-  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2 };
+  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2, 43:0, 44:1 };
 
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
 // Deze bestanden gebruikt elk 3D-beeld. Vooraf genoemd komen ze tegelijk binnen, anders ontdekt de browser ze pas na elkaar.
 export const shared = ['vendor/three.module.min.js', 'vendor/three.core.min.js', 'worlds.js', 'models.js', 'animals.js', 'craft.js', 'scenery.js',
-  'studio.js', 'globe.js', 'framing.js', 'reveal.js', 'clay.js', 'land.js', 'mini/kit.js'];
+  'studio.js', 'globe.js', 'framing.js', 'reveal.js', 'clay.js', 'slow.js', 'land.js', 'mini/kit.js'];
 // Haalt de 3D-code en modellen op. Het resultaat zet de beelden van deze puzzel op een canvas.
 export async function loadScenes(puzzle) {
   for (const file of shared) document.head.append(Object.assign(document.createElement('link'), { rel:'modulepreload', href:asset(file) }));

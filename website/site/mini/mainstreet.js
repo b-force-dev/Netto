@@ -107,8 +107,8 @@ const town=()=>bake((g,{ box,plate,rod,disc,lathe,mesh })=>{
   // Twee graansilo's bij de akkers.
   for (const [x,z] of [[-150,-95],[-138,-99]]) { lathe(g,'#cfc4b0',[[4.6,0],[4.6,24],[3,26.5],[0,27.3]],24).position.set(x,0,z); } box(g,'#a2452f',-165,5,-88,16,10,24); const barn=plate(g,'#5d5450',[[-8.8,0],[8.8,0],[5.4,5],[0,7.4],[-5.4,5]],25,0); barn.position.set(-165,10,-88);
 });
-function treeGeo() {
-  const L=[], ball=(x,y,z,r,c)=>{ const g=new THREE.IcosahedronGeometry(r,2), P=g.attributes.position, d=V(); for (let i=0;i<P.count;i++) { d.fromBufferAttribute(P,i); const k=1+.16*Math.sin(d.x*5/r+x*9)*Math.sin(d.y*6/r+y*7)*Math.sin(d.z*5/r+z*5)+.05*Math.sin(d.x*14/r)*Math.sin(d.z*13/r+d.y*9/r); P.setXYZ(i,d.x*k+x,d.y*k*.86+y,d.z*k+z); } g.computeVertexNormals(); const N=g.attributes.normal; for (let i=0;i<P.count;i++) { d.fromBufferAttribute(P,i).sub(V(x,y,z)).normalize(); N.setXYZ(i,...V(N.getX(i),N.getY(i),N.getZ(i)).lerp(d,.75).normalize().toArray()); } L.push([g,c,{ gloss:LEAF }]); };
+function treeGeo(fine=2) {
+  const L=[], ball=(x,y,z,r,c)=>{ const g=new THREE.IcosahedronGeometry(r,fine), P=g.attributes.position, d=V(); for (let i=0;i<P.count;i++) { d.fromBufferAttribute(P,i); const k=1+.16*Math.sin(d.x*5/r+x*9)*Math.sin(d.y*6/r+y*7)*Math.sin(d.z*5/r+z*5)+.05*Math.sin(d.x*14/r)*Math.sin(d.z*13/r+d.y*9/r); P.setXYZ(i,d.x*k+x,d.y*k*.86+y,d.z*k+z); } g.computeVertexNormals(); const N=g.attributes.normal; for (let i=0;i<P.count;i++) { d.fromBufferAttribute(P,i).sub(V(x,y,z)).normalize(); N.setXYZ(i,...V(N.getX(i),N.getY(i),N.getZ(i)).lerp(d,.75).normalize().toArray()); } L.push([g,c,{ gloss:LEAF }]); };
   for (const [x,y,z,r,c] of [[0,5.6,0,2.2,'#7f8f3d'],[1.5,4.6,.6,1.6,'#8d9440'],[-1.5,4.7,-.3,1.7,'#74863a'],[.2,4.4,-1.5,1.5,'#6d8038'],[-.2,4.3,1.5,1.5,'#93963f'],[.4,7,.1,1.3,'#98a048']]) ball(x,y,z,r,c);
   L.push([new THREE.CylinderGeometry(.2,.34,4,9).translate(0,2,0),'#6b5140',{ gloss:STONE }]); return join(L);
 }
@@ -133,27 +133,37 @@ const drawn=cm=>{ const h=cm/100; return h<=200?h:200*6**(1-Math.exp(-.62*Math.l
 const SHOTS=[[.01,.17],[.05,.42],[.2,1.32],[.6,2.55],[1,3.15],[1.72,4.3],[2.6,5.2],[4,6.5],[8,10.4],[30,35.5],[100,116],[200,226],[400,320],[1200,600]].map(p=>p.map(Math.log));
 function shot(h) { const x=clamp(Math.log(h),SHOTS[0][0],SHOTS.at(-1)[0]), n=SHOTS.length; let i=0; while (i<n-2&&x>SHOTS[i+1][0]) i++; const [a,b]=[SHOTS[i],SHOTS[i+1]], s=j=>j<1||j>n-2?0:(SHOTS[j+1][1]-SHOTS[j-1][1])/(SHOTS[j+1][0]-SHOTS[j-1][0]), w=b[0]-a[0], t=(x-a[0])/w, u=t*t, v=u*t; return Math.exp((2*v-3*u+1)*a[1]+(v-2*u+t)*(i?s(i):.55)*w+(3*u-2*v)*b[1]+(v-u)*(i<n-2?s(i+1):.35)*w); }
 
-let made;
+/* De vormen kosten samen een seconde of meer. De videokaart begint alvast met de shaders, op lege vormen;
+   intussen wordt de straat stuk voor stuk gebouwd. */
+const MAKE={ row,names:()=>names(made.row.flags),man:gentleman,dog:mutt,car:sedan,town,tree:treeGeo,bush:()=>treeGeo(1),puff }, made={};
+const blank=()=>{ const g=new THREE.BufferGeometry(); for (const [n,l] of [['position',3],['normal',3],['color',3],['aGloss',1],['uv',2]]) g.setAttribute(n,new THREE.BufferAttribute(new Float32Array(3*l),l)); return g.setIndex([0,1,2]); };
+const pause=()=>new Promise(r=>setTimeout(r));
 export function giant(root,kit) {
-  const { group,mesh }=kit, scene=root.parent, sky=evening();
-  if (!made) { const s=row(); made={ row:s.geo,names:names(s.flags),man:gentleman(),dog:mutt(),car:sedan(),town:town(),tree:treeGeo(),puff:puff() }; }
-  const S=made, still=m=>{ m.frustumCulled=false; return m; }; mood(root,{ sky:1.75,key:4.1,rim:.9,skyColor:'#bcd0f2',groundColor:'#c08f68',keyColor:'#ffd6a0',rimColor:'#ffc48c',from:SUN.toArray() }); scene.children.find(o=>o.isLight&&o.position.x===6)?.position.set(-9,3.5,-1.5);
+  const { group,mesh }=kit, scene=root.parent, sky=evening(), late=[], empty=blank();
+  // Zet een vorm neer zodra hij klaar is.
+  const fill=(name,use)=>{ if (made[name]) use(made[name]); else late.push(()=>use(made[name]??=MAKE[name]())); };
+  const still=m=>{ m.frustumCulled=false; return m; }; mood(root,{ sky:1.75,key:4.1,rim:.9,skyColor:'#bcd0f2',groundColor:'#c08f68',keyColor:'#ffd6a0',rimColor:'#ffc48c',from:SUN.toArray() }); scene.children.find(o=>o.isLight&&o.position.x===6)?.position.set(-9,3.5,-1.5);
   // Alles is een herhaalde vorm, ook als er maar één van is: dan volstaat één programma op de videokaart.
-  const O=new THREE.Object3D(), tint=new THREE.Color(), many=(parent,geo,n=1)=>{ const m=still(new THREE.InstancedMesh(geo,sky.solid,n)); O.position.set(0,0,0); O.rotation.set(0,0,0); O.scale.setScalar(1); O.updateMatrix(); for (let i=0;i<n;i++) { m.setMatrixAt(i,O.matrix); m.setColorAt(i,tint.set('#ffffff')); } parent.add(m); return m; };
+  const O=new THREE.Object3D(), tint=new THREE.Color(), many=(parent,name,pick=q=>q,n=1)=>{ const m=still(new THREE.InstancedMesh(empty,sky.solid,n)); fill(name,q=>{ m.geometry=pick(q); }); O.position.set(0,0,0); O.rotation.set(0,0,0); O.scale.setScalar(1); O.updateMatrix(); for (let i=0;i<n;i++) { m.setMatrixAt(i,O.matrix); m.setColorAt(i,tint.set('#ffffff')); } parent.add(m); return m; };
   root.add(sky.dome); const ground=still(mesh(root,plain(),sky.earth));
-  many(root,S.row); many(root,S.town); const signs=still(mesh(root,S.names.g,sky.letters(S.names.map))); signs.renderOrder=2;
-  const trees=many(root,S.tree,TREES.length), o=O; TREES.forEach(([x,z,s,i],j)=>{ o.position.set(x,-.05,z); o.rotation.y=i*2.1; o.scale.set(s,s*(.9+.25*rnd(i+8)),s); o.updateMatrix(); trees.setMatrixAt(j,o.matrix); trees.setColorAt(j,tint.set(['#ffffff','#f3d79a','#d8e0b4','#ffc987'][i%4])); });
-  const cars=many(root,S.car,4); [[-8.6,1.32,Math.PI/2,'#ffffff'],[-18.4,1.3,Math.PI/2,'#ffd9a8'],[12.5,1.3,Math.PI/2,'#e8b0a0'],[-37,9.7,-Math.PI/2,'#cfd6de']].forEach(([x,z,a,c],i)=>{ o.position.set(x,0,z); o.rotation.set(0,a,0); o.scale.setScalar(1); o.updateMatrix(); cars.setMatrixAt(i,o.matrix); cars.setColorAt(i,tint.set(c)); });
+  many(root,'row',q=>q.geo); many(root,'town'); const signs=still(mesh(root,empty,sky.letters(new THREE.Texture()))); fill('names',q=>{ signs.geometry=q.g; signs.material.map=q.map; }); signs.renderOrder=2;
+  const trees=many(root,'tree',undefined,TREES.length), bushes=many(root,'bush',undefined,TREES.length), o=O; TREES.forEach(([x,z,s,i],j)=>{ o.position.set(x,-.05,z); o.rotation.y=i*2.1; o.scale.set(s,s*(.9+.25*rnd(i+8)),s); o.updateMatrix(); trees.setMatrixAt(j,o.matrix); trees.setColorAt(j,tint.set(['#ffffff','#f3d79a','#d8e0b4','#ffc987'][i%4])); });
+  const cars=many(root,'car',undefined,4); [[-8.6,1.32,Math.PI/2,'#ffffff'],[-18.4,1.3,Math.PI/2,'#ffd9a8'],[12.5,1.3,Math.PI/2,'#e8b0a0'],[-37,9.7,-Math.PI/2,'#cfd6de']].forEach(([x,z,a,c],i)=>{ o.position.set(x,0,z); o.rotation.set(0,a,0); o.scale.setScalar(1); o.updateMatrix(); cars.setMatrixAt(i,o.matrix); cars.setColorAt(i,tint.set(c)); });
+  // Alleen wat in beeld staat of er een schaduw in werpt, wordt getekend. Een boom die klein in beeld staat, krijgt minder vlakken.
+  const flock=(m,ball)=>({ m,at:m.instanceMatrix.array.slice(),rgb:m.instanceColor.array.slice(),balls:ball }), woods=flock(trees,TREES.map(([x,z,s])=>[x,4*s,z,5*s+16,s])), lot=flock(cars,[[-8.6,1.32],[-18.4,1.3],[12.5,1.3],[-37,9.7]].map(([x,z])=>[x,1,z,7,1]));
+  const eyes=new THREE.Frustum(), lens=new THREE.Matrix4(), orb=new THREE.Sphere();
+  const cull=({ at,rgb,balls },[near,far],small)=>{ let a=0, b=0; balls.forEach(([x,y,z,R,s],i)=>{ orb.center.set(x,y,z); orb.radius=R; if (!eyes.intersectsSphere(orb)) return; const low=far&&small(x,y,z,s), to=low?far:near, k=low?b++:a++; for (let q=0;q<16;q++) to.instanceMatrix.array[k*16+q]=at[i*16+q]; for (let q=0;q<3;q++) to.instanceColor.array[k*3+q]=rgb[i*3+q]; });
+    for (const [m,n] of [[near,a],[far,b]]) if (m) { m.count=n; m.visible=n>0; m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true; } };
   const ink='#2a1a1c', soft=(p,x,y,z,w,d,q)=>{ const m=blot(p,w,d,ink,q,y); m.position.x=x; m.position.z=z; m.renderOrder=3; return m; }, decals=[]; for (const [x,z] of [[-8.6,1.32],[-18.4,1.3],[12.5,1.3]]) decals.push(soft(root,x,.012,z,2.5,1.15,.75)); decals.push(soft(root,-.3,CURB+.006,-.5,.36,.36,.6));
-  const dog=group(root,.66,CURB,-.44), head=group(dog,0,.425,.062); many(dog,S.dog.body); many(head,S.dog.head); const tail=many(dog,S.dog.tail); tail.position.set(0,.075,-.205); dog.rotation.y=-.52; decals.push(soft(dog,0,.004,-.02,.2,.24,.7));
-  const man=group(root); many(man,S.man); decals.push(soft(man,-.1,.004,0,.17,.24,.75),soft(man,.2,.004,.12,.17,.24,.7));
-  const mist=group(root), P=[]; for (let i=0;i<34;i++) { const front=i%2===0, m=new THREE.Sprite(new THREE.SpriteMaterial({ map:S.puff,transparent:true,depthWrite:false,rotation:(rnd(i)-.5)*.4 })); m.renderOrder=front?9:4; mist.add(m); P.push({ m,front,x:(rnd(i*3)-.5)*2.5,y:rnd(i*5+1),s:.55+.5*rnd(i+2),pace:.3+.7*rnd(i+6) }); }
+  const dog=group(root,.66,CURB,-.44), head=group(dog,0,.425,.062); many(dog,'dog',q=>q.body); many(head,'dog',q=>q.head); const tail=many(dog,'dog',q=>q.tail); tail.position.set(0,.075,-.205); dog.rotation.y=-.52; decals.push(soft(dog,0,.004,-.02,.2,.24,.7));
+  const man=group(root); many(man,'man'); decals.push(soft(man,-.1,.004,0,.17,.24,.75),soft(man,.2,.004,.12,.17,.24,.7));
+  const haze=new THREE.Texture(), mist=group(root), P=[]; fill('puff',q=>{ for (const { m } of P) m.material.map=q; }); for (let i=0;i<34;i++) { const front=i%2===0, m=new THREE.Sprite(new THREE.SpriteMaterial({ map:haze,transparent:true,depthWrite:false,rotation:(rnd(i)-.5)*.4 })); m.renderOrder=front?9:4; mist.add(m); P.push({ m,front,x:(rnd(i*3)-.5)*2.5,y:rnd(i*5+1),s:.55+.5*rnd(i+2),pace:.3+.7*rnd(i+6) }); }
   scene.background=null; sky.u.uPole.value.set(pole.x,pole.z);
 
   const size=follow(6), look=V(), side=V(), way=V(), foot=V(), eye=V(); let first=true, h=IDLE/100, F=4.3, some=0;
   const mood1=(a,b)=>smooth(Math.log(a),Math.log(b),Math.log(h));
   /* De camera staat op ware afstand: het vrije stuk beeld toont F meter hoogte bij de man. Daarna krijgt het toneel zijn eigen camera terug. */
-  let busy=false, kept;
+  let busy=false, kept, last='';
   scene.onBeforeRender=(r,s,cam)=>{
     if (busy||!cam.isPerspectiveCamera) return; kept={ near:cam.near,far:cam.far,p:cam.position.clone(),q:cam.quaternion.clone() };
     const v=cam.view?.enabled&&cam.view, tan=Math.tan(cam.fov*Math.PI/360); let high=1, aspect=cam.aspect;
@@ -162,11 +172,14 @@ export function giant(root,kit) {
     side.set(Math.cos(yaw),0,-Math.sin(yaw)); look.copy(foot).addScaledVector(side,-f*(.035+.03*smooth(.7,1.2,aspect))); look.y=f*(.405-.02*giantly-.032*smooth(1.25,.95,aspect))-(wide-1)*f*.02; way.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
     cam.position.copy(look).addScaledVector(way,d); cam.position.y=Math.max(cam.position.y,.02*f); cam.lookAt(look); cam.near=d*.03; cam.far=14000; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
     sky.u.uHaze.value.set(d*1.15,165+12*f,.92);
+    const key=[...cam.position,...cam.quaternion,f].map(v=>v.toPrecision(5)).join();
+    if (key!==last) { last=key; eyes.setFromProjectionMatrix(lens.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)); cull(woods,[trees,bushes],(x,y,z,s)=>s*8/Math.hypot(x-cam.position.x,y-cam.position.y,z-cam.position.z)*d/f<.09); cull(lot,[cars]); }
     busy=true; eye.copy(foot).addScaledVector(side,-f*.1); eye.y=f*.35; sky.shadow(r,scene,eye,f*(h>40?1.25:1.75)+1.5*Math.min(1,f),[sky.dome,ground,mist,signs,...decals]); busy=false;
   };
   scene.onAfterRender=(r,s,cam)=>{ if (busy||!kept||!cam.isPerspectiveCamera) return; cam.near=kept.near; cam.far=kept.far; cam.position.copy(kept.p); cam.quaternion.copy(kept.q); cam.updateProjectionMatrix(); kept=null; };
   return {
     height:7,width:7,dir:[0,0,1],look:[0,0,0],halo:'#000000',
+    async warm(r,cam) { if (!late.length) return; const ready=r.compileAsync(scene,cam); for (const make of late.splice(0)) { await pause(); make(); } empty.dispose(); await ready; },
     set(n) { some=n; size.set(drawn(n||IDLE)*100); },
     update(t,dt) {
       if (first) { first=false; const glow=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; scene.background=null; }

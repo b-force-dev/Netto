@@ -13,7 +13,7 @@ export function sedan() {
   const arch=(z,r,a,b,w0,w1)=>{ let last=null; for (let i=0;i<=9;i++) { const k=i/9, t=a+(b-a)*k, p=[.735,.36+Math.sin(t)*r,z+Math.cos(t)*r]; if (last) c.limb(last,p,w0+(w1-w0)*(i-1)/9,w0+(w1-w0)*k,{ both:true,k:.055,c:PAINT }); last=p; } };
   arch(1.28,.46,-.1,2.7,.085,.12); arch(-1.32,.47,.35,3.35,.12,.085); c.limb([.76,.55,.83],[.79,.35,.42],.115,.055,{ both:true,k:.05 }).slab([.8,.31,-.22],[.27,.05,1.5],.02,{ both:true,c:BLACK,k:.015,edge:.004 });
   for (const z of [1.28,-1.32]) c.add((x,y,Z)=>Math.max(Math.hypot(y-.36,Z-z)-.385,Math.abs(Math.abs(x)-.78)-.19),[0,.36,z,1.05],{ cut:true,k:.02 });
-  const L=[[c.build({ cell:.041,box:[-1.0,.2,-2.2,1.0,1.8,1.95],shade:.55 }),null,{ gloss:LACK }]];
+  const L=[[c.build({ cell:.049,box:[-1.0,.2,-2.2,1.0,1.8,1.95],shade:.55 }),null,{ gloss:LACK }]];
   L.push([bake((g,{ box,disc,ball,rod,ring,plate,lathe,mesh })=>{
     const s=(m,k=.8)=>shine(m,k), glass='#1e2a33';
     // Ruiten, iets op de koets.

@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { join } from './clay.js';
 import { Water } from './daybreak.js';
 import { clamp, rnd } from './worlds.js';
+import { ruis, RUIS } from './ruis.js';
+import { slow } from './slow.js';
 
 const W = 9, HIGH = 11, RISE = 3.6, NEAR = 17, END = -25, BAY = 5.2, FIRST = -22.6; // halve breedte, wandhoogte, kap, voor- en achterwand
 const HALF = 1.45, SILL = 3, SPRING = 8.8, BAYS = 7;
@@ -28,17 +30,15 @@ export function sunAt(p) {
   const d = Math.min(y < SPRING ? HALF - Math.abs(c) : HALF - Math.hypot(c, y - SPRING), y - SILL), k = clamp((d + e) / (2 * e));
   return k * k * (3 - 2 * k) * POWER[i];
 }
-const NOISE = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-  float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }`;
 const WARM = 'vec3(3.1, 2.02, 1.02)';
 
 // Verf, hout en ijzer. Kleur per punt, zon per beeldpunt.
 function sunny(options, { color = '', after = '', head = '', uniforms = {}, key = '' } = {}) {
   const m = new THREE.MeshStandardMaterial({ roughness:.85, ...options });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, uniforms);
+    Object.assign(s.uniforms, uniforms, { ruis });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aGloss; varying float vKind; varying vec3 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvKind = aGloss; vAt = (modelMatrix * vec4(position, 1.)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vAt; varying float vKind; ${NOISE} ${LIGHT} ${head}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vAt; varying float vKind; ${RUIS} ${LIGHT} ${head}`)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + color)
       .replace('#include <opaque_fragment>', `{ vec3 N0 = inverseTransformDirection(normalize(normal), viewMatrix); float day = beam(vAt + N0 * .02, 1.);
           outgoingLight += diffuseColor.rgb * ${WARM} * day * max(dot(N0, SUN), 0.);
@@ -68,7 +68,7 @@ function walls() {
   L.push([new THREE.ExtrudeGeometry(e, { depth:.6, bevelEnabled:false, curveSegments:30 }).translate(0, 0, END - .6), '#d9d2c0']);
   return join(L);
 }
-function wood() {
+function* wood() {
   const L = [], RIB = '#8a5a35', DARK = '#6b442b';
   // Gebogen houten spanten, op pilasters tussen de ramen.
   const rib = new THREE.Shape(), n = 40, at = k => { const a = Math.PI * k / n; return [Math.cos(a), Math.sin(a)]; };
@@ -80,6 +80,7 @@ function wood() {
     for (const s of [-1, 1]) L.push(box(RIB, s * (W - .24), 5.4, z, .48, 11.2, .42), box(DARK, s * (W - .28), .5, z, .62, 1, .56), box(DARK, s * (W - .3), 10.2, z, .64, .22, .56));
     L.push([new THREE.CylinderGeometry(.045, .045, W * 2 - 1, 8).rotateZ(Math.PI / 2).translate(0, 10.35, z), '#2f3a4d'], [new THREE.CylinderGeometry(.04, .04, 3.6, 8).translate(0, 12.1, z), '#2f3a4d']);
   }
+  yield;
   // Gordingen langs de kap.
   for (let k = 1; k < 10; k++) { const x = W * Math.cos(k / 10 * Math.PI); L.push([new THREE.BoxGeometry(.2, .26, NEAR - END).rotateZ(Math.atan2(-RISE * x / W, Math.sqrt(Math.max(.05, 1 - (x / W) ** 2)) * W)).translate(x * .985, vault(x) - .16, (NEAR + END) / 2), DARK]); }
   // Raamhout: buiten de wand, zodat het licht erlangs strijkt.
@@ -91,6 +92,7 @@ function wood() {
   };
   for (let i = 0; i < BAYS; i++) for (const s of [-1, 1]) L.push(...bars(HALF, SILL, SPRING, 4, .97, g => g.rotateY(-s * Math.PI / 2).translate(s * (W + .28), 0, middle(i))));
   L.push(...bars(BIG.hw, BIG.sill, BIG.spring, 8, .97, g => g.translate(0, 0, END - .3)));
+  yield;
   // Plint en lijst boven de lambrisering.
   for (const s of [-1, 1]) L.push(box('#4d3524', s * (W - .05), .14, (NEAR + END) / 2, .12, .28, NEAR - END), box('#b98d5b', s * (W - .05), 2.55, (NEAR + END) / 2, .12, .1, NEAR - END));
   L.push(box('#4d3524', 0, .14, END + .05, W * 2, .28, .12), box('#b98d5b', 0, 2.55, END + .05, W * 2, .1, .12));
@@ -101,6 +103,7 @@ function wood() {
   L.push([new THREE.CapsuleGeometry(.42, 1.5, 8, 22).rotateX(Math.PI / 2).scale(.82, .8, 1).translate(-5.2, 1.5, -21.2), '#8f4a2a']);
   for (const a of [-1, 1]) for (const b of [-1, 1]) L.push([new THREE.CylinderGeometry(.06, .05, 1.35, 8).rotateX(-b * .16).rotateZ(a * .16).translate(-5.2 + a * .32, .66, -21.2 + b * .66), '#caa06a']);
   L.push(box('#3f6f8a', -5.2, .1, -18.6, 1.9, .2, 2.6));
+  yield;
   return join(L);
 }
 const ceiling = () => { const n = 48, g = new THREE.PlaneGeometry(1, 1, n, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = (W + .02) * Math.cos((.5 - P.getX(i)) * Math.PI), z = P.getY(i) > 0 ? NEAR : END; P.setXYZ(i, x, vault(x), z); } g.computeVertexNormals(); return g; };
@@ -108,8 +111,8 @@ const ceiling = () => { const n = 48, g = new THREE.PlaneGeometry(1, 1, n, 1), P
 /* ---------- glas ---------- */
 const PANE = `float pane(vec2 c, vec2 s){ return h2(floor(c / s) + 3.); }`;
 function glass(kind) {
-  return new THREE.ShaderMaterial({ side:THREE.DoubleSide, vertexShader:'varying vec3 w; void main(){ w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader:`varying vec3 w; ${NOISE} ${PANE} void main(){ vec3 c;
+  return new THREE.ShaderMaterial({ side:THREE.DoubleSide, uniforms:{ ruis }, vertexShader:'varying vec3 w; void main(){ w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader:`varying vec3 w; ${RUIS} ${PANE} void main(){ vec3 c;
       ${kind === 'end' ? `float x = w.x + ${BIG.hw.toFixed(2)}, y = w.y - ${BIG.sill.toFixed(2)}, k = pane(vec2(x, y), vec2(${(BIG.hw / 4).toFixed(4)}, .97)); vec2 p = vec2(x, y) * .32;
         float cloud = smoothstep(.42, .8, n2(p * vec2(.8, 2.2) + k * .12 + 4.) * .65 + n2(p * vec2(2.2, 5.)) * .35);
         c = mix(vec3(.52, .28, .2), vec3(.04, .11, .36), smoothstep(-2.6, 4.4, y + x * -.3)); c = mix(c, vec3(.72, .42, .36), cloud * .42); c *= .88 + .2 * k; c += vec3(.3, .16, .06) * smoothstep(6., 0., length(vec2(x - 8.4, y - 3.)));`
@@ -120,6 +123,15 @@ function glass(kind) {
     }` });
 }
 
+// Muur, hout en kap delen één verf (soort in aGloss), dat scheelt laadtijd.
+export const shell = slow(function* () {
+  const kind = (g, k) => { g.attributes.aGloss.array.fill(k); return [g, null]; }, wall = kind(walls(), 0);
+  yield;
+  const beams = kind(yield* wood(), 1);
+  yield;
+  return join([wall, beams, kind(join([[ceiling(), '#7a5233']]), 2)]);
+});
+
 export class Hall {
   constructor(scene) {
     this.time = { value:0 };
@@ -127,9 +139,7 @@ export class Hall {
     scene.add(new THREE.HemisphereLight('#8fb4ff', '#c98a58', 1.05));
     const back = new THREE.DirectionalLight('#bcd3ff', .7); back.position.set(-3, 5, 4); scene.add(back); // zacht licht van de hemel door de linkerramen
     const add = (g, m) => { const o = new THREE.Mesh(g, m); scene.add(o); return o; };
-    // Muur, hout en kap delen één verf (soort in aGloss), dat scheelt laadtijd.
-    const kind = (g, k) => { g.attributes.aGloss.array.fill(k); return [g, null]; };
-    add(join([kind(walls(), 0), kind(wood(), 1), kind(join([[ceiling(), '#7a5233']]), 2)]), sunny({ vertexColors:true, side:THREE.DoubleSide }, { key:'verf', color:`
+    add(shell(), sunny({ vertexColors:true, side:THREE.DoubleSide }, { key:'verf', color:`
       if (vKind < .5) {
         vec2 wall = abs(vAt.x) > 8.9 ? vec2(vAt.z, vAt.y) : vec2(vAt.x, vAt.y);
         // Oude schoolverf: onder petrol, boven gebroken wit, met wat vuil onder de rand.
@@ -141,7 +151,7 @@ export class Hall {
     add(pane(8, 9).translate(0, 7.6, END - .55), glass('end'));
     const row = NEAR - END; add(pane(row, 8).rotateY(-Math.PI / 2).translate(W + .5, 6.6, (NEAR + END) / 2), glass('sun')); add(pane(row, 8).rotateY(Math.PI / 2).translate(-W - .5, 6.6, (NEAR + END) / 2), glass('sky'));
     this.floor(scene); this.shafts(scene); this.dust(scene);
-    this.water.hide = [this.beams, this.motes];
+    this.water.hide.push(this.motes);
   }
   floor(scene) {
     const water = this.water = new Water(scene), old = water.mesh; old.material.dispose(); old.geometry.dispose();
@@ -153,7 +163,7 @@ export class Hall {
         float line(float d, float w){ float e = fwidth(d) + .004; return 1. - smoothstep(w - e, w + e, abs(d)); }`,
       color:`
         float bx = vAt.x / .3, id = floor(bx), gx = fract(bx), run = vAt.z / 4.2 + h2(vec2(id, 7.)) * 5., pid = floor(run); vec2 who = vec2(id, pid); float tone = h2(who + 1.);
-        float grain = n2(vec2(vAt.x * 34., vAt.z * 1.5) + tone * 40.) * .6 + n2(vec2(vAt.x * 90., vAt.z * 4.) + tone * 9.) * .4, fine = clamp(1.3 - length(fwidth(vAt.xz)) * 26., 0., 1.);
+        float grain = n2s(vec2(vAt.x * 34., vAt.z * 1.5) + tone * 40.) * .6 + n2s(vec2(vAt.x * 90., vAt.z * 4.) + tone * 9.) * .4, fine = clamp(1.3 - length(fwidth(vAt.xz)) * 26., 0., 1.);
         diffuseColor.rgb = mix(vec3(.36, .165, .062), vec3(.62, .34, .14), tone * .8 + .1) * (1. + (grain - .5) * .55 * fine);
         float ex = fwidth(bx), ez = fwidth(run) * 1.2; float gap = max(1. - smoothstep(.02, .02 + ex, min(gx, 1. - gx)), 1. - smoothstep(.0015, .0015 + ez, min(fract(run), 1. - fract(run)))); diffuseColor.rgb *= 1. - .48 * gap * clamp(1.4 - ex * 2.4, .12, 1.);
         // Versleten sportlijnen.
@@ -169,24 +179,62 @@ export class Hall {
           outgoingLight = outgoingLight * (1. - .35 * f) + m / sum * (.09 + .62 * f) * (.8 + .4 * tone) * (1. - .7 * gap);` });
   }
   // Zonnebundels: per raam een stapel dunne lagen, zodat het vliegtuigje er echt in en uit vliegt.
+  // Het licht wordt per hoek van een fijn raster berekend; per beeldpunt blijft er bijna niets te rekenen over.
   shafts(scene) {
-    const n = 7, long = 19, pos = [], uv = [], dim = [], idx = [];
+    const n = 7, long = 19, A = 30, B = 26, pos = [], uv = [], dim = [], idx = [];
     for (let i = 0; i < 4; i++) for (let k = 0; k < n; k++) {
       const s = (k + .5) / n * 2 - 1, z = middle(i) + s * HALF, top = SPRING + Math.sqrt(1 - s * s) * HALF, b = pos.length / 3;
-      for (const far of [0, 1]) for (const y of [SILL, top]) { pos.push(W - SUN.x * far * long, y - SUN.y * far * long, z - SUN.z * far * long); uv.push(far, y === SILL ? 0 : 1); dim.push(POWER[i]); }
-      idx.push(b, b + 1, b + 2, b + 2, b + 1, b + 3);
+      for (let p = 0; p <= A; p++) for (let q = 0; q <= B; q++) {
+        const far = p / A, v = q / B, y = SILL + (top - SILL) * v;
+        pos.push(W - SUN.x * far * long, y - SUN.y * far * long, z - SUN.z * far * long); uv.push(far, v); dim.push(POWER[i]);
+        if (p < A && q < B) { const a = b + p * (B + 1) + q, c = a + B + 1; idx.push(a, a + 1, c, c, a + 1, c + 1); }
+      }
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('dim', new THREE.Float32BufferAttribute(dim, 1)); g.setIndex(idx);
-    this.beams = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, uniforms:{ time:this.time },
-      vertexShader:'attribute float dim; varying vec2 v; varying vec3 w; varying float d, k; void main(){ v = uv; k = dim; w = position; vec4 p = modelViewMatrix * vec4(position, 1.); d = -p.z; gl_Position = projectionMatrix * p; }',
-      fragmentShader:`uniform float time; varying vec2 v; varying vec3 w; varying float d, k; ${NOISE}
-        void main(){ float smoke = .62 + .55 * n2(vec2(w.x * .5 + time * .05, w.y * .9 - time * .03 + w.z)) , rays = .8 + .4 * n2(vec2(v.y * 9. + w.z * 3., v.x * 1.5));
-          float a = smoothstep(0., .16, v.y) * smoothstep(1., .84, v.y) * exp(-v.x * 1.7) * smoothstep(1., .7, v.x) * smoke * rays * smoothstep(1.5, 6., d);
-          gl_FragColor = vec4(vec3(1., .74, .42) * a * k * .0048, 1.);
-          #include <colorspace_fragment>
-        }` }));
-    this.beams.frustumCulled = false; this.beams.renderOrder = 3; scene.add(this.beams);
+    this.beams = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, uniforms:{ time:this.time, ruis },
+      vertexShader:`attribute float dim; uniform float time; varying vec3 ray; ${RUIS}
+        void main(){ vec2 v = uv; vec3 w = position; vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p;
+          float smoke = .62 + .55 * n2s(vec2(w.x * .5 + time * .05, w.y * .9 - time * .03 + w.z)), rays = .8 + .4 * n2s(vec2(v.y * 9. + w.z * 3., v.x * 1.5));
+          float a = smoothstep(0., .16, v.y) * smoothstep(1., .84, v.y) * exp(-v.x * 1.7) * smoothstep(1., .7, v.x) * smoke * rays * smoothstep(1.5, 6., -p.z);
+          vec3 c = vec3(1., .74, .42) * a * dim * .0048; ray = mix(c * 12.92, 1.055 * pow(c, vec3(.41666)) - .055, step(.0031308, c)); }`,
+      fragmentShader:'varying vec3 ray; void main(){ gl_FragColor = vec4(ray, 1.); }' }));
+    this.beams.frustumCulled = false;
+    this.veil(scene);
   }
+  // Achtentwintig doorzichtige lagen over elkaar zijn zwaar voor de videokaart. Het licht is zacht, dus dat kan op halve maat en daarna in één keer erop.
+  veil(scene) {
+    const dim = this.soft = new THREE.Scene(), far = this.dim = new THREE.WebGLRenderTarget(4, 4), near = new THREE.WebGLRenderTarget(4, 4), full = new THREE.Vector2(), size = new THREE.Vector2(), big = new THREE.Vector3(1.05, 1.05, 1.05);
+    const block = new THREE.MeshBasicMaterial({ colorWrite:false, side:THREE.DoubleSide }), cover = geometry => { const m = new THREE.Mesh(geometry, block); m.frustumCulled = false; dim.add(m); return m; };
+    dim.background = new THREE.Color(0);
+    // Wat het licht afdekt: zaal en vloer, zonder kleur.
+    cover(shell()); cover(this.water.mesh.geometry); dim.add(this.beams);
+    const glow = (geometry, target, order, place, more) => {
+      const m = new THREE.Mesh(geometry, new THREE.ShaderMaterial({ depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{ map:{ value:target.texture }, full:{ value:full } }, ...more,
+        vertexShader:`void main(){ gl_Position = ${place}; }`, fragmentShader:'uniform sampler2D map; uniform vec2 full; void main(){ gl_FragColor = vec4(texture2D(map, gl_FragCoord.xy / full).rgb, 1.); }' }));
+      m.frustumCulled = false; m.renderOrder = order; scene.add(m); this.water.hide.push(m); return m;
+    };
+    glow(new THREE.PlaneGeometry(2, 2), far, 1, 'vec4(position.xy, 0., 1.)', { depthTest:false });
+    let paper, mask;
+    // Het vliegtuigje komt over dat licht heen en krijgt alleen het licht dat ervóór hangt. Zo blijft zijn rand scherp.
+    this.dip = mesh => {
+      paper = mesh; mesh.renderOrder = 2; mask = cover(mesh.geometry); mask.matrixAutoUpdate = mask.matrixWorldAutoUpdate = false;
+      const lit = glow(mesh.geometry, near, 3, 'projectionMatrix * modelViewMatrix * vec4(position, 1.)', { side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1 });
+      lit.matrixAutoUpdate = lit.matrixWorldAutoUpdate = false; lit.matrixWorld = mesh.matrixWorld;
+    };
+    scene.onBeforeRender = (r, s, cam) => {
+      if (cam === this.water.eye) return;
+      const old = r.getRenderTarget();
+      r.getDrawingBufferSize(full);
+      for (const [target, k] of [[far, .5], [near, .25]]) {
+        size.copy(full).multiplyScalar(k).ceil(); if (size.x !== target.width || size.y !== target.height) target.setSize(size.x, size.y);
+        if (mask) { mask.visible = target === near; mask.matrixWorld.copy(paper.matrixWorld).scale(big); } // iets te groot, zodat er langs de rand geen licht van achteren meekomt
+        r.setRenderTarget(target); r.render(dim, cam);
+      }
+      r.setRenderTarget(old);
+    };
+  }
+  // De eigen shaders van spiegeling en licht staan klaar voordat het beeld verschijnt.
+  warm(r, cam) { const old = r.getRenderTarget(); r.setRenderTarget(this.dim); const light = r.compileAsync(this.soft, cam); r.setRenderTarget(old); return Promise.all([this.water.warm(r, cam), light]); }
   dust(scene) {
     const n = 900, p = new Float32Array(n * 3), s = new Float32Array(n), g = new THREE.BufferGeometry();
     for (let i = 0; i < n; i++) { p.set([(rnd(i) - .5) * 16, .3 + rnd(i + .37) * 9, -20 + rnd(i + .71) * 30], i * 3); s[i] = rnd(i + .11); }
