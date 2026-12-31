@@ -111,7 +111,7 @@ const SKY=`uniform vec3 uSun; uniform float uTime, uHigh, uEarth, uFar, uZoom; u
   vec3 heaven(vec3 d){
     float h=max(d.y,0.), near=pow(max(dot(normalize(d.xz+1e-5),normalize(uSun.xz))*.5+.5,0.),3.);
     vec3 c=mix(hex(236.,150.,128.),hex(255.,206.,128.),near); c=mix(c,mix(hex(204.,92.,104.),hex(246.,140.,96.),near),smoothstep(0.,.16,h)); c=mix(c,hex(147.,46.,86.),smoothstep(.10,.38,h)); c=mix(c,hex(74.,32.,96.),smoothstep(.34,.9,h));
-    vec2 q=vec2(atan(d.x,-d.z)*.4,h*2.2); c=mix(c,hex(255.,190.,150.),smoothstep(.5,.72,texture2D(uGrit,q).r*.65+texture2D(uGrit,q*vec2(2.,2.7)).g*.35)*smoothstep(.01,.08,h)*smoothstep(.5,.2,h)*.55);
+    vec2 q=vec2(atan(d.x,-d.z)*.477465,h*2.2); c=mix(c,hex(255.,190.,150.),smoothstep(.5,.72,texture2D(uGrit,q).r*.65+texture2D(uGrit,q*vec2(2.,2.7)).g*.35)*smoothstep(.01,.08,h)*smoothstep(.5,.2,h)*.55);
     c=mix(c,mix(hex(44.,14.,48.),hex(14.,6.,28.),smoothstep(-1.,.2,d.y)),uHigh);
     vec3 a=abs(d); vec2 g=(a.y>max(a.x,a.z)?d.xz/a.y:a.x>a.z?d.yz/a.x:d.xy/a.z)*40., id=floor(g); float b=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453), e=fract(b*91.7);
     c+=vec3(1.,.92,.86)*smoothstep(.08,0.,length(fract(g)-.3-.4*vec2(e,fract(e*37.)))/(.35+b*b*b))*step(.74,b)*uHigh*(.75+.25*sin(uTime+b*60.));
@@ -180,7 +180,7 @@ export function blockTower(root,kit,item) {
       const lg=Math.log10(Math.max(1,n)), k=glide(dt,5); s.l+=(lg-s.l)*k; if (Math.abs(lg-s.l)<.0012) s.l=lg; s.idle+=((n?0:1)-s.idle)*glide(dt,6); if (s.idle<.002) s.idle=0; if (s.idle>.998) s.idle=1;
       const now=s.l===lg?Math.max(1,n):10**s.l, high=Math.ceil(now/3)*H, out=now>OUT;
       if (out!==was) { was=out; inside.visible=!out; outside.visible=out; 
-        if (out) { mood(root,{ sky:1.15,skyColor:'#e9c4d0',groundColor:'#8a5a58',key:3.4,keyColor:'#ffc27c',rim:.7,rimColor:'#ff9d8a' }); scene.fog.near=24; scene.fog.far=150; lamp.intensity=0; see.near=.02; }
+        if (out) { mood(root,{ sky:1.75,skyColor:'#f0dce6',groundColor:'#a07a70',key:3.0,keyColor:'#ffd9a4',rim:.5,rimColor:'#ffb59a' }); scene.fog.near=24; scene.fog.far=150; lamp.intensity=0; see.near=.02; }
         else { mood(root,{ sky:1.25,skyColor:'#d9c2e0',groundColor:'#6a4048',key:3.1,keyColor:'#ffd3a0',rim:1.1,rimColor:'#ff9f78' }); scene.fog.near=1e5; scene.fog.far=2e5; lamp.intensity=85; see.near=.1; }
         sun.shadow.normalBias=out?.001:.012; }
       const base=out?Math.ceil(now/3):0; lay(now,out?0:s.idle,base);

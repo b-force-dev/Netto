@@ -13,7 +13,7 @@ import { HEX, dome, grit, lens, ripples } from './optics.js';
 
 // Eén eenheid is dertig centimeter. De otter ligt langs z, met zijn kop aan de kant van +z en zijn buik omhoog.
 const LOAD=150, SHELL=.0168, PACK=.6;          // zoveel past er op zijn buik; de maat van één schelp: één honderdste van zijn lijf
-const SUN=V(.30,.135,-1).normalize(), KEY=V(.62,.62,.42).normalize();
+const SUN=V(.30,.112,-1).normalize(), KEY=V(.62,.62,.42).normalize();
 const DARK='#2a1a14', COAT='#4a2d1e', WARM='#7a5237', PALE='#cfae84', CREAM='#efdcbc';
 const mix=(a,b,k)=>a+(b-a)*k;
 
@@ -35,7 +35,7 @@ function sculpt() {
   for (let i=0; i<5; i++) { const q=i-2; b.limb([.43,.36,-1.40-q*.03],[.50+.02*q,.86-Math.abs(q-.4)*.07,-1.53-q*.145],.078,.046,{ both:true,k:.04,c:DARK,edge:.1 }); }
   b.ball([.465,.60,-1.47],[.045,.23,.24],{ both:true,k:.045,c:DARK,edge:.08,rot:[.12,0,-.14] });
   b.rough((x,y,z)=>lock(x,y,z)*smooth(-1.45,-1.25,z)*(1-smooth(.60,.66,y)*smooth(.45,.55,z)));
-  const body=b.build({ cell:.052,box:[-.95,-.75,-2.5,.95,1.05,2.0],shade:.8 });
+  const body=b.build({ cell:.055,box:[-.95,-.75,-2.5,.95,1.05,2.0],shade:.8 });
 
   // De kop kijkt in het eigen stelsel naar +z. Breed en plat, met een dikke snorhaarsnuit.
   const h=new Clay(PALE,.07);
@@ -67,7 +67,7 @@ function clam(sides,steps) {
   return g;
 }
 function urchin() {
-  const list=[[new THREE.SphereGeometry(.105,12,8).scale(1,.78,1),'#3b2350']];
+  const list=[[new THREE.SphereGeometry(.105,8,6).scale(1,.78,1),'#3b2350']];
   for (let i=0; i<64; i++) { const y=1-2*(i+.5)/64, a=i*2.39996, r=Math.sqrt(1-y*y), n=V(Math.sin(a)*r,y*.9,Math.cos(a)*r).normalize(), g=new THREE.ConeGeometry(.0125,.115,3,1,true).translate(0,.145,0); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),n)); list.push([g,i%3?'#6b3f8a':'#8f5bb0']); }
   return join(list);
 }
@@ -106,7 +106,7 @@ const SKY=`uniform vec3 uSun; uniform float uTime; uniform sampler2D uGrit; ${HE
     vec2 q=vec2(atan(d.x,-d.z)*.36,h*1.7);
     float s=smoothstep(.50,.74,texture2D(uGrit,q+vec2(uTime*.0005,.2)).r*.62+texture2D(uGrit,q*vec2(2.2,3.)+.4).g*.38)*smoothstep(.02,.10,h)*smoothstep(.55,.2,h);
     c=mix(c,mix(hex(150.,206.,206.),hex(255.,226.,176.),near),s*.55);
-    float o=acos(clamp(dot(d,uSun),-1.,1.)); c+=hex(255.,196.,110.)*(.50*exp(-o*7.)+.13*exp(-o*2.2)); c=mix(c,vec3(1.,.93,.72)*1.1,smoothstep(.052,.044,o));
+    float o=acos(clamp(dot(d,uSun),-1.,1.)); c+=hex(255.,196.,110.)*(.42*exp(-o*8.)+.10*exp(-o*2.2)); c=mix(c,vec3(1.,.93,.72)*1.1,smoothstep(.040,.034,o));
     return c;
   }
   // Rotsige kust in de nevel, met dennen op de rand.
@@ -129,11 +129,11 @@ function sea(u) {
         vec2 b=vec2(p.x+.12,p.y)/vec2(2.1,.68); float o=length(b), q=(o-1.)*1.5, ring=sin(q*11.-uTime*1.5)*exp(-max(q,0.)*1.1)*smoothstep(-.1,.15,q)*(1.-uOn); w+=normalize(b+1e-4)*ring*.34;
         float touch=smoothstep(1.55,.92,o)*(1.-uOn), hill=smoothstep(uHill.z*1.25+.2,uHill.z*.9,length(p-uHill.xy))*uOn;
         vec3 n=normalize(vec3(w.x*.20,1.,w.y*.20)), r=reflect(d,n); r.y=abs(r.y); r=normalize(r);
-        float fres=.05+.955*pow(1.-max(dot(-d,n),0.),4.2);
-        vec3 deep=mix(hex(2.,58.,78.),hex(8.,122.,130.),A.b*.95), sky=heaven(r); 
-        vec3 c=mix(deep+hex(210.,150.,50.)*.22*pow(max(dot(d,vec3(uSun.x,0.,uSun.z)),0.),2.),sky,fres);
+        float fres=.04+.96*pow(1.-max(dot(-d,n),0.),4.9);
+        vec3 deep=mix(hex(0.,58.,84.),hex(6.,146.,150.),A.b*.95), sky=heaven(r); 
+        vec3 c=mix(deep+hex(210.,150.,50.)*.18*pow(max(dot(d,vec3(uSun.x,0.,uSun.z)),0.),2.),min(sky,vec3(1.))*.84,fres);
         c*=1.-.42*touch-.4*hill;
-        float glint=pow(max(dot(r,uSun),0.),90.); c+=vec3(1.,.80,.46)*(glint*1.3+pow(max(dot(normalize(vec3(r.x,r.y*.55,r.z)),uSun),0.),22.)*.12);
+        float glint=pow(max(dot(r,uSun),0.),90.); c+=vec3(1.,.80,.46)*(glint*.8+pow(max(dot(normalize(vec3(r.x,r.y*.55,r.z)),uSun),0.),22.)*.12);
         c=mix(c,haze(d)*.98,1.-exp(-pow(far/120.,1.5)));
         gl_FragColor=vec4(c,clamp(mix(.80,1.,fres*1.6)+smoothstep(6.,24.,far)*.3+uOn*.12,0.,1.));
         #include <colorspace_fragment>
@@ -205,7 +205,7 @@ export function seaOtter(root,kit,item) {
   const beds=[]; for (let i=0; beds.length<36&&i<900; i++) { const a=rnd(i)*tau, r=1.9+13*rnd(i+400)**1.4, x=Math.sin(a)*r*1.35, z=Math.cos(a)*r*.95-.6; if ((x/3.9)**2+(z/1.95)**2<1||z>1.2&&(i%3||Math.abs(x)<.8)||z>3.3||beds.some(b=>Math.hypot(b[0]-x,(b[1]-z)*1.5)<1.05)) continue; beds.push([x,z,rnd(i+9)*.9-.45+(i%2?1.57:-1.57),.8+.5*rnd(i+5)]); }
 
   const shellMat=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.38 }), many=(g,m,n)=>{ const q=new THREE.InstancedMesh(g,m,n); q.count=0; q.frustumCulled=false; q.castShadow=q.receiveShadow=true; return q; };
-  const pile=stack(), clams=many(clam(16,6),shellMat,LOAD), urchins=many(urchin(),matte({ roughness:.5 }),LOAD/5|0); body.add(clams,urchins);
+  const pile=stack(), clams=many(clam(14,4),shellMat,LOAD), urchins=many(urchin(),matte({ roughness:.5 }),LOAD/5|0); urchins.castShadow=false; body.add(clams,urchins);
   const up=V(0,1,0), spin=new THREE.Quaternion(), tint=new THREE.Color(); let laid=-1;
   function lay(n) { // de schelpen op zijn buik; de laatste is nog aan het landen
     if (Math.abs(n-laid)<.004) return; laid=n; let a=0,b=0;
@@ -213,8 +213,8 @@ export function seaOtter(root,kit,item) {
       o.position.set(p.x,p.y+(1-k)**2*.5+(spiky(i)?.03:0),p.z); o.quaternion.setFromUnitVectors(up,p.n).multiply(spin.setFromAxisAngle(up,p.turn)); o.scale.setScalar((.90+.2*rnd(i+8))*Math.min(1,k*3)); o.updateMatrix(); m.setMatrixAt(at,o.matrix); if (m===clams) m.setColorAt(at,tint.set(TINTS[i*3%7])); }
     clams.count=a; urchins.count=Math.min(b,urchins.instanceMatrix.count); clams.instanceMatrix.needsUpdate=urchins.instanceMatrix.needsUpdate=true; if (clams.instanceColor) clams.instanceColor.needsUpdate=true;
   }
-  if (item.signs) [['+',.02,.40,.5],['×',.16,-.02,-.3],['−',-.14,.06,.25],['=',.03,-.42,-.1]].forEach(([mark,x,z,turn],i)=>{ // alleen op het startscherm
-    const g=kit.group(body,x,.565-x*x*.9+(i===1?.03:0),z), s=new THREE.Mesh(clam(28,9),shellMat.clone()); s.material.color.set(TINTS[[2,4,0,1][i]]); s.scale.setScalar(1.45); s.castShadow=s.receiveShadow=true; g.add(s); g.rotation.set(.0,Math.PI/2+turn,0); g.rotation.z=-x*1.4; g.rotateX(.34);
+  if (item.signs) [['+',.03,.42,.08],['×',.10,-.01,-.06],['=',.03,-.44,.04]].forEach(([mark,x,z,turn],i)=>{ // alleen op het startscherm
+    const g=kit.group(body,x,.565-x*x*.9+(i===1?.02:0),z), s=new THREE.Mesh(clam(28,9),shellMat.clone()); s.material.color.set(TINTS[[2,4,0][i]]); s.scale.setScalar(1.45); s.castShadow=s.receiveShadow=true; g.add(s); g.rotation.set(.0,Math.PI/2+turn,0); g.rotation.z=-x*1.4; g.rotateX(.34);
     const t=kit.sign(g,'#5a3a26',mark,0,.150,.02,.17,.03); t.rotation.x=-Math.PI/2;
   });
 
@@ -222,15 +222,15 @@ export function seaOtter(root,kit,item) {
   const RINGS=30, SPAN=64, geo=new THREE.BufferGeometry(), idx=[]; geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RINGS+1)*SPAN*3),3)); geo.setAttribute('uv',new THREE.BufferAttribute(new Float32Array((RINGS+1)*SPAN*2),2));
   for (let i=0; i<RINGS; i++) for (let j=0; j<SPAN; j++) { const p=i*SPAN+j, q=i*SPAN+(j+1)%SPAN; idx.push(p,p+SPAN,q,q,p+SPAN,q+SPAN); } geo.setIndex(idx);
   const hill=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({ map:beach(),roughness:.6 })); hill.frustumCulled=false; hill.receiveShadow=true; root.add(hill);
-  const LOOSE=880, loose=many(clam(12,2),shellMat,LOOSE), spikes=many(urchin(),matte({ roughness:.5 }),40); loose.castShadow=spikes.castShadow=false; root.add(loose,spikes); for (let i=0; i<LOOSE; i++) loose.setColorAt(i,tint.set(TINTS[i*3%7]));
+  const LOOSE=640, loose=many(clam(12,2),shellMat,LOOSE), spikes=many(urchin(),matte({ roughness:.5 }),24); loose.castShadow=spikes.castShadow=false; root.add(loose,spikes); for (let i=0; i<LOOSE; i++) loose.setColorAt(i,tint.set(TINTS[i*3%7]));
   let r=0, h=0, seen='';
   const high=(x,z)=>{ const a=Math.atan2(x,z), d=Math.hypot(x*.86,z*1.12), q=d/(r*(1+.12*Math.sin(a*3+1)+.07*Math.sin(a*5))||1); return q>=1?-.35*Math.min(1,(q-1)*4):(h+.3)*(1-q*q)**1.25-.3*q*q+(noise(x*.9+9,2,z*.9+9)-.5)*Math.min(.5,r*.07)*smooth(1.8,3.6,Math.hypot(x*.8,z)); };
   function raise() {
     const P=geo.attributes.position, T=geo.attributes.uv; for (let i=0,k=0; i<=RINGS; i++) for (let j=0; j<SPAN; j++,k++) { const d=r*1.34*(i/RINGS)**1.3, a=j/SPAN*tau, x=Math.sin(a)*d, z=Math.cos(a)*d; P.setXYZ(k,x,high(x,z),z); T.setXY(k,x*.40,z*.40); }
     P.needsUpdate=T.needsUpdate=true; geo.computeVertexNormals(); let c=0; const R=Math.min(r*1.1,14);
-    for (let i=0; i<LOOSE+40; i++) { const spike=i>=LOOSE, a=i*2.39996, d=spike?1+(R*.9-1)*rnd(i+3):R*((i+.5)/LOOSE)**.62*(1+.25*(rnd(i+21)-.5)*smooth(6,14,r)), x=Math.sin(a)*d, z=Math.cos(a)*d, y=high(x,z), e=.2; if (spike&&Math.hypot(x/2.6,z/.9)<1) o.scale.setScalar(1e-4); else o.scale.setScalar(clamp(.95+d*.03,1,1.25)*(.85+.4*rnd(i+4)));
+    for (let i=0; i<LOOSE+24; i++) { const spike=i>=LOOSE, a=i*2.39996, d=spike?1+(R*.9-1)*rnd(i+3):R*((i+.5)/LOOSE)**.62*(1+.25*(rnd(i+21)-.5)*smooth(6,14,r)), x=Math.sin(a)*d, z=Math.cos(a)*d, y=high(x,z), e=.2; if (spike&&Math.hypot(x/2.6,z/.9)<1) o.scale.setScalar(1e-4); else o.scale.setScalar(clamp(.95+d*.03,1,1.25)*(.85+.4*rnd(i+4)));
       o.position.set(x,y+(spike?.12:.05),z); o.quaternion.setFromUnitVectors(up,V(high(x-e,z)-high(x+e,z),2*e,high(x,z-e)-high(x,z+e)).normalize()).multiply(spin.setFromEuler(new THREE.Euler((rnd(i+6)-.5)*.9,rnd(i)*tau,(rnd(i+2)-.5)*.9))); o.updateMatrix(); spike?spikes.setMatrixAt(c++,o.matrix):loose.setMatrixAt(i,o.matrix); }
-    spikes.count=40; loose.count=LOOSE; loose.instanceMatrix.needsUpdate=spikes.instanceMatrix.needsUpdate=true;
+    spikes.count=24; loose.count=LOOSE; loose.instanceMatrix.needsUpdate=spikes.instanceMatrix.needsUpdate=true;
   }
 
   const view=lens(scene,item,{ near:.2,far:800,room:.92,after:c=>u.uEye.value.copy(c.position) });
@@ -247,10 +247,10 @@ export function seaOtter(root,kit,item) {
       // Hij kijkt naar je, en af en toe naar zijn eten.
       const peek=n?smooth(.15,.75,Math.sin(t*.42+1.9)):0; head.rotation.set(-.10+.16*peek+.02*Math.sin(t*.95),mix(1.92,2.35,peek)+.05*Math.sin(t*.5),-.08+.05*Math.sin(t*.37),'YXZ');
       const wink=t%4.7; eyes.scale.y=dt&&wink<.16?Math.max(.08,Math.abs(wink-.08)/.08):1;
-      rafts.forEach((m,q)=>{ m.count=12; for (let i=0; i<12; i++) { const b=beds[i*3+q]; if (!b) { m.count=i; break; } const wash=1+s.on*Math.max(0,r*1.45/Math.hypot(b[0],b[1])-1); o.position.set(b[0]*wash,.0+.012*Math.sin(t*.8+i*2),b[1]*wash); o.rotation.set(0,b[2]+.04*Math.sin(t*.3+i),0); o.scale.setScalar(b[3]); o.updateMatrix(); m.setMatrixAt(i,o.matrix); } m.instanceMatrix.needsUpdate=true; });
+      rafts.forEach((m,q)=>{ const many=over&&s.on>.9?6:12; m.count=many; for (let i=0; i<many; i++) { const b=beds[i*3+q]; if (!b) { m.count=i; break; } const wash=1+s.on*Math.max(0,r*1.45/Math.hypot(b[0],b[1])-1); o.position.set(b[0]*wash,.0+.012*Math.sin(t*.8+i*2),b[1]*wash); o.rotation.set(0,b[2]+.04*Math.sin(t*.3+i),0); o.scale.setScalar(b[3]); o.updateMatrix(); m.setMatrixAt(i,o.matrix); } m.instanceMatrix.needsUpdate=true; });
       u.uTime.value=t; u.uOn.value=s.on; u.uHill.value.set(0,0,r,0);
-      view.turn=.16; view.tilt=mix(.235,.17,s.on)+.10*smooth(1.2,4,s.top)*float; view.used=0; const y=beast.position.y, peak=smooth(4.5,9,r), wide=mix(0,r<6?r*1.02:mix(6,3.6,smooth(6,10,r))+Math.max(0,r-10)*.02,s.on);
-      view.put(-2.30,y+1.08,0); view.put(-2.30,y,.3); view.put(2.45,y,0); view.put(1.8,y+.95,.4); view.put(.1,y+mix(1.25,s.top+.12,n?1:0),0); view.put(0,Math.min(y-.1,.0)*float+s.on*(y-1.75)*peak,mix(1.15,mix(wide*.55,1.5,peak),s.on)); view.put(-Math.max(2.3,wide),(y-1.0)*peak*s.on,0); view.put(Math.max(2.45,wide),(y-1.0)*peak*s.on,0);
+      const slim=smooth(1.05,.72,view.wide); view.turn=mix(.16,-.30,slim); view.tilt=mix(.195-.065*slim,.17,s.on)+.10*smooth(1.2,4,s.top)*float; view.used=0; const y=beast.position.y, peak=smooth(4.5,9,r), wide=mix(0,r<6?r*1.02:mix(6,3.6,smooth(6,10,r))+Math.max(0,r-10)*.02,s.on);
+      view.put(-2.30,y+1.08,0); view.put(-2.30,y,.3); view.put(2.45-.4*slim,y,0); view.put(1.8,y+.95,.4); view.put(.1,y+mix(1.25,s.top+.12,n?1:0),0); view.put(0,Math.min(y-.1,.0)*float+s.on*(y-1.75)*peak,mix(1.15,mix(wide*.55,1.5,peak),s.on)); view.put(-Math.max(2.3,wide),(y-1.0)*peak*s.on,0); view.put(Math.max(2.45-.4*slim,wide),(y-1.0)*peak*s.on,0);
       sun.target.position.set(0,y+.6,0); sun.position.copy(sun.target.position).addScaledVector(KEY,16);
     }};
 }
