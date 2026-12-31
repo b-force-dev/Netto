@@ -1,8 +1,10 @@
 // De pagina Account, en het formulier om een account te maken of in te loggen (ook op de ranglijst).
-import { $, setupPage, title, names, esc, href, icon } from './ui.js';
+import { $, setupPage, title, names, esc, href, icon, action } from './ui.js';
 import { t } from './taal.js';
 import { dateKey } from './rules.js';
-import { clearProgress, results } from './store.js';
+import { clearProgress, dailyStreak, results } from './store.js';
+import { puzzleOf } from './catalog.js';
+import { dayCards } from './photos.js';
 import { account, changePassword, create, login, loggedIn, logout, remove, rename } from './session.js';
 
 const later = t('Dit werkt nu even niet. Probeer het later opnieuw.', 'This isn’t working right now. Please try again later.');
@@ -139,17 +141,36 @@ const startOver = (name, done) => ask({
   run() { clearProgress(); done(); return null; },
 });
 
+// Je eigen cijfers naast het formulier of de instellingen van je account.
+function mine() {
+  const data = results('daily'), { current, best } = dailyStreak();
+  if (!data.length) return '';
+  const average = Math.round(data.reduce((sum, r) => sum + r.score, 0) / data.length);
+  return `<dl class="figures">${[[t('Gespeeld', 'Played'), data.length], [t('Gemiddeld', 'Average'), average], [t('Op rij', 'Day streak'), current], [t('Langste reeks', 'Best streak'), best]]
+    .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+}
+
+const lastPlayed = () => dayCards(t('Laatst gespeeld', 'Last played'), results('daily').filter(r => r.key <= dateKey())
+  .sort((a, b) => b.key.localeCompare(a.key)).slice(0, 4).map(({ key, score }) => ({ day:key, puzzle:puzzleOf(key), score })));
+
 export function showAccount(focus) {
   const page = setupPage('account'), again = () => showAccount(true);
   const start = () => { const h1 = page.querySelector('h1'); h1.tabIndex = -1; h1.focus({ preventScroll:true }); };
   if (!loggedIn()) {
-    page.innerHTML = title(names.account) + '<div id="sign"></div>';
+    page.innerHTML = title(names.account) + `<div class="sides"><div id="sign"></div>
+      <section class="panel"><h2>${t('Met een account', 'With an account')}</h2>
+        <ul class="plain">
+          <li>${t('Je naam staat op de ranglijst.', 'Your name appears on the leaderboard.')}</li>
+          <li>${t('Je uitslagen en reeks staan op al je apparaten.', 'Your results and streak are on all your devices.')}</li>
+          ${results('daily').length ? '' : `<li>${t('Je hebt geen e-mailadres nodig.', 'You don’t need an email address.')}</li>`}
+        </ul>
+        ${mine() && `<h3>${t('Dit neem je mee', 'You bring this with you')}</h3>${mine()}`}</section></div>`;
     signForm($('#sign'), results('daily').length ? 'create' : 'login', again);
     if (focus) start();
     return;
   }
   const { name } = account();
-  page.innerHTML = title(names.account) + `<div class="preferences">
+  page.innerHTML = title(names.account) + `<div class="sides"><div><div class="preferences">
       <details class="change"><summary><span>${t('Naam', 'Name')}</span><b>${esc(name)}</b>${icon('pen')}</summary>
         <form class="join" novalidate>${field('username', t('Nieuwe naam', 'New name'), 'autocomplete="username" autocapitalize="words" maxlength="16"', name)}
           <p class="wrong" data-form role="alert"></p><button class="action primary">${t('Opslaan', 'Save')}</button></form></details>
@@ -161,7 +182,10 @@ export function showAccount(focus) {
     </div>
     <p role="status" id="saved"></p>
     <div class="page-actions leave"><button class="action quiet" id="log-out">${t('Uitloggen', 'Log out')}</button>
-      <button class="subtle danger" id="delete-account">${t('Account verwijderen', 'Delete account')}</button></div>`;
+      <button class="subtle danger" id="delete-account">${t('Account verwijderen', 'Delete account')}</button></div></div>
+    <section class="panel"><h2>${t('Jouw Netto', 'Your Netto')}</h2>${mine() || `<p>${t('Nog geen uitslagen.', 'No results yet.')}</p>`}
+      <div class="page-actions">${action(href('stats'), names.stats, 'arrow', 'quiet')}${action(href('leaderboard'), names.leaderboard, 'arrow', 'quiet')}</div></section></div>
+    ${lastPlayed()}`;
   const [nameForm, passwordForm] = page.querySelectorAll('form');
   // Een verlopen sessie: opnieuw inloggen.
   const known = status => status === 'expired' ? (again(), null) : { form:status === 'busy' ? busy : later };

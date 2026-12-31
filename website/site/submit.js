@@ -2,10 +2,19 @@
 import { $, setupPage, title, names } from './ui.js';
 import { t } from './taal.js';
 import { online } from './others.js';
+import { pastDays, photoRow, practiceRow } from './photos.js';
+
+// Vragen die een goed voorbeeld zijn: [puzzel, vraag]. Ze komen pas op de pagina als hun dag voorbij is.
+const wanted = [[1,2], [13,0], [2,1]];
+function examples() {
+  const past = new Map(pastDays().map(({ puzzle }) => [puzzle.id, puzzle]));
+  const rows = wanted.filter(([id]) => past.has(id)).map(([id, i]) => photoRow(id, i, past.get(id).items[i].q));
+  return [...rows, ...[0,1,2].map(practiceRow)].slice(0, 3).join('');
+}
 
 export function showSubmit() {
   const page = setupPage('submit');
-  page.innerHTML = title(names.submit) + `<form class="join send">
+  page.innerHTML = title(names.submit) + `<div class="sides"><form class="join send">
     <label>${t('Je vraag', 'Your question')}
       <textarea name="question" rows="3" maxlength="200" required placeholder="${t('Hoeveel ballonnen tilden een man in een tuinstoel op?', 'How many balloons lifted a man in a lawn chair?')}"></textarea></label>
     <label>${t('Antwoord', 'Answer')} <small>${t('een heel getal, mag leeg', 'a whole number, optional')}</small>
@@ -13,7 +22,17 @@ export function showSubmit() {
     <label>${t('Waar vond je dit?', 'Where did you find it?')} <small>${t('een link of boek, mag leeg', 'a link or book, optional')}</small>
       <input name="source" autocomplete="off" maxlength="300"></label>
     <p role="status">${t('Vul geen persoonlijke gegevens in.', 'Please leave out personal details.')}</p>
-    <button class="action primary">${t('Verstuur', 'Send')}</button></form>`;
+    <button class="action primary">${t('Verstuur', 'Send')}</button></form>
+    <section class="panel">
+      <h2>${t('Wat is een goede vraag?', 'What makes a good question?')}</h2>
+      <ul class="plain">
+        <li>${t('Het antwoord is één heel getal.', 'The answer is one whole number.')}</li>
+        <li>${t('Je kunt erover nadenken, ook als je het niet weet.', 'You can reason about it, even if you don’t know it.')}</li>
+        <li>${t('Het antwoord is over tien jaar nog hetzelfde.', 'The answer will be the same in ten years.')}</li>
+      </ul>
+      <h3>${t('Bijvoorbeeld', 'For example')}</h3>
+      ${examples()}
+    </section></div>`;
   const form = $('.send'), say = form.querySelector('[role=status]'), button = form.querySelector('button');
   const wrong = (text, field) => { say.className = 'wrong'; say.textContent = text; field?.focus(); };
   form.onsubmit = async event => {

@@ -4,6 +4,8 @@ import { dateKey } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset } from './address.js';
 import { account } from './session.js';
+import { practice } from './practice.js';
+import { dayCards, pastDays, photoRow } from './photos.js';
 
 function how(page) {
   // Wie een uitdaging kreeg en eerst de uitleg leest, gaat daarna verder met diezelfde uitdaging.
@@ -14,12 +16,19 @@ function how(page) {
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
       'Submit once. The closer each guess, the higher your score.'),
   ];
+  // Gokken bij de oefenpuzzel, niet de antwoorden. De 100 bij de boom wordt 110, want dan klopt de som.
+  const guesses = ['<b>60</b>', '<b>+ 50</b>', '<b><s>100</s> 110</b>'];
   page.innerHTML = title(names.how) +
-    `<ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
+    `<div class="sides"><div><ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
     <div class="page-actions try">
       ${action(href('', { practice:1, vs }), t('Probeer een oefenpuzzel', 'Try a practice puzzle'), 'play')}
       ${action(vs ? href('', { vs }) : href('', { daily:dateKey() }), t('Speel de Daily', 'Play the Daily'), 'arrow', 'quiet')}
-    </div>
+    </div></div>
+    <section class="panel example">
+      <h2>${t('Stel, dit zijn je gokken', 'Say these are your guesses')}</h2>
+      ${practice.items.map((item, i) => photoRow(practice.id, i, item.q, guesses[i])).join('')}
+      <p>${t('Met 100 klopte de som niet. Met 110 wel.', '100 didn’t add up. 110 does.')}</p>
+    </section></div>
     <div class="questions">
       <details open><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary>
         <p>${t('Per vraag kun je 100 punten halen. Hoe dichter je bij het echte antwoord zit, hoe meer punten. Stel, het echte antwoord is 100:',
@@ -37,19 +46,19 @@ function how(page) {
 function preferences(page) {
   const options = settings(), me = account();
   const switches = [
-    ['motion',t('Animaties','Animations')],
-    ['worlds',t('3D-werelden','3D worlds')],
+    ['motion',t('Animaties','Animations'),t('Beweging in de beelden en op de pagina’s.','Movement in the pictures and on the pages.')],
+    ['worlds',t('3D-werelden','3D worlds'),t('Uit: een foto bij elke vraag.','Off: a still picture for each question.')],
     ['calculator',t('Rekenmachine','Calculator'),t('Staat rechtsonder tijdens het spelen.','In the bottom right corner while you play.')],
     ['keys',t('Cijfers op het scherm','Number keys on screen'),t('Handig op een aanraakscherm.','Handy on a touchscreen.')],
   ];
   page.innerHTML = title(names.settings) + `
-    <div class="preferences">
+    <div class="sides"><div><div class="preferences">
       ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
     <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so it all adds up.')}</p>
-    <p role="status" id="saved"></p>
-    <section class="data-panel">
+    <p role="status" id="saved"></p></div>
+    <section class="panel data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
       <p>${me ? t('Deze browser bewaart je scores, reeks en instellingen. Je uitslagen staan ook in je account. Log uit of verwijder je account om ze hier weg te halen.',
         'This browser stores your scores, streak and settings. Your results are also saved in your account. Log out or delete your account to remove them here.')
@@ -57,7 +66,7 @@ function preferences(page) {
         'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without a name. You only appear on the leaderboard if you create an account.')}</p>
       <div class="page-actions">${action(href('stats'),names.stats,'arrow','quiet')}
       ${me ? action(href('account'), names.account, 'arrow', 'quiet') : `<button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button>`}</div>
-    </section>
+    </section></div>
     <dialog aria-labelledby="confirm-title"><form method="dialog">
       <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
       <p>${t('Je wist je scores, reeks en open spellen in deze browser. Je instellingen blijven bewaard.',
@@ -79,12 +88,23 @@ function preferences(page) {
 
 function about(page) {
   page.innerHTML = title(names.about) + `
-    <section class="about">
+    <div class="sides"><section class="about">
       <p>${t('Hoe vaak bliksemt het elke seconde op aarde? Hoeveel puppy’s had het grootste nest? In Netto vormen drie antwoorden op zulke vragen samen één som.',
         'How many lightning flashes happen on Earth every second? How many puppies were in the biggest litter? In Netto, three answers like these have to add up.')}</p>
       <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord.',
         'A new Daily arrives at midnight. After you play, you can check the source for each answer.')}</p>
       <div class="page-actions">${action(href('how'), names.how)}${action(href('submit'), names.submit, 'pen', 'quiet')}</div>
+    </section>
+    <section class="panel">
+      <h2>${t('Zo maken we een Daily', 'How we make a Daily')}</h2>
+      <ol class="steps">
+        <li>${t('We zoeken getallen waar je over kunt nadenken, met een bron.', 'We look for numbers you can reason about, each with a source.')}</li>
+        <li>${t('We kiezen er drie die samen precies een som vormen.', 'We pick three that add up exactly.')}</li>
+        <li>${t('We maken een 3D-beeld bij elke vraag.', 'We make a 3D picture for each question.')}</li>
+      </ol>
+    </section></div>
+    ${dayCards(t('Eerdere Daily’s', 'Earlier Dailies'), pastDays(4))}
+    <section class="about small-print">
       <p><a href="${href('privacy')}">Privacy</a></p>
       <details><summary>${t('Makers en licenties','Credits and licences')}</summary>
         <p>${t('Netto is gemaakt door B-Force.', 'Netto is made by B-Force.')}</p>
