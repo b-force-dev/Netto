@@ -640,6 +640,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   #tryout .sum { grid-template-columns:1fr 20px 1fr 20px 1fr; margin-top:12px }
   #tryout .num { --s:32px; height:44px; line-height:44px }
   #tryout .num:is([data-len="4"],[data-len="5"],[data-len="6"]) { --s:21px }
+  #tryout .num:is([data-len="5"],[data-len="6"]) { --s:clamp(14px,4.6vw,18px) }
   #verdict { margin-top:8px; font-size:15px }
 }
 /* 404.html: het startscherm zonder Daily. */
@@ -668,6 +669,8 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .ranking #mine .me+.play { margin-top:20px }
 .me>span { min-width:0; overflow:hidden; text-overflow:ellipsis }
 .panel .who { display:flex; align-items:center; gap:16px; font-size:26px; margin-bottom:22px }
+/* Een lange naam breekt af in plaats van de pagina breder te maken. */
+.who>span { min-width:0; overflow-wrap:anywhere }
 .who .face { width:92px; height:92px; font-size:38px }
 .change summary .face { margin-left:auto; width:38px; height:38px; font-size:17px }
 .faces { display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr)); gap:12px; padding:6px 0 14px }

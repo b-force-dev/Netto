@@ -51,8 +51,7 @@ create or replace function public.netto_submit_question(p_question text, p_answe
 returns text language plpgsql security definer set search_path = '' as $$
 declare
   question text := btrim(regexp_replace(coalesce(p_question, ''), '\s+', ' ', 'g'));
-  headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
-  address text := coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for', '');
+  address text := netto_private.visitor();
   this_hour timestamptz := date_trunc('hour', now());
   sent integer;
 begin

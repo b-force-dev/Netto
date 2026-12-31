@@ -201,6 +201,50 @@ test('Een naam die niemand kan zien, mag niet', async () => {
   }
 });
 
+test('Grove en nagemaakte namen mogen niet, gewone namen uit andere talen wel', async () => {
+  const good = name => one('select netto_private.good_name($1)', [name]);
+  for (const name of ['\uff46\uff55\uff43\uff4b', 'fu\u0441k', '\u0430dmin', 'f\u00fcck', 'SiegHeil', 'GasTheJews', 'NaziParty', '\u041escar', 'N4zi']) assert.equal(await good(name), null, name);
+  for (const name of ['Zo\u00eb', '\u0418\u0432\u0430\u043d', 'Benazir', '\u674e\u5c0f\u9f99', 'Ana-Mar\u00eda', 'Bj\u00f6rn 3']) assert.equal(await good(name), name);
+});
+
+// Wie een aanroep laat terugdraaien of zelf het slot van zijn spelernummer vasthoudt, mag aan de wachttijd niets zien.
+test('Het slot van een spelernummer komt vóór het wachtwoord, bij goed en fout', async () => {
+  await fresh();
+  for (const password of ['lang genoeg', 'fout wachtwoord']) {
+    await db.exec('begin');
+    await knock('Mila', password);
+    const locks = await one(`select count(*)::integer from pg_locks where locktype = 'advisory'`);
+    await db.exec('rollback');
+    assert.equal(locks, 1, password);
+  }
+});
+
+test('Een berg uitslagen wordt niet uitgerekend', async () => {
+  await fresh();
+  const many = n => Array.from({ length:n }, () => result(today));
+  assert.equal((await create('Grootbestand', 'lang genoeg', uuid(), many(4001))).status, 'play');
+  assert.equal((await create('Grootbestand', 'lang genoeg', uuid(), many(4000))).status, 'ok');
+});
+
+test('Hooguit 35 nieuwe accounts per kwartier uit één aansluiting', async () => {
+  await fresh();
+  await from('192.0.2.77');
+  for (let i = 0; i < 35; i++) assert.equal((await create('Klas ' + i, 'lang genoeg', uuid())).status, 'ok', String(i));
+  assert.equal((await create('Klas 35', 'lang genoeg', uuid())).status, 'busy');
+  await from('192.0.2.78');
+  assert.equal((await create('Klas 35', 'lang genoeg', uuid())).status, 'ok');
+  await db.exec(`delete from netto_private.daily_results where player in (select player from netto_private.accounts where name like 'Klas %' or name = 'Grootbestand');
+    delete from netto_private.accounts where name like 'Klas %' or name = 'Grootbestand'`);
+});
+
+test('IPv6: een heel netwerk telt als één bij uitslagen en vragen', async () => {
+  await db.exec('delete from netto_private.daily_senders');
+  const before = await one('select count(*)::integer from netto_private.daily_results');
+  for (let i = 0; i < 310; i++) { await from('2001:db8:5:6::' + (i + 1).toString(16)); await play(uuid(), today, 1); }
+  assert.equal(await one('select count(*)::integer from netto_private.daily_results') - before, 300);
+  await db.exec(`delete from netto_private.daily_results where score = 1; delete from netto_private.daily_senders`);
+});
+
 test('Een wachtwoord van 72 bytes werkt, een langere versie niet', async () => {
   const long = 'é'.repeat(36);
   assert.equal((await create('Lang', long, uuid())).status, 'ok');
@@ -461,10 +505,10 @@ test('Bezoeken tellen werkt nog, met een plafond per dag', async () => {
   // Zonder de trigger vullen: die telt bij elke rij opnieuw.
   await db.exec(`alter table netto_private.usage_events disable trigger usage_cap;
     insert into netto_private.usage_events (event_name, mode, language, device_class, referrer_host, visitor_id, first_visit, kind)
-    select 'share', '', 'en', 'mobile', '', gen_random_uuid(), false, '' from generate_series(1, 49999);
+    select 'share', '', 'en', 'mobile', '', gen_random_uuid(), false, '' from generate_series(1, 19999);
     alter table netto_private.usage_events enable trigger usage_cap`);
   await visit();
-  assert.equal(await count(), 50000);
+  assert.equal(await count(), 20000);
 });
 
 test('Alles nog een keer draaien wist niets', async () => {

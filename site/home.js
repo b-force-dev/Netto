@@ -80,6 +80,8 @@ async function showDay(box, puzzle, item) {
     canvas.addEventListener('webglcontextlost', () => box.classList.remove('ready'), { once:true });
     item.signs = true;
     await scene.look(item, 0);
+    // Uit beeld gescrold staat het beeld stil.
+    new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) delete canvas.dataset.away; else canvas.dataset.away = 1; }).observe(canvas);
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
   } catch { /* De foto blijft staan. */ }
 }

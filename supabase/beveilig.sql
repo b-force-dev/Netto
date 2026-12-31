@@ -45,7 +45,7 @@ alter default privileges for role postgres in schema public revoke execute on fu
 create or replace function netto_private.usage_cap()
 returns trigger language plpgsql set search_path = '' as $$
 begin
-  if (select count(*) from (select from netto_private.usage_events where day = new.day limit 50000) today) >= 50000 then return null; end if;
+  if (select count(*) from (select from netto_private.usage_events where day = new.day limit 20000) today) >= 20000 then return null; end if;
   return new;
 end $$;
 drop trigger if exists usage_cap on netto_private.usage_events;

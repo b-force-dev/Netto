@@ -1,6 +1,6 @@
 import { $, seeResult, setupPage, title, href, names, icon, params, dateText, nextDaily, esc } from './ui.js';
 import { fmt, t } from './taal.js';
-import { dateKey, asDate, firstDay, isDate, near, shiftDay } from './rules.js';
+import { dateKey, asDate, firstDay, isDate, near, shiftDay, valid } from './rules.js';
 import { read, results, settings, dailyStreak, dailyDays } from './store.js';
 import { gameLink } from './game.js';
 import { glow, setColour } from './home.js';
@@ -132,7 +132,7 @@ function calendar(page) {
   dates.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) show(e.target); });
   dates.addEventListener('focusout', hide);
   addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-  addEventListener('scroll', hide, { passive:true });
+  addEventListener('scroll', () => { if (!dates.querySelector(':focus-visible')) hide(); }, { passive:true });
   $('#prev').onclick = () => move(-1);
   $('#next').onclick = () => move(1);
   render();
@@ -140,8 +140,10 @@ function calendar(page) {
 }
 
 // Alle gokken van de gespeelde dagen, van dichtbij naar ver ernaast. De wildste gok is het grappigst, dus die staat groot in beeld.
+// De puzzel van vandaag telt pas mee als hij gespeeld is: hij kan een eerdere Daily zijn, en dan zou het antwoord hier staan.
 function guesses(data) {
-  return data.filter(r => r.guesses?.length === 3).flatMap(r => {
+  const today = dateKey(), open = data.some(r => r.key === today) ? 0 : puzzleOf(today)?.id;
+  return data.filter(r => r.id !== open && r.guesses?.length === 3 && r.guesses.every(n => valid(n, 999999999))).flatMap(r => {
     const puzzle = puzzleOf(r.key);
     return puzzle?.id === r.id ? puzzle.items.map((item, i) => ({ item, i, day:r.key, puzzle, guess:r.guesses[i], ratio:near(r.guesses[i], item.truth) })) : [];
   }).sort((a, b) => b.ratio - a.ratio);

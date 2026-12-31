@@ -19,6 +19,9 @@ html:has(#sidebar[open]) { overflow:hidden }
   padding:0 12px 12px; border:0; border-radius:28px; box-shadow:0 24px 70px #020f2a80;
   color:#fff; background:var(--panel); text-align:left; scrollbar-width:thin; scrollbar-color:#ffffff40 transparent;
 }
+/* Op de lichte kleuren krijgt het menu een donkere van dezelfde soort, anders is de witte tekst niet te lezen. */
+[data-world=pups] #sidebar { --bg:#7a4708 }
+[data-world=flight] #sidebar { --bg:#1b5a83 }
 #sidebar[open] { animation:drawer-in .19s cubic-bezier(.15,.8,.25,1) }
 #sidebar::backdrop { background:#031c4380; animation:veil-in .19s ease-out }
 @keyframes drawer-in { from { opacity:0; transform:translateX(-28px) } }

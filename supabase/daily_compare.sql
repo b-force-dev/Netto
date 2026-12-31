@@ -34,13 +34,25 @@ create table if not exists netto_private.daily_senders (
 alter table netto_private.daily_senders enable row level security;
 revoke all on netto_private.daily_senders from anon, authenticated;
 
+-- Het internetadres. Bij IPv6 krijgt één aansluiting een heel netwerk, vaak een /48 of /56; daar telt de /48.
+create or replace function netto_private.visitor()
+returns text language plpgsql stable set search_path = '' as $$
+declare
+  headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
+  address text := btrim(coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for', ''));
+begin
+  return case when family(address::inet) = 6 then network(set_masklen(address::inet, 48))::text else host(address::inet) end;
+exception when invalid_text_representation then return address;
+end $$;
+
+revoke all on function netto_private.visitor() from public, anon, authenticated;
+
 create or replace function public.netto_daily_compare(
   p_day date, p_player uuid, p_puzzle integer, p_g1 integer, p_g2 integer, p_g3 integer, p_score integer, p_offset integer
 ) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   mine smallint;
-  headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
-  address text := coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for');
+  address text := nullif(netto_private.visitor(), '');
   this_hour timestamptz := date_trunc('hour', now());
   sent integer;
 begin

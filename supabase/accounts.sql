@@ -37,7 +37,8 @@ create table if not exists netto_private.account_tries (
   kind text not null,
   who text not null,
   tries integer not null,
-  primary key (slot, kind, who)
+  part integer not null default 0,
+  primary key (slot, kind, who, part)
 );
 
 alter table netto_private.accounts enable row level security;
@@ -49,7 +50,7 @@ revoke all on netto_private.accounts, netto_private.account_sessions, netto_priv
 
 create or replace function netto_private.tidy_name(p_name text)
 returns text language sql stable set search_path = '' as $$
-  select normalize(btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')), NFC);
+  select normalize(btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')), NFKC);
 $$;
 
 -- De nette naam, of null als die niet mag.
@@ -57,12 +58,13 @@ create or replace function netto_private.good_name(p_name text)
 returns text language plpgsql stable set search_path = '' as $$
 declare
   clean text := netto_private.tidy_name(p_name);
-  plain text := regexp_replace(translate(lower(clean), '013457', 'oieast'), '[^[:alpha:]]', '', 'g');
+  plain text := regexp_replace(translate(normalize(lower(clean), NFD), '013457', 'oieast'), '[^[:alpha:]]', '', 'g');
 begin
   if clean !~ '^[[:alnum:]][[:alnum:] _.-]{0,14}[[:alnum:]]$'
     -- Letters die niemand ziet, zoals de lege Koreaanse.
     or clean ~ '[\u115F\u1160\u17B4\u17B5\u3164\uFFA0]'
-    or plain ~ '(fuck|(^|bull|holy|eat)shit|cunt|bitch|nazis?$|hitler|nigg|fagg|rapist|^rape|porn|penis|vagina|whore|slut|pussy|retard|tranny|asshole|^cock|^kkk|kanker|^hoer|neuk|kutwijf)'
+    or (clean ~ '[A-Za-z]' and clean ~ '[\u0370-\u03FF\u0400-\u052F]')
+    or plain ~ '(^nazi|siegheil|gasthe|mongool|^pedo|fuck|(^|bull|holy|eat)shit|cunt|bitch|nazis?$|hitler|nigg|fagg|rapist|^rape|porn|penis|vagina|whore|slut|pussy|retard|tranny|asshole|^cock|^kkk|kanker|^hoer|neuk|kutwijf)'
     or plain in ('admin', 'netto', 'moderator') then
     return null;
   end if;
@@ -82,22 +84,12 @@ declare
   this_slot timestamptz := date_bin('15 minutes', now(), timestamptz '2026-01-01 00:00:00+00');
   so_far integer;
 begin
-  insert into netto_private.account_tries as t (slot, kind, who, tries)
-    values (this_slot, p_kind, md5(this_slot::text || p_who), 1)
-    on conflict (slot, kind, who) do update set tries = t.tries + 1
-    returning t.tries into so_far;
+  insert into netto_private.account_tries as t (slot, kind, who, tries, part)
+    values (this_slot, p_kind, md5(this_slot::text || p_who), 1, pg_backend_pid())
+    on conflict (slot, kind, who, part) do update set tries = t.tries + 1;
+  select sum(t.tries) into so_far from netto_private.account_tries t
+    where t.slot = this_slot and t.kind = p_kind and t.who = md5(this_slot::text || p_who);
   return so_far <= p_max;
-end $$;
-
--- Het internetadres. Bij IPv6 krijgt één aansluiting een heel netwerk, vaak een /48 of /56; daar telt de /48.
-create or replace function netto_private.visitor()
-returns text language plpgsql stable set search_path = '' as $$
-declare
-  headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
-  address text := btrim(coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for', ''));
-begin
-  return case when family(address::inet) = 6 then network(set_masklen(address::inet, 48))::text else host(address::inet) end;
-exception when invalid_text_representation then return address;
 end $$;
 
 -- De rem, VOOR het zware rekenwerk van bcrypt. Volgorde is belangrijk: wie zelf al geremd is, telt niet meer mee
@@ -109,13 +101,13 @@ declare
   this_slot timestamptz := date_bin('15 minutes', now(), timestamptz '2026-01-01 00:00:00+00');
 begin
   delete from netto_private.account_tries t using (
-    select o.slot, o.kind, o.who from netto_private.account_tries o
+    select o.slot, o.kind, o.who, o.part from netto_private.account_tries o
     where o.slot < this_slot order by o.slot limit 500 for update skip locked) old
-    where t.slot = old.slot and t.kind = old.kind and t.who = old.who;
+    where t.slot = old.slot and t.kind = old.kind and t.who = old.who and t.part = old.part;
   -- Eén aansluiting: genoeg voor een klas die tegelijk begint.
   if not netto_private.count_try('work', address, 60) then return false; end if;
   -- Iedereen samen. Eén aansluiting telt hierin voor hooguit 60.
-  if (select sum(least(tries, 60)) from netto_private.account_tries where slot = this_slot and kind = 'work') > 5000 then
+  if (select sum(least(n, 60)) from (select sum(tries) as n from netto_private.account_tries where slot = this_slot and kind = 'work' group by who) w) > 5000 then
     return false;
   end if;
   if p_name is null then return true; end if;
@@ -128,7 +120,7 @@ create or replace function netto_private.was_right(p_name text)
 returns void language sql set search_path = '' as $$
   update netto_private.account_tries t set tries = t.tries - 1
   from (select date_bin('15 minutes', now(), timestamptz '2026-01-01 00:00:00+00') as slot) s
-  where t.slot = s.slot and t.tries > 0
+  where t.slot = s.slot and t.part = pg_backend_pid() and t.tries > 0
     and (t.kind, t.who) in (('pair', md5(s.slot::text || netto_private.visitor() || ' ' || p_name)), ('name', md5(s.slot::text || p_name)));
 $$;
 
@@ -178,7 +170,7 @@ language sql stable set search_path = '' as $$
   select distinct on (r.day) r.day, r.puzzle::smallint, r.g1, r.g2, r.g3, r.score::smallint,
     -- Net als bij netto_daily_compare: alleen wat vandaag binnenkomt, telt voor de ranglijst.
     r.day = today.here, r.day = today.here or coalesce(r.own, false)
-  from jsonb_to_recordset(case when jsonb_typeof(p_results) = 'array' then p_results else '[]' end)
+  from jsonb_to_recordset(case when jsonb_typeof(p_results) <> 'array' then '[]' when jsonb_array_length(p_results) > 4000 then '[]' else p_results end)
       as r(day date, puzzle integer, g1 integer, g2 integer, g3 integer, score integer, own boolean),
     (select (now() at time zone 'utc' + make_interval(mins => greatest(-720, least(840, coalesce(p_offset, 0)))))::date as here) today
   where r.day between date '2026-12-27' and (now() at time zone 'utc')::date + 1
@@ -213,6 +205,7 @@ begin
   if p_player is null or length(asked) not between 1 and 64 or coalesce(octet_length(p_password), 0) not between 8 and 72 then
     return jsonb_build_object('status', 'wrong');
   end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_player::text, 11));
   if not netto_private.may_try(asked) then return jsonb_build_object('status', 'busy'); end if;
   select a.* into who from netto_private.accounts a where lower(a.name) = asked;
   if p_account <> who.id then return jsonb_build_object('status', 'other'); end if;
@@ -221,8 +214,7 @@ begin
     return useless;
   end if;
   perform netto_private.was_right(asked);
-  -- Eén tegelijk per browser, en het wachtwoord mag intussen niet gewijzigd zijn.
-  perform pg_advisory_xact_lock(hashtextextended(p_player::text, 11));
+  -- Het wachtwoord mag intussen niet gewijzigd zijn.
   select a.* into who from netto_private.accounts a where a.id = who.id and a.password = who.password for share;
   if who.id is null then return useless; end if;
   -- Wat deze browser zonder account speelde gaat mee, behalve op dagen die het account al heeft.
@@ -260,9 +252,11 @@ begin
     return jsonb_build_object('status', 'play');
   end if;
   if exists (select 1 from netto_private.accounts a where lower(a.name) = lower(clean)) then return jsonb_build_object('status', 'taken'); end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_player::text, 11));
+  -- Per aansluiting hooguit 35 nieuwe accounts per kwartier: genoeg voor een klas, te weinig om de ranglijst te vullen.
+  if not netto_private.count_try('new', netto_private.visitor(), 35) then return jsonb_build_object('status', 'busy'); end if;
   if not netto_private.may_try(null) then return jsonb_build_object('status', 'busy'); end if;
   hashed := extensions.crypt(p_password, extensions.gen_salt('bf', 10));
-  perform pg_advisory_xact_lock(hashtextextended(p_player::text, 11));
   -- Twee tegelijk met dezelfde naam of uit dezelfde browser: één wint.
   insert into netto_private.accounts (name, password, player) values (clean, hashed, p_player)
     on conflict do nothing returning id into made;
