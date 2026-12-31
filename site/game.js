@@ -192,8 +192,12 @@ export async function play(key, puzzle) {
     for (const field of document.querySelectorAll('.tile input')) field.enterKeyHint = values.every(Boolean) ? 'done' : 'next';
   }
   function look() {
-    if (scene) scene.look(items[at], values[at]);
-    else illustrate(items[at]);
+    if (scene) return scene.look(items[at], values[at])?.then(ahead);
+    illustrate(items[at]);
+  }
+  // Het volgende beeld wordt gebouwd terwijl je deze vraag leest. Dan staat het er straks meteen.
+  function ahead() {
+    if (phase === 'play') (window.requestIdleCallback || setTimeout)(() => { if (phase === 'play') scene?.prepare(items[(at + 1) % 3]); });
   }
   function highlight(i) {
     at = i;
@@ -538,11 +542,12 @@ export async function play(key, puzzle) {
     $('#labels').hidden = false;
     body.classList.toggle('story', Boolean(puzzle.finale));
     if (phase === 'done') {
-      scene.skip(current);
+      const ready = scene.skip(current);
       // Er kan al een getal gekozen zijn voordat het beeld klaar was.
       if (chosen >= 0) scene.together?.(current, chosen);
+      await ready;
     }
-    else look();
+    else await look();
     requestAnimationFrame(() => { if (canvas.isConnected && scene) $('#picture').hidden = true; });
   } catch {
     fallback();
