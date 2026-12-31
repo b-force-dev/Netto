@@ -97,7 +97,7 @@ export class HopWorld {
 
     const skin = airy(matte(), u, 'ding'), leaf = airy(matte({ side:THREE.DoubleSide, roughness:.9 }), u, 'blad'), put = (g, x, z, turn, k = K, y = -.012) => { const m = new THREE.Mesh(g, skin); m.scale.setScalar(k); m.position.set(x, high(x, z) + y, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; s.add(m); return m; };
     const E = Math.PI / 2; put(rail(), 0, 0, E); this.truck = put(truck(), -1.15, 0, E); put(shed(7, 11, true), -8.6, -3.1, .75); put(shed(5.4, 8, false), -11.6, -1.0, .6);
-    this.light = put(lighthouse(), 47, -5.4, .9, K * .62);
+    this.light = put(lighthouse(), 47, -5.4, .9, K * .55);
     const crowd = (g, list, mat = leaf) => { const m = new THREE.InstancedMesh(g, mat, list.length); list.forEach(([x, z, k, y = 0], i) => { O.position.set(x, high(x, z) - .03 + y, z); O.rotation.set(0, i * 2.4, 0); O.scale.setScalar(k); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.frustumCulled = false; s.add(m); return m; };
     const spots = []; for (let i = 0; i < 9000 && spots.length < 700; i++) { const x = -32 + 122 * rnd(i * 1.7), z = 4.5 + 20 * rnd(i * 2.3 + 4) ** 1.4; if (high(x, z) > .62 && noise(x * .4 + 8, 2, z * .35 + 3) > .42) spots.push([x, z, .16 + .18 * rnd(i + 6)]); } crowd(tuft(), spots, skin);
     const trees = []; for (let i = 0; i < 400 && trees.length < 34; i++) { const x = 316 + 95 * rnd(i * 3.1), z = -20 + 34 * rnd(i * 5.3); if (Math.abs(z) > 5.5 && noise(x * .09, 2, z * .09) > .45) trees.push([x, z, .8 + .5 * rnd(i)]); } this.palms = crowd(palm(), trees);
@@ -144,9 +144,9 @@ export class HopWorld {
     this.sun.target.position.set(x, base + .2, .6); this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 15);
     const far = x > 200; this.palms.visible = x > 230; for (const p of this.old) p.visible = x > 200; this.light.visible = !far;
     /* Camera: van opzij zolang de hele vlucht in beeld past; daarna schuin van voren, zodat het spoor achter het toestel naar de verte loopt. */
-    const g = this.stage.rect, wide = g.w / g.h, X = this.x * go, turn = smooth(14, 60, X), away = smooth(60, 420, X), slim = smooth(1.15, .7, wide), phi = mix(mix(.62, mix(.5, .92, slim * smooth(0, 6, X)), go), 1.08, turn), rise = mix(mix(.17, mix(.2, .27, smooth(1, 14, X)), go), mix(.25, .2, away), turn), dir = V(Math.sin(phi), rise, Math.cos(phi)).normalize();
-    const tan = Math.tan(18 * Math.PI / 180), span = mix(3.6, X * .9 * Math.cos(phi) / .878 + 3.5, go), fit = Math.max(span / (2 * tan * .92 * wide), mix(2.5, 3.4, go) / (2 * tan * .9)) + mix(0, .4, go), d = mix(fit, mix(14, 15, away) * Math.max(1, .95 / wide), turn);
-    const at = mix(X / 2 + .1, X - 4.6, turn), look = V(mix(x + .1, at, go), mix(high(0, 0) + .42, mix(.75, 1.5, turn), go), mix(0, -.6, turn));
+    const g = this.stage.rect, wide = g.w / g.h, X = this.x * go, slim = smooth(1.45, .62, wide), turn = smooth(mix(9, 1.5, slim), mix(42, 13, slim), X), away = smooth(60, 420, X), phi = mix(mix(.62, mix(.5, .92, slim * smooth(0, 6, X)), go), 1.08, turn), rise = mix(mix(.17, mix(.2, .27, smooth(1, 14, X)), go), mix(.25, .2, away), turn), dir = V(Math.sin(phi), rise, Math.cos(phi)).normalize();
+    const tan = Math.tan(18 * Math.PI / 180), span = mix(3.6, X * .9 * Math.cos(phi) / .878 + 4.1, go), fit = Math.max(span / (2 * tan * .92 * wide), mix(2.5, 3.4, go) / (2 * tan * .9)) + mix(0, .4, go), d = mix(fit, mix(14, 15, away) * Math.max(1, .95 / wide) * mix(.82, 1, smooth(9, 24, X)), turn);
+    const at = mix(X / 2 + .1, X - mix(3.4, 4.6, smooth(14, 40, X)) * mix(1, .55, slim), turn), look = V(mix(x + .1, at, go), mix(high(0, 0) + .42, mix(.75, 1.5, turn), go), mix(0, -.6, turn));
     this.pose = { look, dir, d, snap:calm() ? 5 : 9 };
   }
   view() { return this.pose; }
