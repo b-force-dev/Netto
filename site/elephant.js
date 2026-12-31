@@ -284,8 +284,8 @@ export class Trunk {
     this.tip = new THREE.Mesh(nib(), hide({ scale:3 }));
     parent.add(this.mesh, this.tip);
   }
-  /* length = hoe lang, now = de tijd voor het zwaaien, head = stand van de kop, up = slurf omhoog, sway = hoe hard hij zwaait */
-  lay(length, now, head, { up = 0, sway = 1 } = {}) {
+  /* length = hoe lang, now = de tijd voor het zwaaien, head = stand van de kop, up = slurf omhoog, sway = hoe hard hij zwaait, tuck = punt naar de mond gekruld */
+  lay(length, now, head, { up = 0, sway = 1, tuck = 0 } = {}) {
     const pts = this.pts, root = A.copy(ROOT).applyMatrix4(head), down = B.set(0, -Math.cos(.62), Math.sin(.62)).transformDirection(head);
     const heavy = smooth(2.35, 2.75, length) * (1 - up); // 0 = hangt vrij, 1 = ligt op de grond
     let lying = 0;
@@ -308,7 +308,7 @@ export class Trunk {
       const s = (ROWS - 1 - i) / (ROWS - 1), out = length * s;
       if (heavy < 1) {
         const curl = smooth(.6, 1, s) * long * (1.25 + .4 * Math.sin(now * .8) * sway), lean = Math.sin(now * 1.15 - out * .9) * .16 * s * sway * (.35 + .65 * long);
-        const a = mix(a0, -.06, smooth(0, .9, out)) + Math.sin(now * .72 - out * .8) * .1 * s * sway + curl + up * (2.5 * smooth(.05, 1, s) - curl * .4);
+        const a = mix(a0, -.06, smooth(0, .9, out)) + Math.sin(now * .72 - out * .8) * .1 * s * sway + curl + up * (2.5 * smooth(.05, 1, s) - curl * .4) - tuck * (curl + 3.05 * smooth(.26, .7, s));
         D.x += Math.sin(lean) * ds; D.y -= Math.cos(a) * Math.cos(lean) * ds; D.z += Math.sin(a) * Math.cos(lean) * ds;
         pts[i].copy(D);
       }
@@ -372,7 +372,7 @@ export function makeTusker() {
   const lids = [1, -1].map(s => { const f = new THREE.Group(); f.position.set(s * eye.x, eye.y - NECK.y, eye.z - NECK.z); f.lookAt(V(s * (eye.x + n.x), eye.y - NECK.y + n.y, eye.z - NECK.z + n.z)); const m = new THREE.Mesh(cap, lidMat), low = new THREE.Mesh(cap, lidMat); low.rotation.x = Math.PI + .3; f.add(m, low); head.add(f); return m; });
   const trunk = new Trunk(g), home = bones[0].position.y, pivot = new THREE.Matrix4(), turn = new THREE.Matrix4();
   /* t = stappen, walk = loopt hij, up = slurf omhoog, now = tijd, length = slurf, nod en look = kop omlaag en opzij, ear = oren wijd */
-  const pose = (t, walk = 1, up = 0, now = 0, { length = 2.15, nod = 0, look = 0, wide = 0, sway = 1 } = {}) => {
+  const pose = (t, walk = 1, up = 0, now = 0, { length = 2.15, nod = 0, look = 0, wide = 0, sway = 1, tuck = 0 } = {}) => {
     for (let i = 0; i < 4; i++) {
       const s = t * Math.PI + (i === 0 || i === 3 ? 0 : Math.PI);
       bones[1 + i].rotation.x = -Math.sin(s) * walk * .36;
@@ -388,7 +388,7 @@ export function makeTusker() {
     const blink = Math.max(0, 1 - Math.abs((now + 1.3) % 4.3 - .12) / .12);
     lids.forEach(m => { m.rotation.x = mix(-.28, .8, blink) + nod * .5; });
     bones[10].rotation.set(.06, 0, Math.sin(now * 1.5) * .16);
-    trunk.lay(length, now, pivot, { up, sway });
+    trunk.lay(length, now, pivot, { up, sway, tuck });
   };
   pose(0, 0);
   return { g, pose, trunk };
