@@ -510,6 +510,8 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .dates a[aria-current]:not(.got) { color:var(--blue); background:#fff }
 .dates a[aria-current]:not(.got)>.icon { opacity:1 }
 .dates .got[aria-current] { box-shadow:0 0 0 2px var(--blue),0 0 0 5px #fff }
+.dates .late { position:absolute; right:7px; bottom:7px; display:grid; padding:3px; border-radius:50%; color:#fff; background:#04204ab8 }
+.dates .late .icon { width:17px; height:17px }
 .dates .arriving { z-index:2 }
 .dates .arriving img { animation:land .8s .25s cubic-bezier(.2,.8,.3,1) backwards }
 @keyframes land { from { opacity:0; transform:scale(1.7) } }
@@ -551,6 +553,8 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .weekdays { font-size:13px }
   .dates>* { border-radius:10px }
   .dates b { left:6px; top:4px; font-size:15px }
+  .dates .late { right:4px; bottom:4px; padding:2px }
+  .dates .late .icon { width:14px; height:14px }
 }
 /* Pagina's met een 3D-beeld: About, How to play en de pagina die niet bestaat. */
 [data-page=about] { --light:var(--soft); overflow-x:clip }

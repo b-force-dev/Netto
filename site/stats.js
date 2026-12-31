@@ -94,7 +94,7 @@ function calendar(page) {
       const image = cover(key);
       days.push(`<a href="${gameLink(key,{from:'calendar'})}" aria-label="${label}" data-day="${key}"
         class="${result ? 'got' : ''}${key === arriving ? ' arriving' : ''}" ${key===today?'aria-current="date"':''}>${
-        image ? `<img src="${image.src}" alt="" width="390" height="520" loading="lazy" decoding="async">` : icon(result ? 'check' : 'play')}<b>${n}</b></a>`);
+        image ? `<img src="${image.src}" alt="" width="390" height="520" loading="lazy" decoding="async">` : icon(result ? 'check' : 'play')}<b>${n}</b>${result && !playedOnTime.has(key) ? `<i class="late">${icon('clock')}</i>` : ''}</a>`);
     }
     arriving = '';
     hide();
@@ -111,7 +111,7 @@ function calendar(page) {
     const image = cover(day.dataset.day), result = completed.get(day.dataset.day);
     if (!image || !day.querySelector('img')) return hide();
     peek.innerHTML = `<img src="${image.src}" alt="" width="390" height="520"><div><strong>${result.score}<small>/100</small></strong>${
-      playedOnTime.has(day.dataset.day) ? '' : `<small>${t('Ingehaald','Played late')}</small>`}<p>${image.q}</p></div>`;
+      `<small>${playedOnTime.has(day.dataset.day) ? t('Op de dag zelf','On the day') : t('Ingehaald','Played late')}</small>`}<p>${image.q}</p></div>`;
     peek.hidden = false;
     const box = peek.offsetParent.getBoundingClientRect(), at = day.getBoundingClientRect();
     const place = (middle, size, low, high) => Math.max(low, Math.min(high - size, middle - size/2));
