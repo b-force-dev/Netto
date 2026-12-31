@@ -1,16 +1,15 @@
-// De mobiele telefoon uit 1983: zo groot als een baksteen, met een dikke antenne, in zijn oplader. Elk uur wachten kost een kop koffie.
+// De mobiele telefoon uit 1983: zo groot als een baksteen, met een dikke antenne, in zijn oplader. De wekker ernaast telt de uren van de gok.
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
 import { matte, blot } from '../studio.js';
 import { glowTexture } from '../models.js';
-import { rnd } from '../worlds.js';
-import { follow, framing } from './diorama.js';
-import { tamed } from './flow.js';
+import { framing } from './diorama.js';
+import { glide } from './flow.js';
 import { mood } from './growth.js';
 import { tau } from './kit.js';
 
 // Maten in centimeters.
-const SHELL='#efe5d0', EDGE='#d8cbb2', DARK='#2b2a33', GREY='#4a4954', MOST=560;
+const SHELL='#efe5d0', EDGE='#d8cbb2', DARK='#2b2a33', GREY='#4a4954';
 const SIDE=[[-3.9,.4],[-3.5,0],[3.3,0],[4.2,.7],[4.35,2.9],[3.7,4.3],[2.75,5.4],[2.6,7],[2.6,16.4],[3.0,17.8],[3.35,19],[3.3,21.1],[2.7,22],[-2.9,22],[-3.7,21.4],[-3.9,20.4]];
 const phone=()=>bake((g,{ plate,box,disc,rod,ball,lathe,ring })=>{
   const s=(m,k=.35)=>shine(m,k);
@@ -41,29 +40,29 @@ const dock=()=>bake((g,{ plate,box,ball,curve,disc })=>{
   s(box(g,'#23222a',0,1.45,6.95,4.6,.9,.2,.08)).rotation.x=-.86;
   curve(g,'#23222a',[[0,1,-7.3],[.4,.45,-9.4],[-3.2,.32,-11.2],[-7.4,.32,-9.2],[-11.5,.32,-10.4],[-16.5,.32,-7.6]],.32);
 });
-const mug=()=>bake((g,{ lathe,mesh })=>{
-  const s=m=>shine(m,.5);
-  s(lathe(g,'#ffffff',[[0,.12],[2.5,.0],[2.9,.35],[3.55,1.3],[3.75,3],[3.75,7.1],[3.62,7.25],[3.45,7.1],[3.4,5.6]],18));
-  s(lathe(g,'#6a4630',[[3.42,5.9],[0,5.9]],18));
-  s(mesh(g,new THREE.TorusGeometry(1.75,.42,6,16,Math.PI*1.3).rotateZ(-Math.PI*.65),'#ffffff',4.15,3.9,0)).scale.set(.95,1.05,1);
+// Een wekker op een voet met een lichtbalkje: de wijzers en het balkje tellen de uren van de gok.
+const ROUND=15.2, FACE=4.1;
+const alarm=()=>bake((g,{ disc,ring,ball,box,rod,group })=>{
+  const s=(m,k=.6)=>shine(m,k), flat=m=>{ m.rotation.x=Math.PI/2; return m; };
+  s(box(g,'#2f7f7b',0,3.1,0,18.5,6.2,8.6,1)); box(g,'#1c1822',0,3.1,4.32,16.4,4.5,.2,.3); for (const x of [-7,7]) box(g,'#23222a',x,.1,0,2.4,.4,7,.1);
+  s(flat(disc(g,'#3f9a94',0,ROUND,0,7.9,6.4,7.9,56))); s(ring(g,'#e9c46a',0,ROUND,3.3,7.5,.55),.8); flat(disc(g,'#fff6e2',0,ROUND,3.35,7.2,.3,7.2,56));
+  for (let i=0;i<12;i++) { const a=i/12*tau, m=box(g,DARK,Math.sin(a)*6.1,ROUND+Math.cos(a)*6.1,3.56,i%3?.3:.6,i%3?.9:1.5,.12); m.rotation.z=-a; }
+  for (const q of [-1,1]) { s(rod(g,'#e9c46a',[q*3.6,ROUND+6.6,0],[q*4.9,ROUND+9,0],.4),.8); const b=group(g,q*4.9,ROUND+8.8,0); b.rotation.z=-q*.5; s(ball(b,'#e9c46a',0,.4,0,3,1.9,3),.85); s(ball(b,'#c99b3f',0,2.4,0,.5),.8); s(rod(g,'#e9c46a',[q*4,ROUND-6.4,0],[q*5,6,0],.55),.8); }
+  s(rod(g,'#c99b3f',[0,ROUND+7.4,0],[0,ROUND+10,0],.35),.8); s(ball(g,'#c99b3f',0,ROUND+10.2,0,1.1,.8,.8),.8);
 });
-const TINTS=['#e8a63a','#3f9a94','#f4e6cd','#c9683a','#8a4b3a'];
-// Kopjes staan in torens rond de telefoon; voor het toestel blijft het vrij.
-const spots=[];
-{
-  const towers=[];
-  for (let i=0;i<900&&towers.length<150;i++) {
-    const a=i*2.399963+2.2, r=5.2*Math.sqrt(i+.5), x=12.4+Math.sin(a)*r, z=-1.5+Math.cos(a)*r*.95;
-    if (x<9.8&&z>-12.5||z>12) continue; // rond en voor het toestel blijft het vrij
-    if (towers.some(q=>Math.hypot(q[0]-x,q[1]-z)<9.1)) continue;
-    towers.push([x,z,i]);
-  }
-  towers.forEach(([x,z,s],k)=>{ for (let l=0;l<24;l++) spots.push([Math.hypot(x-12.4,z+1.5)*.95+l*5.2+rnd(s)*3,x,z,l,s]); });
-  spots.sort((a,b)=>a[0]-b[0]); spots.length=Math.min(spots.length,MOST);
+function readout() {
+  const c=document.createElement('canvas'), x=c.getContext('2d'); c.width=768; c.height=200;
+  const map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=8; let shown;
+  return { map,show(n) {
+    const text=n?n.toLocaleString('en-US',{ useGrouping:'always' }):'?', word=n===1?'HOUR':'HOURS', key=text+word; if (key===shown) return; shown=key;
+    x.fillStyle='#1c1822'; x.fillRect(0,0,768,200); x.textBaseline='middle'; x.textAlign='left'; let size=170, a, b;
+    do { size-=6; x.font=size+'px "Archivo Black",sans-serif'; a=x.measureText(text).width; x.font=size*.52+'px "Archivo Black",sans-serif'; b=x.measureText(word).width; } while (a+b+34>720);
+    const from=(768-a-b-34)/2; x.fillStyle='#ffb648'; x.fillText(word,from+a+34,104+size*.13); x.font=size+'px "Archivo Black",sans-serif'; x.fillText(text,from,104); map.needsUpdate=true;
+  } };
 }
 export function brick(root,kit) {
   mood(root,{ sky:1.45,key:2.9,rim:2.6,keyColor:'#fff0d6' });
-  const dir=[-2.7,2.9,10], all=kit.group(root), frame=framing(all,dir,7.3,7.2), walk=follow(8), skin=matte();
+  const dir=[-2.7,2.9,10], all=kit.group(root), frame=framing(all,dir,7.3,7.2), skin=matte();
   const set=kit.group(all), handset=kit.group(set,0,1.35,-.6);
   set.rotation.y=-.06; handset.rotation.x=-.1; kit.mesh(handset,phone(),skin); kit.mesh(set,dock(),skin);
   // Rode cijferstreepjes en een laadlampje dat rustig ademt.
@@ -73,27 +72,20 @@ export function brick(root,kit) {
   kit.mesh(set,new THREE.SphereGeometry(.3,14,10),lamp,3.5,2.25,6.75);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),color:'#ff6a3d',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false })); glow.position.set(3.5,2.4,7.3); set.add(glow);
   blot(all,10.5,12.5,'#3a0716',.75,.02);
-  const cups=kit.batch(all,mug(),matte({ roughness:.55 }),MOST), dark=new THREE.InstancedMesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({ map:glowTexture(),color:'#3a0716',transparent:true,opacity:.75,depthWrite:false }),160);
-  dark.count=0; dark.frustumCulled=false; dark.renderOrder=1; all.add(dark);
-  const o=new THREE.Object3D(); let drawn=-1;
+  const clock=kit.group(all,18.6,0,-1.2), hours=readout(); clock.rotation.y=-.3; kit.mesh(clock,alarm(),matte({ roughness:.5 })); blot(clock,11,7,'#3a0716',.7,.02);
+  kit.mesh(clock,new THREE.PlaneGeometry(15.8,FACE),new THREE.MeshBasicMaterial({ map:hours.map,toneMapped:false }),0,3.1,4.45);
+  const hands=[[3.6,.75,3.62],[5.5,.5,3.78]].map(([l,w,z])=>{ const h=kit.group(clock,0,ROUND,z); kit.box(h,DARK,0,l/2-.5,0,w,l+1,.12,.05); return h; }); kit.ball(clock,'#e9c46a',0,ROUND,3.85,.6,.6,.25);
+  frame([[-8,28.5,0,36,-8,8]]);
+  let want=0, now=0;
   return {
-    height:7.8,width:6.6,dir,look:[0,0,0],halo:'#ffa37a',
-    set(n) { walk.set(n?tamed(n,150,MOST):0); },
+    height:7.8,width:7,dir,look:[0,0,0],halo:'#ffa37a',
+    // Hooguit een halve dag draaien om bij het nieuwe uur te komen.
+    set(n) { hours.show(n); want=n; now=Math.max(n-12,Math.min(n+12,now)); },
     update(t,dt) {
-      const now=walk.step(dt), count=Math.ceil(now-1e-6), beat=.5+.5*Math.sin(t*1.9);
+      const beat=.5+.5*Math.sin(t*1.9);
       lamp.color.setRGB(1,.28+.3*beat,.12+.14*beat); glow.scale.setScalar(3+2.6*beat); red.color.setRGB(1,.2+.16*beat,.12);
-      if (now===drawn) return;
-      drawn=now;
-      let l=-9, r=9, back=-9, front=9, top=36, floor=0;
-      cups.update(count,(o,i)=>{
-        const [,x,z,k,s]=spots[i], pop=i===count-1?Math.max(.05,Math.min(1,now-i)):1;
-        o.position.set(x+Math.sin(k*.9+s)*.12*k**.7,k*6.05+(1-pop)*5,z+Math.cos(k*1.1+s)*.12*k**.7); o.rotation.y=s*1.7+k*2.1; o.scale.setScalar(pop);
-        l=Math.min(l,x-4); r=Math.max(r,x+4); back=Math.min(back,z-4); front=Math.max(front,z+4); top=Math.max(top,k*6.05+8);
-        if (!k) { const q=floor++; if (q<160) { const p=dark; o.updateMatrix(); const m=new THREE.Matrix4().makeScale(6.4,1,6.4).setPosition(x,.05,z); p.setMatrixAt(q,m); } }
-        return TINTS[(s*3+k*2)%5];
-      });
-      dark.count=Math.min(160,floor); dark.instanceMatrix.needsUpdate=true;
-      frame(count?[[-6,8,0,36,-7,7],[l*.9,r*.9,0,top,back*.8,front]]:[[-8,8,0,36,-8,8]]);
+      now+=(want-now)*glide(dt,5); if (Math.abs(want-now)<.004) now=want;
+      hands[0].rotation.z=-(now%12)/12*tau; hands[1].rotation.z=-(now%1)*tau;
     },
   };
 }
