@@ -308,7 +308,7 @@ export class Trunk {
       const s = (ROWS - 1 - i) / (ROWS - 1), out = length * s;
       if (heavy < 1) {
         const curl = smooth(.6, 1, s) * long * (1.25 + .4 * Math.sin(now * .8) * sway), lean = Math.sin(now * 1.15 - out * .9) * .16 * s * sway * (.35 + .65 * long);
-        const a = mix(a0, -.06, smooth(0, .9, out)) + Math.sin(now * .72 - out * .8) * .1 * s * sway + curl + up * (2.5 * smooth(.05, 1, s) - curl * .4) - tuck * (curl + 3.05 * smooth(.26, .7, s));
+        const a = mix(a0, -.06, smooth(0, .9, out)) + Math.sin(now * .72 - out * .8) * .1 * s * sway + curl + up * (2.5 * smooth(.05, 1, s) - curl * .4) - (tuck ? curl * tuck + 3.05 * smooth(1 - .74 * tuck, 1.44 - .74 * tuck, s) : 0);
         D.x += Math.sin(lean) * ds; D.y -= Math.cos(a) * Math.cos(lean) * ds; D.z += Math.sin(a) * Math.cos(lean) * ds;
         pts[i].copy(D);
       }

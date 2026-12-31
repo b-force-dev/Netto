@@ -48,8 +48,23 @@ function belly(skin) {
   return v=>{ skin.morphTargetInfluences[0]=v; };
 }
 
+// Een rekenteken van opgedroogde modder dat de ronding van zijn huid volgt. Alleen voor het startscherm.
+function mud(skin,mark,y,z,size,turn) {
+  const P=skin.attributes.position, near=[]; for (let i=0; i<P.count; i++) if (P.getX(i)>.2&&Math.hypot(P.getY(i)-y,P.getZ(i)-z)<size) near.push([P.getX(i),P.getY(i),P.getZ(i)]);
+  // De buitenste huid op deze plek, zacht gemiddeld.
+  const out=(Y,Z)=>{ let a=0,b=0; for (const p of near) { const w=Math.exp(-((p[1]-Y)**2+(p[2]-Z)**2)/.0032+p[0]*9); a+=w*p[0]; b+=w; } return a/b+.012; };
+  const pos=[], idx=[], shape=(cx,cy,w,h,spin)=>{ // een staaf met ronde, wat rafelige uiteinden
+    const at=pos.length/3, N=14, M=4;
+    for (let i=0; i<=N; i++) for (let j=0; j<=M; j++) { const u=i/N*2-1, v=j/M*2-1, k=Math.sqrt(1-Math.abs(u)**7)*(.9+.2*rnd(i*3+j+w*50)), X=cx+u*w/2, Y=cy+v*h/2*k, c=Math.cos(spin+turn), s=Math.sin(spin+turn), Q=y+X*s+Y*c, R=z-(X*c-Y*s); pos.push(out(Q,R),Q,R); if (i<N&&j<M) { const a=at+i*(M+1)+j; idx.push(a,a+M+1,a+1,a+1,a+M+1,a+M+2); } }
+  }, t=size*.21;
+  if (mark!=='÷') { shape(0,0,size,t,mark==='×'?Math.PI/4:0); shape(0,0,size,t,mark==='×'?-Math.PI/4:Math.PI/2); }
+  else { shape(0,0,size,t,0); shape(0,size*.34,t*1.15,t*1.15,0); shape(0,-size*.34,t*1.15,t*1.15,0); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g,new THREE.MeshStandardMaterial({ color:'#c9a681',roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4 }));
+}
+
 export function savanna(root,kit,item) {
-  const { group,sign }=kit, scene=root.parent;
+  const scene=root.parent;
   heaven(root);
   mood(root,{ sky:1.35,skyColor:'#d9c9e6',groundColor:'#b98352',key:9.5,keyColor:'#ffb968',rim:1.25,rimColor:'#ffd9c2' });
   const [,sun,fill]=scene.children.filter(o=>o.isLight);
@@ -64,14 +79,7 @@ export function savanna(root,kit,item) {
   const beast=makeTusker(), body=beast.g, skins=body.children.filter(m=>m.isSkinnedMesh), swell=belly(skins[0]);
   body.position.copy(SPOT); body.rotation.y=YAW; root.add(body);
   body.traverse(m=>{ if (m.isMesh) m.castShadow=m.receiveShadow=true; });
-  // Op het startscherm: rekentekens van opgedroogde modder op zijn huid.
-  if (item.signs) {
-    const rest=new THREE.Mesh(skins[0].geometry,new THREE.MeshBasicMaterial()), ray=new THREE.Raycaster();
-    for (const [mark,y,z,size,turn] of [['+',2.2,-.15,.27,.1],['÷',1.95,-1.12,.25,-.12],['×',1.62,.78,.2,.06]]) {
-      ray.set(V(3,y,z),V(-1,0,0)); const hit=ray.intersectObject(rest)[0]; if (!hit) continue;
-      const g=sign(body,'#c4a27c',mark,0,0,0,size,.03); g.position.copy(hit.point); g.lookAt(hit.point.clone().add(hit.face.normal)); g.rotateZ(turn);
-    }
-  }
+  if (item.signs) for (const [mark,y,z,size,turn] of [['+',2.02,-.36,.3,.1],['÷',1.9,-1.08,.27,-.1],['×',1.47,.74,.2,.08]]) body.add(mud(skins[0].geometry,mark,y,z,size,turn));
   const green=leafy({ glow:.42 }), bite=new THREE.Mesh(tuft(),green); bite.castShadow=true; beast.trunk.tip.add(bite);
   bite.rotation.x=Math.PI/2; bite.position.set(0,-.02,.03);
 
@@ -123,8 +131,8 @@ export function savanna(root,kit,item) {
      Elk punt legt een grens op aan afstand en midden; de strengste telt. */
   const pts=Array.from({ length:12 },()=>V()), view={ tilt:.13,used:0 }, F=V(), U=V(), eye=V(), look=V();
   scene.onBeforeRender=(_,scene2,c)=>{
-    const tan=Math.tan(c.fov*Math.PI/360), v=c.view?.enabled&&c.view; let w=c.aspect*.93, tall=.92;
-    if (v) { const H=v.fullHeight, px=v.fullWidth/2-v.offsetX, py=H/2-v.offsetY; w=(2*Math.min(px,v.fullWidth-px)-20)/H; tall=(2*Math.min(py,H-py)-20)/H; if (item.signs) { w*=.96; tall*=.94; } }
+    const tan=Math.tan(c.fov*Math.PI/360), v=c.view?.enabled&&c.view; let w=c.aspect*mix(1.2,.93,smooth(.4,.9,c.aspect)), tall=.92;
+    if (v) { const H=v.fullHeight, px=v.fullWidth/2-v.offsetX, py=H/2-v.offsetY; w=(2*Math.min(px,v.fullWidth-px)-20)/H; tall=(2*Math.min(py,H-py)-20)/H; if (item.signs) { w*=.96; tall*=.94; } else w*=mix(1,.93,smooth(.5,.8,w)); }
     const X=tan*w, Y=tan*tall; F.set(0,view.tilt,1).normalize(); U.set(0,1,0).addScaledVector(F,-F.y).normalize();
     let l=-1e9,q=-1e9,b=-1e9,t=-1e9;
     for (let i=0; i<view.used; i++) { const p=pts[i], u=p.dot(U), f=p.dot(F); q=Math.max(q,p.x+X*f); l=Math.max(l,-p.x+X*f); t=Math.max(t,u+Y*f); b=Math.max(b,-u+Y*f); }
@@ -157,7 +165,7 @@ export function savanna(root,kit,item) {
       bite.scale.setScalar(Math.max(1e-3,Math.max(held,s.on)*1.1)); bite.visible=held>.01||s.on>.4;
       air.green.value=s.sea; range.visible=s.sea>.01; range.scale.y=Math.max(.01,s.sea); range.position.y=-.4*(1-s.sea);
       swell(s.fat);
-      beast.pose(0,0,s.up*.8,dt?t:.9,{ length:2.2,nod:s.sad*.27+s.eat*(.1-.12*tuck),look:-.03,wide:s.joy*.75-s.sad*.6,sway:1-.75*Math.max(s.sad,s.eat),tuck:tuck*.95 });
+      beast.pose(0,0,s.up*.8,dt?t:.9,{ length:2.2,nod:s.sad*.27+s.eat*(.1-.12*tuck),look:-.03,wide:s.joy*.75-s.sad*.6,sway:1-.75*Math.max(s.sad,s.eat),tuck:tuck*.86 });
       // Wat er in beeld moet: kop, oor, rug, staart, slurf, poten en de maaltijd.
       let i=0; const put=(x,y,z)=>pts[i++].set(x,y,z), along=(f,y,side=0)=>put(SPOT.x+WAY.x*f+WAY.z*side,ground+y,SPOT.z+WAY.z*f-WAY.x*side), m=mix(.85,.42,smooth(2.5,6.5,r))*(1-s.on);
       along(1.7,3.45); along(2.95,1.7,.4); along(3.05,mix(.25,1.4,s.on),.2); along(-2.1,2.3); along(1.2,mix(0,.5,s.on),.6); along(-1.2,mix(0,.5,s.on),.6);
