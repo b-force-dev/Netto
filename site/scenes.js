@@ -2,7 +2,7 @@
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
 import { LaunchWorld } from './launchpad.js';
 import { LitterWorld } from './litter.js';
-import { FlightWorld } from './firstflight.js';
+import { HopWorld } from './firsthop.js';
 import { reveals } from './reveal.js';
 import { ZooWorld, face, board } from './zoo.js';
 import { KittyHawkWorld } from './kittyhawk.js';
@@ -49,7 +49,7 @@ export function scenes(puzzle, canvas, setColour) {
     litter: () => new LitterWorld(stage),
     fleet: () => new JetWorld(stage),
     dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
-    flight: () => new FlightWorld(stage),
+    flight: () => new HopWorld(stage),
     tower: () => new LaunchWorld(stage),
     'time-elephant': () => new ZooWorld(stage),
     'time-flyer': () => new KittyHawkWorld(stage),
