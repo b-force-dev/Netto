@@ -60,18 +60,6 @@ const paths = {
 };
 export const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
 
-// Proef: drie indelingen van bovenbalk en menu. Kies er een met ?menu=1, 2 of 3.
-const plans = {
-  1: { top:['how','calendar','leaderboard','account'], tiles:['stats','submit','settings','about'] },
-  2: { top:['how','calendar','account'], rows:['calendar','leaderboard','stats','submit','settings','about'] },
-  3: { top:['how','calendar','leaderboard','stats','settings'], person:true, tiles:['submit','about'] },
-};
-function plan() {
-  try {
-    if (plans[params.get('menu')]) sessionStorage.setItem('menu', params.get('menu'));
-    return plans[sessionStorage.getItem('menu')] || plans[1];
-  } catch { return plans[1]; }
-}
 const glyphs = { leaderboard:'trophy', submit:'pen', account:'person', about:'info' };
 const label = id => id === 'about' ? t('Over', 'About') : names[id];
 
@@ -81,7 +69,7 @@ export function header(page) {
     `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''}>${content}</a>`;
   return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     <nav aria-label="${t('Snel naar', 'Shortcuts')}">
-    ${plan().top.map(id => id === 'calendar'
+    ${['how', 'calendar', 'leaderboard', 'account'].map(id => id === 'calendar'
       ? tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), days ? icon('flame') + days : icon('calendar'), days ? 'streak' : '')
       : tool(id, id === 'account' ? esc(read('account')?.name || names.account) : names[id], icon(glyphs[id] || id))).join('')}</nav></header>`;
 }
@@ -96,7 +84,6 @@ function menuContent(page) {
     if (key > today || key < firstDay && !result) return `<span>${body}</span>`;
     return `<a href="${href('', { daily:key })}" ${result ? 'class="done"' : ''} ${key === today ? 'data-today' : ''} aria-label="${dateText(key, { weekday:'long', month:'long', day:'numeric' })}${result ? ', ' + result.score + '/100' : ''}">${body}</a>`;
   }).join('');
-  const { tiles, rows, person } = plan(), me = read('account')?.name;
   const link = id => `<a href="${href(id)}" ${here(id)}>${icon(glyphs[id] || id)}${label(id)}</a>`;
   return `<div class="drawer-head">
       <button class="nav-key" aria-label="${t('Menu sluiten','Close menu')}" autofocus>${icon('exit')}</button>
@@ -106,7 +93,7 @@ function menuContent(page) {
       <a class="today" href="${href('', { daily:today })}">
         <span><small>${dateText(today, { weekday:'long', month:'long', day:'numeric' })}</small>${t('De Daily', 'The Daily')}</span>
         ${score == null ? `<b>${icon('play')}</b>` : `<b>${score}<small>/100</small></b>`}</a>
-      ${rows ? `<div class="rows">${rows.map(link).join('')}</div>` : `<section>
+      <section>
         <a class="more" href="${href('calendar')}" ${here('calendar')}>${icon('calendar')}${t('Deze week', 'This week')}
           <span>${days ? icon('flame') + days : t('Kalender', 'Calendar')}${icon('next')}</span></a>
         <div class="week">${week}</div>
@@ -116,8 +103,7 @@ function menuContent(page) {
           <span>${t('Bekijk alles', 'See all')}${icon('next')}</span></a>
         <ol class="top" aria-busy="true"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ol>
       </section>
-      <div class="tiles">${tiles.map(link).join('')}</div>`}
-      ${person ? `<a class="person" href="${href('account')}" ${here('account')}>${icon('person')}<span>${me ? esc(me) : t('Account maken of inloggen', 'Create account or log in')}</span>${icon('next')}</a>` : ''}
+      <div class="tiles">${['stats', 'submit', 'settings', 'about'].map(link).join('')}</div>
     </nav>`;
 }
 // De top drie van vandaag. Zonder server of zonder namen blijft alleen de link naar de ranglijst over.
@@ -155,8 +141,7 @@ export function navigation(page, backLink) {
     };
     trigger.setAttribute('aria-expanded', 'true');
     drawer.showModal();
-    const top = drawer.querySelector('.top');
-    if (top) menuTop(top);
+    menuTop(drawer.querySelector('.top'));
   };
 }
 export const action = (url, label, glyph = 'arrow', cls = 'primary') =>
