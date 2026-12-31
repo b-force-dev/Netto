@@ -7,7 +7,7 @@ import { matte, blot } from '../studio.js';
 import { ground, mood } from './growth.js';
 import { noise, place } from './anatomy.js';
 import { person } from './tailor.js';
-import { jumper } from './flop.js';
+import { highJump } from './highjump.js';
 import { david } from './marble.js';
 import { giant } from './mainstreet.js';
 
@@ -32,48 +32,10 @@ function actor(parent,kit,key,cm,look) {
   return { g,eye:.93*cm,look(up,side=0) { turn.rotation.set(-up,side,0,'YXZ'); } };
 }
 
-/* ---------- 2. hoogspringen ---------- */
-const mattress=()=>bake((g,{ box })=>{
-  for (let i=0;i<2;i++) box(g,i?'#2f6fe0':'#2558bd',0,16+31*i,0,400,31,250,7);
-  box(g,'#4b93ff',0,68,0,410,14,260,6); for (const y of [32,61]) box(g,'#ffd34a',0,y,0,412,3.5,262,1.5);
-  for (const x of [-150,-50,50,150]) box(g,'#e9f2ff',x,68,130,3,10,1.5,.5);
-});
-const stand=()=>bake((g,{ box,disc })=>{ box(g,'#21305a',0,4,0,58,8,72,3.5); box(g,'#ffd34a',0,8.6,0,46,1.6,60,.8); disc(g,'#21305a',0,14,0,7,14,5,18); });
+// De houding van de tweede bezoeker bij het beeld.
 const JUDGE={ style:'short',hair:'#d9d4cd',brows:'#b5aea6',coat:'#24427f',pants:'#f0e6d2',tie:'#ef5b4a',shoes:'#f7f1e6',sole:'#c9bfae',skin:'#e0ab88',rough:1.8,pose:{
   legs:[{ knee:[.11,.505,.018],ankle:[.125,.085,-.01],front:[.25,0,1] },{ knee:[-.11,.505,.018],ankle:[-.125,.085,-.01],front:[-.25,0,1] }],
   arms:[{ elbow:[.275,1.2,-.09],wrist:[.09,1.0,-.185],front:[1,.2,0],down:[-.95,-.25,.0],palm:[0,0,-1] },{ elbow:[-.275,1.2,-.09],wrist:[-.09,.965,-.18],front:[-1,.2,0],down:[.95,-.2,.0],palm:[0,0,-1] }] } };
-function highJump(root,kit) {
-  const { group,mesh,rod,solid }=kit;
-  mood(root,{ sky:1.4,key:3,rim:2.4,from:[-3,9,8] });
-  const floor=group(root,0,-3.35,0), track=new THREE.Color('#d8643f'), dust=new THREE.Color('#bf5236'), tone=new THREE.Color();
-  ground(floor,{ rx:8.5,rz:5.6,fade:.6,color:(x,z)=>tone.copy(dust).lerp(track,noise(x*1.1,3,z*1.1)) });
-  const world=group(floor); world.rotation.y=.86; world.position.set(.35,0,-1.15); // de lat loopt schuin de diepte in, zodat de boog van de springer te zien is
-  const mat=group(world,0,0,-158); mesh(mat,once('mat',mattress),matte()); blot(mat,280,190,'#4a1420',.5,.6);
-  const posts=[-1,1].map(s=>{ const g=group(world,s*204,0,0); mesh(g,once('stand',stand),matte()); blot(g,52,58,'#4a1420',.55,.5); return { g,pole:mesh(g,new THREE.CylinderGeometry(3,3.4,1,16).translate(0,.5,0),'#f7f9ff'),rest:kit.box(g,'#ffd34a',-s*4,0,0,12,4,8,1) }; });
-  const bar=group(world), parts=group(bar); for (let i=0;i<9;i++) rod(parts,i%2?'#fff7ea':'#ff4f3f',[-201+i*44.67,0,0],[-201+(i+1)*44.67,0,0],1.9); solid(parts);
-  const flyer=group(world), body=mesh(flyer,once('jumper',jumper),matte()); body.rotation.y=Math.PI/2+.32; // +x van het lijf wijst naar de mat, iets schuin zoals bij een echte aanloop
-  const judge=actor(world,kit,'judge',178,JUDGE); blot(judge.g,44,36,'#4a1420',.55,.5);
-  const shade=blot(world,1,1,'#3d0f1c',.42,.7), puff=kit.clouds(root,'#c9eef6',[[-3.7,2.6,-3.6,.6],[3.8,3.0,-3.8,.5]]), tall=glide(150), mist=skyline(root,kit,'#e6fbff');
-  return {
-    height:7.4,width:7,dir:[.2,1.35,10],look:[-.1,-.25,0],halo:'#8fe6f2',
-    set(n) { tall.set(n); },
-    update(t,dt) {
-      const n=tall.step(dt), k=dt?1-Math.exp(-dt*7):1, fit=6.35/both(n+70,352), size=Math.max(100,.55/fit), wide=Math.max(1,size/100*.8), thick=Math.max(1,.016/fit/1.9);
-      world.scale.setScalar(fit);
-      for (const [i,{ g,pole,rest }] of posts.entries()) { g.position.x=(i?1:-1)*204*wide; pole.scale.set(thick,n+22,thick); rest.position.y=n-6; }
-      bar.position.y=Math.max(n-1.9,1.9*thick); bar.scale.set(wide,thick,thick);
-      // De mat ligt altijd een stuk lager dan de lat.
-      const low=clamp((n-30)/110,.06,1); mat.scale.y=low;
-      const drift=Math.sin(t*.9);
-      flyer.scale.setScalar(size); flyer.position.set(6*wide,Math.max(n+size*.165,89)+size*.012*drift, // bij een heel lage lat springt hij er ruim overheen
-        size*.02*Math.sin(t*.6)); flyer.rotation.x=.05*Math.sin(t*.9+.7);
-      shade.scale.set(size*.36,1,size*.75); shade.position.set(0,75*low+.8,-60);
-      judge.g.position.set(262*wide,0,34); judge.g.rotation.y=-2.05; judge.look(clamp(Math.atan2(n+10-judge.eye,250),-.45,.75),.1);
-      floor.rotation.y=.04*Math.sin(t*.35);
-      puff(t); mist(n,t,k);
-    },
-  };
-}
 
 /* ---------- 3. David ---------- */
 const plinth=()=>bake((g,{ lathe })=>{ lathe(g,'#cdbfd8',[[0,0],[.29,0],[.29,.03],[.275,.04],[.275,.86],[.29,.88],[.3,.9],[.3,.97],[.285,1],[0,1]],64); });
