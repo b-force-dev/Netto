@@ -40,12 +40,17 @@ export function shiftDay(key, n) {
   return dateKey(d);
 }
 
-// De eerste Daily. Nieuwe puzzels komen achteraan, zodat gespeelde dagen niet veranderen.
+// De eerste Daily. Een nieuwe volgorde krijgt een eigen begindag, zodat gespeelde dagen niet veranderen.
 export const firstDay = '2026-12-27';
-const dailyOrder = [1, 5, 13, 2, 6, 14, 3, 10, 17, 4, 15, 8, 11, 18, 12, 9, 16, 19, 26, 23, 20, 25, 22, 27, 24, 21, 28, 30, 32, 33, 34, 35, 36, 37, 39, 40, 41, 42];
+const orders = [
+  // Vanaf de lancering: de sterkste eerst, en hetzelfde onderwerp of rekenteken niet vlak na elkaar.
+  ['2027-01-11', [1, 3, 9, 19, 36, 42, 13, 2, 12, 18, 25, 26, 40, 6, 10, 28, 35, 21, 5, 32, 37, 14, 17, 23, 30, 11, 24, 16, 34, 4, 22, 15, 33, 27, 20, 39]],
+  [firstDay, [1, 5, 13, 2, 6, 14, 3, 10, 17, 4, 15, 37, 11, 18, 12]],
+];
 export function dailyId(key) {
-  const d = dayIndex(key) - dayIndex(firstDay);
-  return dailyOrder[((d % dailyOrder.length) + dailyOrder.length) % dailyOrder.length];
+  const [start, ids] = orders.find(([day]) => key >= day) || orders.at(-1);
+  const d = dayIndex(key) - dayIndex(start);
+  return ids[((d % ids.length) + ids.length) % ids.length];
 }
 
 export function streak(keys, today = dateKey()) {
