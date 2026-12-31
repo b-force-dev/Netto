@@ -27,7 +27,7 @@ function words() {
       <p>${friend && result ? t(`Je vriend haalde ${friend.score}, jij ${result.score}.`, `Your friend scored ${friend.score}. You scored ${result.score}.`)
         : friend ? t(`Je vriend haalde ${friend.score} van de 100. Kun jij dat ${friend.score < 100 ? 'beter' : 'ook'}?`,
         `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
-        : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must add up.')}</p>
+        : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must fit one sum.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
         ${result ? seeResult(result.score) : icon('play') + cta}</a></div>`;
   // De uitleg brengt je daarna terug naar de uitdaging van je vriend.

@@ -138,7 +138,7 @@ function bars(rows) {
 export function hint(puzzle, values, at) {
   const [a, b] = values, full = values.every(Boolean);
   if (full && fits(puzzle, values)) return '';
-  if (at < 2) return full ? t('Nu moet je som nog kloppen.', 'Now make it add up.') : at ? t('Deze ook wel.', 'And this one too.') : t('Deze weet je vast.', 'You probably know this one.');
+  if (at < 2) return full ? t('Nu moet je som nog kloppen.', 'Now make the sum fit.') : at ? t('Deze ook wel.', 'And this one too.') : t('Deze weet je vast.', 'You probably know this one.');
   return a && b ? t(`Geen idee? Reken het uit: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`, `No idea? Work it out: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`) : t('Doe eerst de andere twee.', 'Do the other two first.');
 }
 
@@ -208,7 +208,7 @@ export async function play(key, puzzle) {
     highlight(i);
     const question = items[i].q;
     $('#ask p').textContent = question;
-    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}${newcomer ? ' ' + t('Jouw drie antwoorden moeten samen één som vormen.', 'Your three answers must add up.') : ''}</small>`);
+    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}${newcomer ? ' ' + t('Jouw drie antwoorden moeten samen één som vormen.', 'Your three answers must fit one sum.') : ''}</small>`);
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
@@ -306,11 +306,11 @@ export async function play(key, puzzle) {
     const filled = values.every(Boolean), ok = filled && fits(puzzle, values);
     const rest = values.some((x, i) => i !== at && !x);
     $('#sum').className = ok ? 'fit' : filled ? 'bad' : '';
-    say(!filled ? '' : tr(ok ? 'It adds up' : 'It doesn’t add up'));
+    say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum doesn’t fit'));
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
       else go(tr('Enter a number'), false);
-    } else if (!ok) go(tr(fixable() == null ? 'It doesn’t add up' : 'Make it add up'), fixable() != null, 'soft');
+    } else if (!ok) go(tr(fixable() == null ? 'The sum doesn’t fit' : 'Make the sum fit'), fixable() != null, 'soft');
     else go(tr('Final answer'));
   }
   function getStep(dir) {
@@ -397,7 +397,7 @@ export async function play(key, puzzle) {
       close() {
         tiles.forEach(tile => tile.classList.remove('on'));
         $('#sum').className = 'whole';
-        say(tr('It adds up'));
+        say(tr('The sum fits'));
       },
     };
     current.fresh = !instant && options.motion;

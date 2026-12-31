@@ -4,13 +4,13 @@ export const t = (nl, en) => NL ? nl : en;
 export const local = pair => Array.isArray(pair) ? t(...pair) : pair;
 export const fmt = n => n.toLocaleString(LOCALE, { useGrouping: 'always' });
 const UI = {
-  'Skip': 'Overslaan', 'Next': 'Volgende', 'Enter a number': 'Typ een getal', 'Make it add up': 'Maak de som kloppend',
+  'Skip': 'Overslaan', 'Next': 'Volgende', 'Enter a number': 'Typ een getal', 'Make the sum fit': 'Maak de som kloppend',
   'Up to #': 'Hooguit #',
   'The real answers': 'De echte antwoorden',
   'Copied': 'Gekopieerd', 'Couldn’t copy': 'Kopiëren lukt niet', 'Source': 'Bron', 'you: #': 'jij: #',
   'Final answer': 'Dit is mijn antwoord',
   '# out of 100': '# van de 100',
-  'It adds up': 'De som klopt', 'It doesn’t add up': 'De som klopt niet',
+  'The sum fits': 'De som klopt', 'The sum doesn’t fit': 'De som klopt niet',
   'Less': 'Minder', 'More': 'Meer', 'Your numbers': 'Je getallen',
 };
 export const tr = (s, ...v) => { let k = 0; return (NL && UI[s] || s).replace(/#/g, () => v[k++]); };

@@ -35,7 +35,7 @@ export function startTryout() {
     const [a, , c] = others, ok = value && fits(practice, [a, value, c]);
     sum.className = 'sum ' + (ok ? 'fit' : value ? 'bad' : '');
     $('#verdict').textContent = !value ? t(`Vul een getal in. ${a} en ${c} zijn een voorbeeld.`, `Type a number. ${a} and ${c} are examples.`)
-      : ok ? t('Je som klopt. Maar is het ook goed?', 'It adds up. But is it right?')
+      : ok ? t('Je som klopt. Maar is het ook goed?', 'The sum fits. But is it right?')
       : t(`${a} + ${fmt(value)} is ${fmt(a + value)}, geen ${c}.`, `${a} + ${fmt(value)} is ${fmt(a + value)}, not ${c}.`);
     scene?.look(item, value);
   }
