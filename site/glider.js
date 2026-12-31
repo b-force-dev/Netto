@@ -34,12 +34,12 @@ export class PaperWorld {
   swap(out) {
     if (out) this.aloft ??= new Aloft();
     const to = out ? this.aloft.scene : this.inside; if (to === this.scene) return;
-    this.scene = to; to.add(this.plane.mesh, this.trail.mesh, this.flash); this.jump = true; this.flash.material.uniforms.a.value = calm() ? 0 : .9;
+    this.scene = to; to.add(this.plane.mesh, this.trail.mesh, this.flash); this.jump = true; this.flash.material.uniforms.a.value = calm() ? 0 : .7;
   }
   // Buiten: uit het open raam van de zaal, en dan in ruime rondjes omhoog.
   climb(v, out) {
-    const o = this.aloft, u = (1 - v) / .7, far = u * TAU * 3.1, a = A + far, r = 2.1 + .35 * Math.sin(far * .4), k = smooth(0, .34, v);
-    out.set(Math.sin(a) * r * 1.2 - Math.sin(A) * 2.52 + .5 * Math.sin(far * .19), -4.9 * u ** 1.05, (Math.cos(A) * 2.1 - Math.cos(a) * r) * .9);
+    const o = this.aloft, u = (1 - v) / .7, far = u * TAU * 3.1, a = A + far, r = 1.6 + .25 * Math.sin(far * .4), k = smooth(-.04, .62, v);
+    out.set((Math.sin(a) * r - Math.sin(A) * 1.6) * 1.1 - .3 - .5 * Math.sin(far * .19), -3.9 * u, (Math.cos(A) * 1.6 - Math.cos(a) * r) * .9);
     return out.lerp(R.set(WINDOW.x, WINDOW.y, WINDOW.z).multiplyScalar(o.size).setY(WINDOW.y * o.size - o.deep), 1 - k);
   }
   // Plek op de baan. v = 0: net los uit de hand, v = 1: nu.
@@ -59,7 +59,7 @@ export class PaperWorld {
     const goal = n ? Math.log(n) : 0;
     if (n && this.life < .02) this.h = still ? goal : Math.min(goal, 1.2);
     this.h += (goal - this.h) * k(7); this.life += ((n ? 1 : 0) - this.life) * k(5);
-    this.flash.material.uniforms.a.value *= still ? 0 : Math.exp(-dt * 5); this.flash.visible = this.flash.material.uniforms.a.value > .01;
+    this.flash.material.uniforms.a.value *= still ? 0 : Math.exp(-dt * 8); this.flash.visible = this.flash.material.uniforms.a.value > .01;
     this.swap(n > 0 && this.h > OUT - .02 && goal >= OUT - .001);
     if (this.scene !== this.inside) return this.fly(t, k);
     const h = Math.min(this.h, OUT), life = this.life, hurt = smooth(1.25, .15, this.h) * life, land = smooth(1.25, .5, this.h) * life;
@@ -77,7 +77,7 @@ export class PaperWorld {
     const m = this.plane.mesh; R.crossVectors(Y.set(0, 1, 0), F).normalize(); Y.crossVectors(F, R);
     m.quaternion.setFromRotationMatrix(M.makeBasis(R, Y, F)).multiply(QB.setFromAxisAngle(V(0, 0, 1), bank)); m.position.copy(p);
     this.plane.hurt(hurt);
-    this.plane.uniforms.lit.value = mix(mix(.7, 1.25, sunAt(p)), mix(1.55, 2, sunAt(p)), life);
+    this.plane.uniforms.lit.value = mix(mix(.7, 1.25, sunAt(p)), mix(2, 2.5, sunAt(p)), life);
     const u = this.hall.under; u.plane.value.copy(p); u.way.value.set(F.x, F.z).normalize();
     // Het lint: alleen opnieuw rekenen als er iets beweegt.
     const tr = this.trail; tr.mesh.visible = life > .02; tr.uniforms.power.value = life;
@@ -99,6 +99,6 @@ export class PaperWorld {
     const h = this.n ? Math.min(Math.log(this.n), OUT) : 0, tall = this.high ? 1 : 0;
     if (!this.n) return { look:this.look.set(.2, 3.35, -5.4), dir:V(-.1, .16, 1), fitH:3.7, fitW:3.05, snap };
     const low = smooth(1.6, .5, h), y = lift(h), k = clamp(h / OUT);
-    return { look:this.look.set(mix(.9, 1, low), mix(mix(y - .4, y - 1.9, k), mix(.55, .75, tall), low), mix(CZ, -3.6, low)), dir:V(-.1, mix(mix(.3, .25, k), .62, low), 1), fitH:mix(mix(5.4, 7.4, k), 4.2, low), fitW:mix(mix(6, 7.2, k), 4.2, low), snap };
+    return { look:this.look.set(mix(.9, 1, low), mix(mix(y - .4, y - 1.9, k), mix(.55, .75, tall), low), mix(CZ, -3.6, low)), dir:V(mix(.24, -.1, low), mix(mix(.3, .25, k), .62, low), 1), fitH:mix(mix(5.4, 7.4, k), 4.2, low), fitW:mix(mix(6, 7.2, k), 4.2, low), snap };
   }
 }

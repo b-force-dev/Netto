@@ -8,7 +8,7 @@ import { clamp, rnd } from './worlds.js';
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, O = new THREE.Object3D(), C = new THREE.Color();
 const NOISE = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
-  float h3(vec3 p){ p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float h3(vec3 p){ p = fract(p * vec3(.1031, .1130, .0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
   float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
   float fbm(vec3 p){ return n3(p) * .5 + n3(p * 2.03 + 3.) * .27 + n3(p * 4.1 + 7.) * .15 + n3(p * 8.3) * .08; }`;
 
@@ -42,7 +42,7 @@ function dome(scene) {
           c = mix(c, e, earth);
           // De maan komt in zicht voor wie echt overdrijft.
           vec3 mx = normalize(cross(vec3(0, 1, 0), moon)), my = cross(moon, mx); vec2 o = vec2(dot(d, mx), dot(d, my)) / .042; float r = length(o);
-          if (dot(d, moon) > 0. && r < 1.2) { float e2 = fwidth(o.x) * 1.5; vec3 n = vec3(o, sqrt(max(0., 1. - r * r))); float lit = smoothstep(-.05, .5, dot(n, normalize(vec3(.75, .3, .35)))), spot = .62 + .4 * smoothstep(.3, .7, n2(o * 1.9 + 5.)) - .2 * smoothstep(.55, .75, n2(o * 6.)); c = mix(c, vec3(.95, .92, .84) * spot * (.05 + lit), (1. - smoothstep(1. - e2, 1. + e2, r)) * full); }
+          if (dot(d, moon) > 0. && r < 1.2) { float e2 = fwidth(o.x) * 1.5; vec3 n = vec3(o, sqrt(max(0., 1. - r * r))); float lit = smoothstep(-.05, .5, dot(n, normalize(vec3(.75, .3, .35)))), spot = .6 + .42 * smoothstep(.36, .62, fbm(n * 1.7 + 4.)) - .16 * smoothstep(.5, .7, n3(n * 7.)); c = mix(c, vec3(.95, .92, .84) * spot * (.05 + lit), (1. - smoothstep(1. - e2, 1. + e2, r)) * full); }
         }
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
@@ -151,7 +151,7 @@ export class Aloft {
     const c = smooth(3.7, 4.7, lg) * smooth(7.1, 6.3, lg); this.clouds.visible = c > .01; this.puffs.uniforms.power.value = c; this.clouds.position.set(Math.sin(t * .03) * 1.2, -4.6 - 3 * smooth(5, 6.8, lg), 0);
     this.birds.time.value = t; this.birds.place(t, 1, smooth(2.95, 3.3, lg) * smooth(5, 4.4, lg));
     this.sky.time.value = t; this.sky.high.value = smooth(5.3, 7, lg); this.sky.earth.value = 1 - near;
-    const over = clamp((lg - 6) / 3, 0, 1), wide = 1.36 * Math.exp(-over * 2.15), dip = wide + .14 + .06 * over; // hoe groot de aarde nog is, en hoe ver haar midden onder de horizon ligt
+    const over = clamp((lg - 6) / 3, 0, 1), wide = 1.36 * Math.exp(-over * 2.15), dip = wide + .14; // hoe groot de aarde nog is, en hoe ver haar midden onder de horizon ligt
     this.sky.far.value = 1 / Math.sin(wide); this.sky.down.value.set(-.12 * over * Math.cos(dip), -Math.sin(dip), -Math.cos(dip)).normalize(); this.sky.full.value = smooth(7.6, 8.6, lg);
   }
 }
