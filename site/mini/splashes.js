@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { rnd } from '../worlds.js';
-import { noise, join, wire } from '../clay.js';
+import { join, wire } from '../clay.js';
 import { blot, blotMaterial } from '../studio.js';
-import { ground, mood } from './growth.js';
 import { glide, tamed } from './flow.js';
 import { tau } from './kit.js';
-import { light, mix, paint, surface } from './contour.js';
+import { mix, paint, surface } from './contour.js';
 import { flyingFish } from './flyingfish.js';
+import { cabin } from './snowcabin.js';
 
 function tomato() {
   const parts=[[surface(26,16,(u,v)=>{
@@ -78,73 +78,4 @@ function ketchup(root,kit) {
     }};
 }
 
-function cabin(root,kit) {
-  const {group,box,ball,rod,disc,plate,solid,batch}=kit;
-  mood(root,{keyColor:'#99b9ff',rimColor:'#c5ddff',key:1.55,sky:.85});
-  root.parent.fog=new THREE.FogExp2('#738aca',.039);
-  const plot=group(root,0,-1.7,0),house=group(plot),pine=group(plot);
-  const wood='#804126',trim='#e7ae6e',roof='#522631',snow='#e9f5ff',warm=kit.flat('#ffca68');
-  for(let i=0;i<11;i++) {
-    const y=.085+.169*i;
-    for(const s of [-1,1]) {
-      rod(house,i%2?wood:'#9c5833',[-1.88,y,1.19*s],[1.88,y,1.19*s],.105);
-      rod(house,wood,[1.68*s,y+.04,-1.38],[1.68*s,y+.04,1.38],.105);
-    }
-  }
-  plate(house,wood,[[-1.79,1.8],[0,3.23],[1.79,1.8]],2.5);
-  for(const s of [-1,1]) {
-    const slope=group(house,1.055*s,2.449,0);
-    slope.rotation.z=-s*.667;
-    box(slope,roof,0,0,0,2.78,.21,3.39,.043);
-    box(slope,snow,0,.158,0,2.78,.224,3.43,.107);
-    for(let j=0;j<13;j++) ball(slope,snow,1.29*s,.143,j*.257-1.54,.157,.12+.07*rnd(j),.177);
-    rod(house,trim,[0,3.17,1.302],[1.71*s,1.82,1.302],.065);
-  }
-  box(house,'#432d39',0,.76,1.32,.81,1.52,.118,.035);
-  for(let i=0;i<5;i++) box(house,wood,i*.137-.274,.726,1.389,.127,1.409,.04);
-  ball(house,'#d79845',.232,.68,1.44,.056);
-  function windowAt(x,y,z,w,h,turn=0) {
-    const win=group(house,x,y,z),pane=group(plot,x,y,z);
-    win.rotation.y=pane.rotation.y=turn;
-    box(win,'#412230',0,0,0,w+.124,h+.12,.102);
-    box(pane,warm,0,0,.057,w,h,.032);
-    for(const [a,b] of [[w,.039],[.04,h]]) box(win,wood,0,0,.086,a,b,.044);
-    box(win,trim,0,-h/2-.07,.05,w+.21,.093,.21,.028);
-    box(win,snow,0,-h/2-.016,.117,w+.165,.058,.116,.026);
-    light(pane,'#ff912a',0,0,.19,w*2.38,.67);
-  }
-  for(const s of [-1,1]) windowAt(1.054*s,1,1.34,.674,.75);
-  windowAt(0,2.305,1.296,.48,.52);
-  windowAt(1.817,1,.05,.97,.77,Math.PI/2);
-  for(let i=0;i<11;i++) box(house,i%2?'#994735':'#af5941',.84,2.64+.157*i,-.41,.481,.151,.517,.011);
-  box(house,roof,.84,4.344,-.41,.61,.151,.654,.028);
-  box(house,snow,.84,4.456,-.41,.64,.124,.687,.06);
-  solid(house);
-  for(let i=0;i<29;i++){
-    const x=rnd(i)*15-7.5,z=-3.63-rnd(i+5)*3.3,h=2+rnd(i+19)*3.2;
-    rod(pine,wood,[x,0,z],[x,h*.47,z],.085);
-    for(let j=0;j<4;j++) {
-      const y=h*(.31+j*.17),w=h*(.2-j*.03);
-      disc(pine,'#173b4c',x,y,z,w,h*.4,.025,10);
-      disc(pine,'#c7dfef',x,y+.082*h,z,w*.94,h*.37,.02,10);
-    }
-  }
-  solid(pine);
-  const drift=ground(plot,{rx:13,rz:10,fade:.16,rings:60,sides:118,
-    height:(x,z)=>.16*noise(x,1,z)+.1*Math.sin(x*2+z),
-    color:(x,z)=>mix('#93b9ec','#fffaff',Math.min(1,Math.hypot(x*.46,z*.62)**2))});
-  const flakes=batch(root,new THREE.IcosahedronGeometry(1,0),kit.flat('#daedff'),520);
-  let depth=.493,goal=depth;
-  return {width:7.6,height:6.88,dir:[4,2.93,10],look:[0,.18,0],halo:'#c6deff',
-    set(n){goal=n?3.79*n/(n+226):.493;},
-    update(t,dt){
-      depth+=(goal-depth)*glide(dt);
-      drift.position.y=depth;
-      plot.position.y=-1.7-depth*.49;
-      flakes.update(Math.floor(98+depth*106),(o,i)=>{
-        o.position.set(rnd(i)*12-6+.21*Math.sin(i+t),4-((rnd(i+97)*8+t*(.49+rnd(i+82)))%8),rnd(i+119)*9-5);
-        o.scale.setScalar(.009+.021*rnd(i+51));
-      });
-    }};
-}
 export default [flyingFish,ketchup,cabin];
