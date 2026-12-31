@@ -46,19 +46,19 @@ function how(page) {
 function preferences(page) {
   const options = settings(), me = account();
   const switches = [
-    ['motion',t('Animaties','Animations')],
-    ['worlds',t('3D-werelden','3D worlds')],
+    ['motion',t('Animaties','Animations'),t('Beweging in de beelden en op de pagina’s.','Movement in the pictures and on the pages.')],
+    ['worlds',t('3D-werelden','3D worlds'),t('Uit: een foto bij elke vraag.','Off: a still picture for each question.')],
     ['calculator',t('Rekenmachine','Calculator'),t('Staat rechtsonder tijdens het spelen.','In the bottom right corner while you play.')],
     ['keys',t('Cijfers op het scherm','Number keys on screen'),t('Handig op een aanraakscherm.','Handy on a touchscreen.')],
   ];
   page.innerHTML = title(names.settings) + `
-    <div class="preferences">
+    <div class="sides"><div><div class="preferences">
       ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
     <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so it all adds up.')}</p>
-    <p role="status" id="saved"></p>
-    <section class="data-panel">
+    <p role="status" id="saved"></p></div>
+    <section class="panel data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
       <p>${me ? t('Deze browser bewaart je scores, reeks en instellingen. Je uitslagen staan ook in je account. Log uit of verwijder je account om ze hier weg te halen.',
         'This browser stores your scores, streak and settings. Your results are also saved in your account. Log out or delete your account to remove them here.')
@@ -66,7 +66,7 @@ function preferences(page) {
         'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without a name. You only appear on the leaderboard if you create an account.')}</p>
       <div class="page-actions">${action(href('stats'),names.stats,'arrow','quiet')}
       ${me ? action(href('account'), names.account, 'arrow', 'quiet') : `<button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button>`}</div>
-    </section>
+    </section></div>
     <dialog aria-labelledby="confirm-title"><form method="dialog">
       <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
       <p>${t('Je wist je scores, reeks en open spellen in deze browser. Je instellingen blijven bewaard.',
