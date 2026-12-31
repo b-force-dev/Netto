@@ -17,7 +17,7 @@ function drift(w,h,d,seed=1) {
 export const mug=()=>{
   const cup=(pts,c,gloss=.8)=>[new THREE.LatheGeometry(pts.map(q=>new THREE.Vector2(...q)),36),c,{ gloss }];
   return join([cup([[0,0],[.058,0],[.066,.008],[.067,.12],[.0685,.128]],'#f4efe4'),cup([[.0685,.128],[.071,.133],[.067,.138],[.063,.133]],'#2c5da8',.9),cup([[.063,.133],[.061,.02],[0,.018]],'#e4ddd0',.5),[new THREE.CircleGeometry(.0615,30).rotateX(-Math.PI/2).translate(0,.106,0),'#5a3018',{ gloss:1 }],
-    [wire([[.064,.108,0],[.10,.112,0],[.114,.075,0],[.10,.036,0],[.064,.030,0]],.0085,8,30),'#f4efe4',{ gloss:.8 }],[new THREE.SphereGeometry(.012,8,6).scale(1,.8,.3).translate(-.030,.030,.060),'#2b2f45',{ gloss:.6 }]]);
+    [wire([[.064,.108,0],[.10,.112,0],[.114,.075,0],[.10,.036,0],[.064,.030,0]],.0085,8,30),'#f4efe4',{ gloss:.8 }]]);
 };
 export const flask=()=>bake((g,{ lathe,disc })=>{ shine(lathe(g,'#b5452f',[[0,0],[.05,0],[.056,.01],[.056,.22],[.045,.25],[.034,.26]],28),.7); shine(lathe(g,'#d8d2c4',[[.036,.25],[.040,.26],[.038,.325],[.030,.335],[0,.335]],24),.9); disc(g,'#8c3322',0,.03,0,.0575,.012,.0575,28); disc(g,'#e8c06a',0,.20,0,.0572,.012,.0572,28); });
 // Houten pickel van vroeger, staand in de sneeuw.
