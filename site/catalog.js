@@ -43,6 +43,10 @@ const sets = {
   28: { palettes:['sunset','orchid','marine'], load:() => import('./mini/sparks.js') },
   29: { palettes:['indigo','lagoon','sunset'], load:() => import('./mini/days.js') },
   30: { palettes:['nebula','altitude','teal'], load:() => import('./mini/night.js') },
+  35: { palettes:['nebula','altitude','summit'], load:() => import('./mini/bunches.js') },
+  36: { palettes:['marine','indigo','teal'], load:() => import('./mini/heights2.js') },
+  37: { palettes:['sunset','altitude','indigo'], load:() => import('./mini/rides.js') },
+  38: { palettes:['lagoon','nebula','marine'], load:() => import('./mini/coils.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
