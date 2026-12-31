@@ -43,9 +43,9 @@ function calendar(page) {
         ${completed.size ? '' : `<p class="hint">${t('Elke Daily die je speelt, geeft je zijn beeld.','Every Daily you play adds its picture.')}</p>`}
         <a class="play" href="${gameLink(open,{from:'calendar'})}">${missed
           ? icon('play') + t('Speel ','Play ') + dateText(open,{month:'long',day:'numeric'}) : done
-          ? seeResult(score)
+          ? seeResult()
           : icon('play') + (started ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily'))}</a>
-        <p class="wait" ${done ? '' : 'hidden'}>${missed ? `${t('Vandaag','Today')} <b>${score}/100</b><i></i>` : ''}${t('Volgende Daily over','Next Daily in')} <span id="countdown" role="timer"></span></p>
+        <p class="wait" ${done ? '' : 'hidden'}>${done ? `${t('Vandaag','Today')} <b>${score}/100</b><i></i>` : ''}${t('Volgende Daily over','Next Daily in')} <span id="countdown" role="timer"></span></p>
         ${completed.size ? figures([[t('Verzameld','Collected'),`${completed.size}<small> ${t('van','of')} ${days}</small>`],[t('Op rij','Day streak'),(current ? icon('flame') : '') + current],
           [t('Langste reeks','Best streak'),Math.max(best,current)]]) : ''}
       </section>

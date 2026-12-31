@@ -171,5 +171,5 @@ export async function copy(button, text) {
   setTimeout(() => { button.innerHTML = old; }, 1800);
 }
 
-// De grote knop na het spelen: eerst je score, dan waar je heen gaat.
-export const seeResult = score => `<b>${score}<small>/100</small></b>${t('Bekijk je uitslag', 'See your result')}${icon('next')}`;
+// De grote knop na het spelen. De score staat ernaast in een zin.
+export const seeResult = () => t('Bekijk je uitslag', 'See your result') + icon('next');
