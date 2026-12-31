@@ -97,7 +97,7 @@ export function stonehenge(root,kit,item) {
     bed.visible=n>LOOSE;
     if (n<=LOOSE) { const c=Math.ceil(n-1e-6); hoard.position.set(.95,0,2.6); money.update(c,(o,i)=>{ const [x,y,z]=loose[i], drop=Math.max(0,1-(n-i)*.5)*(n<want-.5?1:0); o.position.set(x,y+drop*.8,z); o.rotation.set((rnd(i)-.5)*.34*(y>.03?1:.2),rnd(i*3)*6,(rnd(i*5)-.5)*.34*(y>.03?1:.2)); return tint[i%4]; }); u.pile.value=.0; return; }
     // Een echte berg: inhoud groeit mee, heel grote bedragen steeds langzamer.
-    const e=Math.log10(n/LOOSE), H=Math.min(2.85,.32+.5*e), R=H*1.62+.25, P=bed.geometry.attributes.position; { const back=smooth(1.1,2.6,H); hoard.position.set(.95-.75*back,0,2.6-1.9*back); }
+    const e=Math.log10(n/LOOSE), H=Math.min(2.85,.32+.55*e), R=H*1.62+.25, P=bed.geometry.attributes.position; { const back=smooth(.5,2.7,H); hoard.position.set(.95-.75*back,0,2.6-1.9*back); }
     for (let i=0; i<P.count; i++) { const k=Math.floor(i/72)/30, a=(i%72)/72*tau, x=Math.sin(a)*k*R, z=Math.cos(a)*k*R; P.setXYZ(i,x,heapY(x,z,H,R)-.03,z); } P.needsUpdate=true; bed.geometry.computeVertexNormals();
     const c=Math.min(MOST,Math.round(260+R*R*120));
     money.update(c,(o,i)=>{ const a=i*2.399963, edge=i>c*.9, r=edge?R*(.98+.28*rnd(i)**2):R*Math.sqrt((i+.5)/(c*.9)), x=Math.sin(a)*r, z=Math.cos(a)*r, y=heapY(x,z,H,R), slope=edge?0:H/R*.75; o.position.set(x,y+.012,z); o.rotation.set((rnd(i)-.5)*(edge?.1:.8)+Math.cos(a)*slope,rnd(i*3)*6,(rnd(i*5)-.5)*(edge?.1:.8)-Math.sin(a)*slope,'XZY'); return tint[i%4]; });
