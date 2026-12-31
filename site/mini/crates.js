@@ -8,7 +8,7 @@ import { matte } from '../studio.js';
 import { mist } from '../daybreak.js';
 import { follow, smooth } from './diorama.js';
 import { glide } from './flow.js';
-import { speckles } from './speckle.js';
+import { speckles, lean } from './speckle.js';
 import { EDGE, WATER, SUN, GLSL, NOISE, REACH, TOP, sky, mirror, quay, water, town, steamer, flag, crane, misty } from './harbour.js';
 import { copper, torch, crown, tablet, straw, TORCH } from './ladyparts.js';
 
@@ -55,7 +55,7 @@ function timber(low,uniforms) {
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\n${low?'':'attribute vec3 grain;'} varying vec3 vGrain; varying float vSeed; varying vec3 vFace, vQ; uniform float side;`).replace('#include <begin_vertex>',`#include <begin_vertex>
       vFace=normal; vSeed=fract(dot(instanceMatrix[3].xyz,vec3(.137,.733,.391)));
       ${low?'vec3 many=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))/side; vQ=(position+vec3(.5,0.,.5))*max(vec3(1.),floor(many+.5)); vGrain=vec3(0.);':'vQ=position; vGrain=grain;'}`);
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vGrain; varying float vSeed; varying vec3 vFace, vQ; uniform float side; uniform sampler2D letters; ${GLSL} ${NOISE}
+    s.fragmentShader=lean(s.fragmentShader).replace('#include <common>',`#include <common>\nvarying vec3 vGrain; varying float vSeed; varying vec3 vFace, vQ; uniform float side; uniform sampler2D letters; ${GLSL} ${NOISE}
       vec3 plank(vec2 p,float id){ float g=speck(vec2(p.x*side*.9+id*31.,p.y*side*9.))*.55+speck(vec2(p.x*side*2.6+id*17.,p.y*side*26.))*.45; vec3 c=mix(hex(158.,106.,62.),hex(222.,172.,112.),h2(vec2(id*7.3,id*3.1+.7))); c=mix(c,hex(170.,150.,130.),.35*h2(vec2(id,9.))); return c*(.72+.5*g); }`)
       .replace('#include <color_fragment>',`#include <color_fragment>
         { vec3 n=abs(vFace); bool top=n.y>.5; float many=floor(3.4+side*.95); vec3 cell=${low?'floor(vQ-vFace*.01)':'vec3(0.)'}; float seed=${low?'h2(cell.xz*.37+cell.y*1.7+vSeed*9.)':'vSeed'};
@@ -85,7 +85,10 @@ const slots=[];
     slots.push({ i,j,k,c:c*.55+.45*(Math.abs(i)/2+j/1.45+k/1.3)+.6*rnd(i*31+j*7+3)*Math.min(1,.3+c*.25)+(i<0?.02:0) });
   }
   slots.sort((a,b)=>a.c-b.c); slots.length=EXACT;
+  const level={}; for (const q of slots) { const c=q.i*100+q.j; q.k=level[c]??=0; level[c]++; }
 }
+// De voorste kisten eerst tekenen: wat daarachter schuilgaat, kost de videokaart dan niets.
+const toward=(i,j)=>i*.61+j*.79, front=slots.slice(0,FINE).map((_,q)=>q).sort((a,b)=>toward(slots[b].i,slots[b].j)-toward(slots[a].i,slots[a].j)||slots[b].k-slots[a].k);
 // De stad: blokken langs de kade tot aan de horizon, van dichtbij naar ver.
 const blocks=[];
 {
@@ -150,15 +153,15 @@ export function crates(root,kit) {
     const B=score(([i,j,h])=>h*1.2+j*1.5-Math.abs(i-1.5)*.55,([i,j])=>Math.max(Math.abs(i-A[0]),Math.abs(j-A[1]))>=wide)||score(([i,j,h])=>h+j+i*.2,([i,j])=>i!==A[0]||j!==A[1]);
     const calmAt=(i,j)=>[A,B].some(c=>c&&Math.max(Math.abs(i-c[0]),Math.abs(j-c[1]))<=(c===A?0:1)); // een vallende kist raakt het koper niet
     if (near) {
-      fine.count=count; stacks.count=0; const level=new Map(); let cord=0;
-      for (let q=0; q<count; q++) { const { i,j }=slots[q], k=level.get(key(i,j))||0; level.set(key(i,j),k+1);
-        const fall=calmAt(i,j)?0:(1-smooth(0,1,(n-q)/(.05*n+1)))*(1-settled)*s*.8; o.position.set(X(i),k*s+fall,Z(j)); o.rotation.set(0,wob(i,j,k)+(rnd(i*3+j*7+k*11)>.5?Math.PI:0),0); o.scale.setScalar(s); o.updateMatrix(); fine.setMatrixAt(q,o.matrix);
+      fine.count=count; stacks.count=0; let cord=0, put=0;
+      for (const q of front) { if (q>=count) continue; const { i,j,k }=slots[q];
+        const fall=calmAt(i,j)?0:(1-smooth(0,1,(n-q)/(.05*n+1)))*(1-settled)*s*.8; o.position.set(X(i),k*s+fall,Z(j)); o.rotation.set(0,wob(i,j,k)+(rnd(i*3+j*7+k*11)>.5?Math.PI:0),0); o.scale.setScalar(s); o.updateMatrix(); fine.setMatrixAt(put++,o.matrix);
         if (rnd(i*9+j*5+k*3+2)>.72) cords.setMatrixAt(cord++,o.matrix); }
       cords.geometry=count>40?shapes.string:shapes.ropes; cords.count=cord; // van ver zijn touwen maar twee beeldpunten dik
       cords.instanceMatrix.needsUpdate=fine.instanceMatrix.needsUpdate=true;
     } else {
       fine.count=cords.count=0; stacks.count=Math.min(1200,cols.length);
-      cols.forEach(([i,j,h],q)=>{ if (q>=1200) return; o.position.set(X(i),0,Z(j)); o.rotation.set(0,wob(i,j,1)*.6,0); o.scale.set(s,h*s,s); o.updateMatrix(); stacks.setMatrixAt(q,o.matrix); }); stacks.instanceMatrix.needsUpdate=true;
+      cols.slice(0,1200).sort((a,b)=>toward(b[0],b[1])-toward(a[0],a[1])).forEach(([i,j,h],q)=>{ o.position.set(X(i),0,Z(j)); o.rotation.set(0,wob(i,j,1)*.6,0); o.scale.set(s,h*s,s); o.updateMatrix(); stacks.setMatrixAt(q,o.matrix); }); stacks.instanceMatrix.needsUpdate=true;
     }
     const part=.86*s**.42, lone=!B, sink=.985*s;
     hand.position.set(X(A[0])-(lone?s*.20:0),A[2]*s,Z(A[1])+(lone?-s*.10:0)); hand.scale.setScalar(part); hand.rotation.set(.02,.50,-.05);
