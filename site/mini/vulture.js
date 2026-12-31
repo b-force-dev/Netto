@@ -86,13 +86,13 @@ export function highFlyer(root,kit) {
   const earth=makeGlobe(1); root.add(earth.group); earth.group.visible=false;
   const jet=group(root), plane=mesh(jet,shapes.jet,matte({roughness:.45})); plane.rotation.y=-2.62; plane.scale.setScalar(.92);
   const walk=follow(5), o=new THREE.Object3D(), tone=new THREE.Color();
-  let drift=0;
+  let drift=0, shown=false;
   return {
     height:6.6,width:7.4,dir:[0,2.5,10],look:[0,-.25,0],halo:'#7fc0ff',
-    set(n) { walk.set(n); },
+    set(n,real) { walk.set(n); shown=!!(n&&real); },
     update(t,dt) {
       const real=walk.step(dt), n=real||900, k=clamp(Math.log10(1+n/20)/3.2);
-      const dark=smooth(12000,60000,n), space=smooth(80000,190000,n), far=smooth(300,26000,n);
+      const dark=smooth(4000,70000,n), space=smooth(80000,190000,n), far=smooth(300,26000,n);
       drift=(drift+dt*(.9-.6*far))%1e4;
       // Land.
       const low=-2.1-1.4*smooth(0,60,n)-2.6*far; u.zoom.value=1+n/14; u.haze.value=.6*smooth(500,16000,n); u.drift.value=drift; u.fade.value=1-space; land.position.set(0,low,-7); land.visible=space<1;
@@ -105,13 +105,13 @@ export function highFlyer(root,kit) {
       night.material.opacity=.97*dark; stars.mesh.material.opacity=smooth(20000,90000,n); stars.mesh.visible=stars.mesh.material.opacity>0;
       earth.group.visible=space>0; if (space>0) { const r=17*(1e5/Math.max(1e5,n))**.36, away=clamp(Math.log10(Math.max(n,1e5)/1e5)/3); earth.group.scale.setScalar(r*(.9+.1*space)); earth.group.position.set(5.2*away,-(r+6.2)*(1-away)-6.6*away-5*(1-space),-7-r); earth.turn.rotation.y=t*.03+1.2; }
       lamps[0].intensity=1.5-.75*dark; 
-      // Het vliegtuig houdt zijn eigen hoogte.
-      const y=(11300-n)*.0011; jet.visible=real>0&&Math.abs(y)<9; jet.position.set(2.3+.1*Math.sin(t*.4),1.55+y+.05*Math.sin(t*.7),-9.5); jet.rotation.z=.02*Math.sin(t*.5);
+      // Pas bij de onthulling komt er een vliegtuig langs, op zijn eigen hoogte.
+      const y=(11300-n)*.0011; jet.visible=shown&&Math.abs(y)<9; jet.position.set(2.3+.1*Math.sin(t*.4),1.55+y+.05*Math.sin(t*.7),-9.5); jet.rotation.z=.02*Math.sin(t*.5);
       // Zweven: vleugels iets omhoog, af en toe een trage slag.
       const beat=Math.max(0,Math.sin(t*.42))**14, flap=Math.sin(t*4.4)*beat*.34;
       gier.position.set(-.42+.12*Math.sin(t*.35),.12*Math.sin(t*.6)-.25+.05*flap,1.0); gier.rotation.set(.3+.03*Math.sin(t*.5),-.72+.07*Math.sin(t*.27),.2+.07*Math.sin(t*.31),'YXZ'); gier.scale.setScalar(1.06);
       for (const [s,w] of wings) w.rotation.set(0,0,s*(.1+.03*Math.sin(t*.9+s)+flap));
-      const cap=smooth(19000,24000,n); helmet.visible=collar.visible=cap>0; helmet.scale.setScalar(Math.max(.001,cap)); collar.scale.setScalar(Math.max(.001,cap));
+      const cap=smooth(27000,38000,n); helmet.visible=collar.visible=cap>0; helmet.scale.setScalar(Math.max(.001,cap)); collar.scale.setScalar(Math.max(.001,cap));
     },
   };
 }
