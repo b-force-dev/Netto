@@ -29,6 +29,7 @@ export function lights(scene, sky, ground, key = 2.4) {
 export class Stage {
   constructor(canvas, fps = 60) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.r.debug.checkShaderErrors = false; // het foutenlogboek van elke shader opvragen houdt de pagina honderden milliseconden op
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
     this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.shown = 0; this.speed = 1; this.timers = [];
     this.side = canvas.closest('#tomorrow') ? null : document.querySelector('#board, .intro-day'); // hier staat de tekst; het beeld krijgt de rest
@@ -55,7 +56,7 @@ export class Stage {
       const raw = Math.max(0, (t - last) / 1000);
       last = t;
       this.dirty = false;
-      this.slow = raw > Math.max(.034, interval * .0014) ? this.slow + 1 : Math.max(0, this.slow - 2);
+      this.slow = raw > Math.max(.034, interval * .0014) ? this.slow + clamp(Math.round(raw * 1000 / interval), 1, 3) : Math.max(0, this.slow - 2); // hoe trager, hoe eerder het beeld iets grover wordt
       if (this.slow > 45 && this.pr > 1) { this.pr = Math.max(1, this.pr - .35); this.slow = 0; this.resize(); }
       this.step(Math.min(raw, .1));
     };
@@ -110,6 +111,7 @@ export class Stage {
       if (this.world !== world) return;
       if (!this.ready) {
         // Het eerste beeld is het traagst: dan gaan alle vormen en plaatjes naar de videokaart. Dat gebeurt nog onzichtbaar.
+        if (!world.draw) this.debut(world.scene);
         this.ready = true; this.step(1e-4); this.ready = false;
         await this.settled();
         for (const w of all) w.drawn = true;
@@ -119,6 +121,21 @@ export class Stage {
       classList.remove('wait');
       if (world.later) (window.requestIdleCallback || setTimeout)(() => world.later(this));
     });
+  }
+  // Wat nog verstopt is, komt vaak bij het eerste getal tevoorschijn en zou dan haperen. Hier tekent alles één keer mee in één beeldpunt.
+  debut(scene) {
+    const { r } = this, undo = [], lit = new Set(), { shadowMap } = r;
+    scene.traverse(o => { if (o.isLight) for (let p = o; p; p = p.parent) lit.add(p); }); // een lamp erbij zou alle shaders veranderen
+    const put = (o, key, value) => { const was = o[key]; if (was !== value) { o[key] = value; undo.push(() => { o[key] = was; }); } };
+    scene.traverse(o => {
+      if (lit.has(o)) return;
+      put(o, 'visible', true); put(o, 'frustumCulled', false);
+      if (o.isInstancedMesh && !o.count) put(o, 'count', 1);
+    });
+    r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(scene, this.cam); r.setScissorTest(false);
+    undo.forEach(back => back());
+    if (!shadowMap.autoUpdate) shadowMap.needsUpdate = true;
+    scene.traverse(o => { if (o.shadow && !o.shadow.autoUpdate) o.shadow.needsUpdate = true; });
   }
   // Een beeld dat straks ineens nodig is, tekent één keer mee in één beeldpunt. Meteen daarna staat het gewone beeld er weer overheen.
   async rehearse(world) {

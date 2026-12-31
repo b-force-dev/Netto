@@ -3,6 +3,7 @@ import { Stage, V, calm, lights } from '../worlds.js';
 import { reveals } from '../reveal.js';
 import { glowTexture } from '../models.js';
 import { tools } from './kit.js';
+import { gently } from '../slow.js';
 
 // Eén renderer per puzzel. Alleen een vraag die de speler opent krijgt een model.
 export function scenes(puzzle, canvas, setColour, subjects) {
@@ -55,7 +56,8 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     if (fresh) return stage.show(world);
   }
   // Bouwt een beeld dat straks pas aan de beurt is, in zijn eigen kleur.
-  function prepare(item) {
+  async function prepare(item) {
+    await gently(subjects[puzzle.items.indexOf(item)].pieces, () => made.has(item));
     if (made.has(item)) return;
     const colour = document.body.appendChild(document.createElement('i'));
     colour.dataset.world = item.palette;

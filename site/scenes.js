@@ -1,11 +1,13 @@
 // Alleen laden voor de drie puzzels met een eigen wereld.
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
-import { LaunchWorld } from './launchpad.js';
+import { LaunchWorld, launchPieces } from './launchpad.js';
 import { FlightWorld } from './firstflight.js';
 import { reveals } from './reveal.js';
-import { ZooWorld, face, board } from './zoo.js';
-import { KittyHawkWorld } from './kittyhawk.js';
+import { ZooWorld, face, board, zooPieces } from './zoo.js';
+import { KittyHawkWorld, kittyPieces } from './kittyhawk.js';
 import { PaperWorld } from './glider.js';
+import { shell } from './paperhall.js';
+import { gently } from './slow.js';
 import { worldColours } from './puzzles.js';
 import { tools } from './mini/kit.js';
 
@@ -41,6 +43,9 @@ const signs = {
   },
 };
 
+// Zware onderdelen die tijdens het typen in hapjes klaargemaakt worden.
+const pieces = { tower:launchPieces, 'time-elephant':zooPieces, 'time-flyer':kittyPieces, 'time-paper':[shell] };
+
 export function scenes(puzzle, canvas, setColour) {
   const stage = new Stage(canvas, 30);
   const types = {
@@ -75,6 +80,9 @@ export function scenes(puzzle, canvas, setColour) {
     if (fresh) return stage.show(world);
   }
   // Bouwt een beeld dat straks pas aan de beurt is.
-  const prepare = item => { stage.prepare(make(item)); };
+  const prepare = async item => {
+    await gently(pieces[item.world], () => made.has(item.world));
+    stage.prepare(make(item));
+  };
   return { look:show, prepare, ...reveals(stage, canvas, show, make) };
 }
