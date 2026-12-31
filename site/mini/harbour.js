@@ -5,22 +5,23 @@ import { V, clamp, rnd } from '../worlds.js';
 import { join, noise } from '../clay.js';
 import { bake, shine, loft } from '../craft.js';
 import { tau } from './kit.js';
+import { SPECK, speckles } from './speckle.js';
 
 export const EDGE=-11, WATER=-2.4;
 export const SUN=V(-.74,.40,.54).normalize();
 export const GLSL=`float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-  float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
-  float fbm(vec2 p){ return n2(p)*.53+n2(p*2.1+7.)*.28+n2(p*4.3+3.)*.19; }
   vec3 hex(float r,float g,float b){ return pow(vec3(r,g,b)/255.,vec3(2.2)); }
   // De kleur van de nevel hangt af van de kant waar je naar kijkt: goud naar de zon toe, koel en roze ervan af.
   vec3 hazeOf(vec3 d){ float s=pow(max(dot(normalize(d.xz+1e-5),vec2(-.93,-.37))*.5+.5,0.),2.6); return mix(hex(176.,168.,196.),hex(255.,214.,158.),s); }`;
+// Korrel voor hout, stenen, golven en wolken. Vraagt de uniform speckles.
+export const NOISE=SPECK+`  float fbm(vec2 p){ return speck(p)*.53+speck(p*2.1+7.)*.28+speck(p*4.3+3.)*.19; }`;
 
 /* ---------- lucht ---------- */
 export function sky(parent) {
-  const uniforms={ time:{ value:0 } };
-  const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({ side:THREE.BackSide,depthTest:false,depthWrite:false,uniforms,
+  const uniforms={ time:{ value:0 },speckles:speckles() };
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({ side:THREE.BackSide,depthWrite:false,uniforms,
     vertexShader:'varying vec3 dir; void main(){ dir=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww; }',
-    fragmentShader:`varying vec3 dir; uniform float time; ${GLSL}
+    fragmentShader:`varying vec3 dir; uniform float time; ${GLSL} ${NOISE}
       void main(){ vec3 d=normalize(dir); float h=max(d.y,0.), s=pow(max(dot(normalize(d.xz+1e-5),vec2(-.93,-.37))*.5+.5,0.),2.6);
         vec3 c=hazeOf(d), mid=mix(hex(118.,140.,190.),hex(226.,178.,160.),s), high=mix(hex(52.,98.,166.),hex(96.,124.,178.),s);
         c=mix(c,mid,smoothstep(.03,.17,h)); c=mix(c,high,smoothstep(.12,.36,h)); c=mix(c,hex(20.,72.,142.),smoothstep(.28,.72,h));
@@ -29,17 +30,19 @@ export function sky(parent) {
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
         gl_FragColor.rgb+=(h2(gl_FragCoord.xy*.013)-.5)/255.; }` }));
-  m.frustumCulled=false; m.renderOrder=-10; parent.add(m); return uniforms;
+  m.frustumCulled=false; m.renderOrder=3; parent.add(m); return uniforms; // het laatst: alleen de lucht die je ziet kost rekenwerk
 }
 
 /* ---------- spiegeling ----------
-   Eén beeld van onder de kade gezien, voor de natte keien én het water. Alleen opnieuw getekend als er iets verandert. */
+   Eén beeld van onder de kade gezien, voor de natte keien én het water. Alleen opnieuw getekend als er iets verandert.
+   Het beeld is net zo gecodeerd als het scherm, zodat elk materiaal maar één shader nodig heeft; seenIn zet een kleur terug. */
+const seenIn='vec3 seenIn(vec3 c){ c=min(c,1.353); return c*(c*(c*.305306+.682171)+.012523); }';
 export function mirror(all) {
   const target=new THREE.WebGLRenderTarget(512,512,{ type:THREE.HalfFloatType,samples:0 }), eye=new THREE.PerspectiveCamera(), size=new THREE.Vector2(), flip=new THREE.Matrix4().makeScale(1,-1,1);
-  target.texture.generateMipmaps=false; eye.matrixAutoUpdate=eye.matrixWorldAutoUpdate=false;
+  target.texture.generateMipmaps=false; target.texture.colorSpace=THREE.SRGBColorSpace; target.isXRRenderTarget=true; eye.matrixAutoUpdate=eye.matrixWorldAutoUpdate=false;
   const uniforms={ glass:{ value:target.texture },place:{ value:new THREE.Matrix4() },seen:{ value:0 } }, api={ uniforms,target,hide:[],busy:false,
     draw(r,scene,cam) {
-      r.getDrawingBufferSize(size); const f=Math.min(1,620/Math.max(size.x,size.y)); target.setSize(Math.round(size.x*f),Math.round(size.y*f));
+      r.getDrawingBufferSize(size); const f=Math.min(1,560/Math.max(size.x,size.y)); target.setSize(Math.round(size.x*f),Math.round(size.y*f));
       eye.matrixWorld.copy(flip).multiply(cam.matrixWorld).multiply(flip); eye.matrixWorldInverse.copy(eye.matrixWorld).invert();
       eye.projectionMatrix.copy(cam.projectionMatrix).elements[9]*=-1; eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert();
       uniforms.place.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(eye.projectionMatrix).multiply(eye.matrixWorldInverse);
@@ -53,31 +56,31 @@ export function mirror(all) {
 const VARY='varying vec3 vAt; varying vec4 vGlass;';
 export function quay(all,glass) {
   const mat=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.62 });
-  mat.onBeforeCompile=s=>{ Object.assign(s.uniforms,glass.uniforms);
+  mat.onBeforeCompile=s=>{ Object.assign(s.uniforms,glass.uniforms,{ speckles:speckles() });
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\n${VARY} uniform mat4 place;`).replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position; vGlass=place*modelMatrix*vec4(position,1.);');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\n${VARY} uniform sampler2D glass; uniform float seen; ${GLSL}
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\n${VARY} uniform sampler2D glass; uniform float seen; ${GLSL} ${NOISE} ${seenIn}
       // Een straat van platte keien in halfsteensverband. xyz = helling en hoogte, w = nummer van de kei.
-      vec4 cobble(vec2 p){ p+=.05*(vec2(n2(p*1.3),n2(p*1.3+9.))-.5); vec2 g=p/vec2(.62,.40); float row=floor(g.y); g.x+=h2(vec2(row,3.))*.7+mod(row,2.)*.5; vec2 id=floor(g), f=fract(g)-.5; vec2 e=pow(abs(f)*2.,vec2(4.)); float high=1.-smoothstep(.45,1.15,e.x+e.y); return vec4(-sign(f)*e*high*vec2(.7,1.),high,h2(id+.5)); }
+      vec4 cobble(vec2 p){ p+=.05*(vec2(speck(p*1.3),speck(p*1.3+9.))-.5); vec2 g=p/vec2(.62,.40); float row=floor(g.y); g.x+=h2(vec2(row,3.))*.7+mod(row,2.)*.5; vec2 id=floor(g), f=fract(g)-.5; vec2 e=pow(abs(f)*2.,vec2(4.)); float high=1.-smoothstep(.45,1.15,e.x+e.y); return vec4(-sign(f)*e*high*vec2(.7,1.),high,h2(id+.5)); }
       vec4 kei; float wet, fine;`)
       .replace('#include <color_fragment>',`#include <color_fragment>
         { vec2 p=vAt.xz; float px=length(fwidth(p)); fine=clamp(1.35-px*2.4,0.,1.); kei=cobble(p);
           float band=step(p.y,${(EDGE+1.3).toFixed(2)}), slab=smoothstep(.03,.05,abs(fract(p.x/2.4)-.5)*2.4<1.17?.1:0.); kei=mix(kei,vec4(0.,0.,slab*smoothstep(${(EDGE+1.3).toFixed(2)},${(EDGE+1.26).toFixed(2)},p.y),h2(vec2(floor(p.x/2.4),7.))),band);
-          vec3 a=mix(hex(104.,98.,110.),hex(146.,132.,130.),kei.w); a=mix(a,hex(158.,144.,136.),band*.7); a*=.86+.3*n2(p*vec2(5.,7.));
+          vec3 a=mix(hex(104.,98.,110.),hex(146.,132.,130.),kei.w); a=mix(a,hex(158.,144.,136.),band*.7); a*=.86+.3*speck(p*vec2(5.,7.));
           vec3 far=hex(118.,109.,117.); vec3 c=mix(hex(48.,42.,54.),a,kei.z); c=mix(far,c,max(fine,band*.6));
-          wet=smoothstep(.50,.63,fbm(p*.085+vec2(3.,8.))+.05*n2(p*.8)); wet*=1.-.65*band; wet=mix(.22,wet,clamp(1.5-px*2.4,0.,1.));
-          c*=mix(1.,.58,wet)*(.88+.24*n2(p*.22)); diffuseColor.rgb=c; }`)
+          wet=smoothstep(.50,.63,fbm(p*.085+vec2(3.,8.))+.05*speck(p*.8)); wet*=1.-.65*band; wet=mix(.22,wet,clamp(1.5-px*2.4,0.,1.));
+          c*=mix(1.,.58,wet)*(.88+.24*speck(p*.22)); diffuseColor.rgb=c; }`)
       .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.62,.32,wet);')
       .replace('#include <normal_fragment_maps>','normal=normalize(normal+(viewMatrix*vec4(kei.x,0.,kei.y,0.)).xyz*.5*fine*(1.-.8*wet));')
       .replace('#include <opaque_fragment>',`
-        { vec3 v=normalize(cameraPosition-vAt*.1); float edge=pow(1.-clamp(v.y,0.,1.),4.); vec2 uv=vGlass.xy/vGlass.w+kei.xy*vec2(.004,.012)*fine*(1.-.7*wet)+(vec2(n2(vAt.xz*2.1),n2(vAt.xz*1.7+5.))-.5)*vec2(.004,.010)*(1.-wet);
-          vec3 q=vec3(0.); float sum=0., wide=mix(.011,.0018,wet); for (int i=-3; i<=3; i++) { float f=float(i), a=1.-abs(f)*.22; q+=min(texture2D(glass,clamp(uv+vec2(0.,f*wide),.002,.998)).rgb,2.)*a; sum+=a; } q/=sum;
+        { vec3 v=normalize(cameraPosition-vAt*.1); float edge=pow(1.-clamp(v.y,0.,1.),4.); vec2 uv=vGlass.xy/vGlass.w+kei.xy*vec2(.004,.012)*fine*(1.-.7*wet)+(vec2(speck(vAt.xz*2.1),speck(vAt.xz*1.7+5.))-.5)*vec2(.004,.010)*(1.-wet);
+          vec3 q=vec3(0.); float sum=0., wide=mix(.011,.0018,wet); for (int i=-3; i<=3; i++) { float f=float(i), a=1.-abs(f)*.22; q+=seenIn(texture2D(glass,clamp(uv+vec2(0.,f*wide),.002,.998)).rgb)*a; sum+=a; } q/=sum;
           outgoingLight=mix(outgoingLight,q,seen*mix((.10+.34*edge)*mix(.75,kei.z,fine),.30+.62*edge,wet)); }
         #include <opaque_fragment>`)
       .replace('#include <fog_fragment>',`#ifdef USE_FOG
         gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(hazeOf(vAt*.1-cameraPosition),1.)).rgb,smoothstep(fogNear,fogFar,vFogDepth)*.96);
         #endif`); };
   mat.customProgramCacheKey=()=>'kade';
-  const g=new THREE.PlaneGeometry(6000,3000).rotateX(-Math.PI/2).translate(0,0,1500+EDGE), m=new THREE.Mesh(g,mat); m.receiveShadow=true; all.add(m);
+  const g=new THREE.PlaneGeometry(6000,3000).rotateX(-Math.PI/2).translate(0,0,1500+EDGE), m=new THREE.Mesh(g,mat); m.receiveShadow=true; m.renderOrder=1; all.add(m);
   // De muur onder de rand, met natte stenen en houten stootpalen.
   const list=[[new THREE.BoxGeometry(900,.42,.5).translate(-250,-.215,EDGE-.02),'#a99c96'],[new THREE.BoxGeometry(900,3,.4).translate(-250,-1.9,EDGE+.02),'#5b5562']];
   for (let i=0; i<60; i++) list.push([new THREE.CylinderGeometry(.24,.26,3.1,8).translate(-190+i*4.6,-1.75,EDGE-.42),i%3?'#4b3a30':'#5a4637']);
@@ -88,19 +91,19 @@ export function quay(all,glass) {
 
 /* ---------- water ---------- */
 export function water(all,glass) {
-  const uniforms={ ...glass.uniforms,time:{ value:0 },far:{ value:new THREE.Vector2(6,60) } };
+  const uniforms={ ...glass.uniforms,speckles:speckles(),time:{ value:0 },far:{ value:new THREE.Vector2(6,60) } };
   const m=new THREE.Mesh(new THREE.PlaneGeometry(6000,2600).rotateX(-Math.PI/2).translate(0,WATER,EDGE-1300),new THREE.ShaderMaterial({ uniforms,
     vertexShader:`${VARY} uniform mat4 place; varying float deep; void main(){ vAt=position; vec4 w=modelMatrix*vec4(position,1.); vGlass=place*w; vec4 e=viewMatrix*w; deep=-e.z; gl_Position=projectionMatrix*e; }`,
-    fragmentShader:`${VARY} uniform sampler2D glass; uniform float time, seen; uniform vec2 far; varying float deep; ${GLSL}
+    fragmentShader:`${VARY} uniform sampler2D glass; uniform float time, seen; uniform vec2 far; varying float deep; ${GLSL} ${NOISE} ${seenIn}
       void main(){ vec3 v=cameraPosition-vAt*.1; float k=1./(1.+length(v)*.05), edge=pow(1.-clamp(normalize(v).y,0.,1.),3.); vec2 p=vAt.xz*vec2(.32,.75);
         vec2 r=vec2(fbm(p+vec2(time*.10,time*.14)),fbm(p*1.7+vec2(9.-time*.12,time*.08)))-.5; vec2 uv=vGlass.xy/vGlass.w+r*vec2(.022,.055)*k;
-        vec3 c=vec3(0.); float sum=0.; for (int i=-2; i<=2; i++) { float f=float(i), a=1.-abs(f)*.3; c+=min(texture2D(glass,clamp(uv+vec2(0.,f*.008*(.4+k)),.002,.998)).rgb,2.)*a; sum+=a; } c=mix(hazeOf(-v)*.8,c/sum,seen);
+        vec3 c=vec3(0.); float sum=0.; for (int i=-2; i<=2; i++) { float f=float(i), a=1.-abs(f)*.3; c+=seenIn(texture2D(glass,clamp(uv+vec2(0.,f*.008*(.4+k)),.002,.998)).rgb)*a; sum+=a; } c=mix(hazeOf(-v)*.8,c/sum,seen);
         c=mix(hex(22.,58.,78.),c,.36+.56*edge)+hex(255.,226.,180.)*.12*smoothstep(.56,.8,r.x+.5)*k;
         c=mix(c,hazeOf(-v),smoothstep(far.x,far.y,deep)*.94);
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }` }));
-  m.frustumCulled=false; all.add(m); return { mesh:m,uniforms };
+  m.frustumCulled=false; m.renderOrder=2; all.add(m); return { mesh:m,uniforms };
 }
 
 /* ---------- de stad aan de overkant, als platte lagen in de nevel ---------- */
