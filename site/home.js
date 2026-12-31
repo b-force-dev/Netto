@@ -32,7 +32,8 @@ function words() {
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
         ${result ? seeResult(result.score) : icon('play') + cta}</a></div>`;
   // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
-  if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
+  const how = document.querySelector('.tool.how');
+  if (friend && how) how.href = href('how', { vs:params.get('vs') });
   return day;
 }
 export { words as renewHome };

@@ -57,7 +57,7 @@ const paths = {
   stats: '<rect x="3" y="10" width="3.5" height="10" rx="1"/><rect x="10.25" y="4" width="3.5" height="16" rx="1"/><rect x="17.5" y="13" width="3.5" height="7" rx="1"/>',
   settings: '<path d="m10 2-.55 2.2-2 .95-2.16-.62-2.23 3.8 1.6 1.53V14l-1.6 1.61 2.2 3.84 2.23-.62 1.9.94L10 22h4l.61-2.23 1.9-.94 2.23.62 2.2-3.84-1.6-1.61V9.86l1.6-1.53-2.23-3.8-2.16.62-2-.95L14 2Z"/><circle cx="12" cy="12" r="3.25"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/>',
-  flame: '<g stroke="none"><path fill="#ff8048" d="M12 1C13.5 7 4 8.5 4 15a8 8 0 1 0 16 0c0-3.4-1.5-6.1-3.8-8.6.1 2.1-.1 3.4-1.4 4.4C15 7 14.8 3 12 1Z"/><path fill="#ffdd4b" d="M12 11c0 3-4 3.7-4 7a4 4 0 1 0 8 0c0-2.8-1.7-5-4-7Z"/></g>',
+  flame: '<path d="M12.4 2.6c.5 4 6.4 5.9 6.4 11.9a6.8 6.8 0 0 1-13.6 0c0-2.5 1.1-4.4 2.7-5.8.3 1.7 1 2.7 2.1 3.1-.3-3.5.5-6.8 2.4-9.2Z"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
   exit: '<path d="m6 6 12 12M6 18 18 6"/>',
   erase: '<path d="M9 5h11v14H9l-6-7zM12 9.5l5 5M12 14.5l5-5"/>',
@@ -75,16 +75,15 @@ export const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" s
 const glyphs = { leaderboard:'trophy', submit:'pen', account:'person', about:'info' };
 const label = id => id === 'about' ? t('Over', 'About') : names[id];
 
+// Rechtsboven alleen je reeks en je account; de rest staat in het menu. Zonder reeks staat daar de uitleg.
 function tools(page) {
   const days = dailyStreak().current, me = read('account');
   const login = t('Inloggen', 'Log in');
   const tool = (id, label = names[id], content = icon(id), extra = '') =>
     `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''} ${id === 'account' ? 'aria-haspopup="dialog" data-mode="login"' : ''}>${content}</a>`;
   return `<nav aria-label="${t('Snel naar', 'Shortcuts')}">
-    ${['how', 'calendar', 'leaderboard', 'account'].map(id => id === 'calendar'
-      ? tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), days ? icon('flame') + days : icon('calendar'), days ? 'streak' : '')
-      : id !== 'account' ? tool(id, names[id], icon(glyphs[id] || id))
-        : me?.token ? tool(id, esc(me.name), face(me.name, me.picture)) : tool(id, login, login, 'enter')).join('')}</nav>`;
+    ${days ? tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), icon('flame') + days, 'streak') : tool('how')}${
+      me?.token ? tool('account', esc(me.name), face(me.name, me.picture)) : tool('account', login, icon('person'))}</nav>`;
 }
 export const header = page => `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     ${tools(page)}</header>`;
@@ -92,9 +91,9 @@ export const header = page => `<header class="topbar"><a class="wordmark" href="
 export function renewTools() {
   const nav = $('.topbar nav');
   if (!nav) return;
-  const how = nav.querySelector('.how').getAttribute('href'); // kan een uitdaging van een vriend bevatten
+  const how = nav.querySelector('.how')?.getAttribute('href'); // kan een uitdaging van een vriend bevatten
   nav.outerHTML = tools(document.body.dataset.page.replace('home', ''));
-  $('.topbar .how').setAttribute('href', how);
+  if (how) $('.topbar .how')?.setAttribute('href', how);
 }
 // Het menu laat meteen iets zien: de Daily van vandaag, deze week en de top drie.
 function menuContent(page) {
@@ -126,7 +125,7 @@ function menuContent(page) {
           <span>${t('Bekijk alles', 'See all')}${icon('next')}</span></a>
         <ol class="top" aria-busy="true"><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ol>
       </section>
-      <div class="tiles">${['stats', 'submit', 'settings', 'about'].map(link).join('')}</div>
+      <div class="tiles">${['stats', 'submit', 'settings', 'about', 'how'].map(link).join('')}</div>
     </nav>`;
 }
 // De top drie van vandaag. Zonder server of zonder namen blijft alleen de link naar de ranglijst over.

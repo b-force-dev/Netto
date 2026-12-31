@@ -62,6 +62,7 @@ html:has(#sidebar[open],#float[open]) { overflow:hidden }
 #sidebar .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px }
 #sidebar .tiles a { display:grid; align-content:space-between; gap:9px; min-height:80px; padding:13px 15px 12px; font-size:16px; font-weight:700 }
 #sidebar .tiles .icon { width:21px; height:21px; flex:none }
+#sidebar .tiles a:last-child { grid-column:1/-1; display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:50px }
 #sidebar :is(section:has([aria-current]),a[aria-current]:not(.more)) { background:var(--tile-on) }
 @media(hover:hover) {
   .nav-keys .nav-key:hover, :is(#sidebar,#float) :is(.nav-key,.row):hover, #sidebar :is(.more,.tiles a):hover, #sidebar .week a:not(.done):hover { background:var(--tile-on) }
@@ -90,7 +91,6 @@ html:has(#sidebar[open],#float[open]) { overflow:hidden }
   #float { width:calc(100vw - 16px) }
   .topbar { gap:8px }
   .topbar .nav-key { width:44px; height:44px }
-  .portal:not([data-page=home]) .topbar .how { display:none }
 }
 @media(max-width:365px) {
   .portal .topbar .wordmark { font-size:24px; padding-right:0 }
@@ -98,7 +98,7 @@ html:has(#sidebar[open],#float[open]) { overflow:hidden }
   .topbar .nav-keys { gap:4px }
 }
 @media(max-width:345px) {
-  .portal .topbar .how, .portal:not([data-page=home]) .topbar .leaderboard, .playing #brand { display:none }
+  .playing #brand { display:none }
 }
 @media(max-width:859px) and (max-height:490px) {
   .playing header { height:39px; padding-top:0 }
