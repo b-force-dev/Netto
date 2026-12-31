@@ -44,8 +44,15 @@ function silver(pile) {
         { vec3 Vv=normalize(vViewPosition), q=inverseTransformDirection(reflect(-Vv,normal),viewMatrix); vec3 c=mix(hex(255.,224.,178.),hex(188.,202.,218.),smoothstep(.05,.75,q.y)); c=mix(hex(118.,102.,86.),c,smoothstep(-.22,.08,q.y)); c+=hex(255.,214.,150.)*(pow(max(0.,dot(q,uSun)),12.)*1.3+pow(max(0.,dot(q,uSun)),90.)*3.); ${pile?'{ float g=exp2(ceil(log2(length(vViewPosition)*.0034))); vec2 p=vW.xz*vec2(1.,.55)/g, k=h22(floor(p)+5.); float dot_=smoothstep(.50,.18,length(fract(p)-.5)); c*=mix(1.,.80+.40*k.y,1.-near); c+=hex(255.,244.,224.)*smoothstep(.88,1.,k.x)*dot_*3.4*(1.-near*.8); }':''} totalEmissiveRadiance+=c*edge*.40; }`); };
   m.customProgramCacheKey=()=>'zilver'+pile; return m;
 }
+// Een munt zonder onderkant (die zie je nooit), en erachteraan een grovere voor de schaduw.
+function coinShape() {
+  const pos=[], nor=[], idx=[], ends=[]; for (const n of [10,4]) { const b=pos.length/3; for (const [y,flat] of [[T/2,1],[T/2,0],[-T/2,0]]) for (let i=0; i<n; i++) { const a=i/n*tau, x=Math.sin(a), z=Math.cos(a); pos.push(x*R,y,z*R); nor.push(flat?0:x,flat,flat?0:z); }
+    for (let i=1; i<n-1; i++) idx.push(b,b+i,b+i+1); for (let i=0; i<n; i++) { const j=(i+1)%n; idx.push(b+n+i,b+2*n+i,b+n+j,b+n+j,b+2*n+i,b+2*n+j); } ends.push(idx.length); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setIndex(idx); g.setDrawRange(0,ends[0]); g.userData.ends=ends; return g;
+}
+const cheap=m=>{ const g=m.geometry, [a,b]=g.userData.ends; m.onBeforeShadow=()=>g.setDrawRange(a,b-a); m.onAfterShadow=()=>g.setDrawRange(0,a); return m; };
 // Een hoop met een losse rand, straal 1 en hoogte 1.
-function mound(seed,N=72,M=30) {
+function mound(seed,N=48,M=20) {
   const pos=[], idx=[]; for (let j=0; j<=M; j++) for (let i=0; i<=N; i++) { const a=(i%N)/N*tau, f=(j/M)**.85, x=Math.cos(a), z=Math.sin(a), r=f*(1+.16*(noise(x*1.6+seed,1,z*1.6)-.5)+.06*(noise(x*5+seed,2,z*5)-.5)), y=Math.max(-.04,(1-(f*f+.006)**.66)*(1+.30*(noise(x*r*3+seed,4,z*r*3)-.5)*smooth(0,.3,f))+.06*(noise(x*r*7,seed,z*r*7)-.5)-(j===M?.04:0)); pos.push(x*r,y,z*r); if (i<N&&j<M) { const p=j*(N+1)+i, q=p+N+1; idx.push(p,p+1,q,p+1,q+1,q); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
@@ -53,8 +60,8 @@ function mound(seed,N=72,M=30) {
 export function manhattan(root,kit,item) {
   const scene=root.parent; scene.background=null; scene.fog=new THREE.FogExp2('#f0cd98',.0042);
   const u={ uGrit:{ value:grit() },uSun:{ value:SUN },uTime:{ value:0 },uHill:{ value:V() } }, all=kit.group(root), skin=matte(), put=(g,x,y,z,turn=0,mat=skin,parent=all)=>{ const m=new THREE.Mesh(g,mat); m.position.set(x,y,z); m.rotation.y=turn; m.castShadow=m.receiveShadow=true; parent.add(m); return m; };
-  shore(all,u);
-  const lake=new Water(all); lake.scene=scene; lake.mesh.renderOrder=-1; lake.mesh.material.fragmentShader=lake.mesh.material.fragmentShader.replace('vec3(.006, .012, .045)','mix(vec3(.030,.115,.120),vec3(.10,.17,.14),smoothstep(-13.,-7.,w.z))');
+  const { dry }=shore(all,u);
+  const lake=new Water(all); lake.scene=scene; lake.hide.push(...dry); lake.mesh.renderOrder=-1; lake.mesh.material.fragmentShader=lake.mesh.material.fragmentShader.replace('vec3(.006, .012, .045)','mix(vec3(.030,.115,.120),vec3(.10,.17,.14),smoothstep(-13.,-7.,w.z))');
   const [,sun]=scene.children.filter(o=>o.isLight); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0004; sun.shadow.normalBias=.02; sun.shadow.radius=4; Object.assign(sun.shadow.camera,{ left:-8,right:8,top:6,bottom:-6,near:1,far:60 }); sun.target.position.set(0,.4,-1); scene.add(sun.target); sun.position.copy(SUN).multiplyScalar(26).add(sun.target.position);
   mood(root,{ sky:1.02,skyColor:'#b9c8ea',groundColor:'#9a7450',key:4.9,keyColor:'#ffc27c',rim:.25,rimColor:'#ffe9c8' });
 
@@ -67,10 +74,10 @@ export function manhattan(root,kit,item) {
   // Het strand.
   const y0=ground(AT[0],AT[2]), chest=put(seaChest(),AT[0],y0,AT[2],TURN), keg=barrel(), KEG=[1.36,.02]; put(goods(),0,0,0); put(kettles(),0,0,0,0,copper()); put(keg,KEG[0],ground(...KEG)-.01,KEG[1],.6); put(keg,1.86,ground(1.86,-.42)-.01,-.42,2.1);
   const crates=HOLD.map(([x,z,a])=>{ const m=put(openChest(),x,ground(x,z)-.01,z,a); m.visible=false; m.on=0; return m; });
-  const spots=layout(), COIN=new THREE.CylinderGeometry(R,R,T,15), coins=new THREE.InstancedMesh(COIN,silver(false),spots.length); coins.frustumCulled=false; coins.castShadow=coins.receiveShadow=true; coins.instanceMatrix.setUsage(THREE.DynamicDrawUsage); spots.forEach((m,i)=>coins.setMatrixAt(i,m)); coins.count=0; all.add(coins);
-  const heap=put(mound(8),0,0,0,0,bulk), hill=put(mound(21,110,54),0,0,0,0,bulk); heap.visible=hill.visible=false; hill.castShadow=hill.receiveShadow=false;
+  const spots=layout(), COIN=coinShape(), coins=new THREE.InstancedMesh(COIN,silver(false),spots.length); coins.frustumCulled=false; coins.castShadow=coins.receiveShadow=true; coins.instanceMatrix.setUsage(THREE.DynamicDrawUsage); spots.forEach((m,i)=>coins.setMatrixAt(i,m)); coins.count=0; all.add(cheap(coins));
+  const heap=put(mound(8),0,0,0,0,bulk), hill=put(mound(21,84,36),0,0,0,0,bulk); heap.visible=hill.visible=false; hill.castShadow=hill.receiveShadow=false;
   // Losse munten op de huid van de hoop, voor een echte rand.
-  const loose=new THREE.InstancedMesh(COIN,coins.material,760), H=heap.geometry.attributes.position, HN=heap.geometry.attributes.normal; loose.frustumCulled=false; loose.castShadow=loose.receiveShadow=true; loose.visible=false; all.add(loose);
+  const loose=new THREE.InstancedMesh(COIN,coins.material,520), H=heap.geometry.attributes.position, HN=heap.geometry.attributes.normal; loose.frustumCulled=false; loose.receiveShadow=true; loose.visible=false; all.add(cheap(loose));
   const gull=kit.group(all,KEG[0]-.02,ground(...KEG)+.815,KEG[1]), parts=gullParts(); put(parts.rest,0,0,0,0,skin,gull); const neck=kit.group(gull,0,.305,.115), head=put(parts.head,0,0,0,0,skin,neck); head.position.y=.0; gull.scale.setScalar(1.18);
   // Schuimrandje waar het water het strand raakt.
   { const pos=[], own=[], idx=[]; let j=0; for (let x=-30; x<9.2; x+=.35,j++) { let z=-3; while (inland(x,z)>.02&&z>-30) z-=.06; for (const e of [0,1]) { pos.push(x,.022,z+(e?.55:-.75)); own.push(x,e); } if (j) { const a=j*2; idx.push(a-2,a-1,a,a-1,a+1,a); } } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('aE',new THREE.Float32BufferAttribute(own,2)); g.setIndex(idx);
@@ -100,7 +107,7 @@ export function manhattan(root,kit,item) {
       // Boven een paar duizend telt het volume, in kuub.
       const many=l>3.3?Math.max(0,10**l-spots.length)*PER:0, inShip=27*(1-Math.exp(-many*.65/27)), onBeach=42*(1-Math.exp(-many*.35/42)), rest=Math.max(0,many-inShip-onBeach);
       if (many!==piled) { piled=many; heap.visible=loose.visible=onBeach>.01; cargo.visible=inShip>.05; hill.visible=rest>.5;
-        if (heap.visible) { const b=(onBeach/.92)**(1/3), a=2.3*b, h=.40*b; heap.position.set(-.2-.25*b,ground(0,-2.2-.75*b)-.04,-2.1-.80*b); heap.scale.set(a,h,b); for (let i=0; i<760; i++) { const k=Math.floor(rnd(i*3.7)**.8*(H.count-80)); P.set(H.getX(k)*a,H.getY(k)*h+.012,H.getZ(k)*b).add(heap.position); Nn.set(HN.getX(k)/a+(rnd(i*5)-.5)*.5/b,HN.getY(k)/h,HN.getZ(k)/b+(rnd(i*7)-.5)*.5/b).normalize(); Q.setFromUnitVectors(UP,Nn); loose.setMatrixAt(i,M.compose(P,Q,S)); } loose.instanceMatrix.needsUpdate=true; }
+        if (heap.visible) { const b=(onBeach/.92)**(1/3), a=2.3*b, h=.40*b; heap.position.set(-.2-.25*b,ground(0,-2.2-.75*b)-.04,-2.1-.80*b); heap.scale.set(a,h,b); for (let i=0; i<520; i++) { const k=Math.floor(rnd(i*3.7)**.8*(H.count-80)); P.set(H.getX(k)*a,H.getY(k)*h+.012,H.getZ(k)*b).add(heap.position); Nn.set(HN.getX(k)/a+(rnd(i*5)-.5)*.5/b,HN.getY(k)/h,HN.getZ(k)/b+(rnd(i*7)-.5)*.5/b).normalize(); Q.setFromUnitVectors(UP,Nn); loose.setMatrixAt(i,M.compose(P,Q,S)); } loose.instanceMatrix.needsUpdate=true; }
         if (cargo.visible) { const h=inShip/9.4; cargo.position.set(.6,sheer(.52)-.92,0); cargo.scale.set(5.6*Math.min(1,.45+h*.4),h,2.05*Math.min(1,.55+h*.35)); }
         if (hill.visible) { const r=(rest/.44)**(1/3); hill.position.set(20+.04*r,Math.max(0,1.2-.02*r),-64-.98*r); hill.scale.set(r*1.12,r*.40,r); } u.uHill.value.set(hill.position.x,hill.position.z,hill.visible?hill.scale.z*.95:0); }
       const deep=1.45*smooth(2.3,5.0,l); s.sink=deep; ship.position.y=-deep; rock.rotation.x=.012*Math.sin(t*.55)*(1-.5*smooth(3,5,l)); rock.rotation.z=.006*Math.sin(t*.42+1); rock.position.y=.04*Math.sin(t*.6);
