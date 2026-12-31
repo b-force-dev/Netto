@@ -59,9 +59,9 @@ function features() {
 // Bovenste ooglid met een donkere rand; het hangt altijd een beetje, dat geeft hem zijn strenge blik.
 function lid() { const g=new THREE.SphereGeometry(.136,22,10,0,tau,0,Math.PI*.5), rim=wire(Array.from({ length:15 },(_,i)=>{ const a=-1.5+i*3/14; return [Math.sin(a)*.137,0,Math.cos(a)*.137]; }),.0095,5,28); return join([[g,'#efe8de'],[rim,'#1a1416']]).scale(1,.93,.80); }
 
-let shapes;
-export function snowyOwl(parent,{ time,rim='#a9bcff' }={}) {
-  shapes??={ art:plumes(),plumage:plumage(),trunk:trunk(),head:headShape(),feet:feet(),claws:claws(),features:features(),lid:lid() };
+const once=f=>{ let v; return ()=>v??=f(); }, parts=Object.fromEntries(Object.entries({ art:plumes,plumage,trunk,head:headShape,feet,claws,features,lid }).map(([k,f])=>[k,once(f)])); export const owlPieces=Object.values(parts);
+export function snowyOwl(parent,{ rim='#a9bcff' }={}) {
+  const shapes=Object.fromEntries(Object.entries(parts).map(([k,f])=>[k,f()]));
   const all=new THREE.Group(), body=new THREE.Group(), neck=new THREE.Group(); parent.add(all); all.add(body); body.add(neck); neck.position.set(0,2.30,.04);
   // Het maanlicht schijnt aan de randen door de veren heen.
   const edge=m=>{ const old=m.onBeforeCompile, key=(m.customProgramCacheKey?.()||'')+'uil'; m.onBeforeCompile=(s,r)=>{ old?.call(m,s,r); s.uniforms.uRim={ value:new THREE.Color(rim) }; s.fragmentShader='uniform vec3 uRim;\n'+s.fragmentShader.replace('#include <opaque_fragment>','{ float k=pow(1.-abs(dot(normalize(vViewPosition),normalize(vNormal))),3.); outgoingLight+=diffuseColor.rgb*uRim*k*.75; }\n#include <opaque_fragment>'); }; m.customProgramCacheKey=()=>key; return m; };

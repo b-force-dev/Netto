@@ -8,8 +8,8 @@ import { glide } from './flow.js';
 import { smooth } from './diorama.js';
 import { grit, lens, shadows } from './optics.js';
 import { tau } from './kit.js';
-import { DESK, FLOOR, LAMP, MOON, WINDOW, drifts, letterArt, manuscript, office, outside, sheet } from './nightoffice.js';
-import { snowyOwl } from './snowyowl.js';
+import { DESK, FLOOR, LAMP, MOON, WINDOW, drifts, letterArt, manuscript, office, officePieces, outside, sheet } from './nightoffice.js';
+import { owlPieces, snowyOwl } from './snowyowl.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, NEAR=60, HEAP=640, DUNE=3400, OZ=-14, BOOK=19.4, FULL=Math.log10(HEAP);
 // De brieven vallen vanaf de eerste willekeurig rond de uil: er is nergens een nette opstelling die 'vol' is, want dat zou het antwoord verklappen.
@@ -21,14 +21,14 @@ const level=l=>FLOOR+(l<5.4?80*smooth(3.4,5.4,l):80+74*smooth(5.4,9,l)), SIDE=-4
 const wavy=(x,z)=>30*(noise(x*.011+3,2,z*.011)-.5)+10*(noise(x*.034,5,z*.034)-.5);
 const dune=(x,z,l)=>{ const F=level(l), k=smooth(3.4,5.4,l); return F+k*(wavy(x,z)*(1+.4*smooth(6,9,l))+12*smooth(120,330,Math.abs(x)))+44*smooth(4.9,6.4,l)*hump(x,z); };
 
-let shapes;
+const once=f=>{ let v; return ()=>v??=f(); }, letters=once(letterArt), bundle=once(manuscript), litter=once(()=>drifts(letters()));
 export function rejections(root,kit,item) {
   const scene=root.parent, U={ uGrit:{ value:grit() },uTime:{ value:0 },uStamp:{ value:0 },uFlake:{ value:1 } }; scene.fog=null; scene.background=new THREE.Color('#141736');
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight); hemi.color.set('#9aa8ee'); hemi.groundColor.set('#4a3a66'); hemi.intensity=1.15;
   sun.color.set('#a9bfff'); sun.intensity=3.4; sun.castShadow=true; sun.shadow.mapSize.set(1536,1536); sun.shadow.bias=-.0008; sun.shadow.normalBias=.35; sun.shadow.radius=4; sun.shadow.camera.near=40; sun.shadow.camera.far=900; scene.add(sun.target);
   rim.color.set('#ffd0a0'); rim.intensity=1.5; rim.position.set(-7,2.6,7);
   const warm=new THREE.PointLight('#ffb866',150,0,1); warm.position.set(LAMP.x+16,LAMP.y+8,LAMP.z+24); root.add(warm);
-  const art=shapes?.art||letterArt(); shapes??={ art,fine:sheet(true),plain:sheet(false),book:manuscript(),litter:drifts(art) };
+  const shapes={ art:letters(),fine:sheet(true),plain:sheet(false),book:bundle(),litter:litter() };
   const sky=outside(root,U), room=office(root), perch=kit.group(root,0,0,OZ), book=new THREE.Mesh(shapes.book,matte({ roughness:.8 })); book.rotation.y=.10; book.castShadow=book.receiveShadow=true; perch.add(book); shadows(book.material);
   const nest=kit.group(perch,0,BOOK,.5), owl=snowyOwl(nest,{}); nest.scale.setScalar(21);
   // Op het startscherm vormen vier borstveertjes een rekenteken.
@@ -80,3 +80,5 @@ export function rejections(root,kit,item) {
       const reach=mix(130,260,far); if (sun.shadow.camera.right!==reach) { Object.assign(sun.shadow.camera,{ left:-reach,right:reach,top:reach,bottom:-reach }); sun.shadow.camera.updateProjectionMatrix(); } sun.target.position.set(0,20+.5*Math.max(0,s.y),10); sun.position.copy(sun.target.position).addScaledVector(MOON,420);
     } };
 }
+// In kleine stappen klaar te zetten terwijl de speler nog typt.
+rejections.pieces=[...owlPieces,...officePieces,letters,bundle,litter];
