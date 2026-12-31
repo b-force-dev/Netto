@@ -186,3 +186,6 @@ body:not([data-phase=play]) #calculator{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Heel smalle telefoons: vier en zes cijfers pasten net niet in het vakje. */
+@media (max-width:350px){.num[data-len="4"]{--s:22px}.num[data-len="6"]{--s:14.5px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:11px}}
