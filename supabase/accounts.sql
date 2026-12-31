@@ -56,6 +56,8 @@ declare
   plain text := regexp_replace(translate(lower(clean), '013457', 'oieast'), '[^[:alpha:]]', '', 'g');
 begin
   if clean !~ '^[[:alnum:]][[:alnum:] _.-]{0,14}[[:alnum:]]$'
+    -- Letters die niemand ziet, zoals de lege Koreaanse.
+    or clean ~ '[\u115F\u1160\u17B4\u17B5\u3164\uFFA0]'
     or plain ~ '(fuck|(^|bull|holy|eat)shit|cunt|bitch|nazis?$|hitler|nigg|fagg|rapist|^rape|porn|penis|vagina|whore|slut|pussy|retard|tranny|asshole|^cock|^kkk|kanker|^hoer|neuk|kutwijf)'
     or plain in ('admin', 'netto', 'moderator') then
     return null;
@@ -83,14 +85,14 @@ begin
   return so_far <= p_max;
 end $$;
 
--- Het internetadres. Bij IPv6 heeft één aansluiting ontelbare adressen; daar telt het netwerk (/64).
+-- Het internetadres. Bij IPv6 krijgt één aansluiting een heel netwerk, vaak een /48 of /56; daar telt de /48.
 create or replace function netto_private.visitor()
 returns text language plpgsql stable set search_path = '' as $$
 declare
   headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
   address text := btrim(coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for', ''));
 begin
-  return case when family(address::inet) = 6 then network(set_masklen(address::inet, 64))::text else host(address::inet) end;
+  return case when family(address::inet) = 6 then network(set_masklen(address::inet, 48))::text else host(address::inet) end;
 exception when invalid_text_representation then return address;
 end $$;
 
@@ -157,8 +159,11 @@ begin
   if not exists (select 1 from netto_private.account_sessions s where s.token_hash = hash and s.expires_at > now()) then
     return null;
   end if;
-  update netto_private.account_sessions s set expires_at = now() + interval '180 days'
-    where s.token_hash = hash and s.expires_at < now() + interval '179 days';
+  -- Alleen met het account op slot, anders wachten twee aanroepen van dezelfde speler op elkaar (deadlock).
+  if p_lock then
+    update netto_private.account_sessions s set expires_at = now() + interval '180 days'
+      where s.token_hash = hash and s.expires_at < now() + interval '179 days';
+  end if;
   return found_account;
 end $$;
 
@@ -191,28 +196,31 @@ $$;
 
 -- ---------- Functies voor de browser ----------
 
--- ok, wrong, busy, of other: dit is een ander account dan dat waarvan de voortgang nog in deze browser staat (p_account).
+-- ok, wrong (kan nooit kloppen), busy, of other: dit is een ander account dan dat waarvan de voortgang nog in deze browser staat (p_account).
+-- LET OP: 'ok' zegt niet dat het wachtwoord klopt. Er komt altijd een sleutel terug, en pas netto_account_progress laat zien of die werkt.
+-- Anders kan iemand PostgREST de aanroep laten terugdraaien zodra er 'wrong' in het antwoord staat, en dan telt een misser niet mee.
 create or replace function public.netto_account_login(p_name text, p_password text, p_player uuid, p_account uuid default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   asked text := lower(netto_private.tidy_name(p_name));
   who netto_private.accounts;
+  useless jsonb := jsonb_build_object('status', 'ok', 'token', encode(extensions.gen_random_bytes(32), 'hex'));
 begin
   if p_player is null or length(asked) not between 1 and 64 or coalesce(octet_length(p_password), 0) not between 8 and 72 then
     return jsonb_build_object('status', 'wrong');
   end if;
   if not netto_private.may_try(asked) then return jsonb_build_object('status', 'busy'); end if;
   select a.* into who from netto_private.accounts a where lower(a.name) = asked;
+  if p_account <> who.id then return jsonb_build_object('status', 'other'); end if;
   -- Bestaat de naam niet, dan rekenen we even lang aan een wachtwoord dat nergens bij hoort.
   if (extensions.crypt(p_password, coalesce(who.password, '$2a$10$NettoNettoNettoNettoNeOJ8v1n1cQx3rYt5mH7dK9sWbZfGqLuA')) = who.password) is not true then
-    return jsonb_build_object('status', 'wrong');
+    return useless;
   end if;
   perform netto_private.was_right(asked);
   -- Eén tegelijk per browser, en het wachtwoord mag intussen niet gewijzigd zijn.
   perform pg_advisory_xact_lock(hashtextextended(p_player::text, 11));
   select a.* into who from netto_private.accounts a where a.id = who.id and a.password = who.password for share;
-  if who.id is null then return jsonb_build_object('status', 'wrong'); end if;
-  if p_account <> who.id then return jsonb_build_object('status', 'other'); end if;
+  if who.id is null then return useless; end if;
   -- Wat deze browser zonder account speelde gaat mee, behalve op dagen die het account al heeft.
   -- Hoort het spelernummer bij een ander account, dan blijft alles daar staan.
   if not exists (select 1 from netto_private.accounts a where a.player = p_player) then
@@ -222,8 +230,7 @@ begin
       on conflict (day, player) do nothing;
     delete from netto_private.daily_results where player = p_player;
   end if;
-  return jsonb_build_object('status', 'ok', 'id', who.id, 'name', who.name, 'player', who.player,
-    'token', netto_private.new_session(who.id));
+  return jsonb_build_object('status', 'ok', 'token', netto_private.new_session(who.id));
 end $$;
 
 -- ok, name, password, play (nog geen Daily gespeeld), taken, player (deze browser hoort al bij een account) of busy.
@@ -259,7 +266,7 @@ begin
     return jsonb_build_object('status', case when exists (select 1 from netto_private.accounts a where a.player = p_player) then 'player' else 'taken' end);
   end if;
   perform netto_private.save_results(p_player, p_results, p_offset);
-  return jsonb_build_object('status', 'ok', 'id', made, 'name', clean, 'player', p_player, 'token', netto_private.new_session(made));
+  return jsonb_build_object('status', 'ok', 'token', netto_private.new_session(made));
 end $$;
 
 -- Alle uitslagen van dit account, nadat de meegestuurde ontbrekende dagen zijn bewaard.
@@ -270,7 +277,7 @@ begin
   who := netto_private.account_of(p_token, true);
   if who.id is null then return jsonb_build_object('status', 'expired'); end if;
   perform netto_private.save_results(who.player, p_results, p_offset);
-  return jsonb_build_object('status', 'ok', 'name', who.name, 'player', who.player, 'results', (
+  return jsonb_build_object('status', 'ok', 'id', who.id, 'name', who.name, 'player', who.player, 'results', (
     select coalesce(jsonb_agg(jsonb_build_object('day', r.day, 'puzzle', r.puzzle, 'guesses', jsonb_build_array(r.g1, r.g2, r.g3),
       'score', r.score, 'own', r.own_day) order by r.day), '[]')
     from netto_private.daily_results r where r.player = who.player));

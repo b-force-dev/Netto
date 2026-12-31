@@ -56,12 +56,14 @@ async function exchange(now) {
 }
 
 async function enter(data) {
-  if (data?.status === 'ok') {
-    write('account', { id:data.id, name:data.name, token:data.token });
-    write('player', data.player);
-    await sync(true);
-  }
-  return data?.status ?? null;
+  if (data?.status !== 'ok') return data?.status ?? null;
+  // Er komt altijd een sleutel terug. Alleen als die werkt, klopte het wachtwoord (waarom: zie netto_account_login).
+  const me = await ask('netto_account_progress', { p_token:data.token });
+  if (me?.status !== 'ok') return me ? 'wrong' : null;
+  write('account', { id:me.id, name:me.name, token:data.token });
+  write('player', me.player);
+  await sync(true);
+  return 'ok';
 }
 // 'ok', of wat er misging. null: de server is er niet.
 export const create = async (name, password) => enter(await ask('netto_account_create',
