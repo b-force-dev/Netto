@@ -278,7 +278,8 @@ export async function play(key, puzzle) {
         else if (e.target !== field) field.focus({ preventScroll:true });
       });
       tile.addEventListener('keydown', e => {
-        if (phase === 'done' && ['Enter',' '].includes(e.key)) { e.preventDefault(); choose(i); }
+        // Niet de Enter waarmee iemand in dit vakje net inleverde.
+        if (phase === 'done' && e.target === tile && ['Enter',' '].includes(e.key)) { e.preventDefault(); choose(i); }
       });
     });
   }
