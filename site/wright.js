@@ -2,8 +2,9 @@
 // Doek waar de zon doorheen schijnt, ribben, spandraden, twee duwschroeven en een liggende piloot.
 import * as THREE from 'three';
 import { Clay, join, noise } from './clay.js';
-import { bake, loft, shine } from './craft.js';
+import { baking, loft, shine } from './craft.js';
 import { matte } from './studio.js';
+import { slow } from './slow.js';
 
 const cache = new Map(), once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
 const WOOD = '#a8713f', PALE = '#c08a52', WIRE = '#565b64', IRON = '#54524f', HALF = 6.15;
@@ -61,7 +62,7 @@ function fabric() {
 
 /* ---------- geraamte, motor ---------- */
 const XS = [-5.85, -4.1, -2.35, -.74, .74, 2.35, 4.1, 5.85], FRONT = .93, REAR = -.4;
-const frame = () => once('frame', () => bake((g, { rod, curve, box, disc, ball }) => {
+const frame = slow(() => baking((g, { rod, curve, box, disc, ball }) => {
   const low = x => LOW + sag(x) + .03, top = x => HIGH + sag(x) + .02;
   const long = (y, z, r) => { for (let i = 0; i < 14; i++) { const a = -HALF + i * HALF / 7, b = a + HALF / 7; rod(g, WOOD, [a, y + sag(a), z], [b, y + sag(b), z], r); } };
   for (const y of [LOW, HIGH]) { long(y + .005, .985, .024); long(y - .015, REAR, .017); }
@@ -107,7 +108,7 @@ const frame = () => once('frame', () => bake((g, { rod, curve, box, disc, ball }
 
 /* ---------- piloot ----------
    Liggend, donker pak, witte boord en een pet; het gezicht blijft in de schaduw van de klep. */
-const pilot = () => once('pilot', () => {
+const pilot = slow(function* () {
   const X = -.42, coat = '#2f3547', legs = '#33303a', skin = '#b98463', cap = '#4d4038', c = new Clay(coat, .035);
   c.ball([X, .83, -.16], [.165, .115, .2], { c:legs }).ball([X, .86, .12], [.165, .12, .24]).ball([X, .9, .38], [.2, .125, .2])
     .limb([X - .16, .92, .48], [X + .16, .92, .48], .075, .075, { k:.05 }).limb([X, .94, .5], [X, 1.02, .64], .062, .056, { c:'#efe9da', edge:.012, k:.01 });
@@ -122,7 +123,7 @@ const pilot = () => once('pilot', () => {
     .ball([X, 1.12, .66], [.092, .09, .075], { c:'#33241d', k:.012, edge:.01 }).ball([X, 1.185, .72], [.125, .045, .135], { c:cap, k:.014, edge:.01 }).ball([X, 1.158, .845], [.082, .012, .06], { c:cap, k:.008, edge:.008, rot:[.22, 0, 0] });
   for (const s of [-1, 1]) c.ball([X + s * .088, 1.095, .72], [.014, .03, .02], { c:skin, k:.008 });
   c.rough((x, y, z) => y < 1.0 ? (noise(x * 16, y * 16, z * 9) - .5) * .016 : 0);
-  return join([[c.build({ cell:.021, box:[X - .46, .6, -1.36, X + .46, 1.28, 1.06], shade:.7 }), null]]);
+  return join([[yield* c.sculpt({ cell:.021, box:[X - .46, .6, -1.36, X + .46, 1.28, 1.06], shade:.7 }), null]]);
 });
 
 /* ---------- schroef: smal bij de naaf, breed en gedraaid naar de punt ---------- */
@@ -137,6 +138,7 @@ const prop = () => once('prop', () => {
   return join([...list, [hub, IRON, { gloss:.6 }]]);
 });
 
+export const wrightPieces = [sails, frame, pilot, prop];
 // g = groep, body = het toestel zelf; spin(hoek) draait de schroeven, haze(0..1) laat ze vervagen tot een schijf.
 export function makeWright() {
   const g = new THREE.Group(), body = new THREE.Group(), solid = matte({ roughness:.7 }), wood = matte({ roughness:.6, side:THREE.DoubleSide });
