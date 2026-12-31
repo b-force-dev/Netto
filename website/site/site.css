@@ -86,7 +86,7 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
   content:""; position:absolute; inset:0; transition:background-color .3s;
   /* Achter de bovenbalk loopt het beeld over in de kleur van de dag, zodat de knoppen altijd vrij staan. */
   background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 8%,transparent 18%),
-    linear-gradient(90deg,color-mix(in srgb,var(--bg) 72%,transparent),transparent 52%),
+    linear-gradient(90deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 66%,transparent) 30%,transparent 54%),
     linear-gradient(transparent 74%,color-mix(in srgb,var(--bg) 88%,transparent) 94%);
 }
 .intro-day { flex:1; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; width:43%; padding:14px 0 24px }
