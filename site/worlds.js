@@ -115,7 +115,7 @@ export class Stage {
   prepare(world) {
     if (!world.compiling) {
       this.advance(world, 0);
-      world.compiling = this.r.compileAsync(world.scene, this.cam).then(() => { world.compiled = true; });
+      world.compiling = Promise.resolve(world.warm?.(this.r, this.cam)).then(() => this.r.compileAsync(world.scene, this.cam)).then(() => { world.compiled = true; });
       this.busy = Promise.all([this.busy, world.compiling]);
     }
     return world.compiling;
