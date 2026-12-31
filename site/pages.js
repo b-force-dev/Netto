@@ -5,7 +5,7 @@ import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset } from './address.js';
 import { account } from './session.js';
 import { practice } from './practice.js';
-import { dayCards, pastDays, photoRow } from './photos.js';
+import { photoRow } from './photos.js';
 
 function how(page) {
   // Wie een uitdaging kreeg en eerst de uitleg leest, gaat daarna verder met diezelfde uitdaging.
@@ -64,8 +64,7 @@ function preferences(page) {
         'This browser stores your scores, streak and settings. Your results are also saved in your account. Log out or delete your account to remove them here.')
         : t('Deze browser bewaart je scores, reeks en instellingen. Om je uitslag met andere spelers te vergelijken, sturen we je antwoorden en score zonder naam mee. Op de ranglijst staat alleen wie een account maakt.',
         'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without a name. You only appear on the leaderboard if you create an account.')}</p>
-      <div class="page-actions">${action(href('stats'),names.stats,'arrow','quiet')}
-      ${me ? action(href('account'), names.account, 'arrow', 'quiet') : `<button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button>`}</div>
+      <div class="page-actions">${me ? action(href('account'), names.account, 'arrow', 'quiet') : `<button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button>`}</div>
     </section></div>
     <dialog aria-labelledby="confirm-title"><form method="dialog">
       <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
@@ -103,7 +102,6 @@ function about(page) {
         <li>${t('We maken een 3D-beeld bij elke vraag.', 'We make a 3D picture for each question.')}</li>
       </ol>
     </section></div>
-    ${dayCards(t('Eerdere Daily’s', 'Earlier Dailies'), pastDays(4))}
     <section class="about small-print">
       <p><a href="${href('privacy')}">Privacy</a></p>
       <details><summary>${t('Makers en licenties','Credits and licences')}</summary>

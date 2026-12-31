@@ -1,10 +1,8 @@
 // De pagina Account, en het formulier om een account te maken of in te loggen (ook op de ranglijst).
-import { $, setupPage, title, names, esc, href, icon, action } from './ui.js';
+import { $, setupPage, title, names, esc, href, icon } from './ui.js';
 import { t } from './taal.js';
 import { dateKey } from './rules.js';
 import { clearProgress, dailyStreak, results } from './store.js';
-import { puzzleOf } from './catalog.js';
-import { dayCards } from './photos.js';
 import { account, changePassword, create, login, loggedIn, logout, remove, rename } from './session.js';
 
 const later = t('Dit werkt nu even niet. Probeer het later opnieuw.', 'This isn’t working right now. Please try again later.');
@@ -150,9 +148,6 @@ function mine() {
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
 }
 
-const lastPlayed = () => dayCards(t('Laatst gespeeld', 'Last played'), results('daily').filter(r => r.key <= dateKey())
-  .sort((a, b) => b.key.localeCompare(a.key)).slice(0, 4).map(({ key, score }) => ({ day:key, puzzle:puzzleOf(key), score })));
-
 export function showAccount(focus) {
   const page = setupPage('account'), again = () => showAccount(true);
   const start = () => { const h1 = page.querySelector('h1'); h1.tabIndex = -1; h1.focus({ preventScroll:true }); };
@@ -183,9 +178,7 @@ export function showAccount(focus) {
     <p role="status" id="saved"></p>
     <div class="page-actions leave"><button class="action quiet" id="log-out">${t('Uitloggen', 'Log out')}</button>
       <button class="subtle danger" id="delete-account">${t('Account verwijderen', 'Delete account')}</button></div></div>
-    <section class="panel"><h2>${t('Jouw Netto', 'Your Netto')}</h2>${mine() || `<p>${t('Nog geen uitslagen.', 'No results yet.')}</p>`}
-      <div class="page-actions">${action(href('stats'), names.stats, 'arrow', 'quiet')}${action(href('leaderboard'), names.leaderboard, 'arrow', 'quiet')}</div></section></div>
-    ${lastPlayed()}`;
+    <section class="panel"><h2>${t('Jouw Netto', 'Your Netto')}</h2>${mine() || `<p>${t('Nog geen uitslagen.', 'No results yet.')}</p>`}</section></div>`;
   const [nameForm, passwordForm] = page.querySelectorAll('form');
   // Een verlopen sessie: opnieuw inloggen.
   const known = status => status === 'expired' ? (again(), null) : { form:status === 'busy' ? busy : later };
