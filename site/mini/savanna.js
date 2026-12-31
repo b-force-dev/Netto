@@ -7,7 +7,7 @@ import { tau } from './kit.js';
 import { mood } from './growth.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
-import { air, heaven, plain, grasses, trees, earth, leafy, sprig, branch, tuft } from './bushveld.js';
+import { air, heaven, plain, grasses, trees, earth, leafy, sprig, branch, tuft, hills } from './bushveld.js';
 
 const SPOT=V(.35,0,-.35), YAW=-.92, WAY=V(Math.sin(YAW),0,Math.cos(YAW));
 const SUNLIT=V(-.90,.40,-.06).normalize();
@@ -19,6 +19,17 @@ function heapOf(n) {
   if (n<=FEW) return [0,0];
   const r=Math.cbrt(n/LOOSE/.78), R=r<7?r:7+21*(r-7)/(r+33);
   return [R,R*mix(.62,.40,smooth(2.5,12,R))];
+}
+
+// Bobbels uit een tabel die zich herhaalt: de hoop verandert soms elk beeldje, dan is echte ruis te traag.
+const GRID=64, bumps=new Float32Array(GRID*GRID);
+function bump(x,z) {
+  if (!bumps[0]) for (let j=0; j<GRID; j++) for (let i=0; i<GRID; i++) {
+    const at=(a,b)=>noise(a*.5,3,b*.5), u=i/GRID, v=j/GRID; // de randen lopen in elkaar over
+    bumps[j*GRID+i]=(at(i,j)*(1-u)+at(i-GRID,j)*u)*(1-v)+(at(i,j-GRID)*(1-u)+at(i-GRID,j-GRID)*u)*v-.5||1e-6;
+  }
+  x*=2; z*=2; const i=Math.floor(x), j=Math.floor(z), u=x-i, v=z-j, M=GRID-1, a=(j&M)*GRID, b=(j+1&M)*GRID, p=i&M, q=i+1&M;
+  return (bumps[a+p]*(1-u)+bumps[a+q]*u)*(1-v)+(bumps[b+p]*(1-u)+bumps[b+q]*u)*v;
 }
 
 // Buik: dezelfde huid, met een tweede stand waarin het lijf ronder is. Onder nul wordt hij juist slank.
@@ -40,15 +51,16 @@ function belly(skin) {
 export function savanna(root,kit,item) {
   const { group,sign }=kit, scene=root.parent;
   heaven(root);
-  mood(root,{ sky:1.35,skyColor:'#e9c4d6',groundColor:'#c0723c',key:9.5,keyColor:'#ffb968',rim:1.25,rimColor:'#ffd9c2' });
+  mood(root,{ sky:1.35,skyColor:'#d9c9e6',groundColor:'#b98352',key:9.5,keyColor:'#ffb968',rim:1.25,rimColor:'#ffd9c2' });
   const [,sun,fill]=scene.children.filter(o=>o.isLight);
   fill.position.set(-3.5,5,9);
   sun.castShadow=true; sun.shadow.mapSize.set(1536,1536); sun.shadow.bias=-.0008; sun.shadow.normalBias=.03; sun.shadow.radius=4; scene.add(sun.target);
 
   plain(root);
   trees(root,[[-15,-27,1.1,.4],[12.5,-27,1.1,2],[-24,-40,1.05,1],[3,-52,1,3.1],[25,-46,1.2,.2],[-46,-66,1.1,2.4],[-13,-70,1,1.9],[44,-74,1.2,.9],[17,-88,1,2.7]]);
-  const grass=grasses(root,5200,(x,z)=>{ const d=Math.hypot(x-SPOT.x,z-SPOT.z); return clamp(smooth(6.5,2.2,d)*.95+smooth(1.5,3.5,z)*smooth(9,4,Math.abs(x))*.55); });
+  const grass=grasses(root,7800,(x,z)=>{ const d=Math.hypot(x-SPOT.x,z-SPOT.z); return clamp(smooth(6.5,2.2,d)*.95+smooth(1.5,3.5,z)*smooth(9,4,Math.abs(x))*.55); });
 
+  const range=hills(root);
   const beast=makeTusker(), body=beast.g, skins=body.children.filter(m=>m.isSkinnedMesh), swell=belly(skins[0]);
   body.position.copy(SPOT); body.rotation.y=YAW; root.add(body);
   body.traverse(m=>{ if (m.isMesh) m.castShadow=m.receiveShadow=true; });
@@ -69,16 +81,16 @@ export function savanna(root,kit,item) {
   for (let i=0; i<RINGS; i++) for (let j=0; j<SPAN; j++) { const p=i*SPAN+j,q=i*SPAN+(j+1)%SPAN; idx.push(p,p+SPAN,q,q,p+SPAN,q+SPAN); }
   geo.setIndex(idx); skin.frustumCulled=false; skin.castShadow=skin.receiveShadow=true; root.add(skin);
   const heap=(g,most)=>{ const m=new THREE.InstancedMesh(g,green,most); m.count=0; m.frustumCulled=false; m.castShadow=m.receiveShadow=true; root.add(m); return m; };
-  const PLUKS=1500, STICKS=26, pluks=heap(sprig(),PLUKS), sticks=heap(branch(),STICKS), o=new THREE.Object3D(), tint=new THREE.Color(), up=V(0,1,0), nrm=V(), spin=new THREE.Quaternion();
+  const PLUKS=1500, STICKS=44, pluks=heap(sprig(),PLUKS), sticks=heap(branch(),STICKS), o=new THREE.Object3D(), tint=new THREE.Color(), up=V(0,1,0), nrm=V(), spin=new THREE.Quaternion();
   const TINTS=['#ffffff','#e9f5c4','#fff0b4','#cfe8b8','#f4ffd8','#ffe7a6'].map(c=>new THREE.Color(c));
   for (let i=0; i<PLUKS; i++) pluks.setColorAt(i,TINTS[Math.floor(rnd(i+2)*6)]);
   for (let i=0; i<STICKS; i++) sticks.setColorAt(i,TINTS[i%6]);
 
   let n=0, r=0, h=0, top=0, seen='', cx=0, cz=0, first=true;
   const height=(x,z)=>{
-    const dx=x-cx, dz=z-cz, d=Math.hypot(dx,dz)||1e-6, edge=r*(1+.2*(noise(dx/d*1.4+5,dz/d*1.4+3,2)-.5)), q=d/edge;
+    const dx=x-cx, dz=z-cz, d=Math.hypot(dx,dz)||1e-6, edge=r*(1+.26*bump(dx/d*1.3+5,dz/d*1.3+3)), q=d/edge;
     if (q>=1) return -.12*Math.min(1,(q-1)*4);
-    const k=1-q*q; return h*k**1.5+(noise(x*1.3,3,z*1.3)-.5)*Math.min(.5,r*.16)*Math.min(1,k*2.2)+(noise(x*.33+7,8,z*.33)-.5)*Math.max(0,r-6)*.13*Math.min(1,k*1.6)*smooth(2.4,6,Math.hypot(x-SPOT.x,z-SPOT.z));
+    const k=1-q*q; return h*k**1.5+bump(x*1.3,z*1.3)*Math.min(.55,r*.16)*Math.min(1,k*2.2)+bump(x*.33+7,z*.33+8)*Math.max(0,r-6)*.15*Math.min(1,k*1.6)*smooth(2.4,6,Math.hypot(x-SPOT.x,z-SPOT.z));
   };
   const slope=(x,z)=>{ const e=.12+r*.02; return nrm.set(height(x-e,z)-height(x+e,z),2*e,height(x,z-e)-height(x,z+e)).normalize(); };
   function pile(few) {
@@ -87,11 +99,11 @@ export function savanna(root,kit,item) {
       const P=geo.attributes.position;
       for (let i=0,k=0; i<=RINGS; i++) for (let j=0; j<SPAN; j++,k++) { const d=r*1.14*(i/RINGS)**.9, a=j/SPAN*tau, x=cx+Math.sin(a)*d, z=cz+Math.cos(a)*d; P.setXYZ(k,x,height(x,z),z); }
       P.needsUpdate=true; geo.computeVertexNormals();
-      const R=Math.min(r,17), mx=mix(cx,SPOT.x,r>17?1:0), mz=mix(cz,SPOT.z,r>17?1:0), area=Math.PI*R*R, count=Math.min(PLUKS,Math.round(60+area/.0135)), size=clamp(2.0*Math.sqrt(area/count),.27,1.35);
+      const R=Math.min(r,17), mx=mix(cx,SPOT.x,r>17?1:0), mz=mix(cz,SPOT.z,r>17?1:0), area=Math.PI*R*R, count=Math.min(PLUKS,Math.round(60+area/.0135)), size=clamp(1.9*Math.sqrt(area/count),.2+.07*Math.min(1,r/2),1.0);
       pluks.count=count;
       for (let i=0; i<count; i++) {
         const a=i*2.39996, d=R*1.03*Math.sqrt((i+.5)/count), x=mx+Math.sin(a)*d, z=mz+Math.cos(a)*d;
-        o.position.set(x,Math.max(-.01,height(x,z)-size*.12),z); o.quaternion.setFromUnitVectors(up,slope(x,z)).multiply(spin.setFromAxisAngle(up,rnd(i+4)*tau)); o.scale.setScalar(size*(.75+.6*rnd(i+11))); o.updateMatrix(); pluks.setMatrixAt(i,o.matrix);
+        o.position.set(x,Math.max(-.01,height(x,z)-size*.16),z); o.quaternion.setFromUnitVectors(up,slope(x,z)).multiply(spin.setFromAxisAngle(up,rnd(i+4)*tau)); o.scale.setScalar(size*(.75+.6*rnd(i+11))); o.updateMatrix(); pluks.setMatrixAt(i,o.matrix);
       }
       pluks.instanceMatrix.needsUpdate=true;
     }
@@ -101,7 +113,8 @@ export function savanna(root,kit,item) {
       const a=i*2.39996+.5, d=few?(i?.17*Math.sqrt(i)+.06:0):Math.min(r,9)*.95*Math.sqrt((i+.5)/STICKS), x=cx+Math.sin(a)*d, z=cz+Math.cos(a)*d;
       o.position.set(x,few?.03+.026*i:Math.max(.02,height(x,z))+.05,z);
       if (few) o.quaternion.identity(); else o.quaternion.setFromUnitVectors(up,slope(x,z));
-      o.quaternion.multiply(spin.setFromAxisAngle(up,i?rnd(i+6)*tau:.5)); o.scale.setScalar((few?1:1.05+.05*Math.min(r,9))*(.85+.3*rnd(i+1))); o.updateMatrix(); sticks.setMatrixAt(i,o.matrix);
+      // De kale steel wijst naar buiten, dan zie je dat het afgebroken takken zijn.
+      o.quaternion.multiply(spin.setFromAxisAngle(up,few?(i?rnd(i+6)*tau:.5):a+1.57+(rnd(i+6)-.5)*1.5)); o.scale.setScalar((few?1:1.05+.05*Math.min(r,9))*(.85+.3*rnd(i+1))); o.updateMatrix(); sticks.setMatrixAt(i,o.matrix);
     }
     sticks.instanceMatrix.needsUpdate=true;
   }
@@ -122,14 +135,14 @@ export function savanna(root,kit,item) {
     air.sun.value.set(-Math.min(.40,X*.7),.085+.03*smooth(.5,.2,X),-1).normalize();
   };
 
-  const s={ r:0,h:0,on:0,few:0,sad:0,joy:0,fat:0,up:0,nod:0,wide:0,eat:0 }, C0=V();
+  const s={ r:0,h:0,on:0,few:0,sad:0,joy:0,fat:0,up:0,nod:0,wide:0,eat:0,sea:0 };
   return { width:6,height:5,dir:[0,.13,1],look:[0,1.6,0],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const k=glide(dt,4.5), [R,H]=heapOf(n), l=Math.log10(Math.max(1,n)), on=n>=HIGH?1:0, go=(key,to,q=k)=>{ s[key]+=(to-s[key])*q; if (Math.abs(to-s[key])<.0015) s[key]=to; };
       go('r',R); go('h',H); go('on',on);
-      go('sad',n?1-smooth(.4,1.45,l):0); go('joy',n?smooth(1.5,4.2,l):0); go('fat',n?mix(-.42,1.05,smooth(0,4.6,l)):0); go('eat',n>5&&!on?1:0); go('up',on);
+      go('sad',n?1-smooth(.4,1.45,l):0); go('joy',n?smooth(1.5,4.2,l):0); go('fat',n?mix(-.5,1.5,smooth(0,5,l)):0); go('eat',n>5&&!on?1:0); go('up',on); go('sea',n?smooth(5,8,l):0);
       r=s.r; h=s.h;
       // De hoop ligt voor de slurf en groeit van hem af naar links achter. Wordt het een berg, dan staat hij op de top.
       const turn=smooth(.8,4,r), dx=mix(WAY.x,-.93,turn), dz=mix(WAY.z,-.37,turn), dl=Math.hypot(dx,dz), far=Math.max(r,.5);
@@ -140,8 +153,9 @@ export function savanna(root,kit,item) {
       const ground=s.on>.001?Math.max(0,height(SPOT.x,SPOT.z)-.02):0; top=ground;
       body.position.y=ground;
       // Hap: slurf in de hoop, omhoog naar de mond, kauwen en weer terug. Stilstaand houdt hij de hap voor zijn mond.
-      const beat=dt?(t*.135)%1:.5, tuck=s.eat*smooth(.26,.42,beat)*smooth(.8,.64,beat), held=s.eat*smooth(.2,.25,beat)*smooth(.62,.52,beat)+(dt?0:0);
+      const beat=dt?(t*.135)%1:.5, tuck=s.eat*smooth(.26,.42,beat)*smooth(.8,.64,beat), held=s.eat*smooth(.2,.25,beat)*smooth(.62,.52,beat);
       bite.scale.setScalar(Math.max(1e-3,Math.max(held,s.on)*1.1)); bite.visible=held>.01||s.on>.4;
+      air.green.value=s.sea; range.visible=s.sea>.01; range.scale.y=Math.max(.01,s.sea); range.position.y=-.4*(1-s.sea);
       swell(s.fat);
       beast.pose(0,0,s.up*.8,dt?t:.9,{ length:2.2,nod:s.sad*.27+s.eat*(.1-.12*tuck),look:-.03,wide:s.joy*.75-s.sad*.6,sway:1-.75*Math.max(s.sad,s.eat),tuck:tuck*.95 });
       // Wat er in beeld moet: kop, oor, rug, staart, slurf, poten en de maaltijd.

@@ -90,7 +90,7 @@ function flora() {
   // Gras: halmen uit één pol, sommige met een pluim.
   box(1,1,()=>{
     for (let i=0; i<46; i++) {
-      const X=H*(.12+.76*rnd(i+.4)), top=H*(.07+.55*rnd(i+3)**1.3), bend=(rnd(i+8)-.5)*170+(X-H/2)*.35, w=3+4*rnd(i+2), l=42+26*rnd(i+6), col=hsl(36+12*rnd(i),58,l);
+      const X=H*(.12+.76*rnd(i+.4)), top=H*(.07+.55*rnd(i+3)**1.3), bend=(rnd(i+8)-.5)*170+(X-H/2)*.35, w=3+4*rnd(i+2), l=42+26*rnd(i+6), col=hsl(40+12*rnd(i),46,l);
       x.fillStyle=col; x.beginPath(); x.moveTo(X-w,H); x.quadraticCurveTo(X-w*.5,H*.5,X+bend,top); x.quadraticCurveTo(X+w,H*.5,X+w,H); x.fill();
       if (i%3===0) for (let j=0; j<13; j++) leaf(X+bend*(1-j*.012)+(rnd(j+i)-.5)*5,top+j*7,-1.57+(j%2?.5:-.5),19,3.8,38,52,l+4);
     }
@@ -118,7 +118,7 @@ export function leafy({ glow=.55,wind=0,grass=false,clear=.4,...options }={}) {
         #endif
         ${wind?`transformed.xz+=${wind.toFixed(3)}*position.y*vec2(sin(time*1.1+foot.x*.7+foot.z*.4),.5*cos(time*.8+foot.x*.5))*(.6+.4*sin(time*.37+foot.x*.13));`:''}
         ${grass?`{ vec2 q=foot.xz-heap.xy; float near=length(cameraPosition-foot.xyz);
-          transformed*=smoothstep(heap.z*.96,heap.z*1.06+.05,length(q)+1e-3)*smoothstep(2.6,4.6,near); }`:''}`)
+          transformed*=smoothstep(heap.z*.96,heap.z*1.06+.05,length(q)+1e-3)*smoothstep(2.6,4.6,near)*(1.-green); }`:''}`)
       .replace('#include <project_vertex>',`#include <project_vertex>
         vec4 vw=vec4(transformed,1.);
         #ifdef USE_INSTANCING
@@ -173,18 +173,18 @@ const frame=(x,y,z,rx,ry,rz=0)=>new THREE.Matrix4().compose(V(x,y,z),new THREE.Q
 const memo={}, once=(k,make)=>memo[k]??=make();
 export const BROAD=[0,0];
 // Een pluk blad voor op de hoop: drie bladtakken die uit één punt waaieren.
-export const sprig=()=>once('sprig',()=>{ const c=new Cards(); for (let i=0; i<3; i++) c.card(frame(0,0,0,.95+.25*rnd(i),i*2.1),.95,1,BROAD,{ bow:.24,up:.55,tint:.86+.2*rnd(i+4) }); return c.done(); });
+export const sprig=()=>once('sprig',()=>{ const c=new Cards(); for (let i=0; i<3; i++) c.card(frame(0,0,0,1.12+.22*rnd(i),i*2.1),.95,1,BROAD,{ bow:.2,up:.55,tint:.86+.2*rnd(i+4) }); return c.done(); });
 // Een afgebroken tak van ongeveer een kilo: een krom stokje met blad aan het eind en opzij.
 export const branch=()=>once('branch',()=>{
   const c=new Cards(), L=new THREE.CatmullRomCurve3([[-.5,.02,0],[-.2,.05,.03],[.12,.06,-.02],[.42,.12,.02]].map(p=>V(...p)));
-  c.stick([[-.5,.02,0],[-.2,.05,.03],[.12,.06,-.02],[.42,.12,.02]],.017,6).stick([[-.12,.05,.02],[.05,.1,.16],[.2,.12,.27]],.009).stick([[.0,.05,0],[.14,.08,-.15],[.27,.07,-.26]],.009);
+  c.stick([[-.5,.02,0],[-.2,.05,.03],[.12,.06,-.02],[.42,.12,.02]],.021,6,1.25).stick([[-.12,.05,.02],[.05,.1,.16],[.2,.12,.27]],.009).stick([[.0,.05,0],[.14,.08,-.15],[.27,.07,-.26]],.009);
   const p=V();
   for (let i=0; i<7; i++) { L.getPointAt(.5+i*.075,p); c.card(frame(p.x,p.y,p.z,1.25+.3*rnd(i),1.57+(i%2?1:-1)*(.5+.4*rnd(i+3))),.3,.36,BROAD,{ bow:.07,up:.5,tint:.9+.25*rnd(i+8) }); }
   c.card(frame(.2,.12,.27,1.2,.8),.32,.36,BROAD,{ bow:.08,up:.5 }).card(frame(.27,.07,-.26,1.3,2.3),.32,.36,BROAD,{ bow:.08,up:.5 }).card(frame(.42,.12,.02,1.15,1.57),.34,.4,BROAD,{ bow:.09,up:.5,tint:1.1 });
   return c.done();
 });
 // Een grasplukje voor de hoop en voor in de slurf.
-export const tuft=()=>once('tuft',()=>{ const c=new Cards(); for (let i=0; i<3; i++) c.card(frame(0,0,0,.25,i*1.05),.42,.55,[1,1],{ bow:.1,up:.4 }); for (let i=0; i<3; i++) c.card(frame(0,.02,0,.5,i*2.1+.5),.36,.44,BROAD,{ bow:.1,up:.4 }); return c.done(); });
+export const tuft=()=>once('tuft',()=>{ const c=new Cards(); for (let i=0; i<5; i++) c.card(frame(0,-.04,0,.3+.3*(i%2),i*1.26),.4,.52,BROAD,{ bow:.12,up:.4,tint:.9+.05*i }); return c.done(); });
 
 // Schermacacia: een stam die zich vertakt, met platte lagen fijn loof erboven. Ongeveer zes meter hoog.
 const acacia=()=>once('acacia',()=>{
@@ -209,10 +209,10 @@ export function trees(parent,list) {
 
 // Hoog droog gras, dichter bij en rond het dier korter. low(x, z) = 0..1: hoe kort het daar staat.
 export function grasses(parent,count,low) {
-  const c=new Cards(); for (let i=0; i<2; i++) c.card(frame(0,0,0,0,i*1.57+.3),1,1,[1,1],{ up:.86,bow:.12 });
-  const m=new THREE.InstancedMesh(c.done(),leafy({ glow:.5,wind:.11,grass:true,clear:.36 }),count), o=new THREE.Object3D(), t=new THREE.Color(), tints=['#ffffff','#ffe9b8','#f2c98a','#fff4c9','#d9c98a'];
+  const c=new Cards(); for (let i=0; i<2; i++) c.card(frame(0,0,0,0,i*1.57+.3),1,1,[1,1],{ up:.86,bow:.06,rows:1 });
+  const m=new THREE.InstancedMesh(c.done(),leafy({ glow:.42,wind:.11,grass:true,clear:.36 }),count), o=new THREE.Object3D(), t=new THREE.Color(), tints=['#fbf6e4','#f3e6bd','#e2cc98','#f6efcf','#c9c391'];
   for (let i=0; i<count; i++) {
-    const a=i*2.39996, r=1.0+62*((i+.5)/count)**1.75, x=Math.sin(a)*r+(rnd(i)-.5)*.6, z=Math.cos(a)*r+(rnd(i+9)-.5)*.6, s=(.46+.4*rnd(i+5))*(1+r*.03)*(.35+.65*(1-low(x,z)))*(.75+.5*noise(x*.35+4,1,z*.35));
+    const a=i*2.39996, r=1.0+64*((i+.5)/count)**1.62, x=Math.sin(a)*r+(rnd(i)-.5)*.6, z=Math.cos(a)*r+(rnd(i+9)-.5)*.6, s=(.46+.4*rnd(i+5))*(1+r*.03)*(.35+.65*(1-low(x,z)))*(.75+.5*noise(x*.35+4,1,z*.35));
     o.position.set(x,-.02,z); o.rotation.set(0,rnd(i+3)*tau,0); o.scale.set(s*1.15,s,s*1.15); o.updateMatrix(); m.setMatrixAt(i,o.matrix); m.setColorAt(i,t.set(tints[i%5]));
   }
   m.frustumCulled=false; m.receiveShadow=true; parent.add(m);
@@ -224,8 +224,8 @@ export function earth(leaves=false) {
   const m=new THREE.MeshLambertMaterial({ vertexColors:!leaves,map:leaves?flora():null });
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,air);
-    sh.vertexShader='varying vec3 vW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=position;');
-    sh.fragmentShader=`varying vec3 vW; ${RUIS} ${HAZE}\n`+sh.fragmentShader
+    sh.vertexShader='varying vec3 vW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
+    sh.fragmentShader=`varying vec3 vW; uniform float green; ${RUIS} ${HAZE}\n`+sh.fragmentShader
       .replace('#include <map_fragment>',leaves?`
         // Dieper in de hoop: donker, dicht blad in drie lagen over elkaar.
         vec3 deep=hex(38.,52.,20.);
@@ -234,7 +234,8 @@ export function earth(leaves=false) {
           deep=mix(deep,s.rgb*(.4+.16*f)*(.8+.4*h2(id+7.)),smoothstep(.3,.6,s.a)); }
         diffuseColor.rgb=deep;`:`
         float v=n2(vW.xz*.55)*.5+n2(vW.xz*2.3)*.3+n2(vW.xz*vec2(13.,8.))*.2, fine=clamp(1.4-length(fwidth(vW.xz))*60.,0.,1.);
-        diffuseColor.rgb*=.72+.56*v+(n2(vW.xz*vec2(46.,29.))-.5)*.34*fine;`)
+        diffuseColor.rgb*=.72+.56*v+(n2(vW.xz*vec2(46.,29.))-.5)*.34*fine;
+        diffuseColor.rgb=mix(diffuseColor.rgb,hex(92.,104.,44.)*(.5+.9*v),green);`)
       .replace('#include <opaque_fragment>',`#include <opaque_fragment>
         vec3 way=normalize(vW-cameraPosition); float far=length(vW-cameraPosition);
         ${leaves?'gl_FragColor.rgb+=diffuseColor.rgb*.25;':''}
@@ -244,7 +245,7 @@ export function earth(leaves=false) {
   return m;
 }
 export function plain(parent) {
-  const pos=[],clr=[],idx=[],c=new THREE.Color(),rust=new THREE.Color('#a4552f'),straw=new THREE.Color('#d69a4c'),R=56,S=72;
+  const pos=[],clr=[],idx=[],c=new THREE.Color(),rust=new THREE.Color('#9a5a38'),straw=new THREE.Color('#c9a262'),R=56,S=72;
   for (let i=0; i<=R; i++) for (let j=0; j<S; j++) {
     const r=150*(i/R)**2.4, a=j/S*tau, x=Math.sin(a)*r, z=Math.cos(a)*r, k=clamp(noise(x*.5+3,2,z*.5)*1.3-.15);
     pos.push(x,(noise(x*.4,7,z*.4)-.5)*.1*smooth(3,8,r),z); c.copy(rust).lerp(straw,clamp(k*.7+.35*smooth(4,11,r))); clr.push(c.r,c.g,c.b);
@@ -252,5 +253,18 @@ export function plain(parent) {
   }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(clr,3)); g.setIndex(idx); g.computeVertexNormals();
   const m=new THREE.Mesh(g,earth()); m.receiveShadow=true; m.frustumCulled=false; parent.add(m);
+  return m;
+}
+
+// Bij onzinnig grote gokken liggen er tot aan de horizon bergen blad. Ze rijzen op uit de vlakte.
+export function hills(parent) {
+  const pos=[],idx=[],R=9,S=30;
+  [[-17,-20,13,5.2],[17,-24,15,6.4],[-3,-46,22,8.5],[-42,-48,24,9.5],[40,-56,26,10.5],[8,-92,38,13],[-36,-100,40,15],[74,-104,40,15],[-82,-92,38,14]].forEach(([x,z,r,h],k)=>{
+    const at=pos.length/3;
+    for (let i=0; i<=R; i++) for (let j=0; j<S; j++) { const q=i/R,a=j/S*tau,e=r*(1+.3*(noise(Math.sin(a)*1.4+k*5,1,Math.cos(a)*1.4)-.5)),X=x+Math.sin(a)*q*e,Z=z+Math.cos(a)*q*e; pos.push(X,h*(1-q*q)**1.4+(noise(X*.4,4,Z*.4)-.5)*h*.2*(1-q*q)-.1,Z);
+      if (i<R) { const p=at+i*S+j,w=at+i*S+(j+1)%S; idx.push(p,p+S,w,w,p+S,w+S); } }
+  });
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  const m=new THREE.Mesh(g,earth(true)); m.frustumCulled=false; m.visible=false; parent.add(m);
   return m;
 }
