@@ -19,7 +19,7 @@ const TURN = .58, BEND = 5;
 const far = n => { const s = .55 + 1.15 * n ** .76; return s / Math.sqrt(1 + (s / 190) ** 2); };
 const high = n => { const a = .16 * Math.max(0, n - 2) ** .55; return a / Math.sqrt(1 + (a / 26) ** 2); };
 const pathX = s => s < 0 ? s * Math.sin(TURN) : Math.sin(TURN) * BEND * (1 - Math.exp(-s / BEND));
-const crash = n => n <= 0 ? 0 : clamp((3.4 - n) / 2.4) ** .8;
+const crash = n => n <= 0 ? 0 : 1 - smooth(2, 3.7, n);
 
 /* ---------- kust ----------
    Dezelfde som in JS en in de shader. Land ligt links van de kustlijn; bij de vuurtoren buigt het strand weg. */
@@ -164,7 +164,7 @@ function clouds(scene, u) {
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent:true, uniforms:u,
     vertexShader:`${world} uniform vec3 uAt; ${SKY}
       float lump(vec2 p){ p += vec2(0., uTime * .35); float a = n2(p * .16), b = n2(p * .42 + 5.), c = n2(p * 1.1 + 2.); return a * a * 3.4 + b * b * 1.5 + c * .22; }
-      varying float vH; varying vec3 vN; void main(){ vec3 q = position + vec3(uAt.x, ${DECK.toFixed(1)}, uAt.z); vec2 p = q.xz; vH = lump(p); const float E = .25; vN = normalize(vec3(vH - lump(p + vec2(E, 0.)), E, vH - lump(p + vec2(0., E)))); q.y += vH - 1.6; vW = q; gl_Position = projectionMatrix * viewMatrix * vec4(q, 1.); }`,
+      varying float vH; varying vec3 vN; void main(){ vec3 q = position + uAt; vec2 p = q.xz; vH = lump(p); const float E = .25; vN = normalize(vec3(vH - lump(p + vec2(E, 0.)), E, vH - lump(p + vec2(0., E)))); q.y += (vH - 1.6) * mix(.22, 1., smoothstep(3., 15., length(position.xz - vec2(0., 3.)))); vW = q; gl_Position = projectionMatrix * viewMatrix * vec4(q, 1.); }`,
     fragmentShader:`${world} varying float vH; varying vec3 vN; uniform float uDeck; ${SKY}
       void main(){
         vec2 p = vW.xz + vec2(0., uTime * .35); vec3 n = normalize(vN + vec3(fbm(p * 1.6) - .5, 0., fbm(p * 1.6 + 30.) - .5) * .55), v = normalize(vW - cameraPosition);
@@ -273,8 +273,8 @@ export class KittyHawkWorld {
     if (n) { if (this.go < .02 && !still) this.lg = Math.min(this.lg, 0); this.lg += (Math.log10(n) - this.lg) * k(6.5); }
     this.go += ((n ? 1 : 0) - this.go) * k(n ? 4 : 7); if (!n && this.go < .002) { this.go = 0; this.lg = 0; }
     const m = 10 ** this.lg, go = this.go, s = mix(REST, far(m), go), up = high(m) * go, bump = crash(m) * smooth(.7, 1, go), x = pathX(s), flying = go * (1 - bump);
-    const base = Math.max(0, height(x, s)), pitch = .4 * bump - flying * mix(.17, -.05, smooth(.95, 1.5, up)), yaw = TURN * mix(1, .8, smooth(0, 14, s));
-    const bob = still ? 0 : flying * smooth(0, .4, up), roll = bob * Math.sin(now * 1.15) * .035 + bump * .09 + flying * mix(-.13, .17, smooth(.95, 1.5, up));
+    const base = Math.max(0, height(x, s)), dive = clamp(2 - m), pitch = mix(.24, .46, dive) * bump - flying * mix(.17, -.05, smooth(.95, 1.5, up)), yaw = TURN * mix(1, .8, smooth(0, 14, s));
+    const bob = still ? 0 : flying * smooth(0, .4, up), roll = bob * Math.sin(now * 1.15) * .035 + bump * mix(-.03, .05, dive) + flying * mix(-.13, .17, smooth(.95, 1.5, up));
     const floor = mix(.08, 0, smooth(0, .25, go)), y = base + floor + up + bump * (-.17 - this.dig(pitch)) + bob * Math.sin(now * 1.7) * .035;
     this.fly.position.set(x, y, s); this.fly.rotation.set(pitch, yaw, roll, 'YXZ');
     this.plane.spin(still ? .5 : (this.turn = (this.turn || 0) + dt * mix(4.5, 27, flying) * (1 - bump))); this.plane.haze(still ? 0 : flying);
@@ -285,12 +285,12 @@ export class KittyHawkWorld {
     // De zon loopt mee; ver boven zee volstaat een donkere plek op het water.
     this.sun.target.position.set(x, y - .1, s + .8); this.sun.position.copy(this.sun.target.position).addScaledVector(LAMP, 13);
     const drop = y + .3, h = clamp(drop / LAMP.y, 0, 60); this.u.uCast.value.set(x - LAMP.x * h, s - LAMP.z * h, 1.1 + drop * .16, .5 / (1 + drop * .3));
-    const lift = this.lift = y - base; this.u.uTime.value = this.dust.uniforms.time.value = t; this.u.uAt.value.set(x, 0, s); this.u.uDeck.value = smooth(DECK - 2.5, DECK + 1.2, y); this.deck.visible = this.puffs.mesh.visible = this.u.uDeck.value > .01; this.puffs.uniforms.power.value = this.u.uDeck.value * .8; this.puffs.uniforms.time.value = t; this.puffs.mesh.position.set(x, DECK + .3, s);
+    const lift = this.lift = y - base; this.u.uTime.value = this.dust.uniforms.time.value = t; this.u.uAt.value.set(x, Math.min(DECK, y - 1.7), s); this.u.uDeck.value = smooth(DECK - 3, DECK - .5, y); this.deck.visible = this.puffs.mesh.visible = this.u.uDeck.value > .01; this.puffs.uniforms.power.value = this.u.uDeck.value * .8; this.puffs.uniforms.time.value = t; this.puffs.mesh.position.set(x, this.u.uAt.value.y + .1, s);
     this.land.visible = this.sea.visible = this.u.uDeck.value < .99; this.u.uHigh.value = smooth(4.2, 6.4, this.lg) * go;
     // Camera: laag boven het zand, hoger zodra er iets te overzien is.
     const lo = smooth(.5, 3.2, lift), top = smooth(DECK - 2, DECK + 4, y);
     const slim = clamp((1 - this.stage.rect.w / this.stage.rect.h) * 2); // in een smalle strook kijkt de camera iets meer van opzij
-    this.pose = { look:V(x + mix(-.1, -.08, go), y + mix(.26, .37, go) + mix(0, -.1, lo), s + .1), dir:V(mix(.06, .02, go) - slim * .17, mix(mix(mix(.18, .0, go * (1 - bump)), .23, lo), .13, top), 1), wide:(mix(3.45, 3.3, go) + lo * .15) * (1 - slim * .12) };
+    this.pose = { look:V(x + mix(-.1, -.08, go), y + mix(.26, .37, go) + mix(0, -.1, lo), s + .1), dir:V(mix(.06, .02, go) - slim * .17, mix(mix(mix(.145, .0, go * (1 - bump)), .23, lo), .13, top), 1), wide:(mix(3.45, 3.3, go) + lo * .15) * (1 - slim * .12) };
     const c = this.pose, floorY = Math.max(0, height(c.look.x + c.dir.x * 8, c.look.z + 8)) + .3, d = 8.6; if (c.look.y + c.dir.y * d < floorY) c.dir.y = (floorY - c.look.y) / d;
   }
   view() { const { look, dir, wide } = this.pose; return { look, dir, fitH:wide * .76, fitW:wide, snap:calm() ? 5 : 40 }; }
