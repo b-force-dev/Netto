@@ -1,5 +1,5 @@
-import { phoneScale } from './phonescale.js';
+import { nutScale } from './nutscale.js';
 import { sunflower } from './sunflower.js';
 import { hummingbird } from './hummingbird.js';
 
-export default [phoneScale,sunflower,hummingbird];
+export default [nutScale,sunflower,hummingbird];
