@@ -74,6 +74,16 @@ function hide({ wave, scale = 1, ...options } = {}) {
   return m;
 }
 
+// De schaduw van een oor golft mee.
+function waving(wave) {
+  const m = new THREE.MeshDepthMaterial({ depthPacking:THREE.RGBADepthPacking });
+  m.onBeforeCompile = sh => {
+    sh.uniforms.wave = wave;
+    sh.vertexShader = 'uniform vec2 wave;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.z += wave.y * abs(position.x) * sin(wave.x - abs(position.x) * 2.4 + position.y);');
+  };
+  return m;
+}
+
 /* ---------- lijf ---------- */
 const JOINTS = [ // naam, ouder, plek
   ['body', null, 0, 1.9, 0], ['fl', 0, -.45, 1.75, .72], ['fr', 0, .45, 1.75, .72], ['bl', 0, -.44, 1.7, -1.1], ['br', 0, .44, 1.7, -1.1],
@@ -118,7 +128,7 @@ const flesh = () => once('flesh', () => {
   c.paint([0, .1, -.2], [1.4, .62, 2.2], DUST, { soft:.8, power:.62 }).paint([0, 3.05, -.3], [.7, .42, 1.5], DUST, { soft:.7, power:.42 })
     .paint([0, 3.2, 1.7], [.4, .3, .4], DUST, { soft:.7, power:.36 }).paint([0, 1.25, -.25], [.6, .22, 1.1], DARK, { soft:.7, power:.45 })
     .paint([.4, 2.5, 1.96], [.13, .11, .14], DARK, { both:true, soft:.7, power:.5 }).paint([0, 1.9, 2.05], [.13, .12, .16], PINK, { soft:.6, power:.6 });
-  const skin = c.build({ cell:.05, box:[-1.02, -.04, -2.12, 1.02, 3.42, 2.62], floor:0, shade:.92, reach:7, soft:.07 });
+  const skin = c.build({ cell:.062, box:[-1.02, -.04, -2.12, 1.02, 3.42, 2.62], floor:0, shade:.92, reach:6, soft:.07 });
   // Het oog ligt op de huid: zoek de plek van buiten naar binnen.
   let x = .8;
   for (let i = 0; i < 60; i++) x -= c.distance(x, 2.5, 1.95) * .7;
@@ -214,7 +224,7 @@ const nib = () => once('nib', () => {
     .limb([0, .062, .01], [0, .092, .13], .05, .03).limb([0, -.066, .01], [0, -.09, .095], .055, .034)
     .ball([.043, .002, .07], [.032, .042, .055], { both:true, cut:true, k:.018 });
   c.paint([0, 0, .09], [.085, .05, .06], '#a87a70', { soft:.5, power:.75 }).paint([.043, .002, .045], [.034, .042, .045], '#2c1d1d', { both:true, soft:.35, power:.95 });
-  return c.build({ cell:.0125, box:[-.15, -.17, -.24, .15, .17, .2], shade:.8 });
+  return c.build({ cell:.016, box:[-.15, -.17, -.24, .15, .17, .2], shade:.8 });
 });
 
 // Zoals een touw blijft liggen: eerst de punt, dan een spiraal naar binnen, en daar bovenop weer naar buiten. Punten om de .02.
@@ -332,7 +342,7 @@ export class Trunk {
   }
   // Waar de slurf de grond raakt. Een kort stuk ligt recht vooruit; wordt het meer, dan groeit het de spiraal in.
   hang(lying, root, down) {
-    const k = smooth(.7, 4.2, lying);
+    const k = smooth(.5, 2.5, lying);
     lookup(lying, P0); lookup(lying + .06, P1); P1.sub(P0);
     let turn = Math.PI - Math.atan2(P1.x, P1.z); turn -= Math.round(turn / TAU) * TAU;
     this.turn = turn * (1 - k); this.cos = Math.cos(this.turn); this.sin = Math.sin(this.turn);
@@ -354,9 +364,9 @@ export function makeTusker() {
   g.add(bones[0]); g.updateMatrixWorld(true);
   const skeleton = new THREE.Skeleton(bones);
   for (const [geo, mat] of [[skin, hide()], [horn(), matte()]]) { const m = new THREE.SkinnedMesh(geo, mat); m.frustumCulled = false; g.add(m); m.bind(skeleton, new THREE.Matrix4()); }
-  const wave = { value:new THREE.Vector2(0, .05) }, flesh2 = hide({ wave, side:THREE.DoubleSide }), head = bones[9], ears = [1, -1].map(s => {
+  const wave = { value:new THREE.Vector2(0, .05) }, flesh2 = hide({ wave }), veil = waving(wave), head = bones[9], ears = [1, -1].map(s => {
     const m = new THREE.Mesh(s > 0 ? ear() : once('ear2', () => mirror(ear())), flesh2);
-    m.position.set(s * EAR.x, EAR.y - NECK.y, EAR.z - NECK.z); m.rotation.order = 'YXZ'; head.add(m); return m;
+    m.position.set(s * EAR.x, EAR.y - NECK.y, EAR.z - NECK.z); m.rotation.order = 'YXZ'; m.customDepthMaterial = veil; head.add(m); return m;
   });
   const cap = once('lid', () => new THREE.SphereGeometry(.068, 24, 12, 0, TAU, 0, Math.PI / 2).scale(1.3, 1, 1)), lidMat = new THREE.MeshStandardMaterial({ color:'#7a716b', roughness:.9 });
   const lids = [1, -1].map(s => { const f = new THREE.Group(); f.position.set(s * eye.x, eye.y - NECK.y, eye.z - NECK.z); f.lookAt(V(s * (eye.x + n.x), eye.y - NECK.y + n.y, eye.z - NECK.z + n.z)); const m = new THREE.Mesh(cap, lidMat), low = new THREE.Mesh(cap, lidMat); low.rotation.x = Math.PI + .3; f.add(m, low); head.add(f); return m; });
@@ -373,7 +383,7 @@ export function makeTusker() {
     pivot.makeRotationFromEuler(head.rotation).setPosition(NECK.x, NECK.y + bones[0].position.y - home, NECK.z).multiply(turn.makeTranslation(-NECK.x, -NECK.y, -NECK.z));
     // Af en toe een paar trage slagen met de oren.
     const beat = Math.sin(now * 1.7) * smooth(-.35, .5, Math.sin(now * .43));
-    ears.forEach((m, i) => { const s = i ? -1 : 1; m.rotation.set(.06, s * (.44 - .34 * wide - .14 * beat), s * -.1); });
+    ears.forEach((m, i) => { const s = i ? -1 : 1; m.rotation.set(.06, s * (.42 - .32 * wide - .14 * beat - .24 * i), s * -.1); });
     wave.value.set(now * 1.7, .05 + .03 * Math.abs(beat));
     const blink = Math.max(0, 1 - Math.abs((now + 1.3) % 4.3 - .12) / .12);
     lids.forEach(m => { m.rotation.x = mix(-.28, .8, blink) + nod * .5; });

@@ -1,8 +1,9 @@
 // Tijd. Een getal is hier een aantal tikken (seconden, jaren); iets levends maakt ze een voor een mee.
 // Alles in dit bestand hangt aan "time" in de puzzel: { lap, rate, unit, speed } en aan de spelers in ACTORS.
 import * as THREE from 'three';
-import { makeElephant, person } from './animals.js';
-import { makeFlyer, paper, camcorder } from './craft.js';
+import { person } from './animals.js';
+import { makeTusker } from './elephant.js';
+import { makeFlyer, paper } from './craft.js';
 import { watch, needle, tile, puffs, terrain, wave } from './scenery.js';
 import { matte, daylight, halo, sky, blot } from './studio.js';
 import { makeStars } from './models.js';
@@ -17,8 +18,7 @@ const boxes = (s, n, m = flat('#fff'), g = new THREE.BoxGeometry(1, 1, 1)) => { 
    g = groep (neus naar +z), h = zweefhoogte, w = breedte op een balk, pose(t, bezig, nu), prop = wat er midden op de klok staat,
    rest = plek en draai zolang er nog niets is ingevuld, near = wat de camera dan van dichtbij laat zien */
 export const ACTORS = {
-  elephant: () => { const e = makeElephant(); return { g: e.g, h: 0, w: 1.9, foot: [1.0, 1.35], colors: ['#ffc83d', '#ffae1c'], soft: '#c9b8f2', pose: (t, on, now, joy = 0) => e.pose(t * 2, on, joy, now),
-    prop: () => { const m = mesh(camcorder()); m.scale.setScalar(.98); return m; }, aim: a => Math.PI - a, rest: { p: V(.35, .06, -2.75), yaw: .95, s: 1.42 }, near: { look: V(.12, 1.18, -2.1), dir: V(0, .5, 1), fitH: 4.7, fitW: 5.5 }, film: V(.5, 1.42, -2.6) }; },
+  elephant: () => { const e = makeTusker(), g = new THREE.Group(); e.g.scale.setScalar(.57); g.add(e.g); return { g, h: 0, w: 1.9, foot: [1.0, 1.35], colors: ['#ffc83d', '#ffae1c'], pose: (t, on, now, joy = 0) => e.pose(t * 2, on, Math.max(joy, .3), now), hold: v => g.localToWorld(v.copy(e.trunk.tip.position).multiplyScalar(.57)) }; },
   flyer: () => { const f = makeFlyer(), m = f.body; m.scale.setScalar(.21); return { g: f.g, h: 1, w: 2.5, foot: [1.25, .8], colors: ['#ff8a5e', '#f26a42'], soft: '#f2c4ad', pose: (t, on, now) => { m.rotation.set(on * -.05, 0, on * Math.sin(now * 2.3) * .1); m.position.y = on * Math.sin(now * 3.1) * .07; f.spin(now * (4 + on * 22)); },
     rest: { p: V(0, .95, -.35), yaw: .62, s: 2.05 }, near: { look: V(.1, 1.25, -.3), dir: V(0, .6, 1), fitH: 3.9, fitW: 5.9 } }; },
   paper: () => { const g = new THREE.Group(), m = mesh(paper()); m.scale.setScalar(.95); m.position.y = .3; g.add(m); return { g, h: 1.7, w: 2, foot: [.75, 1], colors: ['#5fb0ff', '#3d93f0'], soft: '#c4dcf7', pose: (t, on, now) => { m.rotation.set(on * Math.sin(now * 1.3) * .16, 0, on * (Math.sin(now * .9) * .22 - .12)); m.position.y = .3 + on * Math.sin(now * 1.3 + 1.2) * .22; },
@@ -27,15 +27,8 @@ export const ACTORS = {
 
 /* ---------- vragen: een reuzenstopwatch ----------
    Elke tik is een tegel. Een rondje is `lap` tikken; daarna loopt de baan als een wenteltrap omhoog. */
-// Het kader van een zoeker met een rood opnamelampje: zo zie je meteen dat het om een video gaat.
-function viewfinder() {
-  const g = new THREE.Group(), w = 1.95, h = 1.5, white = flat('#ffffff', { transparent: true, fog: false, depthTest: false }), red = flat('#ff3b30', { transparent: true, depthTest: false }), bar = (x, y, a, b) => { const m = mesh(new THREE.PlaneGeometry(a, b), white); m.position.set(x, y, 0); m.renderOrder = 5; g.add(m); };
-  for (const x of [-1, 1]) for (const y of [-1, 1]) { bar(x * (w - .24), y * h, .55, .07); bar(x * w, y * (h - .24), .07, .55); }
-  const lamp = mesh(new THREE.CircleGeometry(.1, 28), red); lamp.position.set(-w + .34, h - .32, 0); lamp.renderOrder = 5; g.add(lamp);
-  return { g, show(k, on) { white.opacity = k * .92; red.opacity = on ? k : 0; } };
-}
 const CAPN = 5000, R = 3.05;
-const GLOW = { elephant: '#a98bff', flyer: '#ff9a5c', paper: '#6fc0ff' };
+const GLOW = { flyer: '#ff9a5c', paper: '#6fc0ff' };
 export class DialWorld {
   constructor(stage, kind, { lap = 60, rate = 1 }, bg) {
     this.lap = lap; this.rate = rate; const s = this.scene = new THREE.Scene(); halo(stage, s, bg, GLOW[kind], .46); daylight(s, { ground: '#8f86c4' }); this.shake = 0; this.labels = [];
@@ -46,7 +39,7 @@ export class DialWorld {
     const write = () => { x.clearRect(0, 0, 1024, 1024); x.font = '700 112px "Space Grotesk","Segoe UI",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#2a2f5c'; for (let i = 1; i <= 4; i++) { const b = i / 4 * TAU; if (lap % 4 === 0) x.fillText(fmt(i * lap / 4), 512 + Math.sin(b) * 366, 518 - Math.cos(b) * 366); } tx.needsUpdate = true; stage.dirty = true; };
     write(); document.fonts?.load('700 112px "Space Grotesk"').then(write, () => {});
     this.tw = TAU / lap * R * .86; this.tiles = boxes(s, CAPN, new THREE.MeshStandardMaterial({ roughness: .62 }), tile(this.tw, .13, .8, .8)); this.act = ACTORS[kind](); s.add(this.act.g); this.prop = this.act.prop?.(); if (this.prop) { s.add(this.prop); blot(this.prop, .5, .42, '#1c1238', .5, .012); }
-    this.hand = mesh(needle()); this.hub = mesh(new THREE.CylinderGeometry(.13, .15, .07, 28), new THREE.MeshPhongMaterial({ color: '#262a55', shininess: 60 })); this.hub.position.y = .075; s.add(this.hand, this.hub); this.shadow = blot(s, 1, 1, '#1c1238', .55); this.glow = new Glows(s, 40); if (this.act.film) { this.film = viewfinder(); s.add(this.film.g); } this.reset();
+    this.hand = mesh(needle()); this.hub = mesh(new THREE.CylinderGeometry(.13, .15, .07, 28), new THREE.MeshPhongMaterial({ color: '#262a55', shininess: 60 })); this.hub.position.y = .075; s.add(this.hand, this.hub); this.shadow = blot(s, 1, 1, '#1c1238', .55); this.glow = new Glows(s, 40); this.reset();
   }
   reset() { this.n = 0; this.r = null; this.gh = 0; this.el = 0; this.ended = null; this.lit = -1; this.shown = 0; this.away = 0; }
   set(n) { if (this.el >= n || this.ended !== null) { this.el = 0; this.ended = null; } this.n = n; this.lit = -1; }
@@ -70,7 +63,6 @@ export class DialWorld {
     // zolang het vakje leeg is staat de speler mooi vooraan; bij het eerste cijfer gaat hij naar de baan
     this.away = calm() ? +!!(goal || real) : this.away + ((goal || real ? 1 : 0) - this.away) * (1 - Math.exp(-dt * 7)); const k = io(this.away), rest = act.rest; act.g.position.lerp(rest.p, 1 - k); act.g.rotation.y += (rest.yaw - Math.PI / 2) * (1 - k); act.g.scale.setScalar(1.22 + (rest.s - 1.22) * (1 - k)); if (act.h && !goal && !calm()) act.g.position.y += Math.sin(now * 1.4) * .06 * (1 - k);
     this.at(e, R, this.shadow.position); this.shadow.position.lerp(V(rest.p.x, 0, rest.p.z), 1 - k); this.shadow.position.y = this.y(e) * k + .02 + .06 * k; this.shadow.rotation.y = act.g.rotation.y; const high = 1 + Math.max(0, act.g.position.y - this.shadow.position.y) * .16; this.shadow.scale.set(act.foot[0] * high * act.g.scale.x / 1.22, 1, act.foot[1] * high * act.g.scale.x / 1.22); this.shadow.material.opacity = (act.h > 1 ? .4 : .55) / high ** 2; this.hand.position.set(0, .075, 0); this.hand.rotation.y = Math.PI - a; this.hand.scale.set(1.7, 1, 2.2); if (this.prop) { this.prop.position.set(0, .02, 0); if (act.h === 0) this.prop.position.set(-1.45 * (1 - k), .02, -.35 * (1 - k)); this.prop.rotation.y = act.aim(a) - (act.h === 0 ? .62 * (1 - k) : 0); }
-    if (this.film) { const g = this.film.g; g.visible = k < .98; g.position.copy(act.film); g.quaternion.copy(cam.quaternion); g.scale.setScalar(1 + k * .5); this.film.show(1 - k, calm() || now % 1.2 < .75); }
     this.labels = [];
     if (goal) this.labels.push({ p: act.g.position.clone().add(V(0, act.h ? 1.15 : 2.15, 0)), t: `${fmt(whole)}`, c: 'pill' }); this.glow.update(now, cam);
   }
@@ -122,7 +114,7 @@ export class RelayFinale {
     const fly = calm() ? 0 : clamp((t - a) / (b * .16)) * clamp((c - t) / (b * .16)), bx = t < a ? xa + 1.5 : Math.max(xa + 1.5, x) - 1.9 * io(clamp((t - a) / (b * .8))); B.g.position.set(bx, .1 + io(fly) * (B.h ? 1.15 : 0), -.1); B.g.rotation.y = tr >= 1 ? .9 : Math.PI / 2 - .35; B.g.scale.setScalar(1.4); B.pose(t, B.h ? io(fly) : +(t > a && !over), now, 0);
     const up = over ? 0 : this.alt(t), dy = up - (this.py ?? up); this.py = up; D.g.position.set(x + .6, .12 + up, 1.5); D.g.rotation.set(0, over ? .9 : Math.PI / 2 - .2, 0); D.g.scale.setScalar(1.25); D.pose(t, over ? 0 : 1, now, 0); if (!over && dt) D.g.rotation.x = clamp(-dy / dt * .05, -.45, .45);
     [A, B, D].forEach((o, i) => { const m = this.sh[i]; m.position.set(o.g.position.x, .095 + i * .004, o.g.position.z); const q = o.g.scale.x * (1 + o.g.position.y * .12); m.scale.set(o.foot[0] * q, 1, o.foot[1] * q); m.rotation.y = o.g.rotation.y; m.material.opacity = .6 / (1 + Math.max(0, o.g.position.y) * .3); });
-    const bk = clamp((now - (this.passAt ?? now)) / .35); this.baton.visible = !over && bk < 1; this.baton.position.set(t < a ? ax + 1.35 : ax + 1.35 + bk * (bx - ax - 1.35), t < a ? 1.15 : 1.15 + Math.sin(bk * Math.PI) * 1.1, 1.5); this.baton.rotation.z = now * (t > 0 ? 3 : 0);
+    const bk = clamp((now - (this.passAt ?? now)) / .35); this.baton.visible = !over && bk < 1; const hand = A.hold ? A.hold(this.hand ??= V()) : V(ax + 1.35, 1.15, 1.5), pass = t < a ? 0 : bk; this.baton.position.set(hand.x + pass * (bx - hand.x), hand.y + pass * (1.15 - hand.y) + Math.sin(pass * Math.PI) * 1.1, hand.z + .1); this.baton.rotation.z = now * (t > 0 ? 3 : 0);
     // de baan: wat geweest is kleurt
     const vis = Math.min(260, Math.ceil(60 / U)), from = Math.max(0, Math.floor(x / U) - vis / 2); let m = 0; // de baan loopt door, zodat je het einde niet ziet aankomen
     for (let i = from; m < vis; i++) { O.position.set((i + .5) * U, 0, .8); O.rotation.set(0, 0, 0); O.scale.set(U * .93, 1, 3.5); O.updateMatrix(); this.tiles.setMatrixAt(m, O.matrix); this.tiles.setColorAt(m++, C.set(i < t ? (i < a ? A : B).colors[Math.floor(i / 5) % 2] : '#9583ea')); } this.tiles.count = m; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true;

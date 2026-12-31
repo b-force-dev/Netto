@@ -18,6 +18,8 @@ const reach = n => n <= 0 ? IDLE : n <= 20 ? .36 + .13 * n : 2.96 + 43 * (n - 20
 // Een hek van ruwe palen en planken, met een paar rotsblokken ervoor. face = de plek op een paal waar een teken past.
 const line = x => -4.15 + .045 * (x - 1) ** 2, POSTS = [-7.1, -5.2, -3.3, -1.4, .5, 2.4, 4.3, 6.2, 8.1];
 export const face = i => { const x = POSTS[i], z = line(x), a = -Math.atan(.09 * (x - 1)); return { x:x + Math.sin(a) * .15, y:1.02, z:z + Math.cos(a) * .15, a }; };
+// En een plek op de bovenste plank, midden tussen paal i en de volgende.
+export const board = i => { const x = POSTS[i], X = POSTS[i + 1], z = line(x), Z = line(X); return { x:(x + X) / 2, y:.98 + (rnd(i * 5 + .98) - .5) * .05, z:(z + Z) / 2 + .03, a:-Math.atan2(Z - z, X - x) }; };
 const fence = () => bake((g, { box, rod, disc }) => {
   POSTS.forEach((x, i) => {
     const z = line(x), a = -Math.atan(.09 * (x - 1)), h = 1.42 + .1 * rnd(i * 3), p = box(g, ['#a77a52', '#9c7049', '#b0845b'][i % 3], x, h / 2 - .05, z, .3, h, .28, .045);
@@ -36,7 +38,7 @@ const rocks = () => {
     c.ball([x, s * .3, z], [s * 1.05, s * .66, s * .8], { rot:[.1 * i, i, .16 * (i % 3 - 1)], c:['#b89a80', '#a98b74', '#c2a68b'][i % 3] }).ball([x + s * .4, s * .3, z + s * .2], [s * .6, s * .45, s * .6], { rot:[0, i * 2, .2] });
   }
   c.rough((x, y, z) => (noise(x * 2.4, y * 3.4, z * 2.4) - .5) * .2 + (noise(x * 7, y * 12, z * 7) - .5) * .05);
-  return join([[c.build({ cell:.075, box:[-6.4, -.1, -3.7, 6.4, 1.05, -1.4], floor:0, shade:.8 })]]);
+  return join([[c.build({ cell:.11, box:[-6.4, -.1, -3.7, 6.4, 1.05, -1.4], floor:0, shade:.8 })]]);
 };
 
 // Het kader van een zoeker met een rood opnamelampje, zoals een camera uit 2005 (4 bij 3).
@@ -93,16 +95,16 @@ export class ZooWorld {
     this.reset();
   }
   hay() {
-    const g = new THREE.Group(), c = new Clay('#c99a45', .1);
+    const g = new THREE.Group(), c = new Clay('#d8b25a', .1);
     c.ball([0, .02, 0], [.52, .27, .4]).ball([.2, .05, .1], [.36, .3, .3]).rough((x, y, z) => (noise(x * 9, y * 9, z * 9) - .5) * .12);
     g.add(new THREE.Mesh(join([[c.build({ cell:.055, box:[-.8, -.05, -.7, .8, .55, .7], floor:0, shade:.8 })]]), matte()));
-    const n = 420, m = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, 1, 4), new THREE.MeshStandardMaterial({ roughness:.8 }), n);
+    const n = 620, m = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, 1, 4), new THREE.MeshStandardMaterial({ roughness:.8 }), n);
     for (let i = 0; i < n; i++) {
       const a = rnd(i) * 6.283, r = Math.sqrt(rnd(i + .3)) * (i % 7 ? 1 : 1.55), x = Math.sin(a) * r * .58 + .07, z = Math.cos(a) * r * .46 + .03;
-      O.position.set(x, .015 + .31 * Math.max(0, 1 - r * r) + .04 * rnd(i + 7), z); O.rotation.set(1.57 + (rnd(i + 2) - .5) * (r < 1 ? 1.1 : .1), 0, rnd(i + 5) * 6.283, 'YXZ'); O.rotation.y = rnd(i + 9) * 6.283; O.scale.set(1, .24 + .26 * rnd(i + 4), 1); O.updateMatrix();
+      O.position.set(x, .02 + .36 * Math.max(0, 1 - r * r) + .04 * rnd(i + 7), z); O.rotation.set(1.57 + (rnd(i + 2) - .5) * (r < 1 ? 1.1 : .1), 0, rnd(i + 5) * 6.283, 'YXZ'); O.rotation.y = rnd(i + 9) * 6.283; O.scale.set(1, .24 + .26 * rnd(i + 4), 1); O.updateMatrix();
       m.setMatrixAt(i, O.matrix); m.setColorAt(i, C.set(['#e8c368', '#f0d284', '#d2a64c', '#dcb65c'][i % 4]));
     }
-    g.add(m); g.position.set(2.95, 0, .75); this.scene.add(g);
+    g.add(m); g.position.set(2.6, 0, .7); g.scale.setScalar(.9); this.scene.add(g);
   }
   reset() { this.n = 0; this.length = IDLE; this.nod = 0; this.wide = 0; }
   set(n) { this.n = n; }
@@ -111,7 +113,8 @@ export class ZooWorld {
   poof() {}
   update(now, dt, cam) {
     const goal = reach(this.n), n = this.n, k = s => calm() || !dt ? 1 : 1 - Math.exp(-dt * s);
-    this.length += clamp((goal - this.length) * k(4.5), -30 * (dt || 1e3), 30 * (dt || 1e3));
+    const most = calm() || !dt ? 1e3 : 30 * dt; // een lange slurf rolt zichtbaar uit
+    this.length += clamp((goal - this.length) * k(4.5), -most, most);
     // Een stompje: hij kijkt ernaar. Een berg slurf: oren wijd.
     const stub = n ? smooth(9, 2, n) : 0, heap = smooth(5, 40, this.length);
     this.nod += (stub * .24 + heap * .05 - this.nod) * k(3); this.wide += (heap * .9 - stub * .35 - this.wide) * k(3);
@@ -119,7 +122,7 @@ export class ZooWorld {
     this.film(this.stage, cam, this.view().look, calm() || now % 1.3 < .8);
   }
   view() {
-    const k = smooth(3.2, 8, reach(this.n)), tall = this.high ? 1 : 0;
-    return { look:this.look.set(mix(.95, .45, k), mix(1.6, 1.25, k), mix(0, .5, k)), dir:V(.02, mix(.2, .36, k), 1), fitH:mix(4.5, 5.6, k), fitW:mix(5.1, 7, k) - tall * .3, snap:3.4 };
+    const long = reach(this.n), j = smooth(2.2, 3.3, long), k = smooth(3, 5, long), tall = this.high ? 1 : 0;
+    return { look:this.look.set(mix(mix(.72, .36, j), .12, k), mix(1.6, 1.25, k), mix(0, .5, k)), dir:V(.02, mix(.2, .36, k), 1), fitH:mix(4.5, 5.6, k), fitW:mix(mix(5.5, 6, j), 7.2, k) - tall * mix(.7, 1, k), snap:3.4 };
   }
 }
