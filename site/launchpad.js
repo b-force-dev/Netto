@@ -84,12 +84,12 @@ const mound = () => once('mound', () => {
   const cx = 5, R = 45, r = 37, y0 = BASE - 3.6, y1 = BASE, n = 8, at = (i, q, y) => { const a = (i + .5) / n * tau; return [cx + Math.sin(a) * q * 1.1, y, 1 + Math.cos(a) * q]; }, pos = [], clr = [], c = new THREE.Color();
   const tri = (list, tint) => { for (const p of list) { pos.push(...p); c.set(tint).toArray(clr, clr.length); } };
   for (let i = 0; i < n; i++) {
-    tri([[cx, y1, 1], at(i, r, y1), at(i + 1, r, y1)], '#b9b4ab');
-    tri([at(i, r, y1), at(i, R, y0), at(i + 1, r, y1), at(i + 1, r, y1), at(i, R, y0), at(i + 1, R, y0)], i % 2 ? '#a19b90' : '#aaa498');
+    tri([[cx, y1, 1], at(i, r, y1), at(i + 1, r, y1)], '#b3bba9');
+    tri([at(i, r, y1), at(i, R, y0), at(i + 1, r, y1), at(i + 1, r, y1), at(i, R, y0), at(i + 1, R, y0)], i % 2 ? '#9ba392' : '#a5ad9b');
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.computeVertexNormals();
   const L = [[g, null]];
-  { const a = -.64, s = new THREE.Shape([[r - 9, 0], [R + 17, y0 - y1 + .2], [r - 9, y0 - y1]].map(p => new THREE.Vector2(...p))); L.push([new THREE.ExtrudeGeometry(s, { depth:21, bevelEnabled:false }).translate(0, 0, -10.5).rotateY(-Math.PI / 2 + a).translate(0, y1 + .05, 0), '#aea292']); }
+  { const a = -.64, s = new THREE.Shape([[r - 9, 0], [R + 17, y0 - y1 + .2], [r - 9, y0 - y1]].map(p => new THREE.Vector2(...p))); L.push([new THREE.ExtrudeGeometry(s, { depth:21, bevelEnabled:false }).translate(0, 0, -10.5).rotateY(-Math.PI / 2 + a).translate(0, y1 + .05, 0), '#c9cbb8']); }
   return join(L);
 });
 
@@ -192,8 +192,8 @@ export function launchSet(scene) {
 export function coldAir(parent) {
   const list = [];
   for (let i = 0; i < 26; i++) { const a = i * 2.39996, r = 9 + 8 * rnd(i), w = 26 + 26 * rnd(i + 4); list.push({ from:[4 + Math.sin(a) * r * 1.5, -1 - 7 * rnd(i + 9), Math.cos(a) * r + 6], go:[Math.sin(a) * w * 1.15 - 8, -4, Math.cos(a) * w * .5 + 9], size:[5, 14], pace:.045 + .03 * rnd(i), soft:.55 }); }
-  for (const [y, a, r, n, s] of [[36, -1.2, 5, 20, 1], [61.5, -1.3, 5, 17, .85], [82.5, -1.2, 3.3, 13, .62]]) for (let i = 0; i < n; i++) list.push({ from:[Math.sin(a) * r, y + .8 * rnd(i + y), Math.cos(a) * r], go:[-17 * s - 5 * s * rnd(i), -8 * s - 5 * s * rnd(i + 2), 2 + 3 * rnd(i + 5)], size:[1.3 * s, 6.4 * s], pace:.07, soft:.42 });
-  return mist(parent, list, { rise:.3 });
+  for (const [y, a, r, n, s] of [[35.5, -1.1, 4.6, 34, 1], [61.5, -1.2, 4.6, 28, .85], [82.5, -1.1, 2.9, 20, .6]]) for (let i = 0; i < n; i++) list.push({ from:[Math.sin(a) * r, y + .8 * rnd(i + y), Math.cos(a) * r], go:[-19 * s - 3 * s * rnd(i), -9 * s - 5 * s * rnd(i + 2), 4 + 3 * rnd(i + 5)], size:[1.5 * s, 7.2 * s], pace:.06, soft:.5 });
+  return mist(parent, list, { rise:.3, color:'#f2efff', shade:'#7d84b6' });
 }
 // Avondlicht: schijnwerpers van opzij, de eerste gloed van achteren.
 export function floodlight(scene, at = 0) {
@@ -205,7 +205,7 @@ export function floodlight(scene, at = 0) {
 }
 
 /* ---------- de wereld ---------- */
-const SIZE = [[0, .72], [.3, 1.36], [.7, 3.1], [1.3, 5.7], [1.6, 6.9], [2.045, 8.9], [2.5, 9.6], [3, 10.1], [6, 10.5]]; // tiendemachten van de gok, hoogte in beeld
+const SIZE = [[0, .72], [.3, 1.36], [.7, 3.1], [1.3, 5.7], [1.6, 6.9], [2.045, 8.9], [2.5, 9.5], [3, 9.9], [6, 10.1]]; // tiendemachten van de gok, hoogte in beeld
 const drawn = n => { const x = Math.log10(Math.max(1, n)); let i = 1; while (i < SIZE.length - 1 && SIZE[i][0] < x) i++; const [a, b] = [SIZE[i - 1], SIZE[i]]; return a[1] + (b[1] - a[1]) * clamp((x - a[0]) / (b[0] - a[0])); };
 const EMPTY = 9.4, FOOT = .15, O = new THREE.Object3D();
 export class LaunchWorld {
@@ -252,7 +252,7 @@ export class LaunchWorld {
     // Alles op ware grootte krimpt als de raket groeit. Een plant wijkt als hij niet meer tussen zijn buren past.
     const life = this.life; if (this.last !== s * 1e6 + life) {
       this.last = s * 1e6 + life;
-      for (const { m, group, wide } of this.green) { m.visible = life > .01 && s > 1e-4; if (!m.visible) continue; group.forEach((p, i) => { const fit = 1 - smooth(p.room * .78, p.room * 1.12, wide * s), free = Math.hypot(p.x - .4, p.z) > 47 * q + .4 ? 1 : 0; O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.turn, 0); O.scale.setScalar(Math.max(1e-5, s * p.big * fit * free * life)); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; }
+      for (const { m, group, wide } of this.green) { m.visible = life > .01 && s > 1e-4; if (!m.visible) continue; group.forEach((p, i) => { const fit = 1 - smooth(p.room * .78, p.room * 1.12, wide * s), free = Math.hypot(p.x - .4, p.z) > 47 * q + .4 ? 1 : 0; O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.turn, 0); O.scale.setScalar(Math.max(1e-5, s * p.big * fit * free * life * (p.room < 2 ? smooth(.012, .034, s) : 1))); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; }
       for (const m of this.props) { const { a, gap, turn } = m.at, r = 46 * q + .25 + gap * Math.min(s, 1.05); m.visible = life > .01 && s > 1e-4; m.position.set(.35 + Math.sin(a) * r * 1.08, 0, Math.cos(a) * r); m.position.y = Math.max(.1, height(m.position.x, m.position.z)) + .01; m.rotation.y = turn; m.scale.setScalar(Math.max(1e-5, s * life)); }
     }
     this.cold.uniforms.time.value = this.low.uniforms.time.value = this.sky.time.value = this.water.uniforms.time.value = t; this.beams.aim(t);
@@ -261,8 +261,9 @@ export class LaunchWorld {
     this.sky.high.value = far * .92; this.sky.size.value = .021 + .085 * smooth(4, 6, lg) * life; this.beams.power.value = 1 - .8 * far;
   }
   view() {
-    const e = this.empty, sway = calm() ? 0 : Math.sin(this.sky.time.value * .13) * .035, small = clamp((9 - this.up) / 6);
-    if (e) return { look:V(.55, 4.7, 0), dir:V(-.03 + sway, -.13, 1), fitH:12.6, fitW:6.6, snap:4 };
+    const e = this.empty, g = this.stage.rect, sway = calm() ? 0 : Math.sin(this.sky.time.value * .13) * .035, small = clamp((9 - this.up) / 6);
+    this.sky.moon.value.set(-Math.min(.2, .16 * g.w / g.h), .4, -1).normalize(); // op een telefoon dichter bij de raket
+    if (e) return { look:V(.6, 5, 0), dir:V(-.03 + sway, -.15, 1), fitH:11.9, fitW:6.4, snap:4 };
     return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, -.15 + small * .11, 1), fitH:13 - small * 3.4, fitW:7, snap:5 };
   }
 }

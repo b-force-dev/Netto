@@ -4,7 +4,7 @@ import { noise } from './clay.js';
 import { clamp, rnd } from './worlds.js';
 
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-export const HAZE = '#7d6684';
+export const HAZE = '#86687c';
 export const SUN = new THREE.Vector3(.2, 0, -1).normalize(); // hier komt straks de zon op
 const RUIS = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
@@ -68,7 +68,7 @@ export function wetland(scene) {
   zs.forEach((z, j) => xs.forEach((x, i) => {
     const y = height(x, z), v = noise(x * .8 + 5, 8, z * 1.1 + 2), near = Math.exp(-(x * x + z * z) / 42);
     pos.push(x, y, z);
-    c.set('#2c4238').lerp(d.set('#5c6a45'), smooth(.3, .75, v)).lerp(d.set('#6a5c4c'), smooth(.075, .02, y)).lerp(d.set('#a3937a'), near * .45);
+    c.set('#22483a').lerp(d.set('#4f7348'), smooth(.3, .75, v)).lerp(d.set('#6a5c4c'), smooth(.075, .02, y)).lerp(d.set('#a3937a'), near * .25);
     clr.push(c.r, c.g, c.b);
     if (i < n - 1 && j < zs.length - 1) { const a = j * n + i, b = a + n; idx.push(a, b, a + 1, a + 1, b, b + 1); }
   }));
@@ -84,7 +84,7 @@ export function wetland(scene) {
       .replace('#include <fog_fragment>', '').replace('#include <opaque_fragment>', `#include <opaque_fragment>
         vec3 way = normalize(vLand - cameraPosition); float near = pow(max(dot(normalize(way.xz), vec2(${SUN.x.toFixed(3)}, ${SUN.z.toFixed(3)})) * .5 + .5, 0.), 7.);
         // Ver weg lost het land op in de ochtendnevel, in de kleur van de lucht erachter.
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(.09, .082, .235), vec3(.88, .44, .22), near), smoothstep(12., 34., vFogDepth) * .3 + smoothstep(30., 135., vFogDepth) * .62);`);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(.09, .082, .235), vec3(.88, .44, .22), near), smoothstep(16., 60., vFogDepth) * .34 + smoothstep(50., 170., vFogDepth) * .6);`);
   };
   mat.customProgramCacheKey = () => 'moeras';
   scene.add(new THREE.Mesh(g, mat));
@@ -92,7 +92,7 @@ export function wetland(scene) {
 }
 // De weg van de raket: twee banen grind met gras ertussen.
 function track() {
-  const P = ROAD.getSpacedPoints(120), pos = [], clr = [], idx = [], c = new THREE.Color(), bands = [[-.92, '#4d4a45'], [-.86, '#a29480'], [-.36, '#a89a85'], [-.3, '#46503d'], [.3, '#46503d'], [.36, '#a89a85'], [.86, '#a29480'], [.92, '#4d4a45']];
+  const P = ROAD.getSpacedPoints(120), pos = [], clr = [], idx = [], c = new THREE.Color(), bands = [[-.94, '#5a6450'], [-.86, '#d9d2bd'], [-.36, '#ded6c2'], [-.29, '#41603f'], [.29, '#41603f'], [.36, '#ded6c2'], [.86, '#d9d2bd'], [.94, '#5a6450']];
   P.forEach((p, i) => {
     const q = P[Math.min(120, i + 1)], o = P[Math.max(0, i - 1)], l = Math.hypot(q.x - o.x, q.z - o.z), tx = (q.x - o.x) / l, tz = (q.z - o.z) / l;
     bands.forEach(([k, tint], j) => {

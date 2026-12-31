@@ -260,7 +260,7 @@ export const saturn = () => once('saturn', () => {
     for (let i = 0; i < P.count; i++) {
       const a = Math.atan2(P.getX(i), P.getZ(i)), t = P.getY(i) + .5, y = y0 + (y1 - y0) * t, out = deep && Math.round((a / tau + 1) * n) % 2, r = r0 + (r1 - r0) * t + (out ? deep : 0);
       P.setXYZ(i, ...polar(a, r, y));
-      c.set(tint(a, y)).multiplyScalar(deep && !out ? .72 : 1).toArray(K, i * 3);
+      c.set(tint(a, y)).multiplyScalar(deep && !out ? .8 : 1).toArray(K, i * 3);
     }
     g.setAttribute('color', new THREE.BufferAttribute(K, 3));
     g.computeVertexNormals();
@@ -280,8 +280,8 @@ export const saturn = () => once('saturn', () => {
   const checks = shift => a => Math.floor(((a + tau) % tau) / (Math.PI / 2) + 1e-4) % 2 === shift ? B : W;
 
   // Eerste trap: motorhuis, kerosinetank, golfplaat, zuurstoftank en bovenrand.
-  wall(R, R, 3.2, 6.4, white, { n:144, deep:.1 }); wall(R, R, 6.4, 19, white); lid(R, 3.2, '#2c303b', -1);
-  wall(R, R, 19, 25.6, checks(1), { n:144, deep:.17 }); wall(R, R, 25.6, 35.6, frost(25.6, 35.6), { rows:16 }); wall(R, R, 35.6, 41.8, checks(0), { n:144, deep:.17 });
+  wall(R, R, 3.2, 6.4, white, { n:80, deep:.1 }); wall(R, R, 6.4, 19, white); lid(R, 3.2, '#2c303b', -1);
+  wall(R, R, 19, 25.6, checks(1), { n:80, deep:.17 }); wall(R, R, 25.6, 35.6, frost(25.6, 35.6), { rows:16 }); wall(R, R, 35.6, 41.8, checks(0), { n:80, deep:.17 });
   for (const a of [0, 2]) patch(6.4, 14.2, a);
   for (const y of [3.3, 6.4, 14.4, 19, 25.6, 35.6, 41.9]) ring(R + .03, y, .1);
   // Vinnen, motorkappen en de vijf straalpijpen.
@@ -297,15 +297,15 @@ export const saturn = () => once('saturn', () => {
     for (const [y, r] of [[.12, 1.73], [.7, 1.56], [1.3, 1.38], [1.9, 1.15]]) L.push([new THREE.TorusGeometry(r, .055, 5, 26).rotateX(Math.PI / 2).translate(x, y, z), '#85828a', { gloss:.5 }]);
   }
   // Tweede trap: golfplaat met acht duwraketjes, zwarte band, koude tanks.
-  wall(R, R, 42, 47, white, { n:144, deep:.17 }); ring(R + .03, 47, .1); drum(R + .03, R + .03, 47.2, 48.3, B); wall(R, R, 48.3, 62.6, frost(48.3, 62.6), { rows:22 }); wall(R, R, 62.6, 66.6, white, { n:144, deep:.15 });
+  wall(R, R, 42, 47, white, { n:80, deep:.17 }); ring(R + .03, 47, .1); drum(R + .03, R + .03, 47.2, 48.3, B); wall(R, R, 48.3, 62.6, frost(48.3, 62.6), { rows:22 }); wall(R, R, 62.6, 66.6, white, { n:80, deep:.15 });
   for (let i = 0; i < 8; i++) at(new THREE.CapsuleGeometry(.3, 2.1, 4, 10), i * Math.PI / 4 + .2, R + .22, 44.6, W);
   for (const y of [42, 55.5, 62.6, 66.7]) ring(R + .02, y, y === 55.5 ? .04 : .1);
   // Taps tussenstuk met zwarte kwarten, en de slanke derde trap.
   const cone = y => R + (r3 - R) * (y - 66.8) / 6.6;
-  wall(R, r3, 66.8, 73.4, white, { n:120, deep:.09 }); for (const a of [0, 2]) patch(67.6, 72.9, a, cone(67.6) + .08, cone(72.9) + .08); ring(r3 + .04, 73.4, .09);
-  wall(r3, r3, 73.4, 76.4, checks(0), { n:96, deep:.1 }); wall(r3, r3, 76.4, 83, frost(76.4, 83), { n:72, rows:12 }); wall(r3, r3, 83, 85.3, white, { n:96, deep:.1 });
+  wall(R, r3, 66.8, 73.4, white, { n:72, deep:.09 }); for (const a of [0, 2]) patch(67.6, 72.9, a, cone(67.6) + .08, cone(72.9) + .08); ring(r3 + .04, 73.4, .09);
+  wall(r3, r3, 73.4, 76.4, checks(0), { n:56, deep:.1 }); wall(r3, r3, 76.4, 83, frost(76.4, 83), { n:72, rows:12 }); wall(r3, r3, 83, 85.3, white, { n:56, deep:.1 });
   drum(r3 + .02, r3 + .02, 85.4, 86.4, '#20232d'); for (const y of [76.4, 83, 86.5]) ring(r3 + .02, y, .06);
-  for (const a of [.35, .35 + Math.PI]) { at(new THREE.CapsuleGeometry(.42, 1.7, 4, 12), a, r3 + .2, 74.9, W); at(new THREE.BoxGeometry(.5, .3, .5), a, r3 + .5, 76.1, S); }
+  for (const a of [2.2, 2.2 + Math.PI]) { at(new THREE.CapsuleGeometry(.42, 1.7, 4, 12), a, r3 + .2, 74.9, W); at(new THREE.BoxGeometry(.5, .3, .5), a, r3 + .5, 76.1, S); }
   // Kabelgoten langs de hele romp.
   for (const [a, y0, y1, r] of [[-.42, 6.6, 41.6, R], [2.6, 6.6, 41.6, R], [-.3, 48.4, 66, R], [2.9, 48.4, 66, R], [-.35, 76.5, 85.2, r3], [2.8, 76.5, 85.2, r3]]) at(new THREE.CapsuleGeometry(.17, y1 - y0, 3, 8), a, r + .1, (y0 + y1) / 2, '#dfe2e7');
   // Kap van de maanlander, servicemodule en capsule.
