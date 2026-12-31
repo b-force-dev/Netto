@@ -66,6 +66,17 @@ html:has(#sidebar[open]) { overflow:hidden }
 @media(hover:hover) {
   .nav-keys .nav-key:hover, #sidebar .nav-key:hover, #sidebar :is(.more,.tiles a):hover, #sidebar .week a:not(.done):hover { background:var(--tile-on) }
 }
+/* Op een lage laptop past het hele menu zonder scrollen. */
+@media(max-height:690px) {
+  #sidebar .drawer-head { padding-block:9px 7px }
+  #sidebar nav, #sidebar .tiles { gap:8px }
+  #sidebar .today { padding-block:10px 11px }
+  #sidebar .more { min-height:42px }
+  #sidebar .week { padding-bottom:10px }
+  #sidebar .top li { min-height:31px }
+  #sidebar .tiles a { display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:48px; padding:6px 13px; font-size:15px; line-height:1.15 }
+  #sidebar .tiles .icon { width:19px; height:19px }
+}
 @media(min-width:860px) and (min-height:720px) {
   .playing header { padding-inline:40px; height:72px }
 }
