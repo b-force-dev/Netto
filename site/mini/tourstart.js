@@ -163,7 +163,7 @@ export function tour(root,kit) {
       if (m!==shown) { shown=m; for (const { m:b,own } of sets) { let c=0; while (c<own.length&&own[c]<m) c++; b.count=c; b.visible=c>0; } many.show(Math.max(0,m-REAL)); under.show(Math.min(m,ROAD+2400)-1); rack(Math.min(m,ROAD)); }
       u.flood.value=n>MOST*.9?Math.sqrt(n*2/Math.PI)*.9:0; u.heap.value=smooth(5,8.6,now); piles.show(n>1e5?loose.length:0); wheat.grow.value=1-smooth(3.05,3.5,now); wheat.mesh.visible=wheat.grow.value>.02;
       // Hoe meer fietsen, hoe hoger en verder terug we staan.
-      A.set(mix(-.35,2.4,Math.min(1,p*2.2)),1.55+13*p**1.35,-.3+27*p**1.55); const k=near*near*(3-2*near), z=mix(.88,2.15,k); A.lerp(V(-2.10,.76,.35),k); world.scale.setScalar(z); world.position.copy(L).addScaledVector(A,-z);
+      A.set(mix(-.60,2.4,Math.min(1,p*2.2)),1.55+13*p**1.35,-.3+27*p**1.55); const k=near*near*(3-2*near), z=mix(.82,2.2,k); A.lerp(V(-2.10,.76,.35),k); world.scale.setScalar(z); world.position.copy(L).addScaledVector(A,-z);
       lamp.intensity=(2.2+.25*Math.sin(t*7.3)*Math.sin(t*3.1))*z*z; lamp.distance=4.5*z; const id=world.position.toArray().map(v=>v.toFixed(3)).join()+z; if (id!==spot) { spot=id; Object.assign(sun.shadow.camera,{ left:-6.5*z,right:7*z,top:6*z,bottom:-4*z,far:40*z }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.needsUpdate=true; }
     },
   };
