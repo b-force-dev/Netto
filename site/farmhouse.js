@@ -130,6 +130,9 @@ export function farmhouse(scene, time) {
   const lime = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:.95 }), W = right - left, L = front - back, tint = '#c9b08e';
   const dim = (x, y) => { const Y = y + WALL / 2; return .5 + .5 * smooth(0, .5, Y) - .12 * smooth(1.6, WALL, Y); };
   const rear = add(wall(W, WALL, tint, (x, y) => { const X = x + (left + right) / 2; return plaster(X, y, 0) * dim(x, y) * (.55 + .45 * smooth(left, left + .7, X)) * (1 - .55 * Math.exp(-(((X - HEARTH) / .55) ** 2)) * smooth(1.2, 1.5, y + WALL / 2) * smooth(2.3, 1.3, y + WALL / 2)); }), lime); rear.position.set((left + right) / 2, WALL / 2, back);
+  // Voor een hoge smalle strook: de achtermuur en de vloer lopen door, zodat het een kamer blijft.
+  const tall = new THREE.Group(), UP = 2.6, MORE = 5; tall.visible = false; inn.add(tall);
+  { const w = add(wall(W, UP, tint, (x, y) => plaster(x + (left + right) / 2, y + WALL + UP / 2, 0) * .88), lime, false, tall); w.position.set((left + right) / 2, WALL + UP / 2, back - .02); }
   // Linkermuur met een gat voor het raam: vier stukken.
   const y0 = 1.1, y1 = 2.22, z0 = 1.54, z1 = 2.66, side = (za, zb, ya, yb) => { const m = add(wall(zb - za, yb - ya, tint, (x, y) => plaster(9, y + (ya + yb) / 2, x + (za + zb) / 2) * dim(0, y + (ya + yb) / 2 - WALL / 2) * (.55 + .45 * smooth(back, back + .7, (za + zb) / 2 - x)), 14, 14), lime); m.rotation.y = Math.PI / 2; m.position.set(left, (ya + yb) / 2, (za + zb) / 2); };
   side(back, z0, 0, WALL); side(z1, front, 0, WALL); side(z0, z1, 0, y0); side(z0, z1, y1, WALL);
@@ -138,6 +141,7 @@ export function farmhouse(scene, time) {
     box(g, '#6f5c49', (left + right) / 2 - .1, -.1, (back + front) / 2 - .1, W + .22, .17, L + .24); });
   add(thick, mat, true);
   const planks = boards(); planks.repeat.set(W / 1.02, L / 2.2); const floor = add(new THREE.PlaneGeometry(W, L).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map:planks, roughness:.62 })); floor.position.set((left + right) / 2, 0, (back + front) / 2);
+  { const more = planks.clone(); more.repeat.set(W / 1.02, MORE / 2.2); more.needsUpdate = true; const f = add(new THREE.PlaneGeometry(W, MORE).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map:more, roughness:.62 }), false, tall); f.position.set((left + right) / 2, -.002, front + MORE / 2); }
   const woolly = new THREE.MeshStandardMaterial({ map:plaid(), roughness:1 }), rug = add(blanket(), woolly); rug.position.z = RUG; const low = [floor, rug, add(fringe(), mat), add(masonry(), mat, true), add(bars())]; low[2].position.z = RUG; add(timber(), mat, true); // low: ligt straks onder de pups
   // Haardgat: roet, met een gloed onderin. Daarboven de schoorsteen, tot ver boven de muur.
   const soot = new THREE.MeshBasicMaterial({ vertexColors:true }), glow = (x, y) => Math.exp(-(((x) / .3) ** 2)) * Math.exp(-(((y + .12) / .26) ** 2)); const hole = add(wall(.9, 1.0, '#ff8a3a', (x, y) => .012 + .5 * glow(x, y + .3), 24, 24), soot); hole.position.set(HEARTH, .5, back + .012); hole.receiveShadow = false;
@@ -146,6 +150,6 @@ export function farmhouse(scene, time) {
   const sun = new THREE.DirectionalLight('#ffd5a4', 5.0), cool = new THREE.DirectionalLight('#e6dcd8', 1.15), air = new THREE.HemisphereLight('#e8d6c8', '#8a5a3c', 1.2); cool.position.set(2.5, 3, 5);
   sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0006; sun.shadow.normalBias = .004; sun.shadow.radius = 4; scene.add(sun, sun.target, cool, air);
   const lamp = fire(inn, time); scene.fog = new THREE.Fog('#e6b79c', 16, 130);
-  return { inn, out, sun, lamp, low };
+  return { inn, out, sun, lamp, low, tall };
 }
 export const RUG = .2;
