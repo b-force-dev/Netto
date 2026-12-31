@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { noise } from './clay.js';
 import { clamp, rnd } from './worlds.js';
 import { ruis, RUIS } from './ruis.js';
+import { slow } from './slow.js';
 
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const HAZE = '#86687c';
@@ -61,17 +62,21 @@ export function height(x, z) {
   return e > 0 ? .13 * (1 - Math.exp(-e * 2.6)) + .05 * Math.min(1, e) * (wild + .5) : Math.max(-.6, e * .4);
 }
 const axis = (from, to, step, grow, mid = 0) => { const out = [mid]; for (let v = mid, s = step; v < to; ) { v = Math.min(to, v + s); out.push(v); if (Math.abs(v) > 9) s *= grow; } const low = []; for (let v = mid, s = step; v > from; ) { v = Math.max(from, v - s); low.unshift(v); if (Math.abs(v) > 9) s *= grow; } return [...low, ...out]; };
-export function wetland(scene) {
+const marsh = slow(function* () {
   const xs = axis(-190, 190, .27, 1.16), zs = axis(-210, 19, .25, 1.13), pos = [], clr = [], idx = [], c = new THREE.Color(), d = new THREE.Color(), n = xs.length;
-  zs.forEach((z, j) => xs.forEach((x, i) => {
+  for (let j = 0; j < zs.length; j++) { if (j % 4 === 3) yield; const z = zs[j]; xs.forEach((x, i) => {
     const y = height(x, z), v = noise(x * .8 + 5, 8, z * 1.1 + 2), near = Math.exp(-(x * x + z * z) / 42);
     pos.push(x, y, z);
     c.set('#22483a').lerp(d.set('#4f7348'), smooth(.3, .75, v)).lerp(d.set('#6a5c4c'), smooth(.075, .02, y)).lerp(d.set('#a3937a'), near * .25);
     clr.push(c.r, c.g, c.b);
     if (i < n - 1 && j < zs.length - 1) { const a = j * n + i, b = a + n; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-  }));
+  }); }
+  yield;
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.setIndex(idx); g.computeVertexNormals();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.setIndex(idx); yield; g.computeVertexNormals();
+  return g;
+});
+export function wetland(scene) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1 });
   mat.onBeforeCompile = s => {
     s.uniforms.ruis = ruis;
@@ -86,7 +91,7 @@ export function wetland(scene) {
         gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(.09, .082, .235), vec3(.88, .44, .22), near), smoothstep(16., 60., vFogDepth) * .34 + smoothstep(50., 170., vFogDepth) * .6);`);
   };
   mat.customProgramCacheKey = () => 'moeras';
-  scene.add(new THREE.Mesh(g, mat));
+  scene.add(new THREE.Mesh(marsh(), mat));
   scene.add(new THREE.Mesh(track(), new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4 })));
 }
 // De weg van de raket: twee banen grind met gras ertussen.
@@ -175,6 +180,7 @@ export function beams(scene, list) {
 /* ---------- damp ----------
    Zachte vlokken die altijd naar de camera kijken. Elk vlokje: begin, richting, grootte van..tot, tempo en dekking. */
 let smoke;
+export const smokePiece = () => smokeTexture(), marshPieces = [marsh, smokePiece];
 function smokeTexture() {
   if (smoke) return smoke;
   const n = 128, data = new Uint8Array(n * n * 4);
