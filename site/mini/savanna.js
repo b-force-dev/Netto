@@ -122,7 +122,7 @@ export function savanna(root,kit,item) {
       o.position.set(x,few?.03+.026*i:Math.max(.02,height(x,z))+.05,z);
       if (few) o.quaternion.identity(); else o.quaternion.setFromUnitVectors(up,slope(x,z));
       // De kale steel wijst naar buiten, dan zie je dat het afgebroken takken zijn.
-      o.quaternion.multiply(spin.setFromAxisAngle(up,few?(i?rnd(i+6)*tau:.5):a+1.57+(rnd(i+6)-.5)*1.5)); o.scale.setScalar((few?1:1.05+.05*Math.min(r,9))*(.85+.3*rnd(i+1))); o.updateMatrix(); sticks.setMatrixAt(i,o.matrix);
+      o.quaternion.multiply(spin.setFromAxisAngle(up,few?(i?rnd(i+6)*tau:.5):a+1.57+(rnd(i+6)-.5)*1.5)); o.scale.setScalar((few?1.15:1.05+.05*Math.min(r,9))*(.85+.3*rnd(i+1))); o.updateMatrix(); sticks.setMatrixAt(i,o.matrix);
     }
     sticks.instanceMatrix.needsUpdate=true;
   }
@@ -154,7 +154,7 @@ export function savanna(root,kit,item) {
       r=s.r; h=s.h;
       // De hoop ligt voor de slurf en groeit van hem af naar links achter. Wordt het een berg, dan staat hij op de top.
       const turn=smooth(.8,4,r), dx=mix(WAY.x,-.93,turn), dz=mix(WAY.z,-.37,turn), dl=Math.hypot(dx,dz), far=Math.max(r,.5);
-      cx=mix(SPOT.x+WAY.x*2.42+dx/dl*far,SPOT.x-.2,s.on); cz=mix(SPOT.z+WAY.z*2.42+dz/dl*far+.35*(1-smooth(.4,.9,r)),SPOT.z-.1,s.on);
+      cx=mix(SPOT.x+WAY.x*2.42+dx/dl*far,SPOT.x-.2,s.on); cz=mix(SPOT.z+WAY.z*2.42+dz/dl*far+.62*(1-smooth(.4,.9,r)),SPOT.z-.1,s.on);
       const few=n>0&&n<=FEW?n:0, key=[r.toFixed(3),h.toFixed(3),cx.toFixed(3),cz.toFixed(3),few].join();
       sticks.visible=n>0;
       if (key!==seen) { seen=key; pile(few); air.heap.value.set(cx,cz,r>.05?r:n?.5:0,0); }
@@ -165,7 +165,7 @@ export function savanna(root,kit,item) {
       bite.scale.setScalar(Math.max(1e-3,Math.max(held,s.on)*1.1)); bite.visible=held>.01||s.on>.4;
       air.green.value=s.sea; range.visible=s.sea>.01; range.scale.y=Math.max(.01,s.sea); range.position.y=-.4*(1-s.sea);
       swell(s.fat);
-      beast.pose(0,0,s.up*.8,dt?t:.9,{ length:2.2,nod:s.sad*.27+s.eat*(.1-.12*tuck),look:-.03,wide:s.joy*.75-s.sad*.6,sway:1-.75*Math.max(s.sad,s.eat),tuck:tuck*.86 });
+      beast.pose(0,0,s.up*.8,dt?t:.9,{ length:2.2,nod:s.sad*.27+s.eat*(.1-.12*tuck),look:mix(.17,-.06,s.sad),wide:mix(.32+s.joy*.5,-.6,s.sad),sway:1-.75*Math.max(s.sad,s.eat),tuck:tuck*.86 });
       // Wat er in beeld moet: kop, oor, rug, staart, slurf, poten en de maaltijd.
       let i=0; const put=(x,y,z)=>pts[i++].set(x,y,z), along=(f,y,side=0)=>put(SPOT.x+WAY.x*f+WAY.z*side,ground+y,SPOT.z+WAY.z*f-WAY.x*side), m=mix(.85,.42,smooth(2.5,6.5,r))*(1-s.on);
       along(1.7,3.45); along(2.95,1.7,.4); along(3.05,mix(.25,1.4,s.on),.2); along(-2.1,2.3); along(1.2,mix(0,.5,s.on),.6); along(-1.2,mix(0,.5,s.on),.6);

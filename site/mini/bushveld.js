@@ -238,7 +238,7 @@ export function earth(leaves=false) {
         diffuseColor.rgb=mix(diffuseColor.rgb,hex(84.,102.,38.)*(.5+.9*v),green);`)
       .replace('#include <opaque_fragment>',`#include <opaque_fragment>
         vec3 way=normalize(vW-cameraPosition); float far=length(vW-cameraPosition);
-        ${leaves?'gl_FragColor.rgb+=diffuseColor.rgb*.25; far=9.+(far-9.)*.5;':''}
+        ${leaves?'gl_FragColor.rgb+=diffuseColor.rgb*.25; far=9.+(far-9.)*.5;':'far=9.+(far-9.)*(1.-.5*green);'}
         gl_FragColor.rgb=mix(gl_FragColor.rgb,haze(way),1.-exp(-max(0.,far-9.)*.0135));`);
   };
   m.customProgramCacheKey=()=>'aarde'+leaves;
