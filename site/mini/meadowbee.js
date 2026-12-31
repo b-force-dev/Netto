@@ -210,7 +210,7 @@ export function meadowBee(root,kit,item) {
       count.value=want>BEE?Math.min(FLOWERS,(want-BEE)*(dt?smooth(.0,1,x/Math.max(.01,goal)):1)):0; const focus=smooth(1.75,3.0,x), wide=smooth(1.7,4.2,x); soft.radius=mix(.022,.0024,focus); blur.value=1-focus; sunEye.value=smooth(3.6,5.0,x); cloudEye.value=smooth(5.0,6.4,x); landEyes.wide.value=smooth(6.4,7.6,x); landEyes.mesh.count=x>6.4?6:0;
       base=mix(item.signs?7.8:7.0,9.6,wide); shot.h=mix(6.5,8.8,wide); shot.look.y=mix(.32,.75,wide);
       // Leeg: van achteren, kop in de bloem. Met een gok kijkt ze je aan.
-      const aimYaw=want?.36:2.62, g=glide(dt,5); yaw=yaw===null?aimYaw:yaw+(aimYaw-yaw)*g; dip+=((want?0:1)-dip)*g; turn.rotation.y=yaw+.05*Math.sin(t*.6); turn.position.set(0,.34,-.35+.6*smooth(1,2.2,yaw));
+      const aimYaw=want?.36:2.80, g=glide(dt,5); yaw=yaw===null?aimYaw:yaw+(aimYaw-yaw)*g; dip+=((want?0:1)-dip)*g; turn.rotation.y=yaw+.05*Math.sin(t*.6); turn.position.set(0,.34,-.35+.6*smooth(1,2.2,yaw));
       bee.rotation.x=.12*dip-.10*(1-dip)+.012*Math.sin(t*2.1); bee.position.y=1.42+.02*Math.sin(t*2.1); neck.rotation.set(.12+.95*dip+.05*Math.sin(t*1.1),.12*Math.sin(t*.7)*(1-dip),.09*Math.sin(t*.53)*(1-dip)); tail.rotation.x=-.1+.035*Math.sin(t*3.2);
       wings.forEach((w,i)=>{ const s=i?1:-1, buzz=t?.05*Math.sin(t*38)*smooth(.35,.8,Math.sin(t*.9)):0; w.rotation.set(mix(.40,-.1,dip),s*.62,s*(.46+buzz),'YXZ'); }); bloom.rotation.z=.015*Math.sin(t*.8);
     },
