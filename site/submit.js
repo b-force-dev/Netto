@@ -4,6 +4,19 @@ import { t } from './taal.js';
 import { online } from './others.js';
 import { poster } from './home.js';
 import { practice } from './practice.js';
+import { asset } from './address.js';
+
+// Voor elke ingestuurde vraag valt er een knikker in de pot. Er zijn er twee; daarna vallen ze opnieuw.
+let sent = 0;
+function dropMarble() {
+  const n = sent++ % 2 + 1;
+  document.querySelector(`.marble-${n}`)?.remove();
+  document.querySelector('.day').insertAdjacentHTML('beforeend', `<picture class="marble marble-${n}"><source media="(max-width:859px)" srcset="${asset(`pics/marble-${n}-tall.webp`)}">
+    <img src="${asset(`pics/marble-${n}.webp`)}" alt="" width="1600" height="900"></picture>`);
+  const marble = document.querySelector(`.marble-${n} img`);
+  marble.decode().catch(() => {}).then(() => marble.classList.add('falls'));
+  scrollTo({ top:0, behavior:document.documentElement.dataset.motion === 'off' ? 'auto' : 'smooth' });
+}
 
 export function showSubmit() {
   const page = setupPage('submit');
@@ -11,13 +24,13 @@ export function showSubmit() {
     <p>${t('Een goede vraag heeft één heel getal als antwoord. Je kunt erover nadenken, en over tien jaar is het antwoord nog hetzelfde.',
       'A good question has one whole number as its answer. You can reason about it, and the answer will be the same in ten years.')}</p>
     <form class="join send">
-    <label>${t('Je vraag', 'Your question')}
+    <label><span>${t('Je vraag', 'Your question')} <b aria-hidden="true">*</b></span>
       <textarea name="question" rows="2" maxlength="200" required placeholder="${practice.items[0].q}"></textarea></label>
-    <div class="pair"><label>${t('Antwoord', 'Answer')} <small>${t('een heel getal, mag leeg', 'a whole number, optional')}</small>
+    <div class="pair"><label>${t('Antwoord', 'Answer')}
       <input name="answer" inputmode="numeric" autocomplete="off" maxlength="20"></label>
-    <label>${t('Waar vond je dit?', 'Where did you find it?')} <small>${t('een link of boek, mag leeg', 'a link or book, optional')}</small>
+    <label>${t('Waar vond je dit?', 'Where did you find it?')}
       <input name="source" autocomplete="off" maxlength="300"></label></div>
-    <p role="status">${t('Vul geen persoonlijke gegevens in.', 'Please leave out personal details.')}</p>
+    <p role="status"></p>
     <button class="action primary">${t('Verstuur', 'Send')}</button></form></section>`;
   poster('submit');
   const form = $('.send'), say = form.querySelector('[role=status]'), button = form.querySelector('button');
@@ -39,6 +52,7 @@ export function showSubmit() {
     if (result === 'busy') return wrong(t('Er komen nu veel vragen binnen. Probeer het over een uur opnieuw.', 'We are getting a lot of questions. Please try again in an hour.'));
     if (result !== 'ok') return wrong(t('Versturen lukt niet. Je vraag staat er nog; probeer het later opnieuw.', 'Could not send. Your question is still here, so please try again later.'));
     form.reset();
+    dropMarble();
     say.className = 'sent';
     say.textContent = t('Bedankt! Je vraag is binnen.', 'Thanks. We’ve got your question.');
   };

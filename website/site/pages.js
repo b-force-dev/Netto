@@ -1,8 +1,6 @@
 import { $, setupPage, title, action, href, names, params } from './ui.js';
 import { fmt, t } from './taal.js';
 import { dateKey, firstDay } from './rules.js';
-import { settings, configure, clearProgress, canSave } from './store.js';
-import { account } from './session.js';
 import { practice } from './practice.js';
 import { startTryout, tryout } from './tryout.js';
 import { covers, puzzleOf } from './catalog.js';
@@ -36,48 +34,6 @@ function how(page) {
        'Finish the Daily before midnight, your time. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
     </div>`;
   startTryout();
-}
-
-function preferences(page) {
-  const options = settings(), me = account();
-  const switches = [
-    ['motion',t('Animaties','Animations'),t('Beweging in de beelden en op de pagina’s.','Movement in the pictures and on the pages.')],
-    ['worlds',t('3D-beelden','3D pictures'),t('Uit: een foto bij elke vraag.','Off: a still picture for each question.')],
-    ['calculator',t('Rekenmachine','Calculator'),t('Staat rechtsonder tijdens het spelen.','In the bottom right corner while you play.')],
-    ['keys',t('Cijfers op het scherm','Number keys on screen'),t('Handig op een aanraakscherm.','Handy on a touchscreen.')],
-  ];
-  page.innerHTML = title(names.settings) + `
-    <div class="sides"><div><div class="preferences">
-      ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
-        <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
-    </div>
-    <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so it all adds up.')}</p>
-    <p role="status" id="saved"></p></div>
-    <section class="panel data-panel">
-      <h2>${t('Op dit apparaat','On this device')}</h2>
-      <p>${me ? t('Deze browser bewaart je scores, reeks en instellingen. Je uitslagen staan ook in je account. Log uit of verwijder je account om ze hier weg te halen.',
-        'This browser stores your scores, streak and settings. Your results are also saved in your account. Log out or delete your account to remove them here.')
-        : t('Deze browser bewaart je scores, reeks en instellingen. Om je uitslag met andere spelers te vergelijken, sturen we je antwoorden en score zonder naam mee. Op de ranglijst staat alleen wie een account maakt.',
-        'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without a name. You only appear on the leaderboard if you create an account.')}</p>
-      <div class="page-actions">${me ? action(href('account'), names.account, 'arrow', 'quiet') : `<button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button>`}</div>
-    </section></div>
-    <dialog aria-labelledby="confirm-title"><form method="dialog">
-      <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
-      <p>${t('Je wist je scores, reeks en open spellen in deze browser. Je instellingen blijven bewaard.',
-        'This deletes your scores, streak and unfinished games in this browser. Your settings will be kept.')}</p>
-      <div class="page-actions"><button class="action quiet" value="cancel" autofocus>${t('Annuleren','Cancel')}</button>
-      <button class="action remove" value="delete">${t('Wissen','Clear')}</button></div>
-    </form></dialog>`;
-  for (const input of page.querySelectorAll('[role=switch]')) input.onchange = () => {
-    configure({[input.name]:input.checked});
-    if (input.name === 'motion') document.documentElement.dataset.motion = input.checked ? 'on' : 'off';
-    $('#saved').textContent = canSave() ? t('Opgeslagen','Saved') : '';
-  };
-  const dialog = $('dialog[aria-labelledby="confirm-title"]');
-  if (!me) $('#clear-data').onclick = () => { dialog.returnValue = ''; dialog.showModal(); };
-  dialog.onclose = () => {
-    if (dialog.returnValue === 'delete') { clearProgress(); location.reload(); }
-  };
 }
 
 function about(page) {
@@ -128,8 +84,8 @@ function privacy(page) {
       t('De site staat op GitHub Pages en de gegevens staan bij Supabase. Beide krijgen je internetadres als je Netto opent. Er zijn geen advertenties en geen trackers van anderen.',
         'The site runs on GitHub Pages and the data is stored with Supabase. Both receive your IP address when you use Netto. There are no ads and no trackers from other companies.'))}
     ${part(t('Weghalen', 'How to remove it'),
-      t(`Verwijder je account op de pagina ${link('account', 'Account')}. Je naam, wachtwoord en uitslagen gaan dan van onze server.`,
-        `Delete your account on the ${link('account', 'Account page')}. That removes your name, password and results from our server.`),
+      t(`Verwijder je account bij ${link('account', 'Account')}. Je naam, wachtwoord en uitslagen gaan dan van onze server.`,
+        `Delete your account under ${link('account', 'Account')}. That removes your name, password and results from our server.`),
       t(`Geen account? Kies Voortgang wissen bij ${link('settings', 'Instellingen')}. Deze browser krijgt dan een nieuw nummer voor je uitslagen. De oude uitslagen blijven staan, maar zijn niet meer aan je browser te koppelen.`,
         `No account? Choose Clear progress in ${link('settings', 'Settings')}. This browser then gets a new number for your results. The old results stay, but your browser no longer holds the number they belong to.`),
       t('Getelde bezoeken blijven staan. Het nummer daarvan haal je weg door in je browser de gegevens van deze site te wissen.',
@@ -138,5 +94,5 @@ function privacy(page) {
 }
 
 export function showPage(page) {
-  ({ how, settings:preferences, about, privacy })[page](setupPage(page));
+  ({ how, about, privacy })[page](setupPage(page));
 }

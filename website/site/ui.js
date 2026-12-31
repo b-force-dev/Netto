@@ -19,12 +19,23 @@ export const dateText = (key = dateKey(), options = { day: 'numeric', month: 'lo
   asDate(key).toLocaleDateString(LOCALE, options);
 export const clock = seconds => [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
 
+// Staat het paneel van Account of Instellingen open? Dan wacht iets wat de pagina ververst tot het dicht is.
+export function afterFloat(run) {
+  const open = $('#float');
+  if (open) open.addEventListener('close', () => run(), { once:true });
+  else run();
+}
+// Achter een open venster schuift de pagina niet, en ze springt ook niet als haar schuifbalk verdwijnt.
+export function steady() {
+  const root = document.documentElement;
+  if (innerWidth > root.clientWidth) root.style.scrollbarGutter = 'stable';
+}
 export function nextDaily(timer, onNewDay) {
   const today = dateKey();
   function update() {
     if (!timer.isConnected) return;
     const now = new Date();
-    if (dateKey(now) !== today) return onNewDay();
+    if (dateKey(now) !== today) return afterFloat(onNewDay);
     const seconds = secondsToMidnight(now);
     timer.textContent = String(Math.floor(seconds / 3600)).padStart(2, '0') + ':' + clock(seconds % 3600);
     setTimeout(update, 1000 - now.getMilliseconds());
@@ -64,15 +75,24 @@ export const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" s
 const glyphs = { leaderboard:'trophy', submit:'pen', account:'person', about:'info' };
 const label = id => id === 'about' ? t('Over', 'About') : names[id];
 
-export function header(page) {
+function tools(page) {
   const days = dailyStreak().current, me = read('account');
   const tool = (id, label = names[id], content = icon(id), extra = '') =>
-    `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''}>${content}</a>`;
-  return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
-    <nav aria-label="${t('Snel naar', 'Shortcuts')}">
+    `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''} ${id === 'account' ? 'aria-haspopup="dialog"' : ''}>${content}</a>`;
+  return `<nav aria-label="${t('Snel naar', 'Shortcuts')}">
     ${['how', 'calendar', 'leaderboard', 'account'].map(id => id === 'calendar'
       ? tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), days ? icon('flame') + days : icon('calendar'), days ? 'streak' : '')
-      : tool(id, id === 'account' ? esc(me?.name || names.account) : names[id], id === 'account' && me?.token ? face(me.name, me.picture) : icon(glyphs[id] || id))).join('')}</nav></header>`;
+      : tool(id, id === 'account' ? esc(me?.name || names.account) : names[id], id === 'account' && me?.token ? face(me.name, me.picture) : icon(glyphs[id] || id))).join('')}</nav>`;
+}
+export const header = page => `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
+    ${tools(page)}</header>`;
+// Na in- of uitloggen: je beeld en je reeks rechtsboven, zonder de rest van de pagina aan te raken.
+export function renewTools() {
+  const nav = $('.topbar nav');
+  if (!nav) return;
+  const how = nav.querySelector('.how').getAttribute('href'); // kan een uitdaging van een vriend bevatten
+  nav.outerHTML = tools(document.body.dataset.page.replace('home', ''));
+  $('.topbar .how').setAttribute('href', how);
 }
 // Het menu laat meteen iets zien: de Daily van vandaag, deze week en de top drie.
 function menuContent(page) {
@@ -85,7 +105,7 @@ function menuContent(page) {
     if (key > today || key < firstDay && !result) return `<span>${body}</span>`;
     return `<a href="${href('', { daily:key })}" ${result ? 'class="done"' : ''} ${key === today ? 'data-today' : ''} aria-label="${dateText(key, { weekday:'long', month:'long', day:'numeric' })}${result ? ', ' + result.score + '/100' : ''}">${body}</a>`;
   }).join('');
-  const link = id => `<a href="${href(id)}" ${here(id)}>${icon(glyphs[id] || id)}${label(id)}</a>`;
+  const link = id => `<a href="${href(id)}" ${here(id)} ${id === 'settings' ? 'aria-haspopup="dialog"' : ''}>${icon(glyphs[id] || id)}${label(id)}</a>`;
   return `<div class="drawer-head">
       <button class="nav-key" aria-label="${t('Menu sluiten','Close menu')}" autofocus>${icon('exit')}</button>
       <a href="${href()}" aria-label="Netto · Home">Netto</a>
@@ -138,9 +158,11 @@ export function navigation(page, backLink) {
     drawer.onclose = () => {
       trigger.setAttribute('aria-expanded', 'false');
       drawer.remove();
+      if (!$('#float')) document.documentElement.style.scrollbarGutter = '';
       trigger.focus({ preventScroll:true });
     };
     trigger.setAttribute('aria-expanded', 'true');
+    steady();
     drawer.showModal();
     menuTop(drawer.querySelector('.top'));
   };
@@ -155,8 +177,9 @@ export function setupPage(page, titleText = names[page], backLink = page ? href(
   document.querySelector('meta[name=theme-color]').content = '#124891';
   document.body.className = 'portal';
   document.body.dataset.page = page || 'home';
-  document.body.innerHTML = `<div class="shell">${header(page)}<main id="content"></main></div>
-    <p class="storage-warning" role="status">${t('Opslag staat uit. Voortgang kan verloren gaan.', 'Your browser is blocking storage, so your progress won’t be saved.')}</p>`;
+  for (const node of [...document.body.childNodes]) if (node.id !== 'float') node.remove(); // een open paneel blijft staan
+  document.body.insertAdjacentHTML('afterbegin', `<div class="shell">${header(page)}<main id="content"></main></div>
+    <p class="storage-warning" role="status">${t('Opslag staat uit. Voortgang kan verloren gaan.', 'Your browser is blocking storage, so your progress won’t be saved.')}</p>`);
   navigation(page, backLink);
   return $('#content');
 }
