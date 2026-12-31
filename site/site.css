@@ -469,9 +469,6 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 
 /* Twee kolommen: links wat je doet, rechts een vlak met beeld, voorbeelden of je eigen cijfers. */
 .sides { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(32px,5vw,72px); align-items:start }
-.sides .steps { grid-template-columns:1fr; gap:22px }
-.sides .steps li { grid-template-columns:1.6em 1fr; gap:12px; align-items:baseline }
-.sides .steps li::before { font-size:1.4em }
 .panel>h2 { margin-bottom:16px }
 .panel>h3 { margin:22px 0 4px; font-size:16px; color:var(--light) }
 .plain { display:grid; gap:10px; padding:0; list-style:none; font-size:18px; line-height:1.4 }
@@ -483,11 +480,6 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .photo-row small { display:block; font-weight:500; text-wrap:balance }
 .photo-row b { font-variant-numeric:tabular-nums }
 .photo-row>.icon { width:18px; height:18px; color:var(--light) }
-/* Het voorbeeld bij de uitleg staat onder elkaar, als een optelsom op papier. */
-.example .photo-row b { font:400 34px/1 var(--head); letter-spacing:-.03em; white-space:nowrap }
-.example .photo-row:nth-of-type(3) { border-top:3px solid #fff }
-.example s { font-size:.6em; color:var(--light); margin-right:4px }
-#content .example p { margin:14px 0 0; text-align:right }
 .nothing { gap:22px; padding-top:24px }
 .nothing h2 { font:700 26px/1.2 var(--text); letter-spacing:-.02em; margin:0 }
 .about .page-actions .action { margin:0; min-height:48px }
@@ -505,13 +497,11 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 }
 @media(max-width:859px) {
   .sides { grid-template-columns:minmax(0,1fr); gap:28px }
-  .sides .steps { gap:16px }
   .nothing { gap:16px; padding-top:4px }
   [data-page=settings] .sides { gap:0 }
 }
 @media(max-width:680px) {
   .photo-row { grid-template-columns:64px minmax(0,1fr) auto; gap:14px; font-size:16px }
-  .example .photo-row b { font-size:28px }
   .plain { font-size:17px }
 }
 .ranking .play+.subtle { margin:6px 0 0 18px; vertical-align:middle }
@@ -551,4 +541,56 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   [data-page=about] .page-actions { margin-top:20px }
   [data-page=about] .page-actions .action { border-radius:50px; padding-inline:16px; margin:0 }
   .credits { display:grid; font-size:13.5px }
+}
+/* How to play: links de uitleg, rechts een stukje van het spel zelf, in de kleur van zijn eigen beeld. */
+.learn { display:grid; gap:24px }
+.learn .steps { grid-template-columns:1fr; gap:clamp(14px,2.6vh,22px) }
+.learn .steps li { grid-template-columns:1.6em 1fr; gap:12px; align-items:baseline }
+.learn .steps li::before { font-size:1.4em }
+.learn .page-actions.try { margin:0; align-self:start }
+#tryout { overflow:hidden; border-radius:28px; background:var(--bg); padding-bottom:18px }
+#tryout .scene { position:relative; aspect-ratio:4/3; overflow:hidden }
+#tryout .scene :is(img,canvas) { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover }
+#tryout canvas { opacity:0; transition:opacity .2s }
+#tryout.ready canvas { opacity:1 }
+#tryout.ready img { visibility:hidden; transition:visibility 0s .2s }
+#tryout .scene::after { content:""; position:absolute; inset:86% 0 -1px; background:linear-gradient(transparent,var(--bg)) }
+#tryout>:not(.scene) { margin-inline:26px }
+#tryout h2 { font:400 clamp(21px,1.9vw,27px)/1.14 var(--head); letter-spacing:-.025em; text-wrap:balance }
+#tryout .sum { display:grid; grid-template-columns:1fr 24px 1fr 24px 1fr; gap:4px; align-items:center; margin-top:16px }
+#tryout .tile { padding:4px 4px 10px; cursor:default }
+#tryout .tile.on { cursor:text }
+#tryout .num { --s:40px; height:54px; line-height:54px }
+#tryout .num:is([data-len="4"],[data-len="5"],[data-len="6"]) { --s:25px }
+#tryout input:focus-visible { outline:0 }
+#tryout .tile:focus-within { box-shadow:0 0 0 3px var(--bg),0 0 0 6px #fff }
+#verdict { min-height:24px; margin-top:12px; font-size:16px; font-weight:600; line-height:24px; color:var(--soft) }
+#tryout .keys { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:12px }
+.portal #tryout .keys button { height:46px; border-radius:14px; background:var(--key); font-size:21px; font-weight:700; display:grid; place-items:center; user-select:none; -webkit-user-select:none }
+#tryout .keys button:last-child { grid-area:1/6/3/7; height:auto }
+.portal #tryout .keys button:active { background:#fff; color:var(--bg) }
+@media(min-width:860px) {
+  .learn { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr; gap:clamp(24px,4.4vh,40px) clamp(32px,5vw,72px) }
+  #tryout { grid-area:1/2/3/3 }
+}
+@media(min-width:860px) and (max-height:820px) {
+  .learn { margin-top:8px }
+  #tryout .scene { aspect-ratio:2 }
+  #tryout .sum { margin-top:12px }
+  #verdict { margin-top:8px }
+  #tryout { padding-bottom:12px }
+}
+@media(max-width:859px) {
+  .learn { gap:18px }
+  .learn .page-heading { margin-bottom:12px }
+  .learn .steps { gap:10px }
+  .learn .steps li { grid-template-columns:20px 1fr; gap:10px; font-size:16px }
+  #tryout>:not(.scene) { margin-inline:16px }
+  #tryout { border-radius:24px; padding-bottom:12px }
+  #tryout .scene { aspect-ratio:1.8 }
+  #tryout h2 { font-size:20px }
+  #tryout .sum { grid-template-columns:1fr 20px 1fr 20px 1fr; margin-top:12px }
+  #tryout .num { --s:32px; height:44px; line-height:44px }
+  #tryout .num:is([data-len="4"],[data-len="5"],[data-len="6"]) { --s:21px }
+  #verdict { margin-top:8px; font-size:15px }
 }
