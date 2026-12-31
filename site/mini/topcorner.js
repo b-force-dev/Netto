@@ -1,16 +1,14 @@
-// De snelste goal, als stroboscoopfoto: elke seconde na de aftrap staat de bal er één keer op, en de laatste hangt in het net.
+// De snelste goal: de bal ligt in het net en het scorebord achter het veld wijst de tijd aan die jij gokt.
 import * as THREE from 'three';
 import { noise } from '../clay.js';
-import { blot, blotGeo, blotMaterial } from '../studio.js';
+import { blot } from '../studio.js';
 import { V, rnd, clamp } from '../worlds.js';
 import { tau } from './kit.js';
 import { mood } from './growth.js';
 import { smooth } from './diorama.js';
-import { tamed } from './flow.js';
 
 const W=3.5, BACK=-4.75, FRONT=4.3, LINE=2.5, SPOT=-3.55; // halve breedte, achterrand, voorrand, doellijn, middenstip
 const GW=2.45, GH=2.0, HIT=V(-.5,1.1,LINE+1.08), PUSH=V(-.1,.22,.97).normalize();
-const MOST=420;
 
 /* Een echte leren bal: twaalf vijfhoeken en twintig zeshoeken op een gladde bol, met naden die in het licht wegzakken. */
 export function leather() {
@@ -110,16 +108,35 @@ function net(parent) {
   return u;
 }
 
+// Een stadionbord met lampjes. De klok telt in minuten en seconden, zoals bij een wedstrijd.
+const DOTS={0:'0110 1001 1001 1001 1001 1001 0110',1:'0010 0110 0010 0010 0010 0010 0111',2:'0110 1001 0001 0010 0100 1000 1111',3:'1110 0001 0001 0110 0001 0001 1110',4:'0010 0110 1010 1010 1111 0010 0010',5:'1111 1000 1110 0001 0001 1001 0110',6:'0110 1000 1000 1110 1001 1001 0110',7:'1111 0001 0010 0010 0100 0100 0100',8:'0110 1001 1001 0110 1001 1001 0110',9:'0110 1001 1001 0111 0001 0001 0110',':':'0 0 1 0 1 0 0','?':'0110 1001 0001 0010 0100 0000 0100','-':'000 000 000 111 000 000 000'};
+function scoreboard(parent,kit) {
+  const { group,box,rod,solid,mesh }=kit, board=group(parent,0,0,BACK+.35), W=1024, H=512, c=document.createElement('canvas'), x=c.getContext('2d');
+  c.width=W; c.height=H; const map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=8;
+  for (const s of [-1,1]) { rod(board,'#3b4a56',[s*1.75,-.1,-.12],[s*1.75,2,-.12],.1); rod(board,'#3b4a56',[s*1.75,.1,-.95],[s*1.75,1.7,-.2],.06); }
+  box(board,'#22313d',0,2.35,-.12,5.5,2.72,.34,.12); box(board,'#dfe9ea',0,3.76,-.12,5.62,.12,.42,.04); solid(board);
+  mesh(board,new THREE.PlaneGeometry(5.16,2.42),new THREE.MeshBasicMaterial({map}),0,2.33,.06);
+  const write=(text,y,high,color,room)=>{
+    const glyphs=[...text].map(q=>DOTS[q].split(' ')), wide=glyphs.reduce((s,g)=>s+g[0].length+1,-1), p=Math.min(high/7,room/wide); let left=W/2-wide*p/2; const top=y-p*3.5;
+    for (const g of glyphs) { g.forEach((line,j)=>[...line].forEach((on,i)=>{ x.fillStyle=on==='1'?color:'#16242c'; x.beginPath(); x.arc(left+(i+.5)*p,top+(j+.5)*p,p*.42,0,tau); x.fill(); })); left+=(g[0].length+1)*p; }
+  };
+  let shown;
+  return seconds=>{
+    const text=seconds===null?'?:??':Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'); if (text===shown) return; shown=text;
+    x.fillStyle='#0c161c'; x.fillRect(0,0,W,H); for (const [a,q] of [[70,'#e8443a'],[W-250,'#f4f6f2']]) { x.fillStyle=q; x.beginPath(); x.roundRect(a,44,180,70,12); x.fill(); }
+    write('1-0',79,98,'#f3f7f2',300); write(text,322,300,'#ffc23a',930); map.needsUpdate=true;
+  };
+}
+
 export function fastestGoal(root,kit,item) {
-  const { group,mesh,rod,solid,batch,sign }=kit;
+  const { group,mesh,rod,solid,sign }=kit;
   mood(root,{sky:1.35,key:3.2,rim:1.8,skyColor:'#e9fbff',groundColor:'#2f7a55',keyColor:'#fff0cf',from:[-5,8,5]});
   const field=group(root), wind=pitch(field,kit), frame=group(field,0,0,LINE), white='#ffffff';
   for (const s of [-1,1]) { rod(frame,white,[s*GW,-.05,0],[s*GW,GH,0],.075); rod(frame,'#dfe8ea',[s*GW,.03,0],[s*GW,.03,1.42],.035); rod(frame,'#dfe8ea',[s*GW,GH,0],[s*GW,GH,.62],.03); }
   rod(frame,white,[-GW-.075,GH,0],[GW+.075,GH,0],.075); rod(frame,'#dfe8ea',[-GW,.03,1.42],[GW,.03,1.42],.035); solid(frame);
   blot(field,GW*1.05,.9,'#123a1c',.4,.03).position.z=LINE+.8;
   const skin=leather(), round=new THREE.SphereGeometry(1,40,28), ball=mesh(field,round,skin), cloth=net(field);
-  const trail=batch(field,new THREE.SphereGeometry(1,22,15),skin,MOST), shades=batch(field,blotGeo(),blotMaterial('#0d2c14',.62),MOST+1);
-  shades.mesh.renderOrder=1;
+  const tell=scoreboard(field,kit), shade=blot(field,1,1,'#0d2c14',.62,.05);
   if (item.signs) {
     const p=new THREE.IcosahedronGeometry(1,0).attributes.position, seen=new Set();
     for (let i=0; i<p.count; i++) { const out=V().fromBufferAttribute(p,i).normalize(), key=out.toArray().map(q=>q.toFixed(2)).join(); if (seen.has(key)) continue; sign(ball,'#93a6d2','+×÷−'[seen.size%4],...out.clone().multiplyScalar(.985).toArray(),.3,.05).quaternion.setFromUnitVectors(V(0,0,1),out); seen.add(key); }
@@ -127,33 +144,24 @@ export function fastestGoal(root,kit,item) {
   // In het net ligt hij met drie donkere vlakken rond een wit vlak naar je toe.
   const p3=new THREE.IcosahedronGeometry(1,0).attributes.position, face=[0,1,2].reduce((s,i)=>s.add(V().fromBufferAttribute(p3,i)),V()).normalize();
   const rest=new THREE.Quaternion().setFromAxisAngle(V(.35,.42,.84).normalize(),.5).multiply(new THREE.Quaternion().setFromUnitVectors(face,V(.35,.42,.84).normalize()));
-  let n=0, spots=[], size=.25, clock=9, big=1, total=1;
-  // Eén bal per seconde, op gelijke afstanden langs de weg van de middenstip naar het doel. Meer seconden: meer omwegen.
-  function plan() {
-    const count=Math.max(0,Math.round(tamed(n,220,MOST))-1), rows=Math.min(17,1+count/9), wide=Math.min(2.85,.8+count*.17), path=[];
-    size=Math.max(.105,Math.min(.27,.27*(26/Math.max(26,count))**.42));
-    const steps=Math.max(60,Math.ceil(rows*40)); let len=0, last;
-    for (let i=0; i<=steps; i++) { const s=i/steps, p=[wide*Math.sin(s*rows*Math.PI),0,SPOT+(LINE-1.05-SPOT)*s]; if (last) len+=Math.hypot(p[0]-last[0],p[2]-last[2]); path.push([p,len]); last=p; }
-    spots=[]; let k=0; const gap=count?len/(count+.35):0;
-    for (let i=0; i<count; i++) { const want=gap*(i+(count<3?.6:.12)); while (k<path.length-2&&path[k+1][1]<want) k++; const [a,la]=path[k],[b,lb]=path[k+1],q=clamp((want-la)/(lb-la||1)); spots.push([a[0]+(b[0]-a[0])*q,size+Math.min(.4,gap*.4)*Math.abs(Math.sin(i*Math.PI/2)),a[2]+(b[2]-a[2])*q]); }
-    total=n?clamp(.45+n*.05,.6,1.5):.01;
-  }
+  let n=0, clock=9, total=1;
+  // Tijdens het aflopen van de klok dribbelt de bal van de middenstip naar het doel.
+  const way=s=>from.set(.9*Math.sin(s*2.4*Math.PI)*(1-s**7),.3,SPOT+(LINE-1.05-SPOT)*s);
   const home=HIT.clone(), from=V(), at=V();
   let last=-9, now=0;
   return {
-    width:9.9,height:7.3,dir:[4.3,6.1,10],look:[-.35,-.05,.1],halo:'#6bd5b5',
-    set(v) { if (v===n) return; clock=v&&(!n||now-last>.7)?0:9; last=now; n=v; plan(); big=n?0:1; },
+    width:9.9,height:8.5,dir:[3.4,5.2,10],look:[-.2,.75,0],halo:'#6bd5b5',
+    set(v) { if (v===n) return; clock=v&&(!n||now-last>.7)?0:9; last=now; n=v; total=n?clamp(.5+n*.05,.6,1.5):.01; },
     update(t,dt) {
       now+=dt; clock=dt?clock+dt:9; wind.value=t;
-      const run=clamp(clock/total), fly=clamp((clock-total)/.26), after=clock-total-.26, seen=Math.floor(run*spots.length+1e-4);
-      const r=n?.33:.53, b=after>0?1-Math.exp(-after*7)*Math.cos(after*13):0;
+      const run=clamp(clock/total), fly=clamp((clock-total)/.26), after=clock-total-.26, r=n?.36:.5, b=after>0?1-Math.exp(-after*7)*Math.cos(after*13):0;
+      tell(n?run<1?Math.floor(run*n):Math.round(n):null);
       cloth.r.value=r*1.03; const pull=cloth.pull.value=(n?.72:.9)*(fly<1?0:b);
-      trail.update(run<1?seen:spots.length,(o,i)=>{ o.position.set(...spots[i]); o.scale.setScalar(size); o.rotation.set(i*.9,i*.4,i*.2); });
-      from.set(...(spots.at(run<1?Math.min(seen,spots.length-1):-1)||[0,size,SPOT]));
+      way(run);
       home.copy(HIT).addScaledVector(PUSH,pull-r);
       at.copy(from).lerp(home,fly); at.y+=.5*Math.sin(fly*Math.PI);
-      ball.position.copy(fly<1?at:home); ball.scale.setScalar(size+(r-size)*fly); ball.quaternion.setFromAxisAngle(from.set(1,0,0),(1-fly)*5).multiply(rest);
-      shades.update((run<1?seen:spots.length)+1,(o,i)=>{ if (!i) { const q=ball.position; o.position.set(q.x+.12,.055,q.z-.1); const s=ball.scale.x*(1.5+q.y*.25); o.scale.set(s,1,s*.85); } else { const p=spots[i-1], s=size*(1.35+p[1]*.3); o.position.set(p[0]+p[1]*.18,.05,p[2]-p[1]*.12); o.scale.set(s,1,s); } });
+      ball.position.copy(fly<1?at:home); ball.scale.setScalar(.3+(r-.3)*fly); ball.quaternion.setFromAxisAngle(from.set(1,0,0),(1-fly)*(5+run*18)).multiply(rest);
+      { const q=ball.position, s=ball.scale.x*(1.5+q.y*.25); shade.position.set(q.x+.12,.055,q.z-.1); shade.scale.set(s,1,s*.85); }
       field.rotation.y=.035*Math.sin(t*.35);
     },
   };

@@ -78,12 +78,12 @@ export function neptune(root,kit,item) {
   green.onBeforeCompile=s=>{ s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nif (!gl_FrontFacing) normal=-normal;'); };
   let want=0, now=0, first=true, shown=-1;
   function grow(k){
-    const g=1-Math.exp(-k/70), old=k>250?Math.min(1,Math.log(k/250)/Math.log(400)):0, tall=(.27+.91*g**.8)*(1+.3*old); uGrow.value=.02+.98*g**.85; tree.scale.setScalar(tall*(k<4?.35+.65*step(0,4,k):1)); uThick.value=.3+.74*g**.7+.75*old; uBend.value=.62*tall/R; tree.scale.x*=1+.16*old; tree.scale.z*=1+.16*old;
-    uCreep.value=k<15?0:.62*step(15,260,k)+2.75*old; uBold.value=.55+.45*step(15,260,k)+1.5*old; web.visible=k>=15; all.scale.setScalar(1-.2*old); all.position.y=-.28*old;
+    const g=Math.min(1,Math.log1p(k/15)/5.6), old=Math.min(1,Math.log1p(k/600)/5.1), tall=(.22+.96*g**1.1)*(1+.3*old); uGrow.value=.02+.98*g**.85; tree.scale.setScalar(tall*(k<4?.35+.65*step(0,4,k):1)); uThick.value=.3+.74*g**.7+.75*old; uBend.value=.62*tall/R; tree.scale.x*=1+.16*old; tree.scale.z*=1+.16*old;
+    uCreep.value=k<15?0:.75*step(.12,1,g)+2.6*old; uBold.value=.55+.45*step(.12,.8,g)+1.5*old; web.visible=k>=15; all.scale.setScalar(1-.2*old); all.position.y=-.28*old;
     const leaf=.115/(tall*.62+.12)+.02;
     crown.update(tips.length*2,(o,m)=>{ const i=m>>1, twin=m&1, [p,b,from]=tips[i], big=i<3?1-step(.2,.45,uGrow.value)*.5:step(b,b+.2,uGrow.value); P.copy(p).sub(heart).normalize(); Q.setFromUnitVectors(Y,P.y>-.95?P:Y); const size=(twin?(i<3?0:.86):1)*.82*(i<3?.12:.165+.05*rnd(i))*(i<3?1.1+1.7*Math.exp(-k/9):.8+1.1*Math.exp(-k/28)+.37*g)*Math.sqrt(big)*Math.min(1.5,.85+leaf*.6); o.position.copy(p); if (from) o.position.sub(from).multiplyScalar(big).add(from); if (twin) { o.position.x+=(rnd(m)-.5)*.3; o.position.y+=(rnd(m+.3)-.4)*.22; o.position.z+=(rnd(m+.6)-.5)*.3; } if (i<3) o.position.y+=.02; o.quaternion.copy(Q); o.rotateY(m*1.9); o.scale.setScalar(Math.max(.0001,size)); const q=p.distanceTo(heart); return tint.setScalar(.62+.42*Math.min(1,q*.95)+.12*(rnd(m*3)-.5)); });
   }
-  const base=item.signs?120:3;
+  const base=item.signs?900:3;
   return {
     height:7.1,width:6.2,dir:[0,.9,10],look:[0,0,0],halo:'#6f8dff',
     set(n) { want=Math.min(n||base,3e5); },

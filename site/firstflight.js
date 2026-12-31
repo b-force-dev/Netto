@@ -165,10 +165,10 @@ MODEL.mountain = mountain;
 /* ---------- wat waar staat ----------
    r en h in meters. min en max: hoe groot het in beeld mag zijn (straal) voordat het krimpt of plaatsmaakt voor iets groters. */
 const FIXED = [
-  ['shed', -12.5, -27, 7.4, 5.2, .05], ['cottage', 36.5, -31, 5.6, 6.8, .3], ['tree', 25, -27, 2.9, 7.4, 1, 1], ['tree', 50, -31, 2.9, 7.4, 2.4, .9], ['cottage', 96, 21, 5.6, 6.8, .25], ['cottage', 128, -30, 5.6, 6.8, -.2], ['tree', 84, 24, 2.9, 7.4, .4, 1.1], ['light', 60, -610, 15, 47, .3], ['hamlet', 285, -175, 85, 34, .3],
+  ['shed', -12.5, -27, 7.4, 5.2, .05], ['cottage', 48, -34, 5.6, 6.8, .3], ['tree', 25, -27, 2.9, 7.4, 1, 1], ['tree', 63, -32, 2.9, 7.4, 2.4, .9], ['cottage', 96, 21, 5.6, 6.8, .25], ['cottage', 128, -30, 5.6, 6.8, -.2], ['tree', 84, 24, 2.9, 7.4, .4, 1.1], ['light', 60, -610, 15, 47, .3], ['hamlet', 285, -175, 85, 34, .3],
   ['tripod', 6.6, 8.3, .6, 1.5, -2.6], ['cactus', 9, -11.5, .8, 1.2, .3, 1.25], ['cactus', 24.5, 9.6, .8, 1.2, 2.1, 1.1], ['cactus', -1.5, 12, .8, 1.2, .5, 1],
 ];
-const FENCE = Array.from({ length:12 }, (_, i) => [3 + i * 2.98, 14.2 + Math.sin(i * .7) * .5, -Math.cos(i * .7) * .11]);
+const FENCE = Array.from({ length:34 }, (_, i) => [3 + i * 2.98, 14.2 + Math.sin(i * .7) * .5, -Math.cos(i * .7) * .11]);
 const LAYERS = [ // van groot naar klein, zodat het kleine wijkt
   { k:'mountain', unit:true, r:9000, h:4600, cell:16500, p:1, min:.2, max:3, seed:5, only:(x, z) => z < -4.6 && x > -7 },
   { k:'city', unit:true, r:3900, h:1500, cell:19000, p:.62, min:.13, max:.7, seed:21 }, { k:'town', unit:true, r:800, h:270, cell:4600, p:.72, min:.13, max:1.6, seed:33 }, { k:'hamlet', unit:true, r:85, h:34, cell:560, p:.45, min:.066, max:1.6, seed:47 }, { k:'cottage', r:5.6, h:6.8, cell:95, p:.5, min:.05, max:.6, seed:51, wild:true },
@@ -176,7 +176,7 @@ const LAYERS = [ // van groot naar klein, zodat het kleine wijkt
   { k:'bush', r:2.1, h:2, cell:11, p:.24, min:.035, max:9, seed:77, dunes:true, groups:true },
   { k:'tree', r:2.9, h:7.4, cell:15, p:.42, min:.038, max:.5, seed:71, wild:true, groups:true }, { k:'cactus', r:.8, h:1.2, cell:7.5, p:.3, min:.05, max:9, seed:81, dunes:true }, { k:'tuft', r:.45, h:.85, cell:1.9, p:.42, min:.055, max:9, seed:91, dunes:true, groups:true, slope:true },
 ];
-const CAP = { tuft:3200, bush:900, wood:1500, tree:1400, cactus:260, cottage:300, hamlet:480, town:160, city:120, mountain:60, pole:70, wires:70, fence:12, shed:1, tripod:1, light:1 };
+const CAP = { tuft:3200, bush:900, wood:1500, tree:1400, cactus:260, cottage:300, hamlet:480, town:160, city:120, mountain:60, pole:70, wires:70, fence:34, shed:1, tripod:1, light:1 };
 const SPOTTED = 2200;
 
 export class FlightWorld {
@@ -189,7 +189,7 @@ export class FlightWorld {
     this.kit = {}; for (const k in CAP) { const m = new THREE.InstancedMesh(once(k, MODEL[k]), k === 'tuft' ? leafy : mat, CAP[k]); m.frustumCulled = false; m.count = 0; s.add(m); this.kit[k] = m; if (k !== 'wires' && k !== 'light' && k !== 'shed') m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CAP[k] * 3).fill(1), 3); }
     this.spots = shadows(s, SPOTTED, '#2c3a26', .34);
     const brothers = { stand:{ coat:'#3a4258', legs:'#4a4350', shoe:'#241d1c', shirt:'#f3ead6', cap:'#4b3f39' }, wave:{ coat:'#8c5a3a', legs:'#39343c', shoe:'#241d1c', shirt:'#f3ead6', cap:'#6b5237' } };
-    this.folk = [['stand', -1.5, -9.4, .4], ['wave', 2.2, 8.9, .9], ['wave', 34.5, -9.6, .1]].map(([pose, x, z, turn]) => { const m = new THREE.Mesh(person(pose, brothers[pose]), mat); s.add(m); return { m, x, z, turn }; });
+    this.folk = [['stand', -1.5, -9.4, .4], ['wave', 2.2, 8.9, .9], ['wave', -6.2, -10.8, .7]].map(([pose, x, z, turn]) => { const m = new THREE.Mesh(person(pose, brothers[pose]), mat); s.add(m); return { m, x, z, turn }; });
     this.clouds = puffs(s, '#ffffff', 8, { fog:false });
     this.plane = makeFlyer(); this.flyer = this.plane.g; this.shadow = blot(s, 1, 1, '#4a3312', .5);
     const lay = c => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color:c, roughness:.8 })); this.strip = lay('#e0452f'); this.goal = lay('#fff8ea');
@@ -232,7 +232,7 @@ export class FlightWorld {
   update(now, dt, cam) {
     const n = this.n, still = calm(); this.empty = !n;
     this.h = n ? this.h > .5 ? toward(this.h, n, still ? 1 : 1 - Math.exp(-dt * 6)) : still ? n : Math.min(n, .6) : still ? 0 : this.h * Math.exp(-dt * 8);
-    const goal = Math.max(NEAR, n * 1.22); this.V = toward(this.V, goal, still ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(this.V / goal - 1) < .0015) this.V = goal;
+    const goal = Math.hypot(NEAR - 2, n * 1.22); this.V = toward(this.V, goal, still ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(this.V / goal - 1) < .0015) this.V = goal;
     const s = this.s = 9.2 / this.V, d = Math.min(this.h, this.V) * s, f = Math.max(s, .1), up = smooth(.2, 6, this.h), lift = this.lift = Math.max(1.9 * s, .4) * up; this.land.set(this.V); this.land.u.uTime.value = still ? 0 : now;
     const key = `${this.V.toFixed(4)}/${this.stage.rect.w | 0}/${this.stage.rect.h | 0}`; if (key !== this.built) { this.built = key; this.build(s, f, Math.max(1.9 * s, .4)); }
     const dist = cam ? Math.max(15, cam.position.distanceTo(V(0, 1, 0))) : 18; this.scene.fog.near = dist * 1.25; this.scene.fog.far = dist * 3.3;
