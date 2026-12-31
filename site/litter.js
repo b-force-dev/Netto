@@ -150,7 +150,7 @@ export class LitterWorld {
     const order = []; for (let i = 0; i < count; i++) if (sea ? seen(list[i]) : !(top.get(spot(list[i])) > list[i].y + .17)) order.push(i); order.sort((a, b) => away[a] - away[b]);
     const all = [...this.near, ...this.mid, this.far, this.cast]; all.forEach(b => { b.m.count = 0; });
     const put = (b, i) => { const k = b.m.count++; b.m.instanceMatrix.array.set(list[i].m, k * 16); b.m.setColorAt(k, COATS[one ? 3 : Math.floor(rnd(i * 1.37 + 3) * COATS.length)]); b.born.array[k] = sea ? -99 : this.born[i]; b.low.array[k] = sea ? list[i].low : 0; };
-    const fine = count > 400 ? 12 : count > 60 ? 24 : 34, some = sea ? 190 : count > 400 ? 64 : 110;
+    const fine = count > 400 ? 12 : count > 60 ? 24 : 34, some = sea ? 112 : count > 1500 ? 30 : count > 400 ? 64 : 110;
     order.forEach((i, rank) => { const v = one ? 1 : i % 6 === 2 ? 1 : i % 6 === 4 ? 2 : 0, a = this.near[v], b = this.mid[v]; if (rank < fine && a.m.count < a.cap) put(a, i); else if (rank < fine + some && b.m.count < b.cap) put(b, i); else put(this.far, i); if (this.cast.m.count < (count > 400 ? 360 : 900)) put(this.cast, i); });
     all.forEach(b => { b.m.instanceMatrix.needsUpdate = b.born.needsUpdate = b.low.needsUpdate = true; if (b.m.instanceColor) b.m.instanceColor.needsUpdate = true; });
     this.tide.value = sea ? 0 : -99;
