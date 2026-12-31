@@ -19,7 +19,7 @@ function unpack(p) {
 }
 const sets = {
   2: { palettes:['nebula','sunset','teal'], load:() => import('./mini/culture.js') },
-  3: { palettes:['altitude','lagoon','summit'], load:() => import('./mini/journey.js') },
+  3: { palettes:['altitude','indigo','summit'], load:() => import('./mini/journey.js') },
   4: { palettes:['teal','indigo','orchid'], load:() => import('./mini/years.js') },
   6: { palettes:['nebula','orchid','marine'], load:() => import('./mini/records.js') },
   7: { palettes:['sunset','teal','marine'], load:() => import('./mini/sizes.js') },

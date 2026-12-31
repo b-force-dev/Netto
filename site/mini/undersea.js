@@ -11,7 +11,7 @@ import { smooth } from './diorama.js';
 import { tamed, glide } from './flow.js';
 import { farGlow } from './backdrop.js';
 
-const A=2.15, B=2.5, D=3.3, LOW=-4.05, DEEP=1.35;        // breedte van beide kusten, diepte van het blok, onderkant, waterdiepte
+const A=2.15, B=2.5, D=3.3, LOW=-4.2, DEEP=1.35;        // breedte van beide kusten, diepte van het blok, onderkant, waterdiepte
 const TY=-2.75, C=.42, R=.95, HEAD=1.75, MOST=320;       // tunnel: hoogte, afstand tot het snijvlak, straal; lengte van de kaap; meeste lampen
 const RAIL=TY-.53, NOSE=2.3, CAR=2.5, STEP=CAR+.05;
 const L=c=>`vec3(${new THREE.Color(c).toArray().map(v=>v.toFixed(4))})`, col=c=>new THREE.Color(c).toArray(), f=v=>v.toFixed(3);
@@ -26,29 +26,30 @@ const bed=(near,far,x,z)=>-DEEP*(1-Math.exp(-2.8*Math.max(0,near)))*(1-Math.exp(
 const GLSL=`float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
   float swell(vec2 q,float t){return .020*sin(q.x*1.9+t*.8)+.012*sin(q.x*3.7-t*1.1+q.y*2.);}
-  float web(vec2 q,float t){vec2 w=q+.35*vec2(n2(q*1.3+t*.2),n2(q*1.3-t*.17+9.));float a=abs(n2(w*2.6+t*.25)-.5),b=abs(n2(w*3.4-t*.3+4.)-.5);return pow(1.-min(1.,min(a,b)*5.),3.);}
-  vec3 drown(vec3 c,vec3 p){float k=1.-exp(-max(0.,-p.y)*.75-max(0.,-p.z)*.42*step(p.y,0.));return mix(c,mix(${L('#22b3bd')},${L('#0b4f86')},clamp(-p.y/1.3,0.,1.)),k*.86*step(p.y,.01));}
+  float web(vec2 q,float t){vec2 w=q+.35*vec2(n2(q*1.3+t*.2),n2(q*1.3-t*.17+9.));float a=abs(n2(w*2.6+t*.25)-.5),b=abs(n2(w*3.4-t*.3+4.)-.5);return pow(1.-min(1.,min(a,b)*4.),3.)*.8;}
+  vec3 drown(vec3 c,vec3 p){float d=max(0.,-p.y), k=d*.9+max(0.,-p.z)*.5*smoothstep(0.,.25,d); // water slikt eerst het rood in
+    return c*exp(-k*vec3(1.5,.42,.20))+mix(${L('#1fb6c6')},${L('#0b57a4')},smoothstep(.1,1.35,d))*(1.-exp(-k*1.05))*.9;}
   vec3 rock(vec2 q){ // wit krijt met rijen vuursteen, grijze mergel en onderop donkere klei
     float y=q.y+.10*sin(q.x*.42+1.)+.05*sin(q.x*1.1)+.10*(n2(q*vec2(.8,.5))-.5), a=n2(q*vec2(1.7,8.)), b=n2(q*vec2(8.,34.));
-    float bed=.5+.5*sin(y*21.+2.*n2(q*vec2(.7,1.)));
-    vec3 c=mix(${L('#e6dcc4')},${L('#fffaf0')},a*.55+b*.25+bed*.2);
-    vec3 marl=mix(${L('#7f97a6')},${L('#b3c3c9')},a*.5+b*.2+bed*.3), clay=mix(${L('#27405c')},${L('#43627f')},a*.6+b*.2+bed*.2);
-    c=mix(c,marl,smoothstep(-1.62,-1.76,y)); c=mix(c,clay,smoothstep(-3.42,-3.52,y));
-    float row=floor(y*2.3), at=abs(fract(y*2.3)-.5)/2.3, big=smoothstep(.52,.8,n2(vec2(q.x*4.6+row*7.3,row*9.)));
-    c=mix(c,${L('#3b4254')},smoothstep(.0,.018,.052*big*(.7+.6*n2(q*13.))-at)*smoothstep(-1.62,-1.5,y)*.9);
+    float lay=.5+.5*sin(y*21.+2.*n2(q*vec2(.7,1.)));
+    vec3 c=mix(${L('#e6dcc4')},${L('#fffaf0')},a*.55+b*.25+lay*.2);
+    vec3 marl=mix(${L('#7e9cb8')},${L('#b4cad8')},a*.5+b*.2+lay*.3), clay=mix(${L('#28456f')},${L('#46699a')},a*.6+b*.2+lay*.2);
+    c=mix(c,marl,smoothstep(-1.36,-1.50,y)); c=mix(c,clay,smoothstep(-3.42,-3.52,y));
+    float row=floor(y*2.3), at=abs(fract(y*2.3)-.5)/2.3, big=smoothstep(.62,.86,n2(vec2(q.x*3.4+row*7.3,row*9.)));
+    c=mix(c,${L('#5a6073')},smoothstep(.0,.018,.046*big*(.7+.6*n2(q*13.))-at)*smoothstep(-1.36,-1.24,y)*.8);
     return c; }\n`;
 
 /* Eén snijvlak. Boven ligt de huid van het land of de bodem, met de tunnel eruit gespaard. */
-const cut=(u,side)=>new THREE.ShaderMaterial({ uniforms:u,side:THREE.DoubleSide,
+const cut=(u,side)=>new THREE.ShaderMaterial({ uniforms:u,side:THREE.DoubleSide,alphaToCoverage:true,
   vertexShader:'attribute vec4 skin;attribute float top;varying vec3 p;varying vec4 s;varying float h;void main(){p=position;s=skin;h=top;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
   fragmentShader:`varying vec3 p;varying vec4 s;varying float h;uniform float lit;${GLSL}
-    void main(){ float r=length(vec2(p.y-(${f(TY)}),p.z+${f(C)})); if(r<${f(R)})discard;
+    void main(){ float r=length(vec2(p.y-(${f(TY)}),p.z+${f(C)})); float aa=fwidth(r)+1e-4, solid=clamp((r-${f(R)})/aa+.5,0.,1.); if(solid<=0.)discard;
       float d=h-p.y, edge=s.w*(.75+.6*n2(vec2((p.x-p.z)*7.,3.)));
       vec3 c=rock(vec2(p.x-p.z*.9,p.y)); c=mix(c,${L('#a98a62')},smoothstep(edge+.09,edge,d)*step(.5,h)*.75); c=mix(c,s.rgb*(.85+.3*n2(p.xy*22.)),smoothstep(edge+.012,edge-.012,d));
-      vec3 ring=mix(${L('#c9ced3')},${L('#eef0ee')},n2(vec2(p.x*9.,p.y*30.))); ring*=.8+.2*smoothstep(0.,.05,r-${f(R)});
-      float rim=r-${f(R+.115)}; c*=.70+.30*smoothstep(0.,.42,rim); c+=${L('#ff9d45')}*.10*exp(-max(0.,rim)*4.)*lit; c=mix(ring,c,smoothstep(-.006,.006,rim));
-      c*=${side?'.66+.06*p.y':`.93+.05*p.y`}; ${side?`c=mix(c,${L('#5b78c4')}*c*2.2,.35);`:''}
-      gl_FragColor=vec4(c,1.);
+      vec3 ring=mix(${L('#9aa6bb')},${L('#b9c3d3')},n2(vec2(p.x*3.,p.y*9.))); ring*=.8+.2*smoothstep(0.,.05,r-${f(R)});
+      float rim=r-${f(R+.115)}; c*=.70+.30*smoothstep(0.,.42,rim); c+=${L('#ffb054')}*.07*exp(-max(0.,rim)*6.)*lit; c=mix(ring,c,smoothstep(-aa*.7,aa*.7,rim));
+      c*=${side?'.66+.06*p.y':`1.02+.05*p.y`}; ${side?`c=mix(c,${L('#5b78c4')}*c*2.2,.35);`:''}
+      gl_FragColor=vec4(c,solid);
       #include <colorspace_fragment>
     }` });
 // Tunnelwand, warm verlicht. Zonder gok is het licht overal gelijk; met een gok hangt er een lamp per kilometer.
@@ -56,14 +57,14 @@ const bore=u=>new THREE.ShaderMaterial({ side:THREE.DoubleSide,uniforms:u,
   vertexShader:'varying vec3 p;uniform vec2 ends;void main(){p=position;p.x=mix(ends.x,ends.y,p.x);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
   fragmentShader:`varying vec3 p;uniform float len,lamps,t;uniform vec4 train;${GLSL}
     void main(){ float a=atan(p.z+${f(C)},p.y-(${f(TY)})), y=(p.y-(${f(TY)}))/${f(R)}, w=fwidth(p.x)*1.5;
-      vec3 c=mix(${L('#a9a49b')},${L('#d6cfc2')},n2(vec2(p.x*2.,a*5.))*.6+.4*n2(vec2(p.x*14.,a*20.)));
-      float seam=abs(fract(p.x/.21)-.5)*.21; c*=1.-.28*(1.-smoothstep(.0,.010+w,seam))*smoothstep(.16,.02,w); c*=1.-.25*(1.-smoothstep(0.,.03,abs(fract(a*1.35)-.5)));
+      vec3 c=mix(${L('#b9bcc6')},${L('#e4e6ea')},n2(vec2(p.x*2.,a*5.))*.6+.4*n2(vec2(p.x*14.,a*20.)));
+      float seam=abs(fract(p.x/.24)-.5)*.24; c*=1.-.13*(1.-smoothstep(.0,.010+w,seam))*smoothstep(.16,.02,w); c*=1.-.14*(1.-smoothstep(0.,.02,abs(fract(a*.9)-.5)));
       float gap=len/max(1.,lamps), k=p.x/gap, x=(fract(k)-.5)*gap, on=step(.5,lamps)*step(0.,k)*step(k,lamps);
-      float pool=mix(1.25*exp(-x*x/.34),.62,smoothstep(1.3,.35,gap)), even=mix(.78,mix(.34,pool,on),step(.5,lamps));
+      float pool=mix(1.25*exp(-x*x/.34),.62,smoothstep(1.3,.35,gap)), even=mix(.72,mix(.62,pool,on),step(.5,lamps));
       float light=even*(.62+.5*smoothstep(-.7,.9,y));
       float ahead=max(exp(-pow((p.x-train.y-.55)/.7,2.))*train.w,exp(-pow((p.x-train.x+.55)/.7,2.))*train.z);
-      c*=${L('#5c5470')}*.6+1.55*light*${L('#ffd08a')}+ahead*.8*${L('#fff0cf')};
-      c*=1.-.55*smoothstep(train.x-.25,train.x+.3,p.x)*smoothstep(train.y+.25,train.y-.3,p.x)*smoothstep(.35,-.6,y);
+      c*=${L('#6a6590')}*.6+2.15*light*${L('#ffc877')}+ahead*.8*${L('#fff0cf')};
+      c*=1.-.38*smoothstep(train.x-.25,train.x+.3,p.x)*smoothstep(train.y+.25,train.y-.3,p.x)*smoothstep(.35,-.6,y);
       c*=1.-.35*smoothstep(-.4,-.66,y);
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
@@ -71,24 +72,24 @@ const bore=u=>new THREE.ShaderMaterial({ side:THREE.DoubleSide,uniforms:u,
 const surface=u=>new THREE.ShaderMaterial({ uniforms:u,
   vertexShader:`attribute vec2 shore;varying vec3 p;varying vec2 s;uniform float t;${GLSL}void main(){p=position;s=shore;p.y=swell(p.xz,t);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
   fragmentShader:`varying vec3 p;varying vec2 s;uniform float t;uniform vec3 eye;uniform vec4 boat;uniform vec2 go;${GLSL}
-    float wave(vec2 q){return n2(q*vec2(1.7,2.3)+vec2(t*.2,t*.3))*.55+n2(q*vec2(4.3,6.1)+vec2(-t*.4,t*.45))*.3+n2(q*vec2(11.,15.)+t*.6)*.15;}
-    void main(){ vec2 q=p.xz; float w=wave(q),e=.06; vec3 N=normalize(vec3((w-wave(q+vec2(e,0.)))*1.3,1.,(w-wave(q+vec2(0.,e)))*1.3)), E=normalize(eye-p);
+    float wave(vec2 q){return n2(q*vec2(1.7,2.3)+vec2(t*.2,t*.3))*.55+n2(q*vec2(3.7,5.3)+vec2(-t*.35,t*.4))*.35+n2(q*vec2(9.,12.)+t*.5)*.10;}
+    void main(){ vec2 q=p.xz; float w=wave(q),e=.06,calm=1.-.75*smoothstep(.012,.05,length(fwidth(q))); vec3 N=normalize(vec3((w-wave(q+vec2(e,0.)))*.95*calm,1.,(w-wave(q+vec2(0.,e)))*.95*calm)), E=normalize(eye-p);
       float d=min(s.x,s.y), f=pow(1.-max(dot(N,E),0.),3.);
-      vec3 c=mix(${L('#0a5f9c')},${L('#1590b8')},smoothstep(.2,.8,w)); c=mix(c,${L('#35d0c6')},smoothstep(1.5,0.,d)*.8); c=mix(c,${L('#a9e4ff')},f*.42);
-      vec3 S=normalize(vec3(-E.x,.62,-E.z)); c+=${L('#fff1cf')}*pow(max(0.,dot(reflect(-E,N),S)),60.)*.85;
-      vec2 b=q-boat.xy; float back=-dot(b,go), across=abs(dot(b,vec2(-go.y,go.x))), z=boat.z; // kielzog
-      float arm=.17*z+back*.26, foam=smoothstep(.10*z+.03*back,0.,abs(across-arm))*.75+smoothstep(.24*z,0.,across)*(.35+.65*n2(vec2(back*9.-t*3.,across*22.)));
-      foam*=smoothstep(-.9*z,-.2*z,back)*exp(-max(0.,back)/(1.5*z+.01)); 
-      foam=max(foam,smoothstep(.30*z,.2*z,across)*smoothstep(1.55*z,1.25*z,abs(back))*.5);
+      vec3 c=mix(${L('#0b62b4')},${L('#1c9fd0')},smoothstep(.25,.75,w)); c=mix(c,${L('#35d0c6')},smoothstep(1.5,0.,d)*.8); c=mix(c,${L('#a9e4ff')},f*.34);
+      vec3 S=normalize(vec3(-E.x,.62,-E.z)); c+=${L('#fff1cf')}*pow(max(0.,dot(reflect(-E,N),S)),70.)*.42*calm;
+      vec2 b=q-boat.xy; float back=-dot(b,go)-1.1*boat.z, across=abs(dot(b,vec2(-go.y,go.x))), z=boat.z; // kielzog
+      float arm=.17*z+back*.26, foam=smoothstep(.10*z+.03*back,0.,abs(across-arm))*.9+smoothstep(.24*z,0.,across)*(.35+.65*n2(vec2(back*9.-t*3.,across*22.)));
+      foam*=smoothstep(-.6*z,.1*z,back)*exp(-max(0.,back)/(2.2*z+.01));
+      foam=max(foam,smoothstep(.62*z,.40*z,across+.12*z*n2(q*9.+t))*smoothstep(1.62*z,1.3*z,abs(back+1.1*z))*.75);
       float beach=smoothstep(.17,.05,d+.16*(n2(q*vec2(6.,4.)+t*.3)-.5)-.03*sin(t*.8+q.x))+.5*smoothstep(.05,.0,abs(d-.33-.05*sin(t*.7)-.13*(n2(q*4.)-.5)));
-      c=mix(c,${L('#f4ffff')},clamp(foam+beach*.9+smoothstep(.76,.84,w)*.35,0.,1.));
+      c=mix(c,${L('#f4ffff')},clamp(foam*.9+beach*.9+smoothstep(.80,.86,w)*.2*calm,0.,1.));
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
     }` });
 // Achterwand van het water met schuine lichtbundels, en het glasheldere snijvlak ervoor.
 const deep=u=>new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 p;uniform vec2 sea;void main(){p=position;p.x=mix(sea.x-.4,sea.y+.5,p.x);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
   fragmentShader:`varying vec3 p;uniform float t;${GLSL}
-    void main(){ float k=clamp(-p.y/1.45,0.,1.); vec3 c=mix(${L('#27b9c4')},${L('#0a4078')},pow(k,.7));
+    void main(){ float k=clamp(-p.y/1.45,0.,1.); vec3 c=mix(${L('#22b4cc')},${L('#0a4a96')},pow(k,.7));
       float q=p.x+p.y*.55, ray=smoothstep(.45,.95,n2(vec2(q*1.3+t*.05,t*.09)))*.6+smoothstep(.5,.95,n2(vec2(q*3.6-t*.07,4.)))*.4; c+=${L('#8ff5e6')}*ray*.33*(1.-k)*(1.-k*.4);
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
@@ -98,7 +99,7 @@ const pane=u=>new THREE.ShaderMaterial({ uniforms:u,transparent:true,depthWrite:
   fragmentShader:`varying vec3 p;varying float b;uniform float t;${GLSL}
     void main(){ float k=clamp(-p.y/1.4,0.,1.), line=smoothstep(-.055,-.03,p.y-swell(p.xz,t));
       float q=p.x+p.y*.55, ray=smoothstep(.5,.95,n2(vec2(q*1.1+t*.06+7.,t*.08)));
-      vec3 c=mix(mix(${L('#3fd0cf')},${L('#0a4a86')},k),${L('#dffff8')},line*.85); float a=.20+.16*k+.10*ray*(1.-k);
+      vec3 c=mix(mix(${L('#3fd0cf')},${L('#0a4a86')},k),${L('#dffff8')},line*.85); float a=.14+.10*k+.10*ray*(1.-k);
       gl_FragColor=vec4(c+ray*.12*(1.-k),max(a,line*.92));
       #include <colorspace_fragment>
     }` });
@@ -124,7 +125,7 @@ function seabed(u) {
   m.onBeforeCompile=sh=>{ sh.uniforms.t=u.t; sh.vertexShader='varying vec3 vAt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;');
     sh.fragmentShader='varying vec3 vAt;uniform float t;\n'+GLSL+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       vec2 q=vAt.xz; float rip=.5+.5*sin(q.x*17.+3.*n2(q*1.6)+q.y*4.); diffuseColor.rgb=mix(${L('#d9b877')},${L('#ffe9b4')},rip*.5+n2(q*9.)*.5);
-      diffuseColor.rgb=mix(diffuseColor.rgb,${L('#4e7a5c')},smoothstep(.66,.8,n2(q*1.7+3.))*.55); diffuseColor.rgb=drown(diffuseColor.rgb,vAt)*(1.+web(q*.9,t)*.75);`); };
+      diffuseColor.rgb=mix(diffuseColor.rgb,${L('#4e7a5c')},smoothstep(.66,.8,n2(q*1.7+3.))*.55); diffuseColor.rgb=drown(diffuseColor.rgb,vAt)*(1.+web(q*.8,t)*.9);`); };
   m.customProgramCacheKey=()=>'seabed'; return m;
 }
 
@@ -203,13 +204,13 @@ const livery=()=>{ const m=new THREE.MeshStandardMaterial({ vertexColors:true,ro
     float side=smoothstep(.35,.45,vColor.b); c=mix(c,${L('#0f1a30')},ON(.50,.80,h,w)*side*(car?ON(.055,.945,k,e):smoothstep(.27-.18*(h-.5)+e,.27-.18*(h-.5)-e,k)));
     if(!car){ float top=1.10-1.9*max(0.,k-.30), low=.62+.55*max(0.,k-.40); c=mix(c,${L('#0f1a30')},ON(.335+.12*(1.-h),.60,k,e)*smoothstep(low-w,low+w,h)); }
     diffuseColor.rgb=c;`); }; m.customProgramCacheKey=()=>'livery'; return m; };
-const lampOf=()=>join([[new THREE.SphereGeometry(1,12,8).scale(1,.7,1),'#fff0c4']]);
+const lampOf=()=>join([[new THREE.SphereGeometry(1,12,8).scale(1,.7,1),'#ffe08a']]);
 
 let shapes;
 export function tunnel(root,kit,item) {
   shapes ??= { headland:headland(),lowland:lowland(),beacon:beacon(),farm:farm(),village:village(),tree:tree(),ferry:ferry(),fish:minnow(),nose:coach(true,NOSE),car:coach(false,CAR),lamp:lampOf() };
-  const { group,mesh,batch,sign }=kit, scene=root.parent, view={ width:8,height:8,dir:[0,0,1],look:[0,0,0],halo:'#3f8fe0' };
-  mood(root,{ sky:1.55,key:2.7,rim:1.5,skyColor:'#f2faff',groundColor:'#6d86b4',keyColor:'#fff0d2',rimColor:'#a9d8ff',from:[-5,8,8] });
+  const { group,mesh,batch,sign }=kit, scene=root.parent, view={ width:8,height:8,dir:[0,0,1],look:[0,0,0],halo:'#6d8cff' };
+  mood(root,{ sky:1.6,key:2.75,rim:1.5,skyColor:'#f2faff',groundColor:'#6d86b4',keyColor:'#fff0d2',rimColor:'#a9d8ff',from:[-1.5,8,9] });
   const all=group(root), glowBack=farGlow(root), paint=matte(), lacquer=matte({ roughness:.42 });
   const u={ t:{value:0},len:{value:7},lamps:{value:0},lit:{value:1},eye:{value:V(0,5,14)},ends:{value:new THREE.Vector2(-A,9)},sea:{value:new THREE.Vector2(0,7)},boat:{value:new THREE.Vector4()},go:{value:new THREE.Vector2(1,0)},train:{value:new THREE.Vector4()} };
   const still=m=>{ m.frustumCulled=false; return m; };
@@ -228,7 +229,7 @@ export function tunnel(root,kit,item) {
   const tilt=Math.asin(C/R), tube=[], tubeIdx=[], ARC=40; for (let i=0; i<=ARC; i++) { const a=-tilt+(Math.PI+2*tilt)*i/ARC; for (const x of [0,1]) tube.push(x,TY+R*Math.cos(a),-C-R*Math.sin(a)); if (i<ARC) tubeIdx.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2); }
   const pipe=new THREE.BufferGeometry(); pipe.setAttribute('position',new THREE.Float32BufferAttribute(tube,3)); pipe.setIndex(tubeIdx); still(mesh(all,pipe,bore(u)));
   const track=group(all,0,0,0), slab=(c,y,z,h,d)=>still(mesh(track,new THREE.BoxGeometry(1,h,d).translate(.5,y,z),c));
-  slab('#b8aa98',RAIL-.10,-.55,.12,1.09); for (const z of [-.2,-.76]) slab(new THREE.MeshStandardMaterial({ color:'#f2e2c4',roughness:.3 }),RAIL-.02,z,.045,.04);
+  slab('#a3a6b4',(RAIL-.04+TY-.86)/2,-.55,RAIL-.04-TY+.86,1.09); for (const z of [-.2,-.76]) slab(new THREE.MeshStandardMaterial({ color:'#f2e2c4',roughness:.3 }),RAIL-.02,z,.045,.04);
   const lid=new THREE.Shape(Array.from({ length:ARC+1 },(_,i)=>{ const a=-tilt+(Math.PI+2*tilt)*i/ARC; return new THREE.Vector2(C+R*Math.sin(a),R*Math.cos(a)); }));
   const plug=mesh(all,new THREE.ShapeGeometry(lid).rotateY(Math.PI/2),new THREE.MeshBasicMaterial({ color:'#33261f',side:THREE.DoubleSide }),0,TY,0);
 
@@ -241,7 +242,7 @@ export function tunnel(root,kit,item) {
   const wood=(parent,list,y)=>batch(parent,shapes.tree,paint,list.length).update(list.length,(o,i)=>{ const [x,z,s]=list[i]; o.position.set(x,y(x,z)-.03,z); o.rotation.y=i*2.1; o.scale.setScalar(s*.8); return ['#5fae48','#7cc255','#4b9a4a'][i%3]; });
   wood(near,TREES,topA); wood(over,GROVE,(x,z)=>topB(x-coastB(z),z));
   const boat=group(all); mesh(boat,shapes.ferry,paint);
-  const fish=batch(all,shapes.fish,lacquer,7);
+  const fish=batch(all,shapes.fish,matte({ emissive:'#ff7a26',emissiveIntensity:.4 }),7);
 
   // Trein met twee neuzen. Hij rijdt heen en weer en blijft altijd tussen de einden van het blok.
   const train=group(all,0,RAIL,-C-.03), shine0=new THREE.MeshBasicMaterial({ vertexColors:true }), front=group(train), tail=group(train); front.rotation.y=Math.PI/2; const skin=livery(); tail.rotation.y=-Math.PI/2;
@@ -249,7 +250,7 @@ export function tunnel(root,kit,item) {
   const cars=batch(train,shapes.car[0],lacquer,6), panes=batch(train,shapes.car[1],shine0,6), hulls=batch(train,shapes.car[2],skin,6);
   const beams=[front,tail].map(g=>{ const s=glow(1.15,'#fff0c8',.0); s.position.set(-.1,.34,NOSE+.05); g.add(s); return s; });
   const bulbs=batch(all,shapes.lamp,shine0,MOST), halos=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({ map:blotTexture(),color:'#ffad4d',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.75 }),MOST); still(halos).count=0; halos.renderOrder=6; all.add(halos);
-  const marks=[]; if (item.signs) for (const [m,x,y,s,c,far] of [['+',-1.08,-.35,.62,'#cfc3a6'],['×',1.35,-3.78,.36,'#8ba3b8'],['÷',1.2,-.55,.56,'#cfc3a6',true]]) marks.push([sign(all,c,m,x,y,0,s,.07),x,far]);
+  const marks=[]; if (item.signs) for (const [m,x,y,s,c,far] of [['+',-1.42,.22,.54,'#d8caa8'],['×',-.72,-.72,.54,'#d8caa8'],['÷',1.3,-.42,.6,'#d8caa8',true]]) marks.push([sign(all,c,m,x,y,-.022,s,.07),x,far]);
 
   const walk=follow(5), o=new THREE.Object3D(); let n=0, len=7, seen='', phase=.35, boxes=[], count=0;
   function rebuild() {
@@ -271,15 +272,15 @@ export function tunnel(root,kit,item) {
   const spin=new THREE.Quaternion(), p=V(), mid=V(), euler=new THREE.Euler(0,0,0,'XYZ');
   scene.onBeforeRender=(r,s,cam)=>{
     const d=cam.position.length(), tall=2*Math.tan(cam.fov*Math.PI/360)*d, v=cam.view?.enabled&&cam.view;
-    let w=tall*cam.aspect*.90, h=tall*.86;
-    if (v) { const H=v.fullHeight, cx=v.fullWidth/2-v.offsetX, cy=H/2-v.offsetY, wide=2*Math.min(cx,v.fullWidth-cx)-30, high=2*Math.min(cy,H-cy)-30; w=tall*wide/H; h=tall*high/H*(item.signs&&cx>v.fullWidth*.55?.80:1); }
-    const a=w/h, turn=.50+.48*smooth(1.5,.55,a)+.26*smooth(9,24,len)*smooth(.5,1.3,a), nod=.31+.14*smooth(1.3,.5,a);
+    let w=tall*cam.aspect*.90, h=tall*.86, up=0;
+    if (v) { const H=v.fullHeight, cx=v.fullWidth/2-v.offsetX, cy=H/2-v.offsetY, wide=2*Math.min(cx,v.fullWidth-cx)-30, high=2*Math.min(cy,H-cy)-30; w=tall*wide/H; h=tall*high/H; if (item.signs) { if (cx>v.fullWidth*.55) { w*=.92; h*=.80; } else { h*=.94; up=tall*.028; } } }
+    const a=w/h, turn=.50+.48*smooth(1.5,.55,a)+.05*smooth(.6,.35,a)+.34*smooth(9,24,len)*smooth(.5,1.3,a), nod=.31+.14*smooth(1.3,.5,a)+.10*smooth(.6,.35,a);
     spin.setFromEuler(euler.set(nod,turn,0));
     mid.set(len/2,-1,-D/2); let scale=1e-3;
-    for (let i=0; i<7; i++) { let l=1e9,q=-1e9,b=1e9,t=-1e9;
+    for (let i=0; i<18; i++) { let l=1e9,q=-1e9,b=1e9,t=-1e9;
       for (const x of boxes) for (let c=0; c<8; c++) { p.set(x[c&1],x[2+(c>>1&1)],x[4+(c>>2)]).sub(mid).applyQuaternion(spin).multiplyScalar(scale); const near=Math.max(.3,1-p.z/d); l=Math.min(l,p.x/near); q=Math.max(q,p.x/near); b=Math.min(b,p.y/near); t=Math.max(t,p.y/near); }
       p.set((l+q)/2/scale,(b+t)/2/scale,0).applyQuaternion(o.quaternion.copy(spin).invert()); mid.add(p); scale*=Math.min(w/(q-l),h/(t-b),1e4); }
-    all.quaternion.copy(spin); all.scale.setScalar(scale); all.position.copy(mid).applyQuaternion(spin).multiplyScalar(-scale); all.updateMatrixWorld(true);
+    all.quaternion.copy(spin); all.scale.setScalar(scale); all.position.copy(mid).applyQuaternion(spin).multiplyScalar(-scale).y+=up; all.updateMatrixWorld(true);
     u.eye.value.copy(cam.position); all.worldToLocal(u.eye.value);
   };
   rebuild();
@@ -291,9 +292,9 @@ export function tunnel(root,kit,item) {
       if (len!==before) rebuild();
       u.t.value=t; count=n?Math.max(1,Math.round(now)):0; u.lamps.value=count;
       const jut=chalk.jut.value*HEAD, key=count+'/'+len.toFixed(3), T=A+len+B;
-      if (key!==seen) { seen=key; const gap=len/Math.max(1,count), s=Math.min(.062,gap*.3), wide=Math.min(.95,.14+gap*1.1);
-        bulbs.update(count,(q,i)=>{ q.position.set(gap*(i+.5),TY+.775,-.03); q.scale.setScalar(s); });
-        halos.count=count; for (let i=0; i<count; i++) { o.position.set(gap*(i+.5),TY+.76,.02); o.rotation.set(0,0,0); o.scale.set(wide,wide,1); o.updateMatrix(); halos.setMatrixAt(i,o.matrix); } halos.instanceMatrix.needsUpdate=true; }
+      if (key!==seen) { seen=key; const gap=len/Math.max(1,count), s=Math.min(.062,gap*.3), wide=Math.min(.62,.12+gap*.9);
+        bulbs.update(count,(q,i)=>{ q.position.set(gap*(i+.5),TY+.895,.012); q.scale.setScalar(s); });
+        halos.count=count; for (let i=0; i<count; i++) { o.position.set(gap*(i+.5),TY+.88,.06); o.rotation.set(0,0,0); o.scale.set(wide,wide,1); o.updateMatrix(); halos.setMatrixAt(i,o.matrix); } halos.instanceMatrix.needsUpdate=true; }
       // Trein.
       const more=clamp(Math.floor((T*.80-2*NOSE)/STEP),0,3), half=NOSE+more*STEP/2+.02, from=-A+half+.18, to=len+B-half-.18, room=Math.max(0,to-from);
       phase+=dt*Math.min(.42,1/(room+.1)); const x=from+room*(.5-.5*Math.cos(phase)), speed=dt?Math.sin(phase):1;
@@ -301,8 +302,8 @@ export function tunnel(root,kit,item) {
       for (const b of [cars,panes,hulls]) b.update(more,(q,i)=>{ q.position.x=(i-more/2)*STEP+.025; q.rotation.y=Math.PI/2; });
       const ahead=smooth(0,.35,speed), behind=smooth(0,.35,-speed); beams[0].material.opacity=.85*ahead; beams[1].material.opacity=.85*behind; u.train.value.set(x-half,x+half,behind,ahead);
       // Veerboot vaart rustig een lang rondje.
-      const size=clamp((len-.35)*.24,.17,.6)*(1-.35*smooth(12,24,len)), a=clamp((len-jut*.35)/2-1.55*size-.2,.03,2.6), b=Math.min(.42,a*.5), w=t*.16/Math.max(.6,a*.55)+1.9, sx=-a*Math.sin(w), sz=b*Math.cos(w), sl=Math.hypot(sx,sz)||1;
-      boat.position.set((len+jut*.35)/2+a*Math.cos(w),.012*Math.sin(t*1.1)-.01,-1.25+b*Math.sin(w)); boat.rotation.set(.014*Math.sin(t*.9),Math.atan2(sx,sz),.02*Math.sin(t*1.3)); boat.scale.setScalar(size); u.boat.value.set(boat.position.x,boat.position.z,size,0); u.go.value.set(sx/sl,sz/sl);
+      const size=clamp((len-.35)*.2,.16,.6)*(1-.35*smooth(12,24,len)), a=clamp((len-.25-jut*.8)/2-1.5*size-.12,.03,2.6), b=Math.min(.42,a*.5), w=t*.16/Math.max(.6,a*.55)+1.9, sx=-a*Math.sin(w), sz=b*Math.cos(w), sl=Math.hypot(sx,sz)||1;
+      boat.position.set((len-.25+jut*.8)/2+a*Math.cos(w),.012*Math.sin(t*1.1)-.01,-1.25+b*Math.sin(w)); boat.rotation.set(.014*Math.sin(t*.9),Math.atan2(sx,sz),.02*Math.sin(t*1.3)); boat.scale.setScalar(size); u.boat.value.set(boat.position.x,boat.position.z,size,0); u.go.value.set(sx/sl,sz/sl);
       const free=len-2.9; fish.update(free>0?7:0,(q,i)=>{ const c=t*(.16+.05*rnd(i))+i*.5, g=Math.min(1,free/1.5), k=.30+.4*g; q.position.set(1.15+free*clamp(.34+.05*(i%4)+.03*rnd(i+3))+k*Math.cos(c),-.62-.09*(i%3)-.05*rnd(i+8),-.62-.1*(i%2)+.26*Math.sin(c)); q.rotation.set(0,Math.atan2(-k*Math.sin(c),.26*Math.cos(c))+.12*Math.sin(t*5+i),0); q.scale.setScalar((.55+.25*rnd(i+5))*g); });
       beam.material.opacity=.5+.25*Math.sin(t*.9);
     },
