@@ -6,7 +6,6 @@ import { V, clamp, rnd } from '../worlds.js';
 import { smooth } from './diorama.js';
 import { HEX, shadows } from './optics.js';
 import { coat, pelt } from './fur.js';
-import { tau } from './kit.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, C=c=>new THREE.Color(c);
 const SLATE=C('#39465a'), INK=C('#0e1118'), CREAM=C('#fbf3e4'), LEMON=C('#ffd873'), GOLD=C('#ff9f1c'), WING=C('#28313f');
@@ -29,10 +28,10 @@ function father() {
   for (const k of [-1,1]) list.push([wire([[k*.085,10.055,1.02],[k*.082,10.045,1.32],[k*.066,9.985,1.62],[k*.03,9.92,1.86]],.040,7,16),'#f08a7a',{ gloss:.4 }],[orb(k*.560,10.30,.56,.10,.115,.125,undefined,16),'#4a2a16',{ gloss:1 }],[orb(k*.640,10.350,.60,.036,.040,.040,undefined,8),[3.2,3.1,3.0]],[orb(k*.545,10.30,.56,.105,.145,.155,undefined,16),'#39404f']);
   return join(list);
 }
-function toes(scale=1,tone='#33333c') { // twee voeten met tenen, vliezen en klauwen
+function toes(tone='#33333c') { // twee voeten met tenen, vliezen en klauwen
   const b=new Clay(tone,.10); for (const k of [-1,1]) { b.limb([k*.66,.62,.35],[k*.66,.34,1.05],.42,.32); for (let i=-1; i<2; i++) { b.limb([k*.66+i*.10,.32,1.0],[k*.66+i*.36,.17,2.20-.14*Math.abs(i)],.25,.155,{ k:.07 }); } b.slab([k*.66,.14,1.55],[.72,.12,.95],.06,{ k:.12 }); }
   b.rough((x,y,z)=>.022*Math.sin(z*19+x*3)*smooth(.2,.34,y)); const g=b.build({ cell:.062,box:[-1.45,-.02,-.1,1.45,1.12,2.5],floor:0,shade:.6 }), list=[[g,null,{ gloss:.22 }]];
-  for (const k of [-1,1]) for (let i=-1; i<2; i++) { const x=k*.66+i*.37, z=2.30-.14*Math.abs(i); list.push([wire([[x,.19,z-.08],[x+i*.02,.20,z+.09],[x+i*.03,.08,z+.22]],.058,7,8),'#16161b',{ gloss:.6 }]); } const out=join(list); return scale===1?out:out.scale(scale,scale,scale);
+  for (const k of [-1,1]) for (let i=-1; i<2; i++) { const x=k*.66+i*.37, z=2.30-.14*Math.abs(i); list.push([wire([[x,.19,z-.08],[x+i*.02,.20,z+.09],[x+i*.03,.08,z+.22]],.058,7,8),'#16161b',{ gloss:.6 }]); } return join(list);
 }
 function young() { // één hoog
   const b=new Clay('#ffffff',.13);
@@ -40,7 +39,7 @@ function young() { // één hoog
   b.rough((x,y,z)=>.018*(noise(x*17+3,y*15,z*17)-.5)); const g=b.build({ cell:.031,box:[-.42,-.02,-.40,.42,1.02,.32],shade:.55 }), P=g.attributes.position, K=g.attributes.color, c=C(), GREY=C('#c4c6cd'), PALE=C('#eeebe6'), DARK=C('#20222b'), WHITE=C('#fffaf2');
   for (let i=0; i<P.count; i++) { const x=Math.abs(P.getX(i)), y=P.getY(i), z=P.getZ(i), n=noise(x*9+3,y*9,z*9)-.5; c.copy(GREY).lerp(PALE,smooth(-.02,.16,z+.1*n)*smooth(.75,.45,y)*.75); const a=Math.atan2(x,z-.0); if (y>.62) { const mask=smooth(.022,-.018,Math.hypot((x-.080)/1.0,(y-.815)/1.22,(z-.12)*.75)-.088+.02*n); c.lerp(DARK,smooth(.665,.70,y+.05*smooth(.4,1.6,a)+.03*n)); c.lerp(WHITE,mask); } const k=.45+.55*K.getX(i); K.setXYZ(i,c.r*k,c.g*k,c.b*k); }
   const f=[]; f.push([wire([[0,.800,.165],[0,.797,.222],[0,.778,.262]],.026,9,10),'#24252c',{ gloss:.5 }],[orb(0,.777,.262,.0255,.0255,.019,[.4,0,0],12),'#24252c',{ gloss:.5 }],[wire([[0,.781,.170],[0,.775,.215],[0,.768,.248]],.020,8,8),'#d9907c',{ gloss:.4 }]); for (const k of [-1,1]) f.push([orb(k*.096,.836,.156,.0275,.031,.026,undefined,14),'#0c0a0c',{ gloss:1 }],[orb(k*.109,.848,.176,.0085,.0095,.007,undefined,8),[3.2,3.1,3.0]]);
-  const t=toes(1,'#3b3b45'); t.scale(.148,.16,.125); t.translate(0,0,.035); f.push([t]); return { body:join([[g]]),face:join(f),tail:null };
+  const t=toes('#3b3b45'); t.scale(.148,.16,.125); t.translate(0,0,.035); f.push([t]); return { body:join([[g]]),face:join(f) };
 }
 
 /* ---------- verf ---------- : dicht glad verenkleed; buigen en opzij wijken gebeurt in de vertexshader */
@@ -80,4 +79,3 @@ export function colony(parent,u,spots) {
   const g=b.build({ cell:.62,box:[-2.9,-.4,-2.4,2.9,11.2,2.6],shade:.4 }), P=g.attributes.position, K=g.attributes.color, c=C(); for (let i=0; i<P.count; i++) { const x=Math.abs(P.getX(i)), y=P.getY(i), z=P.getZ(i), a=Math.atan2(x,z+.1); c.copy(CREAM).lerp(LEMON,smooth(6,8.2,y)*.7).lerp(SLATE,smooth(1.5,1.85,a)).lerp(INK,smooth(8.5,8.9,y)).lerp(GOLD,Math.exp(-(((a-1.45)/.5)**2)-(((y-8.9)/.6)**2))*.8); K.setXYZ(i,c.r,c.g,c.b); }
   const O=new THREE.Object3D(), m=new THREE.InstancedMesh(g,u.snowy({ key:'kolonie',options:{ vertexColors:true,roughness:.8 } }),spots.length); spots.forEach(([x,y,z,a,s],i)=>{ O.position.set(x,y,z); O.rotation.set(.10*rnd(i+3),a,.06*(rnd(i+7)-.5)); O.scale.set(s,s*(.88+.14*rnd(i+1)),s); O.updateMatrix(); m.setMatrixAt(i,O.matrix); }); m.frustumCulled=false; parent.add(m); return m;
 }
-void tau;

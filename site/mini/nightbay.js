@@ -6,7 +6,6 @@ import { V, rnd } from '../worlds.js';
 import { noise } from '../clay.js';
 import { HEX } from './optics.js';
 import { smooth } from './diorama.js';
-import { tau } from './kit.js';
 
 export const G=-9, SEA=-16, MOON=V(-.37,.190,-.88).normalize(), GLOW=V(-.42,.62,-.66).normalize();
 const EDGE=-17, FRONT=26, BEND=250, RAD=500, F=v=>v.toFixed(4), mix=(a,b,k)=>a+(b-a)*k;
