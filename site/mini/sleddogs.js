@@ -19,7 +19,7 @@ function head(c,dy,dz,fine) {
     .limb(p(0,1.615,1.13),p(0,1.58,1.365),.108*BIG,.074*BIG,{...o,k:.055}).ball(p(0,1.525,1.22),big([.066,.044,.14]),{...o,k:.035})
     .limb(p(.112,1.80,.95),p(.148,2.03,.925),.085*BIG,.010,{...o,both:true,k:.045});
   if (fine) c.ball(p(.130,1.89,1.007),big([.035,.095,.038]),{...o,both:true,cut:true,k:.02,rot:[-.1,0,-.14]}).ball(p(.075,1.70,1.165),big([.035,.028,.03]),{...o,both:true,cut:true,k:.04});
-  blot([0,1.56,1.28],[.13,.10,.24],WHITE,{ soft:.35 }); blot([.15,1.59,1.05],[.10,.12,.15],WHITE,{ both:true,soft:.35 }); blot([.062,1.765,1.14],[.032,.026,.05],WHITE,{ both:true,soft:.3 });
+  blot([0,1.56,1.28],[.13,.10,.24],WHITE,{ soft:.35 }); blot([.15,1.59,1.05],[.10,.12,.15],WHITE,{ both:true,soft:.35 }); blot([.066,1.772,1.14],[.028,.018,.05],WHITE,{ both:true,soft:.5,power:.6 }); blot([.082,1.712,1.18],[.042,.030,.05],DARK,{ both:true,soft:.5,power:.9 });
   blot([0,1.74,1.13],[.026,.12,.09],DARK,{ soft:.5,power:.8 }); blot([0,1.86,.95],[.15,.07,.14],DARK,{ soft:.6,power:.6 }); blot([.142,1.96,.93],[.05,.07,.06],DARK,{ both:true,soft:.5,power:.7 });
 }
 function stand(c,fine) {
@@ -32,7 +32,7 @@ function stand(c,fine) {
   for (const [s,z] of [[1,-.08],[-1,.10]]) {
     c.ball([s*.175,.90,-.60],[.135,.28,.23],{k:.09}).tube([[s*.185,.78,-.55],[s*.19,.60,-.55+z*.4],[s*.18,.36,-.87+z],[s*.175,.10,-.80+z]],[.135,.098,.052,.054],{k:.05}).ball([s*.175,.057,-.735+z],[.078,.055,.112],{k:.035});
   }
-  c.tube([[0,1.24,-.84],[.01,1.43,-1.0],[.03,1.60,-.97],[.07,1.69,-.79],[.11,1.62,-.60]],[.09,.13,.145,.135,.07],{ bone:1,k:.06 });
+  c.tube([[0,1.24,-.84],[.01,1.43,-1.0],[.03,1.60,-.97],[.07,1.69,-.79],[.11,1.62,-.60]],[.125,.14,.14,.125,.06],{ bone:1,k:.06 });
   c.paint([0,.70,.05],[.20,.16,.75],WHITE,{ soft:.4 }).paint([0,1.12,.98],[.17,.30,.20],WHITE,{ soft:.4 })
     .paint([.18,.22,.56],[.15,.36,.26],WHITE,{ both:true,soft:.35 }).paint([.18,.20,-.8],[.15,.32,.26],WHITE,{ both:true,soft:.35 }).paint([.10,1.58,-.58],[.12,.13,.13],WHITE,{ soft:.5 }).paint([0,1.05,-.92],[.14,.2,.08],WHITE,{ soft:.5 })
     .paint([0,1.36,-.1],[.20,.17,.85],DARK,{ soft:.6,power:.8 }).paint([0,1.46,-1.09],[.10,.22,.12],DARK,{ soft:.6,power:.6 });
@@ -183,7 +183,7 @@ const wide=d=>(EYE+d)/EYE;
 const lift=(x,d)=>.55*smooth(5,40,d)+3.1*smooth(18,FAR,d)+(noise(x*.10+4,2,d*.10)-.5)*1.1*smooth(9,30,d)+(noise(x*.5,7,d*.32)-.5)*.06;
 const height=(x,z)=>lift(x,NEAR-z);
 // De slinger: van linksvoor naar rechtsachter, en dan in steeds langere bochten naar de horizon.
-const KEYS=[[-4,-3.3],[0,-1.75],[3.2,.35],[7.5,2.0],[13,1.55],[21,-1.0],[31,-2.15],[43,-.7],[58,1.55],[74,1.35],[90,.25],[104,-.1]];
+const KEYS=[[-4,-3.3],[0,-1.75],[3.2,.35],[7.5,1.9],[13,1.55],[21,-1.0],[31,-1.9],[43,-.7],[58,1.55],[74,1.35],[90,.25],[104,-.1]];
 const TRAIL=(()=>{
   const line=new THREE.CatmullRomCurve3(KEYS.map(([d,u])=>V(u*wide(d),0,NEAR-d)),false,'centripetal'), pts=line.getSpacedPoints(1400); let start=0;
   pts.forEach((p,i)=>{ p.y=height(p.x,p.z); if (Math.abs(p.z-NEAR)<Math.abs(pts[start].z-NEAR)) start=i; });
@@ -193,13 +193,13 @@ const spot=(s,out=V())=>{ const { pts,step }=TRAIL, k=clamp(s/step,0,pts.length-
 const LONG=(TRAIL.pts.length-2)*TRAIL.step;
 
 function plain() {
-  const U=96, D=130, pos=[], rgba=[], idx=[], c=new THREE.Color(), hi=new THREE.Color('#f7fbff'), lo=new THREE.Color('#a9cfe6'), far=new THREE.Color('#8fc4d6');
+  const U=96, D=140, pos=[], rgba=[], idx=[], c=new THREE.Color(), hi=new THREE.Color('#f7fbff'), lo=new THREE.Color('#a9cfe6'), far=new THREE.Color('#8fc4d6');
   for (let j=0;j<=D;j++) for (let i=0;i<=U;i++) {
-    const q=j/D, d=-5.5+(FAR+5.5)*q**2.1, u=(i/U*2-1)*8.2, x=u*wide(d), y=lift(x,d);
+    const q=j/D, d=-11+(FAR+11)*q**2.1, u=(i/U*2-1)*8.2, x=u*wide(d), y=lift(x,d);
     pos.push(x,y,NEAR-d);
     const slope=(lift(x+.12,d)-lift(x-.12,d))/.24+(lift(x,d+.12)-y)/.12*.4, n=noise(x*1.3,3,d*.8);
     c.copy(lo).lerp(hi,clamp(.74+slope*2.2+(n-.5)*.35)).lerp(far,.55*smooth(20,FAR,d));
-    const side=smooth(-4.9,-2.4,u)*smooth(8.0,4.4,u), front=smooth(-5.4,-1.6,d);
+    const side=smooth(-4.9,-2.4,u)*smooth(8.0,4.4,u), front=smooth(-10.8,-6.5,d);
     rgba.push(c.r,c.g,c.b,side*front*(1-.5*smooth(40,FAR,d)));
     if (i<U&&j<D) { const a=j*(U+1)+i, b=a+U+1; idx.push(a,a+1,b,a+1,b+1,b); }
   }
@@ -243,7 +243,7 @@ export function sledDogs(root,kit) {
   const ice=kit.mesh(world,shapes.ice,new THREE.MeshStandardMaterial({ vertexColors:true,transparent:true,roughness:.85,color:'#ccd8e4' })); ice.renderOrder=-2;
   const groove=new THREE.MeshStandardMaterial({ color:'#7fb0d2',transparent:true,opacity:.55,roughness:1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:THREE.DoubleSide });
   const cuts=[-.46,.46].map(x=>{ const m=kit.mesh(world,strip([[x-.055,.012],[x+.055,.012]]),groove); m.renderOrder=-1; m.frustumCulled=false; return m; });
-  const rope=kit.mesh(world,strip(round(.026,.62)),matteRope()); rope.frustumCulled=false;
+  const rope=kit.mesh(world,strip(round(.026,.62),.1),matteRope()); rope.frustumCulled=false;
   const team=[[shapes.near,CLOSE,FURS,[0,1.24,.78]],[shapes.nearSit,CLOSE,FURS,[0,1.40,.28]],[shapes.mid,MID,1,[0,1.24,.78]],[shapes.midSit,MID,1,[0,1.40,.28]],[shapes.far,MOST,1,[0,1.24,.78]]].map(([geo,most,layers,neck],i)=>{
     const g=geo.clone(), ids=new THREE.InstancedBufferAttribute(new Float32Array(most*layers),1); g.setAttribute('aDog',ids);
     const b=kit.batch(world,g,pelt(time,layers,neck,i),most*layers); b.mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(most*layers*3),3); return { ...b,ids,layers };
@@ -273,7 +273,7 @@ export function sledDogs(root,kit) {
       const p=spots[i], g=grown(i), sy=Math.sin(p.yaw), cy=Math.cos(p.yaw), sat=seat(i), back=(sat?.45:1.0)*p.size; a.set(p.x-sy*back,p.y+(sat?.75:.98)*p.size,p.z-cy*back); spot(p.s+1.75,b); b.y+=.62; c.copy(b).sub(a);
       o.position.copy(a); o.quaternion.setFromUnitVectors(up,c.clone().normalize()); o.scale.set(.017,c.length()*g,.017);
     });
-    rope.visible=now>.5; rope.geometry.userData.show(1.75,s+.1); cuts.forEach(m=>m.geometry.userData.show(s+.5,LONG));
+    rope.visible=now>.5; rope.geometry.userData.show(1.75,s-.1); cuts.forEach(m=>m.geometry.userData.show(s+.5,LONG));
     loose.visible=now<.5; tugs.mesh.visible=now>.5;
   }
   return {
