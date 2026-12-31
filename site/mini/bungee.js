@@ -10,7 +10,7 @@ import { mood } from './growth.js';
 import { Body, frame, noise } from './anatomy.js';
 import { person } from './tailor.js';
 
-const TOP=233, SAFE=199, LOW=2.6, BLOCK=46, BASE=[-21,-15];
+const TOP=233, LOW=2.6, BLOCK=46, BASE=[-21,-15];
 const POSE={
   P:frame([0,.975,-.02],[0,1,.1],[0,-.1,1]), T:frame([0,1.28,-.03],[0,1,-.14],[0,.14,1]), H:[0,1.665,.0], look:[0,1,.1], face:[0,-.1,1],
   legs:[{ knee:[.12,.53,.17],ankle:[.075,.13,.02],front:[.1,0,1],toes:[.12,-.5,1] },{ knee:[-.13,.55,.2],ankle:[-.075,.13,.05],front:[-.1,0,1],toes:[-.12,-.5,1] }],
@@ -100,7 +100,7 @@ export function bungee(root,kit) {
     rope.geometry.dispose(); rope.geometry=new THREE.TubeGeometry(line,90,.034,8);
   }
   let want=0, now=0, first=true, glow;
-  const height=n=>n<=SAFE?TOP-n:LOW+(TOP-SAFE-LOW)*Math.exp(-(n-SAFE)/70);
+  const height=n=>LOW+(TOP-LOW)*Math.exp(-n/260); // hoe groter de gok, hoe dichter bij het water, zonder knik onderweg
   return {
     height:4.0,width:3.55,dir:[.25,1.25,1],look:[-.1,-.02,-.05],halo:'#5f6cff',
     set(n) { want=n; },

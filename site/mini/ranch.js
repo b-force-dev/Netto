@@ -15,7 +15,7 @@ import { Body, noise } from './anatomy.js';
 const DIR=[.42,.27,1], DROPS=1500;
 const HOLES=[[1.9,5.6,3.7,1.75,.85],[-5.6,4.1,2.2,1.5,.62],[7.6,2.4,2.0,1.7,.6],[-9.6,-.6,2.4,2.2,.6],[11.5,-2.5,2.8,2,.6]];
 // Hoe hoog het water staat bij een aantal dagen.
-const LEVEL=[[1,-1],[25,-.8],[100,-.5],[331,-.24],[1000,.1],[3000,.5],[12000,1.15],[1e6,2.1],[1e9,2.6]];
+const LEVEL=[[1,-1],[25,-.8],[100,-.5],[300,-.26],[1000,.1],[3000,.5],[12000,1.15],[1e6,2.1],[1e9,2.6]];
 function level(n) { let i=1; while (i<LEVEL.length-1&&LEVEL[i][0]<n) i++; const [a,p]=LEVEL[i-1], [b,q]=LEVEL[i], t=Math.min(1,Math.max(0,Math.log(n/a)/Math.log(b/a))); return p+(q-p)*t; }
 
 const fold=x=>x*.62+.9*noise(x*.13,3,1)+.4, crease=x=>1-Math.abs(Math.sin(fold(x)));
