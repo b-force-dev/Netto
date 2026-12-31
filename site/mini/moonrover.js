@@ -13,7 +13,7 @@ import { mood } from './growth.js';
 import { Body, noise } from './anatomy.js';
 
 const DIR=[-.62,.3,1], LONG=48, AXLE=1.14, TRACK=.92, WHEEL=.41, IDLE=5, GRAVITY=1.9;
-const SPEED=[[1,.25],[6,1.2],[18,2.8],[60,5],[300,7.5],[1e4,9],[1e9,10]], HOP=[[5,.03],[18,.3],[60,1.05],[300,1.9],[1e4,2.7],[1e9,3.3]];
+const SPEED=[[1,.25],[6,1.2],[20,2.9],[60,5],[300,7.5],[1e4,9],[1e9,10]], HOP=[[5,.03],[20,.33],[60,1.05],[300,1.9],[1e4,2.7],[1e9,3.3]];
 function read(list,n) { let i=1; while (i<list.length-1&&list[i][0]<n) i++; const [a,p]=list[i-1],[b,q]=list[i], t=Math.min(1,Math.max(0,Math.log(n/a)/Math.log(b/a))); return p+(q-p)*t; }
 
 /* ---------- maangrond die elke LONG meter terugkomt ---------- */
@@ -132,7 +132,7 @@ export function moonRover(root,kit) {
       rover.position.set(0,low+up,0); rover.rotation.z=-(1-air)*Math.atan2(front-back,2*AXLE)-air*.16*Math.sqrt(hop)*(1-2*p); rover.rotation.x=(1-air)*Math.atan2(moon(at(0),-TRACK)-moon(at(0),TRACK),2*TRACK)*.6+air*.03*Math.sin(t*1.7);
       for (const w of wheels) { w.m.rotation.x=turn; w.m.position.y=WHEEL-.07*air+.012*Math.sin(turn*2+w.x+w.z*2)*(1-air); }
       pilot.position.y=.035*air*Math.min(1,hop*2); shade.position.set(.05+up*.25,low+.07,-up*.18); shade.scale.set(1.95-.12*up,1,1.35-.1*up); shade.material.opacity=.72/(1+.75*up);
-      spray.uniforms.clock.value=t; spray.uniforms.v.value=v; spray.uniforms.k.value=smooth(.15,1.6,v)*(1-.75*air); dust.position.y=low; track.value=1-smooth(.25,.9,hop);
+      spray.uniforms.clock.value=t; spray.uniforms.v.value=v; spray.uniforms.k.value=smooth(.15,1.6,v)*(1-.75*air); dust.position.y=low; track.value=1-smooth(.5,1.3,hop);
       if (now!==was) { was=now; const q=box([[-1.75-.05*v,1.75+.16*v,-.15,2.55+hop*.8,-1.1,1.1]]); fog.near=9.6+q*9; fog.far=9.6+q*75; }
       earth.rotation.y=-1.1+t*.01;
     },

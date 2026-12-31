@@ -13,7 +13,7 @@ import { mood } from './growth.js';
 import { noise } from './anatomy.js';
 
 // 1 eenheid is ongeveer 30 cm. HIP is de hoogte van de heupen als hij gewoon op zijn poten staat.
-const DIR=[.5,.2,1], LEG=1.62, LEAN=.86, HIP=LEG*Math.cos(LEAN), TOUCH=60000, IDLE=600;
+const DIR=[.5,.2,1], LEG=1.62, LEAN=.86, HIP=LEG*Math.cos(LEAN), TOUCH=60000, IDLE=250;
 const height=g=>3.05*(1-Math.log(1+g/12)/Math.log(1+TOUCH/12));
 
 const hull=()=>bake((g,{ box,ball,rod,disc,ring,curve,group })=>{
