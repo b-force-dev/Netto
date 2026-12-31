@@ -68,7 +68,7 @@ export function lawn(scene, hazy, shared) {
   const m = hazy(new THREE.MeshStandardMaterial({ roughness:1 })), base = m.onBeforeCompile;
   // Van heel ver glooit het land achter hem. Dichtbij is de tuin vlak.
   const hill = `uniform float hills; float hn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); vec4 k=fract(sin(vec4(dot(i,vec2(127.1,311.7)),dot(i+vec2(1,0),vec2(127.1,311.7)),dot(i+vec2(0,1),vec2(127.1,311.7)),dot(i+1.,vec2(127.1,311.7))))*43758.5453); return mix(mix(k.x,k.y,f.x),mix(k.z,k.w,f.x),f.y); }
-      float rise(vec2 p){ return hills*smoothstep(-5.5,-17.,p.y)*(hn(p*vec2(.13,.11)+4.)*2.6+hn(p*vec2(.31,.27))*.7-.55); }\n`;
+      float rise(vec2 p){ if (hills<=0.) return 0.; return hills*smoothstep(-5.5,-17.,p.y)*(hn(p*vec2(.13,.11)+4.)*2.6+hn(p*vec2(.31,.27))*.7-.55); }\n`;
   m.onBeforeCompile = (sh, r) => {
     base(sh, r);
     Object.assign(sh.uniforms, shared, { speckles:speckles('garden') });
@@ -78,7 +78,7 @@ export function lawn(scene, hazy, shared) {
     sh.fragmentShader = SPECK + `uniform vec3 spot; uniform vec4 lying;
       float gh(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.); }
       float oct(vec2 c,float size,float w){ return mix(.5,speck(c/size+size),clamp(1.6-w/size*1.6,0.,1.)); }
-      float bed(vec2 c,vec4 b){ vec2 q=max(b.xz-c,c-b.yw); return max(q.x,q.y); }\n` + sh.fragmentShader
+      float bed(vec2 c,vec4 b){ vec2 q=max(b.xz-c,c-b.yw); return max(q.x,q.y); }\n` + lean(sh.fragmentShader)
       .replace('#include <color_fragment>', `vec2 c=(vPlace.xz-spot.xy)/spot.z; float w=length(fwidth(c))*.8;
         float hairy=oct(c*vec2(1.,.22),.16,w), a=oct(c,1.1,w), b=oct(c,5.,w), d=oct(c,32.,w), e=oct(c,210.,w), g=oct(c,1500.,w), h=oct(c,9000.,w);
         vec3 grass=mix(${L('#1f4f25')},${L('#639a3c')},clamp(a*.3+b*.25+d*.35+e*.3-.16+(g-.5)*.4+(hairy-.5)*.55,0.,1.));

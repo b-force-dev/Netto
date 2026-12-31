@@ -100,26 +100,26 @@ function sculpt() {
 
 let made = 0;
 /* Vacht in lagen. Elk haar groeit schuin uit de huid en wordt naar de punt toe dunner. comb = de kant waar het haar heen ligt.
-   where: glsl, 0 = kaal. De buitenste laag komt eerst en de huid (laag 0) het laatst: wat bedekt is, hoeft niet getekend te worden. */
+   where: glsl, 0 = kaal. De buitenste laag komt eerst en de onderste laag, tegelijk de huid, het laatst: wat bedekt is, hoeft niet getekend te worden. */
 function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers = 14, ear = false }) {
   const m = hazy(matte({ roughness:.95, alphaToCoverage:true, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.ZeroFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor }), true), base = m.onBeforeCompile, key = 'reus' + made++, v = l => `vec3(${l.map(x => x.toFixed(3)).join()})`;
   m.onBeforeCompile = sh => {
     base(sh);
     Object.assign(sh.uniforms, light, { speckles3:speckles3() });
-    sh.vertexShader = `varying vec3 vFur; varying float vLayer, vFull; uniform float fluff, twitch; ${ear ? 'attribute float inner; varying float vInner;' : ''}\n` + sh.vertexShader
+    sh.vertexShader = `varying vec3 vFur; varying float vLayer, vFull, patchy; uniform float fluff, twitch; ${SPECK3} ${ear ? 'attribute float inner; varying float vInner;' : ''}\n` + sh.vertexShader
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vLayer=1.-float(gl_InstanceID)/${layers.toFixed(1)};
-        vFur=position; vFull=clamp(${where},0.,1.); ${ear ? 'vInner=inner; vFull*=1.-inner;' : ''}
+        vFur=position; patchy=speck3(position*7.+5.); vFull=clamp(${where},0.,1.); ${ear ? 'vInner=inner; vFull*=1.-inner;' : ''}
         vec3 lie=${v(comb)}; lie-=objectNormal*dot(lie,objectNormal);
         transformed+=(objectNormal*(.62-.12*vLayer)+lie*vLayer)*vLayer*${length.toFixed(3)}*fluff*vFull;
         ${warp}`);
-    sh.fragmentShader = `varying vec3 vFur; varying float vLayer, vFull; uniform float coarse; uniform vec3 behind; ${ear ? 'varying float vInner;' : ''}\n` + SPECK3 + lean(sh.fragmentShader, true)
+    sh.fragmentShader = `varying vec3 vFur; varying float vLayer, vFull, patchy; uniform float coarse; uniform vec3 behind; ${ear ? 'varying float vInner;' : ''}\n` + SPECK3 + lean(sh.fragmentShader, true)
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 q=vFur*${v(fine)}*coarse;
-        float strand=speck3(q+200.), thin=speck3(q*2.3+40.), lock=speck3(q*.17+90.), patchy=speck3(vFur*7.+5.);
+        float strand=speck3(q+200.), thin=speck3(q*2.3+40.), lock=speck3(q*.17+90.);
         float hair=strand*.6+thin*.4, tall=.72+.3*lock;
         float cut=vLayer/tall*.62+.12, soft=max(fwidth(hair),.02);
-        if (vLayer>.01) { diffuseColor.a=smoothstep(cut-soft,cut+soft,hair)*step(.02,vFull); if (diffuseColor.a<.04) discard; }
+        if (vLayer>${(1.5 / layers).toFixed(3)}) { diffuseColor.a=smoothstep(cut-soft,cut+soft,hair)*step(.02,vFull); if (diffuseColor.a<.04) discard; }
         // Onderhaar is donker en warm, daarboven een lichte band, en de punten zijn weer donkerder: zo ziet wildkleur eruit.
         float ring=smoothstep(.1,.62,vLayer)-.55*smoothstep(.68,1.,vLayer)*smoothstep(.42,.6,patchy+.25*thin);
         diffuseColor.rgb*=mix(1.,mix(.58,1.24,ring)*(.8+.4*strand),${ear ? '(1.-vInner)*.75' : 'max(vFull,.0)'});
@@ -135,7 +135,7 @@ function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers 
 // De schaduw komt van een onzichtbare kopie zonder haren.
 const ghost = new THREE.MeshBasicMaterial({ colorWrite:false, depthWrite:false });
 function dress(parent, geo, material) {
-  const n = material.userData.layers + 1, hair = new THREE.InstancedMesh(geo, material, n), shade = new THREE.Mesh(geo, ghost), one = new THREE.Matrix4();
+  const n = material.userData.layers, hair = new THREE.InstancedMesh(geo, material, n), shade = new THREE.Mesh(geo, ghost), one = new THREE.Matrix4();
   for (let i = 0; i < n; i++) hair.setMatrixAt(i, one);
   hair.frustumCulled = false;
   shade.castShadow = hair.receiveShadow = true;
