@@ -81,11 +81,11 @@ export function whaleHeart(root,kit) {
     float low=1.-smoothstep(-.1,.75,position.y); transformed.xz*=1.-.075*beat*low; transformed.y+=.07*beat*low*smoothstep(-1.7,.2,position.y)*-1.+.09*beat*low;
     transformed+=normal*.035*flow*smoothstep(.5,1.1,position.y);` });
   const pump=group(cradle), heart=mesh(pump,shapes.heart,flesh); heart.rotation.set(-.1,-.28,.16);
-  const up=new THREE.Vector3(0,1,0), d=new THREE.Vector3(); let want=0, size=.8, sag=0, goal=.8, first=true, wob=0, last=0;
+  const up=new THREE.Vector3(0,1,0), d=new THREE.Vector3(); let want=0, size=.42, sag=0, goal=.42, first=true, wob=0, last=0;
   return {
     height:8.1,width:6.7,dir:[1.5,1.0,10],look:[0,-.02,0],halo:'#ff9ac2',
-    // Zolang het in de takel past, klopt de grootte met het gewicht: acht keer zo zwaar is twee keer zo groot.
-    set(n) { want=n?1.72*n/(n+520):0; const s=Math.cbrt(n/180); goal=n?Math.max(.17,s<1?s:1+.1*(s-1)/(s-1+.7)):.76; },
+    // Eén vloeiende lijn van een muizenhart tot een hart dat de hele takel vult, zonder knik onderweg.
+    set(n) { want=n?1.72*n/(n+700):0; goal=n?.05+1.1/(1+(250/n)**.5):.42; },
     update(t,dt) {
       glow(); const k=first?1:glide(dt,5); first=false; size+=(goal-size)*k; const v=(want-sag)*k; sag+=v; wob+=Math.abs(v)*1.5; wob*=1-.2*k; last=sag+.05*wob*Math.sin(t*17);
       const p=wood.attributes.position; for (let i=0; i<p.count; i++) { const u=rest.getX(i)/HALF, bend=last*(Math.abs(u)<1?1-u*u:1.1-1.1*Math.abs(u)); const tilt=Math.atan((Math.abs(u)<1?2*u:1.1*Math.sign(u))*last/HALF); p.setXY(i,rest.getX(i)-rest.getY(i)*Math.sin(tilt),rest.getY(i)*Math.cos(tilt)-bend); } p.needsUpdate=true; wood.computeVertexNormals();

@@ -126,11 +126,11 @@ export function waterLily(root,kit) {
   // Een paar kleinere bladeren en een bloem horen bij dezelfde plant en groeien dus mee.
   const kin=[[-1.55,-1.05,.5,.6],[1.62,-.95,.62,2.1],[1.28,1.2,.3,4]].map(([x,z,s,a])=>{ const m=mesh(leaf,shapes.pad,pad.material,x,.006,z); m.scale.setScalar(s); m.rotation.y=a; return m; }), flower=mesh(leaf,shapes.flower,paint,-1.12,.02,.72); flower.scale.setScalar(.3);
   // [vorm, lengte in cm, vanaf welke breedte, plek (in delen van de straal), draai]
-  const cast=[[shapes.frog,9,0,.12,.3,.5],[shapes.heron,95,72,-.36,-.3,-.25],[shapes.boat,380,430,.14,.34,.42],[shapes.cabin,520,1150,-.3,-.42,-.32]].map(([geo,cm,from,x,z,turn])=>{ const m=mesh(all,geo,paint); m.rotation.y=turn; return { m,cm,from,x,z,k:0 }; });
+  const cast=[[shapes.frog,9,0,.12,.3,.5],[shapes.heron,95,72,-.36,-.3,-.25],[shapes.boat,380,680,.14,.34,.42],[shapes.cabin,520,1700,-.3,-.42,-.32]].map(([geo,cm,from,x,z,turn])=>{ const m=mesh(all,geo,paint); m.rotation.y=turn; return { m,cm,from,x,z,k:0 }; });
   let n=0, first=true, last=0, ring=9;
   return {
     height:6.9,width:7.8,dir,look:[0,-.1,0],halo:'#3fd0b0',
-    set(v) { if (v&&v!==n) ring=0; n=v; walk.set(Math.max(4,v>1600?1600+1900*(v-1600)/(v-1600+9000):v)); if (!v) walk.set(120); },
+    set(v) { if (v&&v!==n) ring=0; n=v; walk.set(Math.max(4,v>2600?2600+1900*(v-2600)/(v-2600+9000):v)); if (!v) walk.set(120); },
     update(t,dt) {
       glow(); const k=first?1:glide(dt,6), wide=walk.step(dt), r=wide/2; ring=Math.min(9,ring+dt*1.6);
       leaf.scale.set(r,r*Math.min(1,.55+r/220),r); leaf.position.y=0;

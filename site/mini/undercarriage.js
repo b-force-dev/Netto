@@ -27,7 +27,7 @@ function layout(n) {
   // Vakken in volgorde van gebruik: [x, z, bovenkant van de poot].
   const bays=[[36.8,-2.5,-4.3],[36.8,2.5,-4.3],[32.9,-6.3,-2.7],[32.9,6.3,-2.7]], more=[]; for (const x of [28,43.6,20.5,13.5]) for (const z of [-1.9,1.9]) more.push([x,z,-4.1]);
   for (const z of [10.6,14.9,19.3,23.6,28,32.4]) for (const s of [-1,1]) more.push([30.6+z*.5,s*z,-2.2+z*.075]);
-  const most=6, count=left<=24?4:Math.min(bays.length+more.length,Math.ceil(left/most)), use=[...bays,...more].slice(0,Math.ceil(count/2)*2), share=use.map(()=>0);
+  const count=left<=56?4:Math.min(bays.length+more.length,Math.ceil(left/12)), use=[...bays,...more].slice(0,Math.ceil(count/2)*2), share=use.map(()=>0);
   if (count===4) { let q=0; while (left>0) { const i=[0,1,2,3,0,1,2,3,0,1,2,3][q++%12], take=Math.min(2,left); share[i]+=take; left-=take; } }
   else { let q=0; while (left>0) { const take=Math.min(2,left); share[q++%use.length]+=take; left-=take; } }
   use.forEach(([x,z,top],i)=>put(x,z,share[i],top));
@@ -36,14 +36,28 @@ function layout(n) {
 const count=n=>n<=140?n:140+Math.round((MOST-140)*(n-140)/(n-140+900));
 
 
+/* Kleurstelling: roomwit van voren, een koraalrode zwaai die naar de staart toe alles bedekt, met een gele bies. */
+function livery() {
+  const m=matte({ roughness:.6 }), base=m.onBeforeCompile;
+  m.onBeforeCompile=sh=>{ base(sh); sh.vertexShader='varying vec3 vAt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;');
+    sh.fragmentShader='varying vec3 vAt;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      { vec3 coral=vec3(.86,.13,.075), sun=vec3(1.,.55,.08), cream=vec3(.97,.93,.84), c=diffuseColor.rgb; float side=abs(vAt.z), light=step(.3,min(c.r,min(c.g,c.b)));
+        float line=vAt.y-(-5.6+11.*smoothstep(6.,60.,vAt.x)), e=max(fwidth(line),.02), tip=side-33.5-.35*(vAt.x-50.), ew=max(fwidth(tip),.02);
+        vec3 body=mix(coral,mix(sun,cream,smoothstep(.62-e,.62+e,line)),smoothstep(-e,e,line)), wing=mix(cream*.93,mix(sun,coral,smoothstep(.9-ew,.9+ew,tip)),smoothstep(-ew,ew,tip));
+        bool pod=(length(vec2(side-14.9,vAt.y+3.55))<2.06&&vAt.x<31.7)||(length(vec2(side-25.7,vAt.y+2.05))<2.06&&vAt.x<40.); 
+        vec3 paint=side<3.95?body:pod?mix(coral,cream,smoothstep(30.2,30.3,side>20.?vAt.x-8.3:vAt.x)):wing;
+        if (c.b>c.r*1.8&&vAt.x>45.) { light=1.; paint=side>38.8?coral:mix(coral,sun,smoothstep(.0,.1,.5-abs(vAt.y-1.2*(vAt.x-60.)-2.))); }
+        diffuseColor.rgb=mix(c,paint,light); }`); };
+  m.customProgramCacheKey=()=>'koraalvliegtuig'; return m;
+}
 let shapes;
 export function overhead(root,kit) {
   shapes??={ wheel:wheel(),strut:strut() };
   const { group,mesh,batch,clouds }=kit, plane=jumbo(), paint=matte(), tall=innerWidth<860;
   // Je staat eronder: het licht komt van opzij en kaatst terug van de grond.
-  mood(root,{ sky:1.25,key:3.0,rim:2.2,skyColor:'#dcebff',groundColor:'#9fbbe6',keyColor:'#fff1d8',rimColor:'#cfe6ff',from:[-9,1.5,6] });
+  mood(root,{ sky:2.0,key:2.7,rim:2.2,skyColor:'#e9f2ff',groundColor:'#e6e4ea',keyColor:'#fff1d8',rimColor:'#cfe6ff',from:[-9,1.5,6] });
   const drift=clouds(root,'#dfeeff',[[4.6,5.6,-8,1.5],[-4.8,1.0,-9,1.7]]);
-  const craft=group(group(root),0,0,0), body=group(craft,-25*M,0,0); body.scale.setScalar(M); craft.rotation.y=.86; for (const g of [plane.shell,plane.lid]) mesh(body,g,paint);
+  const craft=group(group(root),0,0,0), body=group(craft,-25*M,0,0); body.scale.setScalar(M); craft.rotation.y=.86; for (const g of [plane.shell,plane.lid]) mesh(body,g,livery());
   const wheels=batch(body,shapes.wheel,paint,MOST), poles=batch(body,shapes.strut,paint,80), beams=batch(body,new THREE.BoxGeometry(1,.2,.22),'#aab3c2',80), doors=batch(body,new THREE.BoxGeometry(1,1,.07),'#8fa0bb',160);
   let plan=layout(0), n=0, out=0, spin=0;
   function lay() {

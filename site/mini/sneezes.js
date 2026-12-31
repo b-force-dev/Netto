@@ -11,7 +11,7 @@ import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { Body, frame, arm, hand } from './anatomy.js';
 
-const EXACT=1500, COVER='#d9a441', LINE='#f3e2bd';
+const EXACT=2400, COVER='#d9a441', LINE='#f3e2bd';
 /* Het bed: hoofd bij -x, voeten bij +x. Eén meter is hier twee eenheden. */
 const quilt=()=>{
   const c=new Clay(COVER,.12);
@@ -56,10 +56,10 @@ function wad(seed) {
 /* Waar elke zakdoek belandt, één keer uitgerekend: steeds op de laagste plek in de buurt, zodat er vanzelf een hoop groeit. */
 const SIZE=.125, BX=2.42, BZ=1.3;
 function scatter() {
-  const N=.1, W=96, D=76, h=new Float32Array(W*D), at=(x,z)=>[Math.round(x/N)+W/2,Math.round(z/N)+D/2], out=[];
+  const N=.1, W=116, D=94, h=new Float32Array(W*D), at=(x,z)=>[Math.round(x/N)+W/2,Math.round(z/N)+D/2], out=[];
   const top=(x,z)=>{ const [a,b]=at(x,z); let m=0; for (let i=-1; i<=1; i++) for (let j=-1; j<=1; j++) m+=h[(b+j)*W+a+i]; return m/9; };
   for (let i=0; i<EXACT; i++) {
-    let best; for (let q=0; q<16; q++) { const u=rnd(i*37+q*5+1), v=rnd(i*53+q*11+2), reach=.35+1.75*Math.sqrt(i/EXACT), side=rnd(i*3+q*7), front=side<.62, x=front?(u-.5)*2*(BX+reach*.5):side<.82?BX+.1+u*reach:-BX-.1-u*reach*.8, z=front?BZ+.1+v*reach:(v-.42)*2*(BZ+reach*.8); if (Math.abs(x)>4.5||Math.abs(z)>3.5) continue; const y=top(x,z), cost=y+.24*Math.hypot(Math.max(0,Math.abs(x)-1.6),Math.max(0,z-BZ))+.1*rnd(q+i*9); if (!best||cost<best[0]) best=[cost,x,z,y]; }
+    let best; for (let q=0; q<16; q++) { const u=rnd(i*37+q*5+1), v=rnd(i*53+q*11+2), reach=.35+1.75*Math.sqrt(i/1500), side=rnd(i*3+q*7), front=side<.62, x=front?(u-.5)*2*(BX+reach*.5):side<.82?BX+.1+u*reach:-BX-.1-u*reach*.8, z=front?BZ+.1+v*reach:(v-.42)*2*(BZ+reach*.8); if (Math.abs(x)>5.4||Math.abs(z)>4.3) continue; const y=top(x,z), cost=y+.24*Math.hypot(Math.max(0,Math.abs(x)-1.6),Math.max(0,z-BZ))+.1*rnd(q+i*9); if (!best||cost<best[0]) best=[cost,x,z,y]; }
     let [,x,z,y]=best; if (i%19===7) { x=-.2+rnd(i)*1.9; z=(rnd(i*7)-.2)*1.3; y=-1; }
     out.push([x,y,z,SIZE*(.85+.35*rnd(i*13))]); if (y<0) continue;
     const [a,b]=at(x,z); for (let p=-2; p<=2; p++) for (let q=-2; q<=2; q++) { const d=Math.hypot(p,q)*N/SIZE; if (d<1.5) h[(b+q)*W+a+p]=Math.max(h[(b+q)*W+a+p],y+SIZE*1.15*Math.sqrt(Math.max(0,1-(d/1.6)**2))); }
