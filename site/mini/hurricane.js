@@ -11,6 +11,7 @@ import { noise } from './anatomy.js';
 import { leaves } from './hawaii.js';
 import { HEX, dome, grit, lens, ripples } from './optics.js';
 import * as coast from './seaside.js';
+import { portions } from './portions.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, SIZE=8, { TALL }=coast, frac=x=>x-Math.floor(x);
 // Strand en zeebodem: d is hoe ver je het land op bent.
@@ -53,9 +54,10 @@ function airy(m,u,key,{ vert='', head='', move='', color='', normal='', out='' }
 }
 
 /* ---------- zand en rots ---------- */
-const spread=(n,a,b,p)=>Array.from({ length:n+1 },(_,i)=>{ const q=i/n*2-1; return (q<0?a:b)*Math.sign(q)*Math.sign(q)*Math.abs(q)**p; });
-function grid(xs,zs,height) { const pos=[], idx=[], w=xs.length; for (const z of zs) for (const x of xs) pos.push(x,height?height(x,z):0,z); for (let j=0; j<zs.length-1; j++) for (let i=0; i<w-1; i++) { const p=j*w+i; idx.push(p,p+1,p+w,p+1,p+w+1,p+w); } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g; }
-const crag=(x,z)=>{ const a=Math.abs(noise(x*.13+3,1,z*.13)*2-1), b=Math.abs(noise(x*.42+7,2,z*.42)*2-1), step=noise(x*.06,7,z*.06)*7; return -3.0+1.1*(Math.floor(step)+smooth(.72,1,step%1))*.55-1.5*Math.exp(-a*9)-.55*Math.exp(-b*8)+.35*noise(x*.9,3,z*.9)-.9*Math.exp(-(x*x+z*z)*.02)*0; };
+// Een net als een waaier voor de kijker: dichtbij smal en fijn, in de verte breed.
+const rows=(n,from,far,p)=>Array.from({ length:n+1 },(_,i)=>from-far*(i/n)**p);
+function* grid(n,zs,height) { const pos=[], idx=[], w=n+1; for (let j=0; j<zs.length; j++) { const z=zs[j], half=16+.95*Math.max(0,40-z); if (j%12===11) yield; for (let i=0; i<w; i++) { const q=i/n*2-1, x=half*Math.sign(q)*Math.abs(q)**1.5; pos.push(x,height?height(x,z):0,z); } } for (let j=0; j<zs.length-1; j++) for (let i=0; i<w-1; i++) { const p=j*w+i; idx.push(p,p+1,p+w,p+1,p+w+1,p+w); } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g; }
+const crag=(x,z)=>{ const a=Math.abs(noise(x*.13+3,1,z*.13)*2-1), b=Math.abs(noise(x*.42+7,2,z*.42)*2-1), step=noise(x*.06,7,z*.06)*7; return -3.0+1.1*(Math.floor(step)+smooth(.72,1,step%1))*.55-1.5*Math.exp(-a*9)-.55*Math.exp(-b*8)+.35*noise(x*.9,3,z*.9); };
 
 /* ---------- zee ---------- : golven die van links aanrollen, met schuim langs de kruinen; de wind schuift het water weg vanaf uEdge */
 const WAVES=`uniform float uSwell, uRoll, uEdge, uLevel; ${BED}
@@ -101,12 +103,11 @@ const LOOSE=[
   { name:'boat',home:[-2.35,.02,2.35],turn:[.10,.42,0],lane:[8.1,2.1],phase:.545,time:5.6,up:[2.12,2.42],off:[4.2,4.6],spin:[.35,.25,-.75],size:1.12 }];
 const PALMS=[[-5.6,-1.2,1.05],[-3.5,-2.6,.86],[1.9,-4.2,.98],[10.6,-5.2,1.12],[12.6,.2,.92],[-8.6,1.6,.95]];
 
-let shapes;
+const stock=portions({ grit,ripples,cloudlet:()=>puffy??=cloudlet(),sand:()=>grid(110,rows(104,30,205,1.5),bed),rock:()=>grid(124,rows(104,30,205,1.5),crag),sea:()=>grid(122,rows(128,9,1500,2.9)),stem:coast.stem,crown:coast.crown,house:coast.house,tile:coast.tile,tiles:coast.tiles,pier:coast.pier,plank:coast.plank,boat:coast.boat,chair:coast.chair,board:coast.board,ball:coast.ball,crab:coast.crab,fish:coast.fish,whale:coast.whale });
 export function hurricane(root,kit,item) {
   const { group,mesh }=kit, scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o);
   const tone=()=>({ value:new THREE.Color() }), val=v=>({ value:v }), u={ uEye:val(V()),uSun:val(V(-.74,.50,.45).normalize()),uLow:tone(),uGlow:tone(),uMid:tone(),uHigh:tone(),uDark:tone(),uLit:tone(),uTime:val(0),uSpin:val(0),uRun:val(0),uRoll:val(0),uFog:val(900),uCover:val(1),uForce:val(0),uWarp:val(0),uUnit:val(1),uSwell:val(.2),uEdge:val(-500),uLevel:val(0),uStrip:val(-500),uGrit:val(grit()),uRip:val(ripples()) };
-  if (!shapes) { const xs=spread(150,-150,150,2.1), zs=Array.from({ length:135 },(_,i)=>44-219*(i/134)**1.45); shapes={ sand:grid(xs,zs,bed),rock:grid(xs,zs,crag),sea:grid(spread(190,-900,900,2.6),Array.from({ length:151 },(_,i)=>9-1500*(i/150)**2.9)),stem:coast.stem(),crown:coast.crown(),house:coast.house(),tile:coast.tile(),tiles:coast.tiles(),pier:coast.pier(),plank:coast.plank(),boat:coast.boat(),chair:coast.chair(),board:coast.board(),ball:coast.ball(),crab:coast.crab(),fish:coast.fish(),whale:coast.whale() }; }
-  const S=shapes; dome(root,SKY,u); const land=group(root), O=new THREE.Object3D(), NONE=new THREE.Matrix4().makeScale(0,0,0);
+  const S=stock(); dome(root,SKY,u); const land=group(root), O=new THREE.Object3D(), NONE=new THREE.Matrix4().makeScale(0,0,0);
   const hemi=new THREE.HemisphereLight('#ffffff','#ffffff',1.4), sun=new THREE.DirectionalLight('#ffffff',4); scene.add(hemi,sun,sun.target); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0008; sun.shadow.normalBias=.04; sun.shadow.radius=3; sun.shadow.autoUpdate=false; Object.assign(sun.shadow.camera,{ left:-10,right:10,top:8,bottom:-7,near:1,far:60 });
 
   /* ---------- bodem ---------- */
@@ -179,3 +180,4 @@ export function hurricane(root,kit,item) {
       sun.position.copy(u.uSun.value).multiplyScalar(26); const key=[Math.round(unit*400),Math.round(x*200)].join(); if (key!==last||(dt&&++beat%2===0)) { last=key; sun.shadow.needsUpdate=true; }
     }};
 }
+hurricane.pieces=stock.pieces;
