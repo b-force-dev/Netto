@@ -85,6 +85,16 @@ test('De reeks hangt niet van de tijdzone af waarin je later kijkt', () => {
   assert.deepEqual(dailyDays(), [day(3)]);
 });
 
+test('Een kapotte uitslag telt als niet gespeeld en kan opnieuw', () => {
+  for (const raw of ['5', '[]', '"tekst"', '{"score":"x","when":1}', '{stuk']) {
+    kept.set('netto.site.1.result.daily.' + day(3), raw);
+    assert.equal(read('result.daily.' + day(3)), null);
+    assert.equal(results('daily').length, 0);
+    play(day(3), 91);
+    assert.equal(read('result.daily.' + day(3)).score, 91);
+  }
+});
+
 test('Uitloggen zonder verbinding laat alles staan', async () => {
   play(day(3));
   await session.login('Mila', 'lang genoeg');
