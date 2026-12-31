@@ -137,7 +137,7 @@ body:not([data-phase=play]) #calculator{display:none}
 @media (min-width:860px){
   .playing{--side:clamp(40px,max(5vw,(100vw - 1248px)/2),120px);--end:32px;--main:clamp(366px,31vw,450px);--panel:calc(var(--side) + var(--main) + var(--end))}
   #view{position:absolute;inset:0}
-  body.playing header{position:absolute;left:0;top:0;width:var(--panel);height:clamp(65px,10.5vh,98px);background:none}body.playing header::after{display:none}
+  body.playing header{position:absolute;left:0;top:0;width:var(--panel);padding-left:24px;height:clamp(65px,10.5vh,98px);background:none}body.playing header::after{display:none}
   .playing .nav-keys{margin-right:6px}.playing .nav-keys .nav-key{width:42px;height:42px;border-radius:12px}
   .playing #brand{font-size:32px}#round-link{font-size:16px}
   #board{position:absolute;left:0;top:0;bottom:0;width:var(--panel);padding-block:clamp(65px,10.5vh,98px) clamp(24px,9.5vh - 26px,84px);gap:12px;grid-template-rows:1fr auto auto auto auto auto}

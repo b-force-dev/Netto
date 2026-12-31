@@ -32,7 +32,7 @@ export function home() {
       <p>${friend && result ? t(`Je vriend haalde ${friend.score}, jij ${result.score}.`, `Your friend scored ${friend.score}. You scored ${result.score}.`)
         : friend ? t(`Je vriend haalde ${friend.score} van de 100. Kun jij dat ${friend.score < 100 ? 'beter' : 'ook'}?`,
         `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
-        : t('Drie vragen. Jouw antwoorden moeten samen één som vormen.', 'Three questions. Your answers must make one sum.')}</p>
+        : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must make one sum.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
         ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
         <a class="how-link" href="${href('how', { vs:friend && params.get('vs') })}">${names.how}</a></div>
