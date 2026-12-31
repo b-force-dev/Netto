@@ -2,7 +2,7 @@
 // De eerste tekening en de 3D-wereld delen hun achtergrond.
 export const worldColours = {
   rate:'earth', litter:'pups', fleet:'jets', dogs:'dogs', flight:'flight', tower:'indigo',
-  'time-elephant':'zoo', 'time-flyer':'dune', 'time-paper':'sky',
+  'time-elephant':'zoo', 'time-flyer':'lagoon', 'time-paper':'sky',
 };
 
 // world = hoe je het getal ziet gebeuren
