@@ -150,7 +150,7 @@ export function descent(root,kit,item) {
     crop(shapes.tube,spots(12,66),.95,['#ffd23c','#b56af0','#ff7a4c','#ff9ac0']),
     crop(shapes.fan,spots(7,90,{ near:3 }),1.15,['#f0487a','#9a4af0','#ff9a3c']),
   ], stones=crop(shapes.rock,spots(24,120,{ near:3.0,far:20 }),.78,['#b8aa9a','#9c969a','#c8b69e'],{ roughness:.9 },{ cast:true }), vases=crop(shapes.glass,spots(12,160,{ near:2.9,far:11 }),1.0,['#eaf6ff','#ffe9cf','#d6f0ea'],{ roughness:.5 });
-  const walls=shapes.cliff.map((g,i)=>{ const m=mesh(bed,g,wet({ roughness:.9,emissive:'#0f2350',emissiveIntensity:1 },{ rim:1.6,ripple:0 })); m.scale.set(30,24,3.4); return m; });
+  const walls=shapes.cliff.map((g,i)=>{ const m=mesh(bed,g,wet({ roughness:.9,emissive:'#1d4585',emissiveIntensity:1.25 },{ rim:1.6,ripple:0 })); m.scale.set(30,24,3.4); return m; });
 
   /* ---------- dieren ---------- */
   const wag=(key,body)=>({ key,uniforms:{ clock:U.time },head:'uniform float clock;\n',body });
@@ -204,7 +204,7 @@ export function descent(root,kit,item) {
       tilt.rotation.set(.025*Math.sin(t*.63)*(1-lean)+lean*.13,YAW+.03*Math.sin(t*.31),.05*(1-lean)+.03*Math.sin(t*.7)*(1-lean)+clamp(speed,-1.5,1.5)*.16); prop.rotation.x=t*(3+7*clamp(Math.abs(speed)));
       bed.visible=arrive>.004&&space<1; bed.position.y=-11*(1-arrive)-space*9;
       flat=raw?mix(.10,1,smooth(3,14,n)):1; floor.scale.y=flat; const small=clamp(water/1.5,.25,1), g=(a,b,c,d)=>smooth(a,b,x)*(1-smooth(c,d,x)), corals=g(.28,.42,1.5,2.05); for (const f of reef) f(corals*small); stones(g(.6,1.1,4.4,4.9)*small); vases(g(2.0,2.8,4.3,4.6));
-      const shut=smooth(3.80,4.12,x); walls.forEach((m,i)=>{ const s=i?1:-1; m.visible=shut>.002; m.position.set(s*(mix(27,6.6,shut)),FLOOR+7.5,-8.5); m.rotation.y=-s*1.02; });
+      const shut=smooth(3.80,4.12,x); walls.forEach((m,i)=>{ const s=i?1:-1; m.visible=shut>.002; m.position.set(s*(mix(27,5.3,shut)),FLOOR+7.5,-8.5); m.rotation.y=-s*1.02; });
 
       // Leven.
       const tide=mix(U.ys.value,cam.y,lift), school=Math.max(lift*.55,g(.55,.8,1.75,2.25));
