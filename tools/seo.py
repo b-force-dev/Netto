@@ -137,6 +137,14 @@ PAGES: dict[str, dict] = {
 UTILITY_PAGES: dict[str, dict] = {
     "settings": {"title": ("Settings | Netto", "Instellingen | Netto"), "h1": "Settings"},
     "submit-question": {"title": ("Submit a question | Netto", "Stuur een vraag in | Netto"), "h1": "Submit a question"},
+    "practice": {
+        "title": ("Practice puzzle – learn to play Netto", "Oefenpuzzel – leer Netto spelen"),
+        "description": (
+            "Two questions you probably know, one you probably don't. Let the sum do the rest.",
+            "Twee vragen die je vast weet, en één die je vast niet weet. De som doet de rest.",
+        ),
+        "h1": "Practice puzzle",
+    },
     "stats": {"title": ("Statistics | Netto", "Statistieken | Netto"), "h1": "Statistics"},
     "admin": {"title": ("Admin | Netto", "Beheer | Netto"), "h1": "Admin"},
 }
