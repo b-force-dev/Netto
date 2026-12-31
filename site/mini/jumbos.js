@@ -15,10 +15,10 @@ import { DEEP, DOOR, HALF, TALL, dress, hall, skylight } from './hangar.js';
 const mix=(a,b,k)=>a+(b-a)*k, YAW=.60, DX=66, DZ=72, FRONT=292, ROLL=14*DZ, MOST=26000, NEAR=12, MID=64, R=6371000, SUN=V(-.62,.52,-.34).normalize(), LANES=16, RISE=[4.62,4.98], CLIMB=u=>(Math.exp(7.2*u)-1)/(Math.exp(7.2)-1);
 const AIR=air(SUN,{ low:[176,208,242],warm:[246,232,216],mid:[112,170,226],top:[40,96,178] });
 // Beton met voegen en gele lijnen, en daaromheen de vlakke woestijn.
-const SOIL=`vec3 soil(vec2 p,float px){ vec4 a=texture2D(grain,p/5200.), b=texture2D(grain,p/610.+.3), c=texture2D(grain,p/47.); vec3 sand=mix(hex(188.,166.,136.),hex(214.,196.,164.),a.r*.6+b.g*.4); sand=mix(sand,hex(158.,144.,116.),smoothstep(.52,.70,b.r)*.6); sand*=.93+.14*mix(.5,c.r,smoothstep(60.,6.,px));
+const SOIL=`uniform vec2 uPave; vec3 soil(vec2 p,float px){ vec4 a=texture2D(grain,p/5200.), b=texture2D(grain,p/610.+.3), c=texture2D(grain,p/47.); vec3 sand=mix(hex(188.,166.,136.),hex(214.,196.,164.),a.r*.6+b.g*.4); sand=mix(sand,hex(158.,144.,116.),smoothstep(.52,.70,b.r)*.6); sand*=.93+.14*mix(.5,c.r,smoothstep(60.,6.,px));
   vec3 slab=mix(hex(168.,178.,188.),hex(192.,198.,204.),b.r)*(.95+.10*mix(.5,c.g,smoothstep(30.,3.,px))); vec2 e=abs(fract(p/12.)-.5)*12.; slab*=1.-.20*smoothstep(.06+px,.02,min(6.-e.x,6.-e.y))*smoothstep(2.4,.2,px);
   vec2 g=vec2(abs(fract(p.x/${DX.toFixed(1)}+.5)-.5)*${DX.toFixed(1)},abs(fract((p.y-${(FRONT-DZ*4).toFixed(1)})/${DZ.toFixed(1)}+.5)-.5)*${DZ.toFixed(1)}); float line=max(smoothstep(.30+px,.18,g.x),smoothstep(.30+px,.18,abs(g.y-36.))*.8); slab=mix(slab,hex(232.,178.,66.),line*.8*min(1.,.5/max(px,.1)));
-  float edge=max(abs(p.x)-760.,max(-p.y-3300.,p.y-1200.))+(b.g-.5)*420.+(a.g-.5)*700.; return mix(slab,sand,smoothstep(-160.,160.,edge+(c.r-.5)*90.)); }`;
+  float edge=max(abs(p.x)-uPave.x,max(-p.y-uPave.y,p.y-1200.))+(b.g-.5)*420.+(a.g-.5)*700.; return mix(slab,sand,smoothstep(-160.,160.,edge+(c.r-.5)*90.)); }`;
 
 // Plekken op volgorde: eerst drie rijen door de hal naar buiten, daarna groeit het veld naar achteren en opzij tegelijk. Zo is het bij elk getal een net vlak.
 const HOLD=20, WIDE=k=>k<HOLD?1:Math.min(1+(k-HOLD)*1.5,Math.max(1,.65*k)), WHEN=c=>{ c=Math.abs(c); return c<2?0:Math.max(HOLD+(c-1)/1.5,c/.65); };
@@ -31,7 +31,7 @@ const ROWS=[25,25,15,10,8,6,5,5];
 let shapes;
 export function jumbos(root,kit,item) {
   const { group,mesh,sign }=kit, scene=root.parent; shapes??={ near:jumbo(true),mid:jumbo(false),hall:hall(),sky:skylight(),ribbon:ribbon() }; const P=plan();
-  const u=shared(); planet(root,u,{ glsl:AIR,soil:SOIL,at:[34,-112] }); mood(root,{ skyColor:'#c9dff8',groundColor:'#8f97a2',keyColor:'#ffe6c2',rimColor:'#bfd8ff',rim:1.0 });
+  const u={ ...shared(),uPave:{ value:new THREE.Vector2(1400,3300) } }; planet(root,u,{ glsl:AIR,soil:SOIL,at:[34,-112] }); mood(root,{ skyColor:'#c9dff8',groundColor:'#8f97a2',keyColor:'#ffe6c2',rimColor:'#bfd8ff',rim:1.0 });
   const [hemi,sun,back]=scene.children.filter(o=>o.isLight); sun.position.copy(SUN); back.position.set(5,3,6); scene.fog=new THREE.FogExp2('#b3cdea',.0005);
   const own={ ...u,uDoor:{ value:0 } }, paints=dress(own,AIR), plant=group(root); mesh(plant,shapes.hall,paints.steel); mesh(plant,shapes.sky,paints.glass); const floor=mesh(plant,new THREE.PlaneGeometry(HALF*2,DEEP).rotateX(-Math.PI/2).translate(0,0,DEEP/2),paints.floor); floor.renderOrder=-1; for (const m of plant.children) m.frustumCulled=false;
 
@@ -75,7 +75,7 @@ export function jumbos(root,kit,item) {
       if (first) { const glow=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; }
       u.time.value=t; const L=Math.log10(Math.max(1,n)), tall=smooth(1.05,.62,view.wide||1), k=first?1:glide(dt,3.6); s.l+=(L-s.l)*(first?1:glide(dt,3.4)); if (Math.abs(L-s.l)<.0008) s.l=L; s.on+=((n?1:0)-s.on)*k; if (Math.abs((n?1:0)-s.on)<.001) s.on=n?1:0;
       const real=n?s.l===L?n:10**s.l:0, still=s.l===L, out=flyOut(s.l), off=ROLL*out, soft=still?.001:Math.max(1,real*.10), up=smooth(RISE[0],RISE[1],s.l), space=smooth(.86,.98,up);
-      roll.value=off; own.uDoor.value=0; plant.visible=out<.97; hemi.intensity=mix(2.15,1.6,out); sun.intensity=mix(1.5,3.6,out); back.intensity=mix(.7,.4,out);
+      u.uPave.value.set(1100+WIDE(depth(Math.min(real,MOST)))*DX,2300+depth(Math.min(real,MOST))*DZ); roll.value=off; own.uDoor.value=0; plant.visible=out<.97; hemi.intensity=mix(2.15,1.6,out); sun.intensity=mix(1.5,3.6,out); back.intensity=mix(.7,.4,out);
       const close=real<=NEAR?NEAR:Math.max(4,Math.round(mix(NEAR,4,smooth(1.5,2.6,s.l)))), here=space<1&&real>0, D=depth(real); let a=0, b=0, C=1; while (C<7&&WHEN(C+1)<=D) C++; const rows=Math.min(ROWS[C],real>6000?2:99); box.value.set(big.value>1?-1:(C+.5)*DX,FRONT-(rows-.5)*DZ);
       if (here&&big.value<=1) for (const q of P.near) { if (q.c>C||q.r>=rows||q.i>=real-1e-6||a+b>=NEAR+MID) continue; const g=clamp((real-q.i)/soft); o.position.set(q.x,0,q.z-off); o.rotation.set(0,YAW,0); o.scale.setScalar(Math.max(.001,g*(2-g))); o.updateMatrix(); if (a<close) fleet[0].setMatrixAt(a++,o.matrix); else fleet[1].setMatrixAt(b++,o.matrix); }
       fleet[0].count=a; fleet[1].count=b; fleet.forEach(m=>{ m.instanceMatrix.needsUpdate=true; m.visible=m.count>0; });
