@@ -4,6 +4,7 @@ import { TowerWorld, StackFinale } from './lengths.js';
 import { FlightWorld } from './firstflight.js';
 import { FetchFinale } from './sums.js';
 import { DialWorld, RelayFinale } from './time.js';
+import { ZooWorld, face, board } from './zoo.js';
 import { fmt } from './taal.js';
 import { worldColours } from './puzzles.js';
 import { tools } from './mini/kit.js';
@@ -24,11 +25,10 @@ const signs = {
       jet.matrixWorldNeedsUpdate = true;
     };
   },
-  // Stopwatch: een rode plus op de plek van een stip, en twee tekens in de wijzerplaat naast de 60.
+  // Dierentuin: in de palen en planken van het hek gebrand.
   'time-elephant'(world, { sign }) {
-    for (const [minute, mark, r, color] of [[50, '+', 3.71, '#d9503f'], [54.6, '×', 1.95, '#c9a765'], [5.4, '÷', 1.95, '#c9a765']]) {
-      const a = minute / 60 * Math.PI * 2;
-      sign(world.scene, color, mark, Math.sin(a) * r, .012, -Math.cos(a) * r, .28, .03).rotation.x = -Math.PI / 2;
+    for (const [mark, { x, y, z, a }, size] of [['+', face(2), .19], ['÷', board(2), .15], ['×', board(5), .15], ['−', face(6), .19]]) {
+      sign(world.fence, '#5b3420', mark, x, y, z, size, .012).rotation.y = a;
     }
   },
   // Maanraket: rode tekens rond de tweede trap, geschilderd zoals de letters eronder. Maten in meters.
@@ -52,7 +52,7 @@ export function scenes(puzzle, canvas, setColour) {
     dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
     flight: () => new FlightWorld(stage),
     tower: () => new TowerWorld(stage),
-    'time-elephant': dial('elephant', '#5b35c8'),
+    'time-elephant': () => new ZooWorld(stage),
     'time-flyer': dial('flyer', '#b4472a'),
     'time-paper': dial('paper', '#1763c7'),
     relay: () => new RelayFinale(stage, puzzle),
@@ -102,8 +102,15 @@ export function scenes(puzzle, canvas, setColour) {
     await stage.wait(.6);
     const step = Math.max(1, Math.round(n1 / 60));
     const beat = it.speed ? step / it.speed : Math.min(.45, 2.6 / (n1 / step));
-    for (let n = 0; n < n1;) {
-      n = Math.min(n1, n + step);
+    // De slurf loopt van de gok naar het antwoord, seconde voor seconde. Een wilde gok begint een minuut ervandaan.
+    const from = world.walks ? guesses[0] : 0, near = Math.max(n1 - 60, Math.min(n1 + 60, from));
+    if (near !== from) {
+      world.add(near - 1);
+      set(0, near);
+      await stage.wait(.7);
+    }
+    for (let n = near; n !== n1;) {
+      n = n < n1 ? Math.min(n1, n + step) : Math.max(n1, n - step);
       world.add(n - 1);
       set(0, n);
       await stage.wait(beat);
