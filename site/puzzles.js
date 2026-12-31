@@ -2,7 +2,7 @@
 // De eerste tekening en de 3D-wereld delen hun achtergrond.
 export const worldColours = {
   rate:'earth', litter:'pups', fleet:'jets', dogs:'dogs', flight:'flight', tower:'indigo',
-  'time-elephant':'zoo', 'time-flyer':'dune', 'time-paper':'sky',
+  'time-elephant':'zoo', 'time-flyer':'lagoon', 'time-paper':'sky',
   relay:'relay', fetch:'earth', stack:'stack',
 };
 
