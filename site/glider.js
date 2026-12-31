@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { makePaper, makeTrail } from './paperplane.js';
 import { Hall, SUN, sunAt } from './paperhall.js';
-import { Aloft, WINDOW } from './paperaloft.js';
+import { Aloft, WINDOW, aloftPieces } from './paperaloft.js';
 import { V, clamp, calm } from './worlds.js';
+import { gently } from './slow.js';
 
 const mix = (a, b, k) => a + (b - a) * k, smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const TAU = Math.PI * 2, OUT = Math.log(300); // daarna is het door een raam naar buiten
@@ -17,6 +18,7 @@ export class PaperWorld {
     const s = this.scene = this.inside = new THREE.Scene(); s.background = new THREE.Color('#2b4a78');
     this.hall = new Hall(s);
     this.plane = makePaper(); s.add(this.plane.mesh); this.plane.mesh.scale.setScalar(1.3); this.hall.under.size.value = 1.3; this.plane.uniforms.sun.value.copy(SUN);
+    this.hall.dip(this.plane.mesh);
     this.trail = makeTrail(s);
     // Een zachte flits van zonlicht op het moment dat het door het raam gaat.
     this.flash = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent:true, depthTest:false, depthWrite:false, uniforms:{ a:{ value:0 } }, vertexShader:'void main(){ gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader:'uniform float a; void main(){ gl_FragColor = vec4(1., .87, .68, a); }' }));
@@ -26,10 +28,19 @@ export class PaperWorld {
   }
   reset() { this.n = 0; this.h = 0; this.life = 0; }
   set(n) { this.n = n; }
-  warm(r, cam) { return this.hall.water.warm(r, cam); }
-  // Binnen en buiten zijn twee beelden. Buiten wordt pas gebouwd als iemand zo hoog gokt.
+  warm(r, cam) { return this.hall.warm(r, cam); }
+  // Binnen en buiten zijn twee beelden. Buiten wordt in stilte klaargezet zodra de zaal er staat.
+  async later(stage) {
+    if (this.asked) return;
+    this.asked = true;
+    await gently(aloftPieces);
+    const aloft = this.aloft = new Aloft();
+    this.outside = { scene:aloft.scene, update:t => aloft.update(3, t) };
+    stage.rehearse(this.outside);
+  }
   swap(out) {
-    if (out) this.aloft ??= new Aloft();
+    if (out) this.later(this.stage);
+    out &&= !!this.outside?.compiled; // nog niet klaar: dan wacht het vliegtuigje even onder de kap
     const to = out ? this.aloft.scene : this.inside; if (to === this.scene) return;
     this.scene = to; to.add(this.plane.mesh, this.trail.mesh, this.flash); this.jump = true; this.flash.material.uniforms.a.value = calm() ? 0 : .7;
   }
