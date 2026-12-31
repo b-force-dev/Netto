@@ -10,7 +10,7 @@ export function scenes(puzzle, canvas, setColour, subjects) {
 
   function create(item) {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(getComputedStyle(document.body).getPropertyValue('--bg').trim());
+    scene.background = new THREE.Color(getComputedStyle(canvas.closest('#tomorrow') || document.body).getPropertyValue('--bg').trim());
     lights(scene, '#f4f9ff', '#7b8dbc', 2.85);
     const rim = new THREE.DirectionalLight('#a1dcff', 2.35);
     rim.position.set(6,4,-6);

@@ -44,7 +44,7 @@ export function shiftDay(key, n) {
 
 // De eerste Daily. Nieuwe puzzels komen achteraan, zodat gespeelde dagen niet veranderen.
 export const firstDay = '2026-12-27';
-const dailyOrder = [1, 5, 13, 2, 6, 14, 3, 10, 17, 7, 4, 15, 8, 11, 18, 12, 9, 16, 19, 26, 23, 20, 25, 22, 27, 24, 21, 28, 29, 30];
+const dailyOrder = [1, 5, 13, 2, 6, 14, 3, 10, 17, 7, 4, 15, 8, 11, 18, 12, 9, 16, 19, 26, 23, 20, 25, 22, 27, 24, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42];
 export function dailyId(key) {
   const d = dayIndex(key) - dayIndex(firstDay);
   return dailyOrder[((d % dailyOrder.length) + dailyOrder.length) % dailyOrder.length];

@@ -5,8 +5,8 @@ import { matte, blot } from '../studio.js';
 import { figure } from './people.js';
 import { tau } from './kit.js';
 import { mood, ground, follow, species, tick } from './growth.js';
-import { firstPrint } from './bookstorm.js';
-import { pizzas } from './pizza.js';
+import { firstPrint } from './firstprint.js';
+import { takeaway } from './takeaway.js';
 
 const NEAR=32, MIDDLE=320, MAX=1600, STEP=.34;
 
@@ -139,4 +139,4 @@ function family(root,kit) {
   };
 }
 
-export default [firstPrint,family,pizzas];
+export default [firstPrint,family,takeaway];
