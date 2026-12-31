@@ -9,6 +9,7 @@ import { noise, place } from './anatomy.js';
 import { person } from './tailor.js';
 import { highJump } from './highjump.js';
 import { david } from './marble.js';
+import { sculpture as statue } from './david.js';
 import { giant } from './mainstreet.js';
 
 // Het getal glijdt op een verhoudingsschaal, zodat klein en groot even rustig bewegen.
@@ -77,4 +78,4 @@ function sculpture(root,kit,item) {
     },
   };
 }
-export default [giant,highJump,sculpture];
+export default [giant,highJump,statue];
