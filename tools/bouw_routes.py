@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_ROUTES = {
     "daily": "daily=", "daily-archive": "page=calendar", "leaderboard": "page=leaderboard",
     "stats": "page=stats", "settings": "page=settings", "how-to-play": "page=how", "about": "page=about",
-    "submit-question": "page=submit",
+    "submit-question": "page=submit", "account": "page=account", "privacy": "page=privacy",
 }
 # Netto Classic is dicht sinds december 2026. Oude links openen de startpagina;
 # die stuurt links uit wachtwoordmails door naar de admin. De losse puzzelnummers
