@@ -102,7 +102,9 @@ body:not([data-phase=play]) #calculator{display:none}
 @media (hover:hover){#calculator .pad button:hover{background:#cfdcf3}#calculator .pad [data-key='=']:hover{background:#1c5cb5}}
 @media (min-width:860px){#calculator{position:fixed;right:28px;bottom:28px}#calculator .open{width:56px;height:56px}}
 @media (max-height:640px){#calculator .pad button{height:36px}#calculator output{font-size:23px;line-height:32px}}
-@media (max-width:859px){[data-keyboard=short] #calculator{display:none}}
+/* Op een telefoon staat de knop naast de toetsen, zodat het scherm van de rekenmachine altijd past. Liggend is er geen plek voor. */
+@media (max-width:859px){#calculator{display:flex;align-items:flex-end;pointer-events:none}#calculator>*{pointer-events:auto}#calculator .pad{width:min(264px,90vw - 56px)}[data-keyboard=short] #calculator{display:none}}
+@media (max-width:859px) and (max-height:490px){#calculator{display:none}}
 
 /* Eigen cijfers op een aanraakscherm: twee smalle rijen, met min en plus erbij. */
 #keys{display:none}
