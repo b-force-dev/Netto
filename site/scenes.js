@@ -5,6 +5,7 @@ import { FlightWorld } from './firstflight.js';
 import { DialWorld } from './time.js';
 import { reveals } from './reveal.js';
 import { ZooWorld, face, board } from './zoo.js';
+import { PaperWorld } from './glider.js';
 import { worldColours } from './puzzles.js';
 import { tools } from './mini/kit.js';
 
@@ -52,7 +53,7 @@ export function scenes(puzzle, canvas, setColour) {
     tower: () => new LaunchWorld(stage),
     'time-elephant': () => new ZooWorld(stage),
     'time-flyer': dial('flyer', '#b4472a'),
-    'time-paper': dial('paper', '#1763c7'),
+    'time-paper': () => new PaperWorld(stage),
   };
   const made = new Map();
   function make({ world:key, signs:marks }) {
