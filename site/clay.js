@@ -266,7 +266,9 @@ export class Clay {
       const lit = 1 - clamp(dark / 2.3 * shade);
       // Schaduw wordt donkerder én iets warmer, nooit vlak grijs.
       colors[i*3] = rgb[0] * Math.pow(lit, .92); colors[i*3+1] = rgb[1] * Math.pow(lit, 1.06); colors[i*3+2] = rgb[2] * Math.pow(lit, 1.02);
-      for (let q = this.bonesAt(x, y, z, soft); q--;) { skinIndex[i*4+q] = this.joint[q]; skinWeight[i*4+q] = this.share[q]; }
+      const near = this.bonesAt(x, y, z, soft);
+      if (Array.isArray(near)) near.forEach(([bone, weight], q) => { skinIndex[i*4+q] = bone; skinWeight[i*4+q] = weight; }); // een figuur met een eigen verdeling geeft een lijst
+      else for (let q = near; q--;) { skinIndex[i*4+q] = this.joint[q]; skinWeight[i*4+q] = this.share[q]; }
     };
     for (let i = 0; i < count; i++) { polish(i); if (i % 256 === 255) yield; }
     const out = new THREE.BufferGeometry();
