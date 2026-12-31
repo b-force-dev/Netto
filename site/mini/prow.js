@@ -121,7 +121,7 @@ export function icicles(count) {
   return list;
 }
 export function icicle() { // hangt vanaf nul naar beneden, lengte één; hobbelig zoals druipsteen
-  const N=6, rows=[[1.15,.05],[1.0,-.10],[.62,-.26],[.74,-.44],[.40,-.66],[.30,-.84],[.05,-1]], pos=[], col=[], idx=[];
+  const N=5, rows=[[1.15,.05],[1.0,-.10],[.62,-.26],[.74,-.44],[.36,-.74],[.05,-1]], pos=[], col=[], idx=[];
   rows.forEach(([r,y],i)=>{ for (let j=0; j<N; j++) { const a=j/N*tau+i*.35, k=r*(1+.28*Math.sin(a*2+i*1.7)); pos.push(Math.sin(a)*k,y,Math.cos(a)*k*.8+.35*(1+y)); const q=.62+.38*Math.sin(i*2.2+j)*.5+.2*(i/6); col.push(q,q,q); if (i<rows.length-1) { const p=i*N+j, o=i*N+(j+1)%N; idx.push(p,p+N,o,o,p+N,o+N); } } });
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }

@@ -107,8 +107,8 @@ function silt(U) {
 }
 // Een bleke anemoon: steel en een krans van tentakels, het eerste leven op diep staal.
 function anemone() {
-  const pos=[], col=[], idx=[], N=5, put=(rows,c)=>{ const at=pos.length/3; rows.forEach(([x,y,z,r],i)=>{ for (let j=0; j<N; j++) { const a=j/N*tau; pos.push(x+Math.sin(a)*r,y,z+Math.cos(a)*r); const q=c*(.55+.45*i/(rows.length-1)); col.push(q,q,q); if (i<rows.length-1) { const p=at+i*N+j, o=at+i*N+(j+1)%N; idx.push(p,o,p+N,o,o+N,p+N); } } }); };
-  put([[0,0,0,.24],[0,.18,0,.15],[0,.5,0,.16],[0,.62,0,.27],[0,.60,0,.08]],.85);
+  const pos=[], col=[], idx=[], put=(rows,c,N=3)=>{ const at=pos.length/3; rows.forEach(([x,y,z,r],i)=>{ for (let j=0; j<N; j++) { const a=j/N*tau; pos.push(x+Math.sin(a)*r,y,z+Math.cos(a)*r); const q=c*(.55+.45*i/(rows.length-1)); col.push(q,q,q); if (i<rows.length-1) { const p=at+i*N+j, o=at+i*N+(j+1)%N; idx.push(p,o,p+N,o,o+N,p+N); } } }); };
+  put([[0,0,0,.24],[0,.18,0,.15],[0,.5,0,.16],[0,.62,0,.27],[0,.60,0,.08]],.85,6);
   for (let i=0; i<11; i++) { const a=i*2.4, r=.20, R=.46+.10*rnd(i); put([[Math.sin(a)*r,.58,Math.cos(a)*r,.045],[Math.sin(a)*R*.8,.80+.1*rnd(i+3),Math.cos(a)*R*.8,.034],[Math.sin(a)*R*1.12,.86+.14*rnd(i+3),Math.cos(a)*R*1.12,.008]],1); }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
@@ -125,7 +125,7 @@ function city() {
 let shapes;
 export function wreck(root,kit,item) {
   const scene=root.parent, { group,mesh }=kit;
-  shapes??={ hull:hull(),gear:gear(),mast:mast(),drip:icicle(),diver:diver(),ground:ground(),anemone:anemone(),fan:life.seaFan(),tube:life.tubeSponge(),horn:life.staghorn(),table:life.tableCoral(),brain:life.brainCoral(),vase:life.glassSponge(),fish:life.fish(),rock:boulder(),city:city() };
+  shapes??={ hull:hull(),gear:gear(),mast:mast(),drip:icicle(),diver:diver(),ground:ground(),anemone:anemone(),fan:life.seaFan(true),tube:life.tubeSponge(true),horn:life.staghorn(true),table:life.tableCoral(),brain:life.brainCoral(true),vase:life.glassSponge(),fish:life.fish(),rock:boulder(),city:city() };
   const col=c=>({ value:new THREE.Color(c) }), num=(v=0)=>({ value:v });
   const U={ uTop:col('#000'),uMid:col('#000'),uLow:col('#000'),uSand:col('#8a8272'),uSun:{ value:SUN },uTime:num(),uRay:num(),uDry:num(),uAge:num(),uRust:num(),uSilt:num(),uLife:num(),uReef:num(),uCity:num(),uGrit:{ value:grit() },uNet:{ value:life.caustics() },uName:{ value:name() } };
   dome(root,SKY,U); scene.fog=new THREE.FogExp2('#062236',.015);
@@ -173,8 +173,8 @@ export function wreck(root,kit,item) {
       }
       b.count=n; b.visible=n>0; b.instanceMatrix.needsUpdate=b.instanceColor.needsUpdate=true;
     }
-    let n=0; const less=1-smooth(.25,.85,rise);
-    for (const d of DRIPS) { const k=smooth(d.born-.1,d.born+1.25,age)*less; if (k<.02) continue; o.position.copy(d.p); o.rotation.set(0,d.turn,0); o.scale.set(d.wide*(.4+.6*k)*(1+.8*rise),d.long*k,d.wide*(.4+.6*k)); o.updateMatrix(); drips.setMatrixAt(n,o.matrix); drips.setColorAt(n,tint.set(RUST[Math.floor(d.tone*3.99)]).multiplyScalar(.8+.5*d.tone)); n++; }
+    let n=0; const less=1-smooth(.2,.6,rise);
+    for (const d of DRIPS) { const k=smooth(d.born-.1,d.born+1.25,age)*less; if (k<.05) continue; o.position.copy(d.p); o.rotation.set(0,d.turn,0); o.scale.set(d.wide*(.4+.6*k)*(1+.8*rise),d.long*k,d.wide*(.4+.6*k)); o.updateMatrix(); drips.setMatrixAt(n,o.matrix); drips.setColorAt(n,tint.set(RUST[Math.floor(d.tone*3.99)]).multiplyScalar(.8+.5*d.tone)); n++; }
     drips.count=n; drips.visible=n>0; drips.instanceMatrix.needsUpdate=drips.instanceColor.needsUpdate=true;
   }
   const FISH=40, schools=['#ffd08a','#c4ecff','#ffae98'].map(color=>{ const m=matte({ roughness:.45,color,emissive:'#3a7088',emissiveIntensity:.6 },{ key:'wrakvis',uniforms:{ clock:U.uTime },head:'uniform float clock;\n',body:'transformed.z+=sin(clock*8.+instanceMatrix[3].x*3.-position.x*4.)*.07*smoothstep(-.4,.7,position.x);' }), b=new THREE.InstancedMesh(shapes.fish,m,FISH); b.frustumCulled=false; b.count=0; root.add(b); return b; });
@@ -214,6 +214,7 @@ export function wreck(root,kit,item) {
       scene.fog.color.copy(U.uMid.value).lerp(U.uLow.value,.35).lerp(A.set('#eba27c'),dry); scene.fog.density=mix(mix(a[4],b[4],q),.0032,dry);
       body.morphTargetInfluences[0]=rise; land.morphTargetInfluences[0]=dry; iron.bumpScale=mix(1.2+2.6*clamp(l/2.6),7,rise); kitted.bumpScale=.6+2*clamp(l/2.6);
       ship.position.y=DOWN-1.2*smooth(1,4,l)*(1-dry); ship.updateMatrix(); pole.rotation.z=-mix(.10,1.36,smooth(.2,3.2,old)*(1-dry)); pole.visible=rise<.9;
+      sub.castShadow=dry>.4; deck.castShadow=rise<.12; deck.visible=rise<.975; // wat verroest of overwoekerd is, hoeft niet meer mee
       bloom(l*s.on,rise,dry); stones.visible=dry<.5;
 
       // Licht: in de diepte alleen de lampen en een vleug blauw, daarna steeds meer dag, en ten slotte de avondzon.
