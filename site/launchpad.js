@@ -155,10 +155,10 @@ function fronds(count, split, y, reach, seed = 0) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.computeVertexNormals(); return g;
 }
-const palm = fine => once('palm' + fine, () => {
-  const t = new THREE.CylinderGeometry(.17, .27, 7.2, fine ? 12 : 5, fine ? 30 : 3, true).translate(0, 3.6, 0), P = t.attributes.position;
-  for (let i = 0; i < P.count; i++) { const y = P.getY(i), k = fine ? 1 + .1 * Math.cos(y * 14) + (y > 6 ? .35 * (y - 6) : 0) : 1; P.setXYZ(i, P.getX(i) * k + .5 * (y / 7.2) ** 2, y, P.getZ(i) * k); } t.computeVertexNormals();
-  return join([[t, '#73614f'], [fronds(fine ? 30 : 13, fine ? 12 : 4, 7.25, 2.5).translate(.5, 0, 0), null]]);
+const palm = fine => once('palm' + fine, () => { // 2 = dichtbij, 1 = een duim hoog in beeld, 0 = ver weg
+  const t = new THREE.CylinderGeometry(.17, .27, 7.2, [5, 6, 12][fine], [3, 5, 30][fine], true).translate(0, 3.6, 0), P = t.attributes.position;
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i), k = fine ? 1 + (fine > 1 ? .1 * Math.cos(y * 14) : 0) + (y > 6 ? .35 * (y - 6) : 0) : 1; P.setXYZ(i, P.getX(i) * k + .5 * (y / 7.2) ** 2, y, P.getZ(i) * k); } t.computeVertexNormals();
+  return join([[t, '#73614f'], [fronds([13, 24, 30][fine], [4, 6, 12][fine], 7.25, 2.5).translate(.5, 0, 0), null]]);
 });
 // Zaagpalm: lage waaiers uit één hart. Ook riet langs de oever, dan smal en hoog.
 const scrub = fine => once('scrub' + fine, () => {
@@ -249,8 +249,8 @@ export class LaunchWorld {
   warm(r, cam) { return this.water.warm(r, cam); }
   nature(s) {
     const open = (x, z, room) => beside(x, z) > 1.15 + room * .3 && !(room > 1.5 && z > -1 && Math.hypot(x, z) < 8.4) && Math.hypot(x - .4, z) > 4.7 + room * .2 && !(z < 20 && x / (20 - z) > -.13 && x / (20 - z) < .19 + (z > 0 ? .1 : 0) && z > -46);
-    const plant = (list, near, far, wide) => { const skin = matte({ side:THREE.DoubleSide, roughness:.9 }); return [list.filter(p => p.room >= 2), list.filter(p => p.room < 2)].map((group, i) => { const m = new THREE.InstancedMesh(i ? far : near, skin, group.length); m.frustumCulled = false; s.add(m); return { m, group, wide }; }); };
-    this.green = [...plant(spots([[4.6, 260, 34], [2.3, 500, 50], [1.05, 900, 80], [.5, 900, 110]], 3, open), palm(true), palm(false), 4.6), ...plant(spots([[2.2, 500, 30], [1, 900, 40], [.45, 900, 50], [.24, 700, 30]], 900, open), scrub(true), scrub(false), 2)];
+    const plant = (list, shapes, far, wide) => { const skin = matte({ side:THREE.DoubleSide, roughness:.9 }); return [list.filter(p => p.room >= 2), list.filter(p => p.room < 2)].map((group, i) => { const m = new THREE.InstancedMesh(i ? far : shapes[0], skin, group.length); m.frustumCulled = false; s.add(m); return { m, group, wide, shapes:i ? [far] : shapes }; }); };
+    this.green = [...plant(spots([[4.6, 260, 34], [2.3, 500, 50], [1.05, 900, 80], [.5, 900, 110]], 3, open), [palm(2), palm(1), palm(0)], palm(0), 4.6), ...plant(spots([[2.2, 500, 30], [1, 900, 40], [.45, 900, 50], [.24, 700, 30]], 900, open), [scrub(true)], scrub(false), 2)];
   }
   // plek: hoek rond de lanceerheuvel, met zoveel meter ruimte tot de rand
   things(s) {
@@ -269,7 +269,7 @@ export class LaunchWorld {
     // Alles op ware grootte krimpt als de raket groeit. Een plant wijkt als hij niet meer tussen zijn buren past.
     const life = this.life; if (this.last !== s * 1e6 + life) {
       this.last = s * 1e6 + life;
-      for (const { m, group, wide } of this.green) { m.visible = life > .01 && s > 1e-4; if (!m.visible) continue; group.forEach((p, i) => { const fit = 1 - smooth(p.room * .78, p.room * 1.12, wide * s), free = Math.hypot(p.x - .4, p.z) > 47 * q + .4 ? 1 : 0; O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.turn, 0); O.scale.setScalar(Math.max(1e-5, s * p.big * fit * free * life * (p.room < 2 ? smooth(.012, .034, s) : 1))); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; }
+      for (const { m, group, wide, shapes } of this.green) { m.visible = life > .01 && s > 1e-4; if (!m.visible) continue; let i = 0; m.geometry = shapes[Math.min(shapes.length - 1, s > .16 ? 0 : s > .03 ? 1 : 2)]; for (const p of group) { const fit = 1 - smooth(p.room * .78, p.room * 1.12, wide * s), free = Math.hypot(p.x - .4, p.z) > 47 * q + .4 ? 1 : 0; const big = s * p.big * fit * free * life * (p.room < 2 ? smooth(.012, .034, s) : 1); if (big < 5e-4) continue; O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.turn, 0); O.scale.setScalar(big); O.updateMatrix(); m.setMatrixAt(i++, O.matrix); } m.count = i; m.visible = i > 0; m.instanceMatrix.needsUpdate = true; }
       for (const m of this.props) { const { a, gap, turn } = m.at, r = 46 * q + .25 + gap * Math.min(s, 1.05); m.visible = life > .01 && s > 1e-4; m.position.set(.35 + Math.sin(a) * r * 1.08, 0, Math.cos(a) * r); m.position.y = Math.max(.1, height(m.position.x, m.position.z)) + .01; m.rotation.y = turn; m.scale.setScalar(Math.max(1e-5, s * life)); }
     }
     this.cold.uniforms.time.value = this.low.uniforms.time.value = this.sky.time.value = this.water.uniforms.time.value = t; this.beams.aim(t);
