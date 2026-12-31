@@ -34,7 +34,7 @@ function funnel(root,u,own,shell) {
         float k=A*.55+(1.-B)*.25+C*.25, sun=clamp(dot(N,sunny)*.75+.32,0.,1.);
         vec3 col=mix(hex(34.,39.,58.),hex(132.,138.,156.),smoothstep(.30,.80,k)); col=mix(col,tint*(.35+.9*k),max(sand,.6*(1.-smoothstep(.0,.4,y)))); col+=hex(255.,186.,116.)*sun*sun*(.04+.62*smoothstep(.35,.75,k))*(1.-.5*smoothstep(.55,1.,y))*(1.-.45*dim);
         col=mix(col,hex(40.,47.,68.)*(.6+.7*k),smoothstep(.66,1.,y)*(1.-sand)); col=mix(col,haze(-way),.16);
-        float a=${shell?'smoothstep(.05,.8,face)*smoothstep(.44,.72,k)*.5':'smoothstep(.02,.36+.3*(1.-smoothstep(.1,.6,y)),face+(k-.5)*.5)*(.93+.2*k)'}; a=clamp(a,0.,1.)*power*smoothstep(1.,.86,v)*mix(1.,smoothstep(0.,.2,v),step(.001,1.-reach));
+        float a=${shell?'smoothstep(.05,.8,face)*smoothstep(.44,.72,k)*.5':'smoothstep(.02,.36+.3*(1.-smoothstep(.1,.6,y)),face+(k-.5)*.5)*(.93+.2*k)'}; a=clamp(a,0.,1.)*power*mix(smoothstep(1.,.86,v),smoothstep(1.,.42,v+(k-.5)*.5)*smoothstep(1.,.9,v),step(.5,sand))*mix(1.,smoothstep(0.,.2,v),step(.001,1.-reach));
         ${END} }` }));
   m.frustumCulled=false; m.renderOrder=shell?12:10; root.add(m); return m;
 }
@@ -44,10 +44,10 @@ function dust(root,u,own,count) {
   g.setAttribute('seed',new THREE.InstancedBufferAttribute(Float32Array.from({ length:count*4 },(_,i)=>rnd(i*1.37+3)),4));
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({ uniforms:{ ...u,...own },transparent:true,depthWrite:false,
     vertexShader:`attribute vec4 seed; uniform vec3 ring; uniform float turn,time; varying vec2 at; varying vec4 s; varying float lit,low; varying vec3 vWorld;
-      void main(){ at=position.xy; s=seed; float a=seed.x*6.2832-turn*(.9+.5*seed.y), up=seed.z*seed.z, r=ring.x*(.55+.75*seed.y+.35*up); vec3 c=vec3(sin(a)*r,up*ring.y+ring.z*.42,cos(a)*r);
-        vec4 w=modelMatrix*vec4(c,1.); vWorld=w.xyz; lit=clamp(.5-.55*sin(a)+.2*cos(a),0.,1.); low=position.y*ring.z*(.6+.6*seed.w)+c.y; vec4 e=viewMatrix*w; float t=a+seed.w*6.; e.xy+=mat2(cos(t),sin(t),-sin(t),cos(t))*position.xy*ring.z*(.6+.6*seed.w); gl_Position=projectionMatrix*e; }`,
+      void main(){ at=position.xy; s=seed; float a=seed.x*6.2832-turn*(.9+.5*seed.y), up=seed.z*seed.z, r=ring.x*(.35+.95*seed.y+.35*up); vec3 c=vec3(sin(a)*r,up*ring.y+ring.z*.42,cos(a)*r);
+        vec4 w=modelMatrix*vec4(c,1.); vWorld=w.xyz; lit=clamp(.5-.55*sin(a)+.2*cos(a),0.,1.); vec4 e=viewMatrix*w; float t=a+seed.w*6.; vec2 d=mat2(cos(t),sin(t),-sin(t),cos(t))*position.xy*(.6+.6*seed.w); e.xy+=d*ring.z; low=c.y/ring.z+d.y; gl_Position=projectionMatrix*e; }`,
     fragmentShader:`varying vec2 at; varying vec4 s; varying float lit,low; varying vec3 vWorld; uniform float power; uniform vec3 tint; ${GLSL}
-      void main(){ float d=1.-dot(at,at); if (d<=0.) discard; float k=texture2D(tex,at*.17+s.xy).r*.7+texture2D(tex,at*.42+s.zw).r*.3; float a=smoothstep(.0,.75,d*.95+(k-.5)*1.5)*power*(.35+.3*s.w);
+      void main(){ float d=1.-dot(at,at); if (d<=0.) discard; float k=texture2D(tex,at*.17+s.xy).r*.7+texture2D(tex,at*.42+s.zw).r*.3; float a=smoothstep(.0,.75,d*.95+(k-.5)*1.5)*power*(.35+.3*s.w)*smoothstep(0.,.55,d)*smoothstep(.0,.55,low);
         vec3 col=mix(tint*.42,tint*1.15+hex(120.,84.,50.)*.2,clamp(lit*.75+(k-.45)*.9+at.y*.1,0.,1.))*(1.-.3*dim); ${END} }` }));
   m.frustumCulled=false; m.renderOrder=11; root.add(m); return m;
 }
@@ -98,11 +98,11 @@ export function twister(root) {
 
   /* Wat losraakt: rustplek, vanaf welke wind, en de baan om de slurf. */
   const flying=[
-    ...cloths.map((m,i)=>({ m,home:m,from:1.78+.07*i,r:12+i*2,y:13+i*4,a:.7+i*1.9,s:1.5 })),
-    { m:put(root,P.cow()),rest:[7.4,0,15.5],turn:-1.05,from:2.02,r:17,y:17.5,a:.28,s:1.9 },
-    { m:put(root,P.tractor()),rest:[-1.6,0,1.2],turn:-.45,from:2.16,r:20,y:11,a:2.0,s:1.7 },
-    { m:put(root,P.houseRoof()),rest:[hx,P.WALL+.15,hz],turn:0,from:2.24,r:20,y:24,a:-.95,s:1 },
-    { m:put(root,P.barnRoof()),rest:[bx,5.35,bz],turn:0,from:2.3,r:21,y:26.5,a:1.15,s:.95 },
+    ...cloths.map((m,i)=>({ m,home:m,from:1.78+.07*i,r:12+i*2,y:12+i*3,a:.95+i*tau/4,s:1.5 })),
+    { m:put(root,P.cow()),rest:[7.4,0,15.5],turn:-1.05,from:2.02,r:17,y:16.5,a:.95-tau/8,s:1.9 },
+    { m:put(root,P.tractor()),rest:[-1.6,0,1.2],turn:-.45,from:2.16,r:20,y:10.5,a:.95+tau*3/8,s:1.7 },
+    { m:put(root,P.houseRoof()),rest:[hx,P.WALL+.15,hz],turn:0,from:2.24,r:20,y:19,a:.95-tau*3/8,s:1 },
+    { m:put(root,P.barnRoof()),rest:[bx,5.35,bz],turn:0,from:2.3,r:21,y:22,a:.95+tau/8,s:.95 },
   ];
   for (const f of flying.slice(0,4)) { const at=line.localToWorld(V(f.m.position.x,2.45,0)); line.updateMatrixWorld(true); at.copy(V(f.m.position.x,2.45,0)).applyMatrix4(line.matrixWorld); f.rest=at.toArray(); f.turn=.38; root.add(f.m); }
 
@@ -155,9 +155,9 @@ export function twister(root) {
       const many=Math.round(6*smooth(4.4,7.6,l)); chunks.count=lids.count=many;
       for (let i=0; i<many; i++) { const side=i%2?1:-1, e=smooth(i/7,i/7+.3,smooth(4.2,8,l)); o.position.set(-2+side*(29+9*rnd(i+3)),mix(-14,20+17*rnd(i*3+1)+1.2*Math.sin(T*.4+i*2),e),-44-8*rnd(i+8)); o.rotation.set(.3*Math.sin(T*.3+i),T*.3*side+i,.25*Math.cos(T*.27+i*2)); o.scale.setScalar(.20+.16*rnd(i+5)); o.updateMatrix(); chunks.setMatrixAt(i,o.matrix); lids.setMatrixAt(i,o.matrix); } chunks.instanceMatrix.needsUpdate=lids.instanceMatrix.needsUpdate=true;
 
-      // Van de rustplek met een boog naar de baan om de slurf.
+      // Van de rustplek met een boog naar de baan om de slurf. Ze draaien even snel, dus ze halen elkaar nooit in.
       flying.forEach((f,i)=>{
-        const e=smooth(f.from,f.from+.26,l), a=f.a-T*(.62-.03*i), high=1+.12*wild+.45*sky, wide=1+.12*sky;
+        const e=smooth(f.from,f.from+.26,l), a=f.a-T*.5, high=1+.12*wild+.45*sky, wide=1+.12*sky;
         q.set(...f.rest).applyMatrix4(clod.matrixWorld); at.set(AXIS[0]+Math.sin(a)*f.r*wide,f.y*high+1.6*Math.sin(T*.8+i*2),AXIS[1]+Math.cos(a)*f.r*wide);
         f.m.position.lerpVectors(q,at,e); f.m.position.y+=Math.sin(e*Math.PI)*9; f.m.scale.setScalar(mix(1,f.s,e));
         const w=T*(.7+.13*i)+i; f.m.rotation.set(mix(0,.55*Math.sin(w),e)+clod.rotation.x*(1-e),mix(f.turn,f.turn+w,e),mix(0,.7*Math.cos(w*.8),e)+clod.rotation.z*(1-e));
