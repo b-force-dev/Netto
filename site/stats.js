@@ -145,7 +145,8 @@ function guesses(data) {
     return puzzle?.id === r.id ? puzzle.items.map((item, i) => ({ item, i, day:r.key, puzzle, guess:r.guesses[i], ratio:near(r.guesses[i], item.truth) })) : [];
   }).sort((a, b) => b.ratio - a.ratio);
 }
-const unit = item => item.lab ? ' ' + esc(item.lab) : '';
+// Alleen een maat hoort bij het antwoord; bij “how many puppies” zegt de vraag het al.
+const unit = item => /^(years|months|days|hours|min|sec|seconds|km|m|metres|cm|kg|g|grams|km\/h|dollars|cents|pounds|guilders|jaar|maanden|dagen|uur|seconden|meter)$/.test(item.lab) ? ' ' + esc(item.lab) : '';
 const said = ({ item, guess, ratio }) => ratio === 1 ? [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t('Precies goed.', 'Spot on.')]
   : [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t(`Het antwoord is ${fmt(item.truth)}${unit(item)}.`, `The answer is ${fmt(item.truth)}${unit(item)}.`)];
 
