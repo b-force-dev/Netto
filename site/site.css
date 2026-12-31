@@ -20,8 +20,8 @@ html:has(.portal) { height:auto; min-height:100%; background:var(--blue) }
   height:auto; min-height:100vh; min-height:100dvh; overflow:visible; display:block;
   --fg:#fff; background:var(--bg); color:var(--fg);
 }
-/* Alleen het startscherm krijgt de kleur van de Daily. */
-.portal:not([data-page=home]) { --bg:var(--blue) }
+/* Alleen het startscherm en About krijgen de kleur van hun beeld. */
+.portal:not([data-page=home],[data-page=about]) { --bg:var(--blue) }
 .portal a { color:inherit; text-decoration:none }
 .portal :is(h1,h2,h3,ul,ol,figure) { margin:0 }
 .portal h1 { font:400 clamp(36px,4.6vw,58px)/1.05 var(--head); letter-spacing:-.03em; text-wrap:balance }
@@ -488,8 +488,6 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .example .photo-row:nth-of-type(3) { border-top:3px solid #fff }
 .example s { font-size:.6em; color:var(--light); margin-right:4px }
 #content .example p { margin:14px 0 0; text-align:right }
-.small-print { margin-top:28px; gap:0 }
-.about.small-print>p { font-size:17px }
 .nothing { gap:22px; padding-top:24px }
 .nothing h2 { font:700 26px/1.2 var(--text); letter-spacing:-.02em; margin:0 }
 .about .page-actions .action { margin:0; min-height:48px }
@@ -519,3 +517,38 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .ranking .play+.subtle { margin:6px 0 0 18px; vertical-align:middle }
 .ranking .play:has(+ .subtle) { vertical-align:middle }
 @media(max-width:859px) { .ranking .play+.subtle { display:flex; margin:8px auto 0 } }
+
+/* Pagina's met een 3D-beeld: About, How to play en de pagina die niet bestaat. */
+[data-page=about] { --light:var(--soft); overflow-x:clip }
+@media(min-width:860px) {
+  [data-page=about] { display:flex; flex-direction:column }
+  [data-page=about] .shell { flex:1; display:flex; flex-direction:column; width:min(1248px,90%) }
+  [data-page=about] #content { flex:1; display:flex; flex-direction:column; margin-top:0; padding-bottom:0 }
+}
+[data-page=about] .intro-day h1 { font-size:clamp(44px,min(4.9vw,9.4svh),68px) }
+[data-page=about] .intro-day p { margin:clamp(12px,2.4svh,22px) 0 0; font-size:clamp(19px,min(1.7vw,3svh),24px); text-wrap:pretty }
+[data-page=about] .intro-day h2 { margin-top:clamp(20px,4.4svh,40px); font-size:20px; letter-spacing:-.015em }
+[data-page=about] .intro-day h2+p { margin-top:8px; font-size:17px; line-height:1.5; color:var(--light) }
+[data-page=about] .page-actions { margin-top:clamp(20px,4svh,36px) }
+.credits { display:flex; align-items:baseline; gap:6px 28px; padding-bottom:20px; font-size:14px; line-height:1.5; color:var(--light) }
+.credits>a { font-size:16px; font-weight:700; padding-block:10px }
+.credits a { color:#fff; text-decoration:underline; text-underline-offset:3px }
+.portal[data-page=about] .primary { color:var(--bg) }
+@media(min-width:860px) {
+  /* Achter de tekst iets dichter dan op het startscherm: hier staat meer te lezen. */
+  [data-page=about] .day { isolation:isolate }
+  [data-page=about] .day::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 62%,transparent) 30%,transparent 56%) }
+}
+@media(max-width:859px) {
+  [data-page=about] .shell { width:min(90%,620px); min-height:100svh; display:flex; flex-direction:column }
+  [data-page=about] #content { flex:1; display:flex; flex-direction:column; margin-top:0; padding-bottom:0 }
+  [data-page=about] .day { height:47svh }
+  [data-page=about] .intro-day { padding:33svh 0 18px }
+  [data-page=about] .intro-day h1 { font-size:clamp(36px,11vw,64px) }
+  [data-page=about] .intro-day p { margin-top:10px; font-size:18px }
+  [data-page=about] .intro-day h2 { margin-top:20px; font-size:17px }
+  [data-page=about] .intro-day h2+p { margin-top:4px; font-size:16px; line-height:1.45 }
+  [data-page=about] .page-actions { margin-top:20px }
+  [data-page=about] .page-actions .action { border-radius:50px; padding-inline:16px; margin:0 }
+  .credits { display:grid; font-size:13.5px }
+}

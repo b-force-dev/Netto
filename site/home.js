@@ -20,10 +20,7 @@ export function home() {
   const result = read('result.daily.' + day);
   const started = read('draft.daily.' + day);
   const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
-  const puzzle = puzzleOf(day), at = covers[puzzle.id];
-  document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
-    <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
-    <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
+  const puzzle = puzzleOf(day);
   page.innerHTML = `
     <section class="intro-day">
       <a class="day-link" href="${href('calendar')}" title="${names.calendar}">
@@ -39,13 +36,20 @@ export function home() {
   // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
   if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
   resend();
-  showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
+  backdrop(puzzle, covers[puzzle.id]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };
   document.addEventListener('visibilitychange', checkDate);
   setInterval(checkDate, 15000);
 }
 
+// Eén vraag van een puzzel vult de pagina, achter de tekst in .intro-day.
+export function backdrop(puzzle, at) {
+  document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
+    <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
+    <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
+  showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
+}
 // Eerst een foto van het beeld, daarna hetzelfde beeld in 3D.
 async function showDay(box, puzzle, item) {
   const photo = box.querySelector('img'), canvas = box.querySelector('canvas');
