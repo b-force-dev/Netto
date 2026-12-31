@@ -9,7 +9,7 @@ import { ground, mood } from './growth.js';
 
 const WHITE='#fbf3e6', INK='#26222b', PINK='#f0a593', HORN='#4a4038', TAN='#d9c9ae';
 /* Kijkt naar +z, poten op y = 0, schoft op 1,45. */
-function cowBody() {
+export function cowBody(cell=.03) {
   const c=new Clay(WHITE,.1);
   c.ball([0,.98,-.12],[.35,.4,.74]).ball([0,1.0,.42],[.29,.41,.36]).ball([0,1.11,-.7],[.29,.31,.36])
     .limb([0,1.34,.52],[0,1.35,-.82],.085,.09,{k:.14}).ball([.2,1.33,-.6],[.075,.055,.1],{both:true,k:.09}).ball([.13,1.24,-1.0],[.06,.07,.06],{both:true,k:.07})
@@ -21,27 +21,27 @@ function cowBody() {
     .ball([.09,.6,-.52],[.12,.13,.19],{both:true,k:.07,c:PINK,edge:.05});
   for (const [x,z] of [[.09,-.42],[.09,-.6]]) c.limb([x,.5,z],[x*1.1,.415,z],.026,.019,{both:true,k:.02,c:PINK});
   c.paint([0,.62,-.5],[.2,.2,.26],PINK,{soft:.4,power:.8});
-  const L=[[c.build({ cell:.03,box:[-.55,.05,-1.2,.55,1.56,1.3],shade:.8 })]];
+  const L=[[c.build({ cell,box:[-.55,.05,-1.2,.55,1.56,1.3],shade:.8 })]];
   // Hoeven met een spleet.
   for (const s of [-1,1]) for (const [x,z] of [[.185,.52],[.205,-.84]]) for (const q of [-1,1]) L.push([bake((g,{ box })=>{ const m=box(g,HORN,s*x+q*.029,.05,z,.054,.1,.13,.024); m.rotation.x=0; }),null]);
   return join(L);
 }
-const tail=()=>{ const c=new Clay(WHITE,.03); c.tube([[0,0,0],[0,-.1,-.07],[0,-.38,-.085],[0,-.62,-.06]],[.036,.03,.022,.02]).ball([0,-.72,-.06],[.045,.12,.045],{c:INK,k:.03,edge:.04}); return join([[c.build({ cell:.022,box:[-.1,-.9,-.18,.1,.08,.08],shade:.6 })]]); };
+export const tail=()=>{ const c=new Clay(WHITE,.03); c.tube([[0,0,0],[0,-.1,-.07],[0,-.38,-.085],[0,-.62,-.06]],[.036,.03,.022,.02]).ball([0,-.72,-.06],[.045,.12,.045],{c:INK,k:.03,edge:.04}); return join([[c.build({ cell:.022,box:[-.1,-.9,-.18,.1,.08,.08],shade:.6 })]]); };
 // Kop: het draaipunt ligt achter de oren.
-function cowHead() {
+export function cowHead(cell=.0165) {
   const c=new Clay(INK,.05);
   c.ball([0,.02,.05],[.135,.145,.15]).limb([0,-.0,.12],[0,-.19,.4],.122,.092,{k:.07}).ball([.075,-.09,.12],[.06,.1,.12],{both:true,k:.06}).ball([0,.145,.0],[.09,.055,.07],{k:.05})
     .ball([0,-.225,.44],[.108,.088,.092],{k:.045,c:PINK,edge:.03}).ball([0,-.275,.4],[.075,.05,.085],{k:.035,c:PINK,edge:.03}).ball([.1,.035,.155],[.045,.045,.05],{both:true,k:.03})
     .ball([.052,-.2,.525],[.02,.016,.022],{both:true,cut:true,k:.014})
     .paint([0,.02,.25],[.055,.3,.3],WHITE,{soft:.28}).paint([0,-.12,.36],[.085,.12,.1],WHITE,{soft:.4});
-  const L=[[c.build({ cell:.0165,box:[-.24,-.38,-.16,.24,.24,.58],shade:.75 })],[wire([[-.085,-.262,.47],[-.045,-.272,.515],[0,-.268,.532],[.045,-.272,.515],[.085,-.262,.47]],.006,6,20),'#9c5a55']];
+  const L=[[c.build({ cell,box:[-.24,-.38,-.16,.24,.24,.58],shade:.75 })],[wire([[-.085,-.262,.47],[-.045,-.272,.515],[0,-.268,.532],[.045,-.272,.515],[.085,-.262,.47]],.006,6,20),'#9c5a55']];
   for (const s of [-1,1]) {
     L.push([orb(s*.05,-.2,.522,.013,.011,.008,[0,0,0],10),'#5d2f35'],[orb(s*.127,.035,.178,.028,.034,.034,[0,0,0],18),'#1a1016',{ gloss:1 }],[orb(s*.147,.05,.197,.007,.009,.009,[0,0,0],8),[2.5,2.5,2.5]],[wire([[s*.115,.062,.225],[s*.142,.078,.19],[s*.14,.066,.148]],.007,6,10),INK]);
   }
   return join(L);
 }
 // Oor: een brede schelp, roze van binnen, met een geel oormerk.
-const ear=tag=>bake((g,{ ball,box })=>{
+export const ear=tag=>bake((g,{ ball,box })=>{
   ball(g,INK,.16,0,0,.165,.082,.03); ball(g,PINK,.165,-.004,.016,.13,.056,.022);
   if (tag) shine(box(g,'#ffd034',.215,-.085,.034,.105,.125,.014,.02),.4);
 });
@@ -56,7 +56,7 @@ function calfBody() {
   return join(L);
 }
 /* Vlekken met een scherpe, grillige rand. spots: middelpunt en straal van elke vlek; signs: rekentekens op de flank, wit op zwart en zwart op wit. */
-function coat(spots,{ grow,signs }={}) {
+export function coat(spots,{ grow,signs }={}) {
   const m=matte({ roughness:.72 },grow&&{ key:'buik',uniforms:{ grow },head:'uniform float grow;\n',
     body:`vec3 bq=(transformed-vec3(0.,.86,-.06))/vec3(.62,.5,.56); float bk=exp(-dot(bq,bq)*1.25)*smoothstep(.42,.66,transformed.y);
       transformed.x+=sign(transformed.x)*smoothstep(0.,.2,abs(transformed.x))*.33*grow*bk; transformed.y-=(.24*smoothstep(1.2,.7,transformed.y)-.03)*grow*bk;` }), base=m.onBeforeCompile;
@@ -90,7 +90,7 @@ const fence=()=>bake((g,{ box })=>{
   for (let i=0;i<9;i++) { const x=(i-4)*1.3; box(g,'#a9764a',x,.42,0,.11,.95,.11,.03).rotation.z=.03*Math.sin(i*3); }
   for (const y of [.36,.7]) for (let i=0;i<8;i++) box(g,'#c08a58',(i-3.5)*1.3,y+.012*Math.sin(i*5+y),.07,1.34,.11,.045,.02);
 });
-const BIG=[[.3,1.22,.62,.31],[-.3,1.2,.42,.33],[.1,1.4,-.7,.3],[.34,1.0,-.9,.22],[.3,.72,.12,.13],[-.3,1.14,-.46,.29],[0,1.3,1.05,.3],[-.3,.9,-.9,.24],[0,.8,.86,.2],[.42,.78,-.02,.0]];
+export const BIG=[[.3,1.22,.62,.31],[-.3,1.2,.42,.33],[.1,1.4,-.7,.3],[.34,1.0,-.9,.22],[.3,.72,.12,.13],[-.3,1.14,-.46,.29],[0,1.3,1.05,.3],[-.3,.9,-.9,.24],[0,.8,.86,.2],[.42,.78,-.02,.0]];
 const SMALL=[[.12,.8,.2,.15],[-.1,.75,-.1,.17],[.06,.86,-.34,.14],[0,.9,.46,.13],[.15,.62,-.36,.08]];
 
 let shapes;
