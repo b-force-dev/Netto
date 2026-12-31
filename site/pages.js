@@ -88,12 +88,23 @@ function preferences(page) {
 
 function about(page) {
   page.innerHTML = title(names.about) + `
-    <section class="about">
+    <div class="sides"><section class="about">
       <p>${t('Hoe vaak bliksemt het elke seconde op aarde? Hoeveel puppy’s had het grootste nest? In Netto vormen drie antwoorden op zulke vragen samen één som.',
         'How many lightning flashes happen on Earth every second? How many puppies were in the biggest litter? In Netto, three answers like these have to add up.')}</p>
       <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord.',
         'A new Daily arrives at midnight. After you play, you can check the source for each answer.')}</p>
       <div class="page-actions">${action(href('how'), names.how)}${action(href('submit'), names.submit, 'pen', 'quiet')}</div>
+    </section>
+    <section class="panel">
+      <h2>${t('Zo maken we een Daily', 'How we make a Daily')}</h2>
+      <ol class="steps">
+        <li>${t('We zoeken getallen waar je over kunt nadenken, met een bron.', 'We look for numbers you can reason about, each with a source.')}</li>
+        <li>${t('We kiezen er drie die samen precies een som vormen.', 'We pick three that add up exactly.')}</li>
+        <li>${t('We maken een 3D-beeld bij elke vraag.', 'We make a 3D picture for each question.')}</li>
+      </ol>
+    </section></div>
+    ${dayCards(t('Eerdere Daily’s', 'Earlier Dailies'), pastDays(4))}
+    <section class="about small-print">
       <p><a href="${href('privacy')}">Privacy</a></p>
       <details><summary>${t('Makers en licenties','Credits and licences')}</summary>
         <p>${t('Netto is gemaakt door B-Force.', 'Netto is made by B-Force.')}</p>
