@@ -11,6 +11,12 @@ import { HEX, dome, grit, shadows } from './optics.js';
 export const GROUND=-95, EDGE=-46, LAMP=V(9,76,17);
 const C=new THREE.Color(), rgb=c=>C.set(c).toArray();
 
+/* ---------- buigen ----------
+   Iets heel zwaars trekt het tafelblad in een kuil (uSag diep, uReach breed) en laat de huizen en kramen naar het midden leunen (uPull). */
+// De kuil loopt naar voren toe vlakker uit, zodat je erin kunt kijken.
+const SINK='uniform float uSag, uReach; vec2 pit(vec2 p){ return p*vec2(1.,p.y>0.?.42:1.); }\n', LEAN=`uniform float uPull; vec3 drawn(vec3 p){ float r=length(p.xz), h=(p.y+95.)*(1.-.12*uPull); vec2 d=p.xz/max(r,1.); r=mix(r,420.+r*.45,uPull)-uPull*1.15*h; return vec3(d.x*r,h-95.,d.y*r); }\n`;
+const leaning=(m,u)=>{ m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u); s.vertexShader=LEAN+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=drawn(transformed);'); }; m.customProgramCacheKey=()=>'leunt'; return m; };
+
 /* ---------- licht en glans ----------
    Wat koper en glas weerspiegelen: de lamp erboven, een warme gloed van voren, lampjes achter en verder de blauwe avond. */
 export const GLEAM=`${HEX} vec3 gleam(vec3 r){ vec3 e=mix(hex(58.,30.,18.),hex(38.,62.,128.),smoothstep(-.25,.18,r.y)); e=mix(e,hex(14.,24.,70.),smoothstep(.3,.95,r.y));
@@ -27,7 +33,7 @@ const DUSK=`uniform sampler2D uGrit; ${HEX} vec3 heaven(vec3 d){ float h=d.y; ve
   vec2 w=vec2(atan(d.x,-d.z)*.5,h*2.1); float n=texture2D(uGrit,w).r*.6+texture2D(uGrit,w*2.6+.3).g*.3+texture2D(uGrit,w*7.).r*.1; c=mix(c,mix(hex(226.,130.,116.),hex(58.,82.,156.),smoothstep(.02,.18,h)),smoothstep(.52,.68,n)*.55*smoothstep(.62,.16,h));
   vec2 g=vec2(atan(d.x,-d.z),h)*52., id=floor(g); float b=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453); return c+vec3(.9,.94,1.)*smoothstep(.12,.0,length(fract(g)-.5))*step(.93,b)*smoothstep(.30,.6,h)*.8; }`;
 // Kramen verderop: [x, z, streepkleur, breedte]
-const STALLS=[[-560,-1050,'#b9402f',330],[330,-1500,'#2f6f8a',340],[-130,-2050,'#c98a2c',320],[900,-1250,'#3f7a4c',330],[-1250,-1750,'#7a3f86',340],[1420,-2150,'#b9402f',340]];
+const STALLS=[[-560,-1050,'#b9402f',330],[470,-1900,'#2f6f8a',340],[-130,-2050,'#c98a2c',320],[900,-1250,'#3f7a4c',330],[-1250,-1750,'#7a3f86',340],[1420,-2150,'#b9402f',340]];
 function square(root,u) {
   const m=new THREE.Mesh(new THREE.PlaneGeometry(30000,14000).rotateX(-Math.PI/2),new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 p; void main(){ p=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }',
     fragmentShader:`varying vec3 p; ${DUSK} void main(){ vec2 q=p.xz/vec2(15.,13.); q.x+=.5*mod(floor(q.y),2.); vec2 id=floor(q), f=fract(q)-.5; float px=length(fwidth(q)), r=fract(sin(dot(id,vec2(127.1,311.7)))*43758.5453), stone=mix(1.-smoothstep(.34,.50,max(abs(f.x),abs(f.y))),.62,smoothstep(.25,1.1,px));
@@ -58,19 +64,19 @@ function town() {
   return join(L);
 }
 /* Snoeren met lampjes boven het plein. */
-function strings(root,glow) {
+function strings(root,glow,u) {
   const bulbs=[]; for (const [a,b,sag,n] of [[[-5200,640,-4200],[2600,560,-6900],260,40],[[-3600,520,-6900],[5200,640,-3300],300,40],[[-1700,330,-900],[2100,420,-3000],130,24]]) for (let i=0; i<=n; i++) { const k=i/n; bulbs.push(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-sag*4*k*(1-k),a[2]+(b[2]-a[2])*k); }
   for (const [x,z] of STALLS) bulbs.push(x,GROUND+195,z+40); const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(bulbs,3));
-  for (const [size,color,opacity] of [[110,'#ff9a3c',.5],[30,'#ffedc4',1]]) { const p=new THREE.Points(g,new THREE.PointsMaterial({ map:glow,size,color,opacity,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending })); p.frustumCulled=false; p.renderOrder=2; root.add(p); }
+  for (const [size,color,opacity] of [[110,'#ff9a3c',.5],[30,'#ffedc4',1]]) { const p=new THREE.Points(g,leaning(new THREE.PointsMaterial({ map:glow,size,color,opacity,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending }),u)); p.frustumCulled=false; p.renderOrder=2; root.add(p); }
 }
 
 /* ---------- de eigen kraam ---------- */
 function planks(u) {
   const m=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.62 }); shadows(m); const old=m.onBeforeCompile;
-  m.onBeforeCompile=(sh,r)=>{ old(sh,r); Object.assign(sh.uniforms,u); sh.vertexShader='varying vec3 vP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
-    sh.fragmentShader=`uniform sampler2D uGrit; varying vec3 vP; ${HEX}\n`+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  m.onBeforeCompile=(sh,r)=>{ old(sh,r); Object.assign(sh.uniforms,u); sh.vertexShader='varying vec3 vP;\n'+SINK+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n{ vec2 q=pit(position.xz); float k=1./(1.+dot(q,q)/(uReach*uReach)); if (normal.y>.5) objectNormal=normalize(vec3(-2.*uSag*k*k*pit(q)/(uReach*uReach),1.).xzy); }').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position; { vec2 q=pit(position.xz); transformed.y-=uSag/(1.+dot(q,q)/(uReach*uReach)); }');
+    sh.fragmentShader=`uniform sampler2D uGrit; uniform float uSag, uReach; varying vec3 vP; ${HEX}\n`+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       { float row=floor(vP.z/15.+40.), y=fract(vP.z/15.+40.), s=fract(sin(row*41.7)*917.3), x=vP.x+s*300.; vec2 g=vec2(x*.0042,(vP.z+s*70.)*.055); float n=texture2D(uGrit,g).r, f=texture2D(uGrit,vec2(x*.012,vP.z*.33+s)).a, k=abs(fract((n*5.+vP.z*.10+s*3.))-.5)*2.;
-        vec3 c=mix(hex(92.,52.,30.),hex(176.,112.,66.),clamp(.28+.42*k+.35*(f-.5)+.35*(s-.5),0.,1.)); c*=.72+.5*texture2D(uGrit,vP.xz*.009).g; float gap=smoothstep(.022,.0,min(y,1.-y)); c*=1.-.82*gap; c*=1.+.35*smoothstep(.06,.03,abs(y-.06))*(1.-gap);
+        vec3 c=mix(hex(92.,52.,30.),hex(176.,112.,66.),clamp(.28+.42*k+.35*(f-.5)+.35*(s-.5),0.,1.)); c*=.72+.5*texture2D(uGrit,vP.xz*.009).g; float split=smoothstep(3.,40.,uSag)*exp(-length(vP.xz)/uReach)*(.6+.8*s)*.16, gap=smoothstep(.022+split,split*.8,min(y,1.-y)); c*=1.-.82*gap; c*=1.+.35*smoothstep(.06,.03,abs(y-.06))*(1.-gap);
         vec2 nail=vec2(mod(vP.x+s*30.,92.)-46.,(y-.5)*15.); c*=1.-.6*smoothstep(.75,.45,length(vec2(nail.x,abs(nail.y)-4.6))); diffuseColor.rgb=c; }`)
       .replace('#include <roughnessmap_fragment>','float roughnessFactor=.50+.34*texture2D(uGrit,vP.xz*vec2(.012,.05)).r;'); };
   m.customProgramCacheKey=()=>'planken'; return m;
@@ -81,9 +87,10 @@ function awning() { // zeil boven de kraam, met een geschulpte rand aan de kant 
   for (const s of [-1,1]) L.push([new THREE.CylinderGeometry(3.4,3.8,330,10).translate(s*170,-20,EDGE-10),'#5c3a26']); L.push([new THREE.CylinderGeometry(2.4,2.4,480,8).rotateZ(Math.PI/2).translate(0,139,-66),'#5c3a26']); return join(L);
 }
 const pendant=()=>bake((g,{ lathe,rod,disc })=>{ shine(lathe(g,'#1f5a48',[[2.2,13.5],[3.2,12.6],[4.4,9.6],[7.6,6.2],[13,2.6],[15.8,.4],[16,0],[15.5,.2],[12.6,2.2],[7.2,5.6],[2,8.4]],56),.55); shine(lathe(g,'#d9a441',[[15.7,-.2],[16.3,.1],[16.2,.7],[15.8,.5]],56),.9); shine(disc(g,'#c08a35',0,14.4,0,2.4,2.6,1.6,20),.9); rod(g,'#1b1a1d',[0,15,0],[0,70,0],.35); });
+let streets;
 export function market(root,u,glow) {
-  dome(root,DUSK,u); square(root,u); const back=new THREE.Mesh(town(),new THREE.MeshBasicMaterial({ vertexColors:true })); back.frustumCulled=false; root.add(back); strings(root,glow);
-  const top=new THREE.Mesh(new THREE.BoxGeometry(620,5,250).translate(0,-2.5,EDGE+125),planks(u)); top.receiveShadow=true; root.add(top);
+  dome(root,DUSK,u); square(root,u); const back=new THREE.Mesh(streets??=town(),leaning(new THREE.MeshBasicMaterial({ vertexColors:true }),u)); back.frustumCulled=false; root.add(back); strings(root,glow,u);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(620,5,250,90,1,50).translate(0,-2.5,EDGE+125),planks(u)); top.receiveShadow=true; root.add(top);
   const skin=sheen(), roof=new THREE.Mesh(awning(),new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.95,side:2,emissive:'#5a2a12',emissiveIntensity:.35 })); root.add(roof);
   const lamp=new THREE.Mesh(pendant(),skin); lamp.position.copy(LAMP); const bulb=new THREE.Mesh(new THREE.SphereGeometry(4.2,20,14),new THREE.MeshBasicMaterial({ color:'#fff2cf' })); bulb.position.copy(LAMP).y+=1.6; root.add(lamp,bulb);
   const halo=new THREE.Sprite(new THREE.SpriteMaterial({ map:glow,color:'#ffb45e',opacity:.75,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending })); halo.scale.setScalar(95); halo.position.copy(bulb.position); root.add(halo);
