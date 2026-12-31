@@ -54,9 +54,9 @@ function meadow() {
         vec3 stone=mix(vec3(.15,.145,.17),vec3(.5,.45,.41),smoothstep(.2,.8,layer*.55+crag*.5)); stone*=.45+.6*smoothstep(.28,.6,b*.5+c*.5)+.12*a; float tuft=mix(.5,hn(vAt*vec3(7.,2.,7.)),mid);
         diffuseColor.rgb=mix(diffuseColor.rgb*(.86+.28*tuft),stone,bare);`); }; return m;
 }
-function terrain() {
-  const A=230, B=200, pos=[], col=[], idx=[], c=new THREE.Color(), T=['#4d8748','#7dab55','#7c7a80','#b3aca6','#f7fbff','#5f8f4a'].map(k=>new THREE.Color(k));
-  for (let i=0;i<=B;i++) for (let j=0;j<=A;j++) { const v=i/B, z=24-63*v**.94, x=(j/A*2-1)*(23+20*v)-7+27*v; pos.push(x,land(x,z),z); if (i<B&&j<A) { const p=i*(A+1)+j, q=p+A+1; idx.push(p,p+1,q,p+1,q+1,q); } }
+function terrain(A=230,B=200,row=v=>24-63*v**.94,half=v=>23+20*v,mid=v=>-7+27*v) {
+  const pos=[], col=[], idx=[], c=new THREE.Color(), T=['#4d8748','#7dab55','#7c7a80','#b3aca6','#f7fbff','#5f8f4a'].map(k=>new THREE.Color(k));
+  for (let i=0;i<=B;i++) for (let j=0;j<=A;j++) { const v=i/B, z=row(v), x=(j/A*2-1)*half(v)+mid(v); pos.push(x,land(x,z),z); if (i<B&&j<A) { const p=i*(A+1)+j, q=p+A+1; idx.push(p,p+1,q,p+1,q+1,q); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); const N=g.attributes.normal;
   for (let i=0;i<pos.length/3;i++) { const [x,y,z]=[pos[i*3],pos[i*3+1],pos[i*3+2]], k=noise(x*.8,3,z*.8)*.6+.4*noise(x*3,1,z*3), s=N.getY(i)+(k-.5)*.16;
     c.copy(T[0]).lerp(T[1],smooth(.25,.75,k)).lerp(T[5],.6*smooth(6,11,y)); c.lerp(T[4],smooth(12.6,14,y+k*2.4)*smooth(.42,.6,s)); col.push(c.r,c.g,c.b); }
@@ -117,12 +117,13 @@ export function train(root,kit,item={}) {
     bed.push([sweep(S0,S1,[[-.32,-.12],[-.2,-.005],[.2,-.005],[.32,-.12]],4),'#8d8377']); for (const u of [-.09,.09]) bed.push([sweep(S0,S1,slab(u-.013,u+.013,-.01,.026),4),'#5b5560',{ gloss:.5 }]);
     B.forEach(([a,b],i)=>{ const u=i?.22:.27, o=i?.2:.35; for (const s of [-1,1]) { bed.push([sweep(a-o,b+o,slab(s*u-.05,s*u+.05,-.13,-.05),3),'#e4dac6'],[sweep(a-o,b+o,slab(s*u-.028,s*u+.028,-.05,i?.03:.055),3),'#cfc3ae']); } });
     const ties=[]; for (let s=S0;s<S1;s+=.17) ties.push(s);
-    return { stone,bed:join(bed),land:terrain(),cars:[carriage('kop'),carriage('mid')],tree:conifer(),chalet:chalet(),portal:portal(),ties,peaks:[peak(3),peak(11)] };
+    return { stone,bed:join(bed),land:terrain(),front:terrain(70,24,v=>110-88*v**.6,v=>120-60*v,()=>-20),cars:[carriage('kop'),carriage('mid')],tree:conifer(),chalet:chalet(),portal:portal(),ties,peaks:[peak(3),peak(11)] };
   })();
   const S=shapes, skin=matte({ roughness:.72 }), world=group(root), scene=root.parent, o3=new THREE.Object3D(), p0=V(), p1=V();
-  const fog=scene.fog=new THREE.Fog(scene.background,10,60);
-  scene.onBeforeRender=(r,s,cam)=>{ if (cam.far<260) { cam.far=260; cam.updateProjectionMatrix(); } };
-  mesh(world,S.land,meadow()); mesh(world,S.bed,skin); const wall=masonry(); for (const g of S.stone) mesh(world,g,wall);
+  const fog=scene.fog=new THREE.Fog(scene.background,10,60); let size=1;
+  // De mist begint achter de trein, hoe ver de camera ook staat: in de smalle strook van de uitslag is dat een heel eind.
+  scene.onBeforeRender=(r,s,cam)=>{ if (cam.far<260) { cam.far=260; cam.updateProjectionMatrix(); } const d=Math.max(9.5,cam.position.length()); fog.near=d+size*8; fog.far=d+size*95; };
+  const grass=meadow(); mesh(world,S.land,grass); mesh(world,S.front,grass,0,-.12,0); mesh(world,S.bed,skin); const wall=masonry(); for (const g of S.stone) mesh(world,g,wall);
   const face=(o,s,back)=>{ way.at(s,p0); way.at(s+(back?-.1:.1),p1); o.position.copy(p0); o.rotation.set(0,Math.atan2(p1.x-p0.x,p1.z-p0.z),0); };
   const tie=batch(world,new THREE.BoxGeometry(.3,.02,.05),'#6b5145',S.ties.length); tie.update(S.ties.length,(o,i)=>{ face(o,S.ties[i]); });
   // Tunnels: links in de rots en helemaal boven.
@@ -156,7 +157,7 @@ export function train(root,kit,item={}) {
         was=now; // Eerst het viaduct van dichtbij, daarna steeds meer van de berg.
         const a=smooth(4,22,now), b=smooth(16,most*.92,now), f=(p,q,r)=>mix(mix(p,q,a),r,b), top=RISE*(HEAD+now*PITCH);
         const s=box([[f(-8.2,-7.8,-10),f(.6,8.4,10),f(-2.7,-3.6,-3.6),f(1.1,2.0,top+1.6),f(-1,-3,-2-.155*now),f(1.6,2,2.4)]]);
-        fog.near=9.5+s*8; fog.far=9.5+s*95;
+        size=s;
       }
     },
   };
