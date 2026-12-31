@@ -52,7 +52,7 @@ export function shoe(ankle,dir,color,sole='#241a18',q=1,up=[0,1,0],pump=false) {
   return out;
 }
 
-function trousers(p,color,{ wide=1,hem=.032,cell=.0125,crease=true,under=0 }) {
+function trousers(p,color,{ wide=1,hem=.032,cell=.0125,crease=true,under=0,drape }) {
   const c=new Body(color,.03), P=p.P;
   egg(c,P,[0,-.01,-.004],[.158*wide,.12,.108],.04); egg(c,P,[0,-.07,-.05],[.14*wide,.09,.08],.04);
   p.legs.forEach((l,i)=>{
@@ -65,7 +65,7 @@ function trousers(p,color,{ wide=1,hem=.032,cell=.0125,crease=true,under=0 }) {
   c.rough((x,y,z)=>{
     const l=p.legs[x>P.o[0]?0:1], near=Math.exp(-(((y-l.ankle[1]-.06)/.055)**2)), knee=Math.exp(-(((y-l.knee[1])/.07)**2));
     const a=x*30+z*22;
-    return .005*near*Math.sin(y*82+a*.9+3.4*noise(x*12,y*7,z*12))+.0035*knee*Math.sin(y*60-a*1.6)+.004*(noise(x*13+4,y*5,z*13)-.5);
+    return .005*near*Math.sin(y*82+a*.9+3.4*noise(x*12,y*7,z*12))+.0035*knee*Math.sin(y*60-a*1.6)+.004*(noise(x*13+4,y*5,z*13)-.5)+(drape?drape.pants(x,y,z):0); // drape: eigen plooien van een figuur
   });
   const top=under?under+.05:P.o[1]+.14, xs=p.legs.flatMap(l=>[l.knee[0],l.ankle[0]]).concat(P.o[0]), zs=p.legs.flatMap(l=>[l.knee[2],l.ankle[2]]).concat(P.o[2]), ys=p.legs.map(l=>l.ankle[1]);
   return [c,c.build({ cell,box:[Math.min(...xs)-.19,Math.min(...ys)-.09,Math.min(...zs)-.18,Math.max(...xs)+.19,top,Math.max(...zs)+.18],shade:.9 })];
@@ -95,7 +95,7 @@ function top(p,o) {
     let w=0;
     for (const a of p.arms) { const d=Math.hypot(x-a.elbow[0],y-a.elbow[1],z-a.elbow[2]); if (d<.14) w+=.006*(1-d/.14)*Math.sin(y*88+z*50+x*30); }
     const waist=Math.exp(-(((y-A.o[1]-.02)/.09)**2));
-    return w+.004*waist*Math.sin(y*60+Math.abs(x)*55)*(z>0?.6:1)+.005*(noise(x*11,y*6,z*11)-.5);
+    return w+.004*waist*Math.sin(y*60+Math.abs(x)*55)*(z>0?.6:1)+.005*(noise(x*11,y*6,z*11)-.5)+(o.drape?o.drape.coat(x,y,z):0);
   });
   return [c,wrists];
 }

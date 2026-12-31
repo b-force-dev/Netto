@@ -1,4 +1,4 @@
-// Drie hoogtes, elk in een eigen wereld. Naast het onderwerp staan gewone mensen en dingen op ware grootte.
+// Drie hoogtes, elk in een eigen wereld. De langste man staat in mainstreet.js.
 import * as THREE from 'three';
 import { calm, clamp } from '../worlds.js';
 import { join } from '../clay.js';
@@ -9,6 +9,7 @@ import { noise, place } from './anatomy.js';
 import { person } from './tailor.js';
 import { jumper } from './flop.js';
 import { david } from './marble.js';
+import { giant } from './mainstreet.js';
 
 // Het getal glijdt op een verhoudingsschaal, zodat klein en groot even rustig bewegen.
 function glide(start) {
@@ -29,63 +30,6 @@ function actor(parent,kit,key,cm,look) {
   const g=kit.group(parent), k=cm/q.tall, slim=look.slim||1, [x,y,z]=q.at.p(0,-.06*q.big,-.02*q.big), neck=kit.group(g,x*k*slim,y*k,z*k*slim), m=matte(), s=kit.group(g); s.scale.set(k*slim,k,k*slim); neck.scale.setScalar(k);
   kit.mesh(s,q.body,m); neck.quaternion.setFromRotationMatrix(q.at.matrix()); const turn=kit.group(neck); kit.mesh(turn,q.head,m).scale.setScalar(q.big);
   return { g,eye:.93*cm,look(up,side=0) { turn.rotation.set(-up,side,0,'YXZ'); } };
-}
-
-/* ---------- 1. de langste man ---------- */
-// De voordeur van een houten huis rond 1940: deur van 205 cm, trede, lantaarn en een klein afdak.
-const porch=()=>bake((g,{ box,ball,rod,disc,lathe,mesh })=>{
-  const wall='#f4ead6', white='#fffaf0', door='#2c7a68', deep='#205c4f', brass='#e0a93c';
-  for (let i=0;i<19;i++) box(g,i%2?wall:'#efe3cc',0,14+i*14.4,-14,158,14.2,18,1).rotation.x=.05;
-  for (const s of [-1,1]) box(g,white,s*80,144,-13,9,288,24,1.5);
-  box(g,white,0,287,-10,180,9,36,2); box(g,'#c9553f',0,294,-9,186,7,42,2);
-  box(g,'#b9b3ad',0,6,6,128,12,58,2.5); 
-  for (const s of [-1,1]) box(g,white,s*54,121,-2,13,218,12,1.5);
-  box(g,white,0,236,-1,126,13,15,2); box(g,white,0,244,1,134,5,20,1.5);
-  box(g,door,0,114,-3,95,204,7,1.5);
-  for (const x of [-22,22]) { box(g,deep,x,48,.8,34,54,1.5,.6); box(g,door,x,48,1.6,26,46,2.5,1); box(g,deep,x,102,.8,34,36,1.5,.6); box(g,door,x,102,1.6,26,28,2.5,1); }
-  for (const x of [-22,22]) for (const y of [150,182]) { box(g,deep,x,y,.8,36,29,1.5,.6); box(g,'#ffe1a0',x,y,1.7,30,23,1,.5); }
-  ball(g,brass,38,112,5,3.6); disc(g,brass,38,112,1,5,2,5,18).rotation.x=Math.PI/2; box(g,brass,0,126,1.5,24,5,1.5,.6);
-  rod(g,'#2a2f45',[69,196,-3],[69,196,10],1.4); box(g,'#ffd98a',69,186,11,8,14,8,1); box(g,'#2a2f45',69,194.5,11,12,3,12,1); box(g,'#2a2f45',69,178,11,10,2,10,.8);
-  // Buxus in een pot.
-  lathe(g,'#c86a45',[[0,0],[13,0],[17,26],[19,26],[19,31],[15,31],[14,27],[0,27]],30).position.set(66,0,34);
-  for (let i=0;i<46;i++) { const y=1-i/45*1.7, r=Math.sqrt(Math.max(0,1-y*y)), a=i*2.4; mesh(g,new THREE.SphereGeometry(6.4,10,7),['#3f8f58','#4da468','#358050'][i%3],66+Math.sin(a)*r*15,48+y*16,34+Math.cos(a)*r*15); }
-});
-const TALL={ style:'parted',hair:'#54362a',glasses:'#33271f',coat:'#a2714a',pants:'#8f6240',tie:'#8c2f38',shoes:'#43281f',buttons:'#3a261b',head:.92,slim:.87,rough:1.28,trim:.95,smile:1,pose:{
-  H:[0,1.655,.014],
-  legs:[{ knee:[.118,.505,.03],ankle:[.142,.085,.03],front:[.35,0,1] },{ knee:[-.1,.505,.014],ankle:[-.104,.085,-.02],front:[-.12,0,1] }],
-  arms:[{ elbow:[.262,1.185,.0],wrist:[.255,.945,.085],front:[.1,0,1] },{ elbow:[-.262,1.178,-.035],wrist:[-.256,.925,.02],front:[-.1,0,1] }] } };
-const WIFE={ female:true,kind:'sweater',style:'bun',hair:'#3a211f',coat:'#ef5b4a',skirt:'#f6d9a4',belt:'#7a2f35',shoes:'#7a2f35',length:.5,skin:'#e3b08d',rough:1.75,smile:1,cuff:.09,pose:{
-  H:[0,1.64,.008],
-  legs:[{ knee:[.066,.5,.015],ankle:[.07,.085,-.01],front:[.15,0,1] },{ knee:[-.07,.5,.02],ankle:[-.09,.085,.035],front:[-.25,0,1] }],
-  arms:[{ elbow:[.215,1.2,-.04],wrist:[.12,1.045,.13],front:[.3,0,1],down:[-.85,.1,.35],palm:[0,-.2,-1],hand:{ curl:[.35,.4,.45,.5] } },{ elbow:[-.215,1.2,-.04],wrist:[-.12,1.02,.12],front:[-.3,0,1],down:[.85,.05,.4],palm:[0,-.2,-1],hand:{ curl:[.35,.4,.45,.5] } }] } };
-function height(root,kit) {
-  const { group,mesh }=kit;
-  mood(root,{ sky:1.35,key:3,rim:2.4,from:[-6,8,9] });
-  const floor=group(root,0,-3.35,0), a=new THREE.Color('#1f62b4'), b=new THREE.Color('#2f7bd0'), tone=new THREE.Color();
-  ground(floor,{ rx:8,rz:5.5,fade:.6,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.9,3,z*.9)) });
-  const world=group(floor), house=group(world,98,0,-52), ink='#071f4c'; house.rotation.y=-.2;
-  mesh(house,once('porch',porch),matte());
-  blot(house,150,60,ink,.55,.5).position.set(0,.5,6);
-  const man=actor(world,kit,'tall',100,TALL), wife=actor(world,kit,'wife',168,WIFE);
-  const under=blot(man.g,34,22,ink,.62,.35); under.position.z=4; blot(wife.g,46,34,ink,.55,.5);
-  const puff=kit.clouds(root,'#dcecff',[[-4.3,2.7,-3.8,.5],[4.2,3.0,-4,.5]]), mist=skyline(root,kit,'#ffffff'), tall=glide(178);
-  let some=0;
-  return {
-    height:7.4,width:6.5,dir:[.7,.95,10],look:[0,.05,0],halo:'#7fd0ff',
-    set(n) { some=n; tall.set(n); },
-    update(t,dt) {
-      const n=tall.step(dt), k=dt?1-Math.exp(-dt*6):1, fit=6.75/both(n*1.02,300);
-      world.scale.setScalar(fit);
-      // De man staat links van zijn vrouw en schuift op naarmate hij breder wordt.
-      const x=-26-.2*n; man.g.position.set(x,0,18); man.g.scale.setScalar(n/100); man.g.rotation.y=.3;
-      wife.g.position.set(30,0,22); wife.g.rotation.y=-1.0;
-      // Zij kijken elkaar aan: hoe langer hij is, hoe verder haar hoofd omhoog gaat en het zijne omlaag.
-      const far=Math.max(60,30-x), up=Math.atan2(n*.93-wife.eye,far), sway=.02*Math.sin(t*.7);
-      wife.look(clamp(up,-.6,.78)+sway,-.3); man.look(clamp(-up,-.42,.6)-sway,.5);
-      const left=x-.17*n, right=190; world.position.x=-(left+right)/2*fit*clamp(1.15-n/1500,.15,1);
-      puff(t); mist(some?n:0,t,k);
-    },
-  };
 }
 
 /* ---------- 2. hoogspringen ---------- */
@@ -171,4 +115,4 @@ function sculpture(root,kit,item) {
     },
   };
 }
-export default [height,highJump,sculpture];
+export default [giant,highJump,sculpture];
