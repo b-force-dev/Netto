@@ -11,6 +11,7 @@ import { glide } from './flow.js';
 import { framing, smooth } from './diorama.js';
 import { mood, species, tick } from './growth.js';
 import { Body, noise } from './anatomy.js';
+import { figure } from './people.js';
 
 const DIR=[.42,.27,1], DROPS=1500;
 const HOLES=[[1.9,5.6,3.7,1.75,.85],[-5.6,4.1,2.2,1.5,.62],[7.6,2.4,2.0,1.7,.6],[-9.6,-.6,2.4,2.2,.6],[11.5,-2.5,2.8,2,.6]];
@@ -26,9 +27,9 @@ function land(x,z) {
   const d=Math.max(0,steep(x,z)); return h+15*(1-Math.exp(-d*d*.032))+Math.min(d,1.5)*(.5*noise(x*1.7,h*.6,z*1.7)+.35*noise(x*3.9,h*1.3,z*3.9)-.4)-.62*smooth(8.2,10.6,z+.9*Math.sin(x*.32))*(1-smooth(12.6,15.4,z+.9*Math.sin(x*.32+.5)));
 }
 function valley() {
-  const A=190, B=150, pos=[], col=[], idx=[], c=new THREE.Color(), tone=['#4f8a47','#82b75a','#2d6a48','#6fae62','#7a6a4c'].map(k=>new THREE.Color(k));
+  const A=250, B=150, pos=[], col=[], idx=[], c=new THREE.Color(), tone=['#4f8a47','#82b75a','#2d6a48','#6fae62','#7a6a4c'].map(k=>new THREE.Color(k));
   for (let i=0;i<=B;i++) for (let j=0;j<=A;j++) {
-    const v=i/B, z=24-51*v, x=(j/A*2-1)*(13+25*v), h=land(x,z), d=steep(x,z), k=noise(x*.7,2,z*.7)*.65+.35*noise(x*2.7,6,z*2.7);
+    const v=i/B, z=24-51*v, x=(j/A*2-1)*(16+42*v), h=land(x,z), d=steep(x,z), k=noise(x*.7,2,z*.7)*.65+.35*noise(x*2.7,6,z*2.7);
     pos.push(x,h,z); c.copy(tone[0]).lerp(tone[1],k);
     if (d>0) c.lerp(tone[2].clone().lerp(tone[3],smooth(.2,.95,crease(x))*.45+.9*(noise(x*2.1,h*1.1,z*2.1)-.25)),smooth(0,1.2,d));
     c.lerp(tone[4],.75*smooth(-.22,-.6,h)); col.push(c.r,c.g,c.b,1-smooth(9.5,13.6,h));
@@ -73,12 +74,18 @@ function cottage() {
     const rail=(x0,x1)=>{ box(g,'#fbf4e2',(x0+x1)/2,1.45,3.12,x1-x0,.07,.1,.015); box(g,'#fbf4e2',(x0+x1)/2,.84,3.12,x1-x0,.05,.06); const n=Math.round((x1-x0)/.17); for (let i=1;i<n;i++) box(g,'#fbf4e2',x0+(x1-x0)*i/n,1.14,3.12,.035,.58,.035); };
     rail(-3.2,-1.15); rail(1.15,3.2); for (const s of [-1,1]) { box(g,'#fbf4e2',s*3.2,1.45,2.2,.1,.07,1.85,.015); for (let i=0;i<10;i++) box(g,'#fbf4e2',s*3.2,1.12,1.4+i*.17,.035,.62,.035); }
     for (let i=0;i<4;i++) box(g,'#a98a68',0,F-.12-i*.17,3.42+i*.24,1.9,.06,.3,.01); for (const s of [-1,1]) { rod(g,'#8a6d52',[s*.95,F-.1,3.25],[s*.95,-.05,4.3],.06); }
-    // Schommelstoel en een plant op de veranda, een surfplank tegen de wand.
-    const c=group(g,2.25,F+.03,2.3); c.rotation.y=-.35; for (const s of [-1,1]) { rod(c,'#7c5138',[s*.25,.1,.25],[s*.25,.62,.22],.022); rod(c,'#7c5138',[s*.25,.1,-.2],[s*.27,1.12,-.36],.022); rod(c,'#7c5138',[s*.27,.62,.26],[s*.27,.64,-.26],.026); for (let i=0;i<5;i++) rod(c,'#6b442e',[s*.25,.05+.012*(i-2.5)**2,-.42+i*.17],[s*.25,.05+.012*(i-1.5)**2,-.25+i*.17],.022); } box(c,'#96664a',0,.4,.02,.52,.05,.5,.02); for (let i=0;i<5;i++) rod(c,'#96664a',[-.18+i*.09,.42,-.22],[-.18+i*.09,1.08,-.35],.014); rod(c,'#7c5138',[-.29,1.1,-.355],[.29,1.1,-.355],.03);
-    const b=group(g,-3.02,F+1.12,1.62); b.rotation.set(-.13,.5,.05); shine(ball(b,'#f2b84b',0,0,0,.25,1.12,.045),.7); shine(ball(b,'#e9654a',0,.0,.012,.045,1.08,.045),.7);
+    // Een plant op de veranda.
     disc(g,'#b8623f',-.98,F+.17,2.75,.12,.3,.17,16); for (let i=0;i<9;i++) { const a=i*2.4; const l=ball(g,i%2?'#4f9f58':'#6cb866',-.98+Math.cos(a)*.13,F+.46+.03*(i%4),2.75+Math.sin(a)*.13,.035,.2,.02); l.rotation.set(Math.sin(a)*.7,-a,-Math.cos(a)*.7); }
   },roof);
 }
+// Een vakantieganger met zijn surfplank, wachtend op droog weer. Eén kokosnoot per dag; ondertussen groeien zijn baard en het mos op de plank.
+const TALL=1.78, COCO=.086;
+const surfer=()=>figure({ skin:'#dba07a',hair:'#6b4024',mouth:'calm',coat:'#e8506e',sleeve:'#dba07a',trousers:'#dba07a',shoe:'#dba07a',cell:.0125,turn:[-.12,.12,0],
+  arms:[[[.2,.62,.03],[.31,.7,.05]],[[-.215,.61,-.03],[-.1,.5,.06]]],legs:[[[.055,.27,.015],[.065,.05,0]],[[-.055,.27,.02],[-.075,.05,.02]]],toes:[[.3,1],[-.4,1]],
+  extra:c=>{ const o=x=>({ c:x,k:.012,edge:.005 }); for (const s of [-1,1]) { c.limb([s*.046,.46,0],[s*.055,.3,.015],.066,.064,o('#2f7fc4')); c.limb([s*.1,.745,0],[s*.175,.655,.018*s],.05,.047,o('#e8506e')); } for (let i=0;i<26;i++) { const a=i*2.4, y=.52+.24*((i*.618)%1); c.paint([Math.sin(a)*.09,y,Math.cos(a)*.09],[.022,.02,.03],i%2?'#ffe9b8':'#ffc04a',{ soft:.3 }); } } });
+function whiskers() { const c=new Body('#7a4a2a',.02); c.ball([0,.01,-.01],[.045,.045,.035]).limb([0,-.08,0],[0,-.72,.0],.046,.04,{ k:.05 }).limb([0,-.72,0],[0,-1,0],.038,.006,{ k:.04 }); c.rough((x,y,z)=>.006*Math.sin(x*170+Math.sin(y*15)*2)); return join([[c.build({ cell:.0095,box:[-.08,-1.04,-.07,.08,.08,.07],shade:.7 }),null]]); }
+const coconut=()=>join([[new THREE.SphereGeometry(COCO,9,6),'#7b4c2c'],[new THREE.CylinderGeometry(.044,.052,.012,9).translate(0,.073,0),'#fff6e2'],[new THREE.CylinderGeometry(.006,.006,.12,4).rotateZ(-.35).translate(.03,.12,0),'#ff7f9a']]);
+const HEAP=(()=>{ const out=[]; for (const s of [-1,1]) { const L=[]; for (let k=0;k<8;k++) for (let i=0;i<11-k;i++) for (let j=0;j<8-k;j++) L.push([s*(1.36+(i+k/2)*COCO*1.98),.655+COCO+k*COCO*1.44,2.95-(j+k/2)*COCO*1.98,k+.02*i+.09*j]); out.push(L.sort((a,b)=>a[3]-b[3])); } return out[1].flatMap((p,i)=>[out[0][i],p]); })();
 // Een haan op de leuning. Die lopen op Hawaï overal los rond.
 function rooster() {
   const b=new Body('#b5532c',.04); b.ball([0,.25,0],[.105,.115,.16]).limb([0,.29,.08],[0,.47,.13],.075,.045,{ k:.05,c:'#e08a35' }).ball([0,.5,.145],[.045,.045,.05],{ c:'#d9782f' });
@@ -118,7 +125,7 @@ const canopy=()=>{ const c=new Body('#2f7a4d',.3); c.ball([0,1.3,0],[1.1,.95,1])
 let shapes;
 export function ranch(root,kit) {
   mood(root,{ sky:1.75,key:2.1,rim:1.6,skyColor:'#eaf7f4',groundColor:'#5d7f77',keyColor:'#fff0d6',rimColor:'#a8efe4',from:[5,8,6] });
-  shapes??={ valley:valley(),falls:falls(),house:cottage(),rooster:rooster(),trunk:trunk(),palm:palmTop(),fern:fern(),taro:taro(),ti:ti(),tuft:tuft(),bush:hibiscus(),canopy:canopy() };
+  shapes??={ valley:valley(),falls:falls(),house:cottage(),rooster:rooster(),trunk:trunk(),palm:palmTop(),fern:fern(),taro:taro(),ti:ti(),tuft:tuft(),bush:hibiscus(),canopy:canopy(),surfer:surfer(),beard:whiskers(),coconut:coconut() };
   const { group,mesh,batch }=kit, S=shapes, skin=matte({ roughness:.7 }), world=group(root), scene=root.parent, both=THREE.DoubleSide;
   const fog=scene.fog=new THREE.Fog(scene.background,8,20), clock={ value:0 }, lush={ value:0 }, flood={ value:-1 }, lift={ value:0 };
   const soil=new THREE.MeshStandardMaterial({ vertexColors:true,transparent:true,roughness:.95 });
@@ -151,6 +158,8 @@ export function ranch(root,kit) {
 
   /* ---------- huis en planten ---------- */
   const home=group(world), house=mesh(home,S.house,skin), bird=mesh(home,S.rooster,skin,-2.3,1.485,3.12); bird.rotation.y=-.75; bird.scale.setScalar(1.15);
+  const man=group(home,.12,.645,2.92); man.rotation.y=.32; man.scale.setScalar(TALL); mesh(man,S.surfer,skin); const beard=mesh(man,S.beard,skin,.006,.842,.066);
+  const plank=group(man,.35,.565,.04); plank.rotation.set(-.03,.1,-.05); kit.ball(plank,'#f7c64f',0,0,0,.15,.565,.026); kit.ball(plank,'#e9654a',0,0,.004,.028,.55,.026); const moss=batch(plank,new THREE.SphereGeometry(1,10,7),matte({ vertexColors:false,roughness:.95 }),46), nuts=batch(home,S.coconut,skin,HEAP.length); let eaten=-1;
   const leaf=new THREE.MeshStandardMaterial({ vertexColors:true,side:both,roughness:.7 });
   const palms=[[-5.7,-1.6,1.0,2.7],[-7.5,-3.9,1.22,.4],[6.6,-3.2,1.16,-.5],[9.4,-5.4,1.0,2.9]].map(([x,z,s,r])=>{ const g=group(world,x,land(x,z)-.1,z); g.scale.setScalar(s); g.rotation.y=r; mesh(g,S.trunk,skin); const top=mesh(g,S.palm,leaf,.9,6,0); return { g,top }; });
   const spots=(n,seed,pick)=>{ const o=new THREE.Object3D(), out=[]; for (let i=0;out.length<n&&i<n*12;i++) { const f=k=>rnd(i*13.7+seed*91+k*5.3), x=(f(1)*2-1)*15, z=8.5-18*f(2)**.8; if (Math.abs(x)<3.95&&z>-3.4&&z<3.9) continue; if (Math.abs(x)<1.25&&z>3&&z<5) continue; const h=land(x,z); if (!pick(x,z,h,f(3))) continue; o.position.set(x,h-.03,z); o.rotation.y=f(4)*tau; o.scale.setScalar(.7+.6*f(5)); o.updateMatrix(); out.push([out.length,o.matrix.clone(),new THREE.Color().setHSL(.3,.1,.86+.14*f(6))]); } return out; };
@@ -174,8 +183,11 @@ export function ranch(root,kit) {
       if (now!==was) {
         was=now; flood.value=water.position.y=y; water.visible=y>-.95; shade.mesh.material.opacity=.5*(1-smooth(-.1,.4,y)); lush.value=Math.min(1,Math.log(now/1.4)/Math.log(900/1.4))**1.15; const k=lush.value;
         [[.16,1],[.05,1],[.03,1],[.1,1]].forEach(([base,top],i)=>kinds[i].s.show(kinds[i].n*(base+(top-base)*k),.72+.4*k)); bush.show(2+8*k,.75+.4*k);
+        const days=Math.min(HEAP.length,Math.floor(now+.001)); if (days!==eaten) { eaten=days; nuts.update(days,(o,i)=>{ const [x,y,z]=HEAP[i]; o.position.set(x,y,z); o.rotation.set(.5*(rnd(i*3)-.5),i*2.4,.5*(rnd(i*5)-.5)); return i%3?'#ffffff':'#e6d3c4'; }); }
+        const long=.8*(1-Math.exp(-now/1300)), green=smooth(1.1,3.1,Math.log10(now)); beard.visible=now>6; beard.scale.set(.7+.5*Math.min(1,long*4),Math.max(.04,long),1);
+        moss.update(green>.01?46:0,(o,i)=>{ const y=(rnd(i*3+1)*2-1)*.52, x=(rnd(i*5+2)*2-1)*.13*Math.sqrt(Math.max(0,1-(y/.56)**2)), r=Math.max(.001,smooth(.7*rnd(i*7),.35+.65*rnd(i*7),green))*(.022+.03*rnd(i*9)); o.position.set(x,y,.02*Math.sqrt(Math.max(0,1-(y/.565)**2-(x/.15)**2))+.004); o.scale.set(r*1.2,r*1.5,Math.max(.001,r*.28)); return ['#4f8f3e','#6aa848','#3d7a3c'][i%3]; });
         for (const p of palms) p.top.scale.setScalar(.84+.24*k); mist.forEach(s=>{ s.material.opacity=.34+.22*k; });
-        const s=box([[-4.7,4.9,-.4+up*.85,5.3+up*.85,-2,5.2]]); fog.near=s*8+5.5; fog.far=s*46+10;
+        const s=box([[-2.7,2.7,.1+up*.85,3.4+up*.85,.4,3.9]]); fog.near=s*8+5.5; fog.far=s*46+10;
       }
       lift.value=up; home.position.set(.35*free*Math.sin(t*.23),up+free*.07*Math.sin(t*1.1),0); home.rotation.set(free*.022*Math.sin(t*.9+1),free*.09*Math.sin(t*.19),free*(.03+.028*Math.sin(t*.8)));
       palms.forEach((p,i)=>{ p.top.rotation.set(.03*Math.sin(t*.9+i),0,.035*Math.sin(t*.7+i*2)); });
