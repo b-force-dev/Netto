@@ -77,44 +77,124 @@ function rover(root,kit) {
   return car;
 }
 
+
+// Een opengeklapte lander met drie driehoekige kleppen en een afrijplaat.
+function lander(parent,kit) {
+  const {group,box,disc,rod,plate,solid}=kit,platform=group(parent),body=group(platform);
+  disc(body,'#9b6447',0,.17,0,1.35,.32,1.37,6);
+  disc(body,foil,0,.353,0,1.19,.093,1.19,6);
+  for(let i=0;i<3;i++){
+    const flap=group(body);
+    flap.rotation.y=i*tau/3+Math.PI;
+    const points=[[-1.077,.811],[1.077,.811],[.126,2.597],[-.126,2.597]];
+    const panel=plate(flap,'#e5bf7c',points,.091,.024);
+    panel.rotation.x=Math.PI/2-.078;
+    panel.position.y=.137;
+    for(const s of [-1,1])rod(flap,foil,[s*1.07,.277,.804],[0,.418,2.591],.048);
+    rod(flap,silver,[0,.352,.915],[0,.411,2.42],.105);
+  }
+  for(const s of [-1,1]){
+    box(body,'#654143',s*.743,.418,0,.313,.08,1.527);
+    box(body,foil,s*1.103,.248,1.586,.524,.071,1.649).rotation.x=.255;
+  }
+  solid(body);
+  blot(platform,2.65,2.56,'#682924',.913,.018);
+  return platform;
+}
+
+const sidetrack=s=>2.79*Math.sin(.421*s);
+const slope=s=>1.175*Math.cos(.421*s);
+const craters=[[-2.385,4.52,1.96],[2.857,10.36,2.474],[-3.4,16.12,2.037],
+  [6.79,4.109,1.516],[-7,8.32,1.71],[-6.43,.57,1.186],[6.768,15.416,1.817]];
+
+function terrain(x,s) {
+  let y=0;
+  for(const [cx,cs,r] of craters){
+    const d=Math.sqrt((x-cx)**2+(s-cs)**2)/r;
+    if(d<1.6)y+=r*(.18*Math.exp(-32*(d-.9)**2)-.312*Math.max(0,1-d*d));
+  }
+  const bank=Math.min(1,Math.max(0,Math.abs(x-sidetrack(s))-1.45));
+  y+=bank*(.256*Math.sin(.574*x+.873*s)+.215*Math.cos(1.412*s-.641*x));
+  y+=Math.min(1,Math.max(0,(s-2)*.24))*(.21*Math.sin(s*1.384)+.056*Math.cos(x*2.561));
+  return y+Math.max(0,s-11.71)*(.188+.213*noise(x*.732,0,s*.531))-Math.max(0,s-16.82)**2*.67;
+}
+
+// Het profiel op beide sporen zit in hetzelfde oppervlak als de kraters.
+// Zo volgen de afdrukken ook de hoogteverschillen in de bochten.
+function sand(distance,landing) {
+  const mat=paint();
+  mat.onBeforeCompile=shader=>{
+    shader.uniforms.end=distance;
+    shader.uniforms.landing=landing;
+    shader.vertexShader='varying vec2 ground;uniform vec3 landing;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nground=vec2(position.x,-position.z);\ntransformed.y=mix(landing.y-.01,position.y,smoothstep(1.7,2.7,length(position.xz-landing.xz)));');
+    shader.fragmentShader='varying vec2 ground;uniform float end;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      float s=ground.y;
+      for(int i=0;i<3;i++){
+        float slope=1.175*cos(.421*s);
+        s+=((ground.x-2.79*sin(.421*s))*slope+ground.y-s)/(1.+slope*slope);
+      }
+      float offset=length(ground-vec2(2.79*sin(.421*s),s))-1.122;
+      float edge=abs(offset);
+      float stamp=abs(fract(4.8*s+.396*sin(.842*s)+.46*offset)-.5);
+      float tread=smoothstep(.12,.34,stamp);
+      float mask=(1.-smoothstep(.128,.207,edge))*step(.68,s)*step(s,end);
+      float lip=1.-smoothstep(.016,.052,abs(edge-.214));
+      diffuseColor.rgb*=1.+.33*lip*step(.68,s)*step(s,end)-mask*(.49+.36*tread);
+    `);
+  };
+  return mat;
+}
+
 export function opportunity(root,kit) {
   const {group,mesh,batch,ball}=kit;
   mood(root,{keyColor:'#ffdfb4',skyColor:'#f6cecf',rimColor:'#ffd486',key:2.68,sky:1.04});
-  root.parent.fog=new THREE.FogExp2('#dc8872',.029);
-  const mars=group(root,0,-1.25,0),path=group(mars),car=rover(path,kit);
-  path.rotation.y=.72;
-  mesh(mars,surface(130,92,(u,v)=>{
-    const x=(u-.5)*35,z=8-v*25;
-    return [x,-.003+Math.max(0,-z-4.7)*.169*noise(x*.51,0,z*.581),z];
-  },(u,v,x,y,z)=>mix('#9e4327','#dd8541',noise(x*2,4,z*3)*.65+.35*noise(x*.64,2,z))),paint());
-  const rocks=batch(path,new THREE.DodecahedronGeometry(1,0),'#ffffff',210);
-  rocks.update(210,(o,i)=>{
-    const size=.04+.244*rnd(i+92)**4;
-    o.position.set(rnd(i)*17-7,-.018,(i%2?1:-1)*(2.06+rnd(i+121)*5.08));
+  root.parent.fog=new THREE.FogExp2('#dc8872',.026);
+  const mars=group(root),car=rover(mars,kit),platform=lander(mars,kit),distance={value:0};
+  car.rotation.y=Math.atan2(1,slope(0));
+  mesh(mars,surface(182,178,(u,v)=>{
+    const x=(u-.5)*36,s=-9+31*v;
+    return [x,terrain(x,s)-.009,-s];
+  },(u,v,x,y,z)=>{
+    const tint=mix('#963926','#ee9148',noise(x*1.8,4,z*2.7)*.477+.523*noise(x*.441,2,z*.776));
+    for(const [cx,cs,r] of craters){
+      const d=((x-cx)**2+(z+cs)**2)/(r*r);
+      if(d<1.6)tint.multiplyScalar(1-.48*Math.max(0,1-d)+.32*Math.exp(-12*(d-.93)**2));
+    }
+    return tint;
+  }),sand(distance,{value:platform.position}));
+  const rocks=batch(mars,new THREE.DodecahedronGeometry(1,0),'#ffffff',346);
+  rocks.update(346,(o,i)=>{
+    const size=.04+.284*rnd(i+92)**4;
+    const s=rnd(i)*21-4,x=sidetrack(s)+(i%2?1:-1)*(2.39+7.82*rnd(i+83));
+    o.position.set(x,terrain(x,s)-.018,-s);
     o.scale.set(size*1.62,size*.83,size);
     o.rotation.set(i,.17*i,0);
     return i%2?'#8a3925':'#b8572e';
   });
-  const print=batch(path,new THREE.BoxGeometry(.046,.016,.287),'#733320',168);
-  const tracks=kit.group(path);
-  for(const s of [-1,1])kit.box(tracks,'#ae522c',.5,-.008,s*1.123,1,.021,.299);
-  ball(root,kit.flat('#ffecd1'),-5.73,-.026,-19,.98);
-  light(root,'#ffb974',-5.73,-.026,-17.94,9);
-  let progress=.36,goal=progress;
-  return {width:6.35,height:5.59,dir:[0,4.27,10],halo:'#ff9966',
-    set(n){goal=n?n/(n+43):.36;},
+  const sun=group(root);
+  ball(sun,kit.flat('#ffecd1'),0,0,0,.941);
+  light(sun,'#ffb974',0,0,1.14,8);
+  let progress=.334,goal=progress;
+  return {width:6.82,height:6.95,dir:[0,0,10],halo:'#ff9966',
+    set(n){goal=n?n/(n+43):.334;},
     update(t,dt) {
       progress+=(goal-progress)*glide(dt);
-      const length=.12+progress*8.15;
-      car.position.x=.584-2.423*progress;
-      tracks.position.x=car.position.x+1.068;
-      tracks.scale.x=length;
-      path.scale.setScalar(1.18-.356*progress);
-      path.position.x=-.16;
-      print.update(2*Math.floor(length/.101),(o,i)=>{
-        const x=tracks.position.x+Math.floor(i/2)*.101;
-        o.position.set(x,.003,(i%2?1:-1)*1.123);
-        o.rotation.y=.139;
-      });
+      const f=progress,s=3.07+17.1*f+Math.max(0,f-.74)*13;
+      distance.value=s;
+      platform.position.set(sidetrack(s),terrain(sidetrack(s),s),-s);
+      // De uiteinden van de twee rijplaten sluiten aan op de wielsporen.
+      let run=2.28;
+      for(let i=0;i<4;i++){
+        const turn=(sidetrack(s)-sidetrack(s-run))/run;
+        platform.rotation.y=-Math.atan(turn);
+        run=2.28*Math.cos(platform.rotation.y);
+      }
+      platform.visible=s<21.32;
+      mars.position.set(-1.26+.89*f,-1.7-.541*f,1);
+      mars.scale.setScalar(.867-.563*Math.sqrt(f)+.084*f**4);
+      mars.rotation.x=.298+.561*f;
+      sun.position.set(-5.448,6.334+1.12*f,-19);
     }};
 }
