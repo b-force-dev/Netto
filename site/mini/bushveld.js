@@ -4,19 +4,18 @@ import { noise, wire } from '../clay.js';
 import { V, rnd, clamp } from '../worlds.js';
 import { tau } from './kit.js';
 import { smooth } from './diorama.js';
+import { ruis, RUIS } from '../ruis.js';
 
-const RUIS=`float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-  float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }`;
 /* De kleur van de lucht laag bij de grond. Alles in de verte lost hierin op, dus land en lucht passen altijd. */
 const HAZE=`uniform vec3 sun;
   vec3 hex(float r,float g,float b){ return pow(vec3(r,g,b)/255.,vec3(2.2)); }
   float toward(vec3 d){ return pow(max(dot(normalize(d.xz+1e-5),normalize(sun.xz))*.5+.5,0.),9.); }
   vec3 haze(vec3 d){ return mix(hex(224.,122.,86.),hex(255.,196.,112.),toward(d)); }`;
-export const air={ sun:{ value:V(-.4,.12,-1).normalize() }, time:{ value:0 }, heap:{ value:new THREE.Vector4(0,0,0,0) }, green:{ value:0 } };
+export const air={ sun:{ value:V(-.4,.12,-1).normalize() }, time:{ value:0 }, heap:{ value:new THREE.Vector4(0,0,0,0) }, green:{ value:0 }, ruis };
 
-// De lucht is het eerste wat klaargezet wordt. Zij zet meteen de echte schaduwen aan, voordat de rest volgt.
+// De lucht. Zij vraagt meteen om echte schaduwen, zodat de rest daar al rekening mee houdt.
 export function heaven(root) {
-  const m=new THREE.ShaderMaterial({ side:THREE.BackSide,depthTest:false,depthWrite:false,fog:false,uniforms:{ sun:air.sun,time:air.time },
+  const m=new THREE.ShaderMaterial({ side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{ sun:air.sun,time:air.time,ruis },
     vertexShader:'varying vec3 dir; void main(){ dir=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww; }',
     fragmentShader:`varying vec3 dir; uniform float time; ${RUIS} ${HAZE}
       void main(){
@@ -37,9 +36,9 @@ export function heaven(root) {
         #include <colorspace_fragment>
         gl_FragColor.rgb+=(h2(gl_FragCoord.xy*.013)-.5)/255.;
       }` });
-  m.onBeforeCompile=(_,r)=>{ if (r?.shadowMap) { r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; } };
+  root.parent.userData.shadows=THREE.PCFSoftShadowMap;
   const dome=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),m);
-  dome.frustumCulled=false; dome.renderOrder=-10;
+  dome.frustumCulled=false; dome.renderOrder=10; // als laatste, dan rekent hij alleen waar je lucht ziet
   root.add(dome);
   return dome;
 }
@@ -105,8 +104,37 @@ function flora() {
 // Vak (i, j) van het plaatje; v = 0 is de onderkant van de tekening.
 const cell=(i,j,u,v)=>[(i+.02+.96*u)/2,(j+.98-.96*v)/2];
 
+const LOD=`#include <map_fragment>
+  { vec2 q=vMapUv*${SIZE}.; float lod=max(0.,.5*log2(max(dot(dFdx(q),dFdx(q)),dot(dFdy(q),dFdy(q))))); diffuseColor.a*=1.+lod*.28; }`;
 /* Mat groen waar het licht doorheen schijnt. De randen worden door de kaart zelf glad gemaakt. */
-export function leafy({ glow=.55,wind=0,grass=false,clear=.4,...options }={}) {
+/* quick: licht, schaduw en nevel per hoek van een blaadje in plaats van per beeldpunt. Voor veel klein blad tegelijk. */
+const QUICK=`#include <packing>
+  #include <lights_pars_begin>
+  varying vec3 vLight; varying vec4 vHaze;
+  #if NUM_DIR_LIGHT_SHADOWS > 0
+    uniform sampler2D directionalShadowMap[NUM_DIR_LIGHT_SHADOWS];
+    float shaded(vec4 at){
+      vec3 c=at.xyz/at.w; if (c.x<.01||c.x>.99||c.y<.01||c.y>.99||c.z>1.) return 1.;
+      float s=0.; for (int i=-1; i<=1; i++) for (int j=-1; j<=1; j++) s+=step(c.z+directionalLightShadows[0].shadowBias,unpackRGBAToDepth(texture2D(directionalShadowMap[0],c.xy+vec2(float(i),float(j))*1.5/directionalLightShadows[0].shadowMapSize)));
+      return s/9.;
+    }
+  #endif`;
+const LIGHT=`
+  vec3 nl=normalize(transformedNormal), sum=vec3(0.);
+  #if NUM_HEMI_LIGHTS > 0
+    sum+=mix(hemisphereLights[0].groundColor,hemisphereLights[0].skyColor,.5*dot(nl,hemisphereLights[0].direction)+.5);
+  #endif
+  #if NUM_DIR_LIGHTS > 0
+    for (int i=0; i<NUM_DIR_LIGHTS; i++) { float k=max(dot(nl,directionalLights[i].direction),0.);
+      #if NUM_DIR_LIGHT_SHADOWS > 0 && defined(USE_SHADOWMAP)
+        if (i==0) k*=shaded(vDirectionalShadowCoord[0]);
+      #endif
+      sum+=directionalLights[i].color*k; }
+  #endif
+  vec3 way=normalize(vW-cameraPosition); float far=length(vW-cameraPosition);
+  vLight=sum*RECIPROCAL_PI+hex(255.,190.,96.)*GLOW*(.35+.65*pow(max(dot(way,normalize(sun)),0.),3.));
+  vHaze=vec4(haze(way),1.-exp(-max(0.,far-9.)*.0135));`;
+export function leafy({ glow=.55,wind=0,grass=false,clear=.4,quick=false,...options }={}) {
   const m=new THREE.MeshLambertMaterial({ map:flora(),alphaTest:clear,alphaToCoverage:true,side:THREE.DoubleSide,vertexColors:true,...options });
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,air);
@@ -125,9 +153,16 @@ export function leafy({ glow=.55,wind=0,grass=false,clear=.4,...options }={}) {
           vw=instanceMatrix*vw;
         #endif
         vW=(modelMatrix*vw).xyz;`);
+    if (quick) {
+      sh.vertexShader=`${HAZE}\n`+sh.vertexShader.replace('#include <shadowmap_pars_vertex>','#include <shadowmap_pars_vertex>\n'+QUICK).replace('#include <fog_vertex>','#include <fog_vertex>\n'+LIGHT.replace('GLOW',glow.toFixed(2)));
+      sh.fragmentShader='varying vec3 vLight; varying vec4 vHaze;\n'+sh.fragmentShader
+        .replace('#include <map_fragment>',LOD).replace('#include <normal_fragment_begin>','').replace('#include <normal_fragment_maps>','')
+        .replace('#include <lights_lambert_fragment>','').replace('#include <lights_fragment_begin>','').replace('#include <lights_fragment_maps>','').replace('#include <lights_fragment_end>','reflectedLight.directDiffuse=diffuseColor.rgb*vLight;')
+        .replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,vHaze.rgb,vHaze.a);');
+      return;
+    }
     sh.fragmentShader=`varying vec3 vW; ${HAZE}\n`+sh.fragmentShader
-      .replace('#include <map_fragment>',`#include <map_fragment>
-        { vec2 q=vMapUv*${SIZE}.; float lod=max(0.,.5*log2(max(dot(dFdx(q),dFdx(q)),dot(dFdy(q),dFdy(q))))); diffuseColor.a*=1.+lod*.28; }`)
+      .replace('#include <map_fragment>',LOD)
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(vNormal);')
       .replace('#include <opaque_fragment>',`
         vec3 way=normalize(vW-cameraPosition); float far=length(vW-cameraPosition);
@@ -135,7 +170,7 @@ export function leafy({ glow=.55,wind=0,grass=false,clear=.4,...options }={}) {
         #include <opaque_fragment>
         gl_FragColor.rgb=mix(gl_FragColor.rgb,haze(way),1.-exp(-max(0.,far-9.)*.0135));`);
   };
-  m.customProgramCacheKey=()=>['groen',glow,wind,grass].join('|');
+  m.customProgramCacheKey=()=>['groen',glow,wind,grass,quick].join('|');
   return m;
 }
 
@@ -201,7 +236,7 @@ const acacia=()=>once('acacia',()=>{
   return c.done();
 });
 export function trees(parent,list) {
-  const m=new THREE.InstancedMesh(acacia(),leafy({ glow:.32,clear:.34 }),list.length), o=new THREE.Object3D(), t=new THREE.Color();
+  const m=new THREE.InstancedMesh(acacia(),leafy({ glow:.32,clear:.34,quick:true }),list.length), o=new THREE.Object3D(), t=new THREE.Color();
   list.forEach(([x,z,s,turn],i)=>{ o.position.set(x,-.05,z); o.rotation.y=turn; o.scale.set(s,s*(.92+.16*rnd(i)),s); o.updateMatrix(); m.setMatrixAt(i,o.matrix); m.setColorAt(i,t.set(['#ffffff','#f3e6c8','#e4f0c8'][i%3])); });
   m.frustumCulled=false; m.castShadow=m.receiveShadow=false; parent.add(m);
   return m;
@@ -210,7 +245,7 @@ export function trees(parent,list) {
 // Hoog droog gras, dichter bij en rond het dier korter. low(x, z) = 0..1: hoe kort het daar staat.
 export function grasses(parent,count,low) {
   const c=new Cards(); for (let i=0; i<2; i++) c.card(frame(0,0,0,0,i*1.57+.3),1,1,[1,1],{ up:.86,bow:.06,rows:1 });
-  const m=new THREE.InstancedMesh(c.done(),leafy({ glow:.42,wind:.11,grass:true,clear:.36 }),count), o=new THREE.Object3D(), t=new THREE.Color(), tints=['#fbf6e4','#f3e6bd','#e2cc98','#f6efcf','#c9c391'];
+  const m=new THREE.InstancedMesh(c.done(),leafy({ glow:.42,wind:.11,grass:true,clear:.36,quick:true }),count), o=new THREE.Object3D(), t=new THREE.Color(), tints=['#fbf6e4','#f3e6bd','#e2cc98','#f6efcf','#c9c391'];
   for (let i=0; i<count; i++) {
     const a=i*2.39996, r=1.0+64*((i+.5)/count)**1.62, x=Math.sin(a)*r+(rnd(i)-.5)*.6, z=Math.cos(a)*r+(rnd(i+9)-.5)*.6, s=(.46+.4*rnd(i+5))*(1+r*.03)*(.35+.65*(1-low(x,z)))*(.75+.5*noise(x*.35+4,1,z*.35));
     o.position.set(x,-.02,z); o.rotation.set(0,rnd(i+3)*tau,0); o.scale.set(s*1.15,s,s*1.15); o.updateMatrix(); m.setMatrixAt(i,o.matrix); m.setColorAt(i,t.set(tints[i%5]));
