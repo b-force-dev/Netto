@@ -13,8 +13,8 @@ function how(page) {
   // Wie een uitdaging kreeg en eerst de uitleg leest, gaat daarna verder met diezelfde uitdaging.
   const vs = params.get('vs');
   const steps = [
-    t('Schat voor elke vraag een heel getal.', 'Answer each question with a whole number.'),
-    t('Pas je drie antwoorden aan tot de som klopt.', 'Adjust your three answers until they add up.'),
+    t('Schat voor elke vraag een heel getal.', 'Guess a whole number for each question.'),
+    t('Verander je antwoorden tot de som klopt: +, −, × of ÷.', 'Change your answers until the sum is right: +, −, × or ÷.'),
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
       'Submit once. The closer each guess, the higher your score.'),
   ];
@@ -43,7 +43,7 @@ function preferences(page) {
   const options = settings(), me = account();
   const switches = [
     ['motion',t('Animaties','Animations'),t('Beweging in de beelden en op de pagina’s.','Movement in the pictures and on the pages.')],
-    ['worlds',t('3D-werelden','3D worlds'),t('Uit: een foto bij elke vraag.','Off: a still picture for each question.')],
+    ['worlds',t('3D-beelden','3D pictures'),t('Uit: een foto bij elke vraag.','Off: a still picture for each question.')],
     ['calculator',t('Rekenmachine','Calculator'),t('Staat rechtsonder tijdens het spelen.','In the bottom right corner while you play.')],
     ['keys',t('Cijfers op het scherm','Number keys on screen'),t('Handig op een aanraakscherm.','Handy on a touchscreen.')],
   ];
@@ -67,7 +67,7 @@ function preferences(page) {
       <p>${t('Je wist je scores, reeks en open spellen in deze browser. Je instellingen blijven bewaard.',
         'This deletes your scores, streak and unfinished games in this browser. Your settings will be kept.')}</p>
       <div class="page-actions"><button class="action quiet" value="cancel" autofocus>${t('Annuleren','Cancel')}</button>
-      <button class="action remove" value="delete">${t('Wissen','Delete')}</button></div>
+      <button class="action remove" value="delete">${t('Wissen','Clear')}</button></div>
     </form></dialog>`;
   for (const input of page.querySelectorAll('[role=switch]')) input.onchange = () => {
     configure({[input.name]:input.checked});

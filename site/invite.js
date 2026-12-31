@@ -21,8 +21,9 @@ function unit(item, n) {
 }
 export const amount = (item, n) => fmt(n) + ' ' + unit(item, n);
 // Zegt hoe ver iemand ernaast zat, maar niet of het te hoog of te laag was. Dat zou het antwoord verklappen.
+const gap = (item, n) => item.lab === 'times' ? fmt(n) : amount(item, n); // '3 times off' betekent iets anders
 export function dare(item, off, friend = false) {
-  const far = item.lab === 'times' ? fmt(off) : amount(item, off); // '3 times off' betekent iets anders
+  const far = gap(item, off);
   if (friend) return off ? t(`Je vriend zat er ${far} naast. En jij?`, `Your friend was ${far} off. Can you get closer?`)
     : t('Je vriend had dit precies goed. En jij?', 'Your friend got this exactly right. Can you?');
   return off ? t(`Ik zat er ${far} naast. Wat denk jij?`, `I was ${far} off. Your guess?`)
@@ -31,7 +32,7 @@ export function dare(item, off, friend = false) {
 
 // Wie zat er dichter bij? Beiden hebben deze vraag al gespeeld.
 export function against(item, mine, theirs) {
-  const off = n => n ? t(`${amount(item, n)} ernaast`, `${amount(item, n)} off`) : t('precies goed', 'spot on');
+  const off = n => n ? t(`${gap(item, n)} ernaast`, `${gap(item, n)} off`) : t('precies goed', 'spot on');
   return [t(`Jij: ${off(mine)}`, `You: ${off(mine)}`), t(`Je vriend: ${off(theirs)}`, `Your friend: ${off(theirs)}`)];
 }
 
@@ -49,7 +50,7 @@ export function tomorrow(today, hold) {
       <label><input inputmode="numeric" autocomplete="off" placeholder="?" aria-label="${esc(item.q)}"><span>${esc(item.lab)}</span></label>
       <button type="button" aria-label="${t('Meer', 'More')}">+</button></div>
     <button type="button" class="keep"></button>
-    <button type="button" class="opener" aria-label="${t('Schat de eerste vraag van morgen', 'Take a guess at tomorrow’s first question')}"></button></section>`);
+    <button type="button" class="opener" aria-label="${t('Schat een vraag van morgen', 'Guess one of tomorrow’s questions')}"></button></section>`);
   const box = $('#tomorrow'), field = box.querySelector('input'), stage = box.querySelector('.scene');
 
   function paint(typing) {
@@ -57,7 +58,7 @@ export function tomorrow(today, hold) {
     field.dataset.len = String(value || '').length;
     box.querySelector('.note').textContent = !value ? t('Doe je eerste gok', 'Make your first guess')
       : t('Bewaard. Je kunt het morgen nog veranderen.', 'Saved. You can still change it tomorrow.');
-    box.querySelector('.keep').textContent = value ? t('Bewaar voor morgen', 'Save for tomorrow') : t('Terug', 'Back');
+    box.querySelector('.keep').textContent = value ? t('Klaar', 'Done') : t('Terug', 'Back');
     scene?.look(item, value);
   }
   function set(n, typing) {

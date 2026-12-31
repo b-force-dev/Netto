@@ -4,6 +4,7 @@ import { dateKey, asDate, firstDay, isDate, near, shiftDay } from './rules.js';
 import { read, results, settings, dailyStreak, dailyDays } from './store.js';
 import { gameLink } from './game.js';
 import { glow, setColour } from './home.js';
+import { amount } from './invite.js';
 import { covers, loadScenes, picture, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { photoRow } from './photos.js';
@@ -145,10 +146,8 @@ function guesses(data) {
     return puzzle?.id === r.id ? puzzle.items.map((item, i) => ({ item, i, day:r.key, puzzle, guess:r.guesses[i], ratio:near(r.guesses[i], item.truth) })) : [];
   }).sort((a, b) => b.ratio - a.ratio);
 }
-// Alleen een maat hoort bij het antwoord; bij “how many puppies” zegt de vraag het al.
-const unit = item => /^(years|months|days|hours|min|sec|seconds|km|m|metres|cm|kg|g|grams|km\/h|dollars|cents|pounds|guilders|jaar|maanden|dagen|uur|seconden|meter)$/.test(item.lab) ? ' ' + esc(item.lab) : '';
 const said = ({ item, guess, ratio }) => ratio === 1 ? [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t('Precies goed.', 'Spot on.')]
-  : [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t(`Het antwoord is ${fmt(item.truth)}${unit(item)}.`, `The answer is ${fmt(item.truth)}${unit(item)}.`)];
+  : [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t(`Het antwoord is ${esc(amount(item, item.truth))}.`, `The answer is ${esc(amount(item, item.truth))}.`)];
 
 // Het beeld van de vraag met de gok van de speler erin. Zonder 3D staat er de gewone foto.
 async function showGuess(box, { item, i, puzzle, guess }) {

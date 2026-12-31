@@ -160,7 +160,7 @@ export function showAccount(focus) {
           <li>${t('Je uitslagen en reeks staan op al je apparaten.', 'Your results and streak are on all your devices.')}</li>
           ${results('daily').length ? '' : `<li>${t('Je hebt geen e-mailadres nodig.', 'You don’t need an email address.')}</li>`}
         </ul>
-        ${mine() && `<h3>${t('Dit neem je mee', 'You bring this with you')}</h3>${mine()}`}</section></div>`;
+        ${mine() && `<h3>${t('Je uitslagen tot nu toe', 'Your results so far')}</h3>${mine()}`}</section></div>`;
     signForm($('#sign'), results('daily').length ? 'create' : 'login', again);
     if (focus) start();
     return;

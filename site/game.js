@@ -139,7 +139,7 @@ export function hint(puzzle, values, at) {
   const [a, b] = values, full = values.every(Boolean);
   if (full && fits(puzzle, values)) return '';
   if (at < 2) return full ? t('Nu moet je som nog kloppen.', 'Now make it add up.') : at ? t('Deze ook wel.', 'And this one too.') : t('Deze weet je vast.', 'You probably know this one.');
-  return a && b ? t(`Geen idee? Je som weet het: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`, `No idea? Your sum knows: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`) : t('Doe eerst de andere twee.', 'Do the other two first.');
+  return a && b ? t(`Geen idee? Reken het uit: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`, `No idea? Work it out: ${fmt(a)} ${puzzle.op} ${fmt(b)} = ?`) : t('Doe eerst de andere twee.', 'Do the other two first.');
 }
 
 function countUp(el, goal) {
