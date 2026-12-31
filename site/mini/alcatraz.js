@@ -12,7 +12,7 @@ import { smooth } from './diorama.js';
 import { lens, mix } from './lens.js';
 import { evening, misty, sky, water, mist, hills, bridge, GLSL } from './bay.js';
 
-const STOREY=3.3, STEP=2.15, MOST=21000, EXACT=9000;
+const STOREY=3.3, STEP=2.15, MOST=15500, EXACT=9000;
 /* Blokken: midden x en z, vloer, lengte, diepte, bouwlagen, en hoe snel er verdiepingen bijkomen (0 = begint later). */
 const BLOCKS=[
   { x:-8,z:-10,y:27,L:78,D:27,base:5,speed:1.5,late:0 },
@@ -21,12 +21,11 @@ const BLOCKS=[
   { x:76,z:8,y:12,L:44,D:15,base:3,speed:.95,late:4 },
   { x:-64,z:-12,y:18,L:32,D:22,base:0,speed:1.3,late:6 },
   { x:-18,z:17,y:17,L:40,D:13,base:0,speed:.62,late:9 },
-  { x:24,z:18,y:16,L:32,D:13,base:0,speed:.7,late:11 },
+  { x:24,z:20,y:16,L:32,D:13,base:0,speed:.7,late:11 },
   { x:84,z:-14,y:12,L:34,D:18,base:0,speed:1.15,late:13 },
-  { x:-94,z:2,y:9,L:20,D:18,base:0,speed:.95,late:16 },
   { x:4,z:33,y:9,L:62,D:10,base:0,speed:.34,late:19 },
 ];
-const sizeOf=(b,f)=>{ const t=Math.floor(Math.max(0,f-b.base)/11), k=Math.max(.5,1-.085*t); return [b.L*k,b.D*Math.max(.6,k)]; };
+const sizeOf=(b,f)=>{ const t=Math.floor(Math.max(0,f-b.base)/11), k=Math.max(.62,1-.065*t); return [b.L*k,b.D*Math.max(.6,k)]; };
 let plan;
 function design() {
   if (plan) return plan;
@@ -37,7 +36,7 @@ function design() {
     for (let k=0; k<n; k++) { if (q.i===0&&q.f===2&&k===9) first=at.length; at.push([q.b.x+(k-(n-1)/2)*STEP,y,q.b.z+D/2+.06,0]); }
     for (let k=0; k<m; k++) at.push([q.b.x+L/2+.06,y,q.b.z+(k-(m-1)/2)*STEP,1]); q.to=at.length; used.push(q); }
   // Volgorde waarin de lampen aangaan: willekeurig, maar altijd in een raam dat er bij die gok al is.
-  const start=used.filter(q=>q.f<q.b.base).reduce((n,q)=>Math.max(n,q.to),0), room=n=>Math.min(at.length,Math.round(1.03*Math.cbrt(start**3+n**3))), rank=new Float32Array(at.length).fill(1e9), pool=[]; let have=0;
+  const start=used.filter(q=>q.f<q.b.base).reduce((n,q)=>Math.max(n,q.to),0), room=n=>Math.min(at.length,Math.ceil(Math.cbrt(start**3+(1.02*n)**3))), rank=new Float32Array(at.length).fill(1e9), pool=[]; let have=0;
   for (let n=0; n<at.length; n++) { while (have<room(n)) pool.push(have++); if (!pool.length) { if (have>=at.length) break; pool.push(have++); } const p=n?Math.floor(rnd(n*1.618+.5)*pool.length):pool.indexOf(first), s=pool[p]; pool[p]=pool.at(-1); pool.pop(); rank[s]=n; }
   return plan={ floors:used,at,rank,room,first:at[first] };
 }
@@ -72,7 +71,7 @@ const works=()=>bake((g,k)=>{
   // Weg omhoog met keermuren.
   const wall=(a,b,h)=>{ const l=Math.hypot(b[0]-a[0],b[2]-a[2]), n=Math.ceil(l/5), t=Math.atan2(b[2]-a[2],b[0]-a[0]), up=Math.atan2(b[1]-a[1],l), e=Math.hypot(l,b[1]-a[1]); for (const [w,H,D,c,Y] of [[e,h,.7,'#8f8580',0],[e+.3,.4,1.2,'#aca194',h/2]]) { const m=box(g,c,(a[0]+b[0])/2,(a[1]+b[1])/2+Y,(a[2]+b[2])/2,w,H,D); m.rotation.order='YZX'; m.rotation.set(0,-t,up); } for (let i=0; i<=n; i++) { const q=i/n, m=box(g,'#9c9188',a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q,.7,h+.6,1.3); m.rotation.y=-t; } }; wall([-38,7,43],[24,10.5,40],6); wall([26,13.5,31],[-40,19.5,24],7); wall([40,12,34],[98,11.5,18],5);
   // Heg en agaves langs het plateau.
-  for (let i=0; i<80; i++) { const x=-104+208*rnd(i+3), z=(rnd(i+60)-.2)*50, d=groundAt(x,z); if (d>.86||z<8) continue; if (z<14&&x>-52&&x<-10) continue; const Y=Math.hypot((x+4)/110,(z+9)/42)<.6?26.4:11.4, G=new THREE.IcosahedronGeometry(1,2), Q=G.attributes.position; for (let j=0; j<Q.count; j++) { const v=V(Q.getX(j),Q.getY(j),Q.getZ(j)), w=.72+.75*noise(v.x*2.6+i,v.y*2.6,v.z*2.6); Q.setXYZ(j,v.x*w,v.y*w,v.z*w); } G.computeVertexNormals(); k.mesh(g,G,['#46583f','#5a6b48','#3b4a3c'][i%3],x,Y,z).scale.set(1.5+1.7*rnd(i),1.2+1.0*rnd(i+9),1.4+1.2*rnd(i+4)); }
+  for (let i=0; i<80; i++) { const x=-104+208*rnd(i+3), z=(rnd(i+60)-.2)*50, d=groundAt(x,z); if (d>.86||z<8) continue; if (z<14&&x>-52&&x<-10) continue; const Y=Math.hypot((x+4)/110,(z+9)/42)<.6?26.4:11.4, G=new THREE.SphereGeometry(1,14,10), Q=G.attributes.position; for (let j=0; j<Q.count; j++) { const v=V(Q.getX(j),Q.getY(j),Q.getZ(j)), w=.72+.75*noise(v.x*2.6+i,v.y*2.6,v.z*2.6); Q.setXYZ(j,v.x*w,v.y*w,v.z*w); } G.computeVertexNormals(); k.mesh(g,G,['#46583f','#5a6b48','#3b4a3c'][i%3],x,Y,z).scale.set(1.5+1.7*rnd(i),1.2+1.0*rnd(i+9),1.4+1.2*rnd(i+4)); }
 });
 
 export function alcatraz(root) {
@@ -108,7 +107,7 @@ export function alcatraz(root) {
     }` })); aura.frustumCulled=false; aura.renderOrder=6; root.add(aura);
 
   // Bij een heel kleine gok hangt er een touw van lakens uit het raam. Beneden ligt een roeibootje.
-  const [fx,fy,fz]=P.first, rope=new THREE.Mesh(bake((g,k)=>{ const C=['#f4ede0','#dfe6f2','#efdcc0']; let y=-1; for (let i=0; i<6; i++) { const x=Math.sin(i*1.3)*.12, X=Math.sin(i*1.3+1.3)*.12, b=k.rod(g,C[i%3],[x,y,.35],[X,y-1.15,.35],.17); k.ball(g,C[i%3],X,y-1.15,.35,.29,.22,.27); y-=1.15; } k.rod(g,C[0],[0,-1,.35],[0,-.7,-.1],.15); }),misty(matte({ emissive:'#6b5140',emissiveIntensity:.6 }),u)); rope.position.set(fx,fy,fz); root.add(rope);
+  const [fx,fy,fz]=P.first, rope=new THREE.Mesh(bake((g,k)=>{ const C=['#f4ede0','#dfe6f2','#efdcc0']; let y=-1; for (let i=0; i<6; i++) { const x=Math.sin(i*1.3)*.2, X=Math.sin(i*1.3+1.3)*.2, b=k.rod(g,C[i%3],[x,y,.35],[X,y-1.15,.35],.13); b.scale.z=.07; k.ball(g,C[i%3],X,y-1.15,.35,.24,.15,.2); for (const e of [-1,1]) { const c=k.plate(g,C[(i+1)%3],[[0,0],[.34*e,-.16],[.26*e,-.36]],.04,0); c.position.set(X,y-1.15,.4); } y-=1.15; } k.rod(g,C[0],[0,-1,.35],[0,-.7,-.1],.15); }),misty(matte({ emissive:'#6b5140',emissiveIntensity:.6 }),u)); rope.position.set(fx,fy,fz); root.add(rope);
   const boat=new THREE.Mesh(bake((g,k)=>{ const hull=k.ball(g,'#8b5a3a',0,.35,0,2.6,.75,1.0); k.box(g,'#3a2a26',0,.72,0,3.9,.12,1.35,.06); for (const x of [-.8,.7]) k.box(g,'#c79a66',x,.86,0,.4,.1,1.7,.03); for (const s of [-1,1]) k.rod(g,'#d9b78a',[-.2,.95,s*.3],[1.2,.55,s*2.3],.06); }),fixed.material); boat.position.set(-30,-.1,62); boat.rotation.y=.35; root.add(boat);
 
   // Lichtbundel van de vuurtoren.
@@ -137,9 +136,9 @@ export function alcatraz(root) {
       for (const s of [-1,1]) for (const r of [-1,1]) { o.position.set(q.x+s*(L/2-1.7),y,q.z+r*(D/2-1.7)); o.scale.setScalar(1); o.updateMatrix(); booth.setMatrixAt(b++,o.matrix); } });
     walls.count=i; caps.count=j; booth.count=b; for (const m of [walls,caps,booth]) m.instanceMatrix.needsUpdate=true;
   }
-  const shown=v=>v<=EXACT?v:EXACT+(P.at.length-EXACT-900)*(1-Math.exp(-Math.log10(v/EXACT)*.85))/(1-Math.exp(-5.05*.85));
+  const shown=v=>v<=EXACT?v:EXACT+(P.at.length-EXACT-700)*(1-Math.exp(-Math.log10(v/EXACT)*.85))/(1-Math.exp(-5.05*.85));
   lens(scene,{ near:4,far:9000,
-    fit:h=>{ const c=s.near, W=mix(112,76,h), tall=Math.max(58,top+6), pts=[[-W,0,30],[W,0,26],[-W*.8,14,50],[0,-9,62],[-20,tall,0],[30,tall,0]], one=[[fx-17,fy+9,0],[fx+20,fy+9,0],[fx-17,fy-13,2],[fx+20,fy-13,2],[fx,fy-14,3],[fx,fy+14,0]];
+    fit:h=>{ const c=s.near, W=mix(112,76,h), tall=Math.max(58,top+6), pts=[[-W,0,30],[W,0,26],[-W*.8,14,50],[0,-9,62],[-20,tall,0],[30,tall,0]], one=[[fx-19,fy+9,0],[fx+mix(27,17,h),fy+9,0],[fx-19,fy-11,2],[fx+mix(27,17,h),fy-11,2],[fx,fy-12,3],[fx,fy+mix(17,19,h),0]];
       return { dir:[.30,mix(.105,.085,c)+.04*smooth(100,400,top),1],pts:pts.map((p,i)=>p.map((v,k)=>mix(v,one[i][k],c))),room:1.03 }; },
     after:(c,X,Y)=>{ const d=6000; disc.position.set(X*d*.50,Y*d*.60,-d).applyMatrix4(c.matrixWorld); disc.quaternion.copy(c.quaternion); disc.scale.setScalar(Math.min(X,Y)*d*.72); disc.updateMatrixWorld(); } });
   const calls=scene.onBeforeRender; scene.onBeforeRender=(r,sc,c)=>{ if (sea.glass.busy) return; calls(r,sc,c); const auto=r.shadowMap.autoUpdate; r.shadowMap.autoUpdate=false; r.shadowMap.needsUpdate=dirty; sea.glass.uniforms.seen.value=1; sea.glass.draw(r,sc,c); r.shadowMap.autoUpdate=auto; dirty=false; };
@@ -156,6 +155,6 @@ export function alcatraz(root) {
       halos.instanceCount=on&&on<2600?count:0; aura.visible=halos.instanceCount>0; shineU.value=mix(.85,.12,smooth(.3,3.2,l)); big.value=mix(1.25,.6,smooth(.3,2.4,l));
       u.glow.value=.55*smooth(1.2,4.6,l); u.clear.value=170+Math.max(0,top-70)*4.5; u.heart.value.set(0,mix(32,top*.4,smooth(60,300,top)),12);
       rope.visible=s.rope>.01; rope.scale.set(1,Math.max(.01,s.rope),1); boat.position.y=-.1+.12*Math.sin(t*1.1); boat.rotation.z=.03*Math.sin(t*.9);
-      u.time.value=t; const a=t*.34+2.55; beam.rotation.y=a; beam.scale.x=1;
+      u.time.value=t; const a=t*.34+2.55; beam.rotation.y=a; beam.visible=top<118; beam.scale.x=Math.max(.01,1-smooth(66,116,top));
     } };
 }
