@@ -3,6 +3,7 @@ import { NL, t } from './taal.js';
 import { read, settings } from './store.js';
 import { dateKey, dailyId, firstDay, isDate } from './rules.js';
 import { byNumber, library } from './catalog.js';
+import { practice } from './practice.js';
 
 document.documentElement.lang = NL ? 'nl' : 'en';
 document.documentElement.dataset.motion = settings().motion ? 'on' : 'off';
@@ -35,6 +36,11 @@ async function route() {
     if (!isDate(day) || day > dateKey() || day < firstDay && !read('result.daily.' + day)) return home();
     const { play } = await import('./game.js');
     return play(day, byNumber(library, dailyId(day)));
+  }
+  if (params.has('practice')) {
+    // Van oefenen gaat niets naar de server, ook geen bezoekersmeting. js/usage.js staat klaar zodra de pagina gelezen is.
+    addEventListener('DOMContentLoaded', () => { window.nettoTrack = () => {}; });
+    return (await import('./game.js')).play(null, practice);
   }
   if (page === 'leaderboard') return (await import('./board.js')).showBoard();
   if (['calendar','stats'].includes(page)) return (await import('./stats.js')).showProgress(page);

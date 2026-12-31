@@ -38,6 +38,9 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 #ask{display:contents}
 #ask p{grid-area:1/1/2/3;align-self:end;padding-bottom:8px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 5 5}
 #ask p[data-size=medium]{font-size:21px}#ask p[data-size=long]{font-size:18px}
+/* Alleen bij de oefenpuzzel: één regel, altijd vlak boven de som. */
+#hint{grid-area:3/1/4/3;min-height:21px;font-size:15px;font-weight:600;line-height:21px;color:var(--soft);text-wrap:balance}
+body:not([data-phase=play]) #hint{display:none}
 #ask>button{grid-row:5;height:50px;border-radius:50px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:background-color .15s,color .15s}
 #ask>button:disabled{opacity:.4;cursor:default}#ask svg{width:21px;pointer-events:none}
 #ask>button.down{background:var(--fg);color:var(--bg)}
