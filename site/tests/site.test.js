@@ -116,3 +116,38 @@ test('Het beeldkader houdt de honden in beeld als de laatste niet de buitenste i
     }
   }
 });
+
+// Een namaakbrowser met opslag en een server die alles onthoudt wat hij krijgt.
+test('De oefenpuzzel klopt, maar telt nergens mee', async () => {
+  const storage = () => { const box = new Map(); return { box, getItem:k => box.get(k) ?? null, setItem:(k,v) => box.set(k,String(v)), removeItem:k => box.delete(k) }; };
+  const saved = storage(), tab = storage(), sent = [], events = [];
+  const fake = { localStorage:saved, sessionStorage:tab, window:globalThis, location:{ hostname:'example.org', search:'' },
+    document:{ querySelector:() => null, documentElement:{ dataset:{} } }, nettoTrack:name => events.push(name), addEventListener() {},
+    fetch:async url => { sent.push(url); return { ok:true, json:async () => ({ players:1 }) }; } };
+  for (const [name,value] of Object.entries(fake)) Object.defineProperty(globalThis,name,{ value, configurable:true, writable:true });
+  const { practice } = await import('../practice.js'), { practiceRound, dailyRound } = await import('../round.js');
+  const answers = practice.items.map(item => item.truth);
+  assert.ok(fits(practice,answers));
+  assert.ok(practice.items.every(item => item.q && /^https:/.test(item.src)));
+  assert.ok(!library.some(p => p.id === practice.id));
+
+  saved.box.clear();
+  const result = { id:practice.id, score:100, guesses:answers }, round = practiceRound();
+  round.track('start');
+  round.keep({ guesses:answers, at:2 });
+  assert.deepEqual(practiceRound().draft,{ guesses:answers, at:2 }); // na verversen ga je verder
+  assert.equal(round.finish(result),true);
+  assert.equal(await round.compare(result),null);
+  round.track('finish');
+  assert.equal(practiceRound().saved,null);
+  assert.equal(practiceRound().draft,null);
+  assert.deepEqual([saved.box.size,tab.box.size,sent.length,events.length],[0,0,0,0]);
+
+  // Ter controle: een Daily doet dit allemaal wel.
+  const daily = dailyRound(firstDay);
+  daily.track('finish');
+  assert.equal(daily.finish({ ...result, id:1 }),true);
+  await daily.compare({ ...result, id:1 });
+  assert.ok(saved.box.has('netto.site.1.result.daily.'+firstDay));
+  assert.deepEqual([sent.length,events.length],[1,1]);
+});

@@ -38,6 +38,9 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 #ask{display:contents}
 #ask p{grid-area:1/1/2/3;align-self:end;padding-bottom:8px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 5 5}
 #ask p[data-size=medium]{font-size:21px}#ask p[data-size=long]{font-size:18px}
+/* Alleen bij de oefenpuzzel: één regel, altijd vlak boven de som. */
+#hint{grid-area:3/1/4/3;min-height:21px;font-size:15px;font-weight:600;line-height:21px;color:var(--soft);text-wrap:balance}
+body:not([data-phase=play]) #hint{display:none}
 #ask>button{grid-row:5;height:50px;border-radius:50px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:background-color .15s,color .15s}
 #ask>button:disabled{opacity:.4;cursor:default}#ask svg{width:21px;pointer-events:none}
 #ask>button.down{background:var(--fg);color:var(--bg)}
@@ -104,7 +107,7 @@ body:not([data-phase=play]) #calculator{display:none}
 /* Eigen cijfers op een aanraakscherm: twee smalle rijen, met min en plus erbij. */
 #keys{display:none}
 [data-digits][data-phase=play] #board{grid-template-columns:repeat(7,1fr);column-gap:6px}
-[data-digits][data-phase=play] :is(#ask p,#sum,#foot){grid-column:1/-1}[data-digits][data-phase=play] #foot{grid-row:7}
+[data-digits][data-phase=play] :is(#ask p,#hint,#sum,#foot){grid-column:1/-1}[data-digits][data-phase=play] #foot{grid-row:7}
 [data-digits][data-phase=play] #keys{display:contents}
 #keys button,[data-digits][data-phase=play] #ask>button{height:46px;border-radius:14px;background:var(--key);color:var(--fg);font-size:21px;font-weight:700;display:grid;place-items:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #keys button{grid-row:5}#keys button:nth-child(n+6):nth-child(-n+10){grid-row:6;margin-top:-4px}#keys button:last-child{grid-area:5/6/6/8}#keys .icon{width:24px;height:24px}

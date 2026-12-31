@@ -14,16 +14,10 @@ function how(page) {
       'Submit once. The closer each guess, the higher your score.'),
   ];
   page.innerHTML = title(names.how) +
-    `<div class="split instructions">
-      <ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
-      <section class="example">
-        <h2>${t('Probeer het zelf','Try it yourself')}</h2>
-        <div class="sample"><b>12</b> × <b>9</b> <span id="equals">≠</span> <b id="example-count">107</b></div>
-        <div class="sample-tools"><button aria-label="${t('Eén minder','Subtract one')}">−</button>
-          <strong id="feedback" aria-live="polite"></strong>
-          <button aria-label="${t('Eén meer','Add one')}">+</button></div>
-      </section>
-      ${action(vs ? href('', { vs }) : href('', { daily:dateKey() }), t('Speel de Daily','Play the Daily'), 'play')}
+    `<ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
+    <div class="page-actions try">
+      ${action(href('', { practice:1, vs }), t('Probeer een oefenpuzzel', 'Try a practice puzzle'), 'play')}
+      ${action(vs ? href('', { vs }) : href('', { daily:dateKey() }), t('Speel de Daily', 'Play the Daily'), 'arrow', 'quiet')}
     </div>
     <div class="questions">
       <details><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary><p>
@@ -34,18 +28,6 @@ function how(page) {
       <p>${t('Maak de Daily af vóór middernacht op je eigen klok. Elke dag telt één keer, ongeacht je score. Eerdere dagen kun je nog spelen via de kalender.',
        'Finish the Daily before local midnight. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
     </div>`;
-  let n = 107;
-  const buttons = page.querySelectorAll('.sample-tools button');
-  function update() {
-    $('#example-count').textContent = n;
-    $('#equals').textContent = n === 108 ? '=' : '≠';
-    $('#feedback').textContent = n === 108 ? t('De som klopt!', 'Correct!') : t('Pas het laatste getal aan','Adjust the last number');
-    $('.sample').classList.toggle('correct',n === 108);
-    buttons[0].disabled = n === 1;
-    buttons[1].disabled = n === 999;
-  }
-  update();
-  buttons.forEach((b,i) => b.onclick = () => { n += i ? 1 : -1; update(); });
 }
 
 function preferences(page) {
