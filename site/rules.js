@@ -19,8 +19,6 @@ export function target({ op }, values, i) {
 }
 
 export const near = (a, b) => Math.min(a, b) / Math.max(a, b);
-export const heat = (a, b) => a === b ? 2 : near(a, b) >= .8 ? 1 : 0;
-export const squares = (v, truth) => v.map((x, i) => ['⬛', '🟨', '🟩'][heat(x, truth[i])]).join('');
 export function score(v, truth) {
   const ratio = v.reduce((sum, x, i) => sum + near(x, truth[i]), 0) / truth.length;
   return ratio === 1 ? 100 : Math.min(99, Math.round(100 * ratio));

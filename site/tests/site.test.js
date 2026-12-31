@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { dailyId, firstDay, shiftDay, isDate, streak, target, fits, limit, score, squares, heat, secondsToMidnight } from '../rules.js';
+import { dailyId, firstDay, shiftDay, isDate, streak, target, fits, limit, score, secondsToMidnight } from '../rules.js';
 import { PUZZLES } from '../puzzles.js';
 import { frameDogs } from '../framing.js';
 import library from '../bank/library.js';
@@ -58,10 +58,6 @@ test('De som wordt exact beoordeeld', () => {
 test('Score en kleurgrenzen', () => {
   assert.equal(score([50,28,22],[44,24,20]),88);
   assert.equal(score([1000,1,1001],[1001,1,1002]),99);
-  assert.equal(heat(4,5),1);
-  assert.equal(heat(5,4),1);
-  assert.equal(heat(2,5),0);
-  assert.equal(squares([40,24,16],[44,24,20]),'🟨🟩🟨');
 });
 
 test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargrenzen', () => {
@@ -150,4 +146,17 @@ test('De oefenpuzzel klopt, maar telt nergens mee', async () => {
   await daily.compare({ ...result, id:1 });
   assert.ok(saved.box.has('netto.site.1.result.daily.'+firstDay));
   assert.deepEqual([sent.length,events.length],[1,1]);
+});
+
+test('Een gespeelde dag en een open spel houden hun eigen puzzel als de volgorde verandert', async () => {
+  const { puzzleOf } = await import('../catalog.js'), { dailyRound } = await import('../round.js'), { record, write } = await import('../store.js');
+  const played = shiftDay(firstDay,1), open = shiftDay(firstDay,2), other = dailyId(open);
+  assert.equal(puzzleOf(played).id,dailyId(played));
+  record('daily',played,{ id:other, score:80, guesses:[3,37,111] });
+  assert.equal(puzzleOf(played).id,other);
+  dailyRound(open,other).keep({ guesses:[3,0,0], at:1 });
+  assert.deepEqual(dailyRound(open,other).draft.guesses,[3,0,0]);
+  assert.equal(dailyRound(open,dailyId(played)).draft,null);
+  write('draft.daily.'+open,{ guesses:[3,0,0], at:1 }); // uit een oudere versie
+  assert.deepEqual(dailyRound(open,other).draft.guesses,[3,0,0]);
 });

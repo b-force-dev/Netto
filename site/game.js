@@ -1,6 +1,6 @@
-import { $, href, names, dateText, esc, copy, navigation, params } from './ui.js';
+import { $, href, dateText, esc, copy, navigation, params } from './ui.js';
 import { t, fmt, tr } from './taal.js';
-import { fits, target, score, limit, valid, near, dateKey, shiftDay, firstDay } from './rules.js';
+import { fits, target, score, limit, valid, dateKey, shiftDay, firstDay } from './rules.js';
 import { read, results, settings, coarse } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
@@ -158,7 +158,7 @@ function countUp(el, goal) {
 // Zonder dag is het de oefenpuzzel: hetzelfde bord, maar met aanwijzingen en zonder dat het meetelt.
 export async function play(key, puzzle) {
   const practice = !key, vs = params.get('vs');
-  const round = practice ? practiceRound() : dailyRound(key), { saved } = round;
+  const round = practice ? practiceRound() : dailyRound(key, puzzle.id), { saved } = round;
   const label = practice ? t('Oefenpuzzel', 'Practice puzzle') : 'Daily · ' + dateText(key);
   const max = limit(puzzle);
   const body = document.body;
@@ -266,7 +266,10 @@ export async function play(key, puzzle) {
         e.preventDefault();
         if (e.key === '=') makeFit(i);
         // Enter verandert nooit je eigen getal.
-        else if (!e.repeat && !$('#go').disabled && !(values.every(Boolean) && !fits(puzzle, values))) $('#go').click();
+        else if (!e.repeat && !$('#go').disabled && !(values.every(Boolean) && !fits(puzzle, values))) {
+          if (fits(puzzle, values)) $('#go').focus({ preventScroll:true }); // de vakjes verdwijnen zo
+          $('#go').click();
+        }
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return choose(i);
@@ -275,7 +278,8 @@ export async function play(key, puzzle) {
         else if (e.target !== field) field.focus({ preventScroll:true });
       });
       tile.addEventListener('keydown', e => {
-        if (phase === 'done' && ['Enter',' '].includes(e.key)) { e.preventDefault(); choose(i); }
+        // Niet de Enter waarmee iemand in dit vakje net inleverde.
+        if (phase === 'done' && e.target === tile && ['Enter',' '].includes(e.key)) { e.preventDefault(); choose(i); }
       });
     });
   }
@@ -361,13 +365,15 @@ export async function play(key, puzzle) {
   // Eerst de Daily van een dag eerder, als die nog open staat. Anders de kalender.
   const before = practice ? null : shiftDay(key, -1);
   const open = !practice && before >= firstDay && !read('result.daily.' + before);
-  const today = dateKey(), catchUp = !practice && (friend || challenge(key)) && key !== today && !read('result.daily.' + today);
+  // Na de dag van een vriend, of na spelen over middernacht heen, volgt de Daily van vandaag als die nog open staat.
+  const opened = dateKey();
+  const catchUp = () => !practice && (friend || challenge(key) || key === opened) && key !== dateKey() && !read('result.daily.' + dateKey());
   // Wie een uitdaging kreeg, gaat na het oefenen terug naar die uitdaging.
-  const onward = () => practice ? vs ? href('', { vs }) : gameLink(today) : catchUp ? gameLink(today) : open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
+  const onward = () => practice ? vs ? href('', { vs }) : gameLink(dateKey()) : catchUp() ? gameLink(dateKey()) : open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
 
   function reveal(result, instant) {
     updatePhase('reveal');
-    document.activeElement?.blur();
+    if (document.activeElement?.matches('.num')) document.activeElement.blur();
     $('#sum').className = '';
     go(tr('Skip'), true, 'soft');
     say(tr('The real answers'));
@@ -474,13 +480,14 @@ export async function play(key, puzzle) {
     });
     document.querySelectorAll('#ask button').forEach(button => { button.hidden = true; });
     if (practice) {
-      go(vs ? t('Speel de Daily', 'Play the Daily') : read('result.daily.' + today) ? t('Bekijk je Daily van vandaag', 'See today’s Daily') : t('Speel de Daily van vandaag', 'Play today’s Daily'));
+      go(vs ? t('Speel de Daily', 'Play the Daily') : read('result.daily.' + dateKey()) ? t('Bekijk je Daily van vandaag', 'See today’s Daily') : t('Speel de Daily van vandaag', 'Play today’s Daily'));
       $('#foot').insertAdjacentHTML('beforeend', `<button id="retry" type="button">${t('Opnieuw', 'Try again')}</button>`);
       $('#retry').onclick = () => location.reload();
     } else if (key === dateKey()) {
+      if (document.activeElement === $('#go')) tiles[0].focus({ preventScroll:true });
       $('#foot').hidden = true;
       tomorrow(key, hold);
-    } else go(catchUp ? t('Speel de Daily van vandaag', 'Play today’s Daily') : !open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
+    } else go(catchUp() ? t('Speel de Daily van vandaag', 'Play today’s Daily') : !open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
     $('#ask p').onclick = e => { const button = e.target.closest('button');
       if (button?.dataset.i) choose(+button.dataset.i);
       else if (button) ask(button);
@@ -523,6 +530,7 @@ export async function play(key, puzzle) {
   const fallback = () => {
     if (!canvas.isConnected) return;
     scene = null;
+    $('#signs')?.remove();
     illustrate = makeArt(puzzle);
     if (phase === 'reveal') finish();
     else look();

@@ -3,10 +3,15 @@ import { read, record, write } from './store.js';
 import { dateKey } from './rules.js';
 import { compare } from './others.js';
 
-export const dailyRound = key => ({
+// Een open spel hoort bij één puzzel. Zonder nummer is het van vóór januari 2027; toen lag de volgorde vast.
+export function openGame(key, id) {
+  const draft = read('draft.daily.' + key);
+  return (draft?.id ?? id) === id ? draft : null;
+}
+export const dailyRound = (key, id) => ({
   saved:read('result.daily.' + key),
-  draft:read('draft.daily.' + key),
-  keep:draft => write('draft.daily.' + key, draft),
+  draft:openGame(key, id),
+  keep:draft => write('draft.daily.' + key, { id, ...draft }),
   // Al ingeleverd in een ander tabblad? Dan telt die uitslag.
   finish(result) {
     if (read('result.daily.' + key)) return false;

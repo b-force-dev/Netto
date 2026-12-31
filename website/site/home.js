@@ -1,7 +1,7 @@
 import { t } from './taal.js';
-import { dailyId, dateKey, firstDay, isDate } from './rules.js';
+import { dateKey, firstDay, isDate } from './rules.js';
 import { read, settings } from './store.js';
-import { byNumber, covers, library, loadScenes } from './catalog.js';
+import { covers, loadScenes, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
 import { resend } from './others.js';
@@ -20,7 +20,7 @@ export function home() {
   const result = read('result.daily.' + day);
   const started = read('draft.daily.' + day);
   const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
-  const puzzle = byNumber(library, dailyId(day)), at = covers[puzzle.id];
+  const puzzle = puzzleOf(day), at = covers[puzzle.id];
   document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
     <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
     <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);

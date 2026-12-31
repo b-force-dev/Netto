@@ -3,7 +3,7 @@
 :root{--bg:#0c1156;--fg:#fff;--soft:#c3ccff;--ink:#14163B;--key:#ffffff24;--head:'Archivo Black',system-ui,sans-serif;--text:'Space Grotesk',system-ui,sans-serif}
 [data-world=pups]{--bg:#ffd23f;--fg:#2b1606;--soft:#5d3506;--key:rgba(90,45,0,.15)}
 [data-world=dogs]{--bg:#0f8285;--soft:#d3f3ee}[data-world=flight]{--bg:#8fd6ee;--fg:#10244a;--soft:#23406d;--key:rgba(16,36,74,.14)}
-[data-world=tower]{--bg:#1465a8;--soft:#e2f2ff}[data-world=stack]{--bg:#133a8c;--soft:#cfdcff}[data-world=tray]{--bg:#141a72}[data-world=zoo]{--bg:#5b35c8;--soft:#e4dcff}[data-world=dune]{--bg:#a83f24;--soft:#ffe3d6}[data-world=sky]{--bg:#1763c7;--soft:#dbe9ff}[data-world=lanes]{--bg:#3d2a9c;--soft:#ddd5ff}[data-world=relay]{--bg:#33208f;--soft:#ddd5ff}[data-world=jets]{--bg:#4a1a5e;--soft:#ffdfe0}
+[data-world=tower]{--bg:#1465a8;--soft:#e2f2ff}[data-world=stack]{--bg:#133a8c;--soft:#cfdcff}[data-world=zoo]{--bg:#5b35c8;--soft:#e4dcff}[data-world=dune]{--bg:#a83f24;--soft:#ffe3d6}[data-world=sky]{--bg:#1763c7;--soft:#dbe9ff}[data-world=relay]{--bg:#33208f;--soft:#ddd5ff}[data-world=jets]{--bg:#4a1a5e;--soft:#ffdfe0}
 [data-world=nebula]{--bg:#342498;--soft:#e6dcff}[data-world=teal]{--bg:#07686d;--soft:#cffaf3}[data-world=indigo]{--bg:#162173;--soft:#d5dcff}[data-world=marine]{--bg:#124891;--soft:#d8eaff}[data-world=orchid]{--bg:#5b237e;--soft:#f4d8ff}[data-world=sunset]{--bg:#932e41;--soft:#ffe6da}[data-world=altitude]{--bg:#1261ad;--soft:#d9ecff}[data-world=lagoon]{--bg:#075c78;--soft:#c8f7ff}[data-world=summit]{--bg:#384799;--soft:#dce7ff}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -45,8 +45,8 @@ body:not([data-phase=play]) #hint{display:none}
 #ask>button:disabled{opacity:.4;cursor:default}#ask svg{width:21px;pointer-events:none}
 #ask>button.down{background:var(--fg);color:var(--bg)}
 #foot{grid-area:6/1/7/3;display:flex;gap:10px;min-width:0}
-#go,#copy{flex:1;min-width:0;min-height:58px;padding:8px 16px;border-radius:58px;font-weight:700;font-size:19px;line-height:1.12;transition:background-color .16s,color .16s,transform .16s}
-#go{background:var(--fg);color:var(--bg)}#go.soft,#copy{background:var(--key);color:var(--fg)}
+#go{flex:1;min-width:0;min-height:58px;padding:8px 16px;border-radius:58px;font-weight:700;font-size:19px;line-height:1.12;transition:background-color .16s,color .16s,transform .16s}
+#go{background:var(--fg);color:var(--bg)}#go.soft{background:var(--key);color:var(--fg)}
 #go:has(.icon){display:flex;align-items:center;justify-content:center;gap:9px}#go .icon{width:22px;height:22px;flex:none}
 #go:disabled{background:none;color:var(--soft);cursor:default}
 #go:enabled:active{transform:scale(.985)}
@@ -82,7 +82,7 @@ body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}inp
 
 @media (hover:hover){
   [data-phase=play] .tile:not(.on):hover{box-shadow:0 0 0 2px var(--fg)}
-  #ask>button:not(.down):hover,#go.soft:hover,#copy:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
+  #ask>button:not(.down):hover,#go.soft:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
   #go:enabled:hover{transform:translateY(-2px)}
 }
 
@@ -133,7 +133,7 @@ body:not([data-phase=play]) #calculator{display:none}
   #board{gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
   #ask p,[data-phase=reveal] #say{font-size:21px;padding-bottom:4px}#ask p[data-size=medium]{font-size:18px}#ask p[data-size=long]{font-size:16px}
   .num{height:42px;line-height:42px;--s:31px}.num[data-len="3"]{--s:28px}.tile{padding-block:6px 8px;border-radius:18px}
-  #ask>button{height:44px}#go,#copy{min-height:50px;font-size:18px}
+  #ask>button{height:44px}#go{min-height:50px;font-size:18px}
 }
 @media (max-width:380px){
   #round-link{font-size:13px}.lab{font-size:13px}[data-phase=reveal] .lab{font-size:12px}.num[data-len="5"]{--s:18px}
@@ -143,7 +143,7 @@ body:not([data-phase=play]) #calculator{display:none}
   body.playing header{height:39px;padding-top:0}
   #board{gap:5px;padding-block:4px}#board::before{height:12px}
   [data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:16px;padding-bottom:2px}
-  #ask>button{height:38px;min-height:38px}#go,#copy{min-height:42px;font-size:16px}
+  #ask>button{height:38px;min-height:38px}#go{min-height:42px;font-size:16px}
   .num{height:34px;line-height:34px}.tile{padding-block:3px 5px}
 }
 @media (max-width:859px) and (max-height:350px){.playing{overflow:auto}.playing #board{margin-block:auto}[data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:15px}}
@@ -176,12 +176,12 @@ body:not([data-phase=play]) #calculator{display:none}
   .num{--s:50px;height:66px;line-height:66px}.num[data-len="3"]{--s:41px}.num[data-len="4"]{--s:31px}.num[data-len="5"]{--s:25px}.num[data-len="6"]{--s:21px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:15px}
   .lab{font-size:16px;line-height:20px}[data-phase=reveal] .lab{font-size:14.5px;line-height:19px}
   .op{height:36px;font-size:29px}.bad .op.eq::after{font-size:29px}
-  #go,#copy{min-height:58px}
+  #go{min-height:58px}
 }
 @media (min-width:860px) and (min-height:720px){
   #board{gap:14px}#ask p,[data-phase=reveal] #say{padding-bottom:26px}
   .num{--s:56px;height:84px;line-height:84px}.num[data-len="3"]{--s:46px}
-  #ask>button{height:56px}#go,#copy{min-height:66px;font-size:21px}
+  #ask>button{height:56px}#go{min-height:66px;font-size:21px}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

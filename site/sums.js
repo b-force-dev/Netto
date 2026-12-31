@@ -1,13 +1,13 @@
 // De reparatie en de finale. Alles wat hier staat hangt aan het rekenteken, niet aan een puzzel.
 import * as THREE from 'three';
-import { boltGeo, cloudGeo, makeStars, toon } from './models.js';
+import { boltGeo, makeStars } from './models.js';
 import { puppy, pom, dogMatte } from './animals.js';
 import { concorde } from './craft.js';
 import { matte } from './studio.js';
 import { makeGlobe } from './globe.js';
-import { Glows, V, clamp, ease, back, rnd, lights, calm, COATS } from './worlds.js';
+import { Glows, V, clamp, back, rnd, lights, calm, COATS } from './worlds.js';
 
-const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4();
 const X = V(), Y = V(), Z = V(), T = V(), T2 = V(), C = new THREE.Color(), S1 = V(), io = t => t * t * (3 - 2 * t);
 function stand(m, pos, up, fwd, s) { Y.copy(up).normalize(); X.crossVectors(Y, fwd).normalize(); Z.crossVectors(X, Y); return m.makeBasis(X, Y, Z).scale(S1.setScalar(s)).setPosition(pos); }
 const coat = i => COATS[Math.floor(rnd(i * 1.3) * COATS.length)];
@@ -19,52 +19,6 @@ export const THINGS = {
   toydog: { geo: () => pom(1), mat: t => dogMatte(t, { value: calm() ? 0 : .8 }), tint: coat, size: .98, lift: 0 },
   jet: { geo: () => concorde(1), mat: () => matte(), tint: () => '#ffffff', size: .43, lift: .35 },
 };
-
-/* ---------- kloppend maken met aantallen ----------
-   Een wolk met precies zoveel plekken als het totaal. Het ene getal vult van voren, het andere van achteren.
-   Te weinig: op de lege plekken staat een lichte omtrek van wat er ontbreekt. Te veel: de rest staat rood achter de wolk. */
-const CAPT = 700, CELL = 1.36, CZ = 1.72;
-export class TrayWorld {
-  constructor(stage, { total, first, second }) {
-    this.stage = stage; const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#141a72'); s.fog = new THREE.Fog('#141a72', 30, 60); this.shake = 0; this.things = [THINGS[first], THINGS[second]];
-    lights(s, '#cdd6ff', '#3a3f9c', 2.4);
-    const inst = (t, n) => { const m = new THREE.InstancedMesh(t.geo(), t.mat(stage.time), n); m.frustumCulled = false; m.count = 0; for (let i = 0; i < n; i++) m.setColorAt(i, C.set('#fff')); s.add(m); return m; };
-    this.bolts = inst(THINGS[total], CAPT); this.m = this.things.map(t => inst(t, CAPT)); this.glow = new Glows(s, 120);
-    this.miss = new THREE.InstancedMesh(this.things[1].geo(), new THREE.MeshBasicMaterial({ color: '#ffd84d', transparent: true, opacity: .4, depthWrite: false }), 400); this.miss.frustumCulled = false; this.miss.count = 0; s.add(this.miss);
-    this.cloud = new THREE.InstancedMesh(cloudGeo(), toon({ vertexColors: false, color: '#5561c9' }), 160); this.cloud.frustumCulled = false; s.add(this.cloud);
-    s.add(makeStars()); this.it = [0, 1].map(() => Array.from({ length: CAPT }, () => ({ x: 0, y: 0, z: 0, s: 0, lit: -1 }))); this.n = [0, 0]; this.pulse = -9; this.q = 0;
-  }
-  reset() { this.t = 0; this.n = [0, 0]; this.it.flat().forEach(o => { o.s = 0; o.lit = -1; }); this.okAt = null; }
-  total(t) { // zoveel plekken heeft de wolk
-    if (t === this.t && this.asp === this.stage.rect.h) return; this.t = t; this.asp = this.stage.rect.h; const n = Math.min(t, 400); const q = this.stage.rect; this.cols = clamp(Math.round(Math.sqrt(n * clamp(q.w / q.h, .6, 1.8) * .92)), 2, 24); this.rows = Math.ceil(n / this.cols);
-    const w = this.cols * CELL, d = this.rows * CZ; let k = 0, nx = Math.max(2, Math.round(w / 2.1)), nz = Math.max(2, Math.round(d / 2.1));
-    for (let a = 0; a <= nx; a++) for (let b = 0; b <= nz && k < 160; b++) { O.position.set((a / nx - .5) * w, -1.12 - rnd(k) * .25, (b / nz - .5) * d); O.rotation.set(0, k * 1.7, 0); O.scale.set(1.25, .95, 1.1); O.updateMatrix(); this.cloud.setMatrixAt(k++, O.matrix); }
-    this.cloud.count = k; this.cloud.instanceMatrix.needsUpdate = true;
-  }
-  cell(i, o) { const r = Math.floor(i / this.cols), last = r === this.rows - 1 ? this.t - r * this.cols : this.cols; o.x = (i % this.cols - (last - 1) / 2) * CELL; o.z = ((this.rows - 1) / 2 - r) * CZ; }
-  queue(k, o) { const c = this.cols + 2, r = Math.floor(k / c); o.x = (k % c - (c - 1) / 2) * 1.22; o.z = -(this.rows / 2) * CZ - 1.6 - r * 1.4; }
-  set([t, a, b]) { this.total(t); this.n = [a, b]; this.okAt = a + b === t ? this.okAt ?? this.now ?? 0 : null; }
-  click() { this.pulse = this.now; }
-  update(now, dt, cam) {
-    this.now = now; if (!this.t) return; const [a, b] = this.n, k = calm() ? 1 : 1 - Math.exp(-dt * 13), hop = clamp((now - this.pulse) / .9), inA = Math.min(a, this.t), inB = Math.min(b, this.t - inA), G = { x: 0, z: 0 }; let nb = 0;
-    for (const w of [0, 1]) { const L = this.it[w], n = Math.min(this.n[w], CAPT), th = this.things[w], m = this.m[w]; let top = 0;
-      for (let i = 0; i < CAPT; i++) { const o = L[i], on = i < n; if (!on && o.s < .01) { if (i > n + 60) break; o.s = 0; m.setMatrixAt(i, ZERO); continue; } top = i + 1;
-        const lit = w ? i < inB : i < inA; if (on) lit ? this.cell(w ? this.t - 1 - i : i, G) : this.queue(w ? Math.max(0, a - inA) + i - inB : i - inA, G);
-        if (on && o.s < .01) { o.x = G.x; o.z = G.z; o.y = w ? 3.5 : 2.6; o.s = .02; }
-        if (on) { o.x += (G.x - o.x) * k; o.z += (G.z - o.z) * k; } o.y += (0 - o.y) * k; o.s += ((on ? 1 : 0) - o.s) * (on ? k : Math.min(1, k * 1.5));
-        const j = hop < 1 ? Math.abs(Math.sin(hop * Math.PI * 2)) * (1 - hop) * .9 : 0, bob = calm() ? 0 : Math.sin(now * 2 + i * 1.7) * .05;
-        O.position.set(o.x, o.y + th.lift + j + (w ? bob : 0), o.z); O.rotation.set(w ? .5 : 0, w ? 0 : (rnd(i) - .5) * .7, 0); O.scale.setScalar(th.size * o.s); O.updateMatrix(); m.setMatrixAt(i, O.matrix);
-        if (o.lit !== +lit) { o.lit = +lit; m.setColorAt(i, C.set(lit ? th.tint(i) : '#ff5a4a')); m.instanceColor.needsUpdate = true; }
-        if (!w && lit && on && nb < CAPT) { M.copy(O.matrix); O.position.set(.52, .74, .9); O.rotation.set(0, 0, Math.PI / 2); O.scale.setScalar(.72); O.updateMatrix(); this.bolts.setMatrixAt(nb++, M.multiply(O.matrix)); } }
-      m.count = top; m.instanceMatrix.needsUpdate = true; }
-    let nm = 0; const th = this.things[1]; this.miss.material.opacity = calm() ? .8 : .74 + Math.sin(now * 6) * .22;
-    for (let i = inA; i < Math.min(this.t - inB, 400); i++) { this.cell(i, G); O.position.set(G.x, th.lift, G.z); O.rotation.set(.5, 0, 0); O.scale.setScalar(th.size * (calm() ? 1 : 1 + Math.sin(now * 6) * .06)); O.updateMatrix(); this.miss.setMatrixAt(nm++, O.matrix); }
-    this.miss.count = nm; this.miss.instanceMatrix.needsUpdate = true; this.bolts.count = nb; this.bolts.instanceMatrix.needsUpdate = true; this.glow.update(now, cam);
-    this.q += (Math.min(5, Math.ceil(Math.max(0, a + b - this.t) / (this.cols + 2))) - this.q) * (calm() ? 1 : .08);
-    const far = cam.position.length(); this.scene.fog.near = far * 1.05; this.scene.fog.far = far * 1.55;
-  }
-  view() { const d = this.rows * CZ, qd = this.q * 1.4; return { look: V(0, 0, -qd * .55), dir: V(0, 1.05, 1), fitH: (d + qd) * .74 + 2.6, fitW: this.cols * CELL + 2.3 + (this.q > .5 ? .9 : 0), snap: 5 }; }
-}
 
 /* ---------- finale voor − : het tweede pakt het eerste weg, de rest wordt het derde ---------- */
 const R = 3, CAPF = 400;

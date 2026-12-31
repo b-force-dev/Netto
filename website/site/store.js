@@ -9,28 +9,31 @@ function offline() {
   document.documentElement.dataset.storage = 'off';
 }
 export const canSave = () => available;
+// Een uitslag zonder score of tijdstip is kapot. Die dag telt dan als nog niet gespeeld.
+const broken = (key, value) => key.startsWith('result.') && !(Number.isFinite(value?.when) && Number.isFinite(value.score));
 export function read(key, fallback = null) {
   let raw;
-  try { raw = available ? localStorage.getItem(prefix + key) : memory.get(key); }
-  catch { offline(); raw = memory.get(key); }
+  try { raw = localStorage.getItem(prefix + key); } catch { offline(); }
+  // Volle opslag kun je nog wel lezen. Wat er niet meer in past, staat zolang in het geheugen.
+  if (!available && memory.has(key)) raw = memory.get(key);
   if (raw == null) return fallback;
-  try { return JSON.parse(raw) ?? fallback; } catch { return fallback; }
+  try {
+    const value = JSON.parse(raw) ?? fallback;
+    return broken(key, value) ? fallback : value;
+  } catch { return fallback; }
 }
 export function write(key, value) {
   const raw = JSON.stringify(value);
-  if (value == null) memory.delete(key);
-  else memory.set(key, raw);
-  if (!available) return;
+  memory.set(key, value == null ? null : raw);
   try {
     if (value == null) localStorage.removeItem(prefix + key);
     else localStorage.setItem(prefix + key, raw);
   } catch { offline(); }
 }
 function keys() {
-  try {
-    if (available) return Object.keys(localStorage).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length));
-  } catch { offline(); }
-  return [...memory.keys()];
+  let all = [];
+  try { all = Object.keys(localStorage).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length)); } catch { offline(); }
+  return available ? all : [...new Set([...all, ...memory.keys()])];
 }
 export const coarse = Boolean(globalThis.matchMedia?.('(pointer:coarse)').matches);
 export const settings = () => ({
@@ -56,9 +59,7 @@ export function record(mode, key, result) {
 }
 export function results(mode) {
   const start = 'result.' + mode + '.';
-  return keys().filter(k => k.startsWith(start)).map(k => ({
-    ...read(k), key: k.slice(start.length),
-  })).filter(r => Number.isFinite(r.when) && Number.isFinite(r.score))
+  return keys().filter(k => k.startsWith(start) && read(k)).map(k => ({ ...read(k), key: k.slice(start.length) }))
     .sort((a, b) => b.when - a.when);
 }
 // Op de dag zelf gespeeld. Oude uitslagen hebben alleen een tijdstip; onTime klopt ook na een reis of vanaf een ander apparaat.

@@ -3,13 +3,13 @@
 import * as THREE from 'three';
 import { makeElephant, person } from './animals.js';
 import { makeFlyer, paper, camcorder } from './craft.js';
-import { watch, needle, tile, puffs, terrain, wave, shadows } from './scenery.js';
+import { watch, needle, tile, puffs, terrain, wave } from './scenery.js';
 import { matte, daylight, halo, sky, blot } from './studio.js';
 import { makeStars } from './models.js';
-import { Glows, V, clamp, ease, back, rnd, lights, calm } from './worlds.js';
+import { Glows, V, clamp, ease, back, rnd, calm } from './worlds.js';
 import { fmt } from './taal.js';
 
-const O = new THREE.Object3D(), C = new THREE.Color(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), TAU = Math.PI * 2, io = t => t * t * (3 - 2 * t);
+const O = new THREE.Object3D(), C = new THREE.Color(), TAU = Math.PI * 2, io = t => t * t * (3 - 2 * t);
 const mesh = (g, m = matte()) => new THREE.Mesh(g, m), flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, ...o });
 const boxes = (s, n, m = flat('#fff'), g = new THREE.BoxGeometry(1, 1, 1)) => { const i = new THREE.InstancedMesh(g, m, n); i.frustumCulled = false; i.count = 0; for (let k = 0; k < n; k++) i.setColorAt(k, C.set('#fff')); s.add(i); return i; };
 
@@ -82,33 +82,6 @@ export class DialWorld {
   }
 }
 
-/* ---------- kloppend maken met tijd: a en dan b op de grond, c in een keer in de lucht ---------- */
-const CAPB = 420; let X0 = -4.6, W = 9.2; // op een breed scherm langere banen
-export class LaneWorld {
-  constructor(stage, { acts, time = {} }) {
-    this.stage = stage; this.time = time; const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#3d2a9c'); s.fog = new THREE.Fog('#3d2a9c', 40, 90); lights(s, '#ffffff', '#7a63d8', 2.3); this.shake = 0; this.labels = [];
-    const g = mesh(new THREE.PlaneGeometry(200, 60).rotateX(-Math.PI / 2), flat('#5138bf')); g.position.set(0, -.62, 6); s.add(g); this.tiles = boxes(s, CAPB * 3); this.acts = acts.map(k => ACTORS[k]()); this.acts.forEach(a => s.add(a.g));
-    this.miss = mesh(new THREE.BoxGeometry(1, 1, 1), flat('#ffd84d', { transparent: true, opacity: .9, depthWrite: false })); this.post = [0, 1].map(() => mesh(new THREE.BoxGeometry(1, 1, 1), flat('#fff'))); this.head = mesh(new THREE.BoxGeometry(.05, 1, .05), flat('#ffffff', { transparent: true, opacity: .55 })); s.add(this.miss, ...this.post, this.head); this.glow = new Glows(s, 20); this.pulse = -9; this.v = [0, 0, 0]; this.cl = clouds(s, 9);
-  }
-  reset() { this.v = [0, 0, 0]; this.cur = null; this.ok = false; }
-  set([a, b, c]) { this.v = [a, b, c]; this.ok = a + b === c; }
-  click() { this.pulse = this.now; }
-  update(now, dt, cam) {
-    const R = this.stage.rect; W = R.w > R.h * 2.4 ? 20 : 9.2; X0 = -W / 2; this.now = now; const [a, b, c] = this.v; if (!a) return; const k = calm() ? 1 : 1 - Math.exp(-dt * 14); this.cur ??= { a, b, c, s: W / Math.max(a + b, c) }; const q = this.cur; q.a = a; q.b += (b - q.b) * k; q.c += (c - q.c) * k; q.s = W / Math.max(q.a + q.b, q.c); const s = q.s, H = this.H = clamp(this.stage.rect.h / this.stage.rect.w * 10.6 - 5.4, 2.9, 4.6); this.labels = [];
-    let m = 0; const bar = (x, y, len, n, col, tint) => { if (len < .004) return; const cut = n <= CAPB && len / n > .055 ? Math.ceil(len / s - .001) : 1; for (let i = 0; i < cut && m < CAPB * 3; i++) { const w = cut > 1 ? Math.min(s, len - i * s) : len; if (w <= .002) break; O.position.set(x + (cut > 1 ? i * s : 0) + w / 2, y, 0); O.rotation.set(0, 0, 0); O.scale.set(Math.max(.004, w - (cut > 1 ? Math.min(.05, s * .16) : 0)), .5, 1.25); O.updateMatrix(); this.tiles.setMatrixAt(m, O.matrix); this.tiles.setColorAt(m++, C.set(tint || col[Math.floor(i / 5) % 2])); } };
-    const [A, B, D] = this.acts, xa = X0 + q.a * s, xb = xa + q.b * s, xc = X0 + q.c * s; bar(X0, 0, q.a * s, a, A.colors); bar(xa + .04, 0, Math.max(.01, q.b * s - .04), b, B.colors); const fit = Math.min(q.c, q.a + q.b); bar(X0, H, fit * s, c, D.colors); if (q.c > q.a + q.b + .01) bar(xb, H, xc - xb, c - a - b, D.colors, '#ff5a4a');
-    this.tiles.count = m; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true;
-    const short = xb - xc; this.miss.visible = !this.ok && short > .01; this.miss.material.opacity = calm() ? .9 : .78 + Math.sin(now * 7) * .2; this.miss.position.set((xb + xc) / 2, H, 0); this.miss.scale.set(Math.max(.01, short), .5, 1.25);
-    // de tijd loopt: een streepje gaat steeds van links naar rechts, en wie aan de beurt is beweegt
-    const T = Math.max(a + b, c), dur = clamp(T / 6, 2.6, 6), p = calm() ? T : clamp((now % (dur + .7)) / dur) * T, px = X0 + p * s; this.head.position.set(px, H / 2, .75); this.head.scale.y = H + 1.4; this.head.visible = !calm() && p < T;
-    const hop = clamp((now - this.pulse) / .9), j = hop < 1 ? Math.abs(Math.sin(hop * TAU)) * (1 - hop) * .8 : 0;
-    const stand = (o, x, len, y, from, to) => { const w = Math.max(.01, len), z = clamp(w / o.w, .34, 1.4), on = p > from && p < to ? 1 : 0; o.on = (o.on || 0) + (on - (o.on || 0)) * Math.min(1, dt * 9); o.g.scale.setScalar(z); o.g.position.set(clamp(x, X0 + .5, X0 + W - .5), y + .28 + j + (o.h ? .15 + o.on * .35 : 0), .1); o.g.rotation.y = .95; o.pose(calm() ? 0 : p, calm() ? 0 : o.on, now, hop < 1 ? 1 : 0); };
-    stand(A, X0 + q.a * s * .5, q.a * s, 0, 0, a); stand(B, (xa + xb) / 2, q.b * s, 0, a, a + b); stand(D, X0 + q.c * s * .5, q.c * s, H, 0, c);
-    const u = this.time.unit || ''; [[X0 + q.a * s / 2, 0, a, q.a], [(xa + xb) / 2, 0, b, q.b], [X0 + q.c * s / 2, H, c, q.c]].forEach(([x, y, n, w]) => this.labels.push({ p: V(x, y - .98, .6), t: `${fmt(n)}${w * s > 1.5 ? u : ''}`, c: 'pill' }));
-    this.post.forEach((o, i) => { const x = i ? xc : xb; o.position.set(x, H / 2, .66); o.scale.set(this.ok ? .11 : .05, H + .9, .05); o.material.color.set(this.ok ? '#ffd84d' : '#ffffff'); o.visible = !this.ok || !i; }); this.cl.drift(now, dt); this.glow.update(now, cam);
-  }
-  view() { return { look: V(0, (this.H || 3) / 2 + .55, 0), dir: V(0, .2, 1), fitH: (this.H || 3) + 4.6, fitW: W + 1.2, snap: 7 }; }
-}
 function clouds(s, n, col = '#8f7be8', far = -7) {
   const m = puffs(s, col, n), at = Array.from({ length: n }, (_, i) => ({ x: (i / n - .5) * 44 + rnd(i) * 3, y: 1 + rnd(i + 3) * 9, z: far - rnd(i + 7) * 8, s: .8 + rnd(i + 11) * .9 }));
   return { m, drift(now, dt, cx = 0) { at.forEach((c, i) => { if (!calm()) c.x -= dt * .2; while (c.x < cx - 24) c.x += 48; while (c.x > cx + 24) c.x -= 48; O.position.set(c.x, c.y, c.z); O.rotation.set(0, i, 0); O.scale.setScalar(c.s); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; } };

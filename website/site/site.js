@@ -1,8 +1,8 @@
-import { href, icon, params, setupPage } from './ui.js';
+import { href, params, setupPage } from './ui.js';
 import { NL, t } from './taal.js';
 import { canSave, read, settings } from './store.js';
-import { dateKey, dailyId, firstDay, isDate } from './rules.js';
-import { byNumber, library } from './catalog.js';
+import { dateKey, firstDay, isDate } from './rules.js';
+import { puzzleOf } from './catalog.js';
 import { practice } from './practice.js';
 import { sync } from './session.js';
 
@@ -28,15 +28,15 @@ window.addEventListener('pageshow', event => { if (event.persisted) location.rel
 
 const home = async () => (await import('./home.js')).home();
 
+// Een vraag van een vriend (?ask=) opent meteen die Daily.
+const day = params.get('daily') || params.get('ask')?.split('.')[2] || params.has('daily') && dateKey();
+
 async function route() {
   const page = params.get('page');
-  // Een vraag van een vriend (?ask=) opent meteen die Daily.
-  const ask = params.get('ask')?.split('.')[2];
-  if (params.has('daily') || ask) {
-    const day = params.get('daily') || ask || dateKey();
+  if (day) {
     if (!isDate(day) || day > dateKey() || day < firstDay && !read('result.daily.' + day)) return home();
     const { play } = await import('./game.js');
-    return play(day, byNumber(library, dailyId(day)));
+    return play(day, puzzleOf(day));
   }
   if (params.has('practice')) {
     // Van oefenen gaat niets naar de server, ook geen bezoekersmeting. js/usage.js staat klaar zodra de pagina gelezen is.
@@ -63,7 +63,7 @@ route().catch(error => {
 // Ingelogd? Dan komen dagen van een ander apparaat erbij. Alleen een pagina die ze laat zien, laadt opnieuw.
 sync().then(state => {
   if (!state?.added?.length || !canSave()) return;
-  const day = params.get('daily') || params.has('daily') && dateKey(), page = document.body.dataset.page;
+  const page = document.body.dataset.page;
   const waiting = document.body.dataset.phase === 'play' && state.added.includes(day);
   if (waiting || document.body.classList.contains('portal') && ['home', 'calendar', 'stats', 'leaderboard'].includes(page)) location.reload();
 });

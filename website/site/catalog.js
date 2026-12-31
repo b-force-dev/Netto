@@ -2,6 +2,8 @@ import bank from './bank/library.js';
 import { PUZZLES } from './puzzles.js';
 import { translate, local, t } from './taal.js';
 import { asset } from './address.js';
+import { dailyId } from './rules.js';
+import { read } from './store.js';
 
 const worlds = translate(PUZZLES);
 const worldArt = { 1: ['bolt', 'dog', 'jet'], 5: ['elephant', 'plane', 'paper'], 13: ['dog', 'plane', 'rocket'] };
@@ -79,4 +81,6 @@ export async function loadScenes(puzzle) {
     : [await import('./scenes.js')];
   return (canvas, setColour) => scenes(puzzle, canvas, setColour, models?.default);
 }
-export const byNumber = (list, number) => list.find(p => p.id === Number(number));
+const byNumber = number => library.find(p => p.id === number);
+// Wie een dag al speelde, houdt de puzzel die er toen stond, ook als de volgorde daarna verandert.
+export const puzzleOf = day => byNumber(read('result.daily.' + day)?.id) || byNumber(dailyId(day));

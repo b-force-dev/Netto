@@ -24,7 +24,7 @@ function how(page) {
       <details><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary><p>
         ${t('Per vraag delen we het kleinste getal door het grootste. Een schatting van 9 bij een antwoord van 12 is dus 75%. Het gemiddelde van de drie percentages is je score. Alleen met alle antwoorden precies goed krijg je 100.',
           'For each question, we divide the smaller number by the larger one: your guess and the answer. A guess of 9 for an answer of 12 is 75%. Your score is the average of all three percentages. Only an exact match on every question earns 100.')}
-      </p><p>🟩 ${t('Precies goed','Spot on')} · 🟨 ${t('Minstens 80%','At least 80%')} · ⬛ ${t('Onder 80%','Below 80%')}</p></details>
+      </p></details>
       <details><summary>${t('Wat telt voor mijn reeks?', 'What counts towards my streak?')}</summary>
       <p>${t('Maak de Daily af vóór middernacht op je eigen klok. Elke dag telt één keer, ongeacht je score. Eerdere dagen kun je nog spelen via de kalender.',
        'Finish the Daily before midnight, your time. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
