@@ -163,3 +163,13 @@ function spring() {
   const put=m=>s=>{ s.vertexShader='attribute float aUp;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\ntransformed.y+=aUp*.15*length(${m}[0].xyz)/max(.001,length(${m}[1].xyz));`); };
   return { g,fix:put('instanceMatrix'),big:put('modelMatrix') };
 }
+// Bomen, huisjes en lantaarns op de achterkant van een andere kleine planeet (de magnetron).
+let few;
+export function grove(root,kit,{ R:r,z }) {
+  few??={ homes:[0,1,2].map(i=>cottage({ w:[6.6,7.4,6][i],h:[4.5,4.7,5.2][i],roof:[2.8,2.5,3.5][i],style:i })),pine:pine(),bush:bush() };
+  const g=kit.group(root,0,-r,z), skin=matte({ roughness:.85 }), up=V(0,1,0), q=new THREE.Quaternion(), spots=[]; for (let i=0; i<700; i++) { const y=1-2*(i+.5)/700, a=i*2.39996, k=Math.sqrt(1-y*y), d=V(Math.sin(a)*k,y,Math.cos(a)*k); if (d.z>-.10||d.z<-.62||(y>.97&&d.z>-.3)||y<-.75) continue; spots.push(d); }
+  const homes=spots.filter((d,i)=>i%11===3&&d.y>-.2), rest=spots.filter(d=>homes.every(h=>h.dot(d)<Math.cos(3.0/r))), size=.55;
+  const put=(geo,L,f,s,color)=>{ const b=kit.batch(g,geo,skin,Math.max(1,L.length)); b.mesh.castShadow=true; b.update(L.length,(o,i)=>{ q.setFromUnitVectors(up,L[i]); o.position.copy(L[i]).multiplyScalar(r-.05); o.quaternion.copy(q); o.scale.setScalar(s*f(i)); return color(i); }); };
+  few.homes.forEach((h,k)=>put(h,homes.filter((_,i)=>i%3===k),()=>1,size,()=>'#ffffff')); put(few.pine,rest.filter((_,i)=>i%3),i=>.75+.5*rnd(i),.62,i=>i%2?'#3f6a58':'#4f7d5e'); put(few.bush,rest.filter((_,i)=>i%3===0),i=>.75+.5*rnd(i),.62,i=>i%4?'#5b7d45':'#86964a');
+  return g;
+}
