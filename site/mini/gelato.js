@@ -14,7 +14,7 @@ import { Body, noise } from './anatomy.js';
 import { HEX, grit, lens, shadows } from './optics.js';
 import { SEA, SUN, coast, pieces as shoreline, promenade, sea, shared, shore, sky } from './riviera.js';
 
-const IDLE=3, FINE=7, MID=30, EXACT=1000, MOST=1700, STEP=.74, ROW=.80, RIM=1.92, mix=(a,b,k)=>a+(b-a)*k;
+const IDLE=3, FINE=7, MID=30, LIGHT=420, EXACT=1000, MOST=1700, STEP=.74, ROW=.80, RIM=1.92, mix=(a,b,k)=>a+(b-a)*k;
 // Aardbei, vanille, pistache, dan de rest van de vitrine.
 const FLAVOURS=['#f58a96','#fff0cf','#a9cf86','#b07850','#ffbb6a','#f7f2ea','#e2566c','#cbaee0','#ecc18e','#97d6d0'];
 
@@ -97,7 +97,7 @@ export function gelato(root,kit,item) {
   sea(root,u); const bay=coast(root,u); promenade(root,u);
 
   const skin=matte({ roughness:.62 }), ice=creamy(), whole=group(root), foot=group(whole,0,.62,0), real=(m,c=true)=>{ m.castShadow=c; m.receiveShadow=true; return m; }; real(mesh(foot,S.stand,skin)); real(mesh(foot,S.cone,skin));
-  const piles=[[S.fine,FINE],[S.mid,MID],[S.light,260],[S.crumb,MOST]].map(([g,n])=>{ const b=batch(foot,g,ice,n); real(b.mesh); return b; }); const top=real(mesh(foot,S.cherry,skin));
+  const piles=[[S.fine,FINE],[S.mid,MID],[S.light,LIGHT],[S.crumb,MOST]].map(([g,n])=>{ const b=batch(foot,g,ice,n); real(b.mesh); return b; }); const top=real(mesh(foot,S.cherry,skin));
   // Binnenkant van de krul, zodat je nergens doorheen kijkt.
   const RINGS=30, SIDES=28, P=new THREE.BufferAttribute(new Float32Array((RINGS+1)*(SIDES+1)*3),3), core=new THREE.BufferGeometry(), idx=[]; for (let i=0; i<RINGS; i++) for (let j=0; j<SIDES; j++) { const p=i*(SIDES+1)+j, q=p+SIDES+1; idx.push(p,p+1,q,q,p+1,q+1); } core.setAttribute('position',P); core.setIndex(idx); const heart=real(new THREE.Mesh(core,new THREE.MeshStandardMaterial({ color:'#c98f86',roughness:.9 }))); heart.frustumCulled=false; foot.add(heart);
   if (item.signs) { for (const [m,y,a] of [['+',1.5,-.3],['×',1.16,.34]]) { const g=group(foot); g.rotation.y=a+.12; kit.sign(g,'#ffe3ad',m,0,y,.035+.455*y/2+.04,y<1.2?.19:.22,.04).rotation.x=-.22; } for (const [m,x] of [['−',-1.7],['÷',1.7]]) kit.sign(root,'#c9b797',m,x,-.52,2.62,.56,.08); }
@@ -110,15 +110,15 @@ export function gelato(root,kit,item) {
   const spot=[], X=V(), Y=V(), Z=V(), M=new THREE.Matrix4(), Q=new THREE.Quaternion(), UP=V(0,1,0), C=new THREE.Color(); for (let i=0; i<=MOST+44; i++) spot.push({ p:V(),up:V(0,1,0),t:0,f:0 });
   let laid=-1, W=0, H=1, tall=1, wide=0, seen=[];
   function lay(n) { // n bolletjes op de draad
-    W=plump(n)*smooth(9,40,n); H=W<.02?Math.max(.5,(n-1)*STEP):height(n,W); const y0=RIM+.12, k=smooth(.5,1.6,W), fold=smooth(2.6,5,W), L=Math.max(3,H/(W*.62));
+    W=plump(n)*smooth(9,40,n); H=W<.02?Math.max(.5,(n-1)*STEP):height(n,W); const y0=RIM+.12, k=smooth(.5,1.6,W), fold=smooth(4.3,7,W), L=Math.max(3,H/(W*.62));
     if (W<.02) for (let i=0; i<n; i++) { spot[i].p.set(0,y0+i*STEP,0); spot[i].up.set(0,1,0); spot[i].t=i/Math.max(1,n); }
     else { let put=0; wind(W,H,n,(i,t,a,q)=>{ const s=spot[i], turn=coil(t,a,L), r=q*swell(turn,fold); s.coil=turn; s.t=t; s.p.set(Math.cos(a)*r,y0+t*H,Math.sin(a)*r*.98); s.up.set(Math.cos(a)*.62*k*Math.min(1,r*1.4),1,Math.sin(a)*.62*k*Math.min(1,r*1.4)).normalize(); put=i+1; }); for (let i=put; i<n; i++) { spot[i].p.set(0,y0+H+(i-put)*.3,0); spot[i].up.set(0,1,0); spot[i].t=1; } }
     // Smaak: eerst bol voor bol, in een grote krul in banden die meedraaien.
-    for (let i=0; i<n; i++) { const band=Math.floor(W<2.6?spot[i].t*H/2.1:spot[i].coil+.02); spot[i].f=W<1.2?(i<3?i:(i*7+Math.floor(i/10)*3)%10):BANDS[((band+(rnd(i*3)<.05?4:0))%7+7)%7]; }
+    for (let i=0; i<n; i++) { const band=Math.floor(W<4.3?spot[i].t*H/2.1:spot[i].coil+.02); spot[i].f=W<.9?(i<3?i:(i*7+Math.floor(i/10)*3)%10):BANDS[((band+(rnd(i*3)<.05?4:0))%7+7)%7]; }
     tall=H+y0; wide=W; seen=[]; for (let i=0; i<n; i++) if (W<1.5||spot[i].p.z>-.30*Math.hypot(spot[i].p.x,spot[i].p.z)) seen.push(i);
     heart.visible=W>.9; if (heart.visible) { for (let i=0; i<=RINGS; i++) for (let j=0; j<=SIDES; j++) { const t=i/RINGS, a=j/SIDES*tau, r=Math.max(0,W*curve(t)*swell(coil(t,Math.PI/2-a,L),fold)-.24); P.setXYZ(i*(SIDES+1)+j,Math.sin(a)*r,y0+t*H-.1,Math.cos(a)*r); } P.needsUpdate=true; core.computeVertexNormals(); }
   }
-  const view=lens(scene,item,{ near:1,far:2e5,room:.95 }), look=V(); let want=IDLE, n=IDLE, big=0, aim=0, first=true, high=0, broad=0;
+  const view=lens(scene,item,{ near:1,far:2e5,room:.95 }), look=V(); let want=IDLE, n=IDLE, big=0, aim=0, first=true, high=0, broad=0, perch=0;
   return { width:6,height:7,dir:[0,.1,1],look:[0,0,0],
     set(v) { want=v?Math.min(v,EXACT)+(MOST-EXACT)*smooth(3,6,Math.log10(Math.max(1,v))):IDLE; aim=v>EXACT?Math.min(1,(Math.log10(v)-3)/6):0; },
     update(t,dt) {
@@ -129,20 +129,20 @@ export function gelato(root,kit,item) {
       // Hoe langer en dunner, hoe meer hij wiebelt.
       const slack=.55*smooth(4,30,N)*(1-smooth(.8,2.4,W)), bend=q=>{ const h=Math.max(0,q.y-RIM)/Math.max(6,tall-RIM), w=slack*h*h; q.x+=w*(1.1*Math.sin(t*.9+h*1.4)+.9*Math.sin(h*4.2)); q.z+=w*.5*Math.sin(t*.7+1+h); return q; };
       const place=(o,i)=>{ const { p,up,f }=spot[i], born=i===N-1?Math.max(.05,1-(N-n)):1; bend(o.position.copy(p)); Y.copy(up); X.set(Math.cos(i*2.4),0,Math.sin(i*2.4)); Z.crossVectors(X,Y).normalize(); X.crossVectors(Y,Z); Q.setFromRotationMatrix(M.makeBasis(X,Y,Z)); o.quaternion.copy(Q); o.scale.setScalar(born*(.99+.08*rnd(i*3))); return C.set(FLAVOURS[f]).multiplyScalar(.94+.10*rnd(i*5)); };
-      const kind=N<=FINE?0:N<=MID?1:N<=260?2:3; piles.forEach((b,i)=>{ b.mesh.visible=i===kind; b.mesh.castShadow=W<1.5; }); piles[kind].update(seen.length,(o,i)=>place(o,seen[i]));
+      const kind=N<=FINE?0:N<=MID?1:N<=LIGHT?2:3; piles.forEach((b,i)=>{ b.mesh.visible=i===kind; b.mesh.castShadow=W<1.5; }); piles[kind].update(seen.length,(o,i)=>place(o,seen[i]));
       const last=spot[N-1]; bend(top.position.copy(last.p)).addScaledVector(last.up,.47); top.quaternion.setFromUnitVectors(UP,last.up); top.scale.setScalar(1+.8*smooth(1.5,7,W));
 
       const total=(high+1.4)*s+.62, girth=(broad+.6)*s;
       const slim=smooth(1.05,.72,view.wide), small=1-smooth(6,16,total);
-      // De meeuw staat op de balustrade en kijkt naar de top; bij een echte berg vliegt hij weg.
-      const gone=smooth(1.6,5,s); gull.visible=gone<1; gull.position.set(-4.55-broad*.9*smooth(2.4,6,broad)-gone*40-6*slim*small,-1.92+gone*30,-.25); gull.rotation.y=-.16; neck.rotation.set(.10*Math.sin(t*.43),.20*Math.sin(t*.31),Math.min(1.05,.10+.55*smooth(4,14,high)+.42*smooth(8,30,high))+.04*Math.sin(t*.9));
+      // De meeuw staat vlak naast een klein ijsje; wordt het groter, dan hipt hij op de balustrade en kijkt naar de top; bij een echte berg vliegt hij weg.
+      const gone=smooth(1.6,5,s); gull.visible=gone<1; perch+=((N>10?1:0)-perch)*k; gull.position.set(mix(-2.95-.25*slim,-4.55,perch)-broad*.9*smooth(2.4,6,broad)-gone*40,mix(0,-1.92,smooth(.35,1,perch))+.9*Math.sin(perch*Math.PI)+gone*30,-.25); gull.rotation.y=-.16; neck.rotation.set(.10*Math.sin(t*.43),.20*Math.sin(t*.31),Math.min(1.05,.10+.55*smooth(4,14,high)+.42*smooth(8,30,high))+.04*Math.sin(t*.9));
       const melt=smooth(.28,.75,big); u.uMelt.value=melt; drift.mesh.visible=melt>0; if (melt) drift.update(floes.length,(o,i)=>{ const [x,z,r]=floes[i]; o.position.set(x,SEA+r*(.10+.03*Math.sin(t*.8+i)),z); o.rotation.set(.12*Math.sin(t*.6+i),i,.10*Math.sin(t*.7+i*2)); o.scale.setScalar(r*2*smooth(i/60,i/60+.3,melt)+.001); return FLAVOURS[i%10]; });
       const cloud=smooth(.62,.95,big); puffs.forEach((m,i)=>{ m.visible=cloud>0; const a=(i/9+.004*t)*tau, r=girth*(1.0+.25*rnd(i)); m.position.set(Math.sin(a)*r,total*(.52+.10*rnd(i+4)),Math.cos(a)*r); m.scale.set(girth*(1.5+.7*rnd(i*3)),girth*(.46+.2*rnd(i*5)),1); m.material.opacity=.40*cloud*(.6+.4*rnd(i*7)); });
       u.uTime.value=t; bay.update(t);
 
       view.used=0; view.turn=.03*Math.sin(t*.17); view.tilt=mix(.10,.07,smooth(5,30,total))+.03*smooth(200,900,total);
       view.put(0,total+.25*small+total*.03,0); view.put(0,mix(-.95,-1.5-total*.05,smooth(5,40,total)),2.6+girth*.2); const side=Math.max(girth+.5,mix(mix(2.9,1.6,slim),.2*total,smooth(5,16,total)))*1.04; for (const e of [-1,1]) { view.put(e*side,total*.62,0); if (small>0) view.put(e*mix(2.6,1.4,slim),0,0); }
-      if (small>0&&slim<1) view.put(-mix(4.7,1.5,slim),1,0);
+      if (small>0&&slim<1) view.put(-mix(3.6,1.5,slim),1,0);
       view.near=Math.max(1,view.dist*.04); view.far=Math.max(9e4,view.dist*3);
       const reach=Math.max(9,total*.75,girth*1.5); if (Math.abs(sun.shadow.camera.right/reach-1)>.02) { Object.assign(sun.shadow.camera,{ left:-reach,right:reach,top:reach,bottom:-reach,near:1,far:reach*8 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias=reach*.0035; } sun.target.position.set(0,total*.45,0); sun.position.copy(sun.target.position).addScaledVector(SUN,reach*4);
     } };

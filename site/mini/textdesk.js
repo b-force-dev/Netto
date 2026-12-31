@@ -26,12 +26,12 @@ const said=(i,real)=>real&&i<FINALE.length?FINALE[i]:STORY[i%STORY.length];
 const MAIL=['0000000000000','1111111111111','1100000000011','1010000000101','1001000001001','1000100010001','1001011101001','1010001000101','1100000000011','1111111111111'];
 function display() {
   const W=872, H=648, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=4;
-  // Breek op hele woorden af; geeft de plek van elk teken, of niets als het niet past.
+  // Er blijft altijd wat scherm over, zodat het bij geen enkel aantal precies vol is. Breek op hele woorden af; geeft de plek van elk teken, of niets als het niet past.
   const wrap=(m,cols,rows,real)=>{ const at=[]; let r=0, k=0; for (let i=0; i<m;) { let e=i; while (e<m&&said(e,real)!==' ') e++; const long=e-i; if (k&&k+long>cols) { r++; k=0; } for (; i<e; i++) { if (k>=cols) { r++; k=0; } at.push([k++,r,i]); } if (i<m) { if (k<cols) k++; i++; } if (r>=rows) return null; } return at; };
   return { map,write(n,real) {
     const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#cbe890'); g.addColorStop(1,'#a9cd6b'); x.fillStyle=g; x.fillRect(0,0,W,H); x.fillStyle='#20331f';
     if (!n) { const p=26; MAIL.forEach((r,j)=>[...r].forEach((b,i)=>{ if (b==='1') x.fillRect(W/2-6.5*p+i*p,H/2-5*p+j*p,p-1,p-1); })); map.needsUpdate=true; return; }
-    const m=Math.min(n,FULL); let p=44, at=null; for (; p>1.6&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)),real); p+=p>=8?1:.25; at??=[];
+    const m=Math.min(n,FULL); let p=44, at=null; for (; p>1.6&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)*.84),real); p+=p>=8?1:.25; at??=[];
     const rows=Math.max(0,...at.map(q=>q[1]))+1, wide=Math.max(0,...at.map(q=>q[0]))+1, left=rows<2?(W-wide*6*p+p)/2:(W-Math.floor((W-50)/(p*6))*6*p+p)/2, top=(H-rows*9*p+2*p)/2, dot=p>5?p-1:p*.98;
     for (const [u,v,i] of at) { const f=FONT[said(i,real)]; if (f) for (let j=0; j<7; j++) for (let k=0; k<5; k++) if (f[j]>>(4-k)&1) x.fillRect(left+(u*6+k)*p,top+(v*9+j)*p,dot,dot); }
     map.needsUpdate=true;
