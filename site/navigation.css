@@ -1,6 +1,6 @@
 /* Gedeelde navigatie op de site en in de werelden. */
 .nav-keys { display:flex; flex:none; gap:7px; align-items:center; margin-right:6px }
-.nav-keys .nav-key, #sidebar .nav-key {
+.nav-keys .nav-key, :is(#sidebar,#float) .nav-key {
   padding:0; display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:12px;
   color:inherit; background:var(--tile); text-decoration:none; transition:background .15s;
 }
@@ -10,20 +10,17 @@
 .playing .nav-keys { margin-right:4px }
 .playing .nav-key { width:39px; height:39px; border-radius:11px; background:var(--key) }
 .playing #brand { letter-spacing:-.04em }
-html:has(#sidebar[open]) { overflow:hidden }
+html:has(#sidebar[open],#float[open]) { overflow:hidden }
 /* Een los paneel in de kleur van de pagina, met de sluitknop op de plek van de menuknop. */
-#sidebar {
+:is(#sidebar,#float) {
   --fg:#fff; --panel:color-mix(in srgb,var(--bg) 80%,#04102c); --key:var(--tile);
   position:fixed; z-index:8; inset:12px auto auto 12px; overflow:auto; overscroll-behavior:contain;
-  margin:0; width:min(400px,100vw - 16px); max-width:none; height:auto; max-height:calc(100dvh - 24px);
+  margin:0; width:min(400px,100vw - 16px); max-width:none; height:auto; max-height:calc(var(--available-height,100dvh) - 24px);
   padding:0 12px 12px; border:0; border-radius:28px; box-shadow:0 24px 70px #020f2a80;
   color:#fff; background:var(--panel); text-align:left; scrollbar-width:thin; scrollbar-color:#ffffff40 transparent;
 }
-/* Op de lichte kleuren krijgt het menu een donkere van dezelfde soort, anders is de witte tekst niet te lezen. */
-[data-world=pups] #sidebar { --bg:#7a4708 }
-[data-world=flight] #sidebar { --bg:#1b5a83 }
-#sidebar[open] { animation:drawer-in .19s cubic-bezier(.15,.8,.25,1) }
-#sidebar::backdrop { background:#031c4380; animation:veil-in .19s ease-out }
+:is(#sidebar,#float)[open] { animation:drawer-in .19s cubic-bezier(.15,.8,.25,1) }
+:is(#sidebar,#float)::backdrop { background:#031c4380; animation:veil-in .19s ease-out }
 @keyframes drawer-in { from { opacity:0; transform:translateX(-28px) } }
 @keyframes veil-in { from { opacity:0 } }
 #sidebar .drawer-head {
@@ -67,7 +64,7 @@ html:has(#sidebar[open]) { overflow:hidden }
 #sidebar .tiles .icon { width:21px; height:21px; flex:none }
 #sidebar :is(section:has([aria-current]),a[aria-current]:not(.more)) { background:var(--tile-on) }
 @media(hover:hover) {
-  .nav-keys .nav-key:hover, #sidebar .nav-key:hover, #sidebar :is(.more,.tiles a):hover, #sidebar .week a:not(.done):hover { background:var(--tile-on) }
+  .nav-keys .nav-key:hover, :is(#sidebar,#float) :is(.nav-key,.row):hover, #sidebar :is(.more,.tiles a):hover, #sidebar .week a:not(.done):hover { background:var(--tile-on) }
 }
 /* Op een lage laptop past het hele menu zonder scrollen. */
 @media(max-height:690px) {
@@ -89,7 +86,8 @@ html:has(#sidebar[open]) { overflow:hidden }
   .nav-keys { gap:5px; margin-right:1px }
 }
 @media(max-width:480px) {
-  #sidebar { inset:8px auto auto 8px; max-height:calc(100dvh - 16px) }
+  #sidebar, #float { inset:8px auto auto 8px; max-height:calc(var(--available-height,100dvh) - 16px) }
+  #float { width:calc(100vw - 16px) }
   .topbar { gap:8px }
   .topbar .nav-key { width:44px; height:44px }
   .portal:not([data-page=home]) .topbar .how { display:none }
@@ -107,3 +105,74 @@ html:has(#sidebar[open]) { overflow:hidden }
   .playing .nav-key { width:36px; height:36px }
 }
 .playing[data-keyboard] .nav-key { width:36px; height:36px }
+
+/* Account en Instellingen zweven in hetzelfde paneel over de pagina. Account hangt rechts, met de sluitknop op de plek van je beeld;
+   Instellingen neemt links de plek van het menu over. Op een telefoon vult het paneel de breedte. */
+#float {
+  --bg:inherit; --blue:var(--panel); --light:#ffffffd0; --field:color-mix(in srgb,var(--panel) 66%,#020b22);
+  min-height:0; padding:0 12px 14px;
+}
+#float[data-side=right] { width:min(420px,100vw - 16px); inset-inline:auto 12px }
+#float[data-side=right][open] { animation-name:drawer-in-right }
+@keyframes drawer-in-right { from { opacity:0; transform:translateX(28px) } }
+#float[data-swap], #float[data-swap]::backdrop { animation:none }
+/* Boven een lichte wereld is het paneel gewoon blauw, anders is witte tekst slecht te lezen. */
+:is([data-world=pups],[data-world=flight]) :is(#sidebar,#float) { --bg:#124891 }
+.float-head {
+  position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px;
+  margin-inline:-12px; padding:13px 12px 11px; background:var(--panel);
+}
+#float h2 { flex:1; min-width:0; font:400 25px/1.1 var(--head); letter-spacing:-.04em; outline:0; overflow-wrap:anywhere }
+#float .back[hidden]+h2 { padding-left:8px }
+#float[data-side=left] .exit { order:-1 }
+.float-body { display:grid; gap:14px; padding:2px 8px 0 }
+#float p { font-size:15px; line-height:1.45; color:var(--light); text-wrap:pretty }
+#float p:empty { display:none }
+#float .lead-in { font-size:17px; color:#fff }
+#float .wrong { color:#ffd0a8; font-size:16px; font-weight:600 }
+#float .saved { color:var(--green); font-weight:600 }
+#float p a { color:#fff; text-decoration:underline; text-underline-offset:3px }
+#float .rows { margin-inline:-8px; border-radius:18px; background:var(--tile); overflow:hidden }
+#float :is(.row,.setting) { display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:8px 16px; font:700 17px/1.25 var(--text); text-align:left; cursor:pointer }
+#float :is(.row,.setting)+* { border-top:1px solid #ffffff24 }
+#float .row { transition:background .15s }
+#float .row .icon { width:17px; height:17px; margin-left:auto; color:var(--light) }
+#float .row span { margin-left:auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px; font-weight:500; color:var(--light) }
+#float .row span+.icon { margin-left:-4px }
+#float :is(.row,.setting):focus-visible { outline-offset:-3px; border-radius:18px }
+#float .setting { justify-content:space-between }
+#float .setting small { display:block; margin-top:1px; font-size:14px; font-weight:500; color:var(--light) }
+#float .who { display:flex; align-items:center; gap:16px; font-size:24px; line-height:1.2; color:#fff }
+#float .who b { min-width:0; overflow-wrap:anywhere }
+#float .who .face { width:72px; height:72px; font-size:30px }
+#float .figures { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:10px; margin:2px 0 4px }
+#float .figures dt { font-size:14px }
+#float .figures dd { font-size:30px }
+#float .tabs { margin:0 -8px 16px; background:var(--field) }
+#float .join { max-width:none; gap:14px }
+#float .join input { height:50px }
+#float .action { min-height:50px }
+#float .page-actions { gap:10px }
+#float .join .page-actions .action { flex:1 }
+#float .action.remove { background:#c02e42; color:#fff }
+#float .leave { justify-content:space-between }
+#float .leave .action { min-height:46px }
+#float .danger { justify-self:start }
+#float .faces { padding:0 }
+#float .faces~p { padding:0 }
+#float .faces .face { font-size:22px }
+@media(max-height:690px) {
+  .float-head { padding-block:9px 7px }
+  .float-body { gap:11px }
+  #float :is(.row,.setting) { min-height:48px; padding-block:6px }
+  #float .who .face { width:60px; height:60px; font-size:26px }
+  #float .join { gap:11px }
+}
+/* Met het toetsenbord open blijft de knop in beeld. */
+@media(max-height:540px) {
+  #float .why { display:none }
+  #float .join .field { gap:5px }
+}
+@media(max-width:480px) {
+  #float[data-side=right] { width:calc(100vw - 16px); inset-inline:8px }
+}
