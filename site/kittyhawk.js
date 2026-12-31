@@ -3,13 +3,15 @@
 // Eén eenheid is vier meter. De camera vliegt vlak voor het toestel uit en kijkt terug naar het begin.
 import * as THREE from 'three';
 import { join, noise } from './clay.js';
-import { bake, shine } from './craft.js';
+import { bake, baking, shine } from './craft.js';
 import { matte } from './studio.js';
-import { mist } from './daybreak.js';
-import { makeWright } from './wright.js';
+import { mist, smokePiece } from './daybreak.js';
+import { makeWright, wrightPieces } from './wright.js';
+import { ruis, RUIS } from './ruis.js';
 import { V, calm, clamp, rnd } from './worlds.js';
+import { slow } from './slow.js';
 
-const K = .25, O = new THREE.Object3D(), C = new THREE.Color(), D = new THREE.Color(), tau = Math.PI * 2;
+const K = .25, O = new THREE.Object3D(), C = new THREE.Color(), D = new THREE.Color(), T1 = V(), T2 = V(), tau = Math.PI * 2;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k;
 const cache = new Map(), once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
 const SUN = V(.2, .135, -1).normalize(), LAMP = V(.3, .52, -.88).normalize(); // LAMP staat iets hoger, zodat de schaduw in beeld valt
@@ -39,10 +41,7 @@ export function height(x, z) {
 
 /* ---------- lucht ----------
    Goud bij de zon, bleek en koel ernaast, en bovenin de kleur van de pagina. Zand, zee en nevel gebruiken dezelfde som. */
-const SKY = `uniform vec3 uSun; uniform float uHigh, uTime;
-  float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-  float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
-  float fbm(vec2 p){ return n2(p) * .53 + n2(p * 2.1 + 7.) * .28 + n2(p * 4.3 + 3.) * .19; }
+const SKY = `uniform vec3 uSun; uniform float uHigh, uTime; ${RUIS}
   vec3 hex(float r, float g, float b){ return pow(vec3(r, g, b) / 255., vec3(2.2)); }
   vec3 air(vec3 d){
     float h = max(d.y, 0.), side = dot(normalize(d.xz + 1e-5), normalize(uSun.xz)), near = pow(max(side * .5 + .5, 0.), 9.), sun = max(dot(d, uSun), 0.);
@@ -74,14 +73,14 @@ function airy(m, u, { head = '', color = '', normal = '', glow = '', key = '' } 
   return m;
 }
 function dome(scene, u) {
-  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), new THREE.ShaderMaterial({ side:THREE.BackSide, depthTest:false, depthWrite:false, uniforms:u,
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, uniforms:u,
     vertexShader:'varying vec3 dir; void main(){ dir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); gl_Position = p.xyww; }',
     fragmentShader:`varying vec3 dir; ${SKY}
       void main(){
         vec3 d = normalize(dir), c = air(d); float h = max(d.y, 0.), side = max(dot(normalize(d.xz + 1e-5), normalize(uSun.xz)), 0.), s = dot(d, uSun);
         // Lange, dunne ochtendwolken met een gouden onderrand.
-        vec2 q = vec2(atan(d.x, -d.z) * 2.6 + 2., h * 17. - d.x * .8); float w = smoothstep(.47, .76, fbm(q + vec2(uTime * .006, 1.7))) * smoothstep(.02, .09, h) * smoothstep(.5, .2, h);
-        float rim = smoothstep(.0, .22, fbm(q + vec2(uTime * .006, 1.7)) - fbm(q + vec2(uTime * .006, 2.05)));
+        vec2 q = vec2(atan(d.x, -d.z) * 2.6 + 2., h * 17. - d.x * .8); float full = fbm(q + vec2(uTime * .006, 1.7)), w = smoothstep(.47, .76, full) * smoothstep(.02, .09, h) * smoothstep(.5, .2, h);
+        float rim = smoothstep(.0, .22, full - fbm(q + vec2(uTime * .006, 2.05)));
         c = mix(c, mix(hex(120., 166., 180.), hex(255., 214., 166.), pow(side, 8.) * .75 + rim * .25), w * .62 * (1. - uHigh));
         // Zon: een kleine felle schijf, laag boven zee.
         c += vec3(1., .74, .36) * smoothstep(.99978, .99988, s) * 1.2;
@@ -91,36 +90,40 @@ function dome(scene, u) {
         #include <colorspace_fragment>
         gl_FragColor.rgb += (h2(gl_FragCoord.xy * .013) - .5) / 255.;
       }` }));
-  m.frustumCulled = false; m.renderOrder = -10; scene.add(m);
+  m.frustumCulled = false; m.renderOrder = 10; scene.add(m); // als laatste: alleen waar je lucht ziet
 }
 
 /* ---------- zand ---------- */
 const sandMatter = u => airy(new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1 }), u, { key:'zand', head:`${SHORE}
     float crisp(float f){ return clamp(1.3 - length(fwidth(vW.xz)) * f, 0., 1.); }
-    float wetness(){ float e = inland(vW.xz); return 1. - smoothstep(.55, 1.5, e + (n2(vW.xz * .9) - .5) * .9); }`,
-  color:`float wet = wetness(), grain = h2(floor(vW.xz * 110.));
+    float wet; float wetness(){ float e = inland(vW.xz); return 1. - smoothstep(.55, 1.5, e + (n2(vW.xz * .9) - .5) * .9); }`,
+  color:`wet = wetness(); float grain = h2(floor(vW.xz * 110.));
     diffuseColor.rgb *= 1. + (n2(vW.xz * 1.1) - .5) * .16 + (n2(vW.xz * vec2(5., 9.)) - .5) * .12 * crisp(5.) + (grain - .5) * .16 * crisp(70.);
     { vec2 c = vW.xz * 2.6, id = floor(c); vec2 o = fract(c) - .5 - (vec2(h2(id), h2(id + 4.)) - .5) * .6; float r = .03 + .05 * h2(id + 8.); // schelpjes
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95, .88, .78), step(.86, h2(id + 2.)) * (1. - smoothstep(r * .7, r, length(o * vec2(1., 1.4)))) * crisp(9.) * .8); }
     diffuseColor.rgb *= mix(vec3(1.), vec3(.46, .43, .44), wet);`,
   // Windribbels; het lage licht pakt alleen hun ruggen.
-  normal:`{ float sl = 1. - smoothstep(.25, .8, wetness()); vec2 p = vW.xz; float bend = n2(p * .33) * 9. + n2(p * 1.05) * 2.6, a = dot(p, vec2(9., 36.)) + bend * 1.7, k = crisp(16.) * sl * (.15 + .85 * smoothstep(.3, .65, n2(p * .31 + 4.)));
+  normal:`{ float sl = 1. - smoothstep(.25, .8, wet); vec2 p = vW.xz; float bend = n2(p * .33) * 9. + n2(p * 1.05) * 2.6, a = dot(p, vec2(9., 36.)) + bend * 1.7, k = crisp(16.) * sl * (.15 + .85 * smoothstep(.3, .65, n2(p * .31 + 4.)));
     vec2 g = vec2(9., 36.) / 37. * (cos(a) + .35 * cos(a * 2. + .8)) * .27 * k; g += (vec2(n2(p * 3.1), n2(p * 3.1 + 40.)) - .5) * .5 * crisp(4.) * sl;
     normal = normalize(normal + mat3(viewMatrix) * vec3(-g.x, 0., -g.y)); }`,
-  glow:`{ vec3 v = normalize(cameraPosition - vW); float f = pow(1. - clamp(v.y, 0., 1.), 4.); vec3 r = reflect(-v, normalize(vec3((n2(vW.xz * 1.7) - .5) * .05, 1., (n2(vW.xz * 1.7 + 9.) - .5) * .05))); outgoingLight = mix(outgoingLight, air(r), wetness() * (.16 + .8 * f)); }` });
+  glow:`{ vec3 v = normalize(cameraPosition - vW); float f = pow(1. - clamp(v.y, 0., 1.), 4.); vec3 r = reflect(-v, normalize(vec3((n2(vW.xz * 1.7) - .5) * .05, 1., (n2(vW.xz * 1.7 + 9.) - .5) * .05))); outgoingLight = mix(outgoingLight, air(r), wet * (.16 + .8 * f)); }` });
 const axis = (from, to, step, grow, a, b) => { const out = []; for (let v = a; v <= b; v += step) out.push(v); for (let s = step, v = out.at(-1); v < to;) { s *= grow; v = Math.min(to, v + s); out.push(v); } for (let s = step, v = out[0]; v > from;) { s *= grow; v = Math.max(from, v - s); out.unshift(v); } return out; };
-function shoreland(scene, mat) {
+const coast = slow(function* () {
   const xs = axis(-190, 60, .55, 1.13, -12, 9), zs = axis(-250, 100, .75, 1.1, -26, 62), n = xs.length, pos = [], clr = [], idx = [];
-  zs.forEach((z, j) => xs.forEach((x, i) => {
+  for (let j = 0; j < zs.length; j++) { if (j % 5 === 4) yield; const z = zs[j]; xs.forEach((x, i) => {
     const y = height(x, z), grass = smooth(.9, 2.4, y) * smooth(.38, .62, noise(x * .5 + 8, 2, z * .4 + 3));
     pos.push(x, y, z);
     C.set('#d9b98c').lerp(D.set('#c8a479'), noise(x * .3, 5, z * .3)).lerp(D.set('#a99a63'), grass * .6);
     clr.push(C.r, C.g, C.b);
     if (i < n - 1 && j < zs.length - 1) { const a = j * n + i, b = a + n; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-  }));
+  }); }
+  yield;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.setIndex(idx); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
+  return g;
+});
+function shoreland(scene, mat) {
+  const m = new THREE.Mesh(coast(), mat); m.receiveShadow = true; scene.add(m);
   return m;
 }
 
@@ -129,10 +132,11 @@ function ocean(scene, u) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2).translate(0, 0, 40), new THREE.ShaderMaterial({ uniforms:u,
     vertexShader:`${world} void main(){ vW = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`,
     fragmentShader:`${world} uniform vec4 uCast; ${SKY} ${SHORE}
-      float swell(vec2 p){ float t = uTime; return n2(p * vec2(.5, .9) + vec2(t * .16, t * .22)) * .55 + n2(p * vec2(1.3, 2.3) + vec2(-t * .2, t * .3)) * .3 + n2(p * vec2(3.4, 5.6) + vec2(t * .5, t * .3)) * .15; }
+      // De helling van de golven staat al in het ruisplaatje.
+      vec2 swell(vec2 p){ float t = uTime; return n2d(p * vec2(.5, .9) + vec2(t * .16, t * .22)).yz * vec2(.275, .495) + n2d(p * vec2(1.3, 2.3) + vec2(-t * .2, t * .3)).yz * vec2(.39, .69) + n2d(p * vec2(3.4, 5.6) + vec2(t * .5, t * .3)).yz * vec2(.51, .84); }
       void main(){
         vec2 p = vW.xz; vec3 v = cameraPosition - vW; float l = length(v), e = -inland(p), px = length(fwidth(p)), fine = 1. / (1. + px * 9.); v /= l;
-        const float E = .09; float a = swell(p); vec2 g = vec2(swell(p + vec2(E, 0.)) - a, swell(p + vec2(0., E)) - a) / E;
+        vec2 g = swell(p);
         vec3 n = normalize(vec3(-g.x * .2 * fine, 1., -g.y * .2 * fine)); vec3 r = reflect(-v, n); r.y = abs(r.y);
         float f = .03 + .97 * pow(1. - clamp(dot(n, v), 0., 1.), 5.);
         vec3 body = mix(hex(96., 172., 168.), hex(14., 86., 104.), smoothstep(0., 9., e)); body = mix(body, hex(8., 60., 82.), smoothstep(8., 40., e));
@@ -141,7 +145,7 @@ function ocean(scene, u) {
         float s = max(dot(r, uSun), 0.); c += hex(255., 206., 140.) * (pow(s, 90.) * .55 + pow(s, 900.) * 1.8) * (.35 + .65 * fine);
         // Branding: rollers die naar het strand lopen, breken en als schuim uitwaaieren.
         float zone = smoothstep(11., 1.5, e) * smoothstep(-1.2, .1, e), along = p.y + p.x * .3, w = e * .36 + uTime * .075 + n2(vec2(along * .12, 2.)) * 1.3 + n2(vec2(along * .5, 9.)) * .22, ph = fract(w), id = floor(w);
-        float broke = smoothstep(.34, .6, n2(vec2(along * .22 + id * 7., id)) + smoothstep(7., 2., e) * .3), lip = smoothstep(.0, .05, ph) * smoothstep(.2, .06, ph), lace = smoothstep(.42, .62, fbm(p * 3.2 + vec2(uTime * .08, id))) ;
+        float broke = smoothstep(.34, .6, n2s(vec2(along * .22 + id * 7., id)) + smoothstep(7., 2., e) * .3), lip = smoothstep(.0, .05, ph) * smoothstep(.2, .06, ph), lace = smoothstep(.42, .62, n2s(p * 3.2 + vec2(uTime * .08, id)) * .53 + n2s(p * 6.72 + vec2(uTime * .17, id * 2.1 + 7.)) * .28 + n2s(p * 13.8 + vec2(uTime * .34, id * 4.3 + 3.)) * .19);
         float trail = smoothstep(.05, .1, ph) * smoothstep(.75, .1, ph) * lace;
         c = mix(c, body * .5, smoothstep(.0, -.12, -ph) * 0. + smoothstep(.93, 1., ph) * zone * .5);
         float foam = zone * broke * (lip + trail * .55); foam = max(foam, smoothstep(.5, .0, abs(e - .12 - .22 * sin(uTime * .5 + along * .3))) * (.35 + .65 * lace) * .8);
@@ -204,7 +208,7 @@ const shed = (w, d, open) => once('shed' + w, () => bake((g, { box, rod }) => {
   rod(g, '#4d5157', [w * .3, 3, -d * .25], [w * .3, 4.6, -d * .25], .07);
 }));
 // Witte vuurtoren met een zwarte lantaarn en een huisje van de wachter.
-const lighthouse = () => once('light', () => bake((g, { disc, box, ring, rod, ball }) => {
+const lighthouse = slow(() => baking((g, { disc, box, ring, rod, ball }) => {
   const white = '#efe9dd', dark = '#2f3a44';
   disc(g, '#b7a68e', 0, .5, 0, 5.4, 1.8, 5, 32);
   for (let i = 0; i < 8; i++) { const a = 3.9 - i * .2, b = a - .2; disc(g, i === 2 || i === 5 ? '#b5432f' : i === 3 || i === 6 ? white : white, 0, 3.4 + i * 4.1, 0, a, 4.12, b, 36); }
@@ -217,20 +221,50 @@ const lighthouse = () => once('light', () => bake((g, { disc, box, ring, rod, ba
   box(g, white, 10, 2.2, -1, 8, 4.4, 6.4, .05); for (const s of [-1, 1]) { const q = box(g, '#9c4a38', 10, 5.4, -1 + s * 1.75, 8.8, .22, 4.4, .04); q.rotation.x = s * .62; }
   for (const x of [7.8, 12.2]) box(g, dark, x, 2.4, 2.22, 1.1, 1.5, .08); box(g, '#6b4532', 10, 1.5, 2.22, 1.2, 2.6, .08); box(g, '#8d4a3a', 12.4, 6.6, -1, .9, 2.2, .9);
 }));
-const tuft = () => once('tuft', () => join(Array.from({ length:26 }, (_, i) => {
-  const a = i * 2.39996, lean = .15 + rnd(i) * .55, h = .55 + rnd(i + 40) * .65, r = .16 * Math.sqrt(rnd(i + 9)), g = new THREE.ConeGeometry(.016, h, 3, 4).translate(0, h / 2, 0), P = g.attributes.position;
-  for (let k = 0; k < P.count; k++) { const y = P.getY(k), q = r + lean * y * y; P.setX(k, P.getX(k) + Math.sin(a) * q - y * y * .2); P.setZ(k, P.getZ(k) + Math.cos(a) * q); }
+// Een pol helmgras. Vlakbij ronde halmen; verderop is een halm nog geen beeldpunt breed en volstaan platte, steeds minder en iets breder.
+const LOOK = [[26, 3, 1], [26, 2, 1.25], [13, 1, 2.6]], NEAR = [9, 26];
+const tuft = level => once('tuft' + level, () => join(Array.from({ length:LOOK[level][0] }, (_, n) => {
+  const [count, steps, wide] = LOOK[level], i = n * 26 / count, a = i * 2.39996, lean = .15 + rnd(i) * .55, h = .55 + rnd(i + 40) * .65, r = .16 * Math.sqrt(rnd(i + 9));
+  const g = level ? new THREE.PlaneGeometry(.028 * wide, h, 1, steps).rotateY(a + n % 3 - 1).translate(0, h / 2, 0) : new THREE.ConeGeometry(.016, h, 3, 3, true).translate(0, h / 2, 0), P = g.attributes.position, N = g.attributes.normal;
+  for (let k = 0; k < P.count; k++) {
+    const y = P.getY(k), q = r + lean * y * y, thin = level ? 1 - .92 * y / h : 1;
+    P.setXYZ(k, P.getX(k) * thin + Math.sin(a) * q - y * y * .2, y, P.getZ(k) * thin + Math.cos(a) * q);
+    if (level) N.setXYZ(k, Math.sin(a) * .9, .3, Math.cos(a) * .9);
+  }
   return [g, ['#a3945a', '#b8a86c', '#85834c'][i % 3]];
 })));
+class Dunegrass {
+  constructor(scene, skin, spots) {
+    this.spots = spots; this.at = V(0, 0, 1e6);
+    this.all = new Float32Array(spots.length * 16);
+    spots.forEach(([x, y, z, k], i) => { O.position.set(x, y, z); O.rotation.set(0, i * 2.4, 0); O.scale.setScalar(k); O.updateMatrix(); O.matrix.toArray(this.all, i * 16); });
+    this.meshes = LOOK.map((_, k) => { const m = new THREE.InstancedMesh(tuft(k), skin, spots.length); m.frustumCulled = false; m.count = 0; scene.add(m); return m; });
+  }
+  // De camera kijkt altijd naar -z: wat achter hem staat hoeft niet mee.
+  sort(cam) {
+    if (this.at.distanceToSquared(cam) < 1) return;
+    this.at.copy(cam); const { meshes, all } = this;
+    for (const m of meshes) m.count = 0;
+    this.spots.forEach(([x, y, z], i) => {
+      if (z > cam.z + 1.5) return;
+      const d = Math.hypot(x - cam.x, y - cam.y, z - cam.z), m = meshes[d < NEAR[0] ? 0 : d < NEAR[1] ? 1 : 2], from = i * 16, to = m.count++ * 16, M = m.instanceMatrix.array;
+      for (let k = 0; k < 16; k++) M[to + k] = all[from + k];
+    });
+    for (const m of meshes) { m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, m.count * 16); m.instanceMatrix.needsUpdate = true; m.visible = m.count > 0; }
+  }
+}
 
 /* ---------- de wereld ---------- */
 const REST = -1.15;
+// Alles wat vooraf in hapjes klaar kan, zie slow.js.
+export const kittyPieces = [...wrightPieces, coast, smokePiece, rail, truck, () => shed(7, 11, true), () => shed(5.4, 8, false), lighthouse, () => tuft(0), () => tuft(1), () => tuft(2)];
+
 export class KittyHawkWorld {
   constructor(stage) {
     this.stage = stage; this.shake = 0; this.labels = []; this.walks = true;
     const s = this.scene = new THREE.Scene();
     stage.r.shadowMap.enabled = true; stage.r.shadowMap.type = THREE.PCFSoftShadowMap;
-    const u = this.u = { uSun:{ value:SUN }, uHigh:{ value:0 }, uTime:{ value:0 }, uCast:{ value:new THREE.Vector4(0, 0, 1, 0) }, uAt:{ value:V() }, uDeck:{ value:0 } };
+    const u = this.u = { uSun:{ value:SUN }, uHigh:{ value:0 }, uTime:{ value:0 }, uCast:{ value:new THREE.Vector4(0, 0, 1, 0) }, uAt:{ value:V() }, uDeck:{ value:0 }, ruis };
     // Laag goud van achteren, koele lucht van opzij.
     s.add(new THREE.HemisphereLight('#b9dbe6', '#8d7457', 1.5));
     const sun = this.sun = new THREE.DirectionalLight('#ffd09a', 4.4), sky = new THREE.DirectionalLight('#a9d3e6', 1.0);
@@ -245,8 +279,7 @@ export class KittyHawkWorld {
     this.rail = put(rail(), 0, 0, TURN); this.truck = put(truck(), 0, 0, TURN);
     put(shed(7, 11, true), -4.6, -9.5, .55); put(shed(5.4, 8, false), -7.4, -8.2, .4); this.light = put(lighthouse(), -6.9, 42, .5); this.light.scale.setScalar(K * .82);
     const spots = []; for (let i = 0; i < 14000 && spots.length < 2600; i++) { const x = -3.2 - 34 * rnd(i * 1.7) ** 1.6, z = 66 - 130 * rnd(i * 2.3 + 4), y = height(x, z); if (y > .55 && inland(x, z) > 2.5 && noise(x * .5 + 8, 2, z * .4 + 3) > .44 && Math.hypot(x + 5.8, z + 9) > 3.4 && Math.hypot(x + 6.4, z - 42) > 3.4) spots.push([x, y - .03, z, (.15 + .17 * rnd(i + 6)) * (z < -24 ? .8 : 1)]); }
-    const grass = new THREE.InstancedMesh(tuft(), leaf, spots.length); grass.frustumCulled = false; s.add(grass);
-    spots.forEach(([x, y, z, k], i) => { O.position.set(x, y, z); O.rotation.set(0, i * 2.4, 0); O.scale.setScalar(k); O.updateMatrix(); grass.setMatrixAt(i, O.matrix); });
+    this.grass = new Dunegrass(s, leaf, spots);
 
     const f = this.plane = makeWright(); f.body.scale.setScalar(K); this.fly = new THREE.Group(); this.fly.add(f.g); s.add(this.fly);
     f.g.traverse(m => { if (m.isMesh && !m.userData.ghost) m.castShadow = m.receiveShadow = true; });
@@ -290,6 +323,7 @@ export class KittyHawkWorld {
     const slim = clamp((1 - this.stage.rect.w / this.stage.rect.h) * 2); // in een smalle strook kijkt de camera iets meer van opzij
     this.pose = { look:V(x + mix(-.1, -.08, go), y + mix(.26, .37, go) + mix(0, -.1, lo), s + .1), dir:V(mix(.06, .02, go) - slim * .17, mix(mix(mix(.145, .0, go * (1 - bump)), .23, lo), .13, top), 1), wide:(mix(3.45, 3.3, go) + lo * .15) * (1 - slim * .12) };
     const c = this.pose, floorY = Math.max(0, height(c.look.x + c.dir.x * 8, c.look.z + 8)) + .3, d = 8.6; if (c.look.y + c.dir.y * d < floorY) c.dir.y = (floorY - c.look.y) / d;
+    this.grass.sort(T1.copy(c.look).addScaledVector(T2.copy(c.dir).normalize(), 5.6));
   }
   view() { const { look, dir, wide } = this.pose; return { look, dir, fitH:wide * .76, fitW:wide, snap:calm() ? 5 : 40 }; }
 }

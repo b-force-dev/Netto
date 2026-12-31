@@ -18,6 +18,7 @@ export const back = t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
 export const rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 const X = V(), Y = V(), Z = V(), T = V(), T2 = V(), C = new THREE.Color();
+const FLIP = { [THREE.FrontSide]:THREE.BackSide, [THREE.BackSide]:THREE.FrontSide, [THREE.DoubleSide]:THREE.DoubleSide };
 
 export function lights(scene, sky, ground, key = 2.4) {
   scene.add(new THREE.HemisphereLight(sky, ground, 1.5));
@@ -28,8 +29,9 @@ export function lights(scene, sky, ground, key = 2.4) {
 export class Stage {
   constructor(canvas, fps = 60) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.r.debug.checkShaderErrors = false; // het foutenlogboek van elke shader opvragen houdt de pagina honderden milliseconden op
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
-    this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.shown = 0; this.speed = 1; this.timers = [];
+    this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.shown = 0; this.speed = 1; this.timers = []; this.chores = [];
     this.side = canvas.closest('#tomorrow') ? null : document.querySelector('#board, .intro-day'); // hier staat de tekst; het beeld krijgt de rest
     this.pr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.time = { value: 0 };
     this.resize();
@@ -54,7 +56,7 @@ export class Stage {
       const raw = Math.max(0, (t - last) / 1000);
       last = t;
       this.dirty = false;
-      this.slow = raw > Math.max(.034, interval * .0014) ? this.slow + 1 : Math.max(0, this.slow - 2);
+      this.slow = raw > Math.max(.034, interval * .0014) ? this.slow + clamp(Math.round(raw * 1000 / interval), 1, 3) : Math.max(0, this.slow - 2); // hoe trager, hoe eerder het beeld iets grover wordt
       if (this.slow > 45 && this.pr > 1) { this.pr = Math.max(1, this.pr - .35); this.slow = 0; this.resize(); }
       this.step(Math.min(raw, .1));
     };
@@ -103,22 +105,99 @@ export class Stage {
     // De achtergrond volgt de kleur van de pagina, zodat paneel en beeld altijd in elkaar overlopen.
     world.scene?.userData.paper?.(getComputedStyle(document.body).getPropertyValue('--bg').trim());
     const all = world.parts ? world.parts.map(part => part.world) : [world], { classList } = this.r.domElement;
-    this.ready = all.every(w => w.compiled);
+    this.ready = all.every(w => w.compiled && w.drawn);
     classList.toggle('wait', !this.ready);
-    return Promise.all(all.map(w => this.prepare(w))).then(() => {
+    return Promise.all(all.map(w => this.prepare(w))).then(async () => {
       if (this.world !== world) return;
+      if (!this.ready) {
+        // Het eerste beeld is het traagst: dan gaan alle vormen en plaatjes naar de videokaart. Dat gebeurt nog onzichtbaar.
+        if (!world.draw) this.debut(world.scene);
+        this.ready = true; this.step(1e-4); this.ready = false;
+        await this.settled();
+        for (const w of all) w.drawn = true;
+        if (this.world !== world) return;
+      }
       this.ready = this.dirty = true;
       classList.remove('wait');
+      if (world.later) (window.requestIdleCallback || setTimeout)(() => world.later(this));
     });
+  }
+  // Wat nog verstopt is, komt vaak bij het eerste getal tevoorschijn en zou dan haperen. Hier tekent alles één keer mee in één beeldpunt.
+  // Met only tekent alleen dat ene onderdeel, met alle lampen aan.
+  debut(scene, cam = this.cam, only = null) {
+    const { r } = this, undo = [], lit = new Set(), { shadowMap } = r;
+    const put = (o, key, value) => { const was = o[key]; if (was !== value) { o[key] = value; undo.push(() => { o[key] = was; }); } };
+    scene.traverse(o => {
+      if (!o.isLight) return;
+      if (only) put(o.layers, 'mask', o.layers.mask | cam.layers.mask);
+      for (let p = o; p; p = p.parent) lit.add(p); // een lamp erbij zou alle shaders veranderen
+    });
+    if (only) put(only.layers, 'mask', only.layers.mask | cam.layers.mask);
+    scene.traverse(o => {
+      if (lit.has(o)) return;
+      put(o, 'visible', true); put(o, 'frustumCulled', false);
+      if (o.isInstancedMesh && !o.count) put(o, 'count', 1);
+    });
+    r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(scene, cam); r.setScissorTest(false);
+    undo.forEach(back => back());
+    if (!shadowMap.autoUpdate) shadowMap.needsUpdate = true;
+    scene.traverse(o => { if (o.shadow && !o.shadow.autoUpdate) o.shadow.needsUpdate = true; });
+  }
+  // Een beeld dat straks nodig is, oefent alvast: bij elk beeldje tekent één onderdeel mee, onder het gewone beeld. Zo hapert het wisselen niet.
+  async rehearse(world) {
+    await this.prepare(world);
+    const things = [], cam = this.cam.clone(), busy = () => world.drawn || this.world === world;
+    cam.layers.set(30);
+    world.scene.traverse(o => { if (o.material) things.push(o); });
+    for (const thing of things) {
+      if (busy()) return;
+      await new Promise(done => { this.chores.push(() => { if (!busy()) this.debut(world.scene, cam, thing); done(); }); this.dirty = true; });
+    }
+    await this.settled();
+    world.drawn = true;
   }
   // Shaders compileren duurt soms seconden. De videokaart doet dat naast de pagina, zodat typen gewoon doorgaat.
   prepare(world) {
     if (!world.compiling) {
+      const { shadowMap } = this.r;
+      if (world.scene.userData.shadows) { shadowMap.enabled = true; shadowMap.type = world.scene.userData.shadows; }
       this.advance(world, 0);
-      world.compiling = Promise.resolve(world.warm?.(this.r, this.cam)).then(() => this.r.compileAsync(world.scene, this.cam)).then(() => { world.compiled = true; });
+      world.compiling = Promise.all([world.warm?.(this.r, this.cam), this.r.compileAsync(world.scene, this.cam), this.shades(world)]).then(() => this.settled()).then(() => { world.compiled = true; });
       this.busy = Promise.all([this.busy, world.compiling]);
     }
     return world.compiling;
+  }
+  // De schaduwkaart tekent met eigen shaders. Three maakt die pas in het eerste beeld en houdt dan alles op; zo staan ze klaar.
+  shades(world) {
+    const { r } = this, known = new Set(), kit = new THREE.Group();
+    if (r.shadowMap.enabled) world.scene.traverse(m => {
+      const q = m.material;
+      if (!m.castShadow || !q || Array.isArray(q)) return;
+      const own = m.customDepthMaterial, cut = q.alphaToCoverage ? .5 : q.alphaTest, side = q.shadowSide ?? FLIP[q.side];
+      const key = [own?.uuid, side, cut, cut && q.map?.uuid, m.isSkinnedMesh, m.isInstancedMesh, !!m.instanceColor, !!m.morphTargetInfluences].join();
+      if (known.has(key)) return;
+      known.add(key);
+      const material = own || new THREE.MeshDepthMaterial({ depthPacking:THREE.RGBADepthPacking });
+      Object.assign(material, { side, alphaMap:q.alphaMap, alphaTest:cut, map:q.map });
+      kit.children.push(Object.assign(Object.create(m), { material, children:[] }));
+    });
+    if (!kit.children.length) return;
+    world.shades = kit; // vasthouden, anders gooit three de shaders weer weg
+    const old = r.getRenderTarget(), other = new THREE.WebGLRenderTarget(1, 1);
+    r.setRenderTarget(other);
+    const done = r.compileAsync(kit, this.cam, world.scene);
+    r.setRenderTarget(old); other.dispose();
+    return done;
+  }
+  // Wacht tot de videokaart klaar is, zonder de pagina op te houden.
+  settled() {
+    const gl = this.r.getContext(), mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    return new Promise(done => {
+      let k = 0;
+      const ask = () => { if (!mark || ++k > 150 || gl.isContextLost() || gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.SIGNALED) { gl.deleteSync(mark); done(); } else setTimeout(ask, 16); };
+      setTimeout(ask, 8);
+    });
   }
   advance(world, dt) {
     world.high = this.rect.h > this.rect.w * .95;
@@ -131,6 +210,7 @@ export class Stage {
     const due = this.timers.filter(t => t[0] <= this.now);
     if (due.length) { this.timers = this.timers.filter(t => t[0] > this.now); due.forEach(t => t[1]()); }
     const w = this.world; if (!w || !this.ready) return;
+    if (this.hurry || !this.timers.length) this.chores.shift()?.(); // tijdens de onthulling wacht het oefenen, tenzij het beeld nu nodig is
     if (w.draw) return w.draw(this, d); // meerdere beelden naast elkaar
     this.advance(w, d);
     const v = w.view(), g = this.rect, H = this.H, tan = Math.tan(this.cam.fov * Math.PI / 360);

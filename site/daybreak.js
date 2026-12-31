@@ -2,20 +2,19 @@
 import * as THREE from 'three';
 import { noise } from './clay.js';
 import { clamp, rnd } from './worlds.js';
+import { ruis, RUIS } from './ruis.js';
+import { slow } from './slow.js';
 
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const HAZE = '#86687c';
 export const SUN = new THREE.Vector3(.2, 0, -1).normalize(); // hier komt straks de zon op
-const RUIS = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-  float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
-  float fbm(vec2 p){ return n2(p) * .53 + n2(p * 2.1 + 7.) * .28 + n2(p * 4.3 + 3.) * .19; }`;
 const GRAIN = 'gl_FragColor.rgb += (h2(gl_FragCoord.xy * .013) - .5) / 255.;';
 
 /* ---------- lucht ----------
    Een koepel om de camera, zodat de horizon klopt vanuit elke hoek en ook in het water. high: 0 = grond, 1 = ruimte. */
 export function heaven(scene) {
-  const uniforms = { sun:{ value:SUN }, high:{ value:0 }, time:{ value:0 }, moon:{ value:new THREE.Vector3(-.2, .4, -1).normalize() }, size:{ value:.0135 } };
-  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({ side:THREE.BackSide, depthTest:false, depthWrite:false, fog:false, uniforms,
+  const uniforms = { sun:{ value:SUN }, high:{ value:0 }, time:{ value:0 }, moon:{ value:new THREE.Vector3(-.2, .4, -1).normalize() }, size:{ value:.0135 }, ruis };
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false, uniforms,
     vertexShader:'varying vec3 dir; void main(){ dir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); gl_Position = p.xyww; }',
     fragmentShader:`varying vec3 dir; uniform vec3 sun, moon; uniform float high, time, size; ${RUIS}
       vec3 hex(float r, float g, float b){ return pow(vec3(r, g, b) / 255., vec3(2.2)); }
@@ -45,7 +44,7 @@ export function heaven(scene) {
         ${GRAIN}
       }` }));
   m.frustumCulled = false;
-  m.renderOrder = -10;
+  m.renderOrder = 10; // als laatste: alleen waar je lucht ziet
   scene.add(m);
   return uniforms;
 }
@@ -63,19 +62,24 @@ export function height(x, z) {
   return e > 0 ? .13 * (1 - Math.exp(-e * 2.6)) + .05 * Math.min(1, e) * (wild + .5) : Math.max(-.6, e * .4);
 }
 const axis = (from, to, step, grow, mid = 0) => { const out = [mid]; for (let v = mid, s = step; v < to; ) { v = Math.min(to, v + s); out.push(v); if (Math.abs(v) > 9) s *= grow; } const low = []; for (let v = mid, s = step; v > from; ) { v = Math.max(from, v - s); low.unshift(v); if (Math.abs(v) > 9) s *= grow; } return [...low, ...out]; };
-export function wetland(scene) {
+const marsh = slow(function* () {
   const xs = axis(-190, 190, .27, 1.16), zs = axis(-210, 19, .25, 1.13), pos = [], clr = [], idx = [], c = new THREE.Color(), d = new THREE.Color(), n = xs.length;
-  zs.forEach((z, j) => xs.forEach((x, i) => {
+  for (let j = 0; j < zs.length; j++) { if (j % 4 === 3) yield; const z = zs[j]; xs.forEach((x, i) => {
     const y = height(x, z), v = noise(x * .8 + 5, 8, z * 1.1 + 2), near = Math.exp(-(x * x + z * z) / 42);
     pos.push(x, y, z);
     c.set('#22483a').lerp(d.set('#4f7348'), smooth(.3, .75, v)).lerp(d.set('#6a5c4c'), smooth(.075, .02, y)).lerp(d.set('#a3937a'), near * .25);
     clr.push(c.r, c.g, c.b);
     if (i < n - 1 && j < zs.length - 1) { const a = j * n + i, b = a + n; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-  }));
+  }); }
+  yield;
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.setIndex(idx); g.computeVertexNormals();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.setIndex(idx); yield; g.computeVertexNormals();
+  return g;
+});
+export function wetland(scene) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1 });
   mat.onBeforeCompile = s => {
+    s.uniforms.ruis = ruis;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLand;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLand = position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vLand; ${RUIS} float fine(float f){ return clamp(1.4 - length(fwidth(vLand.xz)) * f * 2.2, 0., 1.); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -87,7 +91,7 @@ export function wetland(scene) {
         gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(.09, .082, .235), vec3(.88, .44, .22), near), smoothstep(16., 60., vFogDepth) * .34 + smoothstep(50., 170., vFogDepth) * .6);`);
   };
   mat.customProgramCacheKey = () => 'moeras';
-  scene.add(new THREE.Mesh(g, mat));
+  scene.add(new THREE.Mesh(marsh(), mat));
   scene.add(new THREE.Mesh(track(), new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4 })));
 }
 // De weg van de raket: twee banen grind met gras ertussen.
@@ -114,7 +118,7 @@ export class Water {
     this.scene = scene; this.hide = []; this.turn = 0; // hide: te klein om in het water te zien
     this.target = new THREE.WebGLRenderTarget(512, 512, { type:THREE.HalfFloatType, samples:0 });
     this.eye = new THREE.PerspectiveCamera();
-    this.uniforms = { map:{ value:this.target.texture }, place:{ value:new THREE.Matrix4() }, time:{ value:0 } };
+    this.uniforms = { map:{ value:this.target.texture }, place:{ value:new THREE.Matrix4() }, time:{ value:0 }, ruis };
     const mesh = this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(420, 420).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms:this.uniforms,
       vertexShader:'uniform mat4 place; varying vec4 at; varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; at = place * p; gl_Position = projectionMatrix * viewMatrix * p; }',
       fragmentShader:`uniform sampler2D map; uniform float time; varying vec4 at; varying vec3 w; ${RUIS}
@@ -176,6 +180,7 @@ export function beams(scene, list) {
 /* ---------- damp ----------
    Zachte vlokken die altijd naar de camera kijken. Elk vlokje: begin, richting, grootte van..tot, tempo en dekking. */
 let smoke;
+export const smokePiece = () => smokeTexture(), marshPieces = [marsh, smokePiece];
 function smokeTexture() {
   if (smoke) return smoke;
   const n = 128, data = new Uint8Array(n * n * 4);

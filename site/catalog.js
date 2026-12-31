@@ -78,7 +78,7 @@ export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1,
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
 // Deze bestanden gebruikt elk 3D-beeld. Vooraf genoemd komen ze tegelijk binnen, anders ontdekt de browser ze pas na elkaar.
 export const shared = ['vendor/three.module.min.js', 'vendor/three.core.min.js', 'worlds.js', 'models.js', 'animals.js', 'craft.js', 'scenery.js',
-  'studio.js', 'globe.js', 'framing.js', 'reveal.js', 'clay.js', 'land.js', 'mini/kit.js'];
+  'studio.js', 'globe.js', 'framing.js', 'reveal.js', 'clay.js', 'slow.js', 'land.js', 'mini/kit.js'];
 // Haalt de 3D-code en modellen op. Het resultaat zet de beelden van deze puzzel op een canvas.
 export async function loadScenes(puzzle) {
   for (const file of shared) document.head.append(Object.assign(document.createElement('link'), { rel:'modulepreload', href:asset(file) }));

@@ -148,30 +148,57 @@ export class Clay {
     }
     out[0] = r; out[1] = g; out[2] = b;
   }
+  // De vier gewrichten die het dichtst bij zijn, met hun aandeel. Komt in this.joint en this.share; geeft het aantal terug.
   bonesAt(x, y, z, soft) {
-    if (this.lone ??= this.parts.every(p => p.bone === this.parts[0].bone)) return [[this.parts[0].bone, 1]];
-    const near = new Map();
-    for (const p of this.parts) if (!p.cut) near.set(p.bone, Math.min(near.get(p.bone) ?? 1e3, p.f(x, y, z)));
-    const list = [...near].sort((a, b) => a[1] - b[1]).slice(0, 4), first = list[0][1];
-    const w = list.map(([, d]) => Math.exp((first - d) / soft)), sum = w.reduce((a, b) => a + b, 0);
-    return list.map(([bone], i) => [bone, w[i] / sum]);
+    const { joint, share, reach } = this;
+    if (this.lone ??= this.parts.every(p => p.bone === this.parts[0].bone)) { joint[0] = this.parts[0].bone; share[0] = 1; return 1; }
+    let least = 1e3, n = 0;
+    reach.fill(1e3);
+    for (const p of this.parts) {
+      if (p.cut) continue;
+      // Wat verder weg ligt dan twintig keer de zachte rand telt voor niets mee.
+      const u = x - p.bx, v = y - p.by, w = z - p.bz, room = least + p.br + soft * 20;
+      if (u*u + v*v + w*w > room * room) continue;
+      const d = p.f(x, y, z);
+      if (d < reach[p.bone]) reach[p.bone] = d;
+      if (d < least) least = d;
+    }
+    for (const b of this.order) {
+      const d = reach[b];
+      if (d >= 1e3) continue;
+      let k = n < 4 ? n++ : 4;
+      while (k > 0 && share[k - 1] > d) { if (k < 4) { share[k] = share[k - 1]; joint[k] = joint[k - 1]; } k--; }
+      if (k < 4) { share[k] = d; joint[k] = b; }
+    }
+    const first = share[0];
+    let sum = 0;
+    for (let k = 0; k < n; k++) sum += share[k] = Math.exp((first - share[k]) / soft);
+    for (let k = 0; k < n; k++) share[k] /= sum;
+    return n;
   }
 
   // cell = maaswijdte, box = ruimte om het model, floor = hoogte van de grond (voor schaduw onderaan).
-  build({ cell = .03, box, floor = null, shade = .85, reach = 6, soft = cell * 1.5 }) {
+  build(o) {
+    const job = this.sculpt(o);
+    for (;;) { const bit = job.next(); if (bit.done) return bit.value; }
+  }
+  // Hetzelfde in hapjes, zie slow.js.
+  *sculpt({ cell = .03, box, floor = null, shade = .85, reach = 6, soft = cell * 1.5 }) {
     const [x0, y0, z0, x1, y1, z1] = box, B = 4;
     this.bin ||= cell * B;
     this.lone = null;
+    this.order = [...new Set(this.parts.filter(p => !p.cut).map(p => p.bone))]; // op volgorde van toevoegen
+    this.joint = [0, 0, 0, 0]; this.share = [0, 0, 0, 0]; this.reach = new Float64Array(Math.max(0, ...this.order) + 1);
     const nx = Math.ceil((x1 - x0) / cell / B) * B, ny = Math.ceil((y1 - y0) / cell / B) * B, nz = Math.ceil((z1 - z0) / cell / B) * B;
     const X = nx + 1, Y = ny + 1, at = (i, j, k) => i + X * (j + Y * k);
     const grid = new Float32Array(X * Y * (nz + 1)).fill(1), seen = new Uint8Array(grid.length);
     // Alleen blokken bij de huid, met hun buren, kunnen vlakken opleveren.
     const bx = nx / B, by = ny / B, live = new Uint8Array(bx * by * nz / B), block = (i, j, k) => (i >> 2) + bx * ((j >> 2) + by * (k >> 2));
     const half = cell * B / 2, far = half * 1.733 * 1.45 + (this.bump ? cell : 0);
-    for (let c = 0; c < nz; c += B) for (let b = 0; b < ny; b += B) for (let a = 0; a < nx; a += B) {
+    const fill = (a, b, c) => {
       const d = this.distance(x0 + a*cell + half, y0 + b*cell + half, z0 + c*cell + half);
       const skip = Math.abs(d) > far;
-      if (skip && d > 0) continue;
+      if (skip && d > 0) return;
       if (!skip) for (let k = Math.max(0, c - B); k <= c + B && k < nz; k += B) for (let j = Math.max(0, b - B); j <= b + B && j < ny; j += B) for (let i = Math.max(0, a - B); i <= a + B && i < nx; i += B) live[block(i, j, k)] = 1;
       for (let k = c; k <= c + B; k++) for (let j = b; j <= b + B; j++) for (let i = a; i <= a + B; i++) {
         const q = at(i, j, k);
@@ -180,44 +207,50 @@ export class Clay {
         seen[q] = 1;
         grid[q] = this.distance(x0 + i*cell, y0 + j*cell, z0 + k*cell);
       }
+    };
+    for (let c = 0; c < nz; c += B) for (let b = 0; b < ny; b += B) {
+      for (let a = 0; a < nx; a += B) fill(a, b, c);
+      if (!(b / B % 4)) yield;
     }
     const verts = [], id = new Int32Array(grid.length).fill(-1), index = [];
-    const corners = [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]];
-    const edges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
-    const value = new Float32Array(8);
-    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      if (!live[block(i, j, k)]) { i |= 3; continue; }
+    // De twaalf randen van een vakje, als paren van zijn acht hoeken.
+    const from = [0, 2, 4, 6, 0, 1, 4, 5, 0, 1, 2, 3], to = [1, 3, 5, 7, 2, 3, 6, 7, 4, 5, 6, 7], value = new Float32Array(8);
+    const point = (i, j, k) => {
       let mask = 0;
-      for (let q = 0; q < 8; q++) {
-        value[q] = grid[at(i + (q&1), j + (q>>1&1), k + (q>>2))];
-        if (value[q] < 0) mask |= 1 << q;
-      }
-      if (!mask || mask === 255) continue;
+      const o = at(i, j, k);
+      for (let q = 0; q < 8; q++) if ((value[q] = grid[o + (q&1) + X * ((q>>1&1) + Y * (q>>2))]) < 0) mask |= 1 << q;
+      if (!mask || mask === 255) return;
       let sx = 0, sy = 0, sz = 0, n = 0;
-      for (const [a, b] of edges) {
-        if (value[a] < 0 === value[b] < 0) continue;
-        const t = value[a] / (value[a] - value[b]), A = corners[a], C = corners[b];
-        sx += A[0] + (C[0] - A[0])*t; sy += A[1] + (C[1] - A[1])*t; sz += A[2] + (C[2] - A[2])*t; n++;
+      for (let q = 0; q < 12; q++) {
+        const a = from[q], b = to[q], u = value[a], v = value[b];
+        if (u < 0 === v < 0) continue;
+        const t = u / (u - v);
+        sx += (a&1) + ((b&1) - (a&1))*t; sy += (a>>1&1) + ((b>>1&1) - (a>>1&1))*t; sz += (a>>2) + ((b>>2) - (a>>2))*t; n++;
       }
-      id[at(i, j, k)] = verts.length / 3;
+      id[o] = verts.length / 3;
       verts.push(x0 + (i + sx/n)*cell, y0 + (j + sy/n)*cell, z0 + (k + sz/n)*cell);
+    };
+    for (let k = 0; k < nz; k++) {
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (live[block(i, j, k)]) point(i, j, k); else i |= 3;
+      if (k % 8 === 7) yield;
     }
     const quad = (a, b, c, d, flip) => {
       if (a < 0 || b < 0 || c < 0 || d < 0) return;
       flip ? index.push(a, c, b, a, d, c) : index.push(a, b, c, a, c, d);
     };
-    for (let k = 1; k < nz; k++) for (let j = 1; j < ny; j++) for (let i = 1; i < nx; i++) {
-      if (!live[block(i, j, k)]) { i |= 3; continue; }
+    const face = (i, j, k) => {
       const v = grid[at(i, j, k)] < 0;
       if (v !== grid[at(i+1, j, k)] < 0) quad(id[at(i,j-1,k-1)], id[at(i,j,k-1)], id[at(i,j,k)], id[at(i,j-1,k)], !v);
       if (v !== grid[at(i, j+1, k)] < 0) quad(id[at(i-1,j,k-1)], id[at(i-1,j,k)], id[at(i,j,k)], id[at(i,j,k-1)], !v);
       if (v !== grid[at(i, j, k+1)] < 0) quad(id[at(i-1,j-1,k)], id[at(i,j-1,k)], id[at(i,j,k)], id[at(i-1,j,k)], !v);
-    }
+    };
+    for (let k = 1; k < nz; k++) for (let j = 1; j < ny; j++) for (let i = 1; i < nx; i++) if (live[block(i, j, k)]) face(i, j, k); else i |= 3;
+    yield;
     const count = verts.length / 3, normals = new Float32Array(count*3), colors = new Float32Array(count*3);
     const skinIndex = new Uint16Array(count*4), skinWeight = new Float32Array(count*4), rgb = [0, 0, 0], e = cell * .45;
     const solid = floor === null ? (x, y, z) => this.distance(x, y, z) : (x, y, z) => Math.min(y - floor, this.distance(x, y, z));
     const taps = [.8, 1.9, 3.4].map(q => q * cell * reach / 6 * Math.max(1, .035 / cell));
-    for (let i = 0; i < count; i++) {
+    const polish = i => {
       let x = verts[i*3], y = verts[i*3+1], z = verts[i*3+2], gx, gy, gz;
       const a = this.distance(x+e, y-e, z-e), b = this.distance(x-e, y-e, z+e), c = this.distance(x-e, y+e, z-e), d = this.distance(x+e, y+e, z+e);
       gx = a - b - c + d; gy = c + d - a - b; gz = b + d - a - c;
@@ -226,15 +259,18 @@ export class Clay {
       // Schuif het punt precies op de huid.
       x -= gx*off; y -= gy*off; z -= gz*off;
       verts[i*3] = x; verts[i*3+1] = y; verts[i*3+2] = z;
-      normals.set([gx, gy, gz], i*3);
+      normals[i*3] = gx; normals[i*3+1] = gy; normals[i*3+2] = gz;
       this.colorAt(x, y, z, rgb);
       let dark = 0, w = 1;
-      for (const h of taps) { dark += Math.max(0, h - solid(x + gx*h, y + gy*h, z + gz*h)) / h * w; w *= .75; }
+      for (let q = 0; q < 3; q++) { const h = taps[q]; dark += Math.max(0, h - solid(x + gx*h, y + gy*h, z + gz*h)) / h * w; w *= .75; }
       const lit = 1 - clamp(dark / 2.3 * shade);
       // Schaduw wordt donkerder én iets warmer, nooit vlak grijs.
       colors[i*3] = rgb[0] * Math.pow(lit, .92); colors[i*3+1] = rgb[1] * Math.pow(lit, 1.06); colors[i*3+2] = rgb[2] * Math.pow(lit, 1.02);
-      this.bonesAt(x, y, z, soft).forEach(([bone, weight], q) => { skinIndex[i*4+q] = bone; skinWeight[i*4+q] = weight; });
-    }
+      const near = this.bonesAt(x, y, z, soft);
+      if (Array.isArray(near)) near.forEach(([bone, weight], q) => { skinIndex[i*4+q] = bone; skinWeight[i*4+q] = weight; }); // een figuur met een eigen verdeling geeft een lijst
+      else for (let q = near; q--;) { skinIndex[i*4+q] = this.joint[q]; skinWeight[i*4+q] = this.share[q]; }
+    };
+    for (let i = 0; i < count; i++) { polish(i); if (i % 256 === 255) yield; }
     const out = new THREE.BufferGeometry();
     out.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
     out.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
@@ -250,9 +286,10 @@ export class Clay {
    Elk onderdeel: [vorm, kleur of null, { bone, gloss }]. Een vorm met eigen kleuren houdt die. */
 export function join(list) {
   const sizes = { position:3, normal:3, color:3, aGloss:1, skinIndex:4, skinWeight:4 }, out = new THREE.BufferGeometry();
-  const count = list.reduce((n, [g]) => n + g.attributes.position.count, 0), idx = [];
+  const count = list.reduce((n, [g]) => n + g.attributes.position.count, 0);
+  const idx = new (count > 65535 ? Uint32Array : Uint16Array)(list.reduce((n, [g]) => n + (g.index || g.attributes.position).count, 0));
   for (const [name, n] of Object.entries(sizes)) out.setAttribute(name, new THREE.BufferAttribute(new (name === 'skinIndex' ? Uint16Array : Float32Array)(count * n), n));
-  let base = 0;
+  let base = 0, at3 = 0;
   for (const [g, color, { bone = 0, gloss = 0 } = {}] of list) {
     const n = g.attributes.position.count, plain = { aGloss:[gloss], skinIndex:[bone, 0, 0, 0], skinWeight:[1, 0, 0, 0] };
     if (color != null) plain.color = paintOf(color);
@@ -261,11 +298,11 @@ export function join(list) {
       if (from) to.set(from.array, at);
       else for (let i = 0; i < n * size; i++) to[at + i] = plain[name][i % size];
     }
-    if (g.index) for (const i of g.index.array) idx.push(base + i);
-    else for (let i = 0; i < n; i++) idx.push(base + i);
+    if (g.index) for (let i = 0, from = g.index.array; i < from.length; i++) idx[at3++] = base + from[i];
+    else for (let i = 0; i < n; i++) idx[at3++] = base + i;
     base += n;
   }
-  out.setIndex(idx);
+  out.setIndex(new THREE.BufferAttribute(idx, 1));
   return out;
 }
 
