@@ -1,7 +1,7 @@
 /* Een Vlaamse reus die languit ligt, met de achterpoten opzij. Neus naar +z, vloer op y = 0, de kijker staat aan de kant van +x.
    grow(k): 0 = pasgeboren (grote kop, korte oren, rond lijf), 1 = volwassen. De lengte van neus tot staart is altijd 1. */
 import * as THREE from 'three';
-import { Clay, join, orb, wire, mirror, noise } from '../clay.js';
+import { Clay, join, orb, wire, noise } from '../clay.js';
 import { loft } from '../craft.js';
 import { matte } from '../studio.js';
 import { smooth } from './diorama.js';
@@ -91,9 +91,7 @@ function sculpt() {
     const inside = smooth(-.1, .3, nz), tip = smooth(.5, .7, y) * .75, edge = smooth(.045, .085, Math.abs(x));
     return coat.map((c, i) => mix(mix(c, deep[i], tip), mix(mix(pink[i], light[i], edge * .7), pink[i] * .62, smooth(.16, 0, y)), inside));
   } });
-  const flap = join([[ear]]), n = ear.attributes.normal, bare = flap.attributes.aGloss.array;
-  for (let i = 0; i < bare.length; i++) bare[i] = smooth(.05, .4, n.getZ(i)) * .001; // de binnenkant krijgt geen vacht
-  const inner = new Float32Array(bare.length);
+  const flap = join([[ear]]), n = ear.attributes.normal, inner = new Float32Array(n.count); // de binnenkant krijgt geen vacht
   for (let i = 0; i < inner.length; i++) inner[i] = smooth(-.05, .3, n.getZ(i));
   flap.setAttribute('inner', new THREE.BufferAttribute(inner, 1));
   return { body:join([[body]]), head:join([[head]]), face:join(parts), ear:flap };
@@ -188,8 +186,7 @@ export function flemish(parent, kit, hazy, light) {
     return { g, lid };
   });
 
-  const at = new THREE.Vector3();
-  const state = { all, high:1, half:.2 };
+  const state = {};
   // Van pasgeboren naar volwassen: niet alleen groter, elk deel groeit in zijn eigen tempo.
   state.grow = k => {
     const skullSize = mix(1.62, 1, k), long = mix(.56, 1, k), wide = mix(.98, 1, k), tall = mix(.92, 1, k);
@@ -202,8 +199,6 @@ export function flemish(parent, kit, hazy, light) {
     const nose = state.base[2] + skullSize * skull.scale.z * .53 * Math.cos(.42), tail = 1.66 * long, size = 1 / (nose + tail);
     all.scale.setScalar(size);
     all.position.z = -nose * size;
-    state.high = (state.base[1] + skullSize * (.3 + .62 * state.ear)) * size;
-    state.top = (state.base[1] + skullSize * .3) * size;
   };
   state.pose = t => {
     const puff = Math.sin(t * 2.1), glance = Math.sin(t * .37) * .5 + Math.sin(t * .23 + 1) * .5;
@@ -218,8 +213,6 @@ export function flemish(parent, kit, hazy, light) {
     for (const e of ears) e.scale.setScalar(state.ear);
     const beat = (t + .6) % 5.3, shut = t ? smooth(0, .09, beat) * smooth(.26, .13, beat) : 0;
     for (const { g, lid } of eyes) { g.scale.setScalar(state.eye); lid.rotation.x = mix(-.95, .75, shut); }
-    all.updateMatrixWorld();
-    return at;
   };
   state.grow(1);
   return state;

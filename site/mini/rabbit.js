@@ -56,12 +56,12 @@ export function rabbit(root, kit) {
       now = dt ? now * (aim / now) ** (1 - Math.exp(-dt * 7)) : aim;
       if (Math.abs(now / aim - 1) < .001) now = aim;
       close += (near - close) * (dt ? 1 - Math.exp(-dt * 7) : 1);
-      const n = now, wide = (10.5 + 1.52 * n) * (1 - .28 * close), s = 8 / wide, mid = (.41 - .1 * close) * n + .6;
+      const n = now, wide = (10.5 + 1.57 * n) * (1 - .28 * close), s = 8 / wide, mid = (.41 - .1 * close) * n + .6;
       bunny.grow(smooth(Math.log(7), Math.log(70), Math.log(n)));
       bunny.pose(t);
       animal.scale.setScalar(n);
       world.scale.setScalar(s);
-      world.position.set(-mid * AX * s, -(.19 * n + 1) * s, -mid * AZ * s * .5);
+      world.position.set(-mid * AX * s, -(.26 * n + 1) * s, -mid * AZ * s * .5);
       floor.position.y = world.position.y;
       shared.spot.value.set(world.position.x, world.position.z, s);
       shared.lying.value.x = n;

@@ -1,7 +1,7 @@
 /* Een moestuin in het eerste zonlicht, in echte centimeters. De neus van het konijn ligt op (0, 0, 0) en het lijf ligt naar rechtsachter.
    Links staat wat altijd blijft staan. Rechts groeit het konijn eroverheen: wat eronder komt, wordt platgelegen. */
 import * as THREE from 'three';
-import { join, orb, wire, place, noise } from '../clay.js';
+import { join, orb, wire, noise } from '../clay.js';
 import { bake, loft, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { rnd, clamp } from '../worlds.js';
@@ -177,7 +177,7 @@ const carrot = bitten => { // 19 lang, liggend langs +x met de punt naar -x; de 
 };
 
 /* ---------- dingen in de tuin ---------- */
-const can = () => bake((g, { disc, lathe, curve, rod, ring }) => { // zinken gieter, 34 hoog
+const can = () => bake((g, { disc, lathe, curve, rod }) => { // zinken gieter, 34 hoog
   const zinc = '#a9b7bd', dark = '#74848c';
   shine(lathe(g, zinc, [[0, 0], [11.4, 0], [11.8, .8], [11.3, 1.6], [11.3, 6], [11.6, 6.5], [11.3, 7], [11.2, 20], [11.5, 20.6], [11, 21.2], [9.4, 24.4], [8.7, 25.4], [8.9, 26], [8.4, 26], [8.2, 24.6], [0, 24]], 56), .5);
   shine(disc(g, dark, 0, 24.2, 0, 8.3, .3, 8.3, 40), .3);
@@ -187,7 +187,7 @@ const can = () => bake((g, { disc, lathe, curve, rod, ring }) => { // zinken gie
   shine(rod(g, zinc, [-8.6, 21.5, 0], [-22.4, 18.6, 0], .5), .4);
   shine(curve(g, zinc, [[-5.5, 25, 0], [-4, 33, 0], [2, 37, 0], [9, 34, 0], [15.5, 25, 0], [16.4, 15, 0], [11.4, 8, 0]], .85), .5);
 });
-const hutch = () => bake((g, { box, rod, plate }) => { // 118 breed, 104 hoog, voorkant naar +z
+const hutch = () => bake((g, { box, rod }) => { // 118 breed, 104 hoog, voorkant naar +z
   const pine = ['#a8683c', '#b57444', '#9d6036'], dark = '#5d3a26';
   for (const x of [-54, 54]) for (const z of [-24, 24]) box(g, '#8a5533', x, 38, z, 6, 76, 6, .8);
   box(g, dark, 0, 58, -3, 106, 48, 44);
@@ -207,7 +207,7 @@ const hutch = () => bake((g, { box, rod, plate }) => { // 118 breed, 104 hoog, v
   for (let i = 1; i < 5; i++) { const s = box(g, '#3f4a44', -65 + i * 26, 93.7, 0, .8, .7, 66); s.rotation.x = .13; }
 });
 const picket = () => bake((g, { plate }) => { plate(g, '#e9dcc4', [[-4, 0], [4, 0], [4, 78], [0, 86], [-4, 78]], 2, .4); });
-const cottage = () => bake((g, { box, plate, group, rod }) => { // 900 breed, 700 hoog
+const cottage = () => bake((g, { box, plate, rod }) => { // 900 breed, 700 hoog
   const wall = '#ead9bd', tile = ['#b5563a', '#a94c33', '#c0634a'];
   box(g, wall, 0, 140, 0, 860, 280, 520, 6);
   for (const x of [-424, 424]) plate(g, wall, [[-258, 278], [258, 278], [0, 560]], 12, 0).rotation.y = Math.PI / 2, g.children.at(-1).position.x = x;
@@ -225,7 +225,7 @@ const house = () => bake((g, { box, plate }) => { // eenvoudiger huis voor het d
 });
 const church = () => bake((g, { box, plate, mesh, rod }) => { // toren van 46 meter
   const stone = '#d9c6a4', slate = '#51627a';
-  box(g, stone, 0, 1250, 0, 760, 2500, 760); const s = mesh(g, new THREE.ConeGeometry(570, 1900, 4).rotateY(Math.PI / 4), slate, 0, 3440, 0); void s;
+  box(g, stone, 0, 1250, 0, 760, 2500, 760); mesh(g, new THREE.ConeGeometry(570, 1900, 4).rotateY(Math.PI / 4), slate, 0, 3440, 0);
   rod(g, '#e6bc5a', [0, 4300, 0], [0, 4720, 0], 24); rod(g, '#e6bc5a', [-110, 4580, 0], [110, 4580, 0], 24);
   box(g, stone, 1500, 600, 0, 2400, 1200, 1050); for (const z of [-1, 1]) { const r = box(g, slate, 1500, 1560, z * 320, 2460, 50, 1080); r.rotation.x = z * .86; }
   const p = plate(g, stone, [[-525, 1200], [525, 1200], [0, 1920]], 30, 0); p.rotation.y = Math.PI / 2; p.position.x = 2690;
@@ -303,7 +303,7 @@ export function garden(root, kit, hazy, shared) {
   alone(shapes.can, -34, -30, .35);
   crowd(shapes.hutch, solid, [{ x:172, z:-236, s:1, a:-.2, r:50 }], .05, 1);
   const pickets = [], y = -330;
-  for (let i = 0; i < 118; i++) pickets.push({ x:-640 + i * 13, z:y + 8 * Math.sin(i * .11), s:1 + .03 * rnd(i), a:(rnd(i) - .5) * .06, r:4, color:['#ffffff', '#f3ead8', '#fbf5ea'][i % 3] });
+  for (let i = 0; i < 121; i++) pickets.push({ x:-640 + i * 13, z:y + 8 * Math.sin(i * .11), s:1 + .03 * rnd(i), a:(rnd(i) - .5) * .06, r:4, color:['#ffffff', '#f3ead8', '#fbf5ea'][i % 3] });
   crowd(shapes.picket, solid, pickets, .04, 1);
   crowd(join([[new THREE.BoxGeometry(132, 7, 3).translate(0, 26, -3), '#d8c8aa'], [new THREE.BoxGeometry(132, 7, 3).translate(0, 62, -3), '#d8c8aa']]), solid, Array.from({ length:12 }, (_, i) => ({ x:-640 + 65 + i * 130, z:y + 8 * Math.sin((i * 10 + 5) * .11), s:1, a:-.02, r:6 })), .04, 1);
   crowd(shapes.cottage, solid, [{ x:-560, z:-1500, s:1, a:.42, r:350 }], .02, 1);
