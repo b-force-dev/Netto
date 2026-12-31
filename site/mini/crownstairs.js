@@ -143,7 +143,7 @@ export function crownStairs(root,kit,item) {
       water.visible=high<.995; globe.visible=high>.01; harbour.visible=h<160; moon.visible=h>300; key.intensity=mix(2.5,3.1,high); rim.intensity=mix(2.6,1.0,high); wood.emissiveIntensity=mix(.62,1.0,high); brass.emissiveIntensity=mix(.5,.9,high);
 
       // Kader: van een krukje op de vloer tot de maan.
-      const wide=smooth(1.0,2.7,h), H=h, top0=mix(Math.max(2.1,H*1.25+.6),10.05,wide), low0=mix(-.12,-1.7,wide), top=mix(10.2,Math.max(top0,H*1.035+.9),on), low=mix(-5.9,mix(low0,-4.6-.14*Math.max(0,H-9),smooth(9,22,H)),on), tall=top-low;
+      const wide=smooth(.35,1.05,h), H=h, top0=mix(Math.max(2.1,H*1.25+.6),10.05,wide), low0=mix(-.12,-1.7,wide), top=mix(10.2,Math.max(top0,H*1.035+.9),on), low=mix(-5.9,mix(low0,-4.6-.14*Math.max(0,H-9),smooth(9,22,H)),on), tall=top-low;
       see.used=0; see.turn=TURN+.05*Math.sin(t*.17)*(1-high); see.tilt=mix(.035,.10,high)-.05*(1-wide)*on; see.near=Math.max(.12,tall*.14); see.far=Math.max(700,tall*9);
       const side=mix(2.35,mix(.62,2.2,wide),on)+Math.max(0,H-9)*.09; for (const y of [low,top]) for (const x of [-side,side]) see.put(RIGHT.x*x,y,RIGHT.z*x); if (h>900) { const q=smooth(900,1500,h); see.put(RIGHT.x*(ORB*2+100)*q,mix(h,MOON,q),RIGHT.z*(ORB*2+100)*q); }
 
