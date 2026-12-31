@@ -1,4 +1,5 @@
-// Een skelethand op een museumstandaard. Zonder gok draagt hij een gebreide want; daarna krijgen de vingers zoveel botjes als je denkt.
+// Een skelethand op een museumstandaard. Zonder gok draagt hij een gebreide want; daarna krijgt de hand zoveel botjes als je denkt.
+// Alles wat ivoor is telt mee: pols, handpalm en vingers. De onderarm is van hout en hoort bij de standaard.
 import * as THREE from 'three';
 import { Clay, join, orb, wire } from '../clay.js';
 import { bake, shine } from '../craft.js';
@@ -6,13 +7,13 @@ import { matte, blot } from '../studio.js';
 import { mood } from './growth.js';
 import { glide, tamed } from './flow.js';
 
-const BONE='#f4e7c9', OLD='#d6bf97', PIT='#a88c62', WOOD='#6d3a24', BRASS='#d9a441', DEEP='#9c6a22';
+const BONE='#f4e7c9', PIT='#a88c62', WOOD='#6d3a24', GRAIN='#3d1c12', BRASS='#d9a441', DEEP='#9c6a22';
 // Duim, wijs-, middel-, ringvinger en pink: middenhandsbeen van a naar b, richting en lengte van de vinger.
 const RAYS=[
-  { a:[-.50,.36,.16],b:[-1.20,1.24,.40],lean:-.66,long:1.72,wide:1.06,side:-1.15,fan:-.62 },
+  { a:[-.63,.45,.15],b:[-1.27,1.29,.40],lean:-.66,long:1.72,wide:1.06,side:-1.15,fan:-.62 },
   { a:[-.33,.66,.05],b:[-.60,2.22,.08],lean:-.13,long:1.95,wide:1,side:-1,fan:-.36 },
-  { a:[-.09,.70,.03],b:[-.08,2.34,.05],lean:-.005,long:2.2,wide:1.03,side:.82,fan:.0 },
-  { a:[.15,.65,.03],b:[.42,2.14,.05],lean:.12,long:2.06,wide:.96,side:1,fan:.30 },
+  { a:[-.09,.70,.03],b:[-.08,2.34,.05],lean:-.005,long:2.2,wide:1.03,side:.82,fan:-.12 },
+  { a:[.15,.65,.03],b:[.42,2.14,.05],lean:.12,long:2.06,wide:.96,side:1,fan:.38 },
   { a:[.37,.55,.05],b:[.86,1.86,.09],lean:.27,long:1.66,wide:.86,side:1.1,fan:.66 },
 ];
 
@@ -28,29 +29,29 @@ function phalanx(tip) {
 const PULL=`float st=length(instanceMatrix[1].xyz)/length(instanceMatrix[0].xyz);`;
 const bony=()=>matte({ roughness:.6 },{ key:'kootje',uniforms:{},normal:`{ ${PULL} objectNormal.y*=st; }`,body:`{ ${PULL} transformed.y=(position.y+(st-1.)*clamp((position.y-.24)/.52,0.,1.))/st; }` });
 
-// Onderarm, handwortel en middenhand: iets donkerder, want die tellen niet mee.
-function palm() {
-  const L=[], put=(c,box,cell=.042)=>L.push([c.build({ cell,box,shade:.75 })]);
-  const tone=(c,p,r)=>c.paint(p,r,PIT,{ soft:.8,power:.45 });
-  for (const { a,b,wide } of RAYS) {
-    const c=new Clay(OLD,.09), m=k=>a.map((v,i)=>v+(b[i]-v)*k), w=wide*.95;
-    const bow=m(.5); bow[2]-=.055;
-    c.limb(a,bow,.135*w,.108*w,{k:.02}).limb(bow,b,.108*w,.13*w,{k:.02}).ball(m(.03),[.165*w,.13,.15*w]).ball(m(.975),[.168*w,.158*w,.172*w]).ball(m(.90),[.17*w,.09,.12*w]);
-    tone(c,m(.86),.17); tone(c,m(.12),.2);
-    put(c,[0,1,2].map(i=>Math.min(a[i],b[i])-.32).concat([0,1,2].map(i=>Math.max(a[i],b[i])+.32)),.036);
-  }
-  // Acht handwortelbeentjes in twee rijen.
-  for (const [x,y,z,r,h,d] of [[-.30,.12,.04,.17,.14,.17],[-.03,.10,.02,.165,.15,.18],[.22,.13,.03,.145,.13,.15],[.34,.22,.17,.095,.1,.09],[-.47,.31,.12,.14,.115,.13],[-.27,.42,.05,.115,.135,.14],[-.05,.41,.03,.135,.19,.17],[.21,.38,.03,.155,.155,.16]]) {
-    const c=new Clay(OLD,.05); c.slab([x,y,z],[r*1.95,h*1.95,d*1.9],Math.min(r,h)*.86,{ rot:[0,0,x*.6] }); tone(c,[x,y-h*.8,z],.12);
-    put(c,[x-.3,y-.3,z-.3,x+.3,y+.3,z+.3],.03);
-  }
-  const arm=new Clay(OLD,.10);
+// Middenhandsbeentje van y=0 tot y=1, dikker en met een lichte buiging.
+function metacarpal() {
+  const c=new Clay(BONE,.06);
+  c.limb([0,.06,0],[0,.5,-.045],.128,.1,{k:.02}).limb([0,.5,-.045],[0,.94,0],.1,.122,{k:.02}).ball([0,.05,0],[.158,.085,.145]).ball([0,.955,.0],[.16,.09,.165]).ball([0,.89,0],[.162,.055,.115]);
+  c.paint([0,.84,0],[.2,.06,.2],PIT,{soft:.8,power:.4}).paint([0,.13,0],[.2,.05,.2],PIT,{soft:.8,power:.4});
+  return join([[c.build({ cell:.03,box:[-.26,-.1,-.26,.26,1.12,.26],shade:.6 })]]);
+}
+// Handwortelbeentje: een kiezel van ongeveer 1 bij 1 bij 1.
+function pebble() {
+  const c=new Clay(BONE,.1);
+  c.slab([0,0,0],[.98,.96,.95],.38,{ rot:[0,0,.12] }).paint([0,-.42,0],[.6,.16,.6],PIT,{ soft:.8,power:.45 });
+  c.rough((x,y,z)=>.03*Math.sin(x*5+y*3)+.025*Math.sin(z*6-y*4));
+  return join([[c.build({ cell:.075,box:[-.7,-.7,-.7,.7,.7,.7],shade:.5 })]]);
+}
+// Spaakbeen en ellepijp, gesneden uit hetzelfde hout als de voet.
+function forearm() {
+  const tone=(c,p,r)=>c.paint(p,r,GRAIN,{ soft:.8,power:.5 }), grain=c=>c.rough((x,y,z)=>.004*Math.sin(x*70+y*5+Math.sin(y*4)*2));
+  const arm=new Clay(WOOD,.10);
   arm.tube([[-.21,-.20,.01],[-.25,-.62,.0],[-.24,-1.32,-.01]],[.20,.13,.13],{k:.02}).ball([-.21,-.13,.02],[.275,.12,.19]).ball([-.16,.035,.02],[.24,.075,.17],{cut:true,k:.05}).limb([-.42,-.12,.02],[-.45,-.02,.02],.08,.05,{k:.06});
-  tone(arm,[-.21,-.3,0],[.3,.14,.3]);
-  const ulna=new Clay(OLD,.08);
-  ulna.tube([[.24,-.18,.0],[.25,-.62,-.01],[.21,-1.32,-.01]],[.118,.104,.115],{k:.02}).ball([.24,-.11,.01],[.15,.085,.14]).limb([.33,-.12,-.02],[.35,-.0,-.02],.05,.035,{k:.05}); tone(ulna,[.24,-.26,0],[.2,.1,.2]);
-  put(arm,[-.62,-1.5,-.3,.14,.16,.32]); put(ulna,[.0,-1.5,-.28,.5,.14,.28]);
-  return join(L);
+  tone(arm,[-.21,-.3,0],[.3,.14,.3]); grain(arm);
+  const ulna=new Clay(WOOD,.08);
+  ulna.tube([[.24,-.18,.0],[.25,-.62,-.01],[.21,-1.32,-.01]],[.118,.104,.115],{k:.02}).ball([.24,-.11,.01],[.15,.085,.14]).limb([.33,-.12,-.02],[.35,-.0,-.02],.05,.035,{k:.05}); tone(ulna,[.24,-.26,0],[.2,.1,.2]); grain(ulna);
+  return join([[arm.build({ cell:.042,box:[-.62,-1.5,-.3,.14,.16,.32],shade:.75 }),null,{ gloss:.45 }],[ulna.build({ cell:.042,box:[.0,-1.5,-.28,.5,.14,.28],shade:.75 }),null,{ gloss:.45 }]]);
 }
 
 const stand=()=>bake((g,{ lathe,disc,ball,rod,ring,box })=>{
@@ -95,35 +96,58 @@ function wool() {
 }
 
 const MOST=28, FRONT=new THREE.Vector3(0,0,1);
-// Eerlijk verdelen, te beginnen bij de duim. Bij het antwoord staat de echte hand er: overal drie, de duim twee.
-const share=(n,real)=>RAYS.map((_,i)=>{ if (real) return i?3:2; const k=Math.floor(n/5)+(i<n%5?1:0); return tamed(k,16,MOST); });
+// De acht echte handwortelbeentjes in twee rijen: plek en halve maat.
+const WRIST=[[-.30,.12,.04,.17,.14,.17],[-.03,.10,.02,.165,.15,.18],[.22,.13,.03,.145,.13,.15],[.34,.22,.17,.095,.1,.09],[-.47,.29,.13,.135,.12,.14],[-.27,.42,.05,.115,.135,.14],[-.05,.41,.03,.135,.19,.17],[.21,.38,.03,.155,.155,.16]];
+// Minder beentjes: hoogstens twee rijen, waarin elk beentje breder is.
+function wrist(c) {
+  if (c>7) return WRIST;
+  const low=c<4?c:Math.ceil(c/2), out=[];
+  for (let i=0;i<c;i++) { const top=i>=low, m=top?c-low:low, j=top?i-low:i, w=.8/m; out.push([-.44+w*(j+.5),top?.41:.13,.04+(m>1?.03*(j%2):0),Math.min(w*.5,.35),top?.15:.145,.16]); }
+  return out;
+}
+// Eerst wat pols, dan de stralen: elke straal is een middenhandsbeentje met daarop de vingerkootjes.
+const ORDER=[1,0,3,2,4];
+function share(n,real) {
+  if (!n) return { wrist:0,rays:[0,0,0,0,0] };
+  if (real) return { wrist:8,rays:[3,4,4,4,4] };
+  const c=Math.min(8,Math.max(1,Math.round(n*.3))), left=n-c;
+  return { wrist:c,rays:RAYS.map((_,i)=>tamed(Math.floor(left/5)+(ORDER.indexOf(i)<left%5?1:0),16,MOST)) };
+}
 
 export function boneHand(root,kit) {
   mood(root,{ sky:1.25,key:3.0,rim:3.0,skyColor:'#fff3dd',groundColor:'#5a4a86',keyColor:'#ffe9c4',rimColor:'#86a4ff',from:[-5,8,7] });
   const FLOOR=-3.55, all=kit.group(root,0,FLOOR,0), metal=matte({ metalness:.25 }), skin=matte({ roughness:.62 });
   kit.mesh(all,stand(),metal); blot(all,2.7,2.0,'#04082e',.75,.004).position.set(.25,.004,.1);
   const hand=kit.group(all,0,2.42,0); hand.rotation.y=.16;
-  kit.mesh(hand,palm(),skin);
-  const bone=bony(), mids=kit.batch(hand,phalanx(false),bone,5*MOST), tips=kit.batch(hand,phalanx(true),bone,5);
+  kit.mesh(hand,forearm(),metal);
+  const bone=bony(), palms=kit.batch(hand,metacarpal(),bone,5), stones=kit.batch(hand,pebble(),skin,8), mids=kit.batch(hand,phalanx(false),bone,5*MOST), tips=kit.batch(hand,phalanx(true),bone,5);
   const glove=kit.mesh(hand,mitten(),wool());
-  const now=RAYS.map(()=>0); let goal=RAYS.map(()=>0), bare=0, want=0, size=1, first=true, wave=0;
+  const now=RAYS.map(()=>0), pile=WRIST.map(q=>[...q.slice(0,3),0,0,0]); let goal=share(0), base=0, bare=0, want=0, size=1, first=true, wave=0;
   const p=new THREE.Vector3(), d=new THREE.Vector3(), side=new THREE.Vector3(), turn=new THREE.Quaternion(), m=new THREE.Matrix4(), z=new THREE.Vector3();
+  const pose1=d=>{ side.crossVectors(d,FRONT).normalize(); z.crossVectors(side,d); m.makeBasis(side,d,z); turn.setFromRotationMatrix(m); };
   function build(t) {
-    const body=[], ends=[], box=[-1.6,1.6,2.4];
+    const body=[], ends=[], hands=[], box=[-1.6,1.6,2.4];
     RAYS.forEach((ray,i)=>{
-      const k=now[i]; if (k<.04) return;
+      if (now[i]<.04) return;
+      // Een korte vinger heeft ook een kort middenhandsbeentje.
+      const m0=Math.min(1,now[i])*(.42+.58*Math.min(1,Math.max(0,now[i]-1)/3)), a=ray.a, len=Math.hypot(...a.map((v,q)=>ray.b[q]-v))*m0;
+      p.set(a[0],a[1]-base,a[2]); d.set(...ray.b).sub(z.set(...a)).normalize(); pose1(d);
+      const thick=Math.min(1.04*ray.wide,len*1.35);
+      hands.push({ at:p.toArray(),turn:turn.clone(),fat:thick,seg:len }); p.addScaledVector(d,len);
+      box[2]=Math.max(box[2],p.y);
+      const k=now[i]-1; if (k<.04) return;
       const count=Math.ceil(k-.001), w=[]; let sum=0;
       for (let j=0;j<count;j++) { const v=Math.min(1,k-j)/(1+.6*j)**(.85-.42*(k*k/(k*k+240))); w.push(v); sum+=v; }
       const long=ray.long*Math.sqrt(k/3), q=k*k/(k*k+240), coil=q*6.1, far=ray.fan*q*1.5;
-      p.set(...ray.b); let s=0;
+      let s=0;
       const lean=ray.lean+far, ahead=.16+.36*Math.min(1,k/4);
-      p.x+=Math.sin(lean)*.145; p.y+=Math.cos(lean)*.145;
+      p.x+=Math.sin(lean)*.145*Math.min(1,k); p.y+=Math.cos(lean)*.145*Math.min(1,k);
       for (let j=0;j<count;j++) {
         const seg=long*w[j]/sum, u=s+w[j]/sum*.5;
         const a=lean+ray.side*coil*u**1.7-ray.side*q*1.0*Math.sin(u*Math.PI)+(.02+.16*q)*Math.sin(t*.9-u*(2+4*q)+i*.8)*u;
         const f=-.10+ahead*u*1.5*(1-q*.75)+(.035+.10*q)*Math.sin(t*.7-u*3+i*1.3)*u+wave*.35*Math.max(0,Math.sin(t*5-i*.7))*u;
         d.set(Math.sin(a)*Math.cos(f),Math.cos(a)*Math.cos(f),Math.sin(f)+q*.14*(i%2?1:-1)*u).normalize();
-        side.crossVectors(d,FRONT).normalize(); z.crossVectors(side,d); m.makeBasis(side,d,z); turn.setFromRotationMatrix(m);
+        pose1(d);
         const fat=Math.min(1.06*ray.wide*seg**.55,seg*1.75);
         (j===count-1?ends:body).push({ at:p.toArray(),turn:turn.clone(),fat,seg:seg*.985 });
         p.addScaledVector(d,seg); s+=w[j]/sum;
@@ -131,16 +155,20 @@ export function boneHand(root,kit) {
       }
     });
     const pose=list=>(o,i)=>{ const b=list[i]; o.position.set(...b.at); o.quaternion.copy(b.turn); o.scale.set(b.fat,b.seg,b.fat); };
-    mids.update(body.length,pose(body)); tips.update(ends.length,pose(ends));
+    mids.update(body.length,pose(body)); tips.update(ends.length,pose(ends)); palms.update(hands.length,pose(hands));
+    stones.update(8,(o,i)=>{ const q=pile[i]; o.position.set(q[0],q[1],q[2]); o.rotation.z=q[0]*.6; o.scale.set(...q.slice(3).map(v=>Math.max(.0001,v*2.02))); });
     return box;
   }
   return {
     height:7.7,width:7.4,dir:[.5,.95,10],look:[0,-.05,0],halo:'#8c97ff',
-    set(n,real) { goal=n?share(n,real):RAYS.map(()=>0); want=n?1:0; wave=real?1:0; },
+    set(n,real) { goal=share(n,real); want=n?1:0; wave=real?1:0; },
     update(t,dt) {
       const k=first?1:glide(dt,7);
       bare+=(want-bare)*(first?1:glide(dt,5)); if (Math.abs(want-bare)<.004) bare=want;
-      RAYS.forEach((_,i)=>{ now[i]+=(goal[i]-now[i])*(want&&bare<.8?0:k); if (Math.abs(goal[i]-now[i])<.01) now[i]=goal[i]; });
+      RAYS.forEach((_,i)=>{ now[i]+=(goal.rays[i]-now[i])*(want&&bare<.8?0:k); if (Math.abs(goal.rays[i]-now[i])<.01) now[i]=goal.rays[i]; });
+      const to=wrist(goal.wrist), q=want&&bare<.8?0:k; pile.forEach((v,i)=>v.forEach((x,j)=>{ const w=to[i]?to[i][j]:j<3?x:0; v[j]+=(w-x)*q; }));
+      // Met weinig polsbeentjes zakt de hand op de onderarm.
+      base+=((goal.wrist&&goal.wrist<4?.33:0)-base)*q;
       if (dt) wave*=Math.exp(-dt*.35);
       const box=build(t), fit=Math.min(1,7.15/(box[2]+2.42+.15),3.55/Math.max(-box[0],box[1]));
       size+=(fit-size)*(first?1:glide(dt,6)); first=false;
