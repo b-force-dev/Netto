@@ -37,7 +37,7 @@ export function against(item, mine, theirs) {
 export function tomorrow(today, hold) {
   const day = shiftDay(today, 1), key = 'draft.daily.' + day;
   const puzzle = byNumber(library, dailyId(day)), i = covers[puzzle.id], item = puzzle.items[i], max = limit(puzzle);
-  let value = read(key)?.guesses?.[i] || 0, scene, canvas;
+  let value = read(key)?.guesses?.[i] || 0, scene, canvas, watcher;
   const wide = matchMedia('(min-width:860px)');
   document.body.insertAdjacentHTML('beforeend', `<section id="tomorrow" data-world="marine" aria-label="${t('Morgen', 'Tomorrow')}">
     <div class="scene" aria-hidden="true"></div>
@@ -84,6 +84,10 @@ export function tomorrow(today, hold) {
   }
   function show(on) {
     box.classList.toggle('open', on);
+    // De terugknop van Android sluit dit scherm en verlaat de uitslag niet.
+    watcher?.destroy();
+    watcher = on && window.CloseWatcher ? new CloseWatcher() : null;
+    if (watcher) watcher.onclose = () => show(false);
     if (on) live();
     else { stage.replaceChildren(); canvas = scene = null; box.dataset.world = 'marine'; } // de 3D-code stopt zelf als het beeld weg is
     (on ? box.querySelector('.guess button:last-child') : box.querySelector('.opener')).focus({ preventScroll:true });
