@@ -55,7 +55,7 @@ export function jumbo(fine=true) {
       const e=new THREE.Group(); e.position.set(s*x,y,MID-t); g.add(e);
       shine(turn(e,WHITE,fine?[[1.02,-.1],[1.12,.02],[1.24,-.08],[1.38,-.9],[1.40,-2.2],[1.26,-3.4],[1.08,-4.2]]:[[1.05,0],[1.38,-1.2],[1.08,-4.2]]),.5); shine(turn(e,'#78828f',[[.98,-3.8],[.74,-5.2],[.50,-6.2],[.1,-6.9]]),.5);
       const f=mesh(e,new THREE.CircleGeometry(1.08,S),'#2a3340'); f.position.z=-.75; if (fine) { shine(turn(e,'#e4e9ee',[[1.02,-.16],[1.10,.03],[1.22,-.07],[1.26,-.22]]),.9); turn(e,'#4a5562',[[1.06,-.8],[1.02,-.1]]); ball(e,'#dfe5ea',0,0,-.7,.26,.26,.4); }
-      const w=at(x), z=MID-w[1]-1.4-e.position.z; const p=box(e,'#e4e8ec',0,(w[3]-y)*.5+.35,(z-2.2)*.5-.4,.38,w[3]-y+.1,Math.abs(z)+2.2); p.rotation.x=-.10;
+      const w=at(x), z=MID-w[1]-1.4-e.position.z; const p=box(e,'#b4bfca',0,(w[3]-y)*.5+.75,(z-1.0)*.5-.7,.34,(w[3]-y)*.62,Math.abs(z)+1.0); p.rotation.x=-.10;
     }
     if (fine) shine(ball(g,'#d5dce3',0,2.95,MID-29,3.35,1.25,10.5),.3);
     // Onderstel: vier draaistellen achter en een neuswiel.
