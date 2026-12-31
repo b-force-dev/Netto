@@ -56,10 +56,10 @@ function cumulus() {
 }
 export function clouds(root,u,glsl,list) {
   const g=new THREE.InstancedBufferGeometry(), p=new THREE.PlaneGeometry(1,1); g.index=p.index; g.attributes.position=p.attributes.position; g.attributes.uv=p.attributes.uv; const at=new Float32Array(list.length*4), k=new Float32Array(list.length); list.forEach((q,i)=>{ at.set(q.slice(0,4),i*4); k[i]=q[4]; }); g.setAttribute('at',new THREE.InstancedBufferAttribute(at,4)); g.setAttribute('tile',new THREE.InstancedBufferAttribute(k,1)); g.instanceCount=list.length;
-  const show={ value:1 }, own={ hold:{ value:V() },span:{ value:0 } }, m=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ ...u,...own,show,puff:{ value:cumulus() } },
+  const show={ value:1 }, own={ hold:{ value:V() },span:{ value:0 },soft:{ value:0 } }, m=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ ...u,...own,show,puff:{ value:cumulus() } },
     vertexShader:`attribute vec4 at; attribute float tile; varying vec2 q; varying vec3 v; varying float a; uniform float show, span; uniform vec3 hold; ${glsl} void main(){ q=vec2((uv.x+tile)/4.,uv.y); vec3 cam=(cameraPosition-origin)/unit, p=at.xyz; p.x+=time*at.w*.0035;
       if (span>0.) p.xz=hold.xz+mod(p.xz-hold.xz+span*.5,span)-span*.5; vec3 f=normalize(cam-p), r=normalize(vec3(f.z,0.,-f.x)), up=normalize(cross(f,r)); float t=length(cam-p); a=smoothstep(at.w*.35,at.w*1.3,t)*show; if (span>0.) a*=smoothstep(span*.5,span*.36,length(p.xz-hold.xz)); v=p-cam; p+=(r*position.x+up*position.y*.9)*at.w; gl_Position=projectionMatrix*viewMatrix*vec4(p*unit+origin,1.); }`,
-    fragmentShader:`varying vec2 q; varying vec3 v; varying float a; uniform sampler2D puff; ${glsl} void main(){ vec4 c=texture2D(puff,q); float k=c.a*a; if (k<.01) discard; vec3 col=c.rgb/max(c.a,.02)*min(1.,c.a*1.02); gl_FragColor=vec4(misty(c.rgb*1.02,v,max(0.,(cameraPosition.y-origin.y)/unit)),k);
+    fragmentShader:`varying vec2 q; varying vec3 v; varying float a; uniform sampler2D puff; uniform float soft; ${glsl} void main(){ vec4 c=texture2D(puff,q,soft); float k=c.a*a; if (k<.01) discard; vec3 col=c.rgb/max(c.a,.02)*min(1.,c.a*1.02); gl_FragColor=vec4(misty(c.rgb*1.02,v,max(0.,(cameraPosition.y-origin.y)/unit)),k);
       #include <colorspace_fragment>
     }` });
   const o=new THREE.Mesh(g,m); o.frustumCulled=false; o.renderOrder=4; root.add(o); return { mesh:o,show,...own,see(n) { show.value=n; o.visible=n>.01; } };
