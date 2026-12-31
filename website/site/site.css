@@ -524,3 +524,6 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .example .photo-row b { font-size:28px }
   .plain { font-size:17px }
 }
+.ranking .play+.subtle { margin:6px 0 0 18px; vertical-align:middle }
+.ranking .play:has(+ .subtle) { vertical-align:middle }
+@media(max-width:859px) { .ranking .play+.subtle { display:flex; margin:8px auto 0 } }
