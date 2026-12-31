@@ -32,13 +32,13 @@ function makeServer() {
     });
     const inside = body.p_token && body.p_token === server.token;
     if (name === 'netto_account_login') {
-      if (body.p_password !== 'lang genoeg') return { status:'wrong' };
       if (body.p_account && body.p_account !== server.id) return { status:'other' };
-      return { status:'ok', id:server.id, name:'Mila', player:server.player, token:server.token = 'sleutel-' + server.calls.length };
+      if (body.p_password !== 'lang genoeg') return { status:'ok', token:'werkt nergens' };
+      return { status:'ok', token:server.token = 'sleutel-' + server.calls.length };
     }
-    if (name === 'netto_account_create') { save(body.p_results); return { status:'ok', id:server.id, name:body.p_name, player:body.p_player, token:server.token = 'sleutel' }; }
+    if (name === 'netto_account_create') { save(body.p_results); server.player = body.p_player; return { status:'ok', token:server.token = 'sleutel' }; }
     if (!inside) return { status:'expired' };
-    if (name === 'netto_account_progress') { save(body.p_results ?? []); return { status:'ok', name:'Mila', player:server.player, results:[...server.days.values()].map(r => ({ ...r })) }; }
+    if (name === 'netto_account_progress') { save(body.p_results ?? []); return { status:'ok', id:server.id, name:'Mila', player:server.player, results:[...server.days.values()].map(r => ({ ...r })) }; }
     if (name === 'netto_account_logout' || name === 'netto_account_delete') { server.token = null; return { status:'ok' }; }
   } };
 }
@@ -53,6 +53,14 @@ test('Een dag van een ander apparaat telt mee voor de reeks, een ingehaalde dag 
   assert.deepEqual(dailyStreak(), { current:1, best:2 });
   assert.equal(server.days.get(day(3)).own, true);
   assert.equal(read('player'), 'speler-account');
+});
+
+test('Een fout wachtwoord laat de browser zoals hij was', async () => {
+  play(day(3));
+  const had = new Map(kept);
+  assert.equal(await session.login('Mila', 'fout wachtwoord'), 'wrong');
+  assert.deepEqual(kept, new Map([...had, ['netto.site.1.player', JSON.stringify(session.player())]]));
+  assert.equal(session.loggedIn(), false);
 });
 
 test('Een lokale uitslag wordt nooit overschreven, en op de server wint de eerste', async () => {

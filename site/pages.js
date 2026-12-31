@@ -98,8 +98,8 @@ function privacy(page) {
     ${part(t('Als je speelt', 'When you play'),
       t('We bewaren je drie antwoorden, je score en de dag onder een willekeurig nummer, zonder naam. Zo kun je je vergelijken met andere spelers.',
         'We save your three answers, your score and the day under a random number, without a name. That is how you can compare your result with other players.'),
-      t('We tellen ook bezoeken, spellen en gedeelde uitslagen. Daar horen een ander willekeurig nummer, telefoon of computer, je taal en de site waar je vandaan kwam bij.',
-        'We also count visits, games and shares, with a second random number, whether you use a phone or a computer, your language and the site you came from.'),
+      t('We tellen ook bezoeken, spellen, gedeelde uitslagen en installaties. Daar horen een ander willekeurig nummer, je eerste bezoek of niet, telefoon of computer, je taal en de site waar je vandaan kwam bij.',
+        'We also count visits, games, shares and installs, with a second random number, whether it is your first visit, whether you use a phone or a computer, your language and the site you came from.'),
       t('Vraagt je browser om je niet te volgen? Dan bewaren we dit allebei niet, tenzij je een account maakt. Dan bewaren we wel je uitslagen.',
         'Does your browser ask sites not to track you? Then we save neither, unless you create an account. In that case we do save your results.'),
       t('Een vraag die je instuurt, bewaren we met het antwoord en de bron die je invult.', 'If you submit a question, we save it with the answer and source you enter.'))}
@@ -112,16 +112,18 @@ function privacy(page) {
     ${part(t('Hoe lang', 'How long'),
       t('Een account blijft tot je het verwijdert. Een browser die je 180 dagen niet gebruikt, wordt uitgelogd. Uitslagen zonder account, bezoeken en ingestuurde vragen hebben geen vaste einddatum.',
         'An account stays until you delete it. A browser you haven’t used for 180 days is logged out. Results without an account, visit counts and submitted questions have no fixed end date.'),
-      t('Tegen misbruik bewaren we een onleesbare code van je internetadres. Die is hooguit een uur in gebruik. Daarna wordt hij gewist zodra een speler weer zoiets verstuurt.',
-        'To stop abuse, we save a scrambled form of your IP address. It is used for an hour at most. After that, it is deleted the next time any player sends the same kind of request.'))}
+      t('Tegen misbruik bewaren we een onleesbare code van je internetadres, en bij het inloggen ook van de naam die je invult. Die is hooguit een uur in gebruik. Daarna wordt hij gewist zodra een speler weer zoiets verstuurt.',
+        'To stop abuse, we save a scrambled form of your IP address and, when you log in, of the name you enter. It is used for an hour at most. After that, it is deleted the next time any player sends the same kind of request.'))}
     ${part(t('Wie dit verwerkt', 'Who handles it'),
       t('De site staat op GitHub Pages en de gegevens staan bij Supabase. Beide krijgen je internetadres als je Netto opent. Er zijn geen advertenties en geen trackers van anderen.',
         'The site runs on GitHub Pages and the data is stored with Supabase. Both receive your IP address when you use Netto. There are no ads and no trackers from other companies.'))}
     ${part(t('Weghalen', 'How to remove it'),
       t(`Verwijder je account op de pagina ${link('account', 'Account')}. Je naam, wachtwoord en uitslagen gaan dan van onze server.`,
         `Delete your account on the ${link('account', 'Account page')}. That removes your name, password and results from our server.`),
-      t(`Geen account? Kies Voortgang wissen bij ${link('settings', 'Instellingen')}. Deze browser krijgt dan een nieuw nummer. De oude uitslagen blijven staan, maar zijn niet meer aan je browser te koppelen.`,
-        `No account? Choose Clear progress in ${link('settings', 'Settings')}. This browser then gets a new number. The old results stay, but your browser no longer holds the number they belong to.`))}
+      t(`Geen account? Kies Voortgang wissen bij ${link('settings', 'Instellingen')}. Deze browser krijgt dan een nieuw nummer voor je uitslagen. De oude uitslagen blijven staan, maar zijn niet meer aan je browser te koppelen.`,
+        `No account? Choose Clear progress in ${link('settings', 'Settings')}. This browser then gets a new number for your results. The old results stay, but your browser no longer holds the number they belong to.`),
+      t('Getelde bezoeken blijven staan. Het nummer daarvan haal je weg door in je browser de gegevens van deze site te wissen.',
+        'Visit counts stay. To remove the number they use, clear this site’s data in your browser.'))}
     </section>`;
 }
 

@@ -59,6 +59,12 @@ await db.exec(`
   create function public.leaderboard_dag() returns integer language sql as $$ select 1 $$;
   create function public.netto_daily_questions() returns integer language sql as $$ select 1 $$;`);
 await db.exec(sql('usage_events'));
+// Zo zag daily_results eruit vóór de accounts, met de oude functie voor een naam. Die database moet ook bijgewerkt kunnen worden.
+await db.exec(`
+  create table netto_private.daily_results (day date not null, player uuid not null, puzzle smallint not null, g1 integer not null, g2 integer not null,
+    g3 integer not null, score smallint not null, on_time boolean not null, created_at timestamptz not null default now(), primary key (day, player));
+  insert into netto_private.daily_results values ('2026-12-27', '00000000-0000-4000-8000-000000000001', 1, 1, 2, 3, 50, true), ('2026-12-27', '00000000-0000-4000-8000-000000000002', 1, 1, 2, 3, 50, false);
+  create function public.netto_leaderboard_name(p_player uuid, p_name text) returns text language sql as $$ select 'ok' $$`);
 
 const order = ['daily_compare', 'accounts', 'submit_question', 'beveilig'];
 let allowed;
@@ -81,7 +87,14 @@ const day = n => one(`select ($1::date + $2::integer)::text`, [today, n]);
 const result = (on, score = 80, own = true) => ({ day:on, puzzle:1, g1:44, g2:24, g3:20, score, own });
 const play = (player, on, score = 80) => call('netto_daily_compare', { p_day:on, p_player:player, p_puzzle:1, p_g1:44, p_g2:24, p_g3:20, p_score:score, p_offset:0 });
 const create = (name, password, player, results = [result(today)]) => account('create', { p_name:name, p_password:password, p_player:player, p_results:JSON.stringify(results), p_offset:0 });
-const login = (name, password, player = uuid(), expected = null) => account('login', { p_name:name, p_password:password, p_player:player, p_account:expected });
+const knock = (name, password, player = uuid(), expected = null) => account('login', { p_name:name, p_password:password, p_player:player, p_account:expected });
+// Zoals site/session.js: of het wachtwoord klopte, blijkt pas als de sleutel werkt.
+async function login(...args) {
+  const answer = await knock(...args);
+  if (!answer.token) return answer;
+  const { results, ...me } = await progress(answer.token);
+  return me.status === 'ok' ? { ...me, token:answer.token } : { status:'wrong' };
+}
 const progress = (token, results = []) => account('progress', { p_token:token, p_results:JSON.stringify(results), p_offset:0 });
 const fresh = () => db.exec('delete from netto_private.account_tries');
 const tests = [];
@@ -118,6 +131,12 @@ test('Alleen de bedoelde functies staan open', async () => {
   await db.exec('drop function public.later(); drop table public.later_table');
 });
 
+test('Uitslagen van vóór de accounts houden hun dag', async () => {
+  assert.deepEqual(await rows(`select on_time, own_day from netto_private.daily_results where player::text like '00000000-%' order by player`),
+    [{ on_time:true, own_day:true }, { on_time:false, own_day:false }]);
+  await db.exec(`delete from netto_private.daily_results where player::text like '00000000-%'`);
+});
+
 test('Account maken: naam, wachtwoord en eerst spelen', async () => {
   await from('192.0.2.1');
   const mine = uuid();
@@ -131,7 +150,8 @@ test('Account maken: naam, wachtwoord en eerst spelen', async () => {
   assert.equal((await create('Mila', 'lang genoeg', mine, [{ ...result(today), score:101 }, { ...result(today), g1:0 }, result('2020-01-01')])).status, 'play');
   const made = await create('  Mila  ', 'lang genoeg', mine, [result(yesterday, 60), result(today, 90)]);
   assert.equal(made.status, 'ok');
-  assert.equal(made.name, 'Mila');
+  made.id = (await progress(made.token)).id;
+  assert.equal((await progress(made.token)).name, 'Mila');
   assert.match(made.token, /^[0-9a-f]{64}$/);
   const row = (await rows(`select * from netto_private.accounts`))[0];
   assert.match(row.password, /^\$2a\$04\$/);
@@ -142,8 +162,8 @@ test('Account maken: naam, wachtwoord en eerst spelen', async () => {
   assert.equal((await create('MILA', 'iets anders', uuid())).status, 'taken');
   assert.equal((await create('Andere', 'iets anders', mine)).status, 'player');
   // Kwam het antwoord niet aan? Dan is nog eens proberen gewoon inloggen.
-  assert.equal((await create('mila', 'lang genoeg', mine)).id, made.id);
-  assert.equal((await create('mila', 'fout wachtwoord', mine)).status, 'wrong');
+  assert.equal((await progress((await create('mila', 'lang genoeg', mine)).token)).id, made.id);
+  assert.equal((await progress((await create('mila', 'fout wachtwoord', mine)).token)).status, 'expired');
 });
 
 test('Eerst gespeeld zonder account telt ook', async () => {
@@ -161,6 +181,24 @@ test('Inloggen: zelfde antwoord bij een foute naam en een fout wachtwoord', asyn
   assert.deepEqual(await login('Mila', null), { status:'wrong' });
   assert.deepEqual(await login(null, 'lang genoeg'), { status:'wrong' });
   assert.equal((await login('mILA', 'lang genoeg')).status, 'ok');
+});
+
+// Via PostgREST kan iemand een aanroep laten terugdraaien als er 'wrong' in het antwoord staat (?select=…::int&…=eq.wrong).
+// Dan telt die poging niet mee. Daarom mag het antwoord niets verraden, ook niet met een ander account erbij.
+test('Inloggen verraadt zelf niet of het wachtwoord klopt', async () => {
+  await fresh();
+  const shape = ({ token, ...rest }) => ({ ...rest, token:/^[0-9a-f]{64}$/.test(token) });
+  for (const expected of [null, await one(`select id from netto_private.accounts where name = 'Mila'`)]) {
+    for (const password of ['lang genoeg', 'fout wachtwoord']) assert.deepEqual(shape(await knock('Mila', password, uuid(), expected)), { status:'ok', token:true });
+  }
+  for (const password of ['lang genoeg', 'fout wachtwoord']) assert.deepEqual(await knock('Mila', password, uuid(), uuid()), { status:'other' });
+  assert.deepEqual(shape(await knock('Bestaatniet', 'fout wachtwoord')), { status:'ok', token:true });
+});
+
+test('Een naam die niemand kan zien, mag niet', async () => {
+  for (const name of ['\u3164\u3164', '\uffa0\uffa0', '\u115f\u1160', 'Mi\u3164la', 'Mi\u200bla', 'Mi\u202ela', '<b>x</b>']) {
+    assert.equal((await create(name, 'lang genoeg', uuid())).status, 'name', JSON.stringify(name));
+  }
 });
 
 test('Een wachtwoord van 72 bytes werkt, een langere versie niet', async () => {
@@ -198,7 +236,7 @@ test('Rem per aansluiting en voor iedereen samen', async () => {
   await fresh();
   await from('2001:db8:1:2:aaaa::1');
   await login('Mila', 'gok nummer 1');
-  await from('2001:db8:1:2:bbbb::9');
+  await from('2001:db8:1:ffff:bbbb::9'); // thuis krijg je vaak een heel /48
   await login('Mila', 'gok nummer 2');
   assert.deepEqual((await rows(`select tries from netto_private.account_tries where kind = 'work'`)).map(row => row.tries), [2]);
   await db.exec(`update netto_private.account_tries set tries = 60 where kind = 'work'`);
@@ -258,6 +296,9 @@ test('Sessies: schuiven mee, verlopen en uitloggen', async () => {
   const { token } = await login('Mila', 'lang genoeg');
   const left = () => one(`select round(extract(epoch from expires_at - now()) / 86400)::integer from netto_private.account_sessions where token_hash = extensions.digest($1, 'sha256')`, [token]);
   await db.query(`update netto_private.account_sessions set expires_at = now() + interval '3 days' where token_hash = extensions.digest($1, 'sha256')`, [token]);
+  // Zonder slot op het account blijft de sessie ongemoeid: anders wachten twee aanroepen op elkaar (deadlock).
+  assert.equal((await account('password', { p_token:token, p_old:'fout wachtwoord', p_new:'nog langer' })).status, 'wrong');
+  assert.equal(await left(), 3);
   assert.equal((await progress(token)).status, 'ok');
   assert.equal(await left(), 180);
   await db.query(`update netto_private.account_sessions set expires_at = now() - interval '1 second' where token_hash = extensions.digest($1, 'sha256')`, [token]);

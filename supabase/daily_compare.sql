@@ -16,6 +16,9 @@ create table if not exists netto_private.daily_results (
   own_day boolean not null default false,
   primary key (day, player)
 );
+-- Stond de tabel er al van vóór de accounts, dan komt de kolom er hier bij.
+alter table netto_private.daily_results add column if not exists own_day boolean not null default false;
+update netto_private.daily_results set own_day = true where on_time and not own_day;
 create index if not exists daily_results_player on netto_private.daily_results (player, day);
 create index if not exists daily_results_created on netto_private.daily_results (created_at);
 alter table netto_private.daily_results enable row level security;
@@ -83,6 +86,8 @@ begin
         percentile_disc(.5) within group (order by g3)))
     from netto_private.daily_results where day = p_day and puzzle = p_puzzle);
 end $$;
+-- De vorige versie: een naam op de ranglijst zonder account.
+drop function if exists public.netto_leaderboard_name(uuid, text);
 revoke all on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer,integer) from public;
 grant execute on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer,integer) to anon, authenticated;
 commit;
