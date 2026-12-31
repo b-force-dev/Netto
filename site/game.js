@@ -361,9 +361,11 @@ export async function play(key, puzzle) {
   // Eerst de Daily van een dag eerder, als die nog open staat. Anders de kalender.
   const before = practice ? null : shiftDay(key, -1);
   const open = !practice && before >= firstDay && !read('result.daily.' + before);
-  const today = dateKey(), catchUp = !practice && (friend || challenge(key)) && key !== today && !read('result.daily.' + today);
+  // Na de dag van een vriend, of na spelen over middernacht heen, volgt de Daily van vandaag als die nog open staat.
+  const opened = dateKey();
+  const catchUp = () => !practice && (friend || challenge(key) || key === opened) && key !== dateKey() && !read('result.daily.' + dateKey());
   // Wie een uitdaging kreeg, gaat na het oefenen terug naar die uitdaging.
-  const onward = () => practice ? vs ? href('', { vs }) : gameLink(today) : catchUp ? gameLink(today) : open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
+  const onward = () => practice ? vs ? href('', { vs }) : gameLink(dateKey()) : catchUp() ? gameLink(dateKey()) : open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
 
   function reveal(result, instant) {
     updatePhase('reveal');
@@ -474,13 +476,13 @@ export async function play(key, puzzle) {
     });
     document.querySelectorAll('#ask button').forEach(button => { button.hidden = true; });
     if (practice) {
-      go(vs ? t('Speel de Daily', 'Play the Daily') : read('result.daily.' + today) ? t('Bekijk je Daily van vandaag', 'See today’s Daily') : t('Speel de Daily van vandaag', 'Play today’s Daily'));
+      go(vs ? t('Speel de Daily', 'Play the Daily') : read('result.daily.' + dateKey()) ? t('Bekijk je Daily van vandaag', 'See today’s Daily') : t('Speel de Daily van vandaag', 'Play today’s Daily'));
       $('#foot').insertAdjacentHTML('beforeend', `<button id="retry" type="button">${t('Opnieuw', 'Try again')}</button>`);
       $('#retry').onclick = () => location.reload();
     } else if (key === dateKey()) {
       $('#foot').hidden = true;
       tomorrow(key, hold);
-    } else go(catchUp ? t('Speel de Daily van vandaag', 'Play today’s Daily') : !open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
+    } else go(catchUp() ? t('Speel de Daily van vandaag', 'Play today’s Daily') : !open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
     $('#ask p').onclick = e => { const button = e.target.closest('button');
       if (button?.dataset.i) choose(+button.dataset.i);
       else if (button) ask(button);
