@@ -272,15 +272,15 @@ export function tunnel(root,kit,item) {
   const spin=new THREE.Quaternion(), p=V(), mid=V(), euler=new THREE.Euler(0,0,0,'XYZ');
   scene.onBeforeRender=(r,s,cam)=>{
     const d=cam.position.length(), tall=2*Math.tan(cam.fov*Math.PI/360)*d, v=cam.view?.enabled&&cam.view;
-    let w=tall*cam.aspect*.90, h=tall*.86, up=0;
-    if (v) { const H=v.fullHeight, cx=v.fullWidth/2-v.offsetX, cy=H/2-v.offsetY, wide=2*Math.min(cx,v.fullWidth-cx)-30, high=2*Math.min(cy,H-cy)-30; w=tall*wide/H; h=tall*high/H; if (item.signs) { if (cx>v.fullWidth*.55) { w*=.92; h*=.80; } else { h*=.94; up=tall*.028; } } }
+    let w=tall*cam.aspect*.90, h=tall*.86, up=0, aside=0;
+    if (v) { const H=v.fullHeight, cx=v.fullWidth/2-v.offsetX, cy=H/2-v.offsetY, wide=2*Math.min(cx,v.fullWidth-cx)-30, high=2*Math.min(cy,H-cy)-30; w=tall*wide/H; h=tall*high/H; if (item.signs) { if (cx>v.fullWidth*.55) { w*=.92; h*=.80; up=tall*.03; aside=tall*.018; } else { h*=.94; up=tall*.028; } } }
     const a=w/h, turn=.50+.48*smooth(1.5,.55,a)+.05*smooth(.6,.35,a)+.34*smooth(9,24,len)*smooth(.5,1.3,a), nod=.31+.14*smooth(1.3,.5,a)+.10*smooth(.6,.35,a);
     spin.setFromEuler(euler.set(nod,turn,0));
     mid.set(len/2,-1,-D/2); let scale=1e-3;
     for (let i=0; i<18; i++) { let l=1e9,q=-1e9,b=1e9,t=-1e9;
       for (const x of boxes) for (let c=0; c<8; c++) { p.set(x[c&1],x[2+(c>>1&1)],x[4+(c>>2)]).sub(mid).applyQuaternion(spin).multiplyScalar(scale); const near=Math.max(.3,1-p.z/d); l=Math.min(l,p.x/near); q=Math.max(q,p.x/near); b=Math.min(b,p.y/near); t=Math.max(t,p.y/near); }
       p.set((l+q)/2/scale,(b+t)/2/scale,0).applyQuaternion(o.quaternion.copy(spin).invert()); mid.add(p); scale*=Math.min(w/(q-l),h/(t-b),1e4); }
-    all.quaternion.copy(spin); all.scale.setScalar(scale); all.position.copy(mid).applyQuaternion(spin).multiplyScalar(-scale).y+=up; all.updateMatrixWorld(true);
+    all.quaternion.copy(spin); all.scale.setScalar(scale); all.position.copy(mid).applyQuaternion(spin).multiplyScalar(-scale); all.position.x+=aside; all.position.y+=up; all.updateMatrixWorld(true);
     u.eye.value.copy(cam.position); all.worldToLocal(u.eye.value);
   };
   rebuild();
