@@ -4,6 +4,8 @@ import { dateKey } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset } from './address.js';
 import { account } from './session.js';
+import { practice } from './practice.js';
+import { dayCards, pastDays, photoRow } from './photos.js';
 
 function how(page) {
   // Wie een uitdaging kreeg en eerst de uitleg leest, gaat daarna verder met diezelfde uitdaging.
@@ -14,12 +16,19 @@ function how(page) {
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
       'Submit once. The closer each guess, the higher your score.'),
   ];
+  // Gokken bij de oefenpuzzel, niet de antwoorden. De 100 bij de boom wordt 110, want dan klopt de som.
+  const guesses = ['<b>60</b>', '<b>+ 50</b>', '<b><s>100</s> 110</b>'];
   page.innerHTML = title(names.how) +
-    `<ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
+    `<div class="sides"><div><ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
     <div class="page-actions try">
       ${action(href('', { practice:1, vs }), t('Probeer een oefenpuzzel', 'Try a practice puzzle'), 'play')}
       ${action(vs ? href('', { vs }) : href('', { daily:dateKey() }), t('Speel de Daily', 'Play the Daily'), 'arrow', 'quiet')}
-    </div>
+    </div></div>
+    <section class="panel example">
+      <h2>${t('Stel, dit zijn je gokken', 'Say these are your guesses')}</h2>
+      ${practice.items.map((item, i) => photoRow(practice.id, i, item.q, guesses[i])).join('')}
+      <p>${t('Met 100 klopte de som niet. Met 110 wel.', '100 didn’t add up. 110 does.')}</p>
+    </section></div>
     <div class="questions">
       <details open><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary>
         <p>${t('Per vraag kun je 100 punten halen. Hoe dichter je bij het echte antwoord zit, hoe meer punten. Stel, het echte antwoord is 100:',
