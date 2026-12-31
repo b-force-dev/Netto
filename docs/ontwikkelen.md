@@ -30,7 +30,8 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 - `account.js` — de pagina Account en het formulier voor aanmaken en inloggen;
 - `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
-- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage en About, `N-i` voor wie 3D uitzet,
+- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet, `about` (zonder
+  rekentekens), `submit` voor Suggest a question,
   `how` en `lost` voor How to play en `404.html`;
 - `taal.js` — het spel is Engels; de Nederlandse teksten staan uit; `store.js` — localStorage; `live.js` — alleen online.
 

@@ -706,3 +706,29 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   [data-page=stats] .intro-day { min-height:0; padding:calc(var(--hero) - var(--bar) + 6px) 0 0 }
   [data-page=stats] .intro-day h1 { margin-bottom:18px }
 }
+
+/* Een vraag insturen: links het formulier, rechts één vast beeld. */
+[data-page=submit] .intro-day h1 { font-size:clamp(34px,min(4vw,8.4svh),60px) }
+[data-page=submit] .intro-day>p { margin:clamp(8px,1.6svh,14px) 0 clamp(16px,3.2svh,30px); font-size:18px; line-height:1.45; color:var(--light); text-wrap:balance }
+[data-page=submit] .send { width:100%; gap:clamp(12px,2.2svh,20px) }
+.send .pair { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:14px; align-items:end }
+[data-page=submit] .send textarea { min-height:82px }
+[data-page=submit] .send [role=status] { margin:0 }
+@media(min-width:860px) {
+  [data-page=submit] { display:flex; flex-direction:column }
+  [data-page=submit] .shell { flex:1; display:flex; flex-direction:column; width:min(1248px,90%) }
+  [data-page=submit] #content { flex:1; display:flex; flex-direction:column; margin-top:0; padding-bottom:0 }
+  /* Op een staand scherm blijft de pot naast het formulier. */
+  [data-page=submit] .day { bottom:auto; height:min(100%,80vw); mask-image:linear-gradient(#000 72%,transparent) }
+}
+@media(max-width:1100px) { .send .pair { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:859px) {
+  /* Maten naar de breedte: zo verspringt er niets als het toetsenbord opengaat. */
+  [data-page=submit] .shell { width:min(90%,620px) }
+  [data-page=submit] #content { margin-top:0; padding-bottom:24px }
+  [data-page=submit] .day { height:min(84vw,460px) }
+  [data-page=submit] .intro-day { padding:min(54vw,300px) 0 0 }
+  [data-page=submit] .intro-day h1 { font-size:clamp(28px,8.6vw,54px) }
+  [data-page=submit] .intro-day>p { margin:8px 0 18px; font-size:16.5px; line-height:1.4 }
+  [data-page=submit] .send { gap:14px }
+}
