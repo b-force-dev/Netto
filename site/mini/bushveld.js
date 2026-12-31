@@ -235,6 +235,8 @@ const acacia=()=>once('acacia',()=>{
   });
   return c.done();
 });
+// Alles wat vooraf in hapjes klaar kan, zie slow.js.
+export const veldPieces=[flora,acacia,sprig,branch,tuft];
 export function trees(parent,list) {
   const m=new THREE.InstancedMesh(acacia(),leafy({ glow:.32,clear:.34,quick:true }),list.length), o=new THREE.Object3D(), t=new THREE.Color();
   list.forEach(([x,z,s,turn],i)=>{ o.position.set(x,-.05,z); o.rotation.y=turn; o.scale.set(s,s*(.92+.16*rnd(i)),s); o.updateMatrix(); m.setMatrixAt(i,o.matrix); m.setColorAt(i,t.set(['#ffffff','#f3e6c8','#e4f0c8'][i%3])); });
@@ -246,10 +248,14 @@ export function trees(parent,list) {
 export function grasses(parent,count,low) {
   const c=new Cards(); for (let i=0; i<2; i++) c.card(frame(0,0,0,0,i*1.57+.3),1,1,[1,1],{ up:.86,bow:.06,rows:1 });
   const m=new THREE.InstancedMesh(c.done(),leafy({ glow:.42,wind:.11,grass:true,clear:.36,quick:true }),count), o=new THREE.Object3D(), t=new THREE.Color(), tints=['#fbf6e4','#f3e6bd','#e2cc98','#f6efcf','#c9c391'];
-  for (let i=0; i<count; i++) {
-    const a=i*2.39996, r=1.0+64*((i+.5)/count)**1.62, x=Math.sin(a)*r+(rnd(i)-.5)*.6, z=Math.cos(a)*r+(rnd(i+9)-.5)*.6, s=(.46+.4*rnd(i+5))*(1+r*.03)*(.35+.65*(1-low(x,z)))*(.75+.5*noise(x*.35+4,1,z*.35));
-    o.position.set(x,-.02,z); o.rotation.set(0,rnd(i+3)*tau,0); o.scale.set(s*1.15,s,s*1.15); o.updateMatrix(); m.setMatrixAt(i,o.matrix); m.setColorAt(i,t.set(tints[i%5]));
-  }
+  // Van voor naar achter, dan hoeft de videokaart niet te tekenen wat toch achter ander gras verdwijnt.
+  const depth=new Float32Array(count), order=Uint16Array.from(depth,(_,i)=>i), out=i=>1.0+64*((i+.5)/count)**1.62;
+  for (let i=0; i<count; i++) depth[i]=Math.cos(i*2.39996)*out(i)+(rnd(i+9)-.5)*.6;
+  order.sort((a,b)=>depth[b]-depth[a]);
+  order.forEach((i,slot)=>{
+    const a=i*2.39996, r=out(i), x=Math.sin(a)*r+(rnd(i)-.5)*.6, z=depth[i], s=(.46+.4*rnd(i+5))*(1+r*.03)*(.35+.65*(1-low(x,z)))*(.75+.5*noise(x*.35+4,1,z*.35));
+    o.position.set(x,-.02,z); o.rotation.set(0,rnd(i+3)*tau,0); o.scale.set(s*1.15,s,s*1.15); o.updateMatrix(); m.setMatrixAt(slot,o.matrix); m.setColorAt(slot,t.set(tints[i%5]));
+  });
   m.frustumCulled=false; m.receiveShadow=true; parent.add(m);
   return m;
 }

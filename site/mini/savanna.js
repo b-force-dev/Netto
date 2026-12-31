@@ -1,13 +1,13 @@
 // De savanne aan het eind van de dag. De gok is de maaltijd: één kilo is één treurig takje, een hoop is zo groot als dat gewicht echt is.
 import * as THREE from 'three';
-import { makeTusker } from '../elephant.js';
+import { makeTusker, tuskerPieces, tuskerSkin } from '../elephant.js';
 import { V, rnd, clamp } from '../worlds.js';
 import { noise } from '../clay.js';
 import { tau } from './kit.js';
 import { mood } from './growth.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
-import { air, heaven, plain, grasses, trees, earth, leafy, sprig, branch, tuft, hills } from './bushveld.js';
+import { air, heaven, plain, grasses, trees, earth, leafy, sprig, branch, tuft, hills, veldPieces } from './bushveld.js';
 
 const SPOT=V(.35,0,-.35), YAW=-.92, WAY=V(Math.sin(YAW),0,Math.cos(YAW));
 const SUNLIT=V(-.90,.40,-.06).normalize();
@@ -33,18 +33,23 @@ function bump(x,z) {
 }
 
 // Buik: dezelfde huid, met een tweede stand waarin het lijf ronder is. Onder nul wordt hij juist slank.
-function belly(skin) {
-  const g=skin.geometry=skin.geometry.clone(), P=g.attributes.position, B=g.attributes.skinIndex, W=g.attributes.skinWeight, to=new Float32Array(P.count*3);
+let round;
+function rounded() {
+  if (round) return round;
+  const g=tuskerSkin().clone(), P=g.attributes.position, B=g.attributes.skinIndex, W=g.attributes.skinWeight, to=new Float32Array(P.count*3);
   for (let i=0; i<P.count; i++) {
     let leg=0; for (let k=0; k<4; k++) { const b=B.array[i*4+k]; if (b) leg+=W.array[i*4+k]; }
     const x=P.getX(i), y=P.getY(i), z=P.getZ(i), k=(1-clamp(leg))*smooth(1.0,.25,z)*smooth(-1.75,-.75,z)*smooth(2.95,2.1,y);
     to[i*3]=x*.46*k; to[i*3+1]=Math.min(0,y-2.0)*.52*k; to[i*3+2]=0;
   }
-  const round=g.clone(), Q=round.attributes.position; for (let i=0; i<P.count; i++) Q.setXYZ(i,P.getX(i)+to[i*3],P.getY(i)+to[i*3+1],P.getZ(i));
-  const flat=g.clone(); flat.computeVertexNormals(); round.computeVertexNormals();
-  const n=round.attributes.normal.array.map((v,i)=>v-flat.attributes.normal.array[i]);
+  const full=g.clone(), Q=full.attributes.position; for (let i=0; i<P.count; i++) Q.setXYZ(i,P.getX(i)+to[i*3],P.getY(i)+to[i*3+1],P.getZ(i));
+  const flat=g.clone(); flat.computeVertexNormals(); full.computeVertexNormals();
+  const n=full.attributes.normal.array.map((v,i)=>v-flat.attributes.normal.array[i]);
   g.morphAttributes.position=[new THREE.BufferAttribute(to,3)]; g.morphAttributes.normal=[new THREE.BufferAttribute(n,3)]; g.morphTargetsRelative=true;
-  skin.updateMorphTargets();
+  return round=g;
+}
+function belly(skin) {
+  skin.geometry=rounded(); skin.updateMorphTargets();
   return v=>{ skin.morphTargetInfluences[0]=v; };
 }
 
@@ -88,10 +93,17 @@ export function savanna(root,kit,item) {
   geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RINGS+1)*SPAN*3),3));
   for (let i=0; i<RINGS; i++) for (let j=0; j<SPAN; j++) { const p=i*SPAN+j,q=i*SPAN+(j+1)%SPAN; idx.push(p,p+SPAN,q,q,p+SPAN,q+SPAN); }
   geo.setIndex(idx); skin.frustumCulled=false; skin.castShadow=skin.receiveShadow=true; root.add(skin);
-  const heap=(g,most)=>{ const m=new THREE.InstancedMesh(g,green,most); m.count=0; m.frustumCulled=false; m.castShadow=m.receiveShadow=true; root.add(m); return m; };
-  const PLUKS=1500, STICKS=44, pluks=heap(sprig(),PLUKS), sticks=heap(branch(),STICKS), o=new THREE.Object3D(), tint=new THREE.Color(), up=V(0,1,0), nrm=V(), spin=new THREE.Quaternion();
+  const heap=(g,most,mat=green)=>{ const m=new THREE.InstancedMesh(g,mat,most); m.count=0; m.frustumCulled=false; m.castShadow=m.receiveShadow=true; root.add(m); return m; };
+  const PLUKS=1500, STICKS=44, pluks=heap(sprig(),PLUKS,leafy({ glow:.42,quick:true })), sticks=heap(branch(),STICKS), o=new THREE.Object3D(), tint=new THREE.Color(), up=V(0,1,0), nrm=V(), spin=new THREE.Quaternion();
   const TINTS=['#ffffff','#e9f5c4','#fff0b4','#cfe8b8','#f4ffd8','#ffe7a6'].map(c=>new THREE.Color(c));
-  for (let i=0; i<PLUKS; i++) pluks.setColorAt(i,TINTS[Math.floor(rnd(i+2)*6)]);
+  // De voorste plukken eerst: wat daarachter verdwijnt hoeft de videokaart dan niet te tekenen.
+  let order=[];
+  const depth=i=>Math.cos(i*2.39996)*Math.sqrt(i+.5), front=count=>{
+    if (order.length===count) return;
+    order=Array.from({ length:count },(_,i)=>i).sort((a,b)=>depth(b)-depth(a));
+    order.forEach((i,slot)=>pluks.setColorAt(slot,TINTS[Math.floor(rnd(i+2)*6)])); pluks.instanceColor.needsUpdate=true;
+  };
+  front(PLUKS);
   for (let i=0; i<STICKS; i++) sticks.setColorAt(i,TINTS[i%6]);
 
   let n=0, r=0, h=0, top=0, seen='', cx=0, cz=0, first=true;
@@ -108,10 +120,10 @@ export function savanna(root,kit,item) {
       for (let i=0,k=0; i<=RINGS; i++) for (let j=0; j<SPAN; j++,k++) { const d=r*1.14*(i/RINGS)**.9, a=j/SPAN*tau, x=cx+Math.sin(a)*d, z=cz+Math.cos(a)*d; P.setXYZ(k,x,height(x,z),z); }
       P.needsUpdate=true; geo.computeVertexNormals();
       const R=Math.min(r,17), mx=mix(cx,SPOT.x,r>17?1:0), mz=mix(cz,SPOT.z,r>17?1:0), area=Math.PI*R*R, count=Math.min(PLUKS,Math.round(60+area/.0135)), size=clamp(1.9*Math.sqrt(area/count),.2+.07*Math.min(1,r/2),1.0);
-      pluks.count=count;
-      for (let i=0; i<count; i++) {
-        const a=i*2.39996, d=R*1.03*Math.sqrt((i+.5)/count), x=mx+Math.sin(a)*d, z=mz+Math.cos(a)*d;
-        o.position.set(x,Math.max(-.01,height(x,z)-size*.16),z); o.quaternion.setFromUnitVectors(up,slope(x,z)).multiply(spin.setFromAxisAngle(up,rnd(i+4)*tau)); o.scale.setScalar(size*(.75+.6*rnd(i+11))); o.updateMatrix(); pluks.setMatrixAt(i,o.matrix);
+      pluks.count=count; front(count);
+      for (let slot=0; slot<count; slot++) {
+        const i=order[slot], a=i*2.39996, d=R*1.03*Math.sqrt((i+.5)/count), x=mx+Math.sin(a)*d, z=mz+Math.cos(a)*d;
+        o.position.set(x,Math.max(-.01,height(x,z)-size*.16),z); o.quaternion.setFromUnitVectors(up,slope(x,z)).multiply(spin.setFromAxisAngle(up,rnd(i+4)*tau)); o.scale.setScalar(size*(.75+.6*rnd(i+11))); o.updateMatrix(); pluks.setMatrixAt(slot,o.matrix);
       }
       pluks.instanceMatrix.needsUpdate=true;
     }
@@ -180,3 +192,4 @@ export function savanna(root,kit,item) {
       air.time.value=dt?t:0;
     }};
 }
+savanna.pieces=[...tuskerPieces,rounded,...veldPieces];
