@@ -57,7 +57,8 @@ export function scenes(puzzle, canvas, setColour, subjects) {
   }
   // Bouwt een beeld dat straks pas aan de beurt is, in zijn eigen kleur.
   async function prepare(item) {
-    await gently(subjects[puzzle.items.indexOf(item)].pieces, () => made.has(item));
+    const { pieces } = subjects[puzzle.items.indexOf(item)];
+    await gently(pieces, () => made.has(item));
     if (made.has(item)) return;
     const colour = document.body.appendChild(document.createElement('i'));
     colour.dataset.world = item.palette;
@@ -65,7 +66,7 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     colour.remove();
     made.set(item,world);
     world.set(0,false);
-    stage.prepare(world);
+    stage[pieces ? 'rehearse' : 'prepare'](world);
   }
   return { look:show, prepare, ...reveals(stage, canvas, show, item => made.get(item)) };
 }

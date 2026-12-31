@@ -31,7 +31,7 @@ export class Stage {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.r.debug.checkShaderErrors = false; // het foutenlogboek van elke shader opvragen houdt de pagina honderden milliseconden op
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
-    this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.shown = 0; this.speed = 1; this.timers = [];
+    this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.shown = 0; this.speed = 1; this.timers = []; this.chores = [];
     this.side = canvas.closest('#tomorrow') ? null : document.querySelector('#board, .intro-day'); // hier staat de tekst; het beeld krijgt de rest
     this.pr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.time = { value: 0 };
     this.resize();
@@ -123,27 +123,38 @@ export class Stage {
     });
   }
   // Wat nog verstopt is, komt vaak bij het eerste getal tevoorschijn en zou dan haperen. Hier tekent alles één keer mee in één beeldpunt.
-  debut(scene) {
+  // Met only tekent alleen dat ene onderdeel, met alle lampen aan.
+  debut(scene, cam = this.cam, only = null) {
     const { r } = this, undo = [], lit = new Set(), { shadowMap } = r;
-    scene.traverse(o => { if (o.isLight) for (let p = o; p; p = p.parent) lit.add(p); }); // een lamp erbij zou alle shaders veranderen
     const put = (o, key, value) => { const was = o[key]; if (was !== value) { o[key] = value; undo.push(() => { o[key] = was; }); } };
+    scene.traverse(o => {
+      if (!o.isLight) return;
+      if (only) put(o.layers, 'mask', o.layers.mask | cam.layers.mask);
+      for (let p = o; p; p = p.parent) lit.add(p); // een lamp erbij zou alle shaders veranderen
+    });
+    if (only) put(only.layers, 'mask', only.layers.mask | cam.layers.mask);
     scene.traverse(o => {
       if (lit.has(o)) return;
       put(o, 'visible', true); put(o, 'frustumCulled', false);
       if (o.isInstancedMesh && !o.count) put(o, 'count', 1);
     });
-    r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(scene, this.cam); r.setScissorTest(false);
+    r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(scene, cam); r.setScissorTest(false);
     undo.forEach(back => back());
     if (!shadowMap.autoUpdate) shadowMap.needsUpdate = true;
     scene.traverse(o => { if (o.shadow && !o.shadow.autoUpdate) o.shadow.needsUpdate = true; });
   }
-  // Een beeld dat straks ineens nodig is, tekent één keer mee in één beeldpunt. Meteen daarna staat het gewone beeld er weer overheen.
+  // Een beeld dat straks nodig is, oefent alvast: bij elk beeldje tekent één onderdeel mee, onder het gewone beeld. Zo hapert het wisselen niet.
   async rehearse(world) {
     await this.prepare(world);
-    if (!this.ready || this.world?.draw) return;
-    const { r } = this;
-    r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(world.scene, this.cam); r.setScissorTest(false);
-    this.step(1e-4);
+    const things = [], cam = this.cam.clone(), busy = () => world.drawn || this.world === world;
+    cam.layers.set(30);
+    world.scene.traverse(o => { if (o.material) things.push(o); });
+    for (const thing of things) {
+      if (busy()) return;
+      await new Promise(done => { this.chores.push(() => { if (!busy()) this.debut(world.scene, cam, thing); done(); }); this.dirty = true; });
+    }
+    await this.settled();
+    world.drawn = true;
   }
   // Shaders compileren duurt soms seconden. De videokaart doet dat naast de pagina, zodat typen gewoon doorgaat.
   prepare(world) {
@@ -199,6 +210,7 @@ export class Stage {
     const due = this.timers.filter(t => t[0] <= this.now);
     if (due.length) { this.timers = this.timers.filter(t => t[0] > this.now); due.forEach(t => t[1]()); }
     const w = this.world; if (!w || !this.ready) return;
+    if (this.hurry || !this.timers.length) this.chores.shift()?.(); // tijdens de onthulling wacht het oefenen, tenzij het beeld nu nodig is
     if (w.draw) return w.draw(this, d); // meerdere beelden naast elkaar
     this.advance(w, d);
     const v = w.view(), g = this.rect, H = this.H, tan = Math.tan(this.cam.fov * Math.PI / 360);

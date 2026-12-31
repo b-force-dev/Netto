@@ -39,8 +39,8 @@ export class PaperWorld {
     stage.rehearse(this.outside);
   }
   swap(out) {
-    if (out) this.later(this.stage);
-    out &&= !!this.outside?.compiled; // nog niet klaar: dan wacht het vliegtuigje even onder de kap
+    if (out) { this.stage.hurry = true; this.later(this.stage); }
+    out &&= !!this.outside?.drawn; // nog niet klaar: dan wacht het vliegtuigje even onder de kap
     const to = out ? this.aloft.scene : this.inside; if (to === this.scene) return;
     this.scene = to; to.add(this.plane.mesh, this.trail.mesh, this.flash); this.jump = true; this.flash.material.uniforms.a.value = calm() ? 0 : .7;
   }

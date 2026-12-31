@@ -82,7 +82,7 @@ export function scenes(puzzle, canvas, setColour) {
   // Bouwt een beeld dat straks pas aan de beurt is.
   const prepare = async item => {
     await gently(pieces[item.world], () => made.has(item.world));
-    stage.prepare(make(item));
+    stage[pieces[item.world] ? 'rehearse' : 'prepare'](make(item));
   };
   return { look:show, prepare, ...reveals(stage, canvas, show, make) };
 }
