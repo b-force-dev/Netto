@@ -61,8 +61,8 @@ test('Score en kleurgrenzen', () => {
 });
 
 test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargrenzen', () => {
-  // Deze staan in de bibliotheek, maar komen niet als Daily. Vanaf 45 wachten ze nog op hun beelden.
-  const used = library.filter(p => p.id < 45 && ![8,29,31,38,41].includes(p.id));
+  // Deze staan in de bibliotheek, maar komen niet als Daily. Vanaf 46 wachten ze nog op hun beelden.
+  const used = library.filter(p => p.id < 46 && ![8,29,31,38,41].includes(p.id));
   for (const start of ['2027-01-11','2027-03-20','2027-10-23','2028-02-25']) {
     const ids = used.map((_,i)=>dailyId(shiftDay(start,i))).sort((a,b)=>a-b);
     assert.deepEqual(ids,used.map(p=>p.id));
