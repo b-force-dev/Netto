@@ -62,7 +62,7 @@ export function tuft(n,h,spread,wide) { // graspol: gebogen sprieten met een don
   const pos=[], col=[], nor=[], idx=[]; for (let i=0; i<n; i++) { const a=i*2.4+rnd(i), r=spread*Math.sqrt(rnd(i*5+1)), H=h*(.55+.6*rnd(i*7)), l=.45*H*(.3+rnd(i*11)), X=Math.sin(a)*r, Z=Math.cos(a)*r, dx=Math.cos(a+1), dz=-Math.sin(a+1), b=pos.length/3; [[0,0,1],[.55,.35,.75],[1,1,0]].forEach(([y,k,w])=>{ for (const s of w?[-1,1]:[0]) { pos.push(X+Math.sin(a)*l*k+dx*s*w*wide,H*y,Z+Math.cos(a)*l*k+dz*s*w*wide); const t=.35+.65*y; col.push(.20*t*(1+.4*y),.33*t*(1+.12*y),.070*t); nor.push(Math.sin(a)*.25,.95,Math.cos(a)*.25); } }); idx.push(b,b+1,b+2,b+1,b+3,b+2,b+2,b+3,b+4); }
   const g=new THREE.BufferGeometry(); for (const [k,l,s] of [['position',pos,3],['color',col,3],['normal',nor,3]]) g.setAttribute(k,new THREE.Float32BufferAttribute(l,s)); g.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(pos.length/3),1)); g.setIndex(idx); return g;
 }
-function bloom() { // bloem: steel, zes blaadjes en een hart; de kleur komt van tint
+export function bloom() { // bloem: steel, zes blaadjes en een hart; de kleur komt van tint
   const pos=[], col=[], nor=[], idx=[], add=(v,c)=>{ pos.push(...v); col.push(...c); nor.push(0,1,0); return pos.length/3-1; }; const G=[.10,.20,.05]; const a=add([-.012,0,0],G), b=add([.012,0,0],G), c=add([0,.98,0],G); idx.push(a,b,c);
   for (let i=0; i<6; i++) { const t=i/6*tau, f=(r,q,y)=>[Math.sin(t+q)*r,y,Math.cos(t+q)*r]; const p=add(f(.02,0,1),[.8,.8,.8]), l=add(f(.105,-.47,1.04),[.94,.94,.94]), r=add(f(.105,.47,1.04),[.86,.86,.86]), e=add(f(.150,-.20,1.02),[1,1,1]), h=add(f(.150,.20,1.02),[.96,.96,.96]); idx.push(p,l,e,p,e,h,p,h,r); }
   for (let i=0; i<6; i++) { const t=i/6*tau, u=(i+1)/6*tau; const p=add([0,1.05,0],[.9,.62,.12]), l=add([Math.sin(t)*.045,1.035,Math.cos(t)*.045],[.8,.5,.08]), r=add([Math.sin(u)*.045,1.035,Math.cos(u)*.045],[.8,.5,.08]); idx.push(p,l,r); }
@@ -95,14 +95,14 @@ export function cloudsea(root,u,hold) {
 }
 
 /* ---------- bergen ---------- : een kring voor de kijker uit, op vaste afstand van hold. */
-let alps;
-function range() {
-  const A=248, B=104, pos=[], idx=[], ridge=(x,z)=>{ let s=0, a=1, w=1, f=1; for (let o=0; o<6; o++) { let n=1-Math.abs(2*noise(x*f+o*17.3,o*3.1,z*f+o*9.7)-1); n*=n*w; s+=n*a; w=Math.min(1,n*2.1); a*=.52; f*=2.07; } return s/1.75; };
+const alps={};
+function range(A,B) {
+  const pos=[], idx=[], ridge=(x,z)=>{ let s=0, a=1, w=1, f=1; for (let o=0; o<6; o++) { let n=1-Math.abs(2*noise(x*f+o*17.3,o*3.1,z*f+o*9.7)-1); n*=n*w; s+=n*a; w=Math.min(1,n*2.1); a*=.52; f*=2.07; } return s/1.75; };
   for (let j=0; j<=B; j++) { const r=2700*(23)**(j/B); for (let i=0; i<=A; i++) { const a=(i/A-.5)*1.9, x=Math.sin(a)*r, z=-Math.cos(a)*r, wx=x+900*(noise(x/3000,8,z/3000)-.5), wz=z+900*(noise(x/3000,5,z/3000)-.5); const open=.50+.50*smooth(.02,.42,Math.abs(a-.05-.12*Math.sin(r/9000))), rise=smooth(4300,11500,r)*(1-smooth(42000,61000,r)), R=ridge(wx/7600+2.2,wz/7600+5.1); const h=smooth(2700,5600,r)*(260*noise(x/1300,2,z/1300)+420*noise(x/2700+4,1,z/2700)-190)*(1-.5*smooth(30000,61000,r))+rise*open*(5200*(1-Math.exp(-(7400*R**1.3+250)/5200))); pos.push(x,h-30*(1-smooth(2700,3300,r))-260*smooth(52000,61000,r),z); if (i<A&&j<B) { const p=j*(A+1)+i; idx.push(p,p+1,p+A+1,p+1,p+A+2,p+A+1); } } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
-export function mountains(root,u,hold) {
-  alps??=range(); const m=new THREE.Mesh(alps,new THREE.ShaderMaterial({ side:THREE.DoubleSide,transparent:true,uniforms:{ ...u,hold },vertexShader:`varying vec3 vM, vN; ${AIR} void main(){ vM=position; vN=normal; vec3 p=position; p.y-=dot(p.xz,p.xz)/12742000.; gl_Position=projectionMatrix*viewMatrix*vec4(p*unit+vec3(0.,origin.y,0.),1.); }`,fragmentShader:`varying vec3 vM, vN; ${AIR}
+export function mountains(root,u,hold,A=248,B=104) {
+  const m=new THREE.Mesh(alps[A]??=range(A,B),new THREE.ShaderMaterial({ side:THREE.DoubleSide,transparent:true,uniforms:{ ...u,hold },vertexShader:`varying vec3 vM, vN; ${AIR} void main(){ vM=position; vN=normal; vec3 p=position; p.y-=dot(p.xz,p.xz)/12742000.; gl_Position=projectionMatrix*viewMatrix*vec4(p*unit+vec3(0.,origin.y,0.),1.); }`,fragmentShader:`varying vec3 vM, vN; ${AIR}
     uniform vec3 hold; ${SEA} float slab(vec2 p){ return texture2D(grain,p).r*.6+texture2D(grain,p*2.9+.3).r*.4; }
     void main(){ if (vM.y<-8.) discard; vec3 cam=vec3(cameraPosition.x,cameraPosition.y-origin.y,cameraPosition.z)/unit, v=vM-cam, n=normalize(vN); if (n.y<0.) n=-n; float t=length(v), px=length(fwidth(vM.xz)); vec2 p=vM.xz+vM.y*vec2(.35,.21);
       float e=26., h0=slab(p/1500.), sharp=smoothstep(150.,30.,px); vec2 g=vec2(slab((p+vec2(e,0.))/1500.)-h0,slab((p+vec2(0.,e))/1500.)-h0); float rocky=smoothstep(300.,1500.,vM.y); n=normalize(n-vec3(g.x,0.,g.y)*rocky*9.*sharp); vec4 a=texture2D(grain,vM.xz/5200.), b=texture2D(grain,p/620.);
