@@ -2,20 +2,18 @@
 import * as THREE from 'three';
 import { makeStars } from './models.js';
 import { pom, dogMatte } from './animals.js';
-import { saturn, flyer, makeFlyer } from './craft.js';
+import { saturn, flyer } from './craft.js';
 import { landmark } from './landmarks.js';
-import { puff, puffs, vapour, terrain, wave, grass, moonGeo, pad, shadows } from './scenery.js';
-import { matte, daylight, sky, blot, blotGeo, blotMaterial } from './studio.js';
-import { Glows, V, clamp, ease, back, rnd, calm } from './worlds.js';
+import { puff, puffs, vapour, terrain, wave, moonGeo, pad } from './scenery.js';
+import { matte, daylight, sky, blot } from './studio.js';
+import { Glows, V, clamp, ease, rnd, calm } from './worlds.js';
 import { fmt } from './taal.js';
 
 const O = new THREE.Object3D(), M = new THREE.Matrix4(), C = new THREE.Color(), io = t => t * t * (3 - 2 * t);
 const nice = v => { const p = 10 ** Math.floor(Math.log10(v)), q = v / p; return Math.max(1, (q >= 5 ? 5 : q >= 2 ? 2 : 1) * p); };
 // Hoogtes in meters. "you" is een volwassene van ongeveer 1,75 m.
 const REFS = [['you', 1.75, 'you'], ['bus', 4.4, 'double-decker'], ['christ', 38, 'Christ the<br>Redeemer'], ['liberty', 93, 'Statue of<br>Liberty'], ['eiffel', 330, 'Eiffel Tower'], ['burj', 828, 'Burj Khalifa'], ['everest', 8849, 'Mount Everest']];
-const FLAT = [['court', 23.77, 'tennis court', 24], ['liberty', 93, 'Statue of Liberty,<br>lying down'], ['eiffel', 330, 'Eiffel Tower,<br>lying down'], ['burj', 828, 'Burj Khalifa,<br>lying down'], ['everest', 8849, 'Mount Everest']];
 const box = (c, o = {}) => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: c, ...o }));
-const solid = c => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: c, roughness: .7 }));
 const toward = (a, b, k) => Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * k);
 
 // Hoe breed de schaduw onder elk ding is, bij hoogte 1.
@@ -34,7 +32,7 @@ class Scale { // gedeeld: schaal, lat en herkenbare dingen
   poof() { this.g = 0; }
   haze(cam) { const d = cam ? cam.position.distanceTo(V(0, 4, 0)) : 20; this.scene.fog.near = d * 1.3; this.scene.fog.far = d * 3.6; }
   size() { return this.r === null ? this.n : Math.max(this.r, this.g); }
-  ref(list, k, m, on, dt, place) { const r = this.refs[k] ??= (() => { const x = new THREE.Mesh(landmark(k), matte()); x.k = 0; if (k !== 'court') x.spot = blot(this.scene, 1, 1, '#0d2030', .5); this.scene.add(x); return x; })(); r.k += ((on ? 1 : 0) - r.k) * (calm() ? 1 : 1 - Math.exp(-dt * 9)); r.visible = r.k > .02; if (r.visible) place(r, m); if (r.spot) { const [w, d] = SPOT[k], q = r.scale.x, lying = r.rotation.z !== 0; r.spot.visible = r.visible && q > .02; r.spot.position.set(r.position.x + (lying ? q * .5 : 0), .015, r.position.z); r.spot.scale.set(lying ? q * .62 : q * w, 1, q * d); r.spot.rotation.y = lying ? 0 : r.rotation.y; } return r; }
+  ref(list, k, m, on, dt, place) { const r = this.refs[k] ??= (() => { const x = new THREE.Mesh(landmark(k), matte()); x.k = 0; x.spot = blot(this.scene, 1, 1, '#0d2030', .5); this.scene.add(x); return x; })(); r.k += ((on ? 1 : 0) - r.k) * (calm() ? 1 : 1 - Math.exp(-dt * 9)); r.visible = r.k > .02; if (r.visible) place(r, m); if (r.spot) { const [w, d] = SPOT[k], q = r.scale.x; r.spot.visible = r.visible && q > .02; r.spot.position.set(r.position.x, .015, r.position.z); r.spot.scale.set(q * w, 1, q * d); r.spot.rotation.y = r.rotation.y; } return r; }
 }
 
 /* ---------- staand: raket naast de Eiffeltoren ---------- */
@@ -72,40 +70,6 @@ export class TowerWorld extends Scale {
   // koude damp rond de motoren, zolang de raket alleen in beeld staat
   damp(now) { const k = 1 - this.aside; this.steam.visible = k > .02; for (let i = 0; i < 9; i++) { const u = calm() ? .5 : (now * .16 + i / 9) % 1, a = i * 2.4; O.position.set(Math.cos(a) * (.9 + u * 1.5), .12 + u * .3, Math.sin(a) * (.7 + u * .6) - .1); O.rotation.set(0, a, 0); O.scale.setScalar(k * .42 * Math.sin(u * Math.PI)); O.updateMatrix(); this.steam.setMatrixAt(i, O.matrix); } this.steam.instanceMatrix.needsUpdate = true; }
   view() { return this.empty ? { look: V(0, 5, 0), dir: V(0, .03, 1), fitH: 12.4, fitW: 5.6, snap: 7 } : { look: V(0, 4.75, 0), dir: V(0, .09, 1), fitH: 11.4, fitW: 5.6, snap: 9 }; }
-}
-
-/* ---------- liggend: een vlucht over het zand ---------- */
-export class FlightWorld extends Scale {
-  constructor(stage) {
-    super(stage, '#f1e2c0', '#8a5526', { ground: '#b98a58', key: 2.7, warm: '#fff0d0', rim: '#d5f2ff', edge: 1.7 }); const s = this.scene;
-    sky(s, [[0, '#fdf0d2'], [.55, '#e3f3f0'], [.74, '#a9dff0'], [1, '#6cc3e8']], { at: [.8, .92], size: 1.1, power: .3, color: '#fff2c4' });
-    // vlak strand rond de baan, met duinen erachter die naar de horizon oplopen
-    const high = (x, z) => { const b = clamp((-z - 5.2) / 9), side = clamp((Math.abs(x) - 15) / 14); return (wave(x, z, .8) - .5) * .05 + b * b * (3 - 2 * b) * (wave(x, z, .13) * 4.1 - .5) + side * wave(x, z, .2) * 1.8 - (z < -34 ? 1.5 : 0); };
-    this.land = terrain(s, { x: 64, near: 13, far: -46, cols: 128, rows: 84, skin: 'sand', height: high, color: (c, x, y, z, up) => c.set('#d9a868').lerp(C.set('#efca90'), clamp(y * .32 + (up - .86) * 2.2)).lerp(C.set('#b67f45'), clamp((.95 - up) * 4) * .85).lerp(C.set('#c89556'), wave(x, z, 1.1) * .32) });
-    grass(s, Array.from({ length: 90 }, (_, i) => { const x = (rnd(i * 2.3) - .5) * 52, z = -6.5 - rnd(i * 4.1 + 3) * 15; return [x, high(x, z) - .06, z, .55 + rnd(i + 7) * .75]; }), '#8f9a52');
-    this.clouds = puffs(s, '#ffffff', 6); for (let i = 0; i < 6; i++) { O.position.set((i - 2.5) * 13 + rnd(i) * 5, 9 + rnd(i + 5) * 4, -40); O.rotation.set(0, i * 2, 0); O.scale.setScalar(1.2 + rnd(i + 2) * 1.2); O.updateMatrix(); this.clouds.setMatrixAt(i, O.matrix); }
-    this.plane = makeFlyer(); this.flyer = this.plane.g; this.strip = solid('#dd4630'); this.gs = solid('#c98d4b'); this.flag = [solid('#7a4a24'), solid('#dd4630')]; this.rail = solid('#8a5a33'); this.ties = Array.from({ length: 7 }, () => solid('#6d4526')); s.add(this.flyer, this.strip, this.gs, ...this.flag, this.rail, ...this.ties);
-    this.shadow = blot(s, 1, 1, '#5a3512', .55);
-  }
-  update(now, dt, cam) {
-    this.now = now; this.haze(cam); const n = this.size(), main = this.r === null ? n : this.r; this.h ||= .5; this.h = main ? toward(this.h, main, calm() ? 1 : 1 - Math.exp(-dt * 6)) : Math.max(.5, this.h * Math.exp(-dt * 8)); this.empty = !n && this.r === null; const goal = Math.max(n, 24); this.V = this.V ? toward(this.V, goal, calm() ? 1 : 1 - Math.exp(-dt * 7)) : goal; const s = this.s = 9.2 / this.V, x0 = -4.6; this.labels = [];
-    const f = Math.max(s, .125), d = main ? Math.min(this.h, this.V * 1.02) : 0, y = Math.max(1.4 * s, .3) * (main ? 1 : .05); this.flyer.scale.setScalar(f); this.flyer.position.set(x0 + d * s - 3.4 * f * clamp(d * s / 2), y + (calm() || !main ? 0 : Math.sin(now * 2.3) * .07), 0); this.flyer.rotation.set(calm() ? 0 : Math.sin(now * 1.4) * .05, Math.PI / 2, 0, 'YXZ'); this.shadow.position.set(this.flyer.position.x, .06, .15); this.shadow.scale.set(3.6 * f, 1, 7.6 * f); this.shadow.material.opacity = .6 - y * .16; this.plane.spin(calm() ? 0 : now * (main ? 26 : 5));
-    // de houten startrail waar de Flyer in 1903 vanaf vertrok
-    const rl = 18 * f, near = clamp((f - .15) * 12); this.rail.visible = near > 0; this.rail.position.set(x0 + 4.5 * f - .4, .05, 0); this.rail.scale.set(rl, .05, .07); this.ties.forEach((q, i) => { q.visible = near > 0; q.position.set(this.rail.position.x + (i / 6 - .5) * rl * .94, .025, 0); q.scale.set(.09, .04, .5); });
-    this.strip.position.set(x0 + d * s / 2, .03, 0); this.strip.scale.set(Math.max(.001, d * s), .05, .3); this.gs.visible = this.g > 0; this.gs.position.set(x0 + this.g * s / 2, .015, 0); this.gs.scale.set(Math.max(.001, this.g * s), .03, .5);
-    const e = x0 + d * s; this.flag[0].position.set(e, .45, 0); this.flag[0].scale.set(.06, .9, .06); this.flag[1].position.set(e - .24, .75, 0); this.flag[1].scale.set(.46, .28, .04); this.flag.forEach(q => q.visible = d > 0);
-    const step = nice(this.V / 3.2); let k = 0; O.rotation.set(0, 0, 0); for (let i = 0; !this.empty && i * step / 5 <= this.V * 1.03 && k < 40; i++) { const big = i % 5 === 0; O.position.set(x0 + i * step / 5 * s, .045, .55 + (big ? .2 : .1)); O.scale.set(.05, .03, big ? .6 : .3); O.updateMatrix(); this.ticks.setMatrixAt(k++, O.matrix); if (big && i) this.labels.push({ p: V(O.position.x, .02, 1.45), t: fmt(i / 5 * step), c: 'tick' }); } this.ticks.count = k; this.ticks.instanceMatrix.needsUpdate = true;
-    const fit = FLAT.filter(r => r[1] <= this.V * (r[0] === 'everest' ? .4 : .985)), big = fit[fit.length - 1], sec = fit.slice(0, -1).reverse().find(r => r[1] >= this.V * .1);
-    // het grootste ding ligt achter de baan, een kleiner ding (of de tennisbaan) ervoor, zodat de lat vrij blijft
-    for (const r of FLAT) { const on = !this.empty && (r === big || r === sec), L = r[1] * s, court = r[0] === 'court', up = r[0] === 'everest', half = (court ? .24 : .16) * L, back = r === big, xs = back ? x0 : x0 + 3, z = up ? -2.6 : back ? -.6 - half : 1.9 + half;
-      this.ref(FLAT, r[0], r[1], on, dt, (m, h) => { if (on) m.z = z; const q = h * s * m.k; m.position.set(up ? -.6 : xs, court || up ? .02 : (r[0] === 'liberty' ? .13 : r[0] === 'eiffel' ? .18 : .08) * q, m.z); m.scale.setScalar(Math.max(.001, q)); m.rotation.z = court || up ? 0 : -Math.PI / 2; });
-      if (on) this.labels.push({ p: up ? V(-.6, L, z) : V(xs + L * (back && !court ? .62 : .5), back && !court ? half * 1.6 : 0, back ? z - half * (court ? 1.05 : .6) : z + half + 1.4), t: `${r[2]}${court || up ? '<br>' : ', '}${fmt(r[3] || r[1])} m` }); }
-    this.ref(null, 'you', 1.75, 1.75 * s > .1 && !this.empty, dt, (m, h) => { m.position.set(x0 - .4, 0, .1); m.rotation.y = .6; m.scale.setScalar(h * s); }); if (1.75 * s > .3 && !this.empty) this.labels.push({ p: V(x0 - .4, 1.75 * s, .1), t: 'you' });
-  }
-  view() {
-    if (this.empty) return { look: V(-4.6, .5, .1), dir: V(1.05, .36, 1), fitH: 3, fitW: 4.9, snap: 5 };
-    return this.stage.rect.h > this.stage.rect.w * .6 ? { look: V(0, .8, -.1), dir: V(.8, .62, 1), fitH: 6.4, fitW: 9.2, snap: 9 } : { look: V(0, .55, .7), dir: V(.12, .5, 1), fitH: 6.4, fitW: 10.4, snap: 9 };
-  }
 }
 
 /* ---------- kloppend maken met lengtes: a stukken van b meter, naast iets van c meter ---------- */
