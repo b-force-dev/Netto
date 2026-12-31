@@ -6,6 +6,7 @@ import { bake, loft, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { rnd, clamp } from '../worlds.js';
 import { smooth } from './diorama.js';
+import { SPECK, speckles, lean } from './speckle.js';
 
 const O = new THREE.Object3D(), C = new THREE.Color(), mix = (a, b, k) => a + (b - a) * k, TAU = Math.PI * 2;
 const L = c => `vec3(${new THREE.Color(c).toArray().map(v => v.toFixed(4))})`;
@@ -22,28 +23,29 @@ const AIR = `uniform vec3 paper; uniform float far0;
   vec3 veil(vec3 c,vec3 w){ vec2 s=onscreen(w); float k=1.-exp(-max(0.,-w.z-2.5)/far0); return mix(mix(c,air(s)*.9,k),paper,edge(s)); }\n`;
 export function weather(paper) {
   const u = { paper:{ value:paper }, far0:{ value:36 } };
-  const hazy = m => {
+  // fine: de vorm heeft kleine vlakken, dan is de nevel per hoekpunt genoeg.
+  const hazy = (m, fine) => {
     const base = m.onBeforeCompile;
     m.onBeforeCompile = (sh, r) => {
       base(sh, r);
       Object.assign(sh.uniforms, u);
-      sh.vertexShader = 'varying vec3 vPlace;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      sh.vertexShader = (fine ? 'varying vec4 vAir;\n' + AIR : 'varying vec3 vPlace;\n') + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
         { vec4 q=vec4(transformed,1.);
         #ifdef USE_INSTANCING
           q=instanceMatrix*q;
         #endif
-        vPlace=(modelMatrix*q).xyz; }`);
-      sh.fragmentShader = 'varying vec3 vPlace;\n' + AIR + sh.fragmentShader.replace('#include <colorspace_fragment>', 'gl_FragColor.rgb=veil(gl_FragColor.rgb,vPlace);\n#include <colorspace_fragment>');
+        q=modelMatrix*q; ${fine ? 'vec2 s=onscreen(q.xyz); float k=exp(-max(0.,-q.z-2.5)/far0), e=1.-edge(s); vAir=vec4(air(s)*.9*(1.-k)*e+paper*(1.-e),k*e);' : 'vPlace=q.xyz;'} }`);
+      sh.fragmentShader = (fine ? 'varying vec4 vAir;\n' : 'varying vec3 vPlace;\n' + AIR) + sh.fragmentShader.replace('#include <colorspace_fragment>', (fine ? 'gl_FragColor.rgb=gl_FragColor.rgb*vAir.a+vAir.rgb;' : 'gl_FragColor.rgb=veil(gl_FragColor.rgb,vPlace);') + '\n#include <colorspace_fragment>');
     };
     const key = m.customProgramCacheKey();
-    m.customProgramCacheKey = () => key + 'nevel';
+    m.customProgramCacheKey = () => key + 'nevel' + !!fine;
     return m;
   };
   return { u, hazy };
 }
 // De lucht met drie verre heuvelruggen.
 export function dawn(scene, air) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest:false, depthWrite:false, uniforms:{ ...air, back:{ value:new THREE.Matrix4() } },
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthWrite:false, uniforms:{ ...air, back:{ value:new THREE.Matrix4() } },
     vertexShader:'varying vec3 w; uniform mat4 back; void main(){ vec4 p=back*vec4(position.xy,.5,1.); w=p.xyz/p.w; gl_Position=vec4(position.xy,1.,1.); }',
     fragmentShader:`varying vec3 w; ${AIR}
       void main(){ vec2 s=onscreen(cameraPosition+(w-cameraPosition)*40.); float h=s.y-cameraPosition.y; vec3 c=air(s);
@@ -53,7 +55,7 @@ export function dawn(scene, air) {
         gl_FragColor=vec4(c+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.,1.);
         #include <colorspace_fragment>
       }` }));
-  m.frustumCulled = false; m.renderOrder = -10;
+  m.frustumCulled = false; m.renderOrder = 3; // het laatst: dan rekent de videokaart alleen de lucht die je echt ziet
   m.onBeforeRender = (r, s, cam) => { m.material.uniforms.back.value.multiplyMatrices(cam.matrixWorld, cam.projectionMatrixInverse); m.material.uniformsNeedUpdate = true; };
   scene.add(m);
 }
@@ -69,14 +71,13 @@ export function lawn(scene, hazy, shared) {
       float rise(vec2 p){ return hills*smoothstep(-5.5,-17.,p.y)*(hn(p*vec2(.13,.11)+4.)*2.6+hn(p*vec2(.31,.27))*.7-.55); }\n`;
   m.onBeforeCompile = (sh, r) => {
     base(sh, r);
-    Object.assign(sh.uniforms, shared);
+    Object.assign(sh.uniforms, shared, { speckles:speckles('garden') });
     sh.vertexShader = hill + sh.vertexShader
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=normalize(vec3(rise(position.xz-vec2(.2,0.))-rise(position.xz+vec2(.2,0.)),.4,rise(position.xz-vec2(0.,.2))-rise(position.xz+vec2(0.,.2))));')
       .replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.y+=rise(position.xz);');
-    sh.fragmentShader = `uniform vec3 spot; uniform vec4 lying;
+    sh.fragmentShader = SPECK + `uniform vec3 spot; uniform vec4 lying;
       float gh(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.); }
-      float gn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y); }
-      float oct(vec2 c,float size,float w){ return mix(.5,gn(c/size+size),clamp(1.6-w/size*1.6,0.,1.)); }
+      float oct(vec2 c,float size,float w){ return mix(.5,speck(c/size+size),clamp(1.6-w/size*1.6,0.,1.)); }
       float bed(vec2 c,vec4 b){ vec2 q=max(b.xz-c,c-b.yw); return max(q.x,q.y); }\n` + sh.fragmentShader
       .replace('#include <color_fragment>', `vec2 c=(vPlace.xz-spot.xy)/spot.z; float w=length(fwidth(c))*.8;
         float hairy=oct(c*vec2(1.,.22),.16,w), a=oct(c,1.1,w), b=oct(c,5.,w), d=oct(c,32.,w), e=oct(c,210.,w), g=oct(c,1500.,w), h=oct(c,9000.,w);
@@ -85,10 +86,10 @@ export function lawn(scene, hazy, shared) {
         diffuseColor.rgb=grass;
         // Akkers en weiden met heggen, vanaf een meter of dertig van de tuin.
         float away=length(c-vec2(-200.,-300.)); if (away>1500.) {
-        vec2 f=c/vec2(6400.,5000.)+vec2(gn(c/9000.),gn(c/8000.+9.))*.5; f.x+=.37*floor(f.y); vec2 id=floor(f), q=fract(f); float half_=step(.45,gh(id+7.)); if (half_>.5) { q.x=fract(q.x*2.); id.x+=.5*step(.5,fract(f.x)); } vec2 t=abs(q-.5);
+        vec2 f=c/vec2(6400.,5000.)+vec2(speck(c/9000.),speck(c/8000.+9.))*.5; f.x+=.37*floor(f.y); vec2 id=floor(f), q=fract(f); float half_=step(.45,gh(id+7.)); if (half_>.5) { q.x=fract(q.x*2.); id.x+=.5*step(.5,fract(f.x)); } vec2 t=abs(q-.5);
         float kind=gh(id+3.), rows=.5+.5*sin((kind>.5?c.x:c.y)/150.*6.283); rows=mix(.5,rows,clamp(1.5-w/60.,0.,1.));
         vec3 field=kind<.18?${L('#c9b266')}:kind<.5?${L('#6f9c45')}:kind<.75?${L('#4f8640')}:${L('#92a956')}; field*=.84+.2*h+.12*rows+.12*(a+b-1.);
-        float hedge=max(smoothstep(half_>.5?.455:.4775,half_>.5?.47:.485,t.x),smoothstep(.472,.482,t.y))*(.55+.45*gn(c/260.)); field=mix(field,${L('#2c5a2c')},hedge*.85);
+        float hedge=max(smoothstep(half_>.5?.455:.4775,half_>.5?.47:.485,t.x),smoothstep(.472,.482,t.y))*(.55+.45*speck(c/260.)); field=mix(field,${L('#2c5a2c')},hedge*.85);
         diffuseColor.rgb=mix(grass,field,smoothstep(1500.,3600.,away)); }
         // Aarde met kluiten en een rafelige rand.
         float s=min(bed(c,vec4(${BEDS[0].map(v => v.toFixed(1))})),bed(c,vec4(${BEDS[1].map(v => v.toFixed(1))})));
@@ -112,7 +113,7 @@ const sheet = (point, color, U = 6, W = 6) => { // een blad: u van steel naar pu
   for (let i = 0; i <= U; i++) for (let j = 0; j <= W; j++) {
     const u = i / U, w = j / W * 2 - 1;
     pos.push(...point(u, w)); rgb.push(...C.set(color(u, w)).toArray());
-    if (i < U && j < W) { const a = i * (W + 1) + j, b = a + W + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    if (i < U && j < W) { const a = i * (W + 1) + j, b = a + W + 1; idx.push(a, b, a + 1); if (W > 1 || i < U - 1) idx.push(a + 1, b, b + 1); } // een spriet eindigt in een punt
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(rgb, 3)); g.setIndex(idx); g.computeVertexNormals();
@@ -120,10 +121,10 @@ const sheet = (point, color, U = 6, W = 6) => { // een blad: u van steel naar pu
 };
 const blend = (a, b, k) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), clamp(k)).getHexString();
 // Een polletje gras van een paar gebogen sprieten, 1 hoog.
-const tuft = (count, wide) => join(Array.from({ length:count }, (_, i) => {
+const tuft = (count, wide, U = 4) => join(Array.from({ length:count }, (_, i) => {
   const a = i * 2.4, r = .3 * Math.sqrt(i / count), h = .62 + .38 * rnd(i * 7), bend = .25 + .35 * rnd(i + 3);
   return [sheet((u, w) => { const q = r + bend * u * u * h, t = w * wide * (1 - u) ** .7; return [Math.sin(a) * q + Math.cos(a) * t, h * (u - .16 * u * u), Math.cos(a) * q - Math.sin(a) * t]; },
-    u => blend('#2f6128', i % 3 ? '#96bd4b' : '#b9c765', u * .95), 4, 1), null];
+    u => blend('#2f6128', i % 3 ? '#96bd4b' : '#b9c765', u * .95), U, 1), null];
 }));
 const clover = () => { // drie hartjes met de lichte vlek van klaver, op een steel van 1 hoog
   const list = [[wire([[0, 0, 0], [.03, .5, .02], [0, 1, 0]], .022, 4, 6), '#6d9a48']];
@@ -249,7 +250,7 @@ const tree = (seed, fine) => { // 1 hoog, een volle kroon van losse bladwolken
 // Blad laat zonlicht door, dus de schaduwkant wordt nooit zwart.
 const lit = m => {
   const base = m.onBeforeCompile;
-  m.onBeforeCompile = (sh, r) => { base(sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.30,.27,.12);'); };
+  m.onBeforeCompile = (sh, r) => { base(sh, r); sh.fragmentShader = lean(sh.fragmentShader).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.30,.27,.12);'); };
   const key = m.customProgramCacheKey();
   m.customProgramCacheKey = () => key + 'blad';
   return m;
@@ -258,18 +259,37 @@ const lit = m => {
 /* ---------- alles op zijn plek ---------- */
 let shapes;
 export function garden(root, kit, hazy, shared) {
-  shapes ??= { fine:tuft(7, .055), rough:tuft(9, .04), clover:clover(), bloom:bloom(), cabbage:cabbage(), greens:greens(), carrot:carrot(false), bitten:carrot(true), can:can(), hutch:hutch(), picket:picket(), cottage:cottage(), house:house(), church:church(), trees:[tree(1, true), tree(4, true), tree(1), tree(4)] };
+  shapes ??= { fine:tuft(7, .055), rough:tuft(9, .04), thin:tuft(7, .055, 2), coarse:tuft(9, .04, 2), clover:clover(), bloom:bloom(), cabbage:cabbage(), greens:greens(), carrot:carrot(false), bitten:carrot(true), can:can(), hutch:hutch(), picket:picket(), cottage:cottage(), house:house(), church:church(), trees:[tree(1, true), tree(4, true), tree(1), tree(4)] };
   // Planten buigen opzij voor het liggende lijf en wuiven een beetje. Voor de neus blijft het gras laag, anders zit het voor de lens.
   const plant = (far = 400) => hazy(lit(matte({ roughness:.72, side:THREE.DoubleSide }, { key:'tuin', uniforms:{ ...shared, far:{ value:far } }, head:'uniform vec4 lying; uniform float time, far;\n',
     body:`{ vec3 at=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz; vec2 ax=vec2(${AX.toFixed(4)},${AZ.toFixed(4)}); float n=lying.x, u=clamp(dot(at.xz,ax),0.,n*.99), wide=n*mix(.05,.19,smoothstep(.02,.5,u/n)), d=length(at.xz-ax*u)-wide;
       float room=smoothstep(-.02*n,.05*n+.25,d-.3), front=smoothstep(-.12*n-.9,.12*n-.4,dot(at.xz,vec2(-ax.y,ax.x))), high=(instanceMatrix*vec4(0.,1.,0.,0.)).y;
-      float most=mix(1e4,.06*n+.6,front*step(-1.2*n-3.,at.x)); room*=min(1.,most/high); transformed*=mix(1.,room,step(room,.999))*(1.-smoothstep(far*.45,far,n)); transformed.xz+=.02*transformed.y*transformed.y*vec2(sin(time*1.1+at.x*.07),cos(time*.8+at.z*.09)); }` })));
+      float most=mix(1e4,.06*n+.6,front*step(-1.2*n-3.,at.x)); room*=min(1.,most/high); transformed*=mix(1.,room,step(room,.999))*(1.-smoothstep(far*.45,far,n)); transformed.xz+=.02*transformed.y*transformed.y*vec2(sin(time*1.1+at.x*.07),cos(time*.8+at.z*.09)); }` })), true);
   const spread = (geo, material, list) => {
     const m = new THREE.InstancedMesh(geo, material, list.length);
     list.forEach(([x, z, h, a, color, y = h], i) => { O.position.set(x, 0, z); O.rotation.set(0, a, 0); O.scale.set(h, y, h); O.updateMatrix(); m.setMatrixAt(i, O.matrix); m.setColorAt(i, C.set(color)); });
     m.frustumCulled = false; m.receiveShadow = true; root.add(m);
-    return m;
+    return thinned(m, list.map(q => [q[0], q[2] * .5, q[1], q[2] * 1.3]));
   };
+  // Buiten beeld hoeft niets getekend te worden. Wat zichtbaar is, schuift naar voren in de rij.
+  const flocks = [], eye = new THREE.Frustum(), lens = new THREE.Matrix4(), ball = new THREE.Sphere();
+  const thinned = (m, balls) => { flocks.push({ m, balls, at:m.instanceMatrix.array.slice(), rgb:m.instanceColor.array.slice() }); return m; };
+  function cull(cam) {
+    eye.setFromProjectionMatrix(lens.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).multiply(root.matrixWorld));
+    for (const { m, balls, at, rgb } of flocks) {
+      if (!m.visible) continue;
+      const to = m.instanceMatrix, tint = m.instanceColor; let k = 0;
+      balls.forEach(([x, y, z, r], i) => {
+        ball.center.set(x, y, z); ball.radius = r;
+        if (!eye.intersectsSphere(ball)) return;
+        for (let q = 0; q < 16; q++) to.array[k * 16 + q] = at[i * 16 + q];
+        for (let q = 0; q < 3; q++) tint.array[k * 3 + q] = rgb[i * 3 + q];
+        k++;
+      });
+      m.count = k;
+      for (const [a, n] of [[to, 16], [tint, 3]]) { a.clearUpdateRanges(); a.addUpdateRange(0, k * n); a.needsUpdate = true; }
+    }
+  }
   const ring = (n, R, pow, make) => Array.from({ length:n }, (_, i) => { const a = i * 2.39996, r = R * ((i + .5) / n) ** pow; return make(Math.sin(a) * r + (rnd(i) - .5) * R * .05, Math.cos(a) * r * .9 + (rnd(i + 8) - .5) * R * .05, i); }).filter(Boolean);
   const tint = i => ['#ffffff', '#e6f0d2', '#d6e8c0', '#fff6d8'][i % 4];
   const small = [
@@ -281,7 +301,7 @@ export function garden(root, kit, hazy, shared) {
   const wide = spread(shapes.rough, plant(1150), ring(3000, 520, .86, (x, z, i) => !inBed(x + 50, z - 20, 3) && [x + 50, z - 20, 5 + 5.5 * rnd(i + 2), rnd(i) * 6.3, tint(i)]));
 
   // Losse dingen: [plek, maat, straal om zich heen]. Wat onder het konijn komt, gaat plat.
-  const solid = hazy(matte({ roughness:.7 })), leafy = hazy(lit(matte({ roughness:.62, side:THREE.DoubleSide }))), sets = [];
+  const solid = hazy(matte({ roughness:.7 })), leafy = hazy(lit(matte({ roughness:.62, side:THREE.DoubleSide })), true), sets = [];
   const crowd = (geo, material, list, flat = .16, splay = 1.3, from = 0) => {
     const m = new THREE.InstancedMesh(geo, material, list.length);
     m.frustumCulled = false; m.castShadow = m.receiveShadow = true; root.add(m);
@@ -293,15 +313,17 @@ export function garden(root, kit, hazy, shared) {
   for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) cabbages.push({ x:40 + i * 45 + r * 20 + rnd(i + r * 9) * 6, z:-68 - r * 30 + rnd(i * 3 + r) * 5, s:.82 + .3 * rnd(i * 5 + r), a:rnd(i + r * 7) * 6.3, r:15, color:['#ffffff', '#eef7e2', '#dff0e6'][i % 3] });
   crowd(shapes.cabbage, leafy, cabbages, .17, 1.28);
   crowd(shapes.greens, leafy, Array.from({ length:34 }, (_, i) => ({ x:-20 + (i % 17) * 20 + rnd(i) * 6, z:-150 - (i / 17 | 0) * 26 + rnd(i + 5) * 6, s:.85 + .4 * rnd(i + 3), a:rnd(i) * 6.3, r:8 })), .1, 1.4);
+  // Losse dingen zijn ook een rijtje, van één: dan delen ze hun shader met de rest.
+  const single = (parent, geo, material, x = 0, y = 0, z = 0) => { const m = new THREE.InstancedMesh(geo, material, 1); m.setMatrixAt(0, lens.identity()); m.setColorAt(0, C.set('#ffffff')); m.position.set(x, y, z); m.frustumCulled = false; parent.add(m); return m; };
   // Vers gerooide wortels bij zijn neus, met loof.
   const pulled = [[-23, 3.5, 3.0, 1, 0], [-28, -7, 3.5, .92, 1], [-30, 11, 2.7, 1.05, 1]];
   for (const [x, z, a, s, whole] of pulled) {
     const g = kit.group(root, x, 0, z); g.rotation.y = a; g.scale.setScalar(s);
-    const c = kit.mesh(g, join([[whole ? shapes.carrot : shapes.bitten, null, { gloss:.25 }]]), solid);
-    const top = kit.mesh(g, shapes.greens, leafy, -.4, 1.75, 0); top.rotation.z = -1.42; top.scale.set(.62, .8, .62);
-    c.castShadow = c.receiveShadow = top.castShadow = true;
+    const c = single(g, join([[whole ? shapes.carrot : shapes.bitten, null, { gloss:.25 }]]), solid);
+    const top = single(g, shapes.greens, leafy, -.4, 1.75, 0); top.rotation.z = -1.42; top.scale.set(.62, .8, .62);
+    c.castShadow = c.receiveShadow = top.castShadow = top.receiveShadow = true;
   }
-  const alone = (geo, x, z, a, s = 1) => { const m = kit.mesh(root, geo, solid, x, 0, z); m.rotation.y = a; m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return m; };
+  const alone = (geo, x, z, a, s = 1) => { const m = single(root, geo, solid, x, 0, z); m.rotation.y = a; m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return m; };
   alone(shapes.can, -34, -30, .35);
   crowd(shapes.hutch, solid, [{ x:172, z:-236, s:1, a:-.2, r:50 }], .05, 1);
   const pickets = [], y = -330;
@@ -321,11 +343,12 @@ export function garden(root, kit, hazy, shared) {
   crowd(shapes.church, solid, [{ x:-9200, z:-2300, s:1, a:-.35, r:1500 }], .02, 1, 900);
 
   let last = 0;
-  return n => {
+  const settle = n => {
     if (n === last) return;
     last = n;
     const scale = shared.spot.value.z;
     small.forEach((m, i) => { m.visible = n < (i === 2 ? 40 : 400); }); wide.visible = n < 1200;
+    const far = n > 110; small[0].geometry = far ? shapes.thin : shapes.fine; wide.geometry = far ? shapes.coarse : shapes.rough;
     for (const { m, list, flat, splay, from } of sets) {
       if (!(m.visible = n > from)) continue;
       list.forEach(({ x, z, s, a, r }, i) => {
@@ -338,4 +361,5 @@ export function garden(root, kit, hazy, shared) {
       m.instanceMatrix.needsUpdate = true;
     }
   };
+  return { settle, cull };
 }

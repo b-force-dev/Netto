@@ -5,6 +5,7 @@ import { Clay, join, orb, wire, noise } from '../clay.js';
 import { loft } from '../craft.js';
 import { matte } from '../studio.js';
 import { smooth } from './diorama.js';
+import { SPECK3, speckles3, lean } from './speckle.js';
 
 const COAT = '#b98f63', DEEP = '#7a5638', PALE = '#f3dfc2', SKIN = '#d98f80';
 const NECK = [0, .7, .86], mix = (a, b, k) => a + (b - a) * k;
@@ -97,18 +98,14 @@ function sculpt() {
   return { body:join([[body]]), head:join([[head]]), face:join(parts), ear:flap };
 }
 
-const HASH = `float fh(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
-  float fn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
-    return mix(mix(mix(fh(i),fh(i+vec3(1,0,0)),f.x),mix(fh(i+vec3(0,1,0)),fh(i+vec3(1,1,0)),f.x),f.y),
-      mix(mix(fh(i+vec3(0,0,1)),fh(i+vec3(1,0,1)),f.x),mix(fh(i+vec3(0,1,1)),fh(i+vec3(1,1,1)),f.x),f.y),f.z); }\n`;
 let made = 0;
 /* Vacht in lagen. Elk haar groeit schuin uit de huid en wordt naar de punt toe dunner. comb = de kant waar het haar heen ligt.
    where: glsl, 0 = kaal. De buitenste laag komt eerst en de huid (laag 0) het laatst: wat bedekt is, hoeft niet getekend te worden. */
 function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers = 14, ear = false }) {
-  const m = hazy(matte({ roughness:.95, alphaToCoverage:true, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.ZeroFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor })), base = m.onBeforeCompile, key = 'reus' + made++, v = l => `vec3(${l.map(x => x.toFixed(3)).join()})`;
+  const m = hazy(matte({ roughness:.95, alphaToCoverage:true, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.ZeroFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor }), true), base = m.onBeforeCompile, key = 'reus' + made++, v = l => `vec3(${l.map(x => x.toFixed(3)).join()})`;
   m.onBeforeCompile = sh => {
     base(sh);
-    Object.assign(sh.uniforms, light);
+    Object.assign(sh.uniforms, light, { speckles3:speckles3() });
     sh.vertexShader = `varying vec3 vFur; varying float vLayer, vFull; uniform float fluff, twitch; ${ear ? 'attribute float inner; varying float vInner;' : ''}\n` + sh.vertexShader
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vLayer=1.-float(gl_InstanceID)/${layers.toFixed(1)};
@@ -116,10 +113,10 @@ function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers 
         vec3 lie=${v(comb)}; lie-=objectNormal*dot(lie,objectNormal);
         transformed+=(objectNormal*(.62-.12*vLayer)+lie*vLayer)*vLayer*${length.toFixed(3)}*fluff*vFull;
         ${warp}`);
-    sh.fragmentShader = `varying vec3 vFur; varying float vLayer, vFull; uniform float coarse; uniform vec3 behind; ${ear ? 'varying float vInner;' : ''}\n` + HASH + sh.fragmentShader
+    sh.fragmentShader = `varying vec3 vFur; varying float vLayer, vFull; uniform float coarse; uniform vec3 behind; ${ear ? 'varying float vInner;' : ''}\n` + SPECK3 + lean(sh.fragmentShader, true)
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 q=vFur*${v(fine)}*coarse;
-        float strand=fn(q+200.), thin=fn(q*2.3+40.), lock=fn(q*.17+90.), patchy=fn(vFur*7.+5.);
+        float strand=speck3(q+200.), thin=speck3(q*2.3+40.), lock=speck3(q*.17+90.), patchy=speck3(vFur*7.+5.);
         float hair=strand*.6+thin*.4, tall=.72+.3*lock;
         float cut=vLayer/tall*.62+.12, soft=max(fwidth(hair),.02);
         if (vLayer>.01) { diffuseColor.a=smoothstep(cut-soft,cut+soft,hair)*step(.02,vFull); if (diffuseColor.a<.04) discard; }
@@ -129,7 +126,7 @@ function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers 
         diffuseColor.rgb*=.93+.16*patchy;`)
       .replace('#include <emissivemap_fragment>', `vec3 eyeward=normalize(vViewPosition); float side=1.-abs(dot(normal,eyeward));
         totalEmissiveRadiance+=vec3(1.,.72,.42)*diffuseColor.rgb*pow(side,2.2)*(.3+1.*vLayer)*smoothstep(-.45,.5,dot(normal,behind))*2.6;
-        ${ear ? `float vein=fn(vFur*vec3(46.,9.,20.)); totalEmissiveRadiance+=vec3(.85,.21,.10)*smoothstep(-.3,.75,dot(vInner>.5?-normal:normal,behind))*vInner*(.62-.34*smoothstep(.55,.75,vein))*smoothstep(.02,.25,vFur.y);` : ''}`);
+        ${ear ? `float vein=speck3(vFur*vec3(46.,9.,20.)); totalEmissiveRadiance+=vec3(.85,.21,.10)*smoothstep(-.3,.75,dot(vInner>.5?-normal:normal,behind))*vInner*(.62-.34*smoothstep(.55,.75,vein))*smoothstep(.02,.25,vFur.y);` : ''}`);
   };
   m.customProgramCacheKey = () => key;
   m.userData.layers = layers;
@@ -168,7 +165,7 @@ export function flemish(parent, kit, hazy, light) {
   const down = fur(hazy, light, { length:.05, fine:[96, 96, 62], comb:[0, -.25, -1.05], layers:6, warp:wiggle,
     where:'smoothstep(.535,.42,position.z)*smoothstep(.052,.072,length((position-vec3(sign(position.x)*.156,.087,.21))*vec3(.8,1.,1.)))' });
   const nap = fur(hazy, light, { length:.026, fine:[95, 60, 95], comb:[0, .9, 0], layers:3, ear:true });
-  const face = hazy(matte({ roughness:.7 }, { key:'snuit', uniforms:light, head:'uniform float twitch;\n', body:wiggle }));
+  const face = hazy(matte({ roughness:.7 }, { key:'snuit', uniforms:light, head:'uniform float twitch;\n', body:wiggle }), true);
 
   const all = kit.group(parent), trunk = kit.group(all), head = kit.group(all), skull = kit.group(head);
   dress(trunk, model.body, coat);
