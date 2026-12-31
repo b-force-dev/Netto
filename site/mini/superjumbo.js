@@ -106,9 +106,11 @@ const sitting=([coat,hair,face],seat)=>bake((g,{ box,ball })=>{
   ball(g,face,.05,1.24,0,.19,.21,.18); ball(g,hair,.1,1.3,0,.19,.19,.2);
 });
 
+let hullParts;
+export const jumbo=()=>hullParts??=parts(); // ook voor de landing op de baan
 let shapes;
 export function superjumbo(root,kit,item) {
-  shapes??={ ...parts(),seated:LOOK.map(l=>sitting(l,true)),loose:LOOK.map(l=>sitting(l,false)) };
+  shapes??={ ...jumbo(),seated:LOOK.map(l=>sitting(l,true)),loose:LOOK.map(l=>sitting(l,false)) };
   const { group,mesh,batch,clouds,sign }=kit;
   mood(root,{ sky:1.55,key:2.9,rim:2.5,keyColor:'#fff0d2',rimColor:'#bfe2ff',groundColor:'#6f93cf',from:[-5,9,8] });
   const float=group(root), plane=group(float); plane.scale.setScalar(M); plane.position.set(0,0,0);
