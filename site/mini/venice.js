@@ -212,7 +212,7 @@ export function venice(root,kit,item) {
       if (few>NEAR&&parts.length===1) build(NEAR,MAX);
       const l=s.l, on=s.on, high=smooth(3.62,5.4,s.l), slim=smooth(1.05,.72,view.wide), hot=s.n>.01;
       // Hoe groot de stad in beeld komt, en hoe bol de aarde is.
-      const span=mix(1.75,7.2,smooth(0,1.9,l)**.8)+3.4*smooth(1.9,2.7,l)+9*smooth(2.6,3.38,l), zoom=span/s.r, bow=2.2*smooth(3.10,3.62,l)**1.6, ball=bow>.004?span/bow:9000;
+      const span=mix(1.75,7.2,smooth(0,1.9,l)**.8)+3.4*smooth(1.9,2.7,l)+9*smooth(2.6,3.38,l), zoom=span/s.r, bow=2.2*smooth(3.09,3.42,l)**1.3, ball=bow>.004?span/bow:9000;
       U.uTime.value=t; U.uAmount.value=s.n; U.uZoom.value=zoom; U.uR.value=ball; U.uHigh.value=smooth(.02,.42,high); U.uMist.value=1-on; U.uVeil.value=mix(.55,.16*(1-smooth(1.4,2.4,l)),on); veil.visible=U.uVeil.value>.01; U.uFlat.value=1-smooth(2.0,3.12,l); town.visible=hot; const turn=mix(.10,0,smooth(0,.6,l))+.035*Math.sin(t*.09)*smooth(.2,1,l)+.045*t*high; U.uPlace.value.set(s.x,s.z,Math.cos(turn),Math.sin(turn)); U.uWide.value=Math.min(Math.PI*ball*.999,420);
 
       parts[0].look=l<3.12?2:1; range(parts[0],parts[0].look,s.n);
