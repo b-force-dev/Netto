@@ -564,31 +564,28 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   [data-page=about] #content { flex:1; display:flex; flex-direction:column; margin-top:0; padding-bottom:0 }
 }
 [data-page=about] .intro-day h1 { font-size:clamp(44px,min(4.9vw,9.4svh),68px) }
-[data-page=about] .intro-day p { margin:clamp(12px,2.4svh,22px) 0 0; font-size:clamp(19px,min(1.7vw,3svh),24px); text-wrap:pretty }
-[data-page=about] .intro-day h2 { margin-top:clamp(20px,4.4svh,40px); font-size:20px; letter-spacing:-.015em }
-[data-page=about] .intro-day h2+p { margin-top:8px; font-size:17px; line-height:1.5; color:var(--light) }
-[data-page=about] .page-actions { margin-top:clamp(20px,4svh,36px) }
-.credits { display:flex; align-items:baseline; gap:6px 28px; padding-bottom:20px; font-size:14px; line-height:1.5; color:var(--light) }
-.credits>a { font-size:16px; font-weight:700; padding-block:10px }
-.credits a { color:#fff; text-decoration:underline; text-underline-offset:3px }
+[data-page=about] .intro-day p { margin:clamp(10px,2svh,20px) 0 0; font-size:clamp(18px,min(1.6vw,2.9svh),23px); text-wrap:pretty }
+[data-page=about] .intro-day h2 { margin-top:clamp(14px,3.2svh,30px); font-size:19px; letter-spacing:-.015em }
+[data-page=about] .intro-day h2+p { margin-top:5px; font-size:16.5px; line-height:1.45; color:var(--light) }
+[data-page=about] .page-actions { margin-top:clamp(16px,3.6svh,34px) }
+[data-page=about] .intro-day p a { padding-block:12px; white-space:nowrap; color:#fff; text-decoration:underline; text-underline-offset:3px }
 .portal[data-page=about] .primary { color:var(--bg) }
 @media(min-width:860px) {
   /* Achter de tekst iets dichter dan op het startscherm: hier staat meer te lezen. */
   [data-page=about] .day { isolation:isolate }
-  [data-page=about] .day::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 62%,transparent) 30%,transparent 56%) }
+  [data-page=about] .day::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 72%,transparent) 36%,transparent 58%) }
 }
 @media(max-width:859px) {
   [data-page=about] .shell { width:min(90%,620px); min-height:100svh; display:flex; flex-direction:column }
   [data-page=about] #content { flex:1; display:flex; flex-direction:column; margin-top:0; padding-bottom:0 }
   [data-page=about] .day { height:47svh }
-  [data-page=about] .intro-day { padding:33svh 0 18px }
+  [data-page=about] .intro-day { padding:30svh 0 12px }
   [data-page=about] .intro-day h1 { font-size:clamp(36px,11vw,64px) }
   [data-page=about] .intro-day p { margin-top:10px; font-size:18px }
   [data-page=about] .intro-day h2 { margin-top:20px; font-size:17px }
   [data-page=about] .intro-day h2+p { margin-top:4px; font-size:16px; line-height:1.45 }
   [data-page=about] .page-actions { margin-top:20px }
   [data-page=about] .page-actions .action { border-radius:50px; padding-inline:16px; margin:0 }
-  .credits { display:grid; font-size:13.5px }
 }
 /* How to play: links de uitleg, rechts een stukje van het spel zelf, in de kleur van zijn eigen beeld. */
 .learn { display:grid; gap:24px }
