@@ -44,6 +44,7 @@ const sets = {
   29: { palettes:['indigo','lagoon','sunset'], load:() => import('./mini/days.js') },
   30: { palettes:['nebula','altitude','teal'], load:() => import('./mini/night.js') },
   34: { palettes:['lagoon','sunset','indigo'], load:() => import('./mini/climbs.js') },
+  38: { palettes:['lagoon','nebula','marine'], load:() => import('./mini/coils.js') },
   39: { palettes:['altitude','summit','teal'], load:() => import('./mini/surges.js') },
   40: { palettes:['marine','lagoon','indigo'], load:() => import('./mini/splashes.js') },
   41: { palettes:['sunset','altitude','summit'], load:() => import('./mini/wings.js') },
