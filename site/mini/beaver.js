@@ -5,11 +5,11 @@ import { Clay, noise, orb, wire } from '../clay.js';
 import { bake } from '../craft.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
-import { smooth } from './diorama.js';
+
 import { mason } from './spires.js';
 
 const COAT='#8d5733', DARK='#54301d', WARM='#b87d4c', PALE='#dbb285', SKIN='#3b2c28', TAIL='#4d3c36';
-export const HANG=2.86, MIDDLE=1.43, CLOTH=['#e2632c','#f0e6cf','#c8372d','#e8b53a','#3d8796','#f3ead8','#7d9048','#e58a3c'];
+export const MIDDLE=1.43, CLOTH=['#e2632c','#f0e6cf','#c8372d','#e8b53a','#3d8796','#f3ead8','#7d9048','#e58a3c'];
 
 /* ---------- kop ---------- : breed, met bolle wangen, ronde oortjes en een flinke neus. */
 const face=(c,y,z,fine)=>{ c.ball([0,y,z],[.268,.222,.262],{ k:.09 }).ball([0,y-.05,z+.20],[.158,.128,.150],{ k:.07,c:WARM,edge:.10 }).ball([.135,y-.075,z+.11],[.140,.122,.140],{ both:true,k:.06,c:WARM,edge:.12 }).ball([0,y-.135,z+.21],[.095,.065,.10],{ k:.04,c:PALE,edge:.05 })
@@ -69,7 +69,7 @@ const SWING=`\n#ifdef USE_INSTANCING
   { vec3 at=instanceMatrix[3].xyz; float w=dot(at,vec3(1.7,.9,.6)), s=sway*(.045*sin(time*.85+w)+.018*sin(time*1.9+w*2.)), f=sway*.035*sin(time*.7+w*1.3), h=position.y-2.4; transformed.x-=h*s; transformed.z-=h*f; transformed.y+=sway*.05*sin(time*.6+w*.7); }
 #endif\n`;
 const HAIR=`vec3 fq=vL*vec3(1.,.42,1.); float s1=texture2D(grain,vec2(fq.x+fq.z*.73,fq.y+fq.z*.31)*2.6).r, s2=texture2D(grain,vec2(fq.x-fq.z*.61,fq.y*1.3)*7.1).a;`;
-const SKINS=`if (part>.5&&part<1.5) { float white=step(diffuseColor.r,0.); vec3 c=mix(tint,vec3(.93,.90,.82),white); float a=atan(vL.x,vL.z)*2.2282, seam=abs(fract(a)-.5); diffuseColor.rgb=c*(.90+.14*texture2D(grain,vL.xz*.9).r)*(1.-.30*smoothstep(.465,.49,seam)*smoothstep(60.,8.,far)); float in1=gl_FrontFacing?0.:1.; float back=max(dot(normalize(vQ),-SUN),0.); glow+=c*mix(.05,.26,in1); diffuseColor.rgb*=mix(1.,.80,in1); }
+const SKINS=`if (part>.5&&part<1.5) { float white=step(diffuseColor.r,0.); vec3 c=mix(tint,vec3(.93,.90,.82),white); float a=atan(vL.x,vL.z)*2.2282, seam=abs(fract(a)-.5); diffuseColor.rgb=c*(.90+.14*texture2D(grain,vL.xz*.9).r)*(1.-.30*smoothstep(.465,.49,seam)*smoothstep(60.,8.,far)); float in1=gl_FrontFacing?0.:1.; glow+=c*mix(.05,.26,in1); diffuseColor.rgb*=mix(1.,.80,in1); }
     else if (part>1.5&&part<2.5) { float g=texture2D(grain,vec2(vL.x+vL.z,vL.y*9.)*.8).r, h=texture2D(grain,vec2(vL.x+vL.z,vL.y*14.)*2.7).g; diffuseColor.rgb*=.66+.42*g+.28*h; }
     else if (part>3.5&&part<4.5) { shine=.22; diffuseColor.rgb*=.8; } else if (part>5.5) glow+=vec3(.75);
     else if (part>4.5) { vec2 q=vec2(vL.y+vL.z*.6,vL.z-vL.x*.4)*46.; q.x+=.5*floor(q.y); vec2 f=fract(q)-.5; diffuseColor.rgb*=.82+.32*smoothstep(.55,.2,length(f)); }`;
@@ -101,4 +101,4 @@ export function sticks(o,put) {
   L.forEach(({ i,x,h,y,log },k)=>{ const bow=1.3*(1-(x/SPAN)**2), z=bow+(h-y)*1.05-.15+.5*(rnd(i*13)-.5), len=log?2.6+2.2*rnd(i*5):1.5+1.5*rnd(i*5), r=log?.13+.07*rnd(i*9):.055+.065*rnd(i*9); o.position.set(x,Math.max(.02,y-.12),z); o.rotation.set(log?0:1.05+.45*(rnd(i*17)-.5),log?1.571+.35*(rnd(i*19)-.5):1.7*(rnd(i*19)-.5),log?1.571+.18*(rnd(i*23)-.5):0,'YXZ'); if (log) o.rotation.set(1.571+.14*(rnd(i*23)-.5),1.571+.4*(rnd(i*19)-.5),0,'YXZ'); o.scale.set(r,len,r); o.updateMatrix(); put(k,['#8c6a48','#6f5238','#a5835c','#7d6750','#5e4630'][i%5]); });
 }
 export const stick=()=>{ const g=new THREE.CylinderGeometry(.72,1,1,6,1); const n=g.attributes.position.count; g.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(n).fill(2),1)); g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(1),3)); return g; };
-export { smooth };
+

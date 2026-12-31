@@ -22,7 +22,7 @@ const SOIL=`vec3 soil(vec2 p,float px){ vec4 a=mix(vec4(.5),texture2D(grain,p/32
 /* ---------- plaatsen ----------
    Rij voor rij boven elkaar, elke rij een boog. Onderaan staan de bogen om de motor heen als een waaier, daarboven worden ze vlakker en smaller. */
 const STEP=1.93, GAP=.862, ROWS=100;
-const rows=Array.from({ length:ROWS },(_,k)=>{ const bow=k<5?1/(.80+STEP*k+.95):1/(9.45*1.22**(k-4)), W=k<5?1.25/bow:Math.max(4.4,[8.1,7.0,6.2,5.6,5.1,4.8][k-5]||0); return { bow,W,R:1/bow-.95,n:Math.floor(2*W/GAP)+1 }; }); // R: straal bij de voeten; ter hoogte van de handen is de afstand tot de buur altijd GAP
+const rows=Array.from({ length:ROWS },(_,k)=>{ const bow=k<8?1/(.80+STEP*k+.95):1/(15.25*1.20**(k-7)), W=k<8?1.25/bow:Math.max(4.4,[13.5,10.4,8.4,7.0,6.2,5.6,5.1,4.8][k-8]||0); return { bow,W,R:1/bow-.95,n:Math.floor(2*W/GAP)+1 }; }); // R: straal bij de voeten; ter hoogte van de handen is de afstand tot de buur altijd GAP
 const SLOTS=(()=>{ const L=[]; rows.forEach((r,k)=>{ for (let j=0; j<r.n; j++) { const w=(j-(r.n-1)/2)*GAP; L.push({ k,j,w,m:k+1.75*Math.abs(w/r.W)**1.7+.004*(w>0?1:0) }); } }); L.sort((a,b)=>a.m-b.m); L.forEach((q,i)=>{ q.i=i+2; }); return L; })();
 const at=rows.map(()=>[]); SLOTS.forEach(q=>{ at[q.k][q.j]=q; }); // wie staat waar
 SLOTS.forEach(q=>{ const up=at[q.k+1]; if (up) { const X=o=>Math.sin(o.w*rows[o.k].bow)*rows[o.k].R, x=Math.sin(q.w*rows[q.k].bow)*(rows[q.k].R+STEP); q.above=up.filter(o=>Math.abs(X(o)-x)<.95).map(o=>o.i); } else q.above=[]; });
@@ -36,7 +36,7 @@ export function acrobats(root,kit,item) {
   geo??={ bike:machine(),wheel:wheel(),stand:stand(),oak:oak(),house:house() };
   const u=shared(), hold={ value:V() }, hemi=new THREE.HemisphereLight('#dfe3f2','#b98a5c',1.15), sun=new THREE.DirectionalLight('#ffd9a0',3.5), rim=new THREE.DirectionalLight('#ffcf9a',1.1); rim.position.set(6,3,-5); scene.add(hemi,sun,sun.target,rim);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0007; sun.shadow.normalBias=.02; sun.shadow.radius=3; Object.assign(sun.shadow.camera,{ near:1,far:120 });
-  const sky=planet(root,u,{ glsl:AIR,soil:SOIL,at:[27,76] });
+  planet(root,u,{ glsl:AIR,soil:SOIL,at:[27,76] });
   // Bomen aan weerszijden van het terrein.
   const L=[]; for (let i=0; i<900&&L.length<230; i++) { const x=(rnd(i*3+1)-.5)*620, z=(rnd(i*5+2)-.5)*620, side=Math.abs(x); if (side<54||rnd(i*7)>(side<74?1:.35)) continue; L.push({ x,z,s:9+7*rnd(i*11),c:['#f4e6b0','#ffeec0','#e8dca0','#f8dca8'][i%4] }); }
   const trees=planted(root,u,hold,geo.oak,L,{ span:620,soft:.2,leaves:3,glsl:AIR,look:TURN,back:.08 }), sheds=planted(root,u,hold,geo.house,[[-70,-120,46],[-74,90,30],[78,-40,38],[84,170,44],[-150,-10,60]].map(([x,z,s],i)=>({ x,z,turn:Math.PI/2+.04*i,s:[s,5.2,10],c:['#fff4dc','#f6e4c4','#fbeed6'][i%3] })),{ span:620,walls:true,glsl:AIR,look:TURN,back:.15 });
@@ -45,7 +45,7 @@ export function acrobats(root,kit,item) {
   const skin=polish(), cloth=polish({ roughness:.8 }); shadows(skin);
   const all=kit.group(root), bike=kit.group(all), solid=(g,p=bike)=>{ const m=new THREE.Mesh(g,skin); m.castShadow=m.receiveShadow=true; p.add(m); return m; }; solid(geo.bike); const wheels=AXLES.map(z=>{ const w=solid(geo.wheel); w.position.set(0,WHEEL,z); return w; }), prop=solid(geo.stand);
   // Per houding en per afstand één tekenbeurt; de schaduw komt altijd van de eenvoudigste vorm.
-  const CAP=SLOTS.length+2, sets={}, one=new THREE.Matrix4(); for (const name of NAMES) for (let r=0; r<5; r++) sets[name+r]=null;
+  const CAP=SLOTS.length+2, sets={}; for (const name of NAMES) for (let r=0; r<5; r++) sets[name+r]=null;
   const set=(name,r)=>sets[name+r]??=(()=>{ const m=new THREE.InstancedMesh(shape(name,r),cloth,name==='drive'||name==='pillion'?1:[8,40,90,260,CAP][r]); m.receiveShadow=r<4; m.castShadow=r===4; m.frustumCulled=false; m.count=0; all.add(m); return m; })();
   const shade=['hold','cheer','edge','edge2','drive','pillion'].map(n=>{ const g=shape(n,4).clone(), m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false }),n==='drive'||n==='pillion'?1:260), veil=k=>()=>g.setDrawRange(0,k); m.castShadow=true; m.frustumCulled=false; m.onBeforeShadow=veil(Infinity); m.onAfterShadow=veil(0); veil(0)(); all.add(m); return m; });
   const steel=new THREE.MeshStandardMaterial({ color:'#c8c4bc',roughness:.42,metalness:.35 }), bar=new THREE.InstancedMesh(new THREE.CylinderGeometry(.017,.017,GAP*1.03,4,1,true).rotateZ(Math.PI/2).translate(0,-.017,-.01),steel,CAP), strut=new THREE.InstancedMesh(new THREE.CylinderGeometry(.013,.013,1,3,1,true).translate(0,-.5,-.165),steel,CAP); for (const m of [bar,strut]) { m.frustumCulled=false; m.castShadow=true; all.add(m); }
@@ -57,7 +57,7 @@ export function acrobats(root,kit,item) {
   const globe=smallPlanet(root,u,SUN); const spot=seats(1500), crowd=['hold','cheer'].map((n,h)=>{ const m=new THREE.InstancedMesh(shape(n,4),cloth,1000); m.frustumCulled=false; root.add(m); return m; });
   const veil=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ transparent:true,depthTest:false,depthWrite:false,uniforms:{ k:{ value:0 } },vertexShader:'void main(){ gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:'uniform float k; void main(){ gl_FragColor=vec4(1.,.965,.91,k); }' })); veil.frustumCulled=false; veil.renderOrder=20; root.add(veil);
 
-  const view=lens(scene,item,{ near:.1,far:9000,room:.93 }), o=new THREE.Object3D(), M=new THREE.Matrix4(), N=new THREE.Matrix4(), Z=V(0,0,1), P=V(), T=V(), q4=new THREE.Quaternion();
+  const view=lens(scene,item,{ near:.1,far:9000,room:.93 }), o=new THREE.Object3D(), Z=V(0,0,1), P=V(), T=V(), q4=new THREE.Quaternion();
   const F=rows.map(()=>({ x:0,y:0,a:0,q:1 })); let want=0, now=0, idle=true, begin=true, calm=1, trip=0, glow, frame=null, seen='';
   // De as van de toren: per rij plek, helling en maat.
   const spine=(K,g,low,bend,t)=>{ const q0=Math.max(low,g**-K), base=Math.max(q0,low>0?.42:0); let x=0, y=HUB[1]*base, a=0, s=0; for (let k=0; k<ROWS; k++) { const q=Math.min(1,Math.max(low,g**(k-K))), d=(k?STEP:.80)*q; s+=d; a=bend*Math.min(1,s*.05)*Math.sin(s*.088-.55+.10*Math.sin(t*.5))*(1+.10*Math.sin(t*.7+s*.05)); x-=Math.sin(a)*d; y+=Math.cos(a)*d; F[k].x=x; F[k].y=y; F[k].a=a; F[k].q=q; } return base; };
@@ -69,15 +69,15 @@ export function acrobats(root,kit,item) {
       glow??=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; u.time.value=t;
       const e=begin||!dt?1:glide(dt,3.6); now+=(want-now)*e; if (Math.abs(want-now)<.0012) now=want; const none=idle?1:0; calm+=(none-calm)*(begin||!dt?1:glide(dt,4)); if (Math.abs(none-calm)<.004) calm=none;
       const x=idle&&now<.02?0:now, n=now===want?(idle?0:Math.round(10**now)):10**now*(1-calm), stage=x<3.2?0:x<6.3?1:2, white=Math.max(0,1-Math.abs(x-3.2)/.34,1-Math.abs(x-6.3)/.34)*Math.min(1,Math.abs(want-now)*6); veil.material.uniforms.k.value=dt?white:0; veil.visible=veil.material.uniforms.k.value>.01;
-      const m=Math.max(0,Math.min(SLOTS.length,Math.ceil(n-1e-6)-2)), top=m?TOP[m-1]:-1, prev=m>1?TOP[Math.max(0,m-1-rows[Math.max(0,top)].n)]:-1, K=Math.max(0,stage?Math.min(ROWS-1,60+30*smooth(3.2,5,x)):top), g=1+.040*smooth(1.95,3.0,x)+.012*smooth(3.0,5,x), low=stage?.07:0, tall=smooth(4,17,K);
+      const m=Math.max(0,Math.min(SLOTS.length,Math.ceil(n-1e-6)-2)), top=m?TOP[m-1]:-1, K=Math.max(0,stage?Math.min(ROWS-1,60+30*smooth(3.2,5,x)):top), g=1+.040*smooth(1.95,3.0,x)+.012*smooth(3.0,5,x), low=stage?.07:0, tall=smooth(7,20,K);
       const rang=stage?4:LOD.filter(v=>n>v).length;
       all.visible=stage<2||true; const base=stage===2?1:spine(K,g,low,(.62+.12*smooth(3.2,5,x))*tall,t);
 
       // Wie staat waar, met welke houding.
-      const swing=tall>0&&t>0, id=[m,rang,stage,base.toFixed(3),n.toFixed(2)].join(); if (id!==seen||swing) { const fresh=id!==seen; seen=id; const c={}; for (const k in sets) if (sets[k]) sets[k].count=0; let bars=0; if (stage<2) for (let i=0; i<m; i++) { const q=SLOTS[i]; if (q.k>K+.5) continue; put(q,S); const grow=clamp(n-q.i,0,1), row=at[q.k], L1=row[q.j-1]&&row[q.j-1].i<n, R1=row[q.j+1]&&row[q.j+1].i<n, open=!q.above.some(v=>v<n), name=L1&&!R1?'edge':R1&&!L1?'edge2':open?'cheer':'hold';
+      const swing=tall>0&&t>0, id=[m,rang,stage,base.toFixed(3),n.toFixed(2)].join(); if (id!==seen||swing) { seen=id; const c={}; for (const k in sets) if (sets[k]) sets[k].count=0; let bars=0; if (stage<2) for (let i=0; i<m; i++) { const q=SLOTS[i]; if (q.k>K+.5) continue; put(q,S); const grow=clamp(n-q.i,0,1), row=at[q.k], L1=row[q.j-1]&&row[q.j-1].i<n, R1=row[q.j+1]&&row[q.j+1].i<n, open=!q.above.some(v=>v<n), name=L1&&!R1?'edge':R1&&!L1?'edge2':open?'cheer':'hold';
           o.position.set(S.x,S.y,HUB[2]); o.rotation.set(0,0,S.a); o.scale.setScalar(S.q*(.25+.75*grow)); o.updateMatrix(); const s=set(name,rang), j=c[name]=(c[name]??-1)+1; if (j<s.instanceMatrix.count) { s.setMatrixAt(j,o.matrix); s.count=j+1; } if (rang<4) { const w=shade[NAMES.indexOf(name)]; w.setMatrixAt(j,o.matrix); w.count=j+1; }
           o.scale.set(S.q*rows[q.k].R*rows[q.k].bow,S.q,S.q); o.updateMatrix(); bar.setMatrixAt(bars,o.matrix); o.scale.x=S.q; o.scale.y=S.q*(q.k?STEP:.80); o.updateMatrix(); strut.setMatrixAt(bars,o.matrix); bars++; }
-        bar.count=strut.count=bars; bar.instanceMatrix.needsUpdate=strut.instanceMatrix.needsUpdate=true; bar.visible=strut.visible=bars>0; bar.castShadow=strut.castShadow=n<=330; const lead=n>0?Math.min(1,n):0; for (const [name,i] of [['drive',0],['pillion',1]]) { const s=set(name,rang), k=clamp(n-i,0,1); s.count=k>0?1:0; o.position.set(0,0,0); o.rotation.set(0,0,0); o.scale.setScalar(Math.max(.001,base*k)); o.updateMatrix(); s.setMatrixAt(0,o.matrix); const w=shade[NAMES.indexOf(name)]; w.setMatrixAt(0,o.matrix); w.count=rang<4&&k>0?1:0; }
+        bar.count=strut.count=bars; bar.instanceMatrix.needsUpdate=strut.instanceMatrix.needsUpdate=true; bar.visible=strut.visible=bars>0; bar.castShadow=strut.castShadow=n<=330; for (const [name,i] of [['drive',0],['pillion',1]]) { const s=set(name,rang), k=clamp(n-i,0,1); s.count=k>0?1:0; o.position.set(0,0,0); o.rotation.set(0,0,0); o.scale.setScalar(Math.max(.001,base*k)); o.updateMatrix(); s.setMatrixAt(0,o.matrix); const w=shade[NAMES.indexOf(name)]; w.setMatrixAt(0,o.matrix); w.count=rang<4&&k>0?1:0; }
         NAMES.forEach((name,i)=>{ if (i<4) shade[i].count=rang<4?(c[name]??-1)+1:0; shade[i].visible=shade[i].count>0; shade[i].instanceMatrix.needsUpdate=true; }); for (const k in sets) if (sets[k]) { sets[k].castShadow=k.endsWith('4')&&n<=330; sets[k].visible=sets[k].count>0; sets[k].instanceMatrix.needsUpdate=true; } }
 
       // Rijden: wielen draaien, het terrein schuift onder de motor door.

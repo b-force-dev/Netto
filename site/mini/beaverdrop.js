@@ -9,7 +9,7 @@ import { lens } from './optics.js';
 import { clouds, planet, shared } from './earthview.js';
 import { AIR, SUN, bloom, mountains, planted, spruce, tuft } from './valley.js';
 import { seats, smallPlanet } from './smallplanet.js';
-import { CLOTH, DAM, HANG, LAYERS, MIDDLE, builder, crest, drop, hair, plane, stamp, stick, sticks, stuff } from './beaver.js';
+import { CLOTH, DAM, LAYERS, MIDDLE, builder, crest, drop, hair, plane, stamp, stick, sticks, stuff } from './beaver.js';
 import { mason } from './spires.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, ZD=-36, TURN=2.399963, MOST=12000, mid=z=>.4+8*Math.sin((z-ZD)*.03)-26*smooth(-32,0,z);
@@ -48,7 +48,7 @@ export function beaverdrop(root,kit,item) {
   // Schaduw over de lucht als het er te veel worden.
   const dusk=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ depthTest:false,depthWrite:false,blending:THREE.CustomBlending,uniforms:{ k:u.gloom },vertexShader:'void main(){ gl_Position=vec4(position.xy,1.,1.); }',fragmentShader:'uniform float k; void main(){ gl_FragColor=vec4(.10,.14,.24,k*.52); }' })); dusk.frustumCulled=false; dusk.renderOrder=-9; root.add(dusk);
   // Zes soorten van dichtbij tot ver, en daarna plaatjes.
-  const sway={ value:1 }, still={ value:0 }, stuffed=stuff(u,AIR,sway), UPTO=[1,4,22,90,260,450], one=new THREE.Object3D(), c=new THREE.Color(), hidden=new THREE.Matrix4().makeScale(0,0,0);
+  const sway={ value:1 }, still={ value:0 }, stuffed=stuff(u,AIR,sway), UPTO=[1,4,22,90,260,450], one=new THREE.Object3D(), c=new THREE.Color();
   const fleet=geo.drop.map(({ whole,fur },r)=>{ const n=UPTO[r], g=whole.clone(), tone=new Float32Array(n*3); for (let i=0; i<n; i++) tone.set(c.set(CLOTH[i%8]).toArray(),i*3); g.setAttribute('tone',new THREE.InstancedBufferAttribute(tone,3)); const m=new THREE.InstancedMesh(g,stuffed,n); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; m.visible=false; root.add(m); let f=null; if (fur) { f=new THREE.InstancedMesh(fur,hair(u,AIR,sway,LAYERS[r],[.034,.034,.030][r]),n*LAYERS[r]); f.receiveShadow=true; f.frustumCulled=false; f.visible=false; root.add(f); } return { m,f,lay:LAYERS[r],n }; });
   const far=crowd(root,u,MOST), swarm=crowd(root,u,900); swarm.mesh.material.uniforms.tile.value=1; swarm.g.instanceCount=0; swarm.mesh.visible=false; swarm.mesh.renderOrder=-0.5;
 
@@ -86,7 +86,7 @@ export function beaverdrop(root,kit,item) {
       const soft=(1-smooth(.35,.95,x))*(1-calm); sun.castShadow=!stage&&soft>.01; sun.shadow.intensity=soft; patch.visible=sun.castShadow; sun.target.position.set(.4,rise+1.3,0); sun.position.copy(SUN).multiplyScalar(8).add(sun.target.position);
       u.origin.value.set(0,stage?-4e8:0,0); woods.see(stage?0:1); hold.value.set(E.x*0,0,5); lawn.forEach(q=>q.see(stage?0:1-smooth(1.6,3.4,rise))); peaks.visible=!stage; puffs.see(stage?0:1); flyer.visible=!stage&&x<3.4; const fx=((-34+t*1.5+150)%300)-150+230*smooth(.4,1.2,x); flyer.position.set(fx+60,62,-230); flyer.rotation.set(0,.25,.02*Math.sin(t*.4)); flyer.scale.setScalar(1.1);
       globe.visible=stage===1; if (stage) { globe.scale.setScalar(10); const N=Math.round(mix(130,250,smooth(6.3,9,x))), id='bol'+N; const f=fleet[4]; f.m.visible=true; if (globed!==id||drawn!=='') { globed=id; const S=seats(N,-.16).slice(0,260), z=mix(1.55,1.25,smooth(6.3,9,x)); S.forEach((d,i)=>{ facing.setFromUnitVectors(UP,d); one.position.copy(d).multiplyScalar(10.4+.8*rnd(i*7)); one.quaternion.copy(facing); one.rotateY(6.283*rnd(i*3)); one.scale.setScalar(z); one.updateMatrix(); f.m.setMatrixAt(i,one.matrix); }); f.m.count=S.length; f.m.instanceMatrix.needsUpdate=true; } }
-      view.tilt=tilt; view.turn=stage?.08*Math.sin(t*.1):.012*Math.sin(t*.21); view.used=0; if (stage) for (const [a,b] of [[-1,0],[1,0],[0,1],[0,-1]]) view.put(a*15.4,b*15.4,0); else for (const a of [-1.95,1.95]) { view.put(a,rise-.35,0); view.put(a,rise+3.35,0); }
+      view.tilt=tilt; view.turn=stage?.08*Math.sin(t*.1):.012*Math.sin(t*.21); view.used=0; if (stage) for (const [a,b] of [[-1,0],[1,0],[0,1],[0,-1]]) view.put(a*15.4,b*15.4,0); else for (const a of item.signs?[-1.62,1.62]:[-1.95,1.95]) { view.put(a,rise+(item.signs?.45:-.35),0); view.put(a,rise+(item.signs?3.2:3.35),0); }
       view.near=stage?1:.3; begin=false;
     } };
 }
