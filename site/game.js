@@ -1,6 +1,6 @@
-import { $, href, names, dateText, esc, copy, navigation, params } from './ui.js';
+import { $, href, dateText, esc, copy, navigation, params } from './ui.js';
 import { t, fmt, tr } from './taal.js';
-import { fits, target, score, limit, valid, near, dateKey, shiftDay, firstDay } from './rules.js';
+import { fits, target, score, limit, valid, dateKey, shiftDay, firstDay } from './rules.js';
 import { read, results, settings, coarse } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';

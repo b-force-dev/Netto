@@ -143,7 +143,7 @@ function fixed(g) {
 
 /* ---------- Wright Flyer ----------
    In echte meters: 12,3 breed en 6,4 lang. Gespannen doek met ribben, houten stijlen, staaldraad, twee duwschroeven. */
-const CLOTH = '#f4e6c6', WOOD = '#a4693a', RIB = '#d3b98a', STEEL = '#59606e';
+const WOOD = '#a4693a', RIB = '#d3b98a', STEEL = '#59606e';
 function sail(span, chord, camber, thick = .05, cols = 2, tint) { // gebogen doek, vlak in de breedte
   const u = [0, .06, .18, .35, .55, .78, 1], y = t => camber * 4 * t ** .7 * (1 - t) * .95, h = t => thick * Math.sqrt(Math.min(1, t * 6 + .15)) * (1 - t * .8);
   return fixed(loft(Array.from({ length:cols }, (_, i) => (i / (cols - 1) - .5) * span).map(x => [

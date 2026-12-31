@@ -1,6 +1,6 @@
 // Bekende dingen om lengtes mee te vergelijken. Hoogte 1 (de tennisbaan: lengte 1).
 import * as THREE from 'three';
-import { Clay, join, orb, place, wire, noise } from './clay.js';
+import { Clay, join, orb, place, noise } from './clay.js';
 import { tools } from './mini/kit.js';
 import { person } from './animals.js';
 

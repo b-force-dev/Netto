@@ -17,16 +17,11 @@ export const ease = t => 1 - (1 - t) ** 3, io = t => t * t * (3 - 2 * t);
 export const back = t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
 export const rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
-const X = V(), Y = V(), Z = V(), T = V(), T2 = V(), C = new THREE.Color(), S1 = V();
+const X = V(), Y = V(), Z = V(), T = V(), T2 = V(), C = new THREE.Color();
 
 export function lights(scene, sky, ground, key = 2.4) {
   scene.add(new THREE.HemisphereLight(sky, ground, 1.5));
   const d = new THREE.DirectionalLight('#fff4de', key); d.position.set(-4, 9, 7); scene.add(d);
-}
-// Zet iets op een bol: omhoog langs de normaal, met de neus in de richting van fwd.
-function stand(m, pos, up, fwd, s) {
-  Y.copy(up).normalize(); X.crossVectors(Y, fwd).normalize(); Z.crossVectors(X, Y);
-  return m.makeBasis(X, Y, Z).scale(S1.setScalar(s)).setPosition(pos);
 }
 
 /* ---------- toneel ---------- */

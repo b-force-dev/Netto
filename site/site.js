@@ -1,4 +1,4 @@
-import { href, icon, params, setupPage } from './ui.js';
+import { href, params, setupPage } from './ui.js';
 import { NL, t } from './taal.js';
 import { canSave, read, settings } from './store.js';
 import { dateKey, firstDay, isDate } from './rules.js';
