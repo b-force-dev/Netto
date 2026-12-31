@@ -6,13 +6,13 @@ import { loft } from '../craft.js';
 import { matte } from '../studio.js';
 import { smooth } from './diorama.js';
 
-const COAT = '#b98350', DEEP = '#76492a', PALE = '#f3dfc2', SKIN = '#d98f80';
+const COAT = '#b98f63', DEEP = '#7a5638', PALE = '#f3dfc2', SKIN = '#d98f80';
 const NECK = [0, .7, .86], mix = (a, b, k) => a + (b - a) * k;
 let model;
 
 function sculpt() {
   // Zachte plooien waar de vacht over het lijf valt. De haren zelf komen uit de lagen hieronder.
-  const folds = (x, y, z) => smooth(.06, .3, y) * ((noise(x * 5, y * 5, z * 3.2) - .5) * .035 + (noise(x * 13, y * 13, z * 6) - .5) * .016);
+  const folds = (x, y, z) => smooth(.06, .3, y) * ((noise(x * 5, y * 5, z * 3.2) - .5) * .026 + (noise(x * 13, y * 13, z * 6) - .5) * .006);
   const b = new Clay(COAT, .12);
   b.ball([-.03, .48, -.96], [.45, .48, .5])
     .ball([0, .455, -.44], [.385, .45, .6])
@@ -30,9 +30,9 @@ function sculpt() {
     .ball([.168, .07, 1.1], [.084, .066, .135], { both:true, k:.04, c:PALE, edge:.1 })
     .ball([.12, .47, -1.5], [.15, .18, .15], { k:.04, c:'#fff3e0', edge:.05 })
     .limb([0, .5, .46], [0, .7, .83], .3, .22, { k:.14 })
-    .ball([0, .37, .78], [.235, .21, .2], { k:.1 }) // de wam onder de kin
+    .ball([0, .4, .8], [.245, .23, .21], { k:.1, c:'#d8b78c', edge:.12 }) // de wam onder de kin
     .paint([0, .05, -.1], [.42, .15, 1.3], PALE, { soft:.6, power:.85 })
-    .paint([0, .3, .92], [.2, .22, .16], PALE, { soft:.6, power:.7 })
+    .paint([0, .36, .95], [.26, .3, .2], PALE, { soft:.6, power:.85 })
     .paint([0, .92, -.4], [.26, .24, 1.15], DEEP, { soft:.9, power:.55 })
     .paint([.44, .34, -.4], [.16, .3, .09], DEEP, { soft:1, power:.6 })
     .paint([.1, .67, -1.48], [.13, .08, .15], DEEP, { soft:.6, power:.75 })
@@ -42,7 +42,7 @@ function sculpt() {
     b.limb([p[0], .13, p[2]], [r[0], .05, r[2]], .009, .009, { cut:true, k:.02 });
   } };
   toe(.168, 1.1, 0); toe(-.168, 1.1, 0); toe(.66, -1.47, Math.PI - .5); toe(.8, -1.09, Math.PI - .68);
-  const body = b.build({ cell:.04, box:[-.62, -.06, -1.76, 1.02, 1.1, 1.32], floor:0, shade:.85 });
+  const body = b.build({ cell:.045, box:[-.62, -.06, -1.76, 1.02, 1.1, 1.32], floor:0, shade:.85 });
 
   // De kop: nek in de oorsprong, neus naar +z. Bolle neusrug, brede wangen, gespleten lip.
   const h = new Clay(COAT, .07);
@@ -61,7 +61,7 @@ function sculpt() {
     .paint([.17, .085, .208], [.06, .082, .092], PALE, { both:true, soft:.4, power:.8 })
     .paint([0, .27, .1], [.09, .1, .26], DEEP, { soft:.9, power:.45 })
     .paint([0, .02, .53], [.06, .06, .05], '#8d5a3c', { soft:.8, power:.35 });
-  const head = h.build({ cell:.019, box:[-.3, -.31, -.33, .3, .37, .56], shade:.75 });
+  const head = h.build({ cell:.021, box:[-.3, -.31, -.33, .3, .37, .56], shade:.75 });
   const line = '#5e3329', parts = [
     [orb(0, .026, .519, .034, .021, .02, [-.35, 0, 0], 18), '#c47a6e', { gloss:.55 }],
     [orb(.017, .019, .531, .0085, .0045, .006, [-.3, .3, -.5], 10), '#4c211d'], [orb(-.017, .019, .531, .0085, .0045, .006, [-.3, -.3, .5], 10), '#4c211d'],
@@ -79,14 +79,14 @@ function sculpt() {
 
   // Een oor is een diepe lepel: smal onderaan, breed in het midden, ronde punt.
   const rings = Array.from({ length:27 }, (_, i) => {
-    const t = i / 26, w = .032 + .088 * Math.sin(Math.PI * Math.min(1, t * .93 + .07) ** .82) ** .75, end = Math.sqrt(Math.max(.0004, 1 - t ** 9)), open = mix(2.35, 1.22, smooth(0, .4, t));
+    const t = i / 26, w = .034 + .098 * Math.sin(Math.PI * Math.min(1, t * .93 + .07) ** .82) ** .75, end = Math.sqrt(Math.max(.0004, 1 - t ** 9)), open = mix(2.35, 1.22, smooth(0, .4, t));
     const arc = (r, lift) => Array.from({ length:15 }, (_, k) => {
       const a = (k / 14 * 2 - 1) * open;
-      return [Math.sin(a) * w * r * end, t * .7, -(Math.cos(a) - .3) * w * .86 * r * end + lift - .1 * t * t];
+      return [Math.sin(a) * w * r * end, t * .78, -(Math.cos(a) - .3) * w * .86 * r * end + lift - .1 * t * t];
     });
     return [...arc(.86, .008), ...arc(1, 0).reverse()];
   });
-  const rgb = c => new THREE.Color(c).toArray(), coat = rgb('#b07a49'), deep = rgb('#5d3a24'), pink = rgb(SKIN), light = rgb('#ecc9a4');
+  const rgb = c => new THREE.Color(c).toArray(), coat = rgb('#b2875b'), deep = rgb('#614228'), pink = rgb(SKIN), light = rgb('#ecc9a4');
   const ear = loft(rings, { color:(x, y, z, nx, ny, nz) => {
     const inside = smooth(-.1, .3, nz), tip = smooth(.5, .7, y) * .75, edge = smooth(.045, .085, Math.abs(x));
     return coat.map((c, i) => mix(mix(c, deep[i], tip), mix(mix(pink[i], light[i], edge * .7), pink[i] * .62, smooth(.16, 0, y)), inside));
@@ -105,7 +105,7 @@ const HASH = `float fh(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.y
       mix(mix(fh(i+vec3(0,0,1)),fh(i+vec3(1,0,1)),f.x),mix(fh(i+vec3(0,1,1)),fh(i+vec3(1,1,1)),f.x),f.y),f.z); }\n`;
 let made = 0;
 /* Vacht in lagen. Elk haar groeit schuin uit de huid en wordt naar de punt toe dunner. comb = de kant waar het haar heen ligt.
-   where: glsl, 0 = kaal. Laag 0 is de huid zelf en geeft ook de schaduw. */
+   where: glsl, 0 = kaal. De buitenste laag komt eerst en de huid (laag 0) het laatst: wat bedekt is, hoeft niet getekend te worden. */
 function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers = 14, ear = false }) {
   const m = hazy(matte({ roughness:.95, alphaToCoverage:true, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.ZeroFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor })), base = m.onBeforeCompile, key = 'reus' + made++, v = l => `vec3(${l.map(x => x.toFixed(3)).join()})`;
   m.onBeforeCompile = sh => {
@@ -113,11 +113,7 @@ function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers 
     Object.assign(sh.uniforms, light);
     sh.vertexShader = `varying vec3 vFur; varying float vLayer, vFull; uniform float fluff, twitch; ${ear ? 'attribute float inner; varying float vInner;' : ''}\n` + sh.vertexShader
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        #ifdef USE_INSTANCING
-          vLayer=float(gl_InstanceID+1)/${layers.toFixed(1)};
-        #else
-          vLayer=0.;
-        #endif
+        vLayer=1.-float(gl_InstanceID)/${layers.toFixed(1)};
         vFur=position; vFull=clamp(${where},0.,1.); ${ear ? 'vInner=inner; vFull*=1.-inner;' : ''}
         vec3 lie=${v(comb)}; lie-=objectNormal*dot(lie,objectNormal);
         transformed+=(objectNormal*(.62-.12*vLayer)+lie*vLayer)*vLayer*${length.toFixed(3)}*fluff*vFull;
@@ -126,28 +122,29 @@ function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers 
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 q=vFur*${v(fine)}*coarse;
         float strand=fn(q+200.), thin=fn(q*2.3+40.), lock=fn(q*.17+90.), patchy=fn(vFur*7.+5.);
-        float hair=strand*.6+thin*.4, tall=.45+.75*lock;
+        float hair=strand*.6+thin*.4, tall=.72+.3*lock;
         float cut=vLayer/tall*.62+.12, soft=max(fwidth(hair),.02);
         if (vLayer>.01) { diffuseColor.a=smoothstep(cut-soft,cut+soft,hair)*step(.02,vFull); if (diffuseColor.a<.04) discard; }
         // Onderhaar is donker en warm, daarboven een lichte band, en de punten zijn weer donkerder: zo ziet wildkleur eruit.
         float ring=smoothstep(.1,.62,vLayer)-.55*smoothstep(.68,1.,vLayer)*smoothstep(.42,.6,patchy+.25*thin);
-        diffuseColor.rgb*=mix(1.,mix(.5,1.22,ring)*(.72+.56*strand),${ear ? '(1.-vInner)*.75' : 'max(vFull,.0)'});
+        diffuseColor.rgb*=mix(1.,mix(.58,1.24,ring)*(.8+.4*strand),${ear ? '(1.-vInner)*.75' : 'max(vFull,.0)'});
         diffuseColor.rgb*=.93+.16*patchy;`)
       .replace('#include <emissivemap_fragment>', `vec3 eyeward=normalize(vViewPosition); float side=1.-abs(dot(normal,eyeward));
-        totalEmissiveRadiance+=vec3(1.,.72,.42)*diffuseColor.rgb*pow(side,2.2)*(.25+.9*vLayer)*smoothstep(-.35,.6,dot(normal,behind))*1.5;
+        totalEmissiveRadiance+=vec3(1.,.72,.42)*diffuseColor.rgb*pow(side,2.2)*(.3+1.*vLayer)*smoothstep(-.45,.5,dot(normal,behind))*2.6;
         ${ear ? `float vein=fn(vFur*vec3(46.,9.,20.)); totalEmissiveRadiance+=vec3(.85,.21,.10)*smoothstep(-.3,.75,dot(vInner>.5?-normal:normal,behind))*vInner*(.62-.34*smoothstep(.55,.75,vein))*smoothstep(.02,.25,vFur.y);` : ''}`);
   };
   m.customProgramCacheKey = () => key;
   m.userData.layers = layers;
   return m;
 }
+// De schaduw komt van een onzichtbare kopie zonder haren.
+const ghost = new THREE.MeshBasicMaterial({ colorWrite:false, depthWrite:false });
 function dress(parent, geo, material) {
-  const n = material.userData.layers, skin = new THREE.Mesh(geo, material), hair = new THREE.InstancedMesh(geo, material, n), one = new THREE.Matrix4();
+  const n = material.userData.layers + 1, hair = new THREE.InstancedMesh(geo, material, n), shade = new THREE.Mesh(geo, ghost), one = new THREE.Matrix4();
   for (let i = 0; i < n; i++) hair.setMatrixAt(i, one);
   hair.frustumCulled = false;
-  skin.castShadow = skin.receiveShadow = hair.receiveShadow = true;
-  parent.add(skin, hair);
-  return skin;
+  shade.castShadow = hair.receiveShadow = true;
+  parent.add(shade, hair);
 }
 
 // Een nat, donkerbruin oog: grote pupil, amberkleurige rand, de lucht erin en een helder lichtje van de zon.
@@ -158,7 +155,7 @@ const wet = light => new THREE.ShaderMaterial({ uniforms:light,
       float ray=.5+.5*sin(a*46.+3.*sin(a*7.)); vec3 c=mix(vec3(.30,.105,.028),vec3(.115,.036,.010),smoothstep(.62,1.12,r))*.7*(.75+.5*ray)*(1.15-.75*l.y);
       c=mix(vec3(.004,.003,.004),c,smoothstep(.58,.74,r)); c*=1.-.7*smoothstep(1.,1.45,r);
       float f=pow(1.-max(0.,dot(N,E)),3.); c+=mix(vec3(.10,.17,.13),vec3(.75,.82,.72),smoothstep(-.1,.9,R.y))*(.035+.5*f);
-      c+=vec3(1.,.95,.84)*1.5*smoothstep(.945,.965,dot(R,before)); c+=vec3(.8,.9,.9)*.35*smoothstep(.90,1.,dot(R,normalize(vec3(before.x+.75,before.y-1.05,before.z))));
+      c+=vec3(1.,.95,.84)*1.6*smoothstep(.925,.95,dot(R,before)); c+=vec3(.8,.9,.9)*.35*smoothstep(.90,1.,dot(R,normalize(vec3(before.x+.75,before.y-1.05,before.z))));
       c+=vec3(1.,.7,.4)*.12*smoothstep(.6,1.,dot(R,normalize(vec3(-before.x,-.45,before.z))));
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
@@ -169,8 +166,8 @@ export function flemish(parent, kit, hazy, light) {
   Object.assign(light, { fluff:{ value:1 }, coarse:{ value:1 }, twitch:{ value:0 } });
   // De neus en de lip trillen als één stukje; dezelfde regel geldt voor de vacht en voor de losse deeltjes.
   const wiggle = 'transformed.y+=twitch*smoothstep(.40,.50,position.z)*smoothstep(.13,.06,abs(position.x))*smoothstep(-.09,-.02,position.y); transformed.z-=abs(twitch)*.4*smoothstep(.46,.52,position.z);';
-  const coat = fur(hazy, light, { length:.1, fine:[58, 58, 34], comb:[0, -.42, -1.05], where:'smoothstep(.0,.1,position.y)*.85+.15', layers:10 });
-  const down = fur(hazy, light, { length:.05, fine:[96, 96, 62], comb:[0, -.25, -1.05], layers:8, warp:wiggle,
+  const coat = fur(hazy, light, { length:.1, fine:[76, 76, 40], comb:[0, -.42, -1.05], where:'smoothstep(.0,.1,position.y)*.85+.15', layers:9 });
+  const down = fur(hazy, light, { length:.05, fine:[96, 96, 62], comb:[0, -.25, -1.05], layers:7, warp:wiggle,
     where:'smoothstep(.535,.42,position.z)*smoothstep(.052,.072,length((position-vec3(sign(position.x)*.156,.087,.21))*vec3(.8,1.,1.)))' });
   const nap = fur(hazy, light, { length:.026, fine:[95, 60, 95], comb:[0, .9, 0], layers:4, ear:true });
   const face = hazy(matte({ roughness:.7 }, { key:'snuit', uniforms:light, head:'uniform float twitch;\n', body:wiggle }));
@@ -199,10 +196,10 @@ export function flemish(parent, kit, hazy, light) {
     trunk.scale.set(wide, tall, long);
     state.base = [0, NECK[1] * tall + mix(-.06, .03, k), NECK[2] * long + mix(-.02, 0, k)];
     head.scale.setScalar(skullSize);
-    state.ear = mix(.42, 1, k); state.eye = mix(1.22, 1, k); state.kid = 1 - k;
+    skull.scale.z = mix(.86, 1, k); state.ear = mix(.46, 1, k); state.eye = mix(1.42, 1, k); state.kid = 1 - k;
     light.fluff.value = mix(1.25, 1, k); light.coarse.value = mix(.62, 1, k);
     // Lengte langs de grond, van de neus tot het puntje van de staart. De kop staat schuin, dus de neus telt korter mee.
-    const nose = state.base[2] + skullSize * .53 * Math.cos(.42), tail = 1.66 * long, size = 1 / (nose + tail);
+    const nose = state.base[2] + skullSize * skull.scale.z * .53 * Math.cos(.42), tail = 1.66 * long, size = 1 / (nose + tail);
     all.scale.setScalar(size);
     all.position.z = -nose * size;
     state.high = (state.base[1] + skullSize * (.3 + .62 * state.ear)) * size;

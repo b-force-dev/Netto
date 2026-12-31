@@ -13,7 +13,7 @@ const reach = n => n <= 0 ? IDLE : n <= 3000 ? n : 3000 * (n / 3000) ** .2;
 // Schaduwen staan standaard uit. Dit onzichtbare stipje wordt als eerste klaargezet en zet ze aan voor de rest.
 function shades(root) {
   const m = new THREE.MeshBasicMaterial();
-  m.onBeforeCompile = (sh, r) => { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; };
+  m.onBeforeCompile = (sh, r) => { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; };
   m.customProgramCacheKey = () => 'schaduw-aan';
   const dot = new THREE.Mesh(new THREE.BoxGeometry(1e-4, 1e-4, 1e-4), m);
   dot.position.y = -3;
@@ -30,15 +30,20 @@ export function rabbit(root, kit) {
   sun.castShadow = true;
   sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; sun.shadow.radius = 4;
   Object.assign(sun.shadow.camera, { left:-7, right:7, top:6, bottom:-6, near:1, far:26 });
-  scene.add(sun, glow);
+  // En een zachte warme weerschijn van de lichte kant, zodat zijn kin niet blauw wordt.
+  const fill = new THREE.DirectionalLight('#ffd2a0', .55); fill.position.set(-2, -1.2, 8);
+  scene.add(sun, glow, fill);
 
-  const { u:air, hazy } = weather(scene.background), shared = { spot:{ value:V(0, 0, 1) }, lying:{ value:new THREE.Vector4(IDLE, 0, 0, 0) }, time:{ value:0 } };
+  const { u:air, hazy } = weather(scene.background), shared = { spot:{ value:V(0, 0, 1) }, lying:{ value:new THREE.Vector4(IDLE, 0, 0, 0) }, time:{ value:0 }, hills:{ value:0 } };
   const light = { before:{ value:V() }, behind:{ value:V() } };
   dawn(scene, air);
   const floor = lawn(scene, hazy, shared), world = kit.group(root), animal = kit.group(world), bunny = flemish(animal, kit, hazy, light);
   animal.rotation.y = -Math.PI / 2 + LEAN;
   const settle = garden(world, kit, hazy, shared);
+  let frame = 0, drawn = 0;
   scene.onBeforeRender = (r, s, cam) => {
+    // Ligt hij stil, dan is een nieuwe schaduw om de paar beeldjes genoeg.
+    if (drawn !== shared.lying.value.x || frame++ % 5 === 0) { r.shadowMap.needsUpdate = true; drawn = shared.lying.value.x; }
     light.before.value.copy(from).normalize().transformDirection(cam.matrixWorldInverse);
     light.behind.value.copy(back).normalize().transformDirection(cam.matrixWorldInverse);
   };
@@ -51,7 +56,7 @@ export function rabbit(root, kit) {
       now = dt ? now * (aim / now) ** (1 - Math.exp(-dt * 7)) : aim;
       if (Math.abs(now / aim - 1) < .001) now = aim;
       close += (near - close) * (dt ? 1 - Math.exp(-dt * 7) : 1);
-      const n = now, wide = (10.5 + 1.52 * n) * (1 - .2 * close), s = 8 / wide, mid = (.41 - .06 * close) * n + .6;
+      const n = now, wide = (10.5 + 1.52 * n) * (1 - .28 * close), s = 8 / wide, mid = (.41 - .1 * close) * n + .6;
       bunny.grow(smooth(Math.log(7), Math.log(70), Math.log(n)));
       bunny.pose(t);
       animal.scale.setScalar(n);
@@ -61,6 +66,7 @@ export function rabbit(root, kit) {
       shared.spot.value.set(world.position.x, world.position.z, s);
       shared.lying.value.x = n;
       shared.time.value = t;
+      shared.hills.value = smooth(1500, 9000, n);
       settle(n);
     },
   };
