@@ -42,15 +42,15 @@ const limestone = (u, signs) => paint(u,
         float seen = 1. - smoothstep(.6, 1.3, max(w.x, w.y)), glass = band(f.x, .19, .81, w.x), pane = glass * band(f.y, .30, .84, w.y), edge = a.z - abs(a.x), solid = smoothstep(.05, .035, edge); glass *= 1. - solid; pane *= 1. - solid;
         float lip = smoothstep(.055, .035, k.y - a.y); glass *= 1. - lip; pane *= 1. - lip; // borstwering boven aan elk terras
         float s = sign3(id), fill = mix(.30 * (.4 + 1.2 * h1(id.y * 3. + n.x)), 1., surge), on = step(h2(id + n.xz * 9.), fill), b = h2(id * 1.3 + 4.); if (s >= 0.) on = s;
-        vec3 light0 = sky * (.85 + .3 * n.z) + flash(p, n) * 1.15 + vec3(.34, .19, .09) * exp(-a.y / .8) * .55 + vec3(.085, .055, .045) * exp(-a.y / 5.);
+        vec3 light0 = sky * (.85 + .3 * n.z) + flash(p, n) * 1.25 * (1. - .97 * surge) + vec3(.34, .19, .09) * exp(-a.y / .8) * .55 + vec3(.085, .055, .045) * exp(-a.y / 5.);
         // Schijnwerpers op de terrassen: onderaan fel, naar boven zachter.
         float up = (a.y - k.x), flood = k.z * (.62 + 1.7 * exp(-up * 6.)); flood += (k.z < .5 && k.y > 5.) ? .30 * exp(-(k.y - a.y) * 1.3) : 0.;
-        light0 += vec3(1., .80, .56) * flood * (n.z > .5 ? 1. : .78);
+        light0 += vec3(1., .80, .56) * flood * (n.z > .5 ? 1. : .78) * (1. - .7 * surge);
         vec3 wall = stone * mix(1., .52, glass * .9) * light0; wall *= 1. + .25 * solid * step(.5, k.z); c = mix(wall, wall * .32, pane);
         vec3 warm = mix(vec3(1., .56, .20), vec3(1., .84, .56), b); float mean = .30 * fill * (1. - solid);
-        c += mix(vec3(1., .66, .34) * mean * .6, warm * (.35 + .95 * b) * on * pane, seen) * (1.05 + .6 * surge); if (s > .5) c += vec3(1., .86, .56) * max(pane, .62 * glass) * 1.1;
+        c += mix(vec3(1., .66, .34) * mean * .6, warm * (.35 + .95 * b) * on * pane, seen) * (1.05 - .8 * surge); if (s > .5) c += vec3(1., .86, .56) * max(pane, .62 * glass) * 1.1;
         // Stroom: de gloed zakt van de spits naar de straat.
-        float down = smoothstep(9. - 10.5 * surge, 10.6 - 9.4 * surge, a.y + .25 * n2(vec2(a.x * 7., a.y * 2. - t * .3))); c += down * surge * mix(vec3(.10, .16, .62), vec3(1.7, 1.25, .62), clamp(pane + .10 * (1. - glass), 0., 1.)) * (.9 + 1.6 * smoothstep(4., 9., a.y));
+        float down = smoothstep(9. - 10.5 * surge, 10.6 - 9.4 * surge, a.y + .25 * n2(vec2(a.x * 7., a.y * 2. - t * .3))); c += down * surge * mix(vec3(.10, .16, .62), vec3(1.6, .80, .20), clamp(pane, 0., 1.)) * (.85 + 1.1 * smoothstep(3.5, 8., a.y));
       }
       gl_FragColor = vec4(haze(c, p), 1.);
     }`);
@@ -70,7 +70,7 @@ const chrome = u => paint(u,
       q += surge * vec3(.75, .85, 1.5) * (.35 + 1.1 * tube + .4 * (1. - max(0., dot(N, v)))); gl_FragColor = vec4(haze(q, p), 1.); }`);
 
 /* ---------- het beeld ---------- */
-const EXACT = 240, MOST = 420, IDLE = 2;
+const EXACT = 200, MOST = 330, IDLE = 2;
 let shapes;
 export function storm(root, kit, item) {
   shapes ??= { walls:walls(), mast:mast() };
@@ -86,13 +86,13 @@ export function storm(root, kit, item) {
     const s = i ? ((i * .6180339 + .56) % 1) * 2 - 1 : .30, reach = i < 40 ? 2.6 + 4.2 * (1 - Math.exp(-i / 16)) : 1.1 + 5.3 * Math.exp(-(i - 40) / 60), x = s * reach, z = (rnd(i * 3 + 1) - .62) * 4.6, high = CEIL + .1 + .5 * rnd(i + 2);
     const low = i < 5 ? 0 : (rnd(i + 9) ** 2) * .5; near.place(i, [0, TIP - low, 0], [x, high, z]); return [x, z];
   });
-  for (const [i, a, b] of [[0, [-52, 1.2, -118], [-47, 21, -122]], [1, [44, .6, -106], [40, 19, -106]]]) distant.place(i, a, b);
+  distant.place(1, [44, -1.5, -106], [40, 19, -106]); // het onweer dat nog moet komen, rechts van de toren
   distant.look.core.value = .032; distant.look.wide.value = 1.5;
 
   const alive = new Float32Array(MOST), spots = u.spots.value;
   let want = 0, count = 0, big = 0, bigWant = 0, idle = 1, drawn = 0;
   return {
-    width:11.2, height:17, dir:[-.217, -.035, 1], look:[0, 6.3, 0], halo:'#000000',
+    ...(item.signs ? { width:10.4, height:14.6, look:[0, 5.4, 0] } : { width:11.2, height:17, look:[0, 6.3, 0] }), dir:[-.217, -.035, 1], halo:'#000000', // op het startscherm iets dichterbij
     set(n) { want = n ? Math.round(tamed(n, EXACT, MOST)) : 0; bigWant = Math.log10(1 + n); },
     update(t, dt) {
       const slow = glide(dt, 2.2), quick = glide(dt, 5);
@@ -101,20 +101,20 @@ export function storm(root, kit, item) {
       // Alles ademt traag. Nergens flitst iets.
       const calmly = 1 + .07 * Math.sin(t * .55) + .04 * Math.sin(t * .93 + 2), surge = clamp((big - 2.5) / 6.5), many = clamp((big - 1.7) / 1.5);
       drawn = Math.max(want, drawn);
-      near.look.core.value = .021 * (1 + count / 30) ** -.30; near.look.wide.value = .66 * (1 + count / 14) ** -.42;
+      near.look.core.value = .021 * (1 + count / 30) ** -.30; near.look.wide.value = .66 * (1 + count / 18) ** -.56;
       let last = 0;
       for (let i = 0; i < drawn; i++) {
         alive[i] += ((i < count ? 1 : 0) - alive[i]) * quick; if (alive[i] > .01) last = i + 1; else if (i >= count) alive[i] = 0;
         const breath = t ? .86 + .14 * Math.sin(t * (.5 + .4 * rnd(i)) + i * 2.4) : 1; near.glow(i, alive[i] * breath, .8 + .4 * rnd(i + 4));
       }
       drawn = last; near.show(last);
-      distant.glow(0, idle * (.62 + .25 * Math.sin(t * .42)), 1); distant.glow(1, idle * (.42 + .22 * Math.sin(t * .31 + 2)), .8); distant.show(idle > .01 ? IDLE : 0);
+      distant.glow(1, idle * (.55 + .25 * Math.sin(t * .42)), .9); distant.show(idle > .01 ? IDLE : 0);
       u.far.value = idle * (.85 + .15 * Math.sin(t * .42)) + .22; u.surge.value = surge * surge * (3 - 2 * surge);
-      const L = .16 * big + .20 * Math.min(big, 3.4) ** 1.7 + .6 * surge; u.light.value = L * calmly;
+      const L = .22 * big + .28 * Math.min(big, 3.4) ** 1.75 + .5 * surge; u.light.value = L * calmly;
       // De eerste zeven inslagen lichten hun eigen wolk op, de achtste vlek is het geheel.
-      for (let i = 0; i < 7; i++) spots[i].set(ends[i][0], ends[i][1], alive[i] * .75 * calmly / (1 + count * .06), 2.6);
-      spots[7].set(0, -1, L * .24 * calmly, 3 + 1.7 * big);
-      tip.size.value = .42 + .16 * big; tip.power.value = Math.min(1, big * 1.6) * (.5 + .06 * big) * calmly;
+      for (let i = 0; i < 7; i++) spots[i].set(ends[i][0], ends[i][1], alive[i] * .85 * calmly / (1 + count * .05), 3.4);
+      spots[7].set(0, -1, L * .30 * calmly, 4.5 + 3.6 * big);
+      tip.size.value = .42 + .15 * Math.min(big, 4); tip.power.value = Math.min(1, big * 1.6) * (.5 + .06 * big) * calmly;
       aura.size.value = 2.6 + .8 * big; aura.power.value = .05 * big * calmly;
       column.size.value = .5 + .36 * Math.max(0, big - 1.5); column.power.value = (.34 * many + .5 * surge) * calmly;
     },

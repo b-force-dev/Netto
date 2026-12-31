@@ -26,11 +26,11 @@ const skin = u => paint(u,
       } else {
         vec2 id = floor(q), f = q - id, w = fwidth(q) + 1e-4; float seen = 1. - smoothstep(.5, 1.25, max(w.x, w.y)), side = seed + n.x * 3. + n.z * 7.;
         float floorOn = h2(vec2(id.y + 3., side)), fill = mix(k.y * (.35 + 1.3 * floorOn * floorOn), 1., surge), a = h2(id + side), b = h2(id * 1.7 + side + 5.), on = smoothstep(a - .02, a + .02, fill);
-        vec3 warm = mix(vec3(1., .50, .17), vec3(1., .80, .52), b); warm = mix(warm, vec3(.72, .86, 1.), step(.9, h1(side + id.y))); float strong = .16 + 1.5 * b * b * b;
+        vec3 warm = mix(vec3(1., .50, .17), vec3(1., .80, .52), b); warm = mix(warm, vec3(.72, .86, 1.), step(.9, h1(side + id.y))); float strong = .12 + 1.9 * b * b * b;
         float open = band(f.x, .2, .8, w.x) * band(f.y, .24, .80, w.y) * step(.6, id.y);
         c = stone * (sky + flash(p, n) + vec3(.40, .19, .07) * exp(-p.y / .30) * .6) * (.8 + .3 * band(f.x, .1, .9, w.x)); c = mix(c, c * .35, open * seen * .8);
         c += mix(vec3(1., .62, .30) * fill * .16, warm * strong * on * open, seen) * (1. + 1.4 * surge);
-        c += vec3(1., .74, .44) * k.w * exp(-(s.y + s.z - p.y) * 7.) * .42; // enkele daken zijn verlicht
+        c += mix(vec3(1., .72, .42), vec3(.55, .78, 1.), step(.6, fract(seed * 5.3))) * k.w * (.05 + .55 * exp(-(p.y - s.z) * 5.)) * (1. - .7 * open * seen); // enkele torens zijn van onderen verlicht
       }
       gl_FragColor = vec4(haze(c, p), 1.);
     }`);
@@ -49,7 +49,7 @@ function plan() {
     let h = zone * (.42 + .75 * r) + (q > .86 ? zone * 1.9 * rnd(seed + .71) : 0); if (Math.abs(x) > 16) h *= .72;
     if (south > 80 && Math.abs(x + 2) < 13) h = .9 + 2.2 * r * r + (q > .82 ? 3.6 * (1 - Math.abs(x + 2) / 16) * (.5 + r * .5) : 0);
     const max = free(x, z); if (h > max) h = max * (.72 + .28 * q);
-    const lit = .05 + .34 * rnd(seed + .13) ** 1.6, tone = rnd(seed + .59), crown = h > 2 && r > .78 ? 1 : 0;
+    const lit = .04 + .27 * rnd(seed + .13) ** 1.8, tone = rnd(seed + .59), crown = h > 2 && r > .85 && z < 5 ? 1 : 0;
     let top = h, tw = w, td = d;
     if (h > .95 && Math.min(w, d) > .34) { // terugspringende bovenbouw, zoals het hoort in New York
       const steps = h > 1.9 ? 2 : 1; top = h * (.5 + .16 * q); put(x, z, 0, w, top, d, seed, lit, tone);
@@ -91,7 +91,7 @@ const asphalt = u => paint(u,
     // Lichten op één rijstrook; z loopt met de rijrichting mee. Geeft de lamp zelf en de veeg op het natte wegdek.
     vec2 cars(float z, float x, float seed, float gap, float back){ vec2 r = vec2(0.); for (int i = 0; i < 2; i++) { float at = z / gap, id = floor(at) - float(i) * back, off = (at - id - .3 - .4 * h2(vec2(id, seed))) * gap * back, on = step(.34, h2(vec2(id + 7., seed)));
         float pair = exp(-pow((abs(x) - .30) / .17, 2.)); r.x += on * pair * exp(-off * off / .0016); r.y += on * exp(-x * x * 2.2) * step(0., off) * exp(-off / .34); } return r; }
-    void main(){ vec3 v = normalize(cameraPosition - p); float wet = n2(p.xz * vec2(16., 5.)) * .6 + n2(p.xz * 41.) * .4, F = pow(1. - max(0., v.y), 3.); vec3 c;
+    void main(){ vec3 v = normalize(cameraPosition - p); float wet = n2(p.xz * vec2(34., 2.6)) * .65 + n2(p.xz * vec2(70., 11.)) * .35, F = pow(1. - max(0., v.y), 3.); vec3 c;
       float narrow = clamp((-p.z - 62.) / 46., 0., 1.), l = ${EAST.toFixed(1)} + 17. * narrow, r = ${WEST.toFixed(1)} - 27. * narrow;
       if (p.x < l || p.x > r || p.z < ${SOUTH.toFixed(1)}) { // water met strepen licht van de overkant
         float w = n2(p.xz * vec2(1.6, .5) + vec2(t * .15, 0.)); c = veil(vec3(v.x, .10, v.z) * vec3(-1., 1., -1.)) * (.5 + .4 * w);
@@ -100,9 +100,9 @@ const asphalt = u => paint(u,
         float near = 1e3, ax = 0., id = 0.; for (int i = 0; i < 14; i++) { float d = abs(p.x - A[i]); if (d < near) { near = d; ax = A[i]; id = float(i); } }
         float x = (p.x - ax) / ${(WIDE / 2).toFixed(2)}, on = step(abs(x), 1.); c = vec3(.012, .015, .036) + (vec3(.030, .036, .10) + flash(p, vec3(0, 1, 0)) * .30) * F * (.5 + wet);
         if (on > .5) {
-          float road = smoothstep(.98, .80, abs(x)); c += vec3(1., .52, .20) * (.10 + .20 * wet) * (.55 + .9 * n2(vec2(sign(x) * 5. + id * 9., p.z * 1.9))) * (.45 + .55 * abs(x)); // etalages en lantaarns
+          float road = smoothstep(.98, .80, abs(x)); c += vec3(1., .47, .16) * (.025 + .42 * wet * wet) * (.35 + 1.1 * n2(vec2(sign(x) * 5. + id * 9., p.z * 2.6))) * (.18 + .82 * x * x); // etalages en lantaarns
           float lane = floor((x * .5 + .5) * 4.), inside = fract((x * .5 + .5) * 4.) * 2. - 1., way = mod(id, 2.) < .5 ? -1. : 1.; float go = p.z - way * t * (.55 + .2 * h1(lane + id)); vec2 q = cars(go, inside, lane + id * 7., .74, 1.);
-          vec3 lampje = way > 0. ? vec3(1., .93, .80) : vec3(1., .10, .06); c += lampje * (q.x * 2.4 + q.y * (.16 + .5 * wet)) * road; }
+          vec3 lampje = way > 0. ? vec3(1., .93, .80) : vec3(1., .10, .06); c += lampje * (q.x * 3.2 + q.y * (.10 + .75 * wet)) * road; }
         else { float z = abs(fract(p.z / ${ROW} + .5) - .5) ; c += vec3(1., .54, .24) * (.05 + .16 * wet) * step(.36, z) + vec3(1., .8, .6) * step(.42, z) * step(.80, h2(floor(vec2(p.x * 6. - t * .5, p.z * 9.)))) * .5; }
         c += vec3(.7, .8, 1.) * light * .10 * wet * exp(-length(p.xz) / 7.);
       }
@@ -146,7 +146,7 @@ export function city(parent, u) {
   many(made.unit ??= bake((g, k) => k.box(g, '#6a7088', 0, .5, 0, 1, 1, 1)), units, ([x, y, z, w, h, d]) => { o.position.set(x, y, z); o.scale.set(w, h, d); });
   // Rode waarschuwingslampen op de hoogste daken.
   const p = new THREE.BufferGeometry(); p.setAttribute('position', new THREE.Float32BufferAttribute(lamps.flat(), 3));
-  const dots = still(new THREE.Points(p, paint(u, 'varying float D; void main(){ vec4 m = modelViewMatrix * vec4(position, 1.); D = -m.z; gl_PointSize = clamp(130. / D, 2., 7.); gl_Position = projectionMatrix * m; }',
-    'varying float D; void main(){ float k = max(0., 1. - length(gl_PointCoord - .5) * 2.); gl_FragColor = vec4(vec3(1., .12, .08) * k * 1.8 * exp(-D / 70.), 1.); }', { transparent:true, depthWrite:false, blending:THREE.AdditiveBlending })));
+  const dots = still(new THREE.Points(p, paint(u, 'varying float D; void main(){ vec4 m = modelViewMatrix * vec4(position, 1.); D = -m.z; gl_PointSize = clamp(95. / D, 1.5, 6.); gl_Position = projectionMatrix * m; }',
+    'varying float D; void main(){ float k = max(0., 1. - length(gl_PointCoord - .5) * 2.); gl_FragColor = vec4(vec3(1., .05, .03) * k * k * 1.1 * exp(-D / 60.), 1.); }', { transparent:true, depthWrite:false, blending:THREE.AdditiveBlending })));
   dots.renderOrder = 4;
 }

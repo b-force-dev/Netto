@@ -21,8 +21,8 @@ export const GLSL = `
   // Kleur van de regenlucht aan de horizon. Lucht en verre huizen lossen in dezelfde kleur op.
   vec3 veil(vec3 d){
     float low = exp(-abs(d.y) * 9.), mid = max(0., dot(normalize(d.xz + 1e-5), vec2(.21, -.978)));
-    vec3 c = mix(vec3(.012, .019, .082), vec3(.052, .044, .112), low);
-    return c + vec3(.34, .42, .85) * light * (.012 + .10 * pow(mid, 18.)) * (.4 + .6 * low);
+    vec3 c = mix(vec3(.009, .015, .072), vec3(.030, .034, .098), low);
+    return c + vec3(.34, .42, .85) * light * (.018 + .13 * pow(mid, 14.)) * (.4 + .6 * low);
   }
   vec3 haze(vec3 c, vec3 p){ vec3 v = p - cameraPosition; float D = length(v); return mix(c, veil(v / D), .97 * (1. - exp(-pow(max(0., D - 12.) / 74., 1.25)))); }
   vec3 tone(vec3 c){ return 1. - exp(-c * 1.35); }
@@ -71,12 +71,12 @@ export function clouds(u) {
           vec3 A = textureGrad(puffs, S / 58., dx / 58., dy / 58.).rgb, B = textureGrad(puffs, S.yx / 23. + .3, dx.yx / 23., dy.yx / 23.).rgb, C = textureGrad(puffs, S / 8.3 + .7, dx / 8.3, dy / 8.3).rgb;
           float h = A.r * .60 + B.r * .29 + C.r * .11; vec2 slope = 15. * (A.gb * .60 / 58. + B.bg * .26 / 23. + C.gb * .07 / 8.3); vec3 N = -normalize(vec3(slope.x, 1., slope.y));
           vec3 q = mix(vec3(.004, .007, .040), vec3(.030, .042, .150), smoothstep(.30, .80, h)) * (.55 + .6 * max(0., dot(N, normalize(vec3(-.6, -.55, .5)))));
-          q += vec3(.125, .070, .092) * (.25 + .75 * exp(-length(P) / 46.)) * max(0., dot(N, normalize(vec3(-P.x, -14., -P.y)))) * smoothstep(.2, .9, h) * .62; // de stad schijnt van onderen
+          q += vec3(.078, .058, .118) * (.25 + .75 * exp(-length(P) / 46.)) * max(0., dot(N, normalize(vec3(-P.x, -14., -P.y)))) * smoothstep(.2, .9, h) * .62; // de stad schijnt van onderen
           for (int i = 0; i < 8; i++) { vec3 e = vec3(spots[i].x - P.x, -1.7, spots[i].y - P.y); float w = spots[i].w, D = dot(e.xz, e.xz) / (w * w), s = spots[i].z / (1. + D * sqrt(D) + D);
             q += mix(vec3(.34, .36, 1.), vec3(.76, .83, 1.), clamp(s * .8, 0., 1.)) * s * (1.25 * max(0., dot(N, normalize(e))) + .55 * smoothstep(.75, .2, h)); }
           // Ver weg hangt het onweer dat nog moet komen.
-          vec2 e = (P - vec2(-46., -128.)) / vec2(26., 40.), o = (P - vec2(38., -96.)) / vec2(22., 30.);
-          q += vec3(.44, .46, 1.) * far * (.80 * exp(-dot(e, e)) + .5 * exp(-dot(o, o))) * (.12 + 1.5 * smoothstep(.8, .25, h)) * (.5 + .8 * max(0., dot(N, normalize(vec3(-.4, -.4, -.8)))));
+          vec2 e = (P - vec2(-34., -62.)) / vec2(17., 24.), o = (P - vec2(21., -52.)) / vec2(15., 20.);
+          q += vec3(.44, .46, 1.) * far * (.62 * exp(-dot(e, e)) + 1.05 * exp(-dot(o, o))) * (.12 + 1.5 * smoothstep(.8, .25, h)) * (.5 + .8 * max(0., dot(N, normalize(vec3(-.4, -.4, -.8)))));
           c = mix(c, q, exp(-pow(k / 105., 1.5)));
         }
         // Regengordijnen tussen de wolken en de horizon.
@@ -173,7 +173,7 @@ export function pillar(parent, u) {
     `uniform float size; varying vec2 q; void main(){ q = vec2(position.x, position.y); float y = position.y, w = size * (.05 + .34 * y + .9 * pow(y, 4.)); vec4 p = viewMatrix * vec4(0., ${(TIP - .55).toFixed(2)} + y * ${(CEIL - TIP + 1.6).toFixed(2)}, 0., 1.); p.x += position.x * w * 2.6; gl_Position = projectionMatrix * p; }`,
     `uniform float power, size; varying vec2 q; void main(){ float x = abs(q.x), k = max(0., 1. - x), strand = n2(vec2(q.x * 9., q.y * 2.2 - t * .5)) * .6 + n2(vec2(q.x * 23., q.y * 4. - t * .8)) * .4;
       float body = smoothstep(.0, 1., k); body = body * body * (.55 + .6 * strand) + 1.6 * pow(k, 7.);
-      gl_FragColor = vec4(mix(vec3(.35, .42, 1.), vec3(1.05, 1.1, 1.25), pow(k, 2.2)) * body * power * smoothstep(0., .07, q.y) * smoothstep(1., .74, q.y), 1.); }`,
+      gl_FragColor = vec4(mix(vec3(.35, .42, 1.), vec3(1.05, 1.1, 1.25), pow(k, 2.2)) * body * power * smoothstep(0., .07, q.y) * smoothstep(1., .55, q.y), 1.); }`,
     { transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide }));
   m.frustumCulled = false; m.renderOrder = 5; parent.add(m);
   return own;
