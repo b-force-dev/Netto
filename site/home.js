@@ -5,7 +5,7 @@ import { covers, loadScenes, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
 import { resend } from './others.js';
-import { href, icon, names, dateText, params, setupPage } from './ui.js';
+import { href, icon, names, dateText, params, seeResult, setupPage } from './ui.js';
 
 // Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
 function challenge(today) {
@@ -19,11 +19,8 @@ export function home() {
   const friend = challenge(today), day = friend?.day || today;
   const result = read('result.daily.' + day);
   const started = read('draft.daily.' + day);
-  const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
-  const puzzle = puzzleOf(day), at = covers[puzzle.id];
-  document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
-    <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
-    <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
+  const cta = started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
+  const puzzle = puzzleOf(day);
   page.innerHTML = `
     <section class="intro-day">
       <a class="day-link" href="${href('calendar')}" title="${names.calendar}">
@@ -34,26 +31,43 @@ export function home() {
         `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
         : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must add up.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
-        ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a></div>
+        ${result ? seeResult(result.score) : icon('play') + cta}</a></div>
     </section>`;
   // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
   if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
   resend();
-  showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
+  backdrop(puzzle, covers[puzzle.id]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };
   document.addEventListener('visibilitychange', checkDate);
   setInterval(checkDate, 15000);
 }
 
+// Eén vraag van een puzzel vult de pagina, achter de tekst in .intro-day.
+export function backdrop(puzzle, at) {
+  document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
+    <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
+    <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
+  showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
+}
+// De pagina krijgt de kleur van een beeld.
+function setColour(colour) {
+  document.body.dataset.world = colour;
+  const tint = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+  document.querySelector('meta[name=theme-color]').content = document.documentElement.style.background = tint;
+}
+
+// Alleen de kleuren en het licht van een puzzel, zonder dat je het beeld herkent.
+export function glow(puzzle) {
+  const item = puzzle.items[covers[puzzle.id]];
+  document.body.insertAdjacentHTML('afterbegin', `<div class="glow" aria-hidden="true">
+    <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></div>`);
+  setColour(item.palette || worldColours[item.world]);
+}
+
 // Eerst een foto van het beeld, daarna hetzelfde beeld in 3D.
 async function showDay(box, puzzle, item) {
   const photo = box.querySelector('img'), canvas = box.querySelector('canvas');
-  const setColour = colour => {
-    document.body.dataset.world = colour;
-    const tint = getComputedStyle(document.body).getPropertyValue('--bg').trim();
-    document.querySelector('meta[name=theme-color]').content = document.documentElement.style.background = tint;
-  };
   setColour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return;
   try {

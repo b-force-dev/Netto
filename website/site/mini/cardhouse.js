@@ -100,6 +100,8 @@ function paper(map) {
   return m;
 }
 
+export { card, sheet, paper, plan, H, LEAN, STEP, RISE };
+
 let shapes;
 export function cardhouse(root,kit) {
   shapes??={ card:card(),map:sheet() };

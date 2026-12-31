@@ -20,8 +20,8 @@ html:has(.portal) { height:auto; min-height:100%; background:var(--blue) }
   height:auto; min-height:100vh; min-height:100dvh; overflow:visible; display:block;
   --fg:#fff; background:var(--bg); color:var(--fg);
 }
-/* Alleen het startscherm krijgt de kleur van de Daily. */
-.portal:not([data-page=home]) { --bg:var(--blue) }
+/* Alleen het startscherm en About krijgen de kleur van hun beeld. */
+.portal:not([data-page=home],[data-page=about],[data-page=calendar]) { --bg:var(--blue) }
 .portal a { color:inherit; text-decoration:none }
 .portal :is(h1,h2,h3,ul,ol,figure) { margin:0 }
 .portal h1 { font:400 clamp(36px,4.6vw,58px)/1.05 var(--head); letter-spacing:-.03em; text-wrap:balance }
@@ -101,7 +101,10 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
   color:var(--bg); background:var(--fg); font-size:24px; font-weight:700; transition:transform .16s, color .3s;
 }
 .play .icon { width:21px; height:21px }
-.play b { padding-left:13px; border-left:1.5px solid; font-variant-numeric:tabular-nums }
+.play b { font:400 1.42em/1 var(--head); letter-spacing:-.035em; font-variant-numeric:tabular-nums }
+.portal .play small { margin-left:2px; font:700 .5em/1 var(--text); letter-spacing:0; color:inherit; opacity:.72 }
+.portal .play:has(b) { padding-inline:38px 32px; font-size:22px }
+.play:has(b) b { margin-right:8px }
 @media(hover:hover) {
   .topbar .tool:hover { background:#ffffff20 }
   .portal .action:enabled:hover, .portal a.action:hover { transform:translateY(-2px); filter:brightness(1.06) }
@@ -425,9 +428,6 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 
 /* Twee kolommen: links wat je doet, rechts een vlak met beeld, voorbeelden of je eigen cijfers. */
 .sides { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(32px,5vw,72px); align-items:start }
-.sides .steps { grid-template-columns:1fr; gap:22px }
-.sides .steps li { grid-template-columns:1.6em 1fr; gap:12px; align-items:baseline }
-.sides .steps li::before { font-size:1.4em }
 .panel>h2 { margin-bottom:16px }
 .panel>h3 { margin:22px 0 4px; font-size:16px; color:var(--light) }
 .plain { display:grid; gap:10px; padding:0; list-style:none; font-size:18px; line-height:1.4 }
@@ -439,13 +439,6 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .photo-row small { display:block; font-weight:500; text-wrap:balance }
 .photo-row b { font-variant-numeric:tabular-nums }
 .photo-row>.icon { width:18px; height:18px; color:var(--light) }
-/* Het voorbeeld bij de uitleg staat onder elkaar, als een optelsom op papier. */
-.example .photo-row b { font:400 34px/1 var(--head); letter-spacing:-.03em; white-space:nowrap }
-.example .photo-row:nth-of-type(3) { border-top:3px solid #fff }
-.example s { font-size:.6em; color:var(--light); margin-right:4px }
-#content .example p { margin:14px 0 0; text-align:right }
-.small-print { margin-top:28px; gap:0 }
-.about.small-print>p { font-size:17px }
 .nothing { gap:22px; padding-top:24px }
 .nothing h2 { font:700 26px/1.2 var(--text); letter-spacing:-.02em; margin:0 }
 .about .page-actions .action { margin:0; min-height:48px }
@@ -463,13 +456,11 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 }
 @media(max-width:859px) {
   .sides { grid-template-columns:minmax(0,1fr); gap:28px }
-  .sides .steps { gap:16px }
   .nothing { gap:16px; padding-top:4px }
   [data-page=settings] .sides { gap:0 }
 }
 @media(max-width:680px) {
   .photo-row { grid-template-columns:64px minmax(0,1fr) auto; gap:14px; font-size:16px }
-  .example .photo-row b { font-size:28px }
   .plain { font-size:17px }
 }
 .ranking .play+.subtle { margin:6px 0 0 18px; vertical-align:middle }
@@ -487,8 +478,15 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 [data-page=calendar] #opening .stage .panel { min-height:min(80svh,120vw) }
 .calendar .hint { margin-top:clamp(12px,2.2svh,20px); font-size:clamp(18px,1.5vw,21px); font-weight:500; line-height:1.35; text-wrap:balance }
 .calendar .wait { margin-top:14px; font-size:16px; color:var(--light) }
-.calendar .figures { gap:clamp(22px,2.6vw,40px); margin-top:clamp(24px,5.4svh,52px) }
-.calendar .figures dd { font-size:clamp(34px,3.2vw,44px) }
+.calendar .wait i { display:inline-block; width:4px; height:4px; margin:0 9px; border-radius:50%; background:currentColor; vertical-align:middle }
+.calendar .wait b { color:#fff; font-variant-numeric:tabular-nums }
+.calendar .figures { flex-direction:column; gap:0; width:min(100%,336px); margin-top:clamp(18px,4.4svh,44px) }
+.calendar .figures div { flex-direction:row; align-items:center; justify-content:space-between; min-height:clamp(42px,6.6svh,56px) }
+.calendar .figures div+div { border-top:1px solid var(--line) }
+.calendar .figures dt { font-size:17px }
+.calendar .figures dd { display:flex; align-items:center; font-size:26px }
+.calendar .figures small { margin-left:8px; font:600 16px/1 var(--text); letter-spacing:0; color:var(--light) }
+.calendar .figures .icon { width:26px; height:26px; margin-right:7px }
 .month { position:relative; min-width:0 }
 .month-top { display:flex; gap:8px; align-items:center; margin-bottom:10px }
 .month-top h2 { flex:1; font-size:26px }
@@ -537,9 +535,13 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .calendar { row-gap:22px }
   .calendar .hint { margin-top:6px; font-size:17px }
   .calendar .wait { margin-top:10px }
-  .calendar .figures { gap:22px; margin-top:14px }
-  .calendar .figures div { flex-direction:row-reverse; align-items:baseline; gap:7px }
-  .calendar .figures dd { font-size:23px }
+  .calendar .figures { display:grid; grid-template-columns:1.25fr 1fr 1fr; width:100%; margin-top:16px }
+  .calendar .figures div { flex-direction:column-reverse; align-items:flex-start; justify-content:flex-end; gap:5px; min-height:0 }
+  .calendar .figures div+div { border:0; padding-left:14px; border-left:1px solid var(--line) }
+  .calendar .figures dt { font-size:14px }
+  .calendar .figures dd { font-size:24px }
+  .calendar .figures small { margin-left:6px; font-size:14px }
+  .calendar .figures .icon { width:21px; height:21px; margin-right:4px }
   .dates { aspect-ratio:auto; grid-template-rows:none }
   .dates>* { aspect-ratio:3/4 }
 }
@@ -549,5 +551,102 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .weekdays { font-size:13px }
   .dates>* { border-radius:10px }
   .dates b { left:6px; top:4px; font-size:15px }
-  .calendar .figures { gap:16px }
 }
+/* Pagina's met een 3D-beeld: About, How to play en de pagina die niet bestaat. */
+[data-page=about] { --light:var(--soft); overflow-x:clip }
+@media(min-width:860px) {
+  [data-page=about] { display:flex; flex-direction:column }
+  [data-page=about] .shell { flex:1; display:flex; flex-direction:column; width:min(1248px,90%) }
+  [data-page=about] #content { flex:1; display:flex; flex-direction:column; margin-top:0; padding-bottom:0 }
+}
+[data-page=about] .intro-day h1 { font-size:clamp(44px,min(4.9vw,9.4svh),68px) }
+[data-page=about] .intro-day p { margin:clamp(12px,2.4svh,22px) 0 0; font-size:clamp(19px,min(1.7vw,3svh),24px); text-wrap:pretty }
+[data-page=about] .intro-day h2 { margin-top:clamp(20px,4.4svh,40px); font-size:20px; letter-spacing:-.015em }
+[data-page=about] .intro-day h2+p { margin-top:8px; font-size:17px; line-height:1.5; color:var(--light) }
+[data-page=about] .page-actions { margin-top:clamp(20px,4svh,36px) }
+.credits { display:flex; align-items:baseline; gap:6px 28px; padding-bottom:20px; font-size:14px; line-height:1.5; color:var(--light) }
+.credits>a { font-size:16px; font-weight:700; padding-block:10px }
+.credits a { color:#fff; text-decoration:underline; text-underline-offset:3px }
+.portal[data-page=about] .primary { color:var(--bg) }
+@media(min-width:860px) {
+  /* Achter de tekst iets dichter dan op het startscherm: hier staat meer te lezen. */
+  [data-page=about] .day { isolation:isolate }
+  [data-page=about] .day::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 62%,transparent) 30%,transparent 56%) }
+}
+@media(max-width:859px) {
+  [data-page=about] .shell { width:min(90%,620px); min-height:100svh; display:flex; flex-direction:column }
+  [data-page=about] #content { flex:1; display:flex; flex-direction:column; margin-top:0; padding-bottom:0 }
+  [data-page=about] .day { height:47svh }
+  [data-page=about] .intro-day { padding:33svh 0 18px }
+  [data-page=about] .intro-day h1 { font-size:clamp(36px,11vw,64px) }
+  [data-page=about] .intro-day p { margin-top:10px; font-size:18px }
+  [data-page=about] .intro-day h2 { margin-top:20px; font-size:17px }
+  [data-page=about] .intro-day h2+p { margin-top:4px; font-size:16px; line-height:1.45 }
+  [data-page=about] .page-actions { margin-top:20px }
+  [data-page=about] .page-actions .action { border-radius:50px; padding-inline:16px; margin:0 }
+  .credits { display:grid; font-size:13.5px }
+}
+/* How to play: links de uitleg, rechts een stukje van het spel zelf, in de kleur van zijn eigen beeld. */
+.learn { display:grid; gap:24px }
+.learn .steps { grid-template-columns:1fr; gap:clamp(14px,2.6vh,22px) }
+.learn .steps li { grid-template-columns:1.6em 1fr; gap:12px; align-items:baseline }
+.learn .steps li::before { font-size:1.4em }
+.learn .page-actions.try { margin:0; align-self:start }
+#tryout { overflow:hidden; border-radius:28px; background:var(--bg); padding-bottom:18px }
+#tryout .scene { position:relative; aspect-ratio:4/3; overflow:hidden }
+#tryout .scene :is(img,canvas) { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover }
+#tryout canvas { opacity:0; transition:opacity .2s }
+#tryout.ready canvas { opacity:1 }
+#tryout.ready img { visibility:hidden; transition:visibility 0s .2s }
+#tryout .scene::after { content:""; position:absolute; inset:86% 0 -1px; background:linear-gradient(transparent,var(--bg)) }
+#tryout>:not(.scene) { margin-inline:26px }
+#tryout h2 { font:400 clamp(21px,1.9vw,27px)/1.14 var(--head); letter-spacing:-.025em; text-wrap:balance }
+#tryout .sum { display:grid; grid-template-columns:1fr 24px 1fr 24px 1fr; gap:4px; align-items:center; margin-top:16px }
+#tryout .tile { padding:4px 4px 10px; cursor:default }
+#tryout .tile.on { cursor:text }
+#tryout .num { --s:40px; height:54px; line-height:54px }
+#tryout .num:is([data-len="4"],[data-len="5"],[data-len="6"]) { --s:25px }
+#tryout input:focus-visible { outline:0 }
+#tryout .tile:focus-within { box-shadow:0 0 0 3px var(--bg),0 0 0 6px #fff }
+#verdict { min-height:24px; margin-top:12px; font-size:16px; font-weight:600; line-height:24px; color:var(--soft) }
+#tryout .keys { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:12px }
+.portal #tryout .keys button { height:46px; border-radius:14px; background:var(--key); font-size:21px; font-weight:700; display:grid; place-items:center; user-select:none; -webkit-user-select:none }
+#tryout .keys button:last-child { grid-area:1/6/3/7; height:auto }
+.portal #tryout .keys button:active { background:#fff; color:var(--bg) }
+@media(min-width:860px) {
+  .learn { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr; gap:clamp(24px,4.4vh,40px) clamp(32px,5vw,72px) }
+  #tryout { grid-area:1/2/3/3 }
+}
+@media(min-width:860px) and (max-height:820px) {
+  .learn { margin-top:8px }
+  #tryout .scene { aspect-ratio:2 }
+  #tryout .sum { margin-top:12px }
+  #verdict { margin-top:8px }
+  #tryout { padding-bottom:12px }
+}
+@media(max-width:859px) {
+  .learn { gap:18px }
+  .learn .page-heading { margin-bottom:12px }
+  .learn .steps { gap:10px }
+  .learn .steps li { grid-template-columns:20px 1fr; gap:10px; font-size:16px }
+  #tryout>:not(.scene) { margin-inline:16px }
+  #tryout { border-radius:24px; padding-bottom:12px }
+  #tryout .scene { aspect-ratio:1.8 }
+  #tryout h2 { font-size:20px }
+  #tryout .sum { grid-template-columns:1fr 20px 1fr 20px 1fr; margin-top:12px }
+  #tryout .num { --s:32px; height:44px; line-height:44px }
+  #tryout .num:is([data-len="4"],[data-len="5"],[data-len="6"]) { --s:21px }
+  #verdict { margin-top:8px; font-size:15px }
+}
+/* 404.html: het startscherm zonder Daily. */
+.lost h1 { font-size:clamp(46px,min(5.8vw,12svh),84px); white-space:normal; text-wrap:balance }
+@media(max-width:859px) { .lost h1 { font-size:clamp(38px,min(11.6vw,7.4svh),72px); line-height:1.04 } }
+
+/* Achter de kalender: alleen de kleuren en het licht van de Daily van vandaag. */
+[data-page=calendar] { --light:var(--soft); isolation:isolate }
+.glow { position:fixed; inset:0; z-index:-1; overflow:hidden; background:var(--bg) }
+.glow img { position:absolute; left:-15%; top:-15%; width:130%; height:130%; object-fit:cover; filter:blur(6vmax) saturate(1.25) brightness(.74); animation:glow .5s ease-out both }
+.glow::after { content:""; position:absolute; inset:0; background:color-mix(in srgb,var(--bg) 38%,transparent) }
+@keyframes glow { from { opacity:0 } }
+.portal[data-page=calendar] .dates a[aria-current]:not(.got) { color:var(--bg) }
+.dates .got[aria-current] { box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 60%,#000),0 0 0 5px #fff }

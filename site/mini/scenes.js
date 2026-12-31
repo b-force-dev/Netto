@@ -8,7 +8,7 @@ export function scenes(puzzle, canvas, setColour, subjects) {
   const stage = new Stage(canvas, 30);
   const made = new Map(), kit = tools(), glow = glowTexture();
 
-  function create(item, coloured = canvas.closest('#tomorrow') || document.body) {
+  function create(item, coloured = canvas.closest('#tomorrow, #tryout') || document.body) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(getComputedStyle(coloured).getPropertyValue('--bg').trim());
     lights(scene, '#f4f9ff', '#7b8dbc', 2.85);

@@ -1,8 +1,9 @@
-import { $, setupPage, title, href, names, icon, params, dateText, nextDaily } from './ui.js';
+import { $, seeResult, setupPage, title, href, names, icon, params, dateText, nextDaily } from './ui.js';
 import { t } from './taal.js';
 import { dateKey, asDate, firstDay, isDate, near, shiftDay } from './rules.js';
 import { read, results, dailyStreak, dailyDays } from './store.js';
 import { gameLink } from './game.js';
+import { glow } from './home.js';
 import { covers, picture, puzzleOf } from './catalog.js';
 import { fmt } from './taal.js';
 import { photoRow } from './photos.js';
@@ -28,18 +29,24 @@ function calendar(page) {
   let visible = isDate(asked + '-01') && asked <= month && asked >= earliest.slice(0,7) ? asked : month;
   let arriving = justPlayed(completed);
   const score = completed.get(today)?.score;
-  const done = score != null, started = !done && read('draft.daily.' + today);
+  const done = score != null;
+  // Is die van vandaag klaar, dan staat de laatste Daily klaar die je nog niet speelde.
+  let open = today;
+  if (done) for (let day = shiftDay(today,-1); day >= firstDay; day = shiftDay(day,-1)) if (!completed.has(day)) { open = day; break; }
+  const missed = open !== today, started = (missed || !done) && read('draft.daily.' + open);
+  const days = Math.max(completed.size, Math.round((asDate(today) - asDate(firstDay))/864e5) + 1);
   page.innerHTML = `<div class="stage calendar">
       <section class="lead">
         <p class="date">${dateText(today,{weekday:'long',month:'long',day:'numeric'})}</p>
         <h1>${t('Kalender','Calendar')}</h1>
         ${completed.size ? '' : `<p class="hint">${t('Elke Daily die je speelt, geeft je zijn beeld.','Every Daily you play adds its picture.')}</p>`}
-        <a class="play" href="${gameLink(today,{from:'calendar'})}">${done
-          ? icon('check') + t('Uitslag','Result') + '<b>' + score + '/100</b>'
+        <a class="play" href="${gameLink(open,{from:'calendar'})}">${missed
+          ? icon('play') + t('Speel ','Play ') + dateText(open,{month:'long',day:'numeric'}) : done
+          ? seeResult(score)
           : icon('play') + (started ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily'))}</a>
-        <p class="wait" ${done ? '' : 'hidden'}>${t('Volgende Daily over','Next Daily in')} <span id="countdown" role="timer"></span></p>
-        ${completed.size ? figures([[t('Verzameld','Collected'),completed.size],[t('Op rij','Day streak'),current],
-          ...best > current ? [[t('Langste reeks','Best streak'),best]] : []]) : ''}
+        <p class="wait" ${done ? '' : 'hidden'}>${missed ? `${t('Vandaag','Today')} <b>${score}/100</b><i></i>` : ''}${t('Volgende Daily over','Next Daily in')} <span id="countdown" role="timer"></span></p>
+        ${completed.size ? figures([[t('Verzameld','Collected'),`${completed.size}<small> ${t('van','of')} ${days}</small>`],[t('Op rij','Day streak'),(current ? icon('flame') : '') + current],
+          [t('Langste reeks','Best streak'),Math.max(best,current)]]) : ''}
       </section>
       <section class="month">
         <div class="month-top">
@@ -53,6 +60,7 @@ function calendar(page) {
         <div class="peek" id="peek" aria-hidden="true" hidden></div>
       </section>
     </div>`;
+  glow(puzzleOf(open));
   const dates = $('#dates'), peek = $('#peek');
   // Het beeld en de vraag van een gespeelde dag. Zonder uitslag blijft de dag dicht.
   function cover(key) {

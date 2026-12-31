@@ -1,11 +1,13 @@
 import { $, setupPage, title, action, href, names, params } from './ui.js';
 import { fmt, t } from './taal.js';
-import { dateKey } from './rules.js';
+import { dateKey, firstDay } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset } from './address.js';
 import { account } from './session.js';
 import { practice } from './practice.js';
-import { photoRow } from './photos.js';
+import { startTryout, tryout } from './tryout.js';
+import { covers, puzzleOf } from './catalog.js';
+import { backdrop } from './home.js';
 
 function how(page) {
   // Wie een uitdaging kreeg en eerst de uitleg leest, gaat daarna verder met diezelfde uitdaging.
@@ -16,19 +18,12 @@ function how(page) {
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
       'Submit once. The closer each guess, the higher your score.'),
   ];
-  // Gokken bij de oefenpuzzel, niet de antwoorden. De 100 bij de boom wordt 110, want dan klopt de som.
-  const guesses = ['<b>60</b>', '<b>+ 50</b>', '<b><s>100</s> 110</b>'];
-  page.innerHTML = title(names.how) +
-    `<div class="sides"><div><ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol>
+  page.innerHTML = `<div class="learn"><div>${title(names.how)}<ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol></div>
+    ${tryout()}
     <div class="page-actions try">
       ${action(href('', { practice:1, vs }), t('Probeer een oefenpuzzel', 'Try a practice puzzle'), 'play')}
       ${action(vs ? href('', { vs }) : href('', { daily:dateKey() }), t('Speel de Daily', 'Play the Daily'), 'arrow', 'quiet')}
     </div></div>
-    <section class="panel example">
-      <h2>${t('Stel, dit zijn je gokken', 'Say these are your guesses')}</h2>
-      ${practice.items.map((item, i) => photoRow(practice.id, i, item.q, guesses[i])).join('')}
-      <p>${t('Met 100 klopte de som niet. Met 110 wel.', '100 didn’t add up. 110 does.')}</p>
-    </section></div>
     <div class="questions">
       <details open><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary>
         <p>${t('Per vraag kun je 100 punten halen. Hoe dichter je bij het echte antwoord zit, hoe meer punten. Stel, het echte antwoord is 100:',
@@ -41,6 +36,7 @@ function how(page) {
       <p>${t('Maak de Daily af vóór middernacht op je eigen klok. Elke dag telt één keer, ongeacht je score. Eerdere dagen kun je nog spelen via de kalender.',
        'Finish the Daily before midnight, your time. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
     </div>`;
+  startTryout();
 }
 
 function preferences(page) {
@@ -86,29 +82,23 @@ function preferences(page) {
 }
 
 function about(page) {
-  page.innerHTML = title(names.about) + `
-    <div class="sides"><section class="about">
-      <p>${t('Hoe vaak bliksemt het elke seconde op aarde? Hoeveel puppy’s had het grootste nest? In Netto vormen drie antwoorden op zulke vragen samen één som.',
-        'How many lightning flashes happen on Earth every second? How many puppies were in the biggest litter? In Netto, three answers like these have to add up.')}</p>
-      <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord.',
-        'A new Daily arrives at midnight. After you play, you can check the source for each answer.')}</p>
+  // De eerste Daily, met de Concorde. Komt die puzzel vandaag terug, dan staat hier de oefenpuzzel: zo verklapt de pagina niets.
+  const first = puzzleOf(firstDay), today = dateKey();
+  const [puzzle, at, asked] = today > firstDay && puzzleOf(today).id !== first.id ? [first, covers[first.id], [0, 1]] : [practice, 2, [1, 2]];
+  page.innerHTML = `
+    <section class="intro-day">
+      <h1>${names.about}</h1>
+      <p>${asked.map(i => puzzle.items[i].q).join(' ')} ${t('In Netto vormen drie antwoorden op zulke vragen samen één som.', 'In Netto, three answers like these have to add up.')}</p>
+      <h2>${t('Zo maken we een Daily', 'How we make a Daily')}</h2>
+      <p>${t('We zoeken getallen waar je over kunt nadenken, met een bron. We kiezen er drie die samen precies een som vormen en maken bij elke vraag een 3D-beeld. Elke nacht om twaalf uur staat er een nieuwe.',
+        'We look for numbers you can reason about, each with a source. We pick three that add up exactly and make a 3D picture for each question. A new one arrives at midnight.')}</p>
       <div class="page-actions">${action(href('how'), names.how)}${action(href('submit'), names.submit, 'pen', 'quiet')}</div>
     </section>
-    <section class="panel">
-      <h2>${t('Zo maken we een Daily', 'How we make a Daily')}</h2>
-      <ol class="steps">
-        <li>${t('We zoeken getallen waar je over kunt nadenken, met een bron.', 'We look for numbers you can reason about, each with a source.')}</li>
-        <li>${t('We kiezen er drie die samen precies een som vormen.', 'We pick three that add up exactly.')}</li>
-        <li>${t('We maken een 3D-beeld bij elke vraag.', 'We make a 3D picture for each question.')}</li>
-      </ol>
-    </section></div>
-    <section class="about small-print">
-      <p><a href="${href('privacy')}">Privacy</a></p>
-      <details><summary>${t('Makers en licenties','Credits and licences')}</summary>
-        <p>${t('Netto is gemaakt door B-Force.', 'Netto is made by B-Force.')}</p>
-        <p>${t('Gemaakt met','Made with')} <a href="${asset('vendor/three.LICENSE.txt')}">Three.js</a>, <a href="${asset('vendor/archivo-black.OFL.txt')}">Archivo Black</a> ${t('en','and')} <a href="${asset('vendor/space-grotesk.OFL.txt')}">Space Grotesk</a>. ${t('De foto van de Mona Lisa is rechtenvrij (C2RMF, Wikimedia Commons).','The photo of the Mona Lisa is in the public domain (C2RMF, Wikimedia Commons).')}</p>
-      </details>
-    </section>`;
+    <footer class="credits">
+      <a href="${href('privacy')}">${names.privacy}</a>
+      <p>${t('Gemaakt door B-Force','Made by B-Force')}</p>
+    </footer>`;
+  backdrop(puzzle, at);
 }
 
 // Termijnen komen uit supabase/accounts.sql, daily_compare.sql en submit_question.sql. Verander je die, dan ook deze tekst.

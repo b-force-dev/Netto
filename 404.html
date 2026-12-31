@@ -8,32 +8,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found | Netto</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#124891">
+<meta name="theme-color" content="#07686d">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="site/fonts.css">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: #124891; color: #fff; font: 500 18px/1.5 "Space Grotesk", system-ui, sans-serif; }
-  main { width: min(520px, 100%); }
-  div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
-  img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #ffffff1c; }
-  h1 { margin: 0 0 12px; font: 400 clamp(32px, 8vw, 48px)/1.1 "Archivo Black", system-ui, sans-serif; }
-  p { margin: 0 0 26px; color: #cfe1fa; }
-  a { display: inline-block; padding: 15px 28px; border-radius: 40px; background: #fff; color: #124891; font-weight: 700; text-decoration: none; }
-  a:focus-visible { outline: 3px solid #ffc83d; outline-offset: 3px; }
-</style>
+<link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/site.css">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js"}}</script>
+<script type="module" src="site/lost.js"></script>
 </head>
-<body>
-<main>
-  <div aria-hidden="true">
-    <img src="site/pics/practice-0.webp" alt="" width="390" height="520">
-    <img src="site/pics/practice-1.webp" alt="" width="390" height="520">
-    <img src="site/pics/practice-2.webp" alt="" width="390" height="520">
-  </div>
-  <h1>This page doesn’t add up</h1>
-  <p>There is nothing at this address. Today’s Daily is still here.</p>
-  <a href="./">Go to Netto</a>
-</main>
+<body class="portal" data-page="home" data-world="teal">
+<div class="day" aria-hidden="true">
+  <picture><source media="(max-width:859px)" srcset="site/pics/lost-tall.webp">
+  <img src="site/pics/lost.webp" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div>
+</div>
+<div class="shell">
+  <header class="topbar"><a class="wordmark" href="./" aria-label="Netto · Home">Netto</a></header>
+  <main id="content"><section class="intro-day lost">
+    <h1>This page doesn’t add up</h1>
+    <p>There is nothing at this address. Today’s Daily is still here.</p>
+    <div class="start"><a class="play" href="./">Go to Netto</a></div>
+  </section></main>
+</div>
 <script>
   // Losse puzzels van Netto Classic bestaan niet meer.
   if (/\/(classic|puzzles|connections)\//.test(location.pathname)) location.replace(document.baseURI);
