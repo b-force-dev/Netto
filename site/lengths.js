@@ -2,11 +2,11 @@
 import * as THREE from 'three';
 import { makeStars } from './models.js';
 import { pom, dogMatte } from './animals.js';
-import { saturn, flyer, makeFlyer } from './craft.js';
+import { saturn, flyer } from './craft.js';
 import { landmark } from './landmarks.js';
-import { puff, puffs, vapour, terrain, wave, grass, moonGeo, pad, shadows } from './scenery.js';
-import { matte, daylight, sky, blot, blotGeo, blotMaterial } from './studio.js';
-import { Glows, V, clamp, ease, back, rnd, calm } from './worlds.js';
+import { puff, puffs, vapour, terrain, wave, moonGeo, pad } from './scenery.js';
+import { matte, daylight, sky, blot } from './studio.js';
+import { Glows, V, clamp, ease, rnd, calm } from './worlds.js';
 import { fmt } from './taal.js';
 
 const O = new THREE.Object3D(), M = new THREE.Matrix4(), C = new THREE.Color(), io = t => t * t * (3 - 2 * t);
@@ -14,7 +14,6 @@ const nice = v => { const p = 10 ** Math.floor(Math.log10(v)), q = v / p; return
 // Hoogtes in meters. "you" is een volwassene van ongeveer 1,75 m.
 const REFS = [['you', 1.75, 'you'], ['bus', 4.4, 'double-decker'], ['christ', 38, 'Christ the<br>Redeemer'], ['liberty', 93, 'Statue of<br>Liberty'], ['eiffel', 330, 'Eiffel Tower'], ['burj', 828, 'Burj Khalifa'], ['everest', 8849, 'Mount Everest']];
 const box = (c, o = {}) => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: c, ...o }));
-const solid = c => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: c, roughness: .7 }));
 const toward = (a, b, k) => Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * k);
 
 // Hoe breed de schaduw onder elk ding is, bij hoogte 1.
@@ -33,7 +32,7 @@ class Scale { // gedeeld: schaal, lat en herkenbare dingen
   poof() { this.g = 0; }
   haze(cam) { const d = cam ? cam.position.distanceTo(V(0, 4, 0)) : 20; this.scene.fog.near = d * 1.3; this.scene.fog.far = d * 3.6; }
   size() { return this.r === null ? this.n : Math.max(this.r, this.g); }
-  ref(list, k, m, on, dt, place) { const r = this.refs[k] ??= (() => { const x = new THREE.Mesh(landmark(k), matte()); x.k = 0; if (k !== 'court') x.spot = blot(this.scene, 1, 1, '#0d2030', .5); this.scene.add(x); return x; })(); r.k += ((on ? 1 : 0) - r.k) * (calm() ? 1 : 1 - Math.exp(-dt * 9)); r.visible = r.k > .02; if (r.visible) place(r, m); if (r.spot) { const [w, d] = SPOT[k], q = r.scale.x, lying = r.rotation.z !== 0; r.spot.visible = r.visible && q > .02; r.spot.position.set(r.position.x + (lying ? q * .5 : 0), .015, r.position.z); r.spot.scale.set(lying ? q * .62 : q * w, 1, q * d); r.spot.rotation.y = lying ? 0 : r.rotation.y; } return r; }
+  ref(list, k, m, on, dt, place) { const r = this.refs[k] ??= (() => { const x = new THREE.Mesh(landmark(k), matte()); x.k = 0; x.spot = blot(this.scene, 1, 1, '#0d2030', .5); this.scene.add(x); return x; })(); r.k += ((on ? 1 : 0) - r.k) * (calm() ? 1 : 1 - Math.exp(-dt * 9)); r.visible = r.k > .02; if (r.visible) place(r, m); if (r.spot) { const [w, d] = SPOT[k], q = r.scale.x; r.spot.visible = r.visible && q > .02; r.spot.position.set(r.position.x, .015, r.position.z); r.spot.scale.set(q * w, 1, q * d); r.spot.rotation.y = r.rotation.y; } return r; }
 }
 
 /* ---------- staand: raket naast de Eiffeltoren ---------- */

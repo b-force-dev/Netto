@@ -192,16 +192,12 @@ export class FlightWorld {
     this.folk = [['stand', -1.5, -9.4, .4], ['wave', 2.2, 8.9, .9], ['wave', 34.5, -9.6, .1]].map(([pose, x, z, turn]) => { const m = new THREE.Mesh(person(pose, brothers[pose]), mat); s.add(m); return { m, x, z, turn }; });
     this.clouds = puffs(s, '#ffffff', 8, { fog:false });
     this.plane = makeFlyer(); this.flyer = this.plane.g; this.shadow = blot(s, 1, 1, '#4a3312', .5);
-    const lay = c => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color:c, roughness:.8 })); this.strip = lay('#e0452f'); this.ghost = lay('#8a5a33'); this.ghost.material.transparent = true; this.ghost.material.opacity = .38; this.goal = lay('#fff8ea');
+    const lay = c => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color:c, roughness:.8 })); this.strip = lay('#e0452f'); this.goal = lay('#fff8ea');
     const g = bake((q, { box }) => { box(q, '#9a6a3e', -9, .1, 0, 18.3, .1, .12); for (let i = 0; i < 10; i++) box(q, '#7d5230', -17.6 + i * 1.92, .035, 0, .2, .08, 1.1); }); this.rail = new THREE.Mesh(g, mat);
-    s.add(this.flyer, this.strip, this.ghost, this.goal, this.rail); this.reset();
+    s.add(this.flyer, this.strip, this.goal, this.rail); this.reset();
   }
-  reset() { this.n = 0; this.g = 0; this.r = null; this.h = 0; this.V = NEAR; this.built = 0; }
+  reset() { this.n = 0; this.h = 0; this.V = NEAR; this.built = 0; }
   set(n) { this.n = n; }
-  freeze() { this.g = this.n; this.r = 0; }
-  add(i) { this.r = i + 1; }
-  poof() { this.g = 0; }
-  size() { return this.r === null ? this.n : Math.max(this.r, this.g); }
 
   /* Zet het decor neer voor deze schaal. Alleen nodig als de schaal of het beeld verandert. */
   build(s, f, lift) {
@@ -234,19 +230,18 @@ export class FlightWorld {
     for (const k in CAP) { const m = this.kit[k]; m.count = count[k]; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } this.spots.count = spots; this.spots.instanceMatrix.needsUpdate = true; this.count = count;
   }
   update(now, dt, cam) {
-    const n = this.size(), main = this.r === null ? n : this.r, still = calm(); this.empty = !n && this.r === null;
-    this.h = main ? this.h > .5 ? toward(this.h, main, still ? 1 : 1 - Math.exp(-dt * 6)) : still ? main : Math.min(main, .6) : still ? 0 : this.h * Math.exp(-dt * 8);
+    const n = this.n, still = calm(); this.empty = !n;
+    this.h = n ? this.h > .5 ? toward(this.h, n, still ? 1 : 1 - Math.exp(-dt * 6)) : still ? n : Math.min(n, .6) : still ? 0 : this.h * Math.exp(-dt * 8);
     const goal = Math.max(NEAR, n * 1.22); this.V = toward(this.V, goal, still ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(this.V / goal - 1) < .0015) this.V = goal;
     const s = this.s = 9.2 / this.V, d = Math.min(this.h, this.V) * s, f = Math.max(s, .1), up = smooth(.2, 6, this.h), lift = this.lift = Math.max(1.9 * s, .4) * up; this.land.set(this.V); this.land.u.uTime.value = still ? 0 : now;
     const key = `${this.V.toFixed(4)}/${this.stage.rect.w | 0}/${this.stage.rect.h | 0}`; if (key !== this.built) { this.built = key; this.build(s, f, Math.max(1.9 * s, .4)); }
     const dist = cam ? Math.max(15, cam.position.distanceTo(V(0, 1, 0))) : 18; this.scene.fog.near = dist * 1.25; this.scene.fog.far = dist * 3.3;
     if (cam) { cam.getWorldDirection(D); D.y = 0; D.normalize().multiplyScalar(this.scene.fog.far).add(cam.position).y = 0; const y = D.project(cam).y * .5 + .5; this.air.h.value = [0, y - .02, y + .05, y + .2]; }
     // de neus van de Flyer staat precies op de afstand
-    this.flyer.scale.setScalar(f); this.flyer.position.set(X0 + d - 3.44 * f, .11 * s + lift + (still ? 0 : Math.sin(now * 2.3) * .05 * up), 0); this.flyer.rotation.set(up * -.03, Math.PI / 2, still ? 0 : Math.sin(now * 1.4) * .045 * up, 'YXZ'); this.plane.spin(still ? 0 : now * (main ? 26 : 5));
+    this.flyer.scale.setScalar(f); this.flyer.position.set(X0 + d - 3.44 * f, .11 * s + lift + (still ? 0 : Math.sin(now * 2.3) * .05 * up), 0); this.flyer.rotation.set(up * -.03, Math.PI / 2, still ? 0 : Math.sin(now * 1.4) * .045 * up, 'YXZ'); this.plane.spin(still ? 0 : now * (n ? 26 : 5));
     this.shadow.position.set(this.flyer.position.x + lift * .2, .034, -lift * .1); this.shadow.scale.set(3.3 * f, 1, 7.4 * f); this.shadow.material.opacity = .52 - Math.min(.2, lift * .3);
     this.rail.visible = s > .03; this.rail.scale.setScalar(s); this.rail.position.set(X0, 0, 0);
     const w = Math.max(.1, .9 * s); this.strip.visible = d > .01; this.strip.position.set(X0 + d / 2, .014, 0); this.strip.scale.set(Math.max(.001, d), .02, w); this.goal.visible = d > .12; this.goal.position.set(X0 + d, .016, 0); this.goal.scale.set(.05, .028, w * 2.2);
-    this.ghost.visible = this.g > 0; this.ghost.position.set(X0 + this.g * s / 2, .008, 0); this.ghost.scale.set(Math.max(.001, this.g * s), .012, w * 1.7);
     const man = smooth(.02, .035, s); for (const p of this.folk) { p.m.visible = man > 0; p.m.position.set(X0 + p.x * s, 0, p.z * s); p.m.rotation.y = p.turn; p.m.scale.setScalar(Math.max(.001, 1.75 * s * man)); }
     for (let i = 0; i < 8; i++) { const x = ((i * 8.3 + (still ? 0 : now * .12)) % 66) - 56; O.position.set(x, 4.6 + rnd(i + 5) * 2.2, -38 - rnd(i) * 9); O.rotation.set(0, i * 2, 0); O.scale.setScalar(.55 + rnd(i + 2) * .6); O.updateMatrix(); this.clouds.setMatrixAt(i, O.matrix); } this.clouds.instanceMatrix.needsUpdate = true;
   }

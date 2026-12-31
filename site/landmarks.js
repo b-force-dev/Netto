@@ -164,21 +164,7 @@ function everest() {
   return join([[g]]);
 }
 
-function court() {
-  const L = [[box(1.28, .006, .76, .5, .001, 0), '#3f8f6b'], [box(1.0, .004, .4615, .5, .005, 0), '#2d6fc2']], white = '#f7f9ff';
-  const line = (w, d, x, z) => L.push([box(w, .002, d, x, .0078, z), white]);
-  for (const z of [-.229, .229, -.173, .173]) line(1, .0045, .5, z);
-  for (const x of [.002, .998]) line(.006, .4615, x, 0);
-  for (const x of [.231, .769]) line(.0045, .346, x, 0);
-  line(.538, .0045, .5, 0);
-  for (const z of [-.262, .262]) L.push([new THREE.CylinderGeometry(.0035, .0035, .05, 10).translate(.5, .03, z), '#24324a']);
-  for (let i = 0; i < 27; i++) L.push([box(.0012, .034, .0012, .5, .025, -.25 + i * .5 / 26), '#d9e2f2']);
-  for (let i = 0; i < 5; i++) L.push([box(.0012, .0012, .52, .5, .012 + i * .007, 0), '#d9e2f2']);
-  L.push([box(.004, .006, .524, .5, .044, 0), white], [box(.004, .034, .004, .5, .025, 0), white]);
-  return join(L);
-}
-
-const make = { bus, christ, liberty, eiffel, burj, everest, court, you:() => person('wave') };
+const make = { bus, christ, liberty, eiffel, burj, everest, you:() => person('wave') };
 export function landmark(k) {
   if (!cache.has(k)) cache.set(k, make[k]());
   return cache.get(k);
