@@ -59,7 +59,7 @@ export function sungallery(root,kit,item) {
       wallFar.count=clamp(count-NEAR,0,FAR); wallRight.count=pane.count=Math.min(FAR+NEAR+1,count+1); lampFar.count=clamp(Math.floor(len*BAY/STEP-.4)-5,0,32); torchFar.count=clamp((count-1)*2,0,FAR*2); halo.count=20+NEAR; end.position.z=-len*BAY; end.visible=len<FAR+NEAR-1; floor.position.z=vault.position.z=BEFORE*BAY; floor.scale.z=vault.scale.z=(end.visible?len+BEFORE:150)*BAY;
       cloth.m.uniforms.uOpen.value=smooth(0,1,s.on); drapes.visible=s.on<.999; drapes.count=Math.min(14,count);
       const spot=Math.floor(arches), work=!few&&n<MOST&&arches-spot>.02; rung.visible=work; if (work) { rung.position.set(-W+1.05,0,-(spot+.5)*BAY-1.02); rung.rotation.set(0,Math.PI/2,0); rung.rotation.set(-.215,Math.PI/2,0,'YXZ'); }
-      const all=smooth(3.75,5.2,l); U.uGlass.value=all; U.uHaze.value=mix(.0055,.0125,smooth(2.75,3.2,l));
+      const all=smooth(3.75,5.2,l); U.uGlass.value=all; U.uHaze.value=mix(.0055,.0125,smooth(2.95,3.3,l));
       sun.position.set(3.4,9.5,2.5); sun.target.position.set(-W,2.2,-7);
 
       // Kader: van dichtbij bij een handvol spiegels, daarna de zaal in.
