@@ -9,7 +9,7 @@ import { glowTexture } from '../models.js';
 import { smooth, follow } from './diorama.js';
 import { lens, pan, dark, paint } from './lens.js';
 
-const EXACT=1300, HIGH=48, MID=250, FLOOD=3200, PITCH=.46, FRONT=5, DROP=-.7, tau=Math.PI*2;
+const EXACT=1300, HIGH=48, MID=250, FLOOD=2800, PITCH=.46, FRONT=5, DROP=-.7, tau=Math.PI*2;
 const mix=(a,b,k)=>a+(b-a)*k;
 
 /* ---------- schoen ----------
@@ -263,7 +263,7 @@ export function bach(root,kit) {
   function aim(n) {
     const R=Math.sqrt(Math.min(n,EXACT)*PITCH*PITCH*2/Math.PI), big=clamp((Math.log10(Math.max(1,n))-2)/1.2);
     if (n<=0) { goal.look.set(.22,.72,-.7); Object.assign(goal,{ turn:-.16,up:.19,w:3.0,h:2.6 }); }
-    else if (n<=EXACT) { const r=Math.max(0,R-.4), out=smooth(3.2,7,R); goal.look.set(mix(.20,0,clamp(r)),mix(.40,.32,clamp(r/3))+1.0*out,mix(-.05,.2,clamp(r/2))+R*mix(.24,.42,out)); Object.assign(goal,{ turn:mix(-.16,0,clamp(r/4)),up:.20+.18*clamp(r/2)-.02*out,w:mix(1.6,2.6,clamp(r))+Math.max(0,r-1)*1.8,h:mix(1.42,1.95,clamp(r))+Math.max(0,r-1)*1.3 }); }
+    else if (n<=EXACT) { const r=Math.max(0,R-.4), out=smooth(3.2,7,R); goal.look.set(mix(.20,0,clamp(r)),mix(.40,.32,clamp(r/3))+1.0*out,mix(-.05,.2,clamp(r/2))+R*mix(.24,.42,out)); Object.assign(goal,{ turn:mix(-.16,0,clamp(r/4)),up:.20+.18*clamp(r/2)-.02*out,w:mix(1.6,2.95,clamp(r))+Math.max(0,r-1)*1.8,h:mix(1.42,1.95,clamp(r))+Math.max(0,r-1)*1.3 }); }
     else { goal.look.set(.5,DROP+flood*1.03+2.5,FRONT); Object.assign(goal,{ turn:-.05,up:.10,w:10.5,h:10.5 }); }
   }
   const walk=follow(7); let want=0, seen=-1, first=true, party=0, real=false, blinkAt=0;

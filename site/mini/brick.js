@@ -204,7 +204,7 @@ export function brick(root,kit) {
       const key=n.toFixed(2)+hour.toFixed(2);
       if (key!==seen) { seen=key; const night=daylight(hour), museum=L>4.55, ruin=smooth(5.0,6.35,L);
         age.dust.value=smooth(2.5,4.1,L)*(museum?.75:1); age.moss.value=smooth(4.7,6.2,L); age.ruin.value=ruin;
-        const level=n<=0?1:clamp(1-n/6.5,.10,1)*(1-smooth(2.0,2.9,L)*.9); coffee.position.y=mix(.24,1.50,level); coffee.scale.setScalar(mix(.93,1,level)); coffee.visible=L<3; steam.uniforms.power.value=smooth(4.2,.6,n)*.9; steam.mesh.visible=n<4.2;
+        const level=n<=0?1:clamp(1-Math.max(0,n-1)/5.5,.10,.96)*(1-smooth(2.0,2.9,L)*.9); coffee.position.y=mix(.24,1.50,level); coffee.scale.setScalar(mix(.93,1,level)); coffee.visible=L<3; steam.uniforms.power.value=smooth(4.2,.6,n)*.9; steam.mesh.visible=n<4.2;
         const state=n<.6?0:n<4.5?1:2; bread.forEach((m,i)=>m.visible=i===state); crumbs.visible=n>=.6&&L<4.5; const rot=smooth(1.6,2.5,L); mould.count=Math.round(230*rot); mould.visible=rot>0; const eaten=smooth(3.9,3.3,L); food.visible=eaten>.02; food.scale.setScalar(Math.max(.02,eaten));
         const on=night*(L<3.3?1:0); bulb.intensity=150*on; bulbMesh.material.color.setRGB(.55+2*on,.5+1.6*on,.42+.9*on); haze.material.opacity=.75*on; lit.forEach(m=>m.material.opacity=night);
         grow(smooth(.9,3.9,L)*(museum?.8:1)); climb(smooth(3.35,4.9,L)*.85+.15*ruin,museum); light.visible=L<4.55; silk.opacity=.62*smooth(2.65,3.5,L); webs.forEach((w,i)=>w.visible=silk.opacity>.01&&(i<2?ruin<.4:!museum)); show.visible=museum; set.position.y=museum?.42:0; cup.position.x=museum?-3.75:-2.65; dish.position.x=museum?4.9:2.7; spots[0].position.x=cup.position.x; spots[1].position.x=dish.position.x; spots[2].visible=!museum;
