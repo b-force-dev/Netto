@@ -14,8 +14,12 @@ create table if not exists netto_private.accounts (
   -- Onder dit nummer staan de uitslagen in daily_results. Wie het kent, kan uitslagen insturen: nooit aan anderen geven.
   player uuid not null unique,
   hidden boolean not null default false,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  -- Het gekozen beeld: het nummer van een puzzel, of niets. De site toont het alleen als die puzzel al een Daily was.
+  picture smallint check (picture between 1 and 9999)
 );
+-- Stond de tabel er al zonder beeld, dan komt de kolom er hier bij.
+alter table netto_private.accounts add column if not exists picture smallint check (picture between 1 and 9999);
 create unique index if not exists accounts_name on netto_private.accounts (lower(name));
 
 -- Een ingelogde browser. De sleutel zelf staat alleen in die browser; hier staat de sha256 ervan.
@@ -277,7 +281,7 @@ begin
   who := netto_private.account_of(p_token, true);
   if who.id is null then return jsonb_build_object('status', 'expired'); end if;
   perform netto_private.save_results(who.player, p_results, p_offset);
-  return jsonb_build_object('status', 'ok', 'id', who.id, 'name', who.name, 'player', who.player, 'results', (
+  return jsonb_build_object('status', 'ok', 'id', who.id, 'name', who.name, 'picture', who.picture, 'player', who.player, 'results', (
     select coalesce(jsonb_agg(jsonb_build_object('day', r.day, 'puzzle', r.puzzle, 'guesses', jsonb_build_array(r.g1, r.g2, r.g3),
       'score', r.score, 'own', r.own_day) order by r.day), '[]')
     from netto_private.daily_results r where r.player = who.player));
@@ -305,6 +309,19 @@ begin
   exception when unique_violation then return jsonb_build_object('status', 'taken');
   end;
   return jsonb_build_object('status', 'ok', 'name', clean);
+end $$;
+
+-- ok, picture (geen geldig nummer) of expired. Zonder nummer verdwijnt het beeld.
+-- Of de speler die puzzel echt heeft gespeeld, weet de server niet zeker. De site laat een onbekend of toekomstig nummer weg.
+create or replace function public.netto_account_picture(p_token text, p_picture integer)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare who netto_private.accounts;
+begin
+  who := netto_private.account_of(p_token, true);
+  if who.id is null then return jsonb_build_object('status', 'expired'); end if;
+  if p_picture not between 1 and 9999 then return jsonb_build_object('status', 'picture'); end if;
+  update netto_private.accounts set picture = p_picture where id = who.id;
+  return jsonb_build_object('status', 'ok', 'picture', p_picture);
 end $$;
 
 -- ok, wrong (oude wachtwoord), password (nieuwe mag niet), busy of expired.
@@ -360,27 +377,27 @@ end $$;
 create or replace function public.netto_leaderboard(p_day date, p_player uuid)
 returns jsonb language sql stable security definer set search_path = '' as $$
   with played as (
-    select r.day, r.player, r.score, r.created_at, a.name
+    select r.day, r.player, r.score, r.created_at, a.name, a.picture
     from netto_private.daily_results r join netto_private.accounts a using (player)
     where not a.hidden and r.on_time and r.day between p_day - 400 and p_day
   ), today as (
     select rank() over (order by score desc) as place, row_number() over (order by score desc, created_at, player) as line,
-      name, score::integer as value, player = p_player as you
+      name, picture, score::integer as value, player = p_player as you
     from played where day = p_day
   ), runs as (
     -- Dagen op rij krijgen dezelfde start: de datum min het volgnummer.
-    select player, name, count(*)::integer as value, max(day) as last
-    from (select player, name, day, day - (row_number() over (partition by player order by day))::integer as start from played) d
-    group by player, name, start
+    select player, name, picture, count(*)::integer as value, max(day) as last
+    from (select player, name, picture, day, day - (row_number() over (partition by player order by day))::integer as start from played) d
+    group by player, name, picture, start
   ), streaks as (
     select rank() over (order by value desc) as place, row_number() over (order by value desc, name) as line,
-      name, value, player = p_player as you
+      name, picture, value, player = p_player as you
     from runs where last >= p_day - 1
   )
   select jsonb_build_object(
-    'today', (select coalesce(jsonb_agg(jsonb_build_object('place', place, 'name', name, 'value', value, 'you', you) order by line), '[]')
+    'today', (select coalesce(jsonb_agg(jsonb_build_object('place', place, 'name', name, 'picture', picture, 'value', value, 'you', you) order by line), '[]')
       from today where line <= 50 or you),
-    'streaks', (select coalesce(jsonb_agg(jsonb_build_object('place', place, 'name', name, 'value', value, 'you', you) order by line), '[]')
+    'streaks', (select coalesce(jsonb_agg(jsonb_build_object('place', place, 'name', name, 'picture', picture, 'value', value, 'you', you) order by line), '[]')
       from streaks where line <= 50 or you));
 $$;
 
@@ -394,7 +411,7 @@ begin
   loop execute format('revoke all on function %s from public, anon, authenticated', f); end loop;
   for f in select p.oid::regprocedure from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in (
     'netto_account_login', 'netto_account_create', 'netto_account_progress', 'netto_account_logout', 'netto_account_rename',
-    'netto_account_password', 'netto_account_delete', 'netto_leaderboard')
+    'netto_account_picture', 'netto_account_password', 'netto_account_delete', 'netto_leaderboard')
   loop
     execute format('revoke all on function %s from public', f);
     execute format('grant execute on function %s to anon, authenticated', f);

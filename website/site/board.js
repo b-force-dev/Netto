@@ -6,6 +6,7 @@ import { board } from './others.js';
 import { account } from './session.js';
 import { signForm } from './account.js';
 import { gameLink } from './game.js';
+import { face } from './catalog.js';
 
 const first = 10;
 
@@ -38,7 +39,7 @@ export async function showBoard() {
   }
   function mine() {
     const me = account(), box = $('#mine');
-    if (me?.token) box.innerHTML = `<p class="me">${esc(me.name)}<a class="subtle" href="${href('account')}" aria-label="${names.account}" title="${names.account}">${icon('settings')}</a></p>
+    if (me?.token) box.innerHTML = `<p class="me">${face(me.name, me.picture)}<span>${esc(me.name)}</span><a class="subtle" href="${href('account')}" aria-label="${names.account}" title="${names.account}">${icon('settings')}</a></p>
         ${read('result.daily.' + today) ? '<dl class="figures"></dl>' : playLink()}`;
     else if (me || result) signForm(box, 'create', inside);
     else {
@@ -66,7 +67,7 @@ export async function showBoard() {
     }
     const shown = all ? rows : rows.filter((row, i) => i < first || row.you);
     box.innerHTML = `<ol>${shown.map((row, i) => `<li ${row.you ? 'class="you" aria-current="true"' : ''} ${rows.indexOf(row) > i ? 'data-gap' : ''}>
-      <span>${fmt(row.place)}</span><b>${esc(row.name)}</b>
+      <span>${fmt(row.place)}</span>${face(row.name, row.picture)}<b>${esc(row.name)}</b>
       <strong>${fmt(row.value)}${tab === 'streaks' ? `<small> ${row.value === 1 ? t('dag', 'day') : t('dagen', 'days')}</small>` : ''}</strong></li>`).join('')}</ol>
       ${rows.length > shown.length ? `<button class="subtle" id="all-ranks">${t('Toon de top 50', 'Show top 50')}${icon('down')}</button>` : ''}`;
     if ($('#all-ranks')) $('#all-ranks').onclick = () => { all = true; list(); };

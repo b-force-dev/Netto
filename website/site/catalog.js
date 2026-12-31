@@ -2,8 +2,8 @@ import bank from './bank/library.js';
 import { PUZZLES } from './puzzles.js';
 import { translate, local, t } from './taal.js';
 import { asset } from './address.js';
-import { dailyId } from './rules.js';
-import { read } from './store.js';
+import { dailyId, dateKey, firstDay, shiftDay } from './rules.js';
+import { read, results } from './store.js';
 
 const worlds = translate(PUZZLES);
 const worldArt = { 1: ['bolt', 'dog', 'jet'], 5: ['elephant', 'plane', 'paper'], 13: ['dog', 'plane', 'rocket'] };
@@ -88,3 +88,20 @@ export async function loadScenes(puzzle) {
 const byNumber = number => library.find(p => p.id === number);
 // Wie een dag al speelde, houdt de puzzel die er toen stond, ook als de volgorde daarna verandert.
 export const puzzleOf = day => byNumber(read('result.daily.' + day)?.id) || byNumber(dailyId(day));
+
+// De puzzels waarvan een beeld bij een naam mag staan: die van de Daily's vóór vandaag. Het nummer komt van een andere speler,
+// dus een onbekend of toekomstig nummer telt niet. Komt een puzzel vandaag terug, dan ziet alleen wie hem al speelde het beeld.
+let portraits;
+export function maybePortrait(id, today = dateKey()) {
+  if (portraits?.today !== today) {
+    portraits = { today, ids:new Set() };
+    for (let day = firstDay; day < today; day = shiftDay(day, 1)) portraits.ids.add(dailyId(day));
+  }
+  return portraits.ids.has(id) && id in covers && (id !== dailyId(today) || results('daily').some(r => r.id === id));
+}
+// Waaruit een speler kan kiezen: eigen gespeelde puzzels, de nieuwste dag eerst.
+export const myPortraits = () => [...new Set(results('daily').sort((a, b) => b.key.localeCompare(a.key)).map(r => r.id))]
+  .filter(id => maybePortrait(id)).map(byNumber);
+// Het ronde beeld bij een naam. De eerste letter staat eronder, en blijft staan zonder beeld.
+export const face = (name, id) => `<i class="face" aria-hidden="true">${/^[\p{L}\p{N}]/u.exec(name)?.[0].toUpperCase() ?? ''}${
+  maybePortrait(id) ? `<img src="${picture(id, covers[id])}" alt="" width="390" height="520" loading="lazy" decoding="async">` : ''}</i>`;

@@ -1,6 +1,7 @@
 import { LOCALE, fmt, t } from './taal.js';
 import { asDate, dateKey, firstDay, secondsToMidnight, shiftDay } from './rules.js';
 import { dailyStreak, read } from './store.js';
+import { face } from './catalog.js';
 
 export const $ = selector => document.querySelector(selector);
 import { params } from './address.js';
@@ -64,14 +65,14 @@ const glyphs = { leaderboard:'trophy', submit:'pen', account:'person', about:'in
 const label = id => id === 'about' ? t('Over', 'About') : names[id];
 
 export function header(page) {
-  const days = dailyStreak().current;
+  const days = dailyStreak().current, me = read('account');
   const tool = (id, label = names[id], content = icon(id), extra = '') =>
     `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''}>${content}</a>`;
   return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     <nav aria-label="${t('Snel naar', 'Shortcuts')}">
     ${['how', 'calendar', 'leaderboard', 'account'].map(id => id === 'calendar'
       ? tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), days ? icon('flame') + days : icon('calendar'), days ? 'streak' : '')
-      : tool(id, id === 'account' ? esc(read('account')?.name || names.account) : names[id], icon(glyphs[id] || id))).join('')}</nav></header>`;
+      : tool(id, id === 'account' ? esc(me?.name || names.account) : names[id], id === 'account' && me?.token ? face(me.name, me.picture) : icon(glyphs[id] || id))).join('')}</nav></header>`;
 }
 // Het menu laat meteen iets zien: de Daily van vandaag, deze week en de top drie.
 function menuContent(page) {

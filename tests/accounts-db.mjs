@@ -122,7 +122,7 @@ test('Zonder rechten op tabellen en hulpfuncties', async () => {
 test('Alleen de bedoelde functies staan open', async () => {
   const open = allowed.filter(row => row.zonder_inloggen).map(row => row.functie);
   assert.deepEqual(open, ['netto_account_create', 'netto_account_delete', 'netto_account_login', 'netto_account_logout', 'netto_account_password',
-    'netto_account_progress', 'netto_account_rename', 'netto_daily_compare', 'netto_leaderboard', 'netto_submit_question', 'netto_track']);
+    'netto_account_picture', 'netto_account_progress', 'netto_account_rename', 'netto_daily_compare', 'netto_leaderboard', 'netto_submit_question', 'netto_track']);
   assert.deepEqual(allowed.filter(row => !row.zonder_inloggen).map(row => row.functie), ['is_admin', 'netto_admin_usage']);
   // Een nieuwe functie of tabel begint dicht, ook met de ruime standaardrechten van Supabase.
   await db.exec('create function public.later() returns integer language sql as $$ select 1 $$; create table public.later_table (id integer)');
@@ -357,9 +357,43 @@ test('Ranglijst: alleen accounts, geen spelernummers', async () => {
   assert.deepEqual(board.today.filter(row => row.you).map(row => row.name), ['Oscar']);
   assert.equal(board.streaks.find(row => row.you).value, 2);
   assert.ok(!/[0-9a-f]{8}-[0-9a-f]{4}/.test(JSON.stringify(board)));
-  assert.deepEqual(Object.keys(board.today[0]).sort(), ['name', 'place', 'value', 'you']);
+  assert.deepEqual(Object.keys(board.today[0]).sort(), ['name', 'picture', 'place', 'value', 'you']);
   await db.exec(`update netto_private.accounts set hidden = true where name = 'Oscar'`);
   assert.ok(!(await call('netto_leaderboard', { p_day:today, p_player:me })).today.some(row => row.name === 'Oscar'));
+});
+
+test('Beeld kiezen: alleen met een sleutel en een geldig nummer', async () => {
+  await fresh();
+  const mine = await create('Fleur', 'lang genoeg', uuid(), [result(today, 77)]), other = await create('Willem', 'lang genoeg', uuid(), [result(today, 76)]);
+  const pick = (p_picture, p_token = mine.token) => account('picture', { p_token, p_picture });
+  const shown = async name => {
+    const board = await call('netto_leaderboard', { p_day:today, p_player:uuid() });
+    return ['today', 'streaks'].map(list => board[list].find(row => row.name === name).picture);
+  };
+  assert.equal((await progress(mine.token)).picture, null);
+  assert.deepEqual(await shown('Fleur'), [null, null]);
+  assert.deepEqual(await pick(13), { status:'ok', picture:13 });
+  assert.equal((await progress(mine.token)).picture, 13);
+  assert.deepEqual(await shown('Fleur'), [13, 13]);
+  assert.deepEqual(await shown('Willem'), [null, null]);
+  assert.equal((await progress(other.token)).picture, null);
+  for (const wrong of [0, -1, 10000, 70000, 2147483647]) assert.deepEqual(await pick(wrong), { status:'picture' });
+  for (const token of [null, '', 'x']) assert.deepEqual(await pick(5, token), { status:'expired' });
+  assert.deepEqual(await shown('Fleur'), [13, 13]);
+  await assert.rejects(db.query(`update netto_private.accounts set picture = 0 where name = 'Fleur'`), /check constraint/);
+  // Het beeld blijft bij een andere naam of een nieuw wachtwoord, en een oude sleutel kan het daarna niet meer wijzigen.
+  const there = await login('Fleur', 'lang genoeg');
+  assert.equal(there.picture, 13);
+  assert.equal((await account('password', { p_token:mine.token, p_old:'lang genoeg', p_new:'nieuw wachtwoord' })).status, 'ok');
+  assert.deepEqual(await pick(5, there.token), { status:'expired' });
+  assert.equal((await account('rename', { p_token:mine.token, p_name:'Fleur B' })).status, 'ok');
+  assert.deepEqual(await shown('Fleur B'), [13, 13]);
+  // Kiezen is geen inlogpoging: het telt niet mee voor de rem.
+  const tries = () => one(`select coalesce(sum(tries), 0)::integer from netto_private.account_tries`), had = await tries();
+  assert.deepEqual(await pick(null), { status:'ok', picture:null });
+  assert.equal(await tries(), had);
+  assert.deepEqual(await shown('Fleur B'), [null, null]);
+  await pick(42);
 });
 
 test('Verwijderen: wachtwoord nodig, daarna is alles weg', async () => {
@@ -436,9 +470,19 @@ test('Bezoeken tellen werkt nog, met een plafond per dag', async () => {
 test('Alles nog een keer draaien wist niets', async () => {
   const count = () => rows(`select (select count(*) from netto_private.accounts)::integer a, (select count(*) from netto_private.account_sessions)::integer s,
     (select count(*) from netto_private.daily_results)::integer r, (select count(*) from public.question_submissions)::integer q, (select count(*) from netto_private.usage_events)::integer u`);
+  const pictures = () => rows('select name, picture from netto_private.accounts where picture is not null');
+  const checks = () => one(`select count(*)::integer from pg_constraint where conrelid = 'netto_private.accounts'::regclass and contype = 'c'`);
   const had = await count(), open = allowed;
   await runAll();
   assert.deepEqual(await count(), had);
+  assert.deepEqual(await pictures(), [{ name:'Fleur B', picture:42 }]);
+  assert.equal(await checks(), 1);
+  // Een tabel van vóór de beelden krijgt de kolom er alsnog bij.
+  await db.exec('alter table netto_private.accounts drop column picture');
+  await db.exec(sql('accounts'));
+  assert.deepEqual(await count(), had);
+  assert.equal(await checks(), 1);
+  assert.deepEqual(await pictures(), []);
   assert.deepEqual(allowed, open);
   assert.equal((await login('Jonas', 'lang genoeg')).status, 'ok');
   // Ook als accounts.sql na beveilig.sql nog eens los wordt gedraaid.
@@ -452,17 +496,15 @@ test('Rekentijd bij een bestaande en een onbekende naam', async () => {
   await fresh();
   assert.equal((await create('Zwaar', 'lang genoeg', uuid())).status, 'ok');
   assert.match(await one(`select password from netto_private.accounts where name = 'Zwaar'`), /^\$2a\$10\$/);
-  const time = async name => {
-    const times = [];
-    for (let i = 0; i < 5; i++) {
-      await fresh();
-      const start = performance.now();
-      await login(name, 'fout wachtwoord');
-      times.push(performance.now() - start);
-    }
-    return times.sort((a, b) => a - b)[0];
-  };
-  const [known, unknown] = [await time('Zwaar'), await time('Bestaatniet')];
+  // Om en om, anders telt een druk moment op de computer maar voor één van de twee mee.
+  const times = { Zwaar:[], Bestaatniet:[] };
+  for (let i = 0; i < 5; i++) for (const name of Object.keys(times)) {
+    await fresh();
+    const start = performance.now();
+    await login(name, 'fout wachtwoord');
+    times[name].push(performance.now() - start);
+  }
+  const [known, unknown] = Object.values(times).map(list => Math.min(...list));
   console.log(`  bestaande naam ${known.toFixed(0)} ms, onbekende naam ${unknown.toFixed(0)} ms (snelste van 5)`);
   assert.ok(Math.max(known, unknown) / Math.min(known, unknown) < 1.5);
 });

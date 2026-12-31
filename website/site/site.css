@@ -20,8 +20,8 @@ html:has(.portal) { height:auto; min-height:100%; background:var(--blue) }
   height:auto; min-height:100vh; min-height:100dvh; overflow:visible; display:block;
   --fg:#fff; background:var(--bg); color:var(--fg);
 }
-/* Alleen het startscherm en About krijgen de kleur van hun beeld. */
-.portal:not([data-page=home],[data-page=about],[data-page=calendar]) { --bg:var(--blue) }
+/* Een pagina met een beeld krijgt de kleur daarvan, de rest is blauw. */
+.portal:not([data-page=home],[data-page=about],[data-page=calendar],[data-page=stats][data-world]) { --bg:var(--blue) }
 .portal a { color:inherit; text-decoration:none }
 .portal :is(h1,h2,h3,ul,ol,figure) { margin:0 }
 .portal h1 { font:400 clamp(36px,4.6vw,58px)/1.05 var(--head); letter-spacing:-.03em; text-wrap:balance }
@@ -510,6 +510,8 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .dates a[aria-current]:not(.got) { color:var(--blue); background:#fff }
 .dates a[aria-current]:not(.got)>.icon { opacity:1 }
 .dates .got[aria-current] { box-shadow:0 0 0 2px var(--blue),0 0 0 5px #fff }
+.dates .late { position:absolute; right:7px; bottom:7px; display:grid; padding:3px; border-radius:50%; color:#fff; background:#04204ab8 }
+.dates .late .icon { width:17px; height:17px }
 .dates .arriving { z-index:2 }
 .dates .arriving img { animation:land .8s .25s cubic-bezier(.2,.8,.3,1) backwards }
 @keyframes land { from { opacity:0; transform:scale(1.7) } }
@@ -551,6 +553,8 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .weekdays { font-size:13px }
   .dates>* { border-radius:10px }
   .dates b { left:6px; top:4px; font-size:15px }
+  .dates .late { right:4px; bottom:4px; padding:2px }
+  .dates .late .icon { width:14px; height:14px }
 }
 /* Pagina's met een 3D-beeld: About, How to play en de pagina die niet bestaat. */
 [data-page=about] { --light:var(--soft); overflow-x:clip }
@@ -650,3 +654,58 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 @keyframes glow { from { opacity:0 } }
 .portal[data-page=calendar] .dates a[aria-current]:not(.got) { color:var(--bg) }
 .dates .got[aria-current] { box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 60%,#000),0 0 0 5px #fff }
+/* Beeld bij een naam: op Account, de ranglijst en in de bovenbalk. */
+.face {
+  position:relative; flex:none; display:grid; place-items:center; width:1.9em; height:1.9em; border-radius:50%; overflow:hidden;
+  background:var(--tile-on); font-style:normal; font-weight:700; line-height:1;
+}
+.face img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.tool .face { width:34px; height:34px; font-size:16px }
+#ranks li:has(.face) { grid-template-columns:44px 30px minmax(0,1fr) auto; column-gap:10px }
+#ranks .face { width:30px; height:30px; font-size:14px }
+#ranks .you .face { background:#12489124 }
+.lead .me .face { width:56px; height:56px; font-size:24px }
+.ranking #mine .me+.play { margin-top:20px }
+.me>span { min-width:0; overflow:hidden; text-overflow:ellipsis }
+.panel .who { display:flex; align-items:center; gap:16px; font-size:26px; margin-bottom:22px }
+.who .face { width:92px; height:92px; font-size:38px }
+.change summary .face { margin-left:auto; width:38px; height:38px; font-size:17px }
+.faces { display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr)); gap:12px; padding:6px 0 14px }
+.portal .faces button { display:grid; place-items:center; padding:4px; aspect-ratio:1; border-radius:50%; transition:box-shadow .16s }
+.faces .face { width:100%; height:100%; font-size:24px }
+.faces .face:has(img) { color:transparent }
+.faces [aria-pressed=true] { box-shadow:inset 0 0 0 3px #fff }
+.faces~p { padding-bottom:20px; font-size:15px; line-height:1.45; color:var(--light) }
+.faces~.wrong { color:#ffd0a8 }
+.faces~.wrong:empty { display:none }
+@media(hover:hover) { .faces button:not([aria-pressed=true]):hover { box-shadow:inset 0 0 0 3px #ffffff66 } }
+
+/* Statistieken: je wildste gok vult het scherm zoals het beeld op het startscherm, de cijfers staan eronder. */
+[data-page=stats]:has(.intro-day) { --hero:max(430px,100svh - 130px); --bar:calc(clamp(72px,10.5vh,98px) + env(safe-area-inset-top)); overflow-x:clip }
+[data-page=stats][data-world] { --light:var(--soft) }
+[data-page=stats][data-world=pups] { --fg:#2b1606 }
+[data-page=stats][data-world=flight] { --fg:#10244a }
+[data-page=stats]:is([data-world=pups],[data-world=flight]) { --tile:#ffffff59; --tile-on:#ffffff80; --line:#00000024 }
+[data-page=stats]:has(.intro-day) #content { margin-top:0 }
+[data-page=stats] .day { bottom:auto; height:var(--hero) }
+[data-page=stats] .day::after { inset:0 0 -1px;
+  background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 8%,transparent 18%),
+    linear-gradient(90deg,var(--bg) 30%,transparent 56%),linear-gradient(transparent 80%,var(--bg)) }
+[data-page=stats] .day img { left:auto; right:5%; width:auto; mask:linear-gradient(90deg,transparent,#000 22% 78%,transparent) }
+[data-page=stats] .day canvas { transition-duration:.5s }
+[data-page=stats] .intro-day { min-height:calc(var(--hero) - var(--bar)); padding:0 0 24px }
+[data-page=stats] .intro-day h1 { font-size:clamp(36px,4.6vw,58px); line-height:1.05; margin:0 0 clamp(18px,5svh,48px) }
+[data-page=stats] .intro-day h2 { font-size:18px; letter-spacing:0; color:var(--light) }
+[data-page=stats] .intro-day p { margin:8px 0 0; font-size:clamp(20px,1.7vw,24px) }
+[data-page=stats] .intro-day .said { margin:clamp(16px,3.4svh,30px) 0 10px }
+.said b { display:block; margin-bottom:8px; font:400 clamp(34px,4.2vw,56px)/1.05 var(--head); letter-spacing:-.03em }
+[data-page=stats] .distribution i { background:var(--fg) }
+[data-page=stats] .panel.guess { margin-top:20px }
+[data-page=stats] .panel.guess h2 { margin-bottom:10px }
+@media(max-width:859px) {
+  [data-page=stats]:has(.intro-day) { --hero:min(52svh,460px); --bar:63px }
+  [data-page=stats] .day::after { background:linear-gradient(color-mix(in srgb,var(--bg) 45%,transparent),transparent 20%),linear-gradient(transparent 70%,var(--bg)) }
+  [data-page=stats] .day img { inset:0; width:100%; mask:none }
+  [data-page=stats] .intro-day { min-height:0; padding:calc(var(--hero) - var(--bar) + 6px) 0 0 }
+  [data-page=stats] .intro-day h1 { margin-bottom:18px }
+}

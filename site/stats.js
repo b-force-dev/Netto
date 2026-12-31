@@ -1,11 +1,11 @@
-import { $, seeResult, setupPage, title, href, names, icon, params, dateText, nextDaily } from './ui.js';
-import { t } from './taal.js';
+import { $, seeResult, setupPage, title, href, names, icon, params, dateText, nextDaily, esc } from './ui.js';
+import { fmt, t } from './taal.js';
 import { dateKey, asDate, firstDay, isDate, near, shiftDay } from './rules.js';
-import { read, results, dailyStreak, dailyDays } from './store.js';
+import { read, results, settings, dailyStreak, dailyDays } from './store.js';
 import { gameLink } from './game.js';
-import { glow } from './home.js';
-import { covers, picture, puzzleOf } from './catalog.js';
-import { fmt } from './taal.js';
+import { glow, setColour } from './home.js';
+import { covers, loadScenes, picture, puzzleOf } from './catalog.js';
+import { worldColours } from './puzzles.js';
 import { photoRow } from './photos.js';
 
 const figures = data => `<dl class="figures">${data.map(([label, value]) =>
@@ -138,17 +138,34 @@ function calendar(page) {
   nextDaily($('#countdown'), () => location.reload());
 }
 
-// De gok die er het dichtst bij zat en die er het verst naast zat, over alle gespeelde dagen.
+// Alle gokken van de gespeelde dagen, van dichtbij naar ver ernaast. De wildste gok is het grappigst, dus die staat groot in beeld.
 function guesses(data) {
-  const all = data.filter(r => r.guesses?.length === 3).flatMap(r => {
+  return data.filter(r => r.guesses?.length === 3).flatMap(r => {
     const puzzle = puzzleOf(r.key);
-    return puzzle?.id === r.id ? puzzle.items.map((item, i) => ({ item, i, day:r.key, id:r.id, guess:r.guesses[i], ratio:near(r.guesses[i], item.truth) })) : [];
+    return puzzle?.id === r.id ? puzzle.items.map((item, i) => ({ item, i, day:r.key, puzzle, guess:r.guesses[i], ratio:near(r.guesses[i], item.truth) })) : [];
   }).sort((a, b) => b.ratio - a.ratio);
-  const card = (heading, { item, i, day, id, guess, ratio }) => `<section class="panel guess"><h2>${heading}</h2>${photoRow(id, i,
-    `${item.q}<small>${ratio === 1 ? t(`Precies goed: ${fmt(guess)}`, `Spot on: ${fmt(guess)}`)
-      : t(`Jij zei ${fmt(guess)}. Het antwoord is ${fmt(item.truth)}.`, `You said ${fmt(guess)}. The answer is ${fmt(item.truth)}.`)}</small>`, icon('next'), gameLink(day, { from:'stats' }))}</section>`;
-  const last = all.at(-1);
-  return all.length && last.ratio < 1 ? `<div class="split">${card(t('Dichtstbij', 'Closest guess'), all[0])}${card(t('Verst ernaast', 'Furthest off'), last)}</div>` : '';
+}
+const unit = item => item.lab ? ' ' + esc(item.lab) : '';
+const said = ({ item, guess, ratio }) => ratio === 1 ? [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t('Precies goed.', 'Spot on.')]
+  : [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t(`Het antwoord is ${fmt(item.truth)}${unit(item)}.`, `The answer is ${fmt(item.truth)}${unit(item)}.`)];
+
+// Het beeld van de vraag met de gok van de speler erin. Zonder 3D staat er de gewone foto.
+async function showGuess(box, { item, i, puzzle, guess }) {
+  const canvas = box.querySelector('canvas');
+  const photo = () => {
+    box.classList.remove('ready');
+    if (canvas.isConnected) canvas.replaceWith(Object.assign(new Image(), { src:picture(puzzle.id, i), alt:'' }));
+  };
+  setColour(item.palette || worldColours[item.world]);
+  if (!settings().worlds) return photo();
+  canvas.addEventListener('webglcontextlost', photo, { once:true });
+  try {
+    const scene = (await loadScenes(puzzle))(canvas, setColour);
+    await scene.look(item, guess);
+    // Uit beeld gescrold staat het beeld stil.
+    new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) delete canvas.dataset.away; else canvas.dataset.away = 1; }).observe(canvas);
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
+  } catch { photo(); }
 }
 
 function statistics(page) {
@@ -167,14 +184,23 @@ function statistics(page) {
     `<li><i style="height:${most ? 100*n/most : 0}%"><b>${n || ''}</b></i><span>${label}</span></li>`).join('');
   const history = [...data].sort((a,b) => b.key.localeCompare(a.key)).map(r => `<a href="${gameLink(r.key,{from:'stats'})}"><span>${dateText(r.key,{day:'numeric',month:'long',year:'numeric'})}</span>
     <strong>${r.score}/100</strong>${icon('next')}</a>`).join('');
-  page.innerHTML = title(names.stats) +
-    (count ? figures(figureList) + `<div class="split stats-body">
+  const all = guesses(data), wild = all.at(-1), close = all[0], perfect = wild?.ratio === 1;
+  const link = guess => gameLink(guess.day,{from:'stats'});
+  if (wild) document.body.insertAdjacentHTML('afterbegin','<div class="day" aria-hidden="true"><canvas></canvas><div id="labels"></div></div>');
+  page.innerHTML = !count ? title(names.stats) + `<section class="nothing"><h2>${t('Nog geen uitslagen','No results yet')}</h2>
+       <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${read('draft.daily.' + dateKey()) ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily')}</a></section>`
+    : (wild ? `<section class="intro-day"><h1>${names.stats}</h1>
+       <h2>${perfect ? t('Je beste gok','Your best guess') : t('Je wildste gok','Your wildest guess')}</h2>
+       <p>${esc(wild.item.q)}</p>
+       <p class="said"><b>${said(wild)[0]}</b> ${said(wild)[1]}</p>
+       <a class="subtle" href="${link(wild)}">${dateText(wild.day,{day:'numeric',month:'long',year:'numeric'})}${icon('next')}</a></section>` : title(names.stats)) +
+     figures(figureList) + `<div class="split stats-body">
        <section class="panel distribution"><h2>${t('Scores','Scores')}</h2><ol>${distribution}</ol></section>
        <section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div>
          ${count > 5 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
-     </div>` + guesses(data) :
-     `<section class="nothing"><h2>${t('Nog geen uitslagen','No results yet')}</h2>
-       <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${read('draft.daily.' + dateKey()) ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily')}</a></section>`);
+     </div>` + (wild && !perfect ? `<section class="panel guess"><h2>${t('Dichtstbij','Your closest guess')}</h2>${photoRow(close.puzzle.id, close.i,
+       `${esc(close.item.q)}<small>${said(close).join(' ')}</small>`, icon('next'), link(close))}</section>` : '');
+  if (wild) showGuess($('.day'), wild);
   if ($('#all-results')) $('#all-results').onclick = e => {
     const list = $('.history');
     list.classList.add('all');

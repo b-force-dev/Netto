@@ -51,7 +51,7 @@ export function backdrop(puzzle, at) {
   showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
 }
 // De pagina krijgt de kleur van een beeld.
-function setColour(colour) {
+export function setColour(colour) {
   document.body.dataset.world = colour;
   const tint = getComputedStyle(document.body).getPropertyValue('--bg').trim();
   document.querySelector('meta[name=theme-color]').content = document.documentElement.style.background = tint;
