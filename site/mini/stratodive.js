@@ -122,7 +122,7 @@ export function stratodive(root,kit) {
     set(n) { want=n; },
     update(t,dt) {
       const e=Math.log10(1+want); now+=(e-now)*(first?1:glide(dt,4)); first=false; const v=10**now-1;
-      const k=smooth(1.9,3.0,now), hot=smooth(3.65,4.7,now), pace=Math.max(0,now-.5), shake=.012*smooth(2,3.6,now);
+      const k=smooth(1.5,3.9,now), hot=smooth(3.8,4.9,now), pace=Math.max(0,now-.5), shake=.012*smooth(2,3.6,now);
       run+=dt*(1.2*pace+1.0*pace**2.6); lines.run.value=run; lines.len.value=.05+.055*pace**3.1; lines.amount.value=smooth(.6,3.4,now)*.92+.08*Math.min(1,v); lines.heat.value=hot; fire.heat.value=hot*1.25; fire.time.value=t%50; flare.material.opacity=hot*.9; bow.material.opacity=hot*.85; visor.uniforms.heat.value=hot; eu.time.value=t;
       body.quaternion.copy(flat).slerp(dive,k); man.position.set(Math.sin(t*37)*shake,Math.sin(t*1.1)*.07+Math.sin(t*43)*shake,0); man.rotation.set(.03*Math.sin(t*.8),.05*Math.sin(t*.55),.03*Math.sin(t*.9));
       const m=(a,b)=>a+(b-a)*k, wob=.05*Math.sin(t*1.7)*(1-k*.6);
