@@ -42,7 +42,7 @@ function plan() {
   const free = (x, z) => {
     const D = EYE[1] - z; if (z < -.4) return 9;
     const off = Math.abs((x - EYE[0]) / D - (0 - EYE[0]) / EYE[1]) * D, a = off < 1.9 + D * .035 ? .205 : Math.max(.03, .205 - (off - 1.9 - D * .035) * .035);
-    return Math.max(.16, 4.75 - D * a);
+    return Math.max(.16, Math.min(4.75 - D * a, z > 5 ? 2.2 - (z - 5) * .07 : 9)); // vooraan laag, ook als de camera verder weg staat
   };
   function house(x, z, w, d, seed) {
     const r = rnd(seed), q = rnd(seed + .37), south = -z, zone = south < 2 ? 1.55 : south < 20 ? 1.05 : south < 74 ? .5 : 1.35;

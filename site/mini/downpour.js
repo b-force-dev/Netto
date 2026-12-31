@@ -173,7 +173,7 @@ export function pillar(parent, u) {
     `uniform float size; varying vec2 q; void main(){ q = vec2(position.x, position.y); float y = position.y, w = size * (.05 + .34 * y + .9 * pow(y, 4.)); vec4 p = viewMatrix * vec4(0., ${(TIP - .55).toFixed(2)} + y * ${(CEIL - TIP + 1.6).toFixed(2)}, 0., 1.); p.x += position.x * w * 2.6; gl_Position = projectionMatrix * p; }`,
     `uniform float power, size; varying vec2 q; void main(){ float x = abs(q.x), k = max(0., 1. - x), strand = n2(vec2(q.x * 9., q.y * 2.2 - t * .5)) * .6 + n2(vec2(q.x * 23., q.y * 4. - t * .8)) * .4;
       float body = smoothstep(.0, 1., k); body = body * body * (.55 + .6 * strand) + 1.6 * pow(k, 7.);
-      gl_FragColor = vec4(mix(vec3(.35, .42, 1.), vec3(1.05, 1.1, 1.25), pow(k, 2.2)) * body * power * smoothstep(0., .07, q.y) * smoothstep(1., .55, q.y), 1.); }`,
+      gl_FragColor = vec4(mix(vec3(.35, .42, 1.), vec3(1.05, 1.1, 1.25), pow(k, 2.2)) * body * power * smoothstep(0., .07, q.y) * smoothstep(.92, .30, q.y), 1.); }`,
     { transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide }));
   m.frustumCulled = false; m.renderOrder = 5; parent.add(m);
   return own;
