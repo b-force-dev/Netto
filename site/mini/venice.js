@@ -1,5 +1,5 @@
 // Venetië in gouden licht. Elk eiland van de gok ligt er echt, met huizen, kades en bruggen; de kanalen zijn de ruimte ertussen.
-// Zonder gok is er alleen de lagune: meerpalen, een lege gondel en ochtendnevel. Bij heel grote gokken is de hele planeet Venetië.
+// Zonder gok is er alleen de lagune: meerpalen, een lege gondel en ochtendnevel. Tot ver boven de duizend eilanden groeit de stad vlak door; pas daarna is de hele planeet Venetië.
 import * as THREE from 'three';
 import { matte } from '../studio.js';
 import { V, rnd, clamp } from '../worlds.js';
@@ -198,33 +198,33 @@ export function venice(root,kit,item) {
     U.uEye.value.copy(c.position); const R=U.uR.value, D=U.uDown.value.set(-c.position.x,-R-c.position.y,-c.position.z); U.uLimb.value=Math.asin(Math.min(1,R/D.length())); D.normalize();
     if (U.uFlat.value<.01) return; r.getDrawingBufferSize(size); const w=Math.min(960,size.x>>1), h=Math.round(size.y*w/size.x); if (glass.width!==w||glass.height!==h) glass.setSize(w,h);
     const before=scene.onBeforeRender, auto=r.shadowMap.autoUpdate, alpha=r.getClearAlpha(), paper=scene.background, hide=[sky,water,veil].filter(o=>o.visible), lights=[hemi,sun,back]; scene.onBeforeRender=none; scene.background=null; r.shadowMap.autoUpdate=false; hide.forEach(o=>{ o.visible=false; }); solid.scale.y=-1; lights.forEach(l=>{ l.position.y*=-1; }); sun.target.position.y*=-1; sun.shadow.matrix.multiply(FLIP);
-    range(parts[0],3,s.n); r.setClearAlpha(0); r.setRenderTarget(glass); r.clear(); r.render(scene,c); r.setRenderTarget(null); r.setClearAlpha(alpha); range(parts[0],parts[0].look,s.n);
+    range(parts[0],3,s.n); const away=[]; for (const c of parts[1]?.cells||[]) if (c.mesh.visible&&!c.front) away.push(c.mesh); if (s.n>700) away.push(parts[0].mesh); away.forEach(m=>{ m.visible=false; }); r.setClearAlpha(0); r.setRenderTarget(glass); r.clear(); r.render(scene,c); r.setRenderTarget(null); r.setClearAlpha(alpha); away.forEach(m=>{ m.visible=true; }); range(parts[0],parts[0].look,s.n);
     scene.onBeforeRender=before; scene.background=paper; r.shadowMap.autoUpdate=auto; hide.forEach(o=>{ o.visible=true; }); solid.scale.y=1; lights.forEach(l=>{ l.position.y*=-1; }); sun.target.position.y*=-1; scene.updateMatrixWorld(true);
   }
   const view=lens(scene,item,{ near:.2,far:1400,room:.95,after:reflect });
-  let n=0, first=true; const s={ n:0,l:0,on:0,x:bounds[0][0],z:bounds[0][1],r:bounds[0][2],far:0 }, at=V(), round=(x,y,z)=>{ const R=U.uR.value, r=Math.hypot(x,z), a=r/R, q=r>1e-5?(R+y)*Math.sin(a)/r:0; return at.set(x*q,(R+y)*Math.cos(a)-R,z*q); };
+  let n=0, first=true; const s={ n:0,l:0,on:0,x:bounds[0][0],z:bounds[0][1],r:bounds[0][2] }, at=V(), round=(x,y,z)=>{ const R=U.uR.value, r=Math.hypot(x,z), a=r/R, q=r>1e-5?(R+y)*Math.sin(a)/r:0; return at.set(x*q,(R+y)*Math.cos(a)-R,z*q); };
   return { width:6,height:4,dir:[.2,.3,1],look:[0,.4,0],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const lg=Math.log10(Math.max(1,n)), few=clamp(n,0,MAX), k=glide(dt,4), go=(key,to,q=k)=>{ s[key]+=(to-s[key])*q; if (Math.abs(to-s[key])<.0012) s[key]=to; };
-      const [bx,bz,br]=bounds[Math.max(1,Math.ceil(few))-1]; go('on',n?1:0,glide(dt,3)); go('l',lg); go('n',few,glide(dt,5)); go('x',bx); go('z',bz); go('r',br); go('far',n?smooth(3.38,5.3,lg):0); if (Math.abs(s.n-few)<.02) s.n=few;
+      const [bx,bz,br]=bounds[Math.max(1,Math.ceil(few))-1]; go('on',n?1:0,glide(dt,3)); go('l',lg); go('n',few,glide(dt,5)); go('x',bx); go('z',bz); go('r',br); if (Math.abs(s.n-few)<.02) s.n=few;
       if (few>NEAR&&parts.length===1) build(NEAR,MAX);
-      const l=s.l, on=s.on, high=s.far, slim=smooth(1.05,.72,view.wide), hot=s.n>.01;
+      const l=s.l, on=s.on, high=smooth(3.62,5.4,s.l), slim=smooth(1.05,.72,view.wide), hot=s.n>.01;
       // Hoe groot de stad in beeld komt, en hoe bol de aarde is.
-      const span=mix(1.75,7.2,smooth(0,1.9,l)**.8)+3.4*smooth(1.9,2.7,l)+9*smooth(2.6,3.38,l), zoom=span/s.r, bow=2.2*smooth(2.15,3.38,l)**1.6, ball=bow>.004?span/bow:9000;
-      U.uTime.value=t; U.uAmount.value=s.n; U.uZoom.value=zoom; U.uR.value=ball; U.uHigh.value=smooth(.02,.42,high); U.uMist.value=1-on; U.uVeil.value=mix(.55,.16*(1-smooth(1.4,2.4,l)),on); veil.visible=U.uVeil.value>.01; U.uFlat.value=1-smooth(2.12,2.42,l); town.visible=hot; const turn=mix(.10,0,smooth(0,.6,l))+.035*Math.sin(t*.09)*smooth(.2,1,l)+.045*t*high; U.uPlace.value.set(s.x,s.z,Math.cos(turn),Math.sin(turn)); U.uWide.value=Math.min(Math.PI*ball*.999,420);
+      const span=mix(1.75,7.2,smooth(0,1.9,l)**.8)+3.4*smooth(1.9,2.7,l)+9*smooth(2.6,3.38,l), zoom=span/s.r, bow=2.2*smooth(3.09,3.42,l)**1.3, ball=bow>.004?span/bow:9000;
+      U.uTime.value=t; U.uAmount.value=s.n; U.uZoom.value=zoom; U.uR.value=ball; U.uHigh.value=smooth(.02,.42,high); U.uMist.value=1-on; U.uVeil.value=mix(.55,.16*(1-smooth(1.4,2.4,l)),on); veil.visible=U.uVeil.value>.01; U.uFlat.value=1-smooth(2.0,3.12,l); town.visible=hot; const turn=mix(.10,0,smooth(0,.6,l))+.035*Math.sin(t*.09)*smooth(.2,1,l)+.045*t*high; U.uPlace.value.set(s.x,s.z,Math.cos(turn),Math.sin(turn)); U.uWide.value=Math.min(Math.PI*ball*.999,420);
 
-      parts[0].look=l<2.6&&!high?2:l<2.9?0:1; range(parts[0],parts[0].look,s.n);
-      if (parts[1]) { const co=Math.cos(turn), si=Math.sin(turn), T=view.tilt, edge=ball/(ball+Math.max(1,view.dist-ball*.4)); for (const c of parts[1].cells) { let q=0, near=false; while (q<c.ids.length&&c.ids[q]<s.n) { if (!near) { const u=c.spots[q][0]-s.x, v=c.spots[q][1]-s.z, r=Math.hypot(u,v), a=r*zoom/ball; near=Math.sin(a)*(co*v-si*u)/r*Math.cos(T)+Math.cos(a)*Math.sin(T)>edge*.5-.12; } q++; } c.mesh.visible=near; c.geo.setDrawRange(0,c.at[q]); } }
+      parts[0].look=l<3.12?2:1; range(parts[0],parts[0].look,s.n);
+      if (parts[1]) { const co=Math.cos(turn), si=Math.sin(turn), E=U.uEye.value, eh=Math.hypot(E.x,E.y+ball,E.z)||1, edge=ball/eh; for (const c of parts[1].cells) { let q=0, near=false; c.front=c.spots.some(([x,z],i)=>c.ids[i]<s.n&&co*(z-s.z)-si*(x-s.x)>s.r*.55); while (q<c.ids.length&&c.ids[q]<s.n) { if (!near) { const u=c.spots[q][0]-s.x, v=c.spots[q][1]-s.z, r=Math.hypot(u,v), a=r*zoom/ball; near=(Math.sin(a)*((co*u+si*v)*E.x+(co*v-si*u)*E.z)/r+Math.cos(a)*(E.y+ball))/eh>edge-.06; } q++; } c.mesh.visible=near; c.geo.setDrawRange(0,c.at[q]); } }
 
       // De gondel: eerst groot midden in beeld, daarna kleiner op de voorgrond.
-      const g=mix(1,mix(.33,.30,smooth(.3,1.6,l)),on), front=span*mix(1.06,.98,smooth(0,1.2,l)), px=mix(0,mix(.75,-.12*span,smooth(0,1,l)),on)*(1-.55*slim*on), pz=mix(0,front+.55,on), bob=.018*Math.sin(t*.9)*g;
-      moor.position.copy(round(px,0,pz)); moor.scale.setScalar(Math.max(1e-4,g*(1-smooth(2.40,2.62,l)))); moor.visible=l<2.62||high>.02; boat.position.set(.05*Math.sin(t*.31),bob/g-.01,.03*Math.sin(t*.23)); boat.rotation.set(.018*Math.sin(t*.8),mix(-.24,-.20,on)+.02*Math.sin(t*.27),.010*Math.sin(t*.66)); posts.visible=high<.02; rope.forEach(m=>{ m.visible=high<.02; });
+      const g=mix(1,mix(.33,.30,smooth(.3,1.6,l)),on), front=span*(mix(1.06,.98,smooth(0,1.2,l))+.14*smooth(2.3,3.1,l)), px=mix(0,mix(.75,-.12*span,smooth(0,1,l)),on)*(1-.55*slim*on), pz=mix(0,front+.55,on), bob=.018*Math.sin(t*.9)*g;
+      moor.position.copy(round(px,0,pz)); moor.scale.setScalar(Math.max(1e-4,g*(1-smooth(3.10,3.32,l)))); moor.visible=l<3.32||high>.02; boat.position.set(.05*Math.sin(t*.31),bob/g-.01,.03*Math.sin(t*.23)); boat.rotation.set(.018*Math.sin(t*.8),mix(-.24,-.20,on)+.02*Math.sin(t*.27),.010*Math.sin(t*.66)); posts.visible=high<.02; rope.forEach(m=>{ m.visible=high<.02; });
 
       const tilt=mix(.105,mix(.125,.30,smooth(0,1.9,l))+.05*smooth(1.25,.9,view.wide)*smooth(.6,1.9,l)+.06*smooth(2.4,3.38,l)+.10*high+.16*slim*smooth(.2,1.5,l),on); view.tilt=tilt; view.turn=mix(.05,0,on)*Math.cos(t*.05); view.used=0;
       const put=(x,y,z)=>{ const p=round(x,y,z); view.put(p.x,p.y,p.z); };
-      if (on<.999||l<2.7) { // de voorgrond blijft in beeld
+      if (on<.999||l<3.10) { // de voorgrond blijft in beeld
         const w=mix(mix(3.15,2.55,slim),2.5,on)*g; view.put(px-w,.5*g,pz); view.put(px+w,1.2*g,pz); view.put(px,mix(-.75,-.9,on)*g,pz+.8*g); if (on<.999) view.put(px,mix(2.75,3.7,slim)*g*(1-on)+.5*on,pz-.9*g); }
       if (on>.001) {
         const e=on, wide=Math.min(span*mix(.98,.90,smooth(.8,1.8,l)),ball*.74)*mix(1,.76,smooth(.64,.42,view.wide)*smooth(.6,1.6,l)); if (high<.999) for (let i=0; i<12; i++) { const a=i/12*tau, x=Math.sin(a)*wide, z=Math.cos(a)*wide, y=(z<.2*wide?.80:.45)*zoom*mix(1.05,.9,smooth(0,1,l)); put(x*e,y*e,z*e+pz*(1-e)); }
@@ -235,7 +235,7 @@ export function venice(root,kit,item) {
 
       U.uFog.value=mix(mix(17,60,on),46+span*5,smooth(.6,2,l)); U.uClose.value=view.dist*mix(.9,1.15,on);
       const reach=Math.max(3.4,Math.min(span*1.12,11)); if (sun.shadow.camera.right!==reach) { Object.assign(sun.shadow.camera,{ left:-reach,right:reach,top:reach,bottom:-reach }); sun.shadow.camera.updateProjectionMatrix(); }
-      sun.target.position.set(0,0,mix(0,span*.12,on)); sun.position.copy(sun.target.position).addScaledVector(KEY,32); parts[0].mesh.castShadow=l<2.42; hull.castShadow=l<2.2;
+      sun.target.position.set(0,0,mix(0,span*.12,on)); sun.position.copy(sun.target.position).addScaledVector(KEY,32); sun.shadow.intensity=1-smooth(1.9,2.42,l); parts[0].mesh.castShadow=l<2.42; hull.castShadow=l<2.42;
       hemi.intensity=mix(1.35,1.45,on); sun.intensity=mix(2.7,3.4,on)+.4*high;
     } };
 }
