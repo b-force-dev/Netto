@@ -63,7 +63,7 @@ function shape(g, hurt = 0) {
    Zon van voren kaatst terug, zon van achteren schijnt erdoorheen: één laag licht op, vier lagen bij de neus blijven donker. */
 export function makePaper() {
   const uniforms = { sun:{ value:new THREE.Vector3(0, 1, 0) }, glow:{ value:new THREE.Color('#ffd9a0') }, lit:{ value:1 } };
-  const m = new THREE.MeshStandardMaterial({ color:'#f6f4ee', roughness:.86, side:THREE.DoubleSide });
+  const m = new THREE.MeshStandardMaterial({ color:'#f8f6f0', emissive:'#fffaf0', emissiveIntensity:.09, roughness:.86, side:THREE.DoubleSide });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 leaf; varying vec3 vLeaf;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLeaf = leaf;');

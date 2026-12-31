@@ -54,7 +54,7 @@ function dome(scene) {
 
 /* ---------- stad ---------- */
 const HALL = { x:1.5, z:-13.5, w:3.1, d:9, wall:3.4, rise:1.7 }; // de gymzaal van buiten
-export const WINDOW = new THREE.Vector3(HALL.x, 2.9, HALL.z + HALL.d / 2 + .1);
+export const WINDOW = new THREE.Vector3(HALL.x, 2.1, HALL.z + HALL.d / 2 + .1);
 const river = z => -15 + Math.sin(z * .055) * 9 + Math.sin(z * .021 + 1) * 14;
 function plan() {
   const list = [], trees = [], turn = .22, c = Math.cos(turn), s = Math.sin(turn);
@@ -97,7 +97,10 @@ function town(scene) {
   const cap = new THREE.Shape(); for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; cap[i ? 'lineTo' : 'moveTo'](Math.cos(a) * (w + .18), hw + Math.sin(a) * (rise + .16)); } for (let i = 20; i >= 0; i--) { const a = i / 20 * Math.PI; cap.lineTo(Math.cos(a) * w, hw + Math.sin(a) * rise); }
   L.push([new THREE.ExtrudeGeometry(cap, { depth:d + .5, bevelEnabled:false }).translate(x, 0, z - d / 2 - .25), '#4d6f86']);
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) L.push([new THREE.CylinderGeometry(.5, .5, .06, 18, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(s > 0 ? 0 : 0).translate(x + s * w, 2.3, z - 3.4 + i * 1.7), '#ffd58a'], [new THREE.BoxGeometry(.06, 1.3, 1).translate(x + s * w, 1.68, z - 3.4 + i * 1.7), '#ffd58a']);
-  for (let i = 1; i < 4; i++) L.push([new THREE.BoxGeometry(.06, 2.7, .06).translate(x - 1.2 + i * .6, 2.6, z + d / 2 - .1), '#efe4cc']); L.push([new THREE.BoxGeometry(2.4, .06, .06).translate(x, 2.9, z + d / 2 - .1), '#efe4cc'], [new THREE.BoxGeometry(2.4, .06, .06).translate(x, 2.1, z + d / 2 - .1), '#efe4cc']);
+  // Boven vaste ruitjes, onder twee ramen die wijd openstaan: daar vliegt het naar buiten.
+  const pane = (px, py, w, h, turn = 0, at = x) => L.push([new THREE.BoxGeometry(w, h, .06).translate(px, py, 0).rotateY(turn).translate(at, 0, z + d / 2 + .02), '#efe4cc']);
+  for (const q of [-.6, 0, .6]) pane(q, 3.45, .06, 1.1); pane(0, 2.9, 2.4, .08);
+  for (const s of [-1, 1]) { const turn = s * 1.9, at = x + s * 1.2; for (const q of [.03, .57, 1.1]) pane(-s * q, 2.1, .07, 1.6, turn, at); for (const y of [1.33, 2.1, 2.87]) pane(-s * .57, y, 1.14, .07, turn, at); }
   for (const [cx, cz, k] of [[-9, -31, 1], [17, -40, .85]]) L.push([new THREE.BoxGeometry(2 * k, 7 * k, 2 * k).translate(cx, 3.5 * k, cz), '#d8c3a2'], [new THREE.ConeGeometry(1.5 * k, 5 * k, 4).rotateY(Math.PI / 4).translate(cx, 9.5 * k, cz), '#4d6f86'], [new THREE.BoxGeometry(3 * k, 3 * k, 6.4 * k).translate(cx, 1.5 * k, cz - 4 * k), '#d8c3a2'], [new THREE.CylinderGeometry(.01, 2.2 * k, 2 * k, 4).rotateY(Math.PI / 4).scale(1, 1, 2).translate(cx, 4 * k, cz - 4 * k), '#8f4434']);
   all.add(new THREE.Mesh(join(L), new THREE.MeshStandardMaterial({ vertexColors:true, roughness:.85 })));
   const inside = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.9).translate(x, 2.7, z + d / 2 - .4), new THREE.MeshBasicMaterial({ color:'#ffcf85' })); all.add(inside);

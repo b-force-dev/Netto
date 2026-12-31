@@ -9,11 +9,11 @@ const mix = (a, b, k) => a + (b - a) * k, smooth = (a, b, x) => { const t = clam
 const TAU = Math.PI * 2, OUT = Math.log(300); // daarna is het door een raam naar buiten
 const CX = 1.1, CZ = -3.1, A = -.5; // midden van de cirkels, en waar het vliegtuigje nu is
 const lift = h => .55 + 7 * smooth(-.6, 1, h / OUT) ** 1.15, turns = n => 13 * n / (n + 85);
-const T = V(), U = V(), F = V(), R = V(), Y = V(), M = new THREE.Matrix4(), QB = new THREE.Quaternion(), QF = new THREE.Quaternion();
+const T = V(), U = V(), F = V(), R = V(), Y = V(), M = new THREE.Matrix4(), QB = new THREE.Quaternion();
 
 export class PaperWorld {
   constructor(stage) {
-    this.stage = stage; this.shake = 0; this.labels = []; this.walks = true;
+    this.stage = stage; this.shake = 0; this.labels = [];
     const s = this.scene = this.inside = new THREE.Scene(); s.background = new THREE.Color('#2b4a78');
     this.hall = new Hall(s);
     this.plane = makePaper(); s.add(this.plane.mesh); this.plane.mesh.scale.setScalar(1.3); this.hall.under.size.value = 1.3; this.plane.uniforms.sun.value.copy(SUN);
@@ -24,11 +24,8 @@ export class PaperWorld {
     this.look = V();
     this.reset();
   }
-  reset() { this.n = 0; this.h = 0; this.life = 0; this.drawn = null; }
+  reset() { this.n = 0; this.h = 0; this.life = 0; }
   set(n) { this.n = n; }
-  freeze() {}
-  add(i) { this.n = i + 1; }
-  poof() {}
   warm(r, cam) { return this.hall.water.warm(r, cam); }
   // Binnen en buiten zijn twee beelden. Buiten wordt pas gebouwd als iemand zo hoog gokt.
   swap(out) {
@@ -56,7 +53,7 @@ export class PaperWorld {
   }
   update(now, dt) {
     const still = calm(), t = still ? 4 : now, k = rate => still || !dt ? 1 : 1 - Math.exp(-dt * rate), n = this.n;
-    const goal = n ? Math.log(n) : 0;
+    const goal = n ? Math.log(n) : 0; this.trail.uniforms.wide.value = mix(.08, .13, this.slim());
     if (n && this.life < .02) this.h = still ? goal : Math.min(goal, 1.2);
     this.h += (goal - this.h) * k(7); this.life += ((n ? 1 : 0) - this.life) * k(5);
     this.flash.material.uniforms.a.value *= still ? 0 : Math.exp(-dt * 8); this.flash.visible = this.flash.material.uniforms.a.value > .01;
@@ -82,7 +79,6 @@ export class PaperWorld {
     // Het lint: alleen opnieuw rekenen als er iets beweegt.
     const tr = this.trail; tr.mesh.visible = life > .02; tr.uniforms.power.value = life;
     if (tr.mesh.visible) { const off = V().copy(p).sub(this.route(h, 1, T)).addScaledVector(F, -.95); tr.draw((v, o) => { this.route(h, v, o).addScaledVector(off, v ** 12); }, 60 + turns(Math.exp(h)) * 46); }
-    this.at = p;
   }
   fly(t) {
     const o = this.aloft, m = this.plane.mesh, still = calm() ? 0 : 1; o.update(Math.max(OUT, this.h) / Math.LN10, t);
@@ -93,12 +89,16 @@ export class PaperWorld {
     const tr = this.trail; tr.mesh.visible = true; tr.uniforms.power.value = 1; const off = V().copy(m.position).addScaledVector(F, -.95);
     tr.draw((v, q) => { this.climb(v, q).addScaledVector(off, v ** 10); }, 420);
   }
+  // Bij het resultaat staat dit in een smalle strook: dan dichterbij, met een dikker lint.
+  slim() { const { w, h } = this.stage.rect; return smooth(.85, .62, w / h); }
   view() {
+    const thin = this.slim();
     const snap = this.jump ? 1e4 : 3.4; this.jump = false;
-    if (this.scene !== this.inside) return { look:this.look.set(.1, -1.15, 0), dir:V(-.06, .2, 1), fitH:6.2, fitW:4.6, snap };
+    if (this.scene !== this.inside) return { look:this.look.set(.1, -1.15, 0), dir:V(-.06, .2, 1), fitH:6.2, fitW:mix(4.6, 3.6, thin), snap };
     const h = this.n ? Math.min(Math.log(this.n), OUT) : 0, tall = this.high ? 1 : 0;
     if (!this.n) return { look:this.look.set(.2, 3.35, -5.4), dir:V(-.1, .16, 1), fitH:3.7, fitW:3.05, snap };
     const low = smooth(1.6, .5, h), y = lift(h), k = clamp(h / OUT);
-    return { look:this.look.set(mix(.9, 1, low), mix(mix(y - .4, y - 1.9, k), mix(.55, .75, tall), low), mix(CZ, -3.6, low)), dir:V(mix(.24, -.1, low), mix(mix(.3, .25, k), .62, low), 1), fitH:mix(mix(5.4, 7.4, k), 4.2, low), fitW:mix(mix(6, 7.2, k), 4.2, low), snap };
+    const x = mix(.9, 1, low);
+    return { look:this.look.set(mix(x, .25, thin * (1 - low)), mix(mix(y - .4, y - 1.9, k), mix(.55, .75, tall), low), mix(CZ, -3.6, low)), dir:V(mix(.24, -.1, low), mix(mix(.3, .25, k), .62, low), 1), fitH:mix(mix(mix(5.4, 7.4, k), 4.2, low), 5, thin), fitW:mix(mix(mix(6, 7.2, k), 4.2, low), 3.7, thin), snap };
   }
 }
