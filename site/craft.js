@@ -1,7 +1,7 @@
 // Vliegtuigen, raket en camera. Alles in code, met de voorkant naar +z.
 import * as THREE from 'three';
 import { tools } from './mini/kit.js';
-import { join, orb, place, wire, mirror } from './clay.js';
+import { join, orb, place, wire, mirror, noise } from './clay.js';
 import { person } from './animals.js';
 import { matte } from './studio.js';
 
@@ -248,63 +248,93 @@ export const paper = () => once('paper', () => {
 /* ---------- Saturn V, hoogte 1 ----------
    Verhoudingen in meters (110,6 hoog, 10,1 breed) en daarna verkleind. */
 export const saturn = () => once('saturn', () => {
-  const m = 1 / 110.6, W = '#f4f5f7', B = '#1a1c28', S = '#b8bfca', L = [], G = .42;
-  const drum = (r0, r1, y0, y1, c, n = 48, gloss = G) => L.push([new THREE.CylinderGeometry(r1, r0, y1 - y0, n, 1, true).translate(0, (y0 + y1) / 2, 0), c, { gloss }]);
-  const ring = (r, y, t, c = S) => L.push([new THREE.TorusGeometry(r, t, 6, 48).rotateX(Math.PI / 2).translate(0, y, 0), c, { gloss:.3 }]);
-  const lid = (r, y, c) => L.push([new THREE.CircleGeometry(r, 40).rotateX(-Math.PI / 2).translate(0, y, 0), c]);
-  // vlak: een stuk van de huid in een andere kleur (a en w in kwarten)
-  const patch = (r, y0, y1, a, w, c, r1 = r) => L.push([new THREE.CylinderGeometry(r1 + .05, r + .05, y1 - y0, w * 12, 1, true, a * Math.PI / 2, w * Math.PI / 2).translate(0, (y0 + y1) / 2, 0), c, { gloss:.3 }]);
-  // ribbels: golfplaat van de tussenstukken
-  const ribs = (r, y0, y1, c, r1 = r, n = 72) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, q = (r + r1) / 2 + .045; L.push([place(new THREE.BoxGeometry(.14, y1 - y0, .12), Math.sin(a) * q, (y0 + y1) / 2, Math.cos(a) * q, 1, 1, 1, [0, a, 0]), Array.isArray(c) ? c[Math.floor(i / n * 4 + .001) % 2] : c]); } };
-  const R = 5.05;
-  drum(R, R, 3.2, 42, W); lid(R, 42, S);
-  L.push([new THREE.CircleGeometry(R, 40).rotateX(Math.PI / 2).translate(0, 3.2, 0), '#3a3e4c']);
-  for (const a of [0, 2]) { patch(R, 5.2, 13.5, a, 1, B); patch(R, 19.4, 25.6, a + 1, 1, B); patch(R, 35.4, 41.6, a, 1, B); }
-  ribs(R, 19.4, 25.6, [W, B]); ribs(R, 36, 41.4, [B, W]);
-  for (const y of [4.2, 13.6, 19.2, 25.8, 35.2, 41.9]) ring(R + .02, y, .13);
-  // vinnen en motorkappen
-  for (let i = 0; i < 4; i++) {
-    const a = i * Math.PI / 2 + Math.PI / 4, x = Math.sin(a), z = Math.cos(a);
-    L.push([place(new THREE.CylinderGeometry(.25, 1.75, 8, 18), x * 4.55, 6.2, z * 4.55), i % 2 ? W : B, { gloss:G }]);
-    const f = new THREE.Shape([[0, 0], [3.6, -.9], [3.6, 1.4], [0, 5.4]].map(p => new THREE.Vector2(...p)));
-    L.push([place(new THREE.ExtrudeGeometry(f, { depth:.34, bevelEnabled:true, bevelSize:.06, bevelThickness:.06, bevelSegments:1 }).translate(0, 0, -.17).rotateY(-Math.PI / 2), x * 5.6, 3.6, z * 5.6, 1, 1, 1, [0, a, 0]), W, { gloss:G }]);
-  }
-  // vijf straalpijpen
-  const bell = [[.55, 3.4], [.62, 2.9], [.98, 2.2], [1.38, 1.3], [1.72, .25], [1.78, 0], [1.6, .02], [1.2, 1.3], [.5, 2.6]].map(p => new THREE.Vector2(...p));
-  for (const [x, z] of [[0, 0], [2.45, 2.45], [-2.45, 2.45], [2.45, -2.45], [-2.45, -2.45]]) L.push([new THREE.LatheGeometry(bell, 22).translate(x, 0, z), '#5b5a63', { gloss:.55 }], [new THREE.TorusGeometry(1.3, .09, 6, 22).rotateX(Math.PI / 2).translate(x, 1.45, z), '#8d8b93', { gloss:.5 }]);
-  // tweede trap
-  drum(R, R, 42, 67, W); ribs(R, 42.6, 46.6, W); ring(R + .02, 47, .12); drum(R + .05, R + .05, 47.4, 48.6, B); ribs(R, 62.6, 65.6, W); ring(R + .02, 66.8, .12);
-  // taps tussenstuk en derde trap
-  const r3 = 3.32;
-  drum(R, r3, 67, 73.4, W); for (const a of [0, 2]) patch(between([[67, R], [73.4, r3]], 67.5), 67.5, 72.9, a, 1, B, between([[67, R], [73.4, r3]], 72.9)); ring(r3, 73.5, .1);
-  drum(r3, r3, 73.4, 85.4, W); patch(r3, 74, 76.4, 0, 1, B); patch(r3, 74, 76.4, 2, 1, B); ribs(r3, 83.2, 85.2, W, r3, 48);
-  drum(r3 + .02, r3 + .02, 85.4, 86.5, '#23252f'); ring(r3, 86.6, .07);
-  // maanlander-kap, servicemodule, capsule
-  const r4 = 1.98;
-  drum(r3, r4, 86.6, 95.1, W); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4; L.push([place(new THREE.BoxGeometry(.07, 8.55, .07), Math.sin(a) * 2.68, 90.85, Math.cos(a) * 2.68, 1, 1, 1, [-.156 * Math.cos(a), 0, .156 * Math.sin(a)]), S]); }
-  drum(r4, r4, 95.1, 99, '#cfd4dc', 36, .6); ring(r4, 95.1, .07, B); ring(r4, 99, .06, B);
-  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4; L.push([place(new THREE.BoxGeometry(.5, .5, .22), Math.sin(a) * 2.03, 97.6, Math.cos(a) * 2.03, 1, 1, 1, [0, a, 0]), '#8b92a1']); }
-  drum(r4, .32, 99, 102.3, W, 36); 
-  // vluchttorentje: open vakwerk met de rode raket erboven
-  for (let i = 0; i < 4; i++) {
-    const p = (q, r) => { const a = q * Math.PI / 2 + Math.PI / 4; return [Math.sin(a) * r, 0, Math.cos(a) * r]; };
-    for (let s = 0; s < 3; s++) {
-      const [y0, y1] = [101.4 + s * 1.05, 102.45 + s * 1.05], [a, b] = [.62 - s * .09, .53 - s * .09], A = p(i, a), Bb = p(i, b), C = p(i + 1, b);
-      L.push([wire([[A[0], y0, A[2]], [Bb[0], y1, Bb[2]]], .055, 5, 1), '#d23b32'], [wire([[A[0], y0, A[2]], [C[0], y1, C[2]]], .035, 4, 1), '#d23b32']);
+  const m = 1 / 110.6, tau = Math.PI * 2, W = '#eceef1', B = '#15171f', S = '#aeb6c2', RED = '#c93a30', L = [], G = .38, R = 5.05, r3 = 3.32, r4 = 1.98;
+  const polar = (a, r, y) => [Math.sin(a) * r, y, Math.cos(a) * r];
+  const drum = (r0, r1, y0, y1, c, n = 56, gloss = G) => L.push([new THREE.CylinderGeometry(r1, r0, y1 - y0, n, 1, true).translate(0, (y0 + y1) / 2, 0), c, { gloss }]);
+  const ring = (r, y, t, c = S) => L.push([new THREE.TorusGeometry(r, t, 6, 56).rotateX(Math.PI / 2).translate(0, y, 0), c, { gloss:.3 }]);
+  const lid = (r, y, c, up = 1) => L.push([new THREE.CircleGeometry(r, 40).rotateX(-up * Math.PI / 2).translate(0, y, 0), c]);
+  const at = (g, a, r, y, c, gloss = .3) => L.push([place(g, ...polar(a, r, y), 1, 1, 1, [0, a, 0]), c, { gloss }]);
+  // Een wand met kleur per punt. deep: golfplaat, zoals bij de tussenstukken.
+  const wall = (r0, r1, y0, y1, tint, { n = 96, rows = 1, deep = 0, gloss = G } = {}) => {
+    const g = new THREE.CylinderGeometry(1, 1, 1, n, rows, true), P = g.attributes.position, K = new Float32Array(P.count * 3), c = new THREE.Color();
+    for (let i = 0; i < P.count; i++) {
+      const a = Math.atan2(P.getX(i), P.getZ(i)), t = P.getY(i) + .5, y = y0 + (y1 - y0) * t, out = deep && Math.round((a / tau + 1) * n) % 2, r = r0 + (r1 - r0) * t + (out ? deep : 0);
+      P.setXYZ(i, ...polar(a, r, y));
+      c.set(tint(a, y)).multiplyScalar(deep && !out ? .72 : 1).toArray(K, i * 3);
     }
+    g.setAttribute('color', new THREE.BufferAttribute(K, 3));
+    g.computeVertexNormals();
+    // De naad van de cilinder krijgt aan beide kanten dezelfde stand.
+    const N = g.attributes.normal;
+    for (let j = 0; j <= rows; j++) { const p = j * (n + 1), q = p + n, x = N.getX(p) + N.getX(q), y = N.getY(p) + N.getY(q), z = N.getZ(p) + N.getZ(q), l = Math.hypot(x, y, z) || 1; for (const i of [p, q]) N.setXYZ(i, x / l, y / l, z / l); }
+    L.push([g, null, { gloss }]);
+  };
+  // Rijp op de koude tanks: helder wit, in vlekken die naar beneden uitlopen.
+  const frost = (low, high) => (a, y) => {
+    const x = Math.sin(a), z = Math.cos(a), k = noise(x * 5 + 9, y * .16, z * 5 + 9) * .6 + noise(x * 15 + 3, y * .3, z * 15 + 3) * .4, edge = clamp((high - y) / 1.6) * clamp((y - low) / 3);
+    return ICE.set(W).lerp(COLD.set(k > .5 ? '#ffffff' : '#bccbe0'), clamp(Math.abs(k - .5) * 3.4) * edge);
+  };
+  const ICE = new THREE.Color(), COLD = new THREE.Color(), white = () => W;
+  // Vlak: een kwart van de wand in zwart, a in kwarten.
+  const patch = (y0, y1, a, r = R, r1 = r, w = 1) => L.push([new THREE.CylinderGeometry(r1 + .04, r + .04, y1 - y0, 16, 1, true, a * Math.PI / 2, w * Math.PI / 2).translate(0, (y0 + y1) / 2, 0), B, { gloss:.3 }]);
+  const checks = shift => a => Math.floor(((a + tau) % tau) / (Math.PI / 2) + 1e-4) % 2 === shift ? B : W;
+
+  // Eerste trap: motorhuis, kerosinetank, golfplaat, zuurstoftank en bovenrand.
+  wall(R, R, 3.2, 6.4, white, { n:144, deep:.1 }); wall(R, R, 6.4, 19, white); lid(R, 3.2, '#2c303b', -1);
+  wall(R, R, 19, 25.6, checks(1), { n:144, deep:.17 }); wall(R, R, 25.6, 35.6, frost(25.6, 35.6), { rows:16 }); wall(R, R, 35.6, 41.8, checks(0), { n:144, deep:.17 });
+  for (const a of [0, 2]) patch(6.4, 14.2, a);
+  for (const y of [3.3, 6.4, 14.4, 19, 25.6, 35.6, 41.9]) ring(R + .03, y, .1);
+  // Vinnen, motorkappen en de vijf straalpijpen.
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + Math.PI / 4, [x, , z] = polar(a, 1, 0);
+    L.push([place(new THREE.CylinderGeometry(.16, 1.95, 7.6, 22), x * 4.42, 7, z * 4.42), i % 2 ? W : B, { gloss:G }], [new THREE.CylinderGeometry(1.95, 2.02, 1.5, 22, 1, true).translate(x * 4.42, 2.5, z * 4.42), i % 2 ? W : B, { gloss:G }]);
+    const f = new THREE.Shape([[0, .2], [3.5, -.75], [3.5, 1.2], [0, 5.2]].map(p => new THREE.Vector2(...p)));
+    L.push([place(new THREE.ExtrudeGeometry(f, { depth:.2, bevelEnabled:true, bevelSize:.05, bevelThickness:.12, bevelSegments:1 }).translate(0, 0, -.1).rotateY(-Math.PI / 2), x * 6.1, 2.9, z * 6.1, 1, 1, 1, [0, a, 0]), W, { gloss:G }]);
   }
-  drum(.62, .42, 104.4, 105.1, '#d23b32', 20); drum(.36, .36, 105.1, 109.2, W, 20); drum(.37, .37, 107.3, 107.9, '#d23b32', 20); drum(.36, .02, 109.2, 110.6, '#d23b32', 20);
-  // USA in rode letters, van boven naar beneden
-  const strokes = { U:[[-.5, 0, .2, 1], [.5, 0, .2, 1], [0, -.45, 1.1, .2]], S:[[0, .45, 1.1, .2], [0, 0, 1.1, .2], [0, -.45, 1.1, .2], [-.5, .23, .2, .5], [.5, -.23, .2, .5]], A:[[-.5, -.05, .2, 1], [.5, -.05, .2, 1], [0, .45, 1, .2], [0, -.05, 1, .18]] };
-  for (const turn of [Math.PI / 4 + .0, Math.PI * 1.25]) [...'USA'].forEach((ch, i) => {
-    for (const [x, y, w, h] of strokes[ch]) {
-      const a = turn + x * 1.15 / R;
-      L.push([place(new THREE.BoxGeometry(w * 1.15, h * 1.9, .1), Math.sin(a) * (R + .06), 33.2 - i * 2.75 + y * 1.9, Math.cos(a) * (R + .06), 1, 1, 1, [0, a, 0]), '#cf3a31']);
-    }
+  const bell = [[.5, 3.7], [.62, 3], [.95, 2.35], [1.3, 1.5], [1.6, .5], [1.74, 0], [1.66, .02], [1.2, 1.4], [.5, 2.7]].map(p => new THREE.Vector2(...p));
+  for (const [x, z] of [[0, 0], [2.5, 2.5], [-2.5, 2.5], [2.5, -2.5], [-2.5, -2.5]]) {
+    L.push([new THREE.LatheGeometry(bell, 26).translate(x, 0, z), '#4b4a52', { gloss:.55 }]);
+    for (const [y, r] of [[.12, 1.73], [.7, 1.56], [1.3, 1.38], [1.9, 1.15]]) L.push([new THREE.TorusGeometry(r, .055, 5, 26).rotateX(Math.PI / 2).translate(x, y, z), '#85828a', { gloss:.5 }]);
+  }
+  // Tweede trap: golfplaat met acht duwraketjes, zwarte band, koude tanks.
+  wall(R, R, 42, 47, white, { n:144, deep:.17 }); ring(R + .03, 47, .1); drum(R + .03, R + .03, 47.2, 48.3, B); wall(R, R, 48.3, 62.6, frost(48.3, 62.6), { rows:22 }); wall(R, R, 62.6, 66.6, white, { n:144, deep:.15 });
+  for (let i = 0; i < 8; i++) at(new THREE.CapsuleGeometry(.3, 2.1, 4, 10), i * Math.PI / 4 + .2, R + .22, 44.6, W);
+  for (const y of [42, 55.5, 62.6, 66.7]) ring(R + .02, y, y === 55.5 ? .04 : .1);
+  // Taps tussenstuk met zwarte kwarten, en de slanke derde trap.
+  const cone = y => R + (r3 - R) * (y - 66.8) / 6.6;
+  wall(R, r3, 66.8, 73.4, white, { n:120, deep:.09 }); for (const a of [0, 2]) patch(67.6, 72.9, a, cone(67.6) + .08, cone(72.9) + .08); ring(r3 + .04, 73.4, .09);
+  wall(r3, r3, 73.4, 76.4, checks(0), { n:96, deep:.1 }); wall(r3, r3, 76.4, 83, frost(76.4, 83), { n:72, rows:12 }); wall(r3, r3, 83, 85.3, white, { n:96, deep:.1 });
+  drum(r3 + .02, r3 + .02, 85.4, 86.4, '#20232d'); for (const y of [76.4, 83, 86.5]) ring(r3 + .02, y, .06);
+  for (const a of [.35, .35 + Math.PI]) { at(new THREE.CapsuleGeometry(.42, 1.7, 4, 12), a, r3 + .2, 74.9, W); at(new THREE.BoxGeometry(.5, .3, .5), a, r3 + .5, 76.1, S); }
+  // Kabelgoten langs de hele romp.
+  for (const [a, y0, y1, r] of [[-.42, 6.6, 41.6, R], [2.6, 6.6, 41.6, R], [-.3, 48.4, 66, R], [2.9, 48.4, 66, R], [-.35, 76.5, 85.2, r3], [2.8, 76.5, 85.2, r3]]) at(new THREE.CapsuleGeometry(.17, y1 - y0, 3, 8), a, r + .1, (y0 + y1) / 2, '#dfe2e7');
+  // Kap van de maanlander, servicemodule en capsule.
+  drum(r3, r4, 86.6, 95.1, W, 64);
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .5; L.push([wire([polar(a, r3 + .02, 86.7), polar(a, r4 + .02, 95)], .035, 4, 1), '#8f97a4']); }
+  ring(2.72, 90.5, .035, '#8f97a4');
+  drum(r4, r4, 95.1, 99, '#c3c9d2', 48, .7); ring(r4, 95.1, .07, '#3a3f4d'); ring(r4, 99, .06, '#3a3f4d');
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + .5;
+    L.push([new THREE.CylinderGeometry(r4 + .025, r4 + .025, 1.5, 8, 1, true, a - 1.15, .72).translate(0, 96.4, 0), '#f3f4f6', { gloss:.3 }]);
+    at(new THREE.BoxGeometry(.62, .72, .12), a, r4 + .05, 97.7, '#8b92a1');
+    for (const [x, y] of [[-.42, 0], [.42, 0], [0, .46], [0, -.46]]) L.push([place(new THREE.ConeGeometry(.13, .3, 8), ...polar(a + x / r4, r4 + .22, 97.7 + y), 1, 1, 1, [0, a, x ? Math.sign(x) * Math.PI / 2 : y > 0 ? Math.PI : 0]), '#4a4f5c', { gloss:.5 }]);
+  }
+  drum(r4, .55, 99, 102.1, W, 44); L.push([place(new THREE.CylinderGeometry(.3, .3, .06, 16).rotateX(Math.PI / 2), ...polar(-.2, 1.31, 100.45), 1, 1, 1, [-.42, -.2, 0]), '#1b2233', { gloss:1 }]);
+  // Vluchttorentje: open vakwerk met de raket erboven, vier uitlaten en een spitse neus.
+  for (let i = 0; i < 4; i++) for (let s = 0; s < 3; s++) {
+    const y0 = 101.6 + s * 1.05, y1 = y0 + 1.05, r = .62 - s * .09, q = r - .09, a = i * Math.PI / 2 + Math.PI / 4, b = a + Math.PI / 2;
+    L.push([wire([polar(a, r, y0), polar(a, q, y1)], .055, 5, 1), RED], [wire([polar(a, r, y0), polar(b, q, y1)], .034, 4, 1), RED], [wire([polar(a, q, y1), polar(b, q, y1)], .034, 4, 1), RED]);
+    if (!s) L.push([place(new THREE.CylinderGeometry(.1, .19, .7, 10), ...polar(a, .52, 104.6), 1, 1, 1, [-.5 * Math.cos(a), 0, .5 * Math.sin(a)]), '#6d7280', { gloss:.5 }]);
+  }
+  drum(.6, .4, 104.6, 105.3, W, 22); drum(.36, .36, 105.3, 109, W, 22); drum(.375, .375, 105.8, 106.15, RED, 22); drum(.375, .375, 108, 108.3, RED, 22); drum(.36, .12, 109, 110, W, 22); drum(.12, .02, 110, 110.6, RED, 12);
+  // USA in rode letters, van boven naar beneden.
+  const strokes = { U:[[-.5, 0, .22, 1], [.5, 0, .22, 1], [0, -.45, 1.2, .16]], S:[[0, .45, 1.2, .16], [0, 0, 1.2, .16], [0, -.45, 1.2, .16], [-.5, .23, .22, .5], [.5, -.23, .22, .5]], A:[[-.5, -.05, .22, 1], [.5, -.05, .22, 1], [0, .45, 1.0, .16], [0, -.05, 1, .15]] };
+  for (const turn of [Math.PI / 4, Math.PI * 1.25]) [...'USA'].forEach((ch, i) => {
+    for (const [x, y, w, h] of strokes[ch]) at(new THREE.BoxGeometry(w * 1.25, h * 2, .08), turn + x * 1.25 / R, R + .045, 33.4 - i * 2.85 + y * 2, RED);
   });
   const g = join(L).scale(m, m, m), P = g.attributes.position, K = g.attributes.color;
-  // zachte schaduw: donkerder bij de motoren en onder de randen
-  for (let i = 0; i < P.count; i++) { const y = P.getY(i) / m, k = y < 9 ? .72 + .28 * y / 9 : 1; K.setXYZ(i, K.getX(i) * k, K.getY(i) * k, K.getZ(i) * k); }
+  // Zachte schaduw: donkerder tussen de motoren.
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i) / m, k = y < 5 ? .6 + .4 * y / 5 : 1; K.setXYZ(i, K.getX(i) * k, K.getY(i) * k, K.getZ(i) * k); }
   return g;
 });
 

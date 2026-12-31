@@ -251,14 +251,6 @@ export const needle = () => once('needle', () => {
   return join([[g, '#e8432f', { gloss:.35 }]]);
 });
 
-/* ---------- lanceerplatform ---------- */
-export const pad = () => once('pad', () => bake((g, { box, disc, rod }) => {
-  disc(g, '#8e97a6', 0, -.02, 0, 1.18, .14, 1.12, 48);
-  disc(g, '#c9d0da', 0, .055, 0, 1.08, .05, 1.05, 48);
-  for (let i = 0; i < 24; i++) { const a = i / 24 * tau; box(g, i % 2 ? '#f3c33c' : '#2a3044', Math.sin(a) * .97, .083, Math.cos(a) * .97, .25, .008, .1).rotation.y = a; }
-  disc(g, '#4c5464', 0, .084, 0, .62, .008, .62, 40);
-  for (let i = 0; i < 4; i++) { const a = i / 4 * tau + tau / 8; box(g, '#d8483a', Math.sin(a) * .74, .15, Math.cos(a) * .74, .1, .16, .1, .02); rod(g, '#e9edf3', [Math.sin(a) * .74, .22, Math.cos(a) * .74], [Math.sin(a) * .56, .3, Math.cos(a) * .56], .025); }
-}));
 export const shadows = (scene, n, color, opacity) => {
   const m = new THREE.InstancedMesh(blotGeo(), blotMaterial(color, opacity), n);
   m.frustumCulled = false;

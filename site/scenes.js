@@ -1,6 +1,7 @@
 // Alleen laden voor de drie puzzels met een eigen wereld.
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
-import { TowerWorld, StackFinale } from './lengths.js';
+import { StackFinale } from './lengths.js';
+import { LaunchWorld } from './launchpad.js';
 import { FlightWorld } from './firstflight.js';
 import { FetchFinale } from './sums.js';
 import { DialWorld, RelayFinale } from './time.js';
@@ -31,13 +32,12 @@ const signs = {
       sign(world.scene, color, mark, Math.sin(a) * r, .012, -Math.cos(a) * r, .28, .03).rotation.x = -Math.PI / 2;
     }
   },
-  // Maanraket: rode tekens rond de tweede trap, geschilderd zoals de letters eronder. Maten in meters.
+  // Maanraket: rode tekens op de romp, geschilderd zoals de letters. Maten in meters.
   tower(world, { sign, group }) {
     const paint = group(world.rocket);
     paint.scale.setScalar(1 / 110.6);
-    for (const [i, mark] of [...'+×÷='].entries()) {
-      const a = (i + .5) * Math.PI / 2;
-      sign(paint, '#cf3a31', mark, Math.sin(a) * 4.95, 55.5, Math.cos(a) * 4.95, 3.5, .5).rotation.y = a;
+    for (const [mark, a, y, r, size] of [['+', .63, 57.6, 5.06, 3.1], ['×', 1.3, 51.6, 5.06, 3.1], ['÷', .96, 79.7, 3.34, 2.3], ['=', .62, 16.7, 5.06, 2.7]]) {
+      sign(paint, '#c93a30', mark, Math.sin(a) * r, y, Math.cos(a) * r, size, .5).rotation.y = a;
     }
   },
 };
@@ -51,7 +51,7 @@ export function scenes(puzzle, canvas, setColour) {
     fleet: () => new JetWorld(stage),
     dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
     flight: () => new FlightWorld(stage),
-    tower: () => new TowerWorld(stage),
+    tower: () => new LaunchWorld(stage),
     'time-elephant': dial('elephant', '#5b35c8'),
     'time-flyer': dial('flyer', '#b4472a'),
     'time-paper': dial('paper', '#1763c7'),
