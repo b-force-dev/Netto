@@ -12,10 +12,10 @@ import { V, calm, clamp, rnd } from './worlds.js';
 const K = .25, O = new THREE.Object3D(), C = new THREE.Color(), D = new THREE.Color(), tau = Math.PI * 2;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k;
 const cache = new Map(), once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
-const SUN = V(.2, .135, -1).normalize(), LAMP = V(.3, .43, -.92).normalize(); // LAMP staat iets hoger, zodat de schaduw in beeld valt
+const SUN = V(.2, .135, -1).normalize(), LAMP = V(.3, .52, -.88).normalize(); // LAMP staat iets hoger, zodat de schaduw in beeld valt
 
 /* ---------- de vlucht: afstand en hoogte ---------- */
-const TURN = .42, BEND = 7;
+const TURN = .58, BEND = 5;
 const far = n => { const s = .55 + 1.15 * n ** .76; return s / Math.sqrt(1 + (s / 190) ** 2); };
 const high = n => { const a = .16 * Math.max(0, n - 2) ** .55; return a / Math.sqrt(1 + (a / 26) ** 2); };
 const pathX = s => s < 0 ? s * Math.sin(TURN) : Math.sin(TURN) * BEND * (1 - Math.exp(-s / BEND));
@@ -48,11 +48,11 @@ const SKY = `uniform vec3 uSun; uniform float uHigh, uTime;
     float h = max(d.y, 0.), side = dot(normalize(d.xz + 1e-5), normalize(uSun.xz)), near = pow(max(side * .5 + .5, 0.), 9.), sun = max(dot(d, uSun), 0.);
     vec3 low = mix(hex(134., 176., 186.), hex(255., 211., 150.), near), mid = mix(hex(86., 150., 170.), hex(236., 190., 158.), near), up = mix(hex(38., 116., 144.), hex(92., 150., 164.), near);
     vec3 c = mix(low, mid, smoothstep(0., .1, h)); c = mix(c, up, smoothstep(.06, .24, h)); c = mix(c, hex(12., 98., 128.), smoothstep(.18, .42, h)); c = mix(c, hex(7., 82., 110.), smoothstep(.36, .75, h));
-    vec3 deep = mix(mix(hex(120., 150., 190.), hex(250., 190., 140.), near), hex(24., 62., 112.), smoothstep(0., .13, h)); deep = mix(deep, hex(6., 24., 54.), smoothstep(.1, .42, h)); deep = mix(deep, hex(2., 10., 28.), smoothstep(.36, .8, h));
+    float hh = max(d.y + .055, 0.); vec3 deep = mix(mix(hex(120., 150., 190.), hex(250., 190., 140.), near), hex(30., 84., 132.), smoothstep(0., .1, hh)); deep = mix(deep, hex(7., 34., 66.), smoothstep(.07, .22, hh)); deep = mix(deep, hex(3., 20., 42.), smoothstep(.2, .5, hh));
     c = mix(c, deep, uHigh);
     return c + hex(255., 176., 96.) * (pow(sun, 24.) * .16 + pow(sun, 160.) * .34);
   }
-  vec3 veil(vec3 c, vec3 w){ vec3 v = w - cameraPosition; float l = length(v); return mix(c, air(normalize(vec3(v.x, .012 * l, v.z))), (1. - exp(-pow(l * .0125, 1.5))) * .96); }`;
+  vec3 veil(vec3 c, vec3 w){ vec3 v = w - cameraPosition; float l = length(v); return mix(c, air(normalize(vec3(v.x, .012 * l, v.z))), (1. - exp(-pow(l * .0098, 1.5))) * .96); }`;
 const world = 'varying vec3 vW;';
 // Laat elk gewoon materiaal in de verte oplossen in de lucht erachter.
 function airy(m, u, { head = '', color = '', normal = '', glow = '', key = '' } = {}) {
@@ -84,9 +84,9 @@ function dome(scene, u) {
         float rim = smoothstep(.0, .22, fbm(q + vec2(uTime * .006, 1.7)) - fbm(q + vec2(uTime * .006, 2.05)));
         c = mix(c, mix(hex(120., 166., 180.), hex(255., 214., 166.), pow(side, 8.) * .75 + rim * .25), w * .62 * (1. - uHigh));
         // Zon: een kleine felle schijf, laag boven zee.
-        c += vec3(1., .82, .5) * smoothstep(.99955, .9997, s) * 1.4;
+        c += vec3(1., .74, .36) * smoothstep(.99978, .99988, s) * 1.2;
         vec2 g = d.xz / (1. + d.y) * 58., id = floor(g); vec2 p = fract(g) - .5 - (vec2(h2(id), h2(id + 9.)) - .5) * .7; float b = h2(id + 31.);
-        c += vec3(.8, .9, 1.) * smoothstep(.055, 0., length(p) / (.35 + b * b)) * step(.62, b) * uHigh * uHigh * smoothstep(.1, .4, h);
+        c += vec3(.8, .9, 1.) * smoothstep(.055, 0., length(p) / (.35 + b * b)) * step(.62, b) * uHigh * uHigh * smoothstep(.07, .2, h);
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
         gl_FragColor.rgb += (h2(gl_FragCoord.xy * .013) - .5) / 255.;
@@ -104,10 +104,10 @@ const sandMatter = u => airy(new THREE.MeshStandardMaterial({ vertexColors:true,
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95, .88, .78), step(.86, h2(id + 2.)) * (1. - smoothstep(r * .7, r, length(o * vec2(1., 1.4)))) * crisp(9.) * .8); }
     diffuseColor.rgb *= mix(vec3(1.), vec3(.46, .43, .44), wet);`,
   // Windribbels; het lage licht pakt alleen hun ruggen.
-  normal:`{ float sl = 1. - smoothstep(.25, .8, wetness()); vec2 p = vW.xz; float bend = n2(p * .33) * 9. + n2(p * 1.05) * 2.6, a = dot(p, vec2(9., 36.)) + bend * 1.7, k = crisp(16.) * sl * (.35 + .65 * smoothstep(.25, .6, n2(p * .27 + 4.)));
-    vec2 g = vec2(9., 36.) / 37. * (cos(a) + .35 * cos(a * 2. + .8)) * .34 * k; g += (vec2(n2(p * 3.1), n2(p * 3.1 + 40.)) - .5) * .5 * crisp(4.) * sl;
+  normal:`{ float sl = 1. - smoothstep(.25, .8, wetness()); vec2 p = vW.xz; float bend = n2(p * .33) * 9. + n2(p * 1.05) * 2.6, a = dot(p, vec2(9., 36.)) + bend * 1.7, k = crisp(16.) * sl * (.15 + .85 * smoothstep(.3, .65, n2(p * .31 + 4.)));
+    vec2 g = vec2(9., 36.) / 37. * (cos(a) + .35 * cos(a * 2. + .8)) * .27 * k; g += (vec2(n2(p * 3.1), n2(p * 3.1 + 40.)) - .5) * .5 * crisp(4.) * sl;
     normal = normalize(normal + mat3(viewMatrix) * vec3(-g.x, 0., -g.y)); }`,
-  glow:`{ vec3 v = normalize(cameraPosition - vW); float f = pow(1. - clamp(v.y, 0., 1.), 4.); vec3 r = reflect(-v, normalize(vec3((n2(vW.xz * 1.7) - .5) * .05, 1., (n2(vW.xz * 1.7 + 9.) - .5) * .05))); outgoingLight = mix(outgoingLight, air(r), wetness() * f * .8); }` });
+  glow:`{ vec3 v = normalize(cameraPosition - vW); float f = pow(1. - clamp(v.y, 0., 1.), 4.); vec3 r = reflect(-v, normalize(vec3((n2(vW.xz * 1.7) - .5) * .05, 1., (n2(vW.xz * 1.7 + 9.) - .5) * .05))); outgoingLight = mix(outgoingLight, air(r), wetness() * (.16 + .8 * f)); }` });
 const axis = (from, to, step, grow, a, b) => { const out = []; for (let v = a; v <= b; v += step) out.push(v); for (let s = step, v = out.at(-1); v < to;) { s *= grow; v = Math.min(to, v + s); out.push(v); } for (let s = step, v = out[0]; v > from;) { s *= grow; v = Math.max(from, v - s); out.unshift(v); } return out; };
 function shoreland(scene, mat) {
   const xs = axis(-190, 60, .55, 1.13, -12, 9), zs = axis(-250, 100, .75, 1.1, -26, 62), n = xs.length, pos = [], clr = [], idx = [];
@@ -163,12 +163,12 @@ function clouds(scene, u) {
   for (let i = 0; i < P.count; i++) { const x = P.getX(i) * 2, z = P.getZ(i) * 2; P.setXYZ(i, Math.sign(x) * Math.abs(x) ** 2.2 * 170, 0, Math.sign(z) * Math.abs(z) ** 2.2 * 170); }
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent:true, uniforms:u,
     vertexShader:`${world} uniform vec3 uAt; ${SKY}
-      float lump(vec2 p){ p += vec2(0., uTime * .35); float a = n2(p * .16), b = n2(p * .42 + 5.), c = n2(p * 1.1 + 2.); return a * a * 3.1 + (1. - abs(b * 2. - 1.)) * 1.05 + c * .34; }
+      float lump(vec2 p){ p += vec2(0., uTime * .35); float a = n2(p * .16), b = n2(p * .42 + 5.), c = n2(p * 1.1 + 2.); return a * a * 3.4 + b * b * 1.5 + c * .22; }
       varying float vH; varying vec3 vN; void main(){ vec3 q = position + vec3(uAt.x, ${DECK.toFixed(1)}, uAt.z); vec2 p = q.xz; vH = lump(p); const float E = .25; vN = normalize(vec3(vH - lump(p + vec2(E, 0.)), E, vH - lump(p + vec2(0., E)))); q.y += vH - 1.6; vW = q; gl_Position = projectionMatrix * viewMatrix * vec4(q, 1.); }`,
     fragmentShader:`${world} varying float vH; varying vec3 vN; uniform float uDeck; ${SKY}
       void main(){
-        vec2 p = vW.xz + vec2(0., uTime * .35); vec3 n = normalize(vN + vec3(fbm(p * 1.6) - .5, 0., fbm(p * 1.6 + 30.) - .5) * 1.1), v = normalize(vW - cameraPosition);
-        float lit = clamp(dot(n, normalize(vec3(uSun.x, .3, uSun.z))) * .5 + .5, 0., 1.), hi = smoothstep(.6, 3.2, vH), rim = pow(max(dot(v, uSun), 0.), 4.);
+        vec2 p = vW.xz + vec2(0., uTime * .35); vec3 n = normalize(vN + vec3(fbm(p * 1.6) - .5, 0., fbm(p * 1.6 + 30.) - .5) * .55), v = normalize(vW - cameraPosition);
+        float lit = clamp(dot(n, normalize(vec3(uSun.x, .3, uSun.z))) * .5 + .5, 0., 1.), hi = smoothstep(.5, 3.4, vH), rim = pow(max(dot(v, uSun), 0.), 4.);
         vec3 c = mix(hex(74., 118., 146.), hex(246., 224., 206.), smoothstep(.25, .95, lit * .7 + hi * .4)); c += hex(255., 196., 130.) * rim * smoothstep(.5, .9, lit) * .5; c = mix(c, c * hex(150., 170., 215.), uHigh * .55);
         gl_FragColor = vec4(veil(c, vW), uDeck);
         #include <colorspace_fragment>
@@ -220,7 +220,7 @@ const lighthouse = () => once('light', () => bake((g, { disc, box, ring, rod, ba
 const tuft = () => once('tuft', () => join(Array.from({ length:26 }, (_, i) => {
   const a = i * 2.39996, lean = .15 + rnd(i) * .55, h = .55 + rnd(i + 40) * .65, r = .16 * Math.sqrt(rnd(i + 9)), g = new THREE.ConeGeometry(.016, h, 3, 4).translate(0, h / 2, 0), P = g.attributes.position;
   for (let k = 0; k < P.count; k++) { const y = P.getY(k), q = r + lean * y * y; P.setX(k, P.getX(k) + Math.sin(a) * q - y * y * .2); P.setZ(k, P.getZ(k) + Math.cos(a) * q); }
-  return [g, ['#b9a65e', '#cdbb77', '#94914f'][i % 3]];
+  return [g, ['#a3945a', '#b8a86c', '#85834c'][i % 3]];
 })));
 
 /* ---------- de wereld ---------- */
@@ -240,11 +240,11 @@ export class KittyHawkWorld {
 
     dome(s, u);
     this.sand = sandMatter(u); this.land = shoreland(s, this.sand); this.sea = ocean(s, u); this.deck = clouds(s, u);
-    const skin = airy(matte(), u, { key:'ding' }), leaf = airy(matte({ side:THREE.DoubleSide, roughness:.9 }), u, { key:'gras', glow:'outgoingLight += diffuseColor.rgb * vec3(1., .8, .5) * .3;' });
+    const skin = airy(matte(), u, { key:'ding' }), leaf = airy(matte({ side:THREE.DoubleSide, roughness:.9 }), u, { key:'gras', glow:'outgoingLight += diffuseColor.rgb * vec3(1., .8, .5) * .2;' });
     const put = (geo, x, z, turn, cast = true) => { const m = new THREE.Mesh(geo, skin); m.scale.setScalar(K); m.position.set(x, height(x, z) - .012, z); m.rotation.y = turn; m.castShadow = cast; m.receiveShadow = true; s.add(m); return m; };
     this.rail = put(rail(), 0, 0, TURN); this.truck = put(truck(), 0, 0, TURN);
-    put(shed(7, 11, true), -4.6, -9.5, .55); put(shed(5.4, 8, false), -7.4, -8.2, .4); this.light = put(lighthouse(), -9.5, 50, .5);
-    const spots = []; for (let i = 0; i < 9000 && spots.length < 1500; i++) { const x = -3.2 - 34 * rnd(i * 1.7) ** 1.6, z = 66 - 130 * rnd(i * 2.3 + 4), y = height(x, z); if (y > .55 && inland(x, z) > 2.5 && noise(x * .5 + 8, 2, z * .4 + 3) > .44 && Math.hypot(x + 5.8, z + 9) > 3.4 && Math.hypot(x + 9.5, z - 50) > 3.6) spots.push([x, y - .03, z, .3 + .32 * rnd(i + 6)]); }
+    put(shed(7, 11, true), -4.6, -9.5, .55); put(shed(5.4, 8, false), -7.4, -8.2, .4); this.light = put(lighthouse(), -6.9, 42, .5); this.light.scale.setScalar(K * .82);
+    const spots = []; for (let i = 0; i < 14000 && spots.length < 2600; i++) { const x = -3.2 - 34 * rnd(i * 1.7) ** 1.6, z = 66 - 130 * rnd(i * 2.3 + 4), y = height(x, z); if (y > .55 && inland(x, z) > 2.5 && noise(x * .5 + 8, 2, z * .4 + 3) > .44 && Math.hypot(x + 5.8, z + 9) > 3.4 && Math.hypot(x + 6.4, z - 42) > 3.4) spots.push([x, y - .03, z, (.15 + .17 * rnd(i + 6)) * (z < -24 ? .8 : 1)]); }
     const grass = new THREE.InstancedMesh(tuft(), leaf, spots.length); grass.frustumCulled = false; s.add(grass);
     spots.forEach(([x, y, z, k], i) => { O.position.set(x, y, z); O.rotation.set(0, i * 2.4, 0); O.scale.setScalar(k); O.updateMatrix(); grass.setMatrixAt(i, O.matrix); });
 
@@ -255,9 +255,11 @@ export class KittyHawkWorld {
     this.dig = pitch => { const c = Math.cos(pitch), q = Math.sin(pitch); let low = 9; for (const [y, z] of P) low = Math.min(low, y * c - z * q); return low; };
     // Een hoopje opgeschoven zand en wat stof om de neus.
     const heap = new THREE.SphereGeometry(1, 48, 24), H = heap.attributes.position, W = [];
-    for (let i = 0; i < H.count; i++) { const x = H.getX(i), y = H.getY(i), z = H.getZ(i), k = 1 + (noise(x * 3 + 5, y * 3 + 2, z * 3 + 7) - .5) * .5; H.setXYZ(i, x * k * .95, y * k * .15, z * k * .3); C.set('#d4b386').toArray(W, W.length); }
+    for (let i = 0; i < H.count; i++) { const x = H.getX(i), y = H.getY(i), z = H.getZ(i), k = 1 + (noise(x * 3 + 5, y * 3 + 2, z * 3 + 7) - .5) * .5; H.setXYZ(i, x * k * .72, y * k * .13, z * k * .22); C.set('#d4b386').toArray(W, W.length); }
     heap.setAttribute('color', new THREE.Float32BufferAttribute(W, 3)); heap.computeVertexNormals(); this.heap = new THREE.Mesh(heap, this.sand); this.heap.receiveShadow = this.heap.castShadow = true; s.add(this.heap);
     this.dust = mist(s, Array.from({ length:22 }, (_, i) => { const a = (rnd(i) - .5) * 2.4; return { from:[(rnd(i + 3) - .5) * 1.6, .02, 0], go:[Math.sin(a) * 1.1, .25 + .3 * rnd(i + 8), Math.cos(a) * .7], size:[.08, .5], pace:.16 + .08 * rnd(i), soft:.3 }; }), { color:'#f3d7ab', shade:'#b08d66', rise:.6 });
+    // Losse wolkenflarden boven het dek; ze drijven onder en naast het toestel langs.
+    this.puffs = mist(s, Array.from({ length:34 }, (_, i) => { const a = rnd(i * 3) - .5, z = 3.5 - 34 * rnd(i + 7); return { from:[a * (11 - z * 1.1), -.5 + .9 * rnd(i + 2), z], go:[0, 0, 3], size:[1.6 + 1.4 * rnd(i + 1), 2.2 + 1.6 * rnd(i + 1)], pace:.035 + .02 * rnd(i + 9), soft:.42 }; }), { color:'#fbe3cd', shade:'#8fb0c0', rise:.1 });
     this.reset();
   }
   reset() { this.n = 0; this.lg = 0; this.go = 0; this.wide = 0; this.last = -1; }
@@ -268,12 +270,12 @@ export class KittyHawkWorld {
   update(now, dt) {
     const still = calm(), t = still ? 2 : now, k = r => still ? 1 : 1 - Math.exp(-dt * r), n = this.n;
     // go: 0 = nog op de rail, 1 = weg. lg: de gok in stappen van tien keer, zodat elke sprong even lang duurt.
-    if (n) { if (this.go < .02 && !still) this.lg = Math.min(this.lg, 0); this.lg += (Math.log10(n) - this.lg) * k(4.2); }
+    if (n) { if (this.go < .02 && !still) this.lg = Math.min(this.lg, 0); this.lg += (Math.log10(n) - this.lg) * k(6.5); }
     this.go += ((n ? 1 : 0) - this.go) * k(n ? 4 : 7); if (!n && this.go < .002) { this.go = 0; this.lg = 0; }
     const m = 10 ** this.lg, go = this.go, s = mix(REST, far(m), go), up = high(m) * go, bump = crash(m) * smooth(.7, 1, go), x = pathX(s), flying = go * (1 - bump);
-    const base = Math.max(0, height(x, s)), pitch = .3 * bump - .035 * flying, yaw = TURN * mix(1, .8, smooth(0, 14, s));
-    const bob = still ? 0 : flying * smooth(0, .4, up), roll = bob * Math.sin(now * 1.15) * .035 + bump * .07;
-    const floor = mix(.08, 0, smooth(0, .25, go)), y = base + floor + up + bump * (-.1 - this.dig(pitch)) + bob * Math.sin(now * 1.7) * .035;
+    const base = Math.max(0, height(x, s)), pitch = .4 * bump - flying * mix(.17, -.05, smooth(.95, 1.5, up)), yaw = TURN * mix(1, .8, smooth(0, 14, s));
+    const bob = still ? 0 : flying * smooth(0, .4, up), roll = bob * Math.sin(now * 1.15) * .035 + bump * .09 + flying * mix(-.13, .17, smooth(.95, 1.5, up));
+    const floor = mix(.08, 0, smooth(0, .25, go)), y = base + floor + up + bump * (-.17 - this.dig(pitch)) + bob * Math.sin(now * 1.7) * .035;
     this.fly.position.set(x, y, s); this.fly.rotation.set(pitch, yaw, roll, 'YXZ');
     this.plane.spin(still ? .5 : (this.turn = (this.turn || 0) + dt * mix(4.5, 27, flying) * (1 - bump))); this.plane.haze(still ? 0 : flying);
     const T = this.truck; T.position.set(pathX(REST * (1 - go) - .16 * go), T.position.y, REST * (1 - go) - .16 * go);
@@ -283,12 +285,13 @@ export class KittyHawkWorld {
     // De zon loopt mee; ver boven zee volstaat een donkere plek op het water.
     this.sun.target.position.set(x, y - .1, s + .8); this.sun.position.copy(this.sun.target.position).addScaledVector(LAMP, 13);
     const drop = y + .3, h = clamp(drop / LAMP.y, 0, 60); this.u.uCast.value.set(x - LAMP.x * h, s - LAMP.z * h, 1.1 + drop * .16, .5 / (1 + drop * .3));
-    const lift = this.lift = y - base; this.u.uTime.value = this.dust.uniforms.time.value = t; this.u.uAt.value.set(x, 0, s); this.u.uDeck.value = smooth(DECK - 2.5, DECK + 1.2, y); this.deck.visible = this.u.uDeck.value > .01;
+    const lift = this.lift = y - base; this.u.uTime.value = this.dust.uniforms.time.value = t; this.u.uAt.value.set(x, 0, s); this.u.uDeck.value = smooth(DECK - 2.5, DECK + 1.2, y); this.deck.visible = this.puffs.mesh.visible = this.u.uDeck.value > .01; this.puffs.uniforms.power.value = this.u.uDeck.value * .8; this.puffs.uniforms.time.value = t; this.puffs.mesh.position.set(x, DECK + .3, s);
     this.land.visible = this.sea.visible = this.u.uDeck.value < .99; this.u.uHigh.value = smooth(4.2, 6.4, this.lg) * go;
     // Camera: laag boven het zand, hoger zodra er iets te overzien is.
     const lo = smooth(.5, 3.2, lift), top = smooth(DECK - 2, DECK + 4, y);
-    this.pose = { look:V(x + mix(.05, -.1, go), y + .37 + mix(0, -.1, lo), s + .1), dir:V(mix(.1, .02, go), mix(mix(-.005, .17, lo), .13, top), 1), wide:mix(3.35, 3.7, go) + lo * .5 };
+    const slim = clamp((1 - this.stage.rect.w / this.stage.rect.h) * 2); // in een smalle strook kijkt de camera iets meer van opzij
+    this.pose = { look:V(x + mix(-.1, -.08, go), y + mix(.26, .37, go) + mix(0, -.1, lo), s + .1), dir:V(mix(.06, .02, go) - slim * .17, mix(mix(mix(.18, .0, go * (1 - bump)), .23, lo), .13, top), 1), wide:(mix(3.45, 3.3, go) + lo * .15) * (1 - slim * .12) };
     const c = this.pose, floorY = Math.max(0, height(c.look.x + c.dir.x * 8, c.look.z + 8)) + .3, d = 8.6; if (c.look.y + c.dir.y * d < floorY) c.dir.y = (floorY - c.look.y) / d;
   }
-  view() { const { look, dir, wide } = this.pose; return { look, dir, fitH:wide * .92, fitW:wide, snap:calm() ? 5 : 40 }; }
+  view() { const { look, dir, wide } = this.pose; return { look, dir, fitH:wide * .76, fitW:wide, snap:calm() ? 5 : 40 }; }
 }

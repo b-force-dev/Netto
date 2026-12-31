@@ -6,7 +6,7 @@ import { bake, loft, shine } from './craft.js';
 import { matte } from './studio.js';
 
 const cache = new Map(), once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
-const WOOD = '#a8713f', PALE = '#c08a52', WIRE = '#565b64', IRON = '#4b5059', HALF = 6.15;
+const WOOD = '#a8713f', PALE = '#c08a52', WIRE = '#565b64', IRON = '#54524f', HALF = 6.15;
 export const LOW = .55, HIGH = 2.43;
 const sag = x => -.0058 * x * x; // de vleugels hangen naar de punten iets omlaag
 
@@ -87,7 +87,7 @@ const frame = () => once('frame', () => bake((g, { rod, curve, box, disc, ball }
     shine(rod(g, IRON, [p, 1.5, -.2], [p, 1.5, -1.2], .03), .5);
     for (const y of [LOW + .06, HIGH - .02]) { rod(g, PALE, [p - .3, y, REAR], [p, 1.5, -.95], .022); rod(g, PALE, [p + .3, y, REAR], [p, 1.5, -.95], .022); }
     for (const q of [-.13, .13]) shine(rod(g, '#7c828c', [.44 + q * .25, .93 + q * .3, -.34], [p, 1.5 + q, -.34], .013), .5);
-    const w = disc(g, IRON, p, 1.5, -.34, .15, .025, .15, 24); w.rotation.x = Math.PI / 2;
+    const w = disc(g, IRON, p, 1.5, -.34, .11, .02, .11, 24); w.rotation.x = Math.PI / 2;
   }
   for (const y of [.97, 1.68]) rod(g, WOOD, [-1.75, y + .02, 3.28], [1.75, y + .02, 3.28], .018);
   rod(g, WOOD, [-.3, 1.5, -2.93], [.3, 1.5, -2.93], .016);
