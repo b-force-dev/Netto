@@ -1,5 +1,5 @@
 import { $, setupPage, title, action, href, names, params } from './ui.js';
-import { t } from './taal.js';
+import { fmt, t } from './taal.js';
 import { dateKey } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset } from './address.js';
@@ -21,10 +21,13 @@ function how(page) {
       ${action(vs ? href('', { vs }) : href('', { daily:dateKey() }), t('Speel de Daily', 'Play the Daily'), 'arrow', 'quiet')}
     </div>
     <div class="questions">
-      <details><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary><p>
-        ${t('Per vraag delen we het kleinste getal door het grootste. Een schatting van 9 bij een antwoord van 12 is dus 75%. Het gemiddelde van de drie percentages is je score. Alleen met alle antwoorden precies goed krijg je 100.',
-          'For each question, we divide the smaller number by the larger one: your guess and the answer. A guess of 9 for an answer of 12 is 75%. Your score is the average of all three percentages. Only an exact match on every question earns 100.')}
-      </p></details>
+      <details open><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary>
+        <p>${t('Per vraag kun je 100 punten halen. Hoe dichter je bij het echte antwoord zit, hoe meer punten. Stel, het echte antwoord is 100:',
+          'Each question is worth up to 100 points. The closer you are to the real answer, the more you get. Say the real answer is 100:')}</p>
+        <dl class="points">${[[100, 100], [90, 90], [50, 50], [200, 50], [1000, 10]].map(([guess, points]) =>
+          `<div><dt>${t('Jij zegt', 'You say')} <b>${fmt(guess)}</b></dt><dd>${points}<small> ${t('punten', 'points')}</small></dd></div>`).join('')}</dl>
+        <p>${t('De helft of het dubbele is dus allebei 50 punten. Je score is het gemiddelde van je drie vragen. Alleen als alle drie precies goed zijn, krijg je 100.',
+          'So half the answer and double the answer both get 50. Your score is the average of your three questions. You only get 100 if all three are exactly right.')}</p></details>
       <details><summary>${t('Wat telt voor mijn reeks?', 'What counts towards my streak?')}</summary>
       <p>${t('Maak de Daily af vóór middernacht op je eigen klok. Elke dag telt één keer, ongeacht je score. Eerdere dagen kun je nog spelen via de kalender.',
        'Finish the Daily before midnight, your time. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
@@ -44,7 +47,7 @@ function preferences(page) {
       ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
-    <p class="tip">${t('Speel je met een toetsenbord? Met twee getallen ingevuld rekent <kbd>Enter</kbd> het derde uit. <kbd>=</kbd> verandert het getal in je vakje zo dat je som klopt.','Playing with a keyboard? With two numbers filled in, press <kbd>Enter</kbd> to work out the third. Press <kbd>=</kbd> in any box to change that number so it all adds up.')}</p>
+    <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so it all adds up.')}</p>
     <p role="status" id="saved"></p>
     <section class="data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
