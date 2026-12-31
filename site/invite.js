@@ -66,22 +66,26 @@ export function tomorrow(today, hold) {
     write(key, guesses.some(Boolean) ? { id:puzzle.id, guesses, at:i } : null);
     paint(typing);
   }
+  const photo = () => { stage.innerHTML = `<img src="${picture(puzzle.id, i)}" alt="">`; };
   // Op een laptop hoort het beeld bij de blauwe strook; op een telefoon krijgt het een eigen scherm.
   async function live() {
     box.dataset.world = wide.matches ? 'marine' : item.palette || 'marine';
     if (canvas || !settings().worlds || !puzzle.loadModels) {
-      if (!canvas) stage.innerHTML = `<img src="${picture(puzzle.id, i)}" alt="">`;
+      if (!canvas) photo();
       return;
     }
     const mine = canvas = document.createElement('canvas');
     stage.replaceChildren(canvas);
+    // Zonder 3D, of als die later wegvalt, de foto.
+    const fallback = () => { if (mine.isConnected) { scene = null; photo(); } };
+    mine.addEventListener('webglcontextlost', fallback);
     try {
       const open = await loadScenes(puzzle);
       if (!mine.isConnected) return;
       scene = open(mine, () => {});
       scene.look(item, value);
       requestAnimationFrame(() => requestAnimationFrame(() => mine.classList.add('ready')));
-    } catch { mine.remove(); }
+    } catch { fallback(); }
   }
   function show(on) {
     box.classList.toggle('open', on);

@@ -529,6 +529,7 @@ export async function play(key, puzzle) {
   const fallback = () => {
     if (!canvas.isConnected) return;
     scene = null;
+    $('#signs')?.remove();
     illustrate = makeArt(puzzle);
     if (phase === 'reveal') finish();
     else look();
