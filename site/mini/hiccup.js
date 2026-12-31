@@ -270,8 +270,8 @@ export function hiccups(root,kit,item) {
 
   const wallMat=oldWall(u,(()=>{ const m=wallpaper(); m.wrapS=m.wrapT=THREE.RepeatWrapping; return m; })(),damage()); shadows(wallMat);
   mesh(inside,new THREE.PlaneGeometry(18,2.9),wallMat,0,1.45,WALL).receiveShadow=true; mesh(inside,new THREE.BoxGeometry(1.9,1.82,BREAST),wallMat,FIRE,1.99,WALL+BREAST/2).receiveShadow=true; mesh(inside,new THREE.BoxGeometry(.25,1.1,BREAST),wallMat,FIRE-.82,.55,WALL+BREAST/2); mesh(inside,new THREE.BoxGeometry(.25,1.1,BREAST),wallMat,FIRE+.82,.55,WALL+BREAST/2);
-  const floor=planks(); floor.wrapS=floor.wrapT=THREE.RepeatWrapping; floor.repeat.set(8,10); mesh(inside,new THREE.PlaneGeometry(24,18).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ map:floor,roughness:.5 }),0,0,WALL+9).receiveShadow=true;
-  mesh(inside,new THREE.PlaneGeometry(24,18).rotateX(Math.PI/2),'#cdb79a',0,2.9,WALL+9);
+  const floor=planks(); floor.wrapS=floor.wrapT=THREE.RepeatWrapping; floor.repeat.set(8,20); mesh(inside,new THREE.PlaneGeometry(24,36).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ map:floor,roughness:.5 }),0,0,WALL+18).receiveShadow=true;
+  mesh(inside,new THREE.PlaneGeometry(24,36).rotateX(Math.PI/2),'#cdb79a',0,2.9,WALL+18);
   const rug=mesh(inside,new THREE.BoxGeometry(3.05,.016,2.02),new THREE.MeshStandardMaterial({ map:carpet(),roughness:.98 }),-.22,.009,-.02); rug.receiveShadow=true; { const uv=rug.geometry.attributes.uv; for (let i=0; i<uv.count; i++) if (i<8||i>11) uv.setXY(i,.5,.004); }
   mesh(inside,new THREE.PlaneGeometry(.98,1.36),new THREE.MeshBasicMaterial({ map:dusk() }),1.22,1.72,WALL+.012);
   const [skin,dark]=rigged(u); shadows(skin); const all=mesh(inside,made.geo,skin); all.customDepthMaterial=dark; all.castShadow=all.receiveShadow=true; all.frustumCulled=false;
@@ -356,7 +356,7 @@ export function hiccups(root,kit,item) {
       springs.update(legs.length,(o,i)=>{ const [p,fx,fz]=legs[i], q=P[p], y=q.up; if (y<.004||a<.10) { o.scale.setScalar(1e-4); return; } Q.set(fx,0,fz).applyMatrix4(M[p+1]); const r=q.r*smooth(.10,.2,a); o.position.set(Q.x,.014,Q.z); o.rotation.y=i; o.scale.set(r,Math.max(.01,Q.y-.014),r); });
       const tied=smooth(.42,.55,a); wires.update(tied>.01?3:0,(o,i)=>{ const b=[.4,2.5,4.4][i]; Q.set(0,1.02,0).applyMatrix4(M[id.lamp]); Q2.set(1.70+Math.sin(b)*.44,.05,.24+Math.cos(b)*.44); const d=Q.distanceTo(Q2); o.position.copy(Q).lerp(Q2,.5); quat.setFromUnitVectors(upright,Q.sub(Q2).normalize()); o.quaternion.copy(quat); o.scale.set(.0045*tied,d,.0045*tied); });
       sprout(s.on?smooth(.05,1,a):0); rug.position.y=.009+.25*bounce(x-.02,.05*a,0);
-      const slim=smooth(1.05,.70,see.wide); see.turn=mix(.09,.02,slim); see.tilt=mix(.115,.19,slim); const top=mix(2.42,2.50,slim);
-      see.put(mix(-1.72,-1.42,slim),.0,.62); see.put(mix(2.02,1.34,slim),.0,.35); see.put(mix(2.02,1.34,slim),top-.62,.3); see.put(mix(-1.80,-1.50,slim),top-.1,WALL+.4); see.put(.2,.0,mix(.84,.95,slim)); see.put(.2,top-.1,WALL+.4);
+      const slim=smooth(1.05,.70,see.wide), thin=smooth(.56,.24,see.wide), x0=mix(mix(-1.72,-1.42,slim),-.38,thin), x1=mix(mix(2.02,1.34,slim),1.12,thin); see.turn=mix(.09,.02,slim); see.tilt=mix(mix(.115,.19,slim),.05,smooth(.62,.46,see.wide)); const top=mix(2.42,2.50,slim);
+      see.put(x0,.0,.62); see.put(x1,.0,.35); see.put(x1,top-.62,.3); see.put(x0-.08,top-.1,WALL+.4); see.put(.2,.0,mix(.84,.95,slim)); see.put(.2,top-.1,WALL+.4);
     }};
 }
