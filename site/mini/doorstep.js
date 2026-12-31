@@ -100,6 +100,7 @@ export function doorstep(root,kit) {
   // Lucht, vulkaan en zon achter een dikke nevel.
   const soft=(p,x,y,z,w,h,color,o)=>{ const m=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),color,transparent:true,opacity:o,depthWrite:false })); m.position.set(x,y,z); m.scale.set(w,h,1); p.add(m); return m; };
   const air=kit.mesh(root,new THREE.PlaneGeometry(64,40),new THREE.MeshBasicMaterial({ map:clouds(),depthWrite:false }),-1.5,2.2,-15); air.renderOrder=-7;
+  kit.mesh(root,new THREE.PlaneGeometry(64,60),new THREE.MeshBasicMaterial({ color:'#a9692b',depthWrite:false }),-1.5,-47.7,-15).renderOrder=-7; // voor een hoge smalle strook
   const halo=soft(land,3,4.7,-8.6,11,8,'#ffeeb4',.75), disc=soft(land,3,4.7,-8.5,2.4,2.4,'#fffdf0',.95); halo.renderOrder=-5; disc.renderOrder=-5;
   const peak=(x,z,r,h,c,o)=>{ const g=new THREE.ConeGeometry(1,1,64,24,true), P=g.attributes.position; for (let i=0;i<P.count;i++) { const X=P.getX(i), Z=P.getZ(i), d=Math.hypot(X,Z), a=Math.atan2(X,Z), y=Math.max(0,1-d)**1.5*(1+.25*(noise(a*3+9,d*5,2)-.5)); P.setXYZ(i,X*(1+.1*(noise(a*4,2,7)-.5)),d<.12?.8-.55*(1-d/.12)**.6:Math.min(.8,y),Z); } g.computeVertexNormals(); const m=kit.mesh(land,g,new THREE.MeshStandardMaterial({ color:c,roughness:1,transparent:true,opacity:o }),x,-.1,z); m.scale.set(r,h,r*.7); m.renderOrder=-4; return m; };
   peak(-4.2,-8,7.4,3.3,'#d99a4c',.72); peak(5.2,-7.6,5,1.5,'#e0a758',.6); soft(land,0,.25,-6.4,24,2.6,'#ffd68c',.6).renderOrder=-3;
