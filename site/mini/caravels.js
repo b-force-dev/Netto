@@ -1,2 +1,5 @@
 import { armada } from './armada.js';
-export default [armada, armada, armada];
+import { flea } from './flea.js';
+import { tongue } from './tongue.js';
+
+export default [armada, flea, tongue];
