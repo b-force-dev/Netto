@@ -265,8 +265,14 @@ export async function play(key, puzzle) {
         if (!['Enter', '='].includes(e.key) || e.isComposing) return;
         e.preventDefault();
         if (e.key === '=') makeFit(i);
-        // Enter verandert nooit je eigen getal.
-        else if (!e.repeat && !$('#go').disabled && !(values.every(Boolean) && !fits(puzzle, values))) {
+        // Enter gaat verder, rekent het laatste lege getal uit en levert in. Een getal dat je zelf typte, verandert hij nooit.
+        else if (e.repeat || performance.now() - when < 330) return;
+        else if ($('#go').disabled) {
+          if (values.every((x, k) => x || k === i)) go(t('Hier past geen getal', 'No number fits here'), false);
+          shake();
+        } else if (values.every(Boolean) && !fits(puzzle, values)) {
+          shake();
+        } else {
           if (fits(puzzle, values)) $('#go').focus({ preventScroll:true }); // de vakjes verdwijnen zo
           $('#go').click();
         }
@@ -289,10 +295,12 @@ export async function play(key, puzzle) {
     if (phase !== 'play' || !valid(n, max)) return;
     values[i] = n;
     number(i, n);
+    if (document.activeElement === input(i)) input(i).select(); // een cijfer vervangt het uitgerekende getal
     renew();
     paint();
     save();
   }
+  const shake = () => options.motion && $('#sum').animate({ transform:['none', 'translateX(-7px)', 'translateX(6px)', 'translateX(-3px)', 'none'] }, 300);
   // Het vakje dat de knop aanpast: het gekozen vakje, of anders het eerste waar een heel getal uitkomt.
   const fixable = () => [at, 2, 0, 1].find(i => valid(target(puzzle, values, i), max));
   function paint() {
@@ -305,6 +313,7 @@ export async function play(key, puzzle) {
     say(!filled ? '' : tr(ok ? 'It adds up' : 'It doesn’t add up'));
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
+      else if (fixable() != null) go(tr('Make it add up'), true, 'soft');
       else go(tr('Enter a number'), false);
     } else if (!ok) go(tr(fixable() == null ? 'It doesn’t add up' : 'Make it add up'), fixable() != null, 'soft');
     else go(tr('Final answer'));
@@ -345,7 +354,7 @@ export async function play(key, puzzle) {
       finish();
     } else if (phase === 'play') {
       if (fits(puzzle, values)) return submit();
-      const next = [1, 2, 3].map(k => (at + k) % 3).find(i => !values[i]);
+      const next = [1, 2].map(k => (at + k) % 3).find(i => !values[i]);
       if (next != null) return pick(next, true);
       const i = fixable();
       if (i !== at) pick(i, document.activeElement?.matches('.num'));

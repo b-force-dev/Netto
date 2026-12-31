@@ -44,7 +44,7 @@ function preferences(page) {
       ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
-    <p class="tip">${t('Speel je met een toetsenbord? Druk op <kbd>=</kbd> in een vakje, dan verandert dat getal zo dat je som klopt.','Playing with a keyboard? Press <kbd>=</kbd> in a box to change that number so it all adds up.')}</p>
+    <p class="tip">${t('Speel je met een toetsenbord? Met twee getallen ingevuld rekent <kbd>Enter</kbd> het derde uit. <kbd>=</kbd> verandert het getal in je vakje zo dat je som klopt.','Playing with a keyboard? With two numbers filled in, press <kbd>Enter</kbd> to work out the third. Press <kbd>=</kbd> in any box to change that number so it all adds up.')}</p>
     <p role="status" id="saved"></p>
     <section class="data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
