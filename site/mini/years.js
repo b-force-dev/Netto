@@ -2,7 +2,7 @@
 import { cake, cakeFrame, DECK } from './ages.js';
 import { sittingCat } from './pets.js';
 import { kickoff } from './kickoff.js';
-import { prison } from './cell.js';
+import { prisonCell } from './prisoncell.js';
 
 function oldestCat(root,kit) {
   const top=cake(root,kit,{cream:'#fff0cd',sponge:'#a35842',accent:'#ff8d51'});
@@ -21,4 +21,4 @@ function oldestCat(root,kit) {
   };
 }
 
-export default [kickoff, prison, oldestCat];
+export default [kickoff, prisonCell, oldestCat];
