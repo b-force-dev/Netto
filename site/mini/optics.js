@@ -18,7 +18,7 @@ export function lens(scene, item, { near=.1, far=600, room=.93, after }={}) {
     // De losse kant staat ook precies in het midden: links en rechts, boven en onder evenveel lucht.
     const middle=(axis,c)=>{ let step=0; for (let i=0; i<view.used; i++) step=Math.max(step,2*(view.dist-pts[i].dot(F))); for (let q=0; q<14; q++) { let hi=-1e9, lo=1e9; for (let i=0; i<view.used; i++) { const e=(pts[i].dot(axis)-c)/Math.max(1e-4,view.dist-pts[i].dot(F)); hi=Math.max(hi,e); lo=Math.min(lo,e); } step*=.5; c+=hi+lo>0?step:-step; } return c; };
     look.set(0,0,0).addScaledVector(R,middle(R,(a-b)/2)).addScaledVector(U,middle(U,(t-d)/2));
-    c.position.copy(look).addScaledVector(F,view.dist); view.eye.copy(c.position); c.lookAt(look);
+    c.position.copy(look).addScaledVector(F,view.dist); view.eye.copy(c.position); c.lookAt(look.copy(c.position).sub(F));
     c.near=view.near; c.far=view.far; c.updateProjectionMatrix(); c.updateMatrixWorld(true); after?.(c,r);
   };
   return view;
