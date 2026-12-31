@@ -141,7 +141,7 @@ export function woodlouse(root,kit) {
   const sizeOf=n=>mix(.37,1.42,1/(1+(Math.max(3,n/2)/8)**1.1));
 
   return {
-    width:4.9,height:5.5,dir:[0,.36,1],look:[.05,.98,0],halo:'#6b9a5c',
+    width:5.2,height:5.5,dir:[0,.36,1],look:[.05,.98,0],halo:'#6b9a5c',
     set(n) { raw=n||0; },
     update(t,dt) {
       if (first) { first=false; pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }

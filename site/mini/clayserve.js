@@ -115,7 +115,7 @@ export function serve(root,kit) {
 
   /* ---------- wat er bij een snelheid hoort ---------- */
   const A=V(1.7,2.75,HALF-.15), B=V(), C=V(), E=V(), tmp=V(), look=V(), eye=V(), S=V(); let x=0, raw=0, built=-1, pool, begun=null, first=true, plan={};
-  const SHOTS=[[0,[.40,.36,12.98],[.05,.17,11.4]],[.30,[.62,.80,13.9],[.35,.10,10.9]],[1.0,[.95,1.35,14.6],[.45,.25,8.4]],[1.5,[-.9,1.9,14.4],[.3,.45,3.6]],[1.85,[-2.3,2.35,11.6],[0,.7,-2.2]],[2.3,[-2.7,2.55,6.4],[-.35,1.05,-9]],[2.8,[-3.2,2.8,-.6],[-.8,1.45,-15]],[3.3,[-3.9,3.3,-1.6],[-.6,2.0,-17]],[3.9,[-4.6,4.4,1.5],[-.2,3.2,-20]],[ORBIT,[-4.6,3.2,3.5],[0,7.5,-24]]];
+  const SHOTS=[[0,[.40,.36,12.98],[.05,.17,11.4]],[.30,[.62,.80,13.9],[.35,.10,10.9]],[1.0,[.95,1.35,14.6],[.45,.25,8.4]],[1.5,[-.9,1.9,14.4],[.3,.45,3.6]],[1.85,[-2.3,2.35,11.6],[0,.7,-2.2]],[2.3,[-2.7,2.55,6.4],[-1.15,1.05,-9]],[2.8,[-3.2,2.8,-.6],[-.8,1.45,-15]],[3.3,[-3.9,3.3,-1.6],[-.6,2.0,-17]],[3.9,[-4.6,4.4,1.5],[-.2,3.2,-20]],[ORBIT,[-4.6,3.2,3.5],[0,7.5,-24]]];
   function shot(k,a,b) { let i=1; while (i<SHOTS.length-1&&SHOTS[i][0]<k) i++; const p=SHOTS[i-1], q=SHOTS[i], f=smooth(0,1,clamp((k-p[0])/(q[0]-p[0]))); a.set(...p[1]).lerp(tmp.set(...q[1]),f); b.set(...p[2]).lerp(tmp.set(...q[2]),f); }
   function build() {
     const n=Math.max(0,10**x-1), v=n/3.6, over=smooth(56,74,n), fall=v*.735; // zo ver komt een bal die recht vooruit gaat vóór hij de grond raakt
@@ -153,7 +153,7 @@ export function serve(root,kit) {
         const i=clamp(Math.ceil(many)-1,0,LOOPS-1), { m,r }=rings[i], a=spin*tau; m.updateMatrix(); ball.position.set(Math.cos(a)*r,0,-Math.sin(a)*r).applyMatrix4(m.matrix); ball.scale.setScalar(.16); felt.rotation.set(t*3,t*2,0); glowing.value=.45; flare.position.copy(ball.position); flare.scale.setScalar(1.7); flare.material.opacity=.9; hemi.intensity=1.2; ball.visible=true; shade.visible=false; return; }
       const { t1,t2,rest,gone,over,inNet }=plan, time=t1+t2, cut=T.cut.value, r0=.115, moving=raw&&dt; let u=1, p=S;
       if (moving) begun??=t+.25; const ROLL=over>.5?1.1:1.0, LOOP=time+ROLL+3.4, c=moving?(t-begun)%LOOP:1e3; if (moving&&c<0) u=0; else u=c<t1?cut*Math.max(0,c/t1):cut+(1-cut)*(over<.5?1-(1-clamp((c-t1)/t2))**1.8:clamp((c-t1)/t2));
-      const size=mix(r0,.20,smooth(1.4,2.6,x));
+      const size=mix(r0,.26,smooth(1.4,2.6,x));
       if (!raw&&x<.02) { p.set(.03,r0,11.62); ball.scale.setScalar(r0); felt.rotation.set(.5,.35+.0*t,.3); }
       else { at(u,p); p.y=Math.max(p.y,size); if (u>=1) { const k=smooth(0,1,clamp((c-time)/ROLL)), drop=over>.5?Math.max(0,1-(k*1.6)**2):1-k; p.x=mix(p.x,rest.x,k); p.z=mix(p.z,rest.z,k); p.y=Math.max(size,mix(rest.y,p.y,drop)); if (rest.y<=0&&over>.5) p.y=Math.max(size,p.y); }
         const s=moving&&u<1?1+Math.min(2.2,plan.v*.012):1; ball.scale.set(size/Math.sqrt(s),size/Math.sqrt(s),size*s); if (u<1&&u>0) { ball.lookAt(at(Math.min(1,u+.01),tmp)); } else ball.rotation.set(0,0,0); const turn=(p.z-HALF)/size; felt.rotation.set(turn%tau,.35,.3); }
