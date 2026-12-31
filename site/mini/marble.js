@@ -34,15 +34,6 @@ function drape(P) {
   // Plooien waaieren uit vanaf de knoop.
   return c.rough((x,y,z)=>{ q.set(x,y,z).applyMatrix4(inv); const dx=q.x-.20, dy=q.y-.05, a=Math.atan2(dy,dx*(q.z>-.02?1:-1)), r=Math.hypot(dx,dy), side=q.z>-.02?1:0; const fan=Math.sin(a*17+r*9+2.2*noise(q.x*9,q.y*7,q.z*7)), fall=Math.sin(q.x*74+q.z*40+q.y*7+2*noise(q.x*11,q.y*5,4)); const k=side*Math.min(1,r*7)*Math.max(0,Math.min(1,(q.y+.16)*9)); const hem=-.215+.030*Math.sin(q.x*11+1)+.010*Math.sin(q.x*74+q.z*40)-(q.x>.14&&q.z>.03?.06:0); return (.0105*fan*k+.0085*fall*(1-k*.8))*(1+.3*noise(x*8,y*8,z*8))-Math.max(0,Math.min(.14,(hem-q.y)*2.4)); }).build({ cell:.0098,box:[-.26,.64,-.20,.27,1.08,.24],shade:.85 });
 }
-/* Vijgenblad van steen, zoals het gipsen afgietsel in Londen er een kreeg. */
-function leaf(P) {
-  const c=new Body(STONE,.01), F=frame(P.p(0,-.092,.112),P.Y.toArray(),P.Z.toArray()), tip=[[0,-.108,.021],[.062,-.066,.019],[-.062,-.066,.019],[.066,.014,.017],[-.066,.014,.017]], back=l=>-.02*(l/.1)**2;
-  c.ball(F.p(0,-.026,-.004),[.042,.05,.014],{ k:.01,rot:F.rot() });
-  for (const [x,y,r] of tip) { const l=Math.hypot(x,y); c.ball(F.p(x*.55,y*.55,back(l*.5)),[r,l*.42,.0105],{ rot:F.rot([0,0,Math.atan2(-x,y)]),k:.009 }).limb(F.p(x*.75,y*.75,back(l*.75)),F.p(x*1.06,y*1.06,back(l)-.004),.0105,.004,{ k:.009 }); }
-  c.limb(F.p(0,.0,.004),F.p(.006,.038,-.006),.0065,.005,{ k:.006 });
-  for (const [x,y] of tip) c.limb(F.p(0,.004,.0115),F.p(x*.9,y*.9,back(Math.hypot(x,y)*.9)+.0105),.0018,.0012,{ cut:true,k:.005 });
-  return c.build({ cell:.0062,box:[-.14,.72,.02,.1,.95,.17],shade:.8 });
-}
 /* De slinger loopt van de linkerhand over de schouder en de rug naar de rechterhand. */
 function sling(T,WL,WR) {
   const strap=(pts,w)=>[wire(pts,w,8,44),STONE,o];
