@@ -147,7 +147,7 @@ export function moonrocks(root,kit,item) {
     update(t,dt) {
       glow(); const k=first?1:glide(dt,5); first=false; if (want>40&&now>20) now*=(want/now)**k; else now+=(want-now)*k; if (Math.abs(want-now)<.02*Math.max(1,want*.01)) now=want;
       zoom+=((want?1:0)-zoom)*(dt?glide(dt,3.2):1); if (now!==drawn) { drawn=now; draw(now); }
-      const l=Math.log10(1+now), k2=zoom*(.34+.6*(1-smooth(.2,2.3,l)))*(1-smooth(2.6,4.3,l)), x=HEAP[0], z=HEAP[1], q=R*1.05, tiny=.6*(1-smooth(.5,2.1,l)); near[0]=-2.75+1.0*tiny; near[1]=x+Math.max(1.05-.5*tiny,q); near[2]=0; near[3]=1.9-1.1*tiny; near[4]=3.5+.7*tiny; near[5]=z+Math.max(.35,q); boxes[0]=ship.map((v,i)=>v+(near[i]-v)*k2); boxes[1]=[x-q*.8,x+q*.8,0,R*.42,z-q,z+q*.7]; frame(want||zoom>.01?boxes:[ship]); globe.material.uniforms.time.value=t; globe.rotation.y=t*.02;
+      const l=Math.log10(1+now), F=1+1.25*smooth(1.2,3,l)*(1-smooth(3.4,4.8,l)), k2=zoom*(.34+.6*(1-smooth(.2,2.3,l)))*(1-smooth(2.6,4.3,l)), x=HEAP[0], z=HEAP[1], q=R*F*1.05, tiny=.6*(1-smooth(.5,2.1,l)); near[0]=-2.75+1.0*tiny; near[1]=x+Math.max(1.05-.5*tiny,q); near[2]=0; near[3]=1.9-1.1*tiny; near[4]=3.5+.7*tiny; near[5]=z+Math.max(.35,q); boxes[0]=ship.map((v,i)=>v+(near[i]-v)*k2); boxes[1]=[x-q*.8,x+q*.8,0,R*F*.42,z-q,z+q*.7]; heap.scale.setScalar(F); frame(want||zoom>.01?boxes:[ship]); globe.material.uniforms.time.value=t; globe.rotation.y=t*.02;
     },
   };
 }
