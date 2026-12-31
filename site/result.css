@@ -40,7 +40,7 @@
 .bars b { text-align:right; font-variant-numeric:tabular-nums }
 .bars .real { color:var(--blue); font-weight:700 }
 .bars i.real { background:var(--blue) }
-#ask .fact a { color:inherit; font-weight:700; white-space:nowrap; text-decoration-color:#12489180; text-decoration-thickness:1px; text-underline-offset:3px }
+#ask .fact a { padding:13px 8px; margin:0 -8px; color:inherit; font-weight:700; white-space:nowrap; text-decoration-color:#12489180; text-decoration-thickness:1px; text-underline-offset:3px }
 
 [data-phase=done] #foot { grid-area:4/1 }
 [data-phase=done] #foot button { display:flex; align-items:center; justify-content:center; min-height:56px; padding:8px 12px; font-size:18px }
@@ -112,7 +112,7 @@
   .open[data-phase=done] #board { padding-bottom:max(16px,env(safe-area-inset-bottom)) }
   /* Een eigen scherm: het beeld van morgen groeit mee met je getal. */
   #tomorrow.open { position:fixed; inset:0; z-index:6; display:grid; grid-template-rows:minmax(0,1fr) auto auto auto; gap:16px; padding:env(safe-area-inset-top) 20px max(20px,env(safe-area-inset-bottom)); background:var(--bg) }
-  #tomorrow.open .scene { margin:0 -20px; min-height:0 }
+  #tomorrow.open .scene { margin:0 -20px; min-height:0; -webkit-mask:linear-gradient(#000 80%,transparent); mask:linear-gradient(#000 80%,transparent) }
   #tomorrow.open .scene img { display:block; width:100%; height:100%; object-fit:contain }
   #tomorrow.open .words { display:grid; gap:9px }
   #tomorrow.open h2 { font-size:27px }
@@ -137,6 +137,7 @@
   [data-phase=done] output.num { padding:0; font-size:min(30px,var(--s)) }
   [data-phase=done].open #ask p { gap:8px; padding:13px 15px 14px; font-size:14px; line-height:1.36 }
   [data-phase=done].open #ask p>strong { font-size:16px }
+  .open #ask .friend { box-shadow:0 0 0 8px #fff,0 6px 0 8px #fff }
   [data-phase=done] #foot button { min-height:48px; font-size:17px }
   #tomorrow:not(.open,.new) { padding-block:9px; margin-bottom:max(12px,env(safe-area-inset-bottom)) }
   #tomorrow:not(.open) .note { display:none }
@@ -147,6 +148,8 @@
   [data-phase=done] { overflow:auto }
   [data-phase=done] #board { row-gap:6px }
   [data-phase=done] #say>b { font-size:34px }
+  body[data-phase=done] header::after { display:none }
+  #ask .friend { position:static }
 }
 @media(max-width:380px) {
   [data-phase=done] :is(.answer-name,.lab) { font-size:12px }
