@@ -266,7 +266,10 @@ export async function play(key, puzzle) {
         e.preventDefault();
         if (e.key === '=') makeFit(i);
         // Enter verandert nooit je eigen getal.
-        else if (!e.repeat && !$('#go').disabled && !(values.every(Boolean) && !fits(puzzle, values))) $('#go').click();
+        else if (!e.repeat && !$('#go').disabled && !(values.every(Boolean) && !fits(puzzle, values))) {
+          if (fits(puzzle, values)) $('#go').focus({ preventScroll:true }); // de vakjes verdwijnen zo
+          $('#go').click();
+        }
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return choose(i);
@@ -369,7 +372,7 @@ export async function play(key, puzzle) {
 
   function reveal(result, instant) {
     updatePhase('reveal');
-    document.activeElement?.blur();
+    if (document.activeElement?.matches('.num')) document.activeElement.blur();
     $('#sum').className = '';
     go(tr('Skip'), true, 'soft');
     say(tr('The real answers'));
@@ -480,6 +483,7 @@ export async function play(key, puzzle) {
       $('#foot').insertAdjacentHTML('beforeend', `<button id="retry" type="button">${t('Opnieuw', 'Try again')}</button>`);
       $('#retry').onclick = () => location.reload();
     } else if (key === dateKey()) {
+      if (document.activeElement === $('#go')) tiles[0].focus({ preventScroll:true });
       $('#foot').hidden = true;
       tomorrow(key, hold);
     } else go(catchUp() ? t('Speel de Daily van vandaag', 'Play today’s Daily') : !open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
