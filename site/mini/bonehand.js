@@ -83,7 +83,7 @@ function wool() {
   m.onBeforeCompile=sh=>{ base(sh);
     sh.vertexShader='varying vec3 vAt,vN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;vN=normal;');
     sh.fragmentShader='varying vec3 vAt,vN;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      { vec3 p=vAt; float cuff=step(.25,vGloss); vec2 q=vec2(p.x*7.6,p.y*9.2); float thumb=smoothstep(-.88,-1.0,p.x+(p.y-1.3)*.18)*step(p.y,2.7);
+      { vec3 p=vAt; float cuff=step(.25,vGloss); vec2 q=vec2(p.x*7.6,p.y*9.2); float thumb=step(p.x+(p.y-1.3)*.18,-.93)*step(p.y,2.7);
         vec2 r=mix(q,vec2(p.x*6.1+p.y*4.6,p.y*7.0-p.x*5.6),thumb); float col=fract(r.x)-.5, up=r.y+abs(col)*1.15, row=fract(up)-.5;
         float aa=smoothstep(.55,.2,fwidth(r.y)); float yarn=smoothstep(.5,.12,abs(row))*smoothstep(.0,.10,abs(col))*smoothstep(.5,.40,abs(col));
         vec2 cell=vec2(floor(r.x),floor(up)); vec3 red=vec3(.62,.045,.055), cream=vec3(.93,.83,.64), c=red;
@@ -140,7 +140,7 @@ export function boneHand(root,kit) {
     update(t,dt) {
       const k=first?1:glide(dt,7);
       bare+=(want-bare)*(first?1:glide(dt,5)); if (Math.abs(want-bare)<.004) bare=want;
-      RAYS.forEach((_,i)=>{ now[i]+=(goal[i]-now[i])*(want&&bare<.6?0:k); if (Math.abs(goal[i]-now[i])<.01) now[i]=goal[i]; });
+      RAYS.forEach((_,i)=>{ now[i]+=(goal[i]-now[i])*(want&&bare<.8?0:k); if (Math.abs(goal[i]-now[i])<.01) now[i]=goal[i]; });
       if (dt) wave*=Math.exp(-dt*.35);
       const box=build(t), fit=Math.min(1,7.15/(box[2]+2.42+.15),3.55/Math.max(-box[0],box[1]));
       size+=(fit-size)*(first?1:glide(dt,6)); first=false;
