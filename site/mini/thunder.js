@@ -181,7 +181,7 @@ export function thunder(root,ground,space) {
 }
 
 /* ---------- de aarde bij nacht ---------- */
-function lands() {
+export function lands() {
   const c=document.createElement('canvas'), W=c.width=2048, H=c.height=1024, x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,W,H); x.beginPath();
   for (const ring of LAND.split('|')) { const v=ring.split(' ').map(Number); let a=0, b=0; for (let i=0; i<v.length; i+=2) { a+=v[i]; b+=v[i+1]; const X=(a/4+180)/360*W, Y=(90-b/4)/180*H; i?x.lineTo(X,Y):x.moveTo(X,Y); } x.closePath(); }
   x.fillStyle='#fff'; x.fill(); const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.anisotropy=8; return t;

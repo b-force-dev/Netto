@@ -1,188 +1,100 @@
-// Een file van wintersporters die uit de bergen komt, met ski's op het dak en gele Franse koplampen. Hoe langer, hoe verder het dal in.
+/* De langste file: een snelweg door avondheuvels, van boven gezien. Vooraan staat een schaap op de weg; daarachter groeit de rij zo ver als de gok.
+   Eerst de bocht om, dan over de heuvels, dan wordt er gekampeerd, en wie nog hoger gokt ziet de file om de aarde gaan en naar de maan. */
 import * as THREE from 'three';
-import { noise } from '../clay.js';
-import { bake, shine } from '../craft.js';
-import { matte, blotGeo, blotMaterial } from '../studio.js';
-import { rnd, V } from '../worlds.js';
-import { tau } from './kit.js';
-import { glide } from './flow.js';
+import { V, calm, clamp, rnd } from '../worlds.js';
 import { mood } from './growth.js';
 import { smooth } from './diorama.js';
+import { glide } from './flow.js';
+import { HEX, dome, grit } from './optics.js';
+import { air, car, caravan, enamel, van } from './autos.js';
+import { camp } from './camp.js';
+import { EYE, LANES, PATH, SUN, along, highway } from './highway.js';
+import { orbit } from './orbit.js';
 
-/* Auto's in meters, voorkant naar +x. Het plaatwerk krijgt per auto een kleur; ramen, wielen en ski's niet. */
-const CARS=[
-  { long:4.3, nose:[.95,.84,.72], cabin:[[-1.42,.93],[-.92,1.38],[.3,1.4],[.92,.94]], tail:.95, side:[[[-1.12,.98],[-.8,1.31],[-.36,1.33],[-.36,.98]],[[-.28,.98],[-.28,1.33],[.26,1.33],[.72,.98]]], back:[-1.2,1.16,.62,.8], wide:1.64 },
-  { long:3.55, nose:[.94,.86,.74], cabin:[[-1.76,.8],[-1.42,1.4],[.2,1.42],[.8,.94]], tail:.9, side:[[[-1.38,.98],[-1.22,1.33],[-.5,1.35],[-.5,.98]],[[-.42,.98],[-.42,1.35],[.16,1.35],[.6,.98]]], back:[-1.61,1.13,.62,.52], wide:1.54 },
-  { long:4.4, nose:[.96,.86,.74], cabin:[[-2.18,.85],[-1.95,1.42],[.3,1.44],[.92,.95]], tail:.92, side:[[[-1.9,.99],[-1.78,1.35],[-1.12,1.36],[-1.12,.99]],[[-1.04,.99],[-1.04,1.36],[-.36,1.36],[-.36,.99]],[[-.28,.99],[-.28,1.36],[.26,1.36],[.72,.99]]], back:[-2.08,1.17,.62,.4], wide:1.66 },
-];
-const body = ({ long,nose,cabin,tail,wide }) => bake((g,{plate,box})=>{
-  const a=-long/2, b=long/2;
-  shine(plate(g,'#ffffff',[[a+.04,.34],[a,.6],[a+.06,tail-.03],[a+.3,tail],[.85,nose[0]],[b-.35,nose[1]],[b-.05,nose[2]],[b,.55],[b-.06,.34]],wide-.1,.05),.55);
-  shine(plate(g,'#ffffff',cabin,wide-.28,.04),.55);
-  for (const s of [-1,1]) box(g,'#ffffff',.66,1.02,s*(wide/2+.06),.1,.11,.16,.03);
-}).rotateY(-Math.PI/2);
-const trim = ({ long,cabin,side,back,wide }, k) => bake((g,{plate,box,disc,rod,curve,ball})=>{
-  const b=long/2, glass='#2a3a55', dark='#23232c', steel='#c9ced8', top=cabin[2][1]+.04, W=wide/2;
-  for (const s of [-1,1]) {
-    for (const q of side) { const p=shine(plate(g,glass,q,.02,.012),.9); p.position.z=s*(W-.1); }
-    for (const x of [-b+.75,b-.78]) {
-      disc(g,'#15151c',x,.42,s*(W-.03),.39,.1,.39,26).rotation.x=Math.PI/2;
-      disc(g,'#1b1b22',x,.31,s*(W-.07),.31,.2,.31,26).rotation.x=Math.PI/2; disc(g,steel,x,.31,s*(W+.035),.18,.02,.18,20).rotation.x=Math.PI/2; disc(g,dark,x,.31,s*(W+.045),.07,.02,.07,12).rotation.x=Math.PI/2;
-    }
-    box(g,dark,0,.56,s*(W-.0),long-.3,.07,.03,.01);
-    // Gele koplampen en oranje knipperlichten.
-    shine(box(g,'#ffdf4f',b-.01,.64,s*(W-.3),.06,.17,.34,.03),.9); box(g,'#ff8a2b',b-.03,.64,s*(W-.08),.06,.17,.09,.02);
-    box(g,'#d8262c',-b+.01,.68,s*(W-.2),.05,.17,.3,.02);
-  }
-  const front=shine(box(g,glass,0,0,0,.015,Math.hypot(cabin[3][0]-cabin[2][0],cabin[3][1]-cabin[2][1])-.12,wide-.42,.006),.9);
-  front.position.set((cabin[3][0]+cabin[2][0])/2+.035,(cabin[3][1]+cabin[2][1])/2+.03,0); front.rotation.z=Math.atan2(cabin[3][0]-cabin[2][0],cabin[2][1]-cabin[3][1]);
-  const rear=shine(box(g,glass,back[0]-.035,back[1]+.02,0,.015,back[2]-.2,wide-.48,.006),.9); rear.rotation.z=-back[3];
-  box(g,'#1d1d25',b+.0,.64,0,.05,.15,wide-1.02,.01); for (let i=0; i<3; i++) box(g,steel,b+.02,.6+i*.04,0,.03,.01,wide-1.04);
-  for (const x of [-1,1]) box(g,k===1?dark:steel,x*(b+.02),.42,0,.14,.13,wide,.04);
-  box(g,'#f6f0dc',b+.1,.42,0,.02,.1,.46,.01);
-  // Imperiaal met ski's: punten omhoog aan de voorkant, vastgesjord met riemen.
-  const mid=(cabin[1][0]+cabin[2][0])/2;
-  for (const x of [-.45,.45]) { box(g,dark,mid+x,top+.09,0,.05,.05,wide-.3,.01); for (const s of [-1,1]) box(g,dark,mid+x,top+.03,s*(W-.2),.05,.12,.05); }
-  const set=[['#f2f4f8','#e5483a'],['#2b6fd0','#ffd23f'],['#f0592b','#fff3dc'],['#26a27b','#f4f4f4'],['#f6c22f','#263a66'],['#d94a8c','#ffffff']];
-  for (let i=0; i<(k===1?4:6); i++) {
-    const z=(i-(k===1?1.5:2.5))*.17, [c,e]=set[(i>>1)+k];
-    box(g,c,mid,top+.15,z,1.75,.03,.085,.01); box(g,e,mid+.15,top+.168,z,.5,.006,.07);
-    const tip=box(g,c,mid+.96,top+.185,z,.24,.028,.08,.01); tip.rotation.z=.38; ball(g,c,mid+1.065,top+.232,z,.035,.016,.04);
-    box(g,'#30303a',mid-.12,top+.19,z,.3,.05,.05,.01);
-  }
-  for (const x of [-.45,.45]) box(g,'#3a3a46',mid+x,top+.2,0,.04,.02,wide-.62);
-}).rotateY(-Math.PI/2);
+const mix=(a,b,k)=>a+(b-a)*k, SPACE=3.95, S0=14.5, tau=Math.PI*2;
+const reach=l=>21*10**(.735*l); // meters file bij 10^l
 
-/* Het dal loopt naar achteren omhoog. De weg wordt met de afstand smaller, zodat hij eindeloos lijkt. */
-const slope=z=>.0064*Math.max(0,-2-z)**2/(1+.012*Math.max(0,-2-z));
-const LINE=new THREE.CatmullRomCurve3([[2.7,6.6],[1.75,4.6],[.1,2.7],[-1.55,.9],[-1.35,-1.4],[.9,-3.4],[2.75,-5.6],[1.6,-8.2],[-1.9,-10],[-3.3,-12.2],[-.6,-14],[2.9,-15.4],[4,-17.4],[.6,-18.9],[-2.9,-20.1],[-3.3,-21.7],[.4,-22.8],[3.1,-23.9],[2.6,-25.4],[.3,-26.5],[-.7,-28]].map(([x,z])=>V(x,0,z)));
-const small=z=>1/(1+.085*Math.max(0,4.6-z));
-const PATH=LINE.getSpacedPoints(900).map((p,i,all)=>{ const q=all[Math.min(900,i+1)], o=all[Math.max(0,i-1)], l=Math.hypot(q.x-o.x,q.z-o.z)||1; return { x:p.x,z:p.z,tx:(o.x-q.x)/l,tz:(o.z-q.z)/l,s:small(p.z) }; });
-const WIDE=1.42, STEP=PATH.length>1?LINE.getLength()/900:0;
+const HEAVEN=`uniform sampler2D uGrit; uniform vec3 uSun; uniform float uDusk, uTime, uSpace; ${HEX}
+  vec3 heaven(vec3 d){ float h=max(d.y,0.), s=max(0.,dot(d,uSun)), side=.5-.5*d.x;
+    vec3 a=mix(hex(255.,206.,142.),hex(238.,132.,92.),uDusk), b=mix(hex(250.,172.,132.),hex(190.,96.,112.),uDusk), e=mix(hex(168.,142.,186.),hex(96.,72.,134.),uDusk), f=mix(hex(84.,106.,176.),hex(38.,42.,104.),uDusk);
+    vec3 c=mix(a,b,smoothstep(.0,.13,h)); c=mix(c,e,smoothstep(.07,.27,h)); c=mix(c,f,smoothstep(.20,.62,h)); c=mix(c,c*vec3(.90,.92,1.04),(1.-side)*.6);
+    vec2 u=d.xz/(d.y+.16); float n=texture2D(uGrit,u*vec2(.050,.17)+vec2(uTime*.0006,0.)).r*.6+texture2D(uGrit,u*vec2(.13,.42)+.3).g*.4, w=smoothstep(.50,.72,n)*smoothstep(.02,.12,h)*smoothstep(.9,.35,h);
+    c=mix(c,mix(hex(255.,206.,168.),hex(240.,124.,106.),uDusk)*(1.+.5*pow(s,6.)),w*.62);
+    c+=hex(255.,190.,110.)*(pow(s,26.)*.55+pow(s,5.)*.20)*(1.-.45*uDusk);
+    if (uSpace>.5) { vec3 a=abs(d); vec2 g=(a.y>max(a.x,a.z)?d.xz/a.y:a.x>a.z?d.yz/a.x:d.xy/a.z)*44., id=floor(g); float b=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453), e=fract(b*91.7); c=hex(8.,9.,34.)+hex(70.,40.,96.)*.5*smoothstep(.45,.8,texture2D(uGrit,d.xy*.35+.2).r)+mix(vec3(.72,.82,1.),vec3(1.,.90,.78),e)*smoothstep(.085,0.,length(fract(g)-.3-.4*vec2(e,fract(e*37.)))/(.35+b*b*b))*step(.66,b)*(.8+.2*sin(uTime*.8+b*60.)); }
+    return c; }\n`;
 
-// Hoogte van de sneeuw. De weg zelf blijft vlak; ernaast lopen de hellingen op en achteraan staan de bergen.
-function land(x,z) {
-  let near=81, wide=1;
-  for (let k=0; k<PATH.length; k+=9) { const p=PATH[k], e=(p.x-x)**2+(p.z-z)**2; if (e<near) { near=e; wide=p.s*WIDE; } }
-  near=Math.sqrt(near);
-  const off=smooth(wide*.6,wide*.6+1.4,near), side=Math.max(0,Math.abs(x)-2.6-.1*Math.max(0,-z)), back=smooth(-24,-33,z);
-  const ridge=1-Math.abs(noise(x*.15+3.4,z*.12,5)*2-1), fine=1-Math.abs(noise(x*.42,z*.42,9)*2-1);
-  let y=slope(z)+off*(.3*noise(x*.7,1,z*.55)+.05*side**1.3*(.6+.8*noise(x*.35,4,z*.3)));
-  if (back) y+=back*(3.3*ridge**2+1.1*fine**2-.9-.004*x*x);
-  if (near<wide*.6) y-=.05;
-  return [y+.06*Math.exp(-(((near-wide*.7)/(.12*wide+.03))**2)),near,wide,back,fine];
+/* Lampen als zachte lichtpunten: dichtbij een gloed, ver weg een lint. */
+function sparks(parent,max,color) {
+  const g=new THREE.BufferGeometry(), P=new THREE.BufferAttribute(new Float32Array(max*3),3).setUsage(THREE.DynamicDrawUsage), K=new THREE.BufferAttribute(new Float32Array(max),1).setUsage(THREE.DynamicDrawUsage); g.setAttribute('position',P); g.setAttribute('aK',K); let n=0;
+  const u={ uPx:{ value:1000 },uMin:{ value:2.4 },uTint:{ value:new THREE.Color(color) },uPower:{ value:1 } }, m=new THREE.Points(g,new THREE.ShaderMaterial({ uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:'attribute float aK; uniform float uPx, uMin; varying float k; void main(){ vec4 e=modelViewMatrix*vec4(position,1.); float s=uPx*2.1/-e.z; gl_PointSize=max(uMin*2.2,min(s,uPx*.042))*step(.001,aK); k=aK*clamp(s/(uMin*2.2),.55,1.); e.xyz*=1.-min(.02,1.2/-e.z); gl_Position=projectionMatrix*e; }',
+    fragmentShader:'varying float k; uniform vec3 uTint; uniform float uPower; void main(){ float r=max(0.,1.-2.*length(gl_PointCoord-.5)); gl_FragColor=vec4((uTint*(r*r*.42+pow(r,4.)*.5)+vec3(1.)*pow(r,9.)*.9)*k*uPower,1.);\n#include <colorspace_fragment>\n}' })); m.frustumCulled=false; m.renderOrder=5; parent.add(m);
+  return { u,mesh:m,start() { n=0; },add(x,y,z,k=1) { if (n<max) { P.setXYZ(n,x,y,z); K.setX(n++,k); } },stop() { g.setDrawRange(0,n); P.needsUpdate=K.needsUpdate=true; } };
 }
-function valley() {
-  const cols=104, rows=138, pos=[], clr=[], idx=[], c=new THREE.Color(), d=new THREE.Color();
-  for (let j=0; j<=rows; j++) for (let i=0; i<=cols; i++) {
-    const v=j/rows, z=7.4-(v*.72+v*v*.28)*49, half=5.4+v*19, x=(i/cols*2-1)*half, [y,,,back,fine]=land(x,z);
-    pos.push(x,y,z);
-    const rock=smooth(.44,.58,noise(x*.8+9,y*1.5,z*.8))*back*smooth(9,5,y)*(1-fine*.5);
-    c.set('#e9ecfb').lerp(d.set('#ffd9cf'),.55*smooth(1,6,y)).lerp(d.set('#a7b4e6'),.55*(1-smooth(.25,.7,noise(x*.6,2,z*.6)))*(1-back*.5)).lerp(d.set('#6b557d'),rock*.85);
-    const edge=smooth(0,.16,Math.min(i,cols-i)/cols)*smooth(0,.07,v);
-    clr.push(c.r,c.g,c.b,edge);
-    if (i<cols&&j<rows) { const a=j*(cols+1)+i, b=a+cols+1; idx.push(a,a+1,b,a+1,b+1,b); }
-  }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(clr,4)); g.setIndex(idx); g.computeVertexNormals();
-  return g;
-}
-function road() {
-  const pos=[], clr=[], idx=[], c=new THREE.Color();
-  PATH.forEach((p,i)=>{
-    const w=p.s*WIDE*.56, y=slope(p.z)+.012, fade=smooth(0,45,i);
-    [-1,-.02,.02,1].forEach((k,q)=>{ pos.push(p.x+p.tz*w*k,y+(Math.abs(k)<1?.012*p.s:0),p.z-p.tx*w*k); c.set('#4a4a66'); clr.push(c.r,c.g,c.b,fade); });
-    if (i<PATH.length-1) for (let q=0; q<3; q++) { const a=i*4+q, b=a+4; idx.push(a,b,a+1,a+1,b,b+1); }
-  });
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(clr,4)); g.setIndex(idx); g.computeVertexNormals();
-  return g;
-}
-const pine = () => bake((g,{disc})=>{ disc(g,'#5a3f44',0,.1,0,.045,.2,.04,8); for (let i=0; i<4; i++) { disc(g,'#2f5a5c',0,.3+i*.2,0,.3-.06*i,.3,.03,10); disc(g,'#eef1ff',0,.355+i*.2,0,.215-.045*i,.2,.022,10); } });
 
-// Een auto van boven gezien, met een randje lucht. In een bocht schuift hij door tot hij niemand meer raakt.
-const plot=(k,at,s,lane)=>{ const p=PATH[Math.min(PATH.length-1,Math.round(at))], off=lane*WIDE*.27*s; return { x:p.x+p.tz*off,z:p.z-p.tx*off,tx:p.tx,tz:p.tz,l:(CARS[k].long*.1725+.05)*s+STEP*.6,w:(CARS[k].wide*.1725+.025)*s }; };
-const apart=(a,b)=>[[a.tx,a.tz],[a.tz,-a.tx],[b.tx,b.tz],[b.tz,-b.tx]].some(([x,z])=>{ const r=q=>q.l*Math.abs(q.tx*x+q.tz*z)+q.w*Math.abs(q.tz*x-q.tx*z); return Math.abs((a.x-b.x)*x+(a.z-b.z)*z)>r(a)+r(b); });
-const taken=[];
-// Vaste plekken voor de auto's, bumper aan bumper. De file groeit aan de achterkant.
-function queue(side, from) {
-  const list=[]; let at=from;
-  while (at<PATH.length-6) {
-    const k=Math.floor(rnd(list.length*3.7+side*9+2)*3), long=CARS[k].long*.345;
-    const p=PATH[Math.floor(at)], half=long*p.s*.5/STEP, m=PATH[Math.min(PATH.length-1,Math.floor(at+half))];
-    const spot=plot(k,at+half,m.s,-side);
-    if (taken.some(o=>!apart(spot,o))) { at+=1; continue; }
-    taken.push(spot); list.push({ k,at:at+half,s:m.s });
-    at+=(long*1.13+.06)*m.s/STEP;
-  }
-  return list;
-}
-const LANE=queue(-1,52), OTHER=queue(1,24), ALL=LANE.length+OTHER.length;
-const PAINT=['#d8402f','#f2ead6','#2f7f8c','#e9a52c','#7d9a4b','#c9d2dc','#8d3a34','#3f69b5','#d9c08e','#5c7a86','#f0f0ee','#b5602f'];
+const PAINTS=['#b8332a','#e6dcc6','#2d6a78','#d9992f','#6f8648','#aeb6bf','#7c2f34','#38589a','#cdb583','#41515a','#efefec','#a9552f'].map(c=>new THREE.Color(c));
+const LONG={ hatch:4.0,wagon:4.6,suv:4.4,round:3.6,van:4.9,camper:4.9,truck:7.2,towed:4.6+4.95 };
+// Vaste plekken, bumper aan bumper. De voorste zijn uitgekozen, de rest loot.
+const FIRST=[['hatch',0,0],['round',1,3],['wagon',0,7],['camper',1,8],['suv',0,1],['towed',0,4],['hatch',1,5],['van',1,10],['round',0,9],['wagon',1,2]];
+const SLOTS=(()=>{ const list=[], end=[S0,S0+.9]; for (let i=0; i<1400; i++) { const [kind,lane,tint]=FIRST[i]??[['hatch','wagon','suv','hatch','round','van','wagon','camper','hatch','truck','suv','towed'][Math.floor(rnd(i*3.7+2)*12)],end[0]<end[1]?0:1,Math.floor(rnd(i*5.3+1)*12)], long=LONG[kind], s=end[lane]; if (s>PATH.length-20) break; list.push({ kind,lane,tint,long,s,off:(rnd(i*2.3)-.5)*.35 }); end[lane]=s+long+1.1+1.3*rnd(i*1.9); } return list.sort((a,b)=>a.s+a.long-b.s-b.long); })();
 
-let shapes;
 export function trafficJam(root,kit) {
-  shapes ??= { cars:CARS.map((c,k)=>[body(c),trim(c,k)]), valley:valley(), road:road(), pine:pine() };
-  mood(root,{sky:1.3,key:3.3,rim:2.0,skyColor:'#dfe0ff',groundColor:'#8a5a86',keyColor:'#ffd3a8',rimColor:'#ff9d94',from:[-7,5,6]});
-  const { group,mesh,batch }=kit, all=group(root,0,-1.75,0), paint=matte({roughness:.55}), plain=matte();
-  const snow=mesh(all,shapes.valley,new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.95})); snow.renderOrder=-3;
-  const tar=mesh(all,shapes.road,new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4})); tar.renderOrder=-2;
-  // Witte strepen in het midden van de weg.
-  const marks=[]; for (let a=8; a<760; a+=11*PATH[Math.floor(a)].s+1.5) marks.push(Math.floor(a));
-  const dash=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);
-  batch(all,dash,new THREE.MeshBasicMaterial({color:'#f1e6ee',polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}),marks.length).update(marks.length,(o,i)=>{
-    const p=PATH[marks[i]]; o.position.set(p.x,slope(p.z)+.03,p.z); o.rotation.y=Math.atan2(p.tx,p.tz); o.scale.set(.05*p.s,1,.3*p.s);
-  });
-  const spots=[];
-  for (let i=0; i<900&&spots.length<150; i++) {
-    const z=5-rnd(i*3)*27, x=(rnd(i*7+1)*2-1)*(4+.42*(5-z));
-    if (noise(x*.5,3,z*.4)<.5||(z>-3&&Math.abs(x)<2.9)) continue;
-    const [y,near,wide]=land(x,z);
-    if (near<wide*.75+.3) continue;
-    spots.push([x,y,z]);
-  }
-  const trees=batch(all,shapes.pine,plain,150);
-  trees.update(spots.length,(o,i)=>{
-    const [x,y,z]=spots[i]; o.position.set(x,y-.03,z); o.rotation.y=i; o.scale.setScalar((.75+.5*rnd(i+5))*small(z)**.55);
-  });
-  const cars=shapes.cars.map(([a,b])=>[batch(all,a,paint,ALL),batch(all,b,plain,ALL)]);
-  const dark=batch(all,blotGeo(),blotMaterial('#1c1236',.6),ALL), glow=batch(all,blotGeo(),new THREE.MeshBasicMaterial({map:blotMaterial().map,color:'#ffcf4a',transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}),ALL);
-  dark.mesh.renderOrder=-1; glow.mesh.renderOrder=1;
-  const flakes=batch(root,new THREE.SphereGeometry(1,6,5),kit.flat('#ffffff'),130);
-  let want=5, now=0, first=true;
-  const all2=[...LANE.map((c,i)=>[c,1,i]),...OTHER.map((c,i)=>[c,-1,i+300])];
-  function lay(t) {
-    const count=Math.ceil(now-1e-6), kinds=[[],[],[]], list=[];
-    for (let i=0; i<count; i++) kinds[all2[i][0].k].push(i);
-    const put=(o,i,up=0)=>{
-      const [c,lane]=all2[i], creep=lane>0?.55*Math.sin(t*.33-i*.35)*c.s/STEP*.06:0, p=PATH[Math.max(0,Math.min(PATH.length-2,Math.round(c.at-creep)))];
-      const off=lane*WIDE*.27*c.s, x=p.x+p.tz*off, z=p.z-p.tx*off, q=PATH[Math.max(0,Math.min(PATH.length-1,Math.round(c.at)-8))];
-      o.position.set(x,slope(p.z)+.02+up,z);
-      const turn=Math.atan2(p.tx,p.tz), rise=(slope(p.z)-slope(q.z))/(Math.hypot(p.x-q.x,p.z-q.z)||1);
-      o.rotation.set(rise*.9,turn+(lane<0?Math.PI:0),0,'YXZ'); if (lane<0) o.rotation.x*=-1;
-      return c.s*Math.min(1,Math.max(.05,(now-i)*.6+(now===want?1:.1)));
-    };
-    cars.forEach(([a,b],k)=>{
-      a.update(kinds[k].length,(o,j)=>{ const i=kinds[k][j], s=put(o,i); o.scale.setScalar(s*.345); return PAINT[(i*5+(i>>2))%12]; });
-      b.update(kinds[k].length,(o,j)=>{ const s=put(o,kinds[k][j]); o.scale.setScalar(s*.345); });
-    });
-    dark.update(count,(o,i)=>{ const s=put(o,i,.012); o.scale.set(.46*s,1,1.0*s); });
-    glow.update(count,(o,i)=>{ const s=put(o,i,.03), [c]=all2[i]; o.position.x+=Math.sin(o.rotation.y)*s*1.05; o.position.z+=Math.cos(o.rotation.y)*s*1.05; o.scale.set(.34*s,1,.5*s); });
-  }
-  let still=null;
-  return {
-    height:7.2,width:7.6,dir:[0,2.35,10],look:[0,.72,0],halo:'#000000',
-    set(n) {
-      // Op de eerste rijstrook loopt de lengte logaritmisch; is die vol, dan komt de andere strook erbij.
-      const f=Math.log(1+n/1.6)/Math.log(1+3000/1.6);
-      want=n?Math.round(Math.max(1,f<1?f*LANE.length:LANE.length+OTHER.length*Math.min(1,Math.log10(n/3000)/3))):4;
-    },
-    update(t,dt) {
-      now+=(want-now)*glide(first?0:dt,5); first=false; if (Math.abs(want-now)<.05) now=want;
-      if (dt||still!==now) { lay(t); still=now; }
-      flakes.update(130,(o,i)=>{
-        const v=.25+.25*rnd(i), y=((rnd(i+7)*8-t*v)%8+8)%8-3.8; o.position.set((rnd(i+3)*2-1)*5+.35*Math.sin(t*.5+i),y,(rnd(i+11)*2-1)*3+1); o.scale.setScalar(.012+.018*rnd(i+1));
-      });
-    },
+  const scene=root.parent, ground=kit.group(root), space=kit.group(root); space.visible=false; scene.background=null; scene.fog=new THREE.FogExp2('#e2a690',.00036);
+  const lit=enamel(), world=highway(ground,lit), u={ uGrit:{ value:grit() },uSun:{ value:SUN },uDusk:{ value:0 },uTime:{ value:0 },uSpace:{ value:0 } }; dome(root,HEAVEN,u);
+  const [,sun]=scene.children.filter(o=>o.isLight); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0005; sun.shadow.normalBias=.05; sun.shadow.radius=3; Object.assign(sun.shadow.camera,{ left:-46,right:40,top:30,bottom:-22,near:10,far:260 }); sun.target.position.set(-2,0,-58); scene.add(sun.target); sun.position.copy(SUN).multiplyScalar(130).add(sun.target.position);
+
+  // Elke soort in twee fijnheden, en ver weg nog maar een blokje met een dak.
+  const pools={}, pool=(key,geo,cap,shadow)=>{ const m=new THREE.InstancedMesh(geo,lit,cap); m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor.setUsage(THREE.DynamicDrawUsage); m.frustumCulled=false; m.castShadow=m.receiveShadow=shadow; m.count=0; ground.add(m); pools[key]=m; };
+  for (const [k,g] of [['hatch',car('hatch')],['wagon',car('wagon',true,'cases')],['suv',car('suv',true,'pod')],['round',car('round',true,'board')],['van',van('van')],['camper',van('camper')],['truck',van('truck')],['trailer',caravan()]]) pool(k,g,40,true);
+  for (const [k,g] of [['hatch-',car('hatch',false)],['wagon-',car('wagon',false)],['suv-',car('suv',false)],['van-',van('van',false)],['truck-',van('truck',false)]]) pool(k,g,160,false);
+  pool('dot',(()=>{ const g=new THREE.BoxGeometry(1.75,.75,4.2).translate(0,.62,0), r=new THREE.BoxGeometry(1.45,.55,2.2).translate(0,1.2,-.3), n=g.attributes.position.count, out=new THREE.BufferGeometry(); for (const [name,s] of [['position',3],['normal',3]]) { const a=new Float32Array(n*2*s); a.set(g.attributes[name].array); a.set(r.attributes[name].array,n*s); out.setAttribute(name,new THREE.BufferAttribute(a,s)); } out.setIndex([...g.index.array,...[...r.index.array].map(i=>i+n)]); out.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*6).fill(1).map((_,i)=>i<n*3?1:.35),3)); out.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(n*2).fill(2.5),1)); return out; })(),900,false);
+  const coarse={ hatch:'hatch-',round:'hatch-',wagon:'wagon-',suv:'suv-',van:'van-',camper:'van-',truck:'truck-',trailer:'van-' };
+  const white=sparks(ground,2600,'#ffd08a'), red=sparks(ground,1500,'#e02413'), e=new Float32Array(16), p={};
+  function place(kind,s,a,dir,tint,k) { // zet er één neer; dir -1 = naar ons toe
+    along(Math.max(0,s),a,p); const m=pools[p.d<68?kind:p.d<230?coarse[kind]:'dot'], i=m.count; if (i>=m.instanceMatrix.count||k<.02) return p; m.count++;
+    const fx=p.tx*dir, fz=p.tz*dir, fy=p.ty*dir, l=k; e[0]=fz*l; e[1]=0; e[2]=-fx*l; e[3]=0; e[4]=-fx*fy*l; e[5]=l; e[6]=-fz*fy*l; e[7]=0; e[8]=fx*l; e[9]=fy*l; e[10]=fz*l; e[11]=0; e[12]=p.x; e[13]=p.y; e[14]=p.z; e[15]=1;
+    m.instanceMatrix.array.set(e,i*16); PAINTS[tint].toArray(m.instanceColor.array,i*3); return p; }
+
+  const N=330, GAP=(PATH.length-8)/N, other=Array.from({ length:N*2 },(_,i)=>({ lane:i%2,at:((i>>1)+(i%2)*.5+(rnd(i*2.9)-.5)*.16)*GAP,when:rnd(i*7.1+4),kind:['hatch','suv','van','wagon','round','hatch','camper'][Math.floor(rnd(i*4.7)*7)],tint:Math.floor(rnd(i*3.1+7)*12),on:0 }));
+  const veil=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ transparent:true,depthTest:false,depthWrite:false,uniforms:{ k:{ value:0 } },vertexShader:'void main(){ gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:'uniform float k; void main(){ gl_FragColor=vec4(.20,.11,.24,k); }' })); veil.frustumCulled=false; veil.renderOrder=99; veil.visible=false; root.add(veil); let globe;
+  const life=camp(ground,lit), st={ l:-1,idle:1,now:0,fade:0 }; let n=0, first=true, phase=0;
+
+  const L=V(); let zoom=1;
+  scene.onBeforeRender=(r,q,c)=>{
+    world.paint(r); const tan=Math.tan(c.fov*Math.PI/360), v=c.view?.enabled&&c.view; let w=c.aspect, tall=1; if (v) { const H=v.fullHeight, x=v.fullWidth/2-v.offsetX, y=H/2-v.offsetY; w=2*Math.min(x,v.fullWidth-x)/H; tall=2*Math.min(y,H-y)/H; }
+    const Y=tan*tall, half=.30; zoom=c.zoom; c.zoom=Y/half; const wide=w/tall, x=mix(-6.0,-3.2,smooth(.9,1.7,wide));
+    if (space.visible) { // eerst dicht op de aarde, dan de hele bol, dan de maan erbij
+      const l=Math.max(SPACE,st.l), a=smooth(SPACE,4.75,l), b=smooth(4.95,5.62,l), X=half*Math.min(3,wide)*.92, Z=half*.92, one=1.12/Math.sin(Math.atan(Math.min(X,Z))), two=Math.max(1.98/X,1.68/Z)+.4; c.position.set(mix(mix(.06,0,a),.80,b),mix(mix(-.02,0,a),.50,b),mix(mix(2.75,one,a),two,b)); L.copy(c.position); L.z=-1; c.near=.05; c.far=200;
+    } else { c.position.set(x,EYE,0); L.set(x+.05*smooth(.9,1.7,wide),EYE-.145,-1); c.near=1; c.far=9000; }
+    c.lookAt(L); c.updateProjectionMatrix(); c.updateMatrixWorld(true); if (globe) globe.lamps.material.uniforms.uPx.value=r.domElement.height*.5/tan*c.zoom;
+    white.u.uPx.value=red.u.uPx.value=r.domElement.height*.5/tan*c.zoom; white.u.uMin.value=red.u.uMin.value=Math.max(1,r.getPixelRatio()*1.05);
   };
+  scene.onAfterRender=(r,q,c)=>{ c.zoom=zoom; };
+
+  return { width:4,height:4,dir:[0,.1,1],look:[0,1,0],halo:'#ffb27a',
+    set(v) { n=v; },
+    update(t,dt) {
+      if (first) { first=false; for (const o of scene.children) if (o.isSprite) o.visible=false; }
+      const lg=n?Math.log10(n):-1, k=glide(dt,2.6), go=(key,to,q=k)=>{ st[key]+=(to-st[key])*q; if (Math.abs(to-st[key])<.0006) st[key]=to; };
+      go('l',lg); go('idle',n?0:1); let cars=0; if (n) { const m=S0+reach(lg); while (cars<SLOTS.length&&SLOTS[cars].s+SLOTS[cars].long<m) cars++; cars=Math.max(4,cars); } go('now',cars,glide(dt,2.2)); if (Math.abs(cars-st.now)<.05) st.now=cars;
+      const out=lg>=SPACE&&n>0; if (out!==space.visible) { if (!dt) { space.visible=out; st.fade=0; } else { st.fade=Math.min(1,st.fade+dt*3.2); if (st.fade===1) space.visible=out; } } else if (st.fade) st.fade=Math.max(0,st.fade-dt*2.4); if (!dt) st.fade=0;
+      ground.visible=!space.visible; veil.visible=st.fade>0; veil.material.uniforms.k.value=smooth(0,1,st.fade); u.uSpace.value=space.visible?1:0;
+      if (space.visible) { globe??=orbit(space,lit,PAINTS); globe.show(Math.max(SPACE-.1,st.l),t); u.uTime.value=t; sun.castShadow=false; sun.position.copy(globe.sun).multiplyScalar(50); sun.target.position.set(0,0,0); air.uLow.value.set('#5a6fb8'); air.uHigh.value.set('#ffd9b0'); air.uLamp.value=2.2;
+        mood(root,{ sky:1.1,skyColor:'#8f98d8',groundColor:'#4a4470',key:2.9,keyColor:'#ffe6c8',rim:.6,rimColor:'#8fa8ff' }); scene.fog.density=0; return; }
+      sun.castShadow=true; sun.target.position.set(-2,0,-58); sun.position.copy(SUN).multiplyScalar(130).add(sun.target.position); scene.fog.density=.00036;
+      const l=Math.max(0,st.l), busy=1-st.idle, E=smooth(.0,3.6,l)*busy; u.uDusk.value=E; u.uTime.value=t;
+      mood(root,{ sky:mix(1.55,1.05,E),skyColor:new THREE.Color('#b9b4e6').lerp(new THREE.Color('#7f7cc8'),E),groundColor:new THREE.Color('#a87a5a').lerp(new THREE.Color('#6b4a5c'),E),key:mix(4.6,2.3,E),keyColor:new THREE.Color('#ffc07a').lerp(new THREE.Color('#ff8f66'),E),rim:.25,rimColor:'#ffd9b0' });
+      scene.fog.color.set('#efb896').lerp(new THREE.Color('#a8688a'),E); air.uLow.value.set('#ffbe86').lerp(new THREE.Color('#e88a74'),E); air.uHigh.value.set('#7d8cc4').lerp(new THREE.Color('#454a92'),E); air.uGold.value.set('#ffc487').multiplyScalar(1-.5*E); air.uLamp.value=mix(1.3,2.4,E);
+      // Onze rijbaan: elke nieuwe auto rolt van achteren aan en sluit aan.
+      for (const key in pools) pools[key].count=0; white.start(); red.start(); let tail=S0;
+      for (let i=0; i<st.now; i++) { const q=SLOTS[i], on=clamp(st.now-i), roll=(1-on)**2*16, s=q.s+roll, a=-LANES[q.lane]+q.off, size=smooth(0,.3,on), tow=q.kind==='towed', long=tow?4.6:q.long; tail=Math.max(tail,q.s+q.long*on);
+        const at=place(tow?'wagon':q.kind,s+long/2,a,-1,q.tint,size); if (tow) place('trailer',s+4.6+3.0,a,-1,q.tint,size);
+        along(s,a,p); const h=q.kind==='truck'||q.kind==='van'||q.kind==='camper'?.86:q.kind==='suv'?.92:.72, w=p.d<420?.62:0, b=size*mix(.55,1,E)*(p.d<60?.75:1); if (w) { white.add(p.x-p.tz*w,p.y+h,p.z+p.tx*w,b); white.add(p.x+p.tz*w,p.y+h,p.z-p.tx*w,b); } else white.add(p.x,p.y+h+.3,p.z,b*1.35); }
+      // De andere kant op rijdt nog verkeer, steeds drukker en trager.
+      const dense=n?mix(.05,1,smooth(.4,3.3,lg)**1.4):0, speed=mix(15,.35,smooth(.3,3.1,l)); phase=(phase+speed*dt)%(N*GAP);
+      for (const q of other) { const want=q.when<dense?1:0; q.on+=(want-q.on)*glide(dt,3); if (Math.abs(want-q.on)<.02) q.on=want; const near=q.at+phase; if (!q.on||near%(N*GAP)<4) continue; const s=(q.at+phase)%(N*GAP), long=LONG[q.kind], fade=smooth(0,.4,q.on); place(q.kind,s,LANES[q.lane],1,q.tint,fade); along(Math.max(0,s-long/2),LANES[q.lane],p); const b=fade*mix(.5,1,E), w=p.d<420?.68:0; if (w) { red.add(p.x-p.tz*w,p.y+.85,p.z+p.tx*w,b); red.add(p.x+p.tz*w,p.y+.85,p.z-p.tx*w,b); } else red.add(p.x,p.y+1.1,p.z,b*1.3); }
+      life.update({ t,dt,lg,any:n>0 }); white.stop(); red.stop(); for (const key in pools) { const m=pools[key]; m.visible=m.count>0; m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true; }
+      world.front.value=tail; world.glow.value=busy*mix(.25,1.1,E);
+    } };
 }
