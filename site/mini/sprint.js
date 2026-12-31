@@ -1,4 +1,4 @@
-// De honderd meter bij avond. Een onzichtbare sprinter: alleen zijn gouden spikes staan in de blokken.
+// De honderd meter bij avond. Een onzichtbare sprinter: alleen zijn spikes staan klaar naast de blokken.
 // Typ je een getal, dan rennen ze in precies zoveel passen naar de finish. Elke pas laat een gloeiende afdruk achter.
 import * as THREE from 'three';
 import { rnd, clamp } from '../worlds.js';
@@ -18,14 +18,22 @@ const PINS=[[.86,.02],[.70,.16],[.68,-.13],[.48,.19],[.44,-.17],[.26,.12],[.22,-
 const curve=()=>new THREE.CatmullRomCurve3(SOLE.map(([x,z])=>new THREE.Vector3(x,z,0)),true).getPoints(70);
 const rise=x=>.16*Math.max(0,x-.45)**1.6+.10*Math.max(0,-x-.1)**1.3;
 
-// Gouden spike: één gladde schacht, donkere kraag, dunne witte zool en stalen noppen.
+// Sprintspike: van felroze hak naar gele neus, met witte strepen, donkere kraag, dunne zool en stalen noppen.
 function spike() {
   const f=new Clay('#e9a51c',.12), list=[], dark='#1c1830';
   f.ball([-.76,.25,0],[.20,.24,.165]).ball([-.46,.24,0],[.40,.22,.155]).ball([.02,.20,0],[.46,.20,.195]).ball([.46,.145,0],[.42,.135,.245]).ball([.76,.115,-.01],[.20,.095,.17]);
   f.ball([-.68,.42,0],[.215,.17,.135],{k:.07}).ball([-.34,.38,0],[.26,.13,.10],{k:.09}).ball([-.38,.47,0],[.10,.13,.075],{k:.05,rot:[0,0,.5]});
   f.ball([-.665,.64,0],[.185,.34,.100],{cut:true,k:.025});
   f.paint([-.665,.42,0],[.185,.20,.103],dark,{soft:.10}).paint([-.16,.40,0],[.30,.13,.074],dark,{soft:.14}).paint([-.98,.30,0],[.13,.26,.10],'#fff0c4',{soft:.12}).paint([.95,.10,0],[.15,.20,.30],'#b9720c',{soft:.3});
-  const g=f.build({cell:.021,box:[-1.08,-.02,-.33,1.04,.68,.33],shade:.6}), P=g.attributes.position; for (let i=0; i<P.count; i++) P.setY(i,Math.max(P.getY(i),.012)+rise(P.getX(i))); list.push([g,null,{gloss:.75}]);
+  const g=f.build({cell:.019,box:[-1.08,-.02,-.33,1.04,.68,.33],shade:.6}), P=g.attributes.position; for (let i=0; i<P.count; i++) P.setY(i,Math.max(P.getY(i),.012)+rise(P.getX(i)));
+  const C=g.attributes.color, base=new THREE.Color('#e9a51c'), heel=new THREE.Color('#ff1f5a'), toe=new THREE.Color('#ffd21c'), white=new THREE.Color('#ffffff'), c=new THREE.Color();
+  for (let i=0; i<P.count; i++) {
+    const x=P.getX(i), y=P.getY(i)-rise(x), z=Math.abs(P.getZ(i)); if (C.getX(i)<.12&&C.getZ(i)>C.getX(i)*.8) continue; // de kraag blijft donker
+    const shade=clamp(C.getX(i)/base.r,.25,1.1); c.copy(heel).lerp(toe,smooth(-.55,.75,x+y*.35));
+    const u=(x+.62*y+.52)/.155, line=smooth(.30,.20,Math.abs(u-Math.floor(u)-.5))*(u>0&&u<4?1:0)*smooth(.07,.11,z)*smooth(.045,.075,y)*smooth(.40,.33,y); c.lerp(white,line);
+    c.lerp(white,smooth(.075,.055,y)).multiplyScalar(shade); C.setXYZ(i,c.r,c.g,c.b);
+  }
+  list.push([g,null,{gloss:.7}]);
   const plate=new THREE.ExtrudeGeometry(new THREE.Shape(curve().map(p=>new THREE.Vector2(p.x*.965,p.y*.965))),{depth:.03,bevelEnabled:true,bevelSize:.014,bevelThickness:.012,bevelSegments:2}).rotateX(Math.PI/2).translate(0,.022,0), Q=plate.attributes.position; for (let i=0; i<Q.count; i++) Q.setY(i,Q.getY(i)+rise(Q.getX(i))); plate.computeVertexNormals(); list.push([plate,'#f4f2ff',{gloss:.7}]);
   for (const [x,z] of PINS) list.push([new THREE.ConeGeometry(.024,.12,7).rotateX(Math.PI).translate(x,-.085+rise(x),z),'#e8edf2',{gloss:1}]);
   const top=x=>.475-.36*(x+.30)+.06*Math.max(0,x); for (let i=0; i<6; i++) { const x=-.29+i*.082, w=.098+.004*i; list.push([wire([[x,top(x)-.030,w],[x+.020,top(x)+.018,w*.45],[x+.045,top(x+.045)+.020,-w*.45],[x+.062,top(x+.06)-.030,-w]],.015,6,12),'#fffdf5']); }
@@ -42,20 +50,20 @@ function blocks() {
   for (const [s,z,tilt] of [[1,1.0,.78],[-1,1.78,.60]]) {
     const x=s*.30, h=.62, cz=z+.24, cy=.33, a=tilt-Math.PI/2; // vlak leunt naar achteren
     const g=new THREE.BoxGeometry(.40,h,.05), M=new THREE.Matrix4().makeTranslation(x,cy,cz).multiply(new THREE.Matrix4().makeRotationX(tilt)), put=(geo,c,gloss)=>L.push([geo.applyMatrix4(M),c,{gloss}]);
-    put(g,alu,.8); put(new THREE.BoxGeometry(.36,h-.05,.035).translate(0,0,-.04),'#d8352c',.25); for (let i=0; i<9; i++) put(new THREE.BoxGeometry(.36,.018,.02).translate(0,-.24+i*.06,-.062),'#8f1a1c',.2);
+    put(g,'#e23b30',.55); put(new THREE.BoxGeometry(.43,.05,.075).translate(0,h/2,0),'#aab4cc',.8); for (const q of [-.12,0,.12]) put(new THREE.BoxGeometry(.03,h-.1,.03).translate(q,-.02,.035),'#a81d22',.4); put(new THREE.BoxGeometry(.36,h-.05,.035).translate(0,0,-.04),'#ff4a3a',.25); for (let i=0; i<9; i++) put(new THREE.BoxGeometry(.36,.018,.02).translate(0,-.24+i*.06,-.062),'#a81d22',.2);
     box(.05,.05,.62,x+s*.13,.075,z+.36,alu,.8); box(.05,.05,.62,x-s*.13,.075,z+.36,alu,.8); box(.045,.52,.045,x,.27,z+.60,'#55607f',.7,-.34); box(.44,.05,.09,s*.2,.11,z+.32,alu,.7);
   }
   return join(L);
 }
 
-// Krater: opgebroken stukken baan die schuin omhoog staan, straal 1.
+// Krater: opgebroken stukken baan. De binnenste ring loopt omhoog naar een rand, de buitenste weer af naar de grond. Straal 1.
 function crater() {
   const L=[], N=17;
-  for (const [ring,r0,r1,tilt] of [[0,.50,.80,.62],[1,.74,1.0,.28]]) for (let i=0; i<N; i++) {
+  for (const [ring,r0,r1,tilt] of [[0,.50,.78,-.62],[1,.72,1.04,.50]]) for (let i=0; i<N; i++) {
     const a=(i+ring*.5)/N*Math.PI*2, k=rnd(i*3.1+ring*40), in_=r0*(.92+.16*k), out=r1*(.86+.22*rnd(i*7.3+ring)), w=Math.PI/N*(.80+.16*k), pts=[[-w*in_,0],[-w*out*(.7+.3*k),out-in_],[w*out*.2,(out-in_)*(1.05+.14*k)],[w*out*.92,(out-in_)*.86],[w*in_*.9,.01]];
     const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p=>new THREE.Vector2(...p))),{depth:.055,bevelEnabled:false}).rotateX(Math.PI/2), C=[], P=g.attributes.position, N3=g.attributes.normal;
     for (let q=0; q<P.count; q++) C.push(...(N3.getY(q)>.6?[.030+.02*k,.135+.05*k,.46+.1*k]:[.055,.04,.06]));
-    g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.rotateX(-tilt*(.7+.6*rnd(i*5.7+ring*9))).translate(0,.02,in_).rotateY(a); L.push([g,null]);
+    g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.rotateX(tilt*(.8+.4*rnd(i*5.7+ring*9))).translate(0,ring?.165+.05*k:.02,in_).rotateY(a); L.push([g,null]);
   }
   return join(L);
 }
@@ -78,16 +86,16 @@ function prints() {
 // De plek van elke afdruk volgt in de shader uit het aantal; een nieuw getal kost daardoor niets.
 function trail(root) {
   const g=new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2)); g.setAttribute('nr',new THREE.InstancedBufferAttribute(Float32Array.from({length:MOST},(_,i)=>i+1),1)); g.instanceCount=0;
-  const uniforms={map:{value:prints()},n:{value:1},size:{value:new THREE.Vector2(1,1)},gap:{value:.2},run:{value:-1},hot:{value:1},burst:{value:0},big:{value:1}};
+  const uniforms={map:{value:prints()},n:{value:1},size:{value:new THREE.Vector2(1,1)},gap:{value:.2},run:{value:-1},hot:{value:1},big:{value:1}};
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6,
     blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
-    vertexShader:`attribute float nr; uniform float n,gap,run,big; uniform vec2 size; varying vec2 at; varying float fresh,age,far;
+    vertexShader:`attribute float nr; uniform float n,gap,run; uniform vec2 size; varying vec2 at; varying float fresh,age,far;
       void main(){ float s=mod(nr,2.)<.5?1.:-1., u=min(1.,nr/n); at=vec2(s>0.?uv.x:1.-uv.x,uv.y); age=clamp(n-nr+1.,0.,1.); float past=(run-u)*7.; fresh=run<0.?0.:past<0.?0.:exp(-past*2.2)*smoothstep(0.,.04,past+.04);
         vec3 p=position*vec3(size.x,1.,size.y)*1.61; float t=s*-.10; p.xz=mat2(cos(t),-sin(t),sin(t),cos(t))*p.xz; p.x+=s*gap; p.z-=u*${LONG.toFixed(1)}-size.y*.42; p.y+=.012;
         vec4 q=modelViewMatrix*vec4(p,1.); far=-q.z; gl_Position=projectionMatrix*q; }`,
-    fragmentShader:`uniform sampler2D map; uniform float hot; varying vec2 at; varying float fresh,age,far;
-      void main(){ vec3 k=texture2D(map,at).rgb; float body=smoothstep(.25,.75,k.r), glow=k.g, heat=.62+.75*fresh;
-        vec3 c=mix(vec3(1.,.30,.03),vec3(1.,.70,.20),smoothstep(.45,1.,glow)*(.55+.45*fresh))*heat*body*1.25+vec3(1.,.27,.025)*glow*glow*(.30+.75*fresh)*(1.-body*.6)+vec3(1.,.85,.6)*fresh*body*.5;
+    fragmentShader:`uniform sampler2D map; uniform float hot,big; varying vec2 at; varying float fresh,age,far;
+      void main(){ vec3 k=min(vec3(1.),texture2D(map,at).rgb*big); float body=smoothstep(.25,.75,k.r), glow=k.g, heat=.62+.75*fresh;
+        vec3 c=mix(vec3(1.,.30,.03),vec3(1.,.70,.20),smoothstep(.45,1.,glow)*(.55+.45*fresh))*heat*body*1.25+vec3(1.,.27,.025)*glow*glow*(.42+.75*fresh)*(1.-body*.6)+vec3(1.,.85,.6)*fresh*body*.5;
         float a=clamp(body*.96+glow*.35,0.,1.); gl_FragColor=vec4(c,a)*age*hot;
         #include <colorspace_fragment>
         }`}));
@@ -99,7 +107,7 @@ let shapes;
 export function strides(root,kit) {
   shapes??={ spike:spike(),blocks:blocks(),crater:crater() };
   const { group,mesh }=kit, place=stadium(root);
-  mood(root,{sky:.75,key:1.9,rim:3.2,skyColor:'#b9c8ff',groundColor:'#24409a',keyColor:'#fff0d8',rimColor:'#dbe8ff',from:[7,8,6]});
+  mood(root,{sky:.95,key:2.5,rim:3.2,skyColor:'#b9c8ff',groundColor:'#24409a',keyColor:'#fff0d8',rimColor:'#dbe8ff',from:[7,8,6]});
   root.parent.children.filter(o=>o.isLight)[2].position.set(-4,7,-12);
   // Startblokken met vier vage schaduwen, van elke mast één.
   const start=group(root,0,0,.2), solid=matte({roughness:.55}); mesh(start,shapes.blocks,solid).scale.setScalar(1.35);
@@ -120,17 +128,18 @@ export function strides(root,kit) {
   function lay(real) {
     const n=tamed(real,EXACT,MOST), log=Math.log10(Math.max(1,real)), step=LONG/Math.max(1,n), len=2.2*(1-Math.exp(-step/2.3)), wear=smooth(3.55,4.5,log), deep=clamp((log-4)/5);
     Object.assign(at,{n,len,step,wear,gap:.17+.13*Math.min(1,len)});
-    steps.g.instanceCount=Math.min(MOST,Math.ceil(n-.001)); U.n.value=Math.max(1,n); U.size.value.set(Math.max(len,.24*smooth(0,.03,len)+.06),Math.max(len,.012)); U.gap.value=at.gap; U.hot.value=1-wear;
-    const m=n&&n<14?Math.ceil(n-.001):0, R=3.3*clamp((14-n)/13)**.85;
-    holes.update(m,(o,i)=>{ o.position.set(0,0,-LONG*Math.min(1,(i+1)/n)); o.rotation.y=i*2.4; o.scale.set(R,R*.9,R); });
-    scorch.update(m,(o,i)=>{ o.position.set(0,.008,-LONG*Math.min(1,(i+1)/n)); o.rotation.y=i*2.4; o.scale.set(R*1.3,1,R*1.3); });
+    steps.g.instanceCount=Math.min(MOST,Math.ceil(n-.001)); U.n.value=Math.max(1,n); U.size.value.set(Math.max(len,.24*smooth(0,.03,len)+.06),Math.max(len,.012)); U.gap.value=at.gap; U.hot.value=1-wear; U.big.value=1+1.9*smooth(.32,.04,len); // piepkleine afdrukken vervagen anders
+    // Tot vijf passen past de schoen in een echte krater; daarna alleen scheuren, die naar veertien toe verdwijnen.
+    const m=n&&n<14?Math.ceil(n-.001):0, R=n<=5?3.4-.06*n:Math.min(3.1,step*.42)*clamp((14-n)/7), at_=(o,i,y)=>{ o.position.set(0,y,-LONG*Math.min(1,(i+1)/n)+len*.42); o.rotation.y=i*2.4; };
+    holes.update(n<=5?m:0,(o,i)=>{ at_(o,i,0); o.scale.set(R,R*.9,R); });
+    scorch.update(m,(o,i)=>{ at_(o,i,.008); o.scale.set(R*1.3,1,R*1.3); });
     if (!m) holes.mesh.count=scorch.mesh.count=0;
-    place.floor.rut.value.set(wear*(.24+.66*deep),wear*(.10+.95*deep),wear*(.55+.45*deep)); smoke.uniforms.power.value=wear*(.35+.65*deep);
+    place.floor.rut.value.set(wear*(.24+.58*deep),wear*(.10+.95*deep),wear*(.55+.45*deep)); smoke.uniforms.power.value=wear*(.35+.65*deep);
   }
   // Waar voet s (0 rechts, 1 links) is als de sprinter p passen ver is. De blokken tellen als pas 0 en -1.
   const spot=k=>k<=0?(k===0?.62:1.42):-LONG*Math.min(1,k/at.n)+at.len*.42*(k>at.n?1.9:1);
   function pose(s,p,u) {
-    const {g,shade}=feet[s], side=s?-1:1, tiny=at.n>64, size=Math.max(.2,at.len)*(1-at.wear)+.001; let z, y=0, tip=0;
+    const {g,shade}=feet[s], side=s?-1:1, tiny=at.n>64, size=Math.max(.24,at.len*(1.3-.3*smooth(.8,1.7,at.len)))*(1-at.wear)+.001; let z, y=0, tip=0;
     if (tiny) { const q=(p+s)%2; z=-LONG*u+(q<1?at.step*(q-.5):at.step*(.5-(q-1))); y=q<1?0:Math.sin((q-1)*Math.PI)*size*.5; tip=q<1?-.1:-.7*Math.sin((q-1)*Math.PI); }
     else {
       const k=2*Math.floor((p+s)/2)-s, q=(p-k)/2, down=.24; // landt bij pas k, komt weer neer bij pas k+2
@@ -141,7 +150,7 @@ export function strides(root,kit) {
     shade.position.set(side*at.gap,.016,z); shade.rotation.y=0; shade.scale.set(size*.34,1,size*.62); shade.material.opacity=.7*Math.exp(-y*.9)*(1-at.wear);
   }
   // Klaar voor de start: het paar staat naast de blokken te blinken.
-  function ready(size) { for (const [s,{g,shade}] of feet.entries()) { const x=s?1.12:1.78, z=s?1.30:.92, turn=.98-.1*s; g.position.set(x,.075*size,z); g.rotation.set(0,turn,0); g.scale.setScalar(size); shade.position.set(x,.016,z); shade.rotation.y=turn; shade.scale.set(size*.34,1,size*.66); shade.material.opacity=.85*Math.min(1,size); } }
+  function ready(size) { for (const [s,{g,shade}] of feet.entries()) { const x=s?1.42:2.12, z=s?1.42:.98, turn=1.02-.12*s; g.position.set(x,.075*size,z); g.rotation.set(0,turn,0); g.scale.setScalar(size); shade.position.set(x,.016,z); shade.rotation.y=turn; shade.scale.set(size*.34,1,size*.66); shade.material.opacity=.85*Math.min(1,size); } }
 
   return {
     width:3.6,height:8.75,dir:[.10,.125,1],look:[.35,2.55,-1.1],halo:'#6f8dff',

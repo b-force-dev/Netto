@@ -65,7 +65,7 @@ function ground(root) {
         for(int i=0;i<${lamps.length};i++){ vec3 l=normalize(lamps[i]-w); float side=atan(l.x,-l.z)-atan(r.x,-r.z), up=l.y-r.y; c+=vec3(.62,.78,1.)*(.42*exp(-side*side*1100.-up*up*20.)+.10*exp(-side*side*110.-up*up*9.))*(inside*.8+.12)*(1.-.35*lines); }
         c+=vec3(.05,.09,.22)*pow(1.-clamp(-v.y,0.,1.),7.)*inside;
         if(rut.x>.001&&w.z<.05&&w.z>-${LONG.toFixed(1)}){
-          float edge=rut.x*(.86+.26*n2(vec2(w.z*2.1,w.x>0.?1.:7.))+.03*(n2(vec2(w.z*9.,w.x>0.?3.:5.))-.5)), side=sign(w.x), x=abs(w.x), rim=smoothstep(edge+.32,edge,x);
+          float edge=rut.x*(.86+.26*n2(vec2(w.z*2.1,w.x>0.?1.:7.))+.03*(n2(vec2(w.z*9.,w.x>0.?3.:5.))-.5)), side=sign(w.x), x=abs(w.x), rim=smoothstep(edge+.18,edge,x);
           c=mix(c,c*.16+vec3(.30,.05,.004)*rut.z*rim*rim*.5,rim*.9);
           if(x<edge){
             float t=rut.y/max(.02,-v.y), xb=w.x+v.x*t, zb=w.z+v.z*t, tw=(sign(v.x)*edge-w.x)/(abs(v.x)<1e-4?1e-4:v.x), te=(-${LONG.toFixed(1)}-w.z)/min(v.z,-1e-3), hit=min(t,min(tw,te)), deep=clamp(hit/t,0.,1.);
@@ -162,7 +162,7 @@ function masts(root) {
     for (let r=0; r<4; r++) for (let c=0; c<6; c++) { put(new THREE.CylinderGeometry(.25,.18,.2,12).rotateX(Math.PI/2).translate((c-2.5)*.57,(r-1.5)*.6,0),'#59648f'); put(new THREE.CircleGeometry(.225,14).translate((c-2.5)*.57,(r-1.5)*.6,.105),[5,5.4,6]); }
   }
   const m=new THREE.Mesh(join(L),matte({roughness:.6})); root.add(m);
-  const glows=MASTS.map(([x,z,h])=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:flareTexture(),color:'#a9c6ff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.95})); s.position.set(x,h,z+.6); s.scale.setScalar(21); s.renderOrder=3; root.add(s); return s; });
+  const glows=MASTS.map(([x,z,h])=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:flareTexture(),color:'#a9c6ff',transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,opacity:.95})); s.position.set(x,h,z+.6); s.scale.setScalar(21); s.renderOrder=3; root.add(s); return s; });
   return glows;
 }
 
@@ -180,7 +180,7 @@ function gate(root) {
 
 export function stadium(root) {
   const air=sky(root), floor=ground(root), crowd=stands(root), lamps=masts(root); gate(root);
-  const cones=beams(root,MASTS.map(([x,z,h],i)=>({at:[x,h,z+.4],to:[[1,0,-20],[-9,0,-22],[-14,0,-18],[2,0,-24]][i],long:44,wide:6.5,dim:.62})));
+  const cones=beams(root,MASTS.map(([x,z,h],i)=>({at:[x,h,z+.4],to:[[1,5,-20],[-9,5,-22],[-14,5,-18],[2,6,-24]][i],long:[33,33,33,24][i],wide:5.5,dim:[.6,.6,.6,.28][i]})));
   const fog=mist(root,[[-14,1.2,-52,9],[2,1.0,-54,8],[10,1.3,-50,7],[-28,1.4,-48,10],[-6,2.2,-60,11]].map(([x,y,z,s])=>({from:[x,y,z],go:[0,0,0],size:[s,s],pace:0,soft:.20})),{color:'#8fa4ea',shade:'#3b4aa8',rise:0});
   return { floor,crowd,step(t,cheer=0) { air.time.value=floor.time.value=crowd.time.value=fog.uniforms.time.value=t; crowd.cheer.value=cheer; cones.aim(t); lamps.forEach((s,i)=>s.material.opacity=.92+.03*Math.sin(t*.7+i)); } };
 }
