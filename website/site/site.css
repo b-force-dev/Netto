@@ -98,13 +98,15 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 /* In dit lettertype is een hoofdletter lager dan een h. Groot valt dat op. */
 .cap { font-size:1.06em; line-height:0 }
 .start { display:flex }
-.portal .intro-day .wait { margin:16px 0 0; font-size:17px; color:var(--soft) }
-.wait span { font-variant-numeric:tabular-nums }
 .portal .play {
   display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:74px; white-space:nowrap; padding:14px 52px 14px 45px; border-radius:74px;
   color:var(--bg); background:var(--fg); font-size:24px; font-weight:700; transition:transform .16s, color .3s;
 }
 .play .icon { width:21px; height:21px }
+.play b { font:400 1.42em/1 var(--head); letter-spacing:-.035em; font-variant-numeric:tabular-nums }
+.portal .play small { margin-left:2px; font:700 .5em/1 var(--text); letter-spacing:0; color:inherit; opacity:.72 }
+.portal .play:has(b) { padding-inline:38px 32px; font-size:22px }
+.play:has(b) b { margin-right:8px }
 @media(hover:hover) {
   .topbar .tool:hover { background:#ffffff20 }
   .portal .action:enabled:hover, .portal a.action:hover { transform:translateY(-2px); filter:brightness(1.06) }
@@ -145,6 +147,7 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
   .intro-day p { margin:8px 0 clamp(14px,2.4svh,22px); font-size:clamp(16px,4.7vw,20px) }
   .start { width:100% }
   .portal .play { width:100%; min-height:58px; padding-inline:16px; font-size:19px; white-space:nowrap }
+  .portal .play:has(b) { padding-inline:16px; font-size:clamp(16px,5.2vw,20px); gap:10px }
 }
 @media(max-width:859px) and (max-height:710px) {
   .day { height:58svh }

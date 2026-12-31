@@ -5,7 +5,7 @@ import { covers, loadScenes, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
 import { resend } from './others.js';
-import { href, icon, names, dateText, nextDaily, params, seeResult, setupPage } from './ui.js';
+import { href, icon, names, dateText, params, seeResult, setupPage } from './ui.js';
 
 // Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
 function challenge(today) {
@@ -29,13 +29,10 @@ export function home() {
       <p>${friend && result ? t(`Je vriend haalde ${friend.score}, jij ${result.score}.`, `Your friend scored ${friend.score}. You scored ${result.score}.`)
         : friend ? t(`Je vriend haalde ${friend.score} van de 100. Kun jij dat ${friend.score < 100 ? 'beter' : 'ook'}?`,
         `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
-        : result ? t(`Je haalde ${result.score} van de 100.`, `You scored ${result.score} out of 100.`)
         : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must add up.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
-        ${result ? seeResult() : icon('play') + cta}</a></div>
-      ${result && day === today ? `<p class="wait">${t('Volgende Daily over', 'Next Daily in')} <span id="countdown" role="timer"></span></p>` : ''}
+        ${result ? seeResult(result.score) : icon('play') + cta}</a></div>
     </section>`;
-  if (document.querySelector('#countdown')) nextDaily(document.querySelector('#countdown'), () => location.reload());
   // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
   if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
   resend();
