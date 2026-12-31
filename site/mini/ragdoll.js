@@ -23,13 +23,13 @@ function head() {
   return join([[h.build({ cell:.0245,box:[-.48,-.36,-.32,.48,.46,.44],shade:.62 })]]);
 }
 function face() { // ogen, neus, tevreden mond en snorharen; de oogleden zijn een aparte vorm
-  const f=[[orb(0,-.030,.383,.040,.026,.024,[-.25,0,0],16),NOSE,{ gloss:.55 }],[wire([[0,-.048,.392],[0,-.082,.389]],.0052),'#7a4a42'],[wire([[-.152,-.040,.338],[-.128,-.082,.362],[-.088,-.116,.382],[-.040,-.114,.394],[0,-.084,.396],[.040,-.114,.394],[.088,-.116,.382],[.128,-.082,.362],[.152,-.040,.338]],.0062,6,40),'#7a4a42']];
+  const f=[[orb(0,-.030,.383,.040,.026,.024,[-.25,0,0],16),NOSE,{ gloss:.55 }],[wire([[0,-.048,.392],[0,-.082,.389]],.0052),'#7a4a42'],[wire([[-.164,-.010,.350],[-.138,-.070,.370],[-.088,-.116,.382],[-.040,-.114,.394],[0,-.084,.396],[.040,-.114,.394],[.088,-.116,.382],[.138,-.070,.370],[.164,-.010,.350]],.0062,6,40),'#7a4a42']];
   for (const k of [-1,1]) { f.push([orb(k*.135,.075,.240,.071,.064,.052,[0,k*.3,k*.16],22),'#2b1d1a'],[orb(k*.137,.075,.253,.061,.056,.049,[0,k*.3,k*.12],22),'#4aa3e6',{ gloss:.95 }],[orb(k*.143,.072,.2925,.025,.036,.014,[0,k*.3,0],14),'#0b0d14',{ gloss:1 }],[orb(k*.143-.015,.090,.3035,.0115,.0115,.007,undefined,8),[4,4,4]]);
     for (let i=0; i<4; i++) f.push([wire([[k*.10,-.06-i*.013,.355],[k*.27,-.035-i*.028,.365],[k*.50,-.045-i*.062,.28-.02*i]],.0028,4,9),'#ffffff']); }
   return join(f);
 }
 // Bovenste en onderste oogleden: van plezier half dichtgeknepen.
-const lids=()=>join([-1,1].flatMap(k=>[[new THREE.SphereGeometry(1,18,10,0,tau,0,1.16).scale(.0665,.0615,.0530).rotateX(.42).rotateZ(k*.20).translate(k*.137,.0765,.2535),'#7a5241'],[new THREE.SphereGeometry(1,18,10,0,tau,0,.74).scale(.0665,.0615,.0530).rotateX(Math.PI-.42).rotateZ(k*.16).translate(k*.137,.0735,.2535),'#8a6250']]));
+const lids=()=>join([-1,1].flatMap(k=>[[new THREE.SphereGeometry(1,18,10,0,tau,0,1.16).scale(.0665,.0615,.0530).rotateX(.30).rotateZ(k*.03).translate(k*.137,.0765,.2535),'#7a5241'],[new THREE.SphereGeometry(1,18,10,0,tau,0,.74).scale(.0665,.0615,.0530).rotateX(Math.PI-.62).rotateZ(k*.10).translate(k*.137,.0735,.2535),'#8a6250']]));
 // Een been van 0 tot 1 langs y, onderaan bruin en bij de want wit.
 const leg=()=>{ const g=new THREE.CylinderGeometry(1,1,1,16,9,true).translate(0,.5,0), p=g.attributes.position, c=[], a=new THREE.Color(CREAM), b=new THREE.Color(SEAL), w=new THREE.Color(WHITE), q=new THREE.Color(); for (let i=0; i<p.count; i++) { const y=p.getY(i); q.copy(a).lerp(b,clamp((y-.02)*2.6)).lerp(w,clamp((y-.70)*9)); c.push(q.r,q.g,q.b); } g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); return join([[g,null]]); };
 const mitten=()=>{ const g=new THREE.SphereGeometry(1,28,18).rotateX(Math.PI/2), p=g.attributes.position, c=[], w=new THREE.Color(WHITE), s=new THREE.Color('#dcc6ac'), q=new THREE.Color(); for (let i=0; i<p.count; i++) { q.copy(w).lerp(s,.55*clamp(.5-p.getY(i)*.6-p.getZ(i)*.2)); c.push(q.r,q.g,q.b); } g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); return join([[g,null]]); };

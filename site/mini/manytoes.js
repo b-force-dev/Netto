@@ -28,7 +28,7 @@ function facade() {
     box(g,TRIM,0,TOP+.12,WALL+.03,W*2+.64,.24,.17,.02); box(g,TRIM,0,TOP+.27,WALL+.07,W*2+.80,.09,.26,.02); box(g,'#e9d9b8',0,TOP+.01,-.12,W*2,.05,1.25);
     S(box(g,'#f0e2c4',0,-.27,-.10,W*2+.56,.20,1.78,.03),.15); box(g,'#d8c39c',0,-.42,WALL+.08,W*2+.36,.12,.22,.02);
     // De kamer erachter: donker en koel, met gordijnen.
-    box(g,'#3a4356',0,1.2,-3.6,7,5,.1); box(g,'#2a2f3e',0,-.4,-2.2,7,.1,3); for (const s of [-1,1]) { box(g,'#333b4c',s*3,1.2,-2.2,.1,5,3); for (let i=0; i<7; i++) { const x=s*(W-.06-i*.085), c=disc(g,i%2?'#f1e6d2':'#fff7e8',x,1.36+.02*i,-.62-.03*(i%2),.052,2.75-.10*i,.052,10); c.rotation.z=s*(.02+.012*i); } } box(g,'#7d5b41',.55,1.75,-3.5,1.1,.9,.06,.02); box(g,'#c9b083',.55,1.75,-3.46,.9,.7,.02); box(g,'#7d9b8a',.55,1.60,-3.445,.9,.4,.02);
+    for (const s of [-1,1]) { for (let i=0; i<7; i++) { const x=s*(W-.06-i*.085), c=disc(g,i%2?'#f1e6d2':'#fff7e8',x,1.36+.02*i,-.62-.03*(i%2),.052,2.75-.10*i,.052,10); c.rotation.z=s*(.02+.012*i); } }
     // Twee potten geraniums op de hoeken.
     for (const s of [-1,1]) { const x=s*1.52, z=.12; disc(g,'#c06a43',x,-.02,z,.125,.30,.165,20); disc(g,'#cd7950',x,.13,z,.185,.07,.185,20); for (let i=0; i<34; i++) { const a=i*2.4, r=.20*Math.sqrt((i+.5)/34), y=.24+.20*Math.sqrt(1-(i+.5)/36)+.05*rnd(i); const l=low(g,['#4e7d3e','#5f9148','#3f6b36'][i%3],x+Math.sin(a)*r*1.1,y,z+Math.cos(a)*r,.062,.020,.062); l.rotation.set((rnd(i)-.5)*1.4,a,(rnd(i+3)-.5)*1.2); }
       for (let i=0; i<7; i++) { const a=i*2.1+s, r=.05+.13*rnd(i+s+4), X=x+Math.sin(a)*r, Z=z+Math.cos(a)*r, Y=.56+.16*rnd(i+9); rod(g,'#5f9148',[X,.3,Z],[X,Y,Z],.007); for (let k=0; k<7; k++) { const b=k*2.4; low(g,['#e2483d','#f06450','#cf3a35'][k%3],X+Math.sin(b)*.035,Y+.02*Math.cos(k*2),Z+Math.cos(b)*.035,.028); } } }
@@ -39,6 +39,8 @@ function facade() {
     plank(g,TRIM,0,5.05,WALL+.16,13.0,.28,.5,.03); for (let i=0; i<62; i++) disc(g,i%2?'#c96f47':'#b9603f',-6.4+i*.21,5.42,WALL-.1,.105,1.0,.105,8).rotation.x=1.12;
   });
 }
+// De kamer heeft vast, koel licht: daar komt de zon niet.
+const indoors=()=>bake((g,{ box })=>{ box(g,'#39435a',0,1.2,-3.6,7,5,.1); box(g,'#2b3247',0,.02,-3.52,7,.26,.06); box(g,'#232839',0,-.4,-2.2,7,.1,3); for (const s of [-1,1]) box(g,'#2e3649',s*3,1.2,-2.2,.1,5,3); box(g,'#4d3a30',.55,1.75,-3.5,1.1,.9,.06); box(g,'#8d8065',.55,1.75,-3.46,.9,.7,.02); box(g,'#566d66',.55,1.60,-3.445,.9,.4,.02); });
 function wallShape() { const s=new THREE.Shape([[-6.5,STREET],[6.5,STREET],[6.5,5.1],[-6.5,5.1]].map(p=>new THREE.Vector2(...p))); s.holes.push(new THREE.Path([[-W,-.2],[-W,TOP],[W,TOP],[W,-.2]].map(p=>new THREE.Vector2(...p)))); return new THREE.ShapeGeometry(s); }
 function stucco() {
   const m=new THREE.MeshStandardMaterial({ color:'#edb75c',roughness:.95 });
@@ -47,7 +49,7 @@ function stucco() {
 }
 const cobbles=()=>plaatje(512,512,(x,w,h)=>{ x.fillStyle='#8d7f73'; x.fillRect(0,0,w,h); for (let j=0; j<12; j++) for (let i=0; i<12; i++) { const X=(i+(j%2)*.5)*w/12, Y=j*h/12, v=rnd(i*7+j*31); x.fillStyle=`hsl(${28+10*v},${14+8*v}%,${58+14*v}%)`; for (const s of [0,-w]) { x.beginPath(); x.roundRect(X+3+s,Y+3,w/12-6,h/12-6,11); x.fill(); } } });
 // Het kussen: bol, met een bies en kwastjes.
-const cushion=()=>bake((g,{ box,ball,rod })=>{ const m=box(g,'#b8405a',0,-.085,-.33,2.72,.19,2.12,.09); shine(m,.05); for (const y of [-.085]) for (const [a,b] of [[[-1.33,y,.725],[1.33,y,.725]],[[-1.355,y,.70],[-1.355,y,-1.35]],[[1.355,y,.70],[1.355,y,-1.35]]]) rod(g,'#f0c25a',a,b,.022); for (const s of [-1,1]) { ball(g,'#f0c25a',s*1.37,-.085,.74,.045); for (let i=0; i<7; i++) rod(g,'#f0c25a',[s*1.37+(i-3)*.008,-.10,.75],[s*1.37+(i-3)*.020,-.27,.79+.012*Math.sin(i*2)],.009); } });
+const cushion=()=>bake((g,{ box,ball,rod })=>{ const m=box(g,'#b8405a',0,-.085,-.33,2.72,.19,2.12,.09); shine(m,.05); for (const y of [-.085]) for (const [a,b] of [[[-1.33,y,.725],[1.33,y,.725]],[[-1.355,y,.70],[-1.355,y,-1.35]],[[1.355,y,.70],[1.355,y,-1.35]]]) rod(g,'#f0c25a',a,b,.022); for (const s of [-1,1]) { ball(g,'#f0c25a',s*1.37,-.085,.74,.045); for (let i=0; i<7; i++) rod(g,'#f0c25a',[s*1.37+(i-3)*.008,-.10,.75],[s*1.37+(i-3)*.022,-.163,.815+.012*Math.sin(i*2)],.009); } });
 const SKY=HEX+`uniform float uUp,uT; uniform sampler2D uGrit; float h2(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5); }
   vec3 heaven(vec3 d){ float y=d.y; vec3 c=mix(hex(214.,236.,246.),hex(92.,168.,222.),smoothstep(-.05,.55,y)); float az=atan(d.x,-d.z), k=texture2D(uGrit,vec2(az*.22+uT*.0015,y*.55)).r*.65+texture2D(uGrit,vec2(az*.6,y*1.4)).g*.35; c=mix(c,vec3(1.,.985,.96),smoothstep(.50,.68,k)*.85*(1.-uUp));
     vec3 s=mix(hex(66.,132.,204.),hex(26.,54.,124.),smoothstep(-.6,.7,y)); c=mix(c,s,uUp); vec2 q=vec2(az*24.,asin(clamp(y,-1.,1.))*24.), f=floor(q); float r=h2(f); return c+smoothstep(.55,1.,uUp)*step(.72,r)*smoothstep(.09+.05*h2(f+1.),.02,length(fract(q)-vec2(.3+.4*h2(f+7.),.3+.4*h2(f+3.))))*vec3(1.,.97,.88)*.9; }\n`;
@@ -55,11 +57,11 @@ const SKY=HEX+`uniform float uUp,uT; uniform sampler2D uGrit; float h2(vec2 p){ 
 let made;
 export function manyToes(root,kit,item) {
   const scene=root.parent, { group,mesh,batch }=kit, Q=V(), N=V(), U=V(), X=V(), B=new THREE.Matrix4(), up=V(0,1,0);
-  made??={ cat:ragdoll(),facade:facade(),wall:wallShape(),cushion:cushion() };
+  made??={ cat:ragdoll(),facade:facade(),indoors:indoors(),wall:wallShape(),cushion:cushion() };
   mood(root,{ sky:1.35,skyColor:'#dbeaff',groundColor:'#c99a78',key:3.0,keyColor:'#ffe7bd',rim:.7,rimColor:'#a9cdf5' }); const [,sun,rim]=scene.children.filter(o=>o.isLight); rim.position.set(4,3,-3); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=4; sun.shadow.bias=-.0006; scene.add(sun.target);
   const uUp={ value:0 }, uT={ value:0 }; dome(root,SKY,{ uUp,uT,uGrit:{ value:grit() } });
   const skin=matte({ roughness:.78 }); shadows(skin); const put=(p,g,m=skin,cast=true)=>{ const o=mesh(p,g,m); o.castShadow=cast; o.receiveShadow=true; return o; };
-  const street=group(root); put(street,made.facade); const wall=mesh(street,made.wall,stucco(),0,0,WALL); wall.receiveShadow=true; const stones=cobbles(); stones.repeat.set(14,9); mesh(street,new THREE.PlaneGeometry(60,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ map:stones,roughness:.95 }),0,STREET,WALL+20);
+  const street=group(root); put(street,made.facade); mesh(street,made.indoors,new THREE.MeshBasicMaterial({ vertexColors:true })); const wall=mesh(street,made.wall,stucco(),0,0,WALL); wall.receiveShadow=true; const stones=cobbles(); stones.repeat.set(14,9); mesh(street,new THREE.PlaneGeometry(60,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ map:stones,roughness:.95 }),0,STREET,WALL+20);
   // Bougainville over de hoek van het raam.
   const petal=new THREE.PlaneGeometry(1,1,1,2); { const p=petal.attributes.position; for (let i=0; i<p.count; i++) { const y=p.getY(i); p.setXYZ(i,p.getX(i)*(Math.abs(y)<.1?1:.28),y,.12*Math.cos(y*3)); } petal.computeVertexNormals(); }
   const bloom=batch(street,petal,new THREE.MeshStandardMaterial({ side:THREE.DoubleSide,roughness:.8 }),620); bloom.mesh.castShadow=true; bloom.mesh.receiveShadow=true;

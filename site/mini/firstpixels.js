@@ -42,7 +42,7 @@ export function firstPixels(root,kit,item) {
         float v=mix(.05+.10*grain,cat*(.92+.16*grain),shown); v=mix(dot_*.9,v,smoothstep(.10,.30,uLit)); v*=(.86+.14*sin(q.y*86.*6.2831)); v+=.5*exp(-abs(row-uRow)*70.)*step(uRow,.99)*smoothstep(.1,.3,uLit); vec3 c=mix(vec3(.012,.016,.022),vec3(.80,.94,1.)*v*(.25+1.05*uLit),step(.001,uLit)); gl_FragColor=vec4(c*edge+vec3(.01)*(1.-edge),1.);
         #include <colorspace_fragment>
       }` }),-.27,TV[1]/2+.10,.108); const shineTv=new THREE.PointLight('#bfe0ff',0,7,1.8); set.add(shineTv); shineTv.position.set(-.3,1.2,1.2);
-  const sigh=batch(cam,new THREE.IcosahedronGeometry(1,2),new THREE.MeshStandardMaterial({ color:'#d9d3e6',transparent:true,opacity:.42,depthWrite:false,roughness:1 }),5);
+  const sigh=batch(cam,new THREE.IcosahedronGeometry(1,2),new THREE.MeshStandardMaterial({ color:'#d9d3e6',transparent:true,opacity:.55,depthWrite:false,roughness:1 }),5);
   const cells=made.cells.slice(0,3).map((g,k)=>{ const m=batch(root,g,skin,[260,desk,S.length][k]); m.mesh.castShadow=k<2; m.mesh.receiveShadow=true; return m; });
   /* ---------- buiten: de centrale ---------- */
   const wild=group(root), land=mesh(wild,new THREE.PlaneGeometry(900,900).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ color:'#3c2f4c',roughness:1 }),0,FLOOR,-340); land.receiveShadow=true; const towers=batch(wild,made.cells[3],skin,1500); towers.mesh.receiveShadow=true;
@@ -57,8 +57,8 @@ export function firstPixels(root,kit,item) {
       const l=s.l, on=s.on, out=n>0&&l>OUT, count=Math.min(S.length,on>.55?(l===lg&&n?n:Math.round(10**l)):0), juice=on*mix(.10,1,smooth(0,2.7,l)), dark=smooth(3.0,3.62,l)*on;
       if (out!==was) { was=out; lab.visible=!out; sky.visible=wild.visible=out; if (out) { hemi.intensity=.85; hemi.color.set('#8f8fd6'); hemi.groundColor.set('#5a3550'); sun.color.set('#ffb27c'); rim.intensity=2.0; rim.color.set('#ff9a70'); rim.position.set(1,1.1,-4); } else { hemi.intensity=.62; hemi.color.set('#aeb6e6'); hemi.groundColor.set('#7a4a30'); sun.color.set('#ffd3a0'); rim.intensity=1.1; rim.color.set('#8f8ff0'); rim.position.set(-4,4,-5); } shown=-1; }
       // Deksel open, lens omhoog zodra er genoeg stroom is. Met één batterij zucht hij alleen.
-      door.rotation.y=-3.09*smooth(0,.75,on); const tired=on*smooth(1.0,.0,l), puff=(t*.22)%1; eye.rotation.x=.36*tired+.05*tired*Math.sin(t*1.38)-.05*smooth(1,3,l)*on; eye.position.y=2.30-.02*tired;
-      sigh.update(tired>.05&&t?5:0,(o,i)=>{ const q=clamp(puff*1.6-i*.09); o.position.set(.55+.5*q+.10*i,2.55+.55*q+.06*i,.55+.3*q); o.scale.setScalar(tired*(.05+.13*q)*Math.sin(Math.PI*q)+1e-4); });
+      door.rotation.y=-3.09*smooth(0,.75,on); const tired=on*smooth(1.0,.0,l), puff=(t*.22)%1; eye.rotation.x=.36*tired+.05*tired*Math.sin(t*1.38)-.05*smooth(1,3,l)*on; { const a=eye.rotation.x, p=a>0?.87:-.23; eye.position.set(0,2.30+p*Math.sin(a),-.10+p-p*Math.cos(a)); } // hij kantelt over zijn rand, niet door de kast
+      sigh.update(tired>.05&&t?5:0,(o,i)=>{ const q=clamp(puff*1.6-i*.09); o.position.set(.55+.5*q+.10*i,2.55+.55*q+.06*i,.55+.3*q); o.scale.setScalar(tired*(.08+.17*q)*Math.sin(Math.PI*q)+1e-4); });
       led.material.color.setRGB(.20+3.2*juice,.03+.42*juice,.03+.10*juice); pin.rotation.z=.95-1.9*juice; reels.forEach((r,i)=>{ r.rotation.x=on*t*(.25+1.1*juice)*(i?1.1:.9); });
       seen.uLit.value=juice; seen.uRow.value=smooth(.12,.95,juice)*1.03; shineTv.intensity=9*juice*juice; town.material.color.setScalar(1.1*(1-dark)); const low=1-.55*dark; glow.intensity=26*low; bulb.material.color.setRGB(2.2*low,1.7*low,1.0*low);
       const level=out?2:count<=260?0:count<=desk?1:2; if (count!==shown) { shown=count; cells.forEach((m,i)=>{ m.mesh.visible=i===level; }); cells[level].update(out?desk:count,(o,i)=>{ const p=S[i]; o.position.set(p[0],p[1],p[2]); if (i%2&&level<2) o.rotation.y=Math.PI; o.rotation.z=rnd(i)*6; return ['#ffffff','#fff3e2','#f3f0ff'][i%3]; }); }
