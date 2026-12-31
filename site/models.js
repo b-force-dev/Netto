@@ -6,22 +6,20 @@ const col = h => new THREE.Color(h);
 
 // Voegt losse vormen samen tot een vorm, met kleur en "deel" (staart, kop) per punt.
 export function merge(list) {
-  const pos = [], nor = [], clr = [], part = [], idx = [];
+  const count = list.reduce((n, [g]) => n + g.attributes.position.count, 0), out = new THREE.BufferGeometry(), idx = [];
+  const [pos, nor, clr, part] = [['position', 3], ['normal', 3], ['color', 3], ['aPart', 1]].map(([name, size]) =>
+    out.setAttribute(name, new THREE.BufferAttribute(new Float32Array(count * size), size)).attributes[name].array);
+  let base = 0;
   for (const [g, color, p = 0] of list) {
-    const base = pos.length / 3, P = g.attributes.position, N = g.attributes.normal;
-    const c = Array.isArray(color) ? color : col(color).toArray();
-    for (let i = 0; i < P.count; i++) {
-      pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i));
-      clr.push(c[0], c[1], c[2]); part.push(p);
-    }
+    const { position, normal } = g.attributes, n = position.count, c = Array.isArray(color) ? color : col(color).toArray();
+    pos.set(position.array, base * 3);
+    nor.set(normal.array, base * 3);
+    for (let i = base; i < base + n; i++) { clr[i*3] = c[0]; clr[i*3+1] = c[1]; clr[i*3+2] = c[2]; }
+    part.fill(p, base, base + n);
     if (g.index) for (const i of g.index.array) idx.push(base + i);
-    else for (let i = 0; i < P.count; i++) idx.push(base + i);
+    else for (let i = 0; i < n; i++) idx.push(base + i);
+    base += n;
   }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  out.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3));
-  out.setAttribute('aPart', new THREE.Float32BufferAttribute(part, 1));
   out.setIndex(idx);
   return out;
 }

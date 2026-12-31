@@ -84,7 +84,7 @@ export function tomorrow(today, hold) {
       const open = await loadScenes(puzzle);
       if (!mine.isConnected) return;
       scene = open(mine, () => {});
-      scene.look(item, value);
+      await scene.look(item, value);
       requestAnimationFrame(() => requestAnimationFrame(() => mine.classList.add('ready')));
     } catch { fallback(); }
   }

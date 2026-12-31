@@ -62,7 +62,7 @@ async function showDay(box, puzzle, item) {
     const scene = open(canvas, setColour);
     canvas.addEventListener('webglcontextlost', () => box.classList.remove('ready'), { once:true });
     item.signs = true;
-    scene.look(item, 0);
+    await scene.look(item, 0);
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
   } catch { /* De foto blijft staan. */ }
 }

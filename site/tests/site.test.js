@@ -115,6 +115,22 @@ test('Het beeldkader houdt de honden in beeld als de laatste niet de buitenste i
   }
 });
 
+test('De lijst met gedeelde 3D-bestanden is precies wat elk beeld nodig heeft', () => {
+  const site = new URL('../', import.meta.url), found = new Set();
+  function collect(file) {
+    if (found.has(file)) return;
+    found.add(file);
+    for (const [, name] of readFileSync(new URL(file, site), 'utf8').matchAll(/(?:^|[;\n])\s*import[^'"()]*['"]([^'"]+)['"]/g)) {
+      collect(name === 'three' ? 'vendor/three.module.min.js' : new URL(name, new URL(file, site)).href.slice(site.href.length));
+    }
+  }
+  collect('mini/scenes.js');
+  found.add('vendor/three.core.min.js'); // geladen door three.module.min.js
+  const [, list] = /shared = (\[[^\]]+\])/.exec(readFileSync(new URL('catalog.js', site), 'utf8'));
+  const page = [...readFileSync(new URL('../index.html', site), 'utf8').matchAll(/modulepreload" href="site\/([^"]+)/g)].map(match => match[1]);
+  assert.deepEqual([...found].filter(file => file !== 'mini/scenes.js' && !page.includes(file)).sort(), [...runInNewContext(list)].sort());
+});
+
 // Een namaakbrowser met opslag en een server die alles onthoudt wat hij krijgt.
 test('De oefenpuzzel klopt, maar telt nergens mee', async () => {
   const storage = () => { const box = new Map(); return { box, getItem:k => box.get(k) ?? null, setItem:(k,v) => box.set(k,String(v)), removeItem:k => box.delete(k) }; };
