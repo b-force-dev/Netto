@@ -77,7 +77,7 @@ export function trafficJam(root,kit) {
     update(t,dt) {
       if (first) { first=false; for (const o of scene.children) if (o.isSprite) o.visible=false; }
       const lg=n?Math.log10(n):-1, k=glide(dt,2.6), go=(key,to,q=k)=>{ st[key]+=(to-st[key])*q; if (Math.abs(to-st[key])<.0006) st[key]=to; };
-      go('l',lg); go('idle',n?0:1); let cars=0; if (n) { const m=S0+reach(lg); while (cars<SLOTS.length&&SLOTS[cars].s+SLOTS[cars].long<m) cars++; cars=Math.max(4,cars); } go('now',cars,glide(dt,2.2)); if (Math.abs(cars-st.now)<.05) st.now=cars;
+      go('l',lg); go('idle',n?0:1); let cars=0; if (n) { const m=S0+reach(lg); while (cars<SLOTS.length&&SLOTS[cars].s+SLOTS[cars].long<m) cars++; cars=Math.max(4,cars); } go('now',cars,glide(dt,n?2.4:6)); if (Math.abs(cars-st.now)<.05) st.now=cars;
       const out=lg>=SPACE&&n>0; if (out!==space.visible) { if (!dt) { space.visible=out; st.fade=0; } else { st.fade=Math.min(1,st.fade+dt*3.2); if (st.fade===1) space.visible=out; } } else if (st.fade) st.fade=Math.max(0,st.fade-dt*2.4); if (!dt) st.fade=0;
       ground.visible=!space.visible; veil.visible=st.fade>0; veil.material.uniforms.k.value=smooth(0,1,st.fade); u.uSpace.value=space.visible?1:0;
       if (space.visible) { globe??=orbit(space,lit,PAINTS); globe.show(Math.max(SPACE-.1,st.l),t); u.uTime.value=t; sun.castShadow=false; sun.position.copy(globe.sun).multiplyScalar(50); sun.target.position.set(0,0,0); air.uLow.value.set('#5a6fb8'); air.uHigh.value.set('#ffd9b0'); air.uLamp.value=2.2;

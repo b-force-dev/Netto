@@ -24,7 +24,7 @@ export function flash(root,kit) {
 
   const s={ l:-1.4,idle:1,read:0,sun:0,tempt:0,fade:0,far:0 }, P=V(), L=V(); let n=0, first=true, wide=1, warm=0, turn=0;
   scene.onBeforeRender=(r,q,c)=>{
-    if (c===lake.eye) return;
+    if (c===lake.eye) { r.shadowMap.autoUpdate=false; return; } // de spiegeling mist spullen en mag de schaduwen dus niet hertekenen
     if (!warm) { warm=1; if (!calm()) { lake.turn=1; lake.busy=true; lake.warm(r,c).then(()=>{ lake.busy=false; }); } }
     if (lake.busy) lake.turn=1;
     storm.cook(r);
@@ -35,6 +35,7 @@ export function flash(root,kit) {
     else { const k=smooth(SPACE,6.6,s.l), fit=1/Math.sin(Math.atan(Math.min(X,Y)*.86)); c.position.set(0,mix(-1.05,0,k),mix(2.1,fit,k)); L.set(0,mix(-.02,0,k),mix(.72,0,k)); c.near=.05; c.far=100; }
     c.lookAt(L); c.updateProjectionMatrix(); c.updateMatrixWorld(true);
   };
+  scene.onAfterRender=(r,q,c)=>{ if (c===lake.eye) r.shadowMap.autoUpdate=true; };
   return { width:4,height:4,dir:[0,.1,1],look:[0,1,0],halo:'#7f78ff',
     set(v) { n=v; },
     update(t,dt) {
