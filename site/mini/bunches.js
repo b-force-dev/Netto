@@ -1,4 +1,6 @@
-export default [0,1,2].map(() => (root,kit) => {
-    kit.ball(root,'#cdd8e8',0,0,0,1);
-    return { width:6, height:6 };
-});
+// Een tros bananen, de start van een wielerkoers en een baard.
+import { bananas } from './bananas.js';
+import { tour } from './tourstart.js';
+import { longBeard } from './longbeard.js';
+
+export default [bananas,tour,longBeard];
