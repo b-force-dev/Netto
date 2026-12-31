@@ -426,13 +426,13 @@ export async function play(key, puzzle) {
     setColour(body.dataset.world);
     $('#sum').className = '';
     const { result, guesses } = current, rival = challenge(key);
-    const versus = rival ? t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`)
-      : friend && guesses[friend.at] ? against(items[friend.at], missed(friend.at), friend.off) : '';
+    const versus = rival ? [t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`)]
+      : friend && guesses[friend.at] ? against(items[friend.at], missed(friend.at), friend.off) : null;
     const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
       : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
         : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
     $('#say').innerHTML = `<b aria-label="${tr('# out of 100', result.score)}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
-      <span id="others"><span>${versus ? esc(versus) : praise}</span></span>`;
+      <span id="others">${(versus || [praise]).map(line => `<span>${esc(line)}</span>`).join('')}</span>`;
     if (current.fresh) countUp($('#say i'), result.score);
     body.classList.toggle('fresh', Boolean(current.fresh));
     tiles.forEach((tile, i) => {

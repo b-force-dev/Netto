@@ -30,7 +30,7 @@ export function dare(item, off, friend = false) {
 // Wie zat er dichter bij? Beiden hebben deze vraag al gespeeld.
 export function against(item, mine, theirs) {
   const off = n => n ? t(`${amount(item, n)} ernaast`, `${amount(item, n)} off`) : t('precies goed', 'exact');
-  return mine === theirs ? t(`Gelijk: allebei ${off(mine)}`, `A tie: both ${off(mine)}`) : t(`Jij ${off(mine)}, je vriend ${off(theirs)}`, `You ${off(mine)}, your friend ${off(theirs)}`);
+  return [t(`Jij: ${off(mine)}`, `You: ${off(mine)}`), t(`Je vriend: ${off(theirs)}`, `Your friend: ${off(theirs)}`)];
 }
 
 // De schatting wordt het begin van de Daily van morgen. Je kunt hem dan nog veranderen.
