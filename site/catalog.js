@@ -62,6 +62,7 @@ const sets = {
   45: { palettes:['sunset','summit','marine'], load:() => import('./mini/entrances.js') },
   46: { palettes:['nebula','marine','orchid'], load:() => import('./mini/keystairsgiraffe.js') },
   47: { palettes:['teal','orchid','indigo'], load:() => import('./mini/oddities.js') },
+  51: { palettes:['sunset','lagoon','summit'], load:() => import('./mini/mirrorhall.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
@@ -75,7 +76,7 @@ export const library = bank.map(entry => {
 // Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
 export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
   19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0,
-  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2, 43:0, 44:1, 45:0, 47:0, 46:1 };
+  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2, 43:0, 44:1, 45:0, 47:0, 46:1, 51:0 };
 
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
