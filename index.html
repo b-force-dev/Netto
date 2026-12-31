@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EtrKn/vEW5rlWK8c4KPThHHEFZeKc/hEN4H7qMh3EH0=' 'sha256-5IKBUjnD6nv9OLdnqf7EiZr56lXegQwtIhWCfYaqnMk=' 'sha256-gM3zmgdOebih4YF9ycHlPSPbTUIY/9vfgdHrCGLE3Wk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://bqatnnouxkjdzvvhqbly.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EtrKn/vEW5rlWK8c4KPThHHEFZeKc/hEN4H7qMh3EH0=' 'sha256-5IKBUjnD6nv9OLdnqf7EiZr56lXegQwtIhWCfYaqnMk=' 'sha256-p2FupsA6GuFR7FmC6F6R2aFWk04XLciVczlfyWEugB0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://bqatnnouxkjdzvvhqbly.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#124891">
 <!-- seo:begin (gegenereerd door tools/seo.py, niet met de hand wijzigen) -->
@@ -114,7 +114,7 @@ if (/access_token=|error_code=/.test(location.hash)) location.replace('admin.htm
   const daily = /(^|&)(daily=|practice=|screen=daily)/.test(wanted), page = /(?:^|&)(?:page|screen)=(\w+)/.exec(wanted);
   body.className = daily ? 'playing' : 'portal';
   if (daily) body.dataset.phase = 'play';
-  else body.dataset.page = page ? page[1].replace('archive', 'calendar') : 'home';
+  else body.dataset.page = page ? page[1].replace('archive', 'calendar').replace(/account|settings/, 'home') : 'home';
   // Komt een bestand van het spel niet binnen, dan blijft het bij die lege vormen. Zeg dat dan.
   addEventListener('error', ({ target }) => {
     if (!document.getElementById('opening') || target !== window && target.type !== 'module') return;

@@ -5,7 +5,7 @@ import { covers, loadScenes, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
 import { resend } from './others.js';
-import { href, icon, names, dateText, nextDaily, params, seeResult, setupPage } from './ui.js';
+import { $, afterFloat, href, icon, names, dateText, nextDaily, params, seeResult, setupPage } from './ui.js';
 
 // Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
 function challenge(today) {
@@ -13,16 +13,14 @@ function challenge(today) {
   return score >= 1 && score <= 100 && isDate(day) && day >= firstDay && day <= today ? { score:Number(score), day } : null;
 }
 
-export function home() {
-  const page = setupPage('');
+// De tekst naast het beeld. Na inloggen verandert alleen die, het beeld loopt door.
+function words() {
   const today = dateKey();
   const friend = challenge(today), day = friend?.day || today;
   const result = read('result.daily.' + day);
   const started = read('draft.daily.' + day);
   const cta = started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
-  const puzzle = puzzleOf(day);
-  page.innerHTML = `
-    <section class="intro-day">
+  $('.intro-day').innerHTML = `
       <a class="day-link" href="${href('calendar')}" title="${names.calendar}">
         <span>${dateText(day, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
       <h1>${t('De Daily', 'The Daily').replace(/[A-Z]/g, '<span class="cap">$&</span>')}</h1>
@@ -33,15 +31,24 @@ export function home() {
         : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must add up.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
         ${result ? seeResult() : icon('play') + cta}</a></div>
-      ${result && day === today ? `<p class="wait">${t('Volgende Daily over', 'Next Daily in')} <span id="countdown" role="timer"></span></p>` : ''}
-    </section>`;
-  if (document.querySelector('#countdown')) nextDaily(document.querySelector('#countdown'), () => location.reload());
+      ${result && day === today ? `<p class="wait">${t('Volgende Daily over', 'Next Daily in')} <span id="countdown" role="timer"></span></p>` : ''}`;
+  if ($('#countdown')) nextDaily($('#countdown'), () => location.reload());
   // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
   if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
+  return day;
+}
+export { words as renewHome };
+
+let watching = false;
+export function home() {
+  setupPage('').innerHTML = '<section class="intro-day"></section>';
+  const today = dateKey(), puzzle = puzzleOf(words());
   resend();
   backdrop(puzzle, covers[puzzle.id]);
+  if (watching) return;
+  watching = true;
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
-  const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };
+  const checkDate = () => { if (!document.hidden && dateKey() !== today) afterFloat(() => location.reload()); };
   document.addEventListener('visibilitychange', checkDate);
   setInterval(checkDate, 15000);
 }

@@ -20,6 +20,8 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 
 - `site.js` — kiest de pagina; `address.js` — leest het adres; `ui.js` — kop, menu, iconen;
 - `home.js`, `stats.js` (kalender en statistieken), `pages.js` — de pagina's;
+- `float.js` — het zwevende paneel van Account en Instellingen, over de pagina waar je bent; `settings.js` — de instellingen.
+  Een wijziging gaat als `netto:change` naar de pagina erachter: `site.js` ververst die, `game.js` past het speelbord zelf aan;
 - `game.js` — het speelbord: vraag voor vraag, som kloppend maken, onthulling, uitslag;
 - `practice.js` — de oefenpuzzel van How to play (`?practice=1`); `round.js` — wat een ronde bewaart en meetelt: de Daily wel, oefenen niet;
 - `tryout.js` — het stukje spel op How to play; `lost.js` — het kaartenhuis van `404.html`;
@@ -27,7 +29,7 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 - `others.js` — vergelijken met andere spelers en de ranglijst (server: `supabase/daily_compare.sql`);
 - `board.js` — de pagina met de ranglijst;
 - `session.js` — accounts: inloggen, uitslagen samenvoegen, uitloggen (server: `supabase/accounts.sql`);
-- `account.js` — de pagina Account en het formulier voor aanmaken en inloggen;
+- `account.js` — Account in het paneel, en het formulier voor aanmaken en inloggen (ook op de ranglijst);
 - `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
 - `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage en About, `N-i` voor wie 3D uitzet,

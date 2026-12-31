@@ -29,7 +29,7 @@ export class Stage {
   constructor(canvas, fps = 60) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
-    this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.speed = 1; this.timers = [];
+    this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.shown = 0; this.speed = 1; this.timers = [];
     this.side = canvas.closest('#tomorrow') ? null : document.querySelector('#board, .intro-day'); // hier staat de tekst; het beeld krijgt de rest
     this.pr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.time = { value: 0 };
     this.resize();
@@ -47,6 +47,7 @@ export class Stage {
       }
       requestAnimationFrame(loop);
       if (canvas.dataset.away) { last = t; return; } // uit beeld geschoven
+      if ('still' in document.documentElement.dataset && this.now > this.shown + 2) { last = t; return; } // achter het paneel; een nieuw beeld mag eerst even op zijn plek komen
       if (!this.dirty && t - last < interval - 1) return;
       // Een stil model hoeft zonder beweging pas na nieuwe invoer weer te tekenen.
       if (!this.dirty && this.world?.still && !this.timers.length && calm()) { last = t; return; }
@@ -98,7 +99,7 @@ export class Stage {
     const kept = []; for (const t of on) if (t.className === 'tick' && !t.hidden) { if (kept.some(b => hit(t, b))) t.hidden = true; else kept.push(t); } // maatgetallen ook niet over elkaar
   }
   show(world) {
-    this.world = world; this.cur = null; this.dirty = true;
+    this.world = world; this.cur = null; this.dirty = true; this.shown = this.now;
     // De achtergrond volgt de kleur van de pagina, zodat paneel en beeld altijd in elkaar overlopen.
     world.scene?.userData.paper?.(getComputedStyle(document.body).getPropertyValue('--bg').trim());
     const all = world.parts ? world.parts.map(part => part.world) : [world], { classList } = this.r.domElement;
