@@ -25,11 +25,11 @@ const model=slow(function* () {
   for (let i=0; i<9; i++) c.paint([(i%3-1)*.4,.52-.1*i,.5-.14*i],[.4,.18,.36],PALE,{ soft:1,power:.5 });
   const top=yield* c.sculpt({ cell:.036,box:[-.92,-.6,-1.12,.92,.78,1.12],shade:.8 }), p=top.attributes.position, n=top.attributes.normal;
   for (let i=0; i<p.count; i++) { const x=p.getX(i), y=p.getY(i), z=p.getZ(i), k=smooth(-.5,-.36,y-.22*smooth(0,-.6,z)), d=-DEEP*.75*crease(x,y,z)*k; p.setXYZ(i,x+n.getX(i)*d,y+n.getY(i)*d,z+n.getZ(i)*d); if (i%2048===0) yield; }
-  // Vaste plekken voor de lichtjes, op de windingen en niet in de gleuven; de eerste aan de kant die je ziet.
+  // Vaste plekken voor de lichtjes, op de windingen en niet in de gleuven; de eerste aan de kant die je ziet. De afstand krimpt heel geleidelijk, dus de hersenen zijn nooit bij een bepaald aantal vol.
   const L=[]; let stuck=0; for (let i=0; L.length<MOST&&i<60000; i++) {
     const k=Math.floor(rnd(i*1.37+5)*p.count), x=p.getX(k), y=p.getY(k), z=p.getZ(k), a=n.getX(k), m=L.length; if (i%2048===0) yield;
-    if (y<-.4||m<700&&x<.12||a<(m<60?.62:m<700?.2:-2)||m<60&&y<-.24||m<4&&(Math.abs(z)>.38||y<.06||y>.42||a<.78)||!m&&(z<-.05||z>.25)||crease(x,y,z)>.35) continue;
-    const need=(m<16?.24:m<100?.105:m<420?.05:0)/(1+stuck++/400); if (need&&L.some(q=>Math.hypot(q[0]-x,q[1]-y,q[2]-z)<need)) continue; L.push([x,y,z,a,n.getY(k),n.getZ(k)]); stuck=0;
+    if (y<-.4||m<900&&x<.12-.10*smooth(100,900,m)||a<(m<900?.62-.85*smooth(12,900,m):-2)||y<-.24-.16*smooth(20,400,m)||m<4&&(Math.abs(z)>.38||y<.06||y>.42||a<.78)||!m&&(z<-.05||z>.25)||crease(x,y,z)>.35) continue;
+    const need=Math.min(.24,.96/Math.sqrt(m+1))/(1+stuck++/400); if (need&&L.some(q=>Math.hypot(q[0]-x,q[1]-y,q[2]-z)<need)) continue; L.push([x,y,z,a,n.getY(k),n.getZ(k)]); stuck=0;
   }
   yield;
   // Elk stukje huid weet welk lichtje er het eerst vlakbij komt; dan gloeit het mee.
