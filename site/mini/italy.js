@@ -1,5 +1,5 @@
 import { wreck } from './wreck.js';
-import { single } from './single.js';
+import { turntable } from './turntable.js';
 import { venice } from './venice.js';
 
-export default [wreck,single,venice];
+export default [wreck,turntable,venice];
