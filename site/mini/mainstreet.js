@@ -159,7 +159,7 @@ export function giant(root,kit) {
     const v=cam.view?.enabled&&cam.view, tan=Math.tan(cam.fov*Math.PI/360); let high=1, aspect=cam.aspect;
     if (v) { const cx=v.fullWidth/2-v.offsetX, cy=v.fullHeight/2-v.offsetY, w=2*Math.min(cx,v.fullWidth-cx), q=2*Math.min(cy,v.fullHeight-cy); high=q/v.fullHeight; aspect=w/q; }
     const wide=Math.max(1,(.86/aspect)**.7), f=F*wide, d=f/(2*tan*high), giantly=mood1(12,90), yaw=YAW-.62*giantly, pitch=.045+.13*(1-mood1(.02,.6))-.045*mood1(1.2,2.4)*(1-mood1(4,12))+.05*mood1(6,40)+.13*mood1(60,500);
-    side.set(Math.cos(yaw),0,-Math.sin(yaw)); look.copy(foot).addScaledVector(side,-f*(.035+.03*smooth(.7,1.2,aspect))); look.y=f*(.405-.02*giantly)-(wide-1)*f*.02; way.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
+    side.set(Math.cos(yaw),0,-Math.sin(yaw)); look.copy(foot).addScaledVector(side,-f*(.035+.03*smooth(.7,1.2,aspect))); look.y=f*(.405-.02*giantly-.032*smooth(1.25,.95,aspect))-(wide-1)*f*.02; way.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
     cam.position.copy(look).addScaledVector(way,d); cam.position.y=Math.max(cam.position.y,.02*f); cam.lookAt(look); cam.near=d*.03; cam.far=14000; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
     sky.u.uHaze.value.set(d*1.15,165+12*f,.92);
     busy=true; eye.copy(foot).addScaledVector(side,-f*.1); eye.y=f*.35; sky.shadow(r,scene,eye,f*(h>40?1.25:1.75)+1.5*Math.min(1,f),[sky.dome,ground,mist,signs,...decals]); busy=false;
