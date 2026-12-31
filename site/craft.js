@@ -4,6 +4,7 @@ import { tools } from './mini/kit.js';
 import { join, orb, place, wire, mirror, noise } from './clay.js';
 import { person } from './animals.js';
 import { matte } from './studio.js';
+import { slow } from './slow.js';
 
 const cache = new Map();
 const once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
@@ -11,11 +12,20 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 // Bouw met de gereedschappen van mini/ en maak er één vorm van. shine(vorm) geeft glans.
 export const shine = (m, gloss = .6) => { m.userData.gloss = gloss; return m; };
-export function bake(build, extra = []) {
+export function bake(...a) {
+  const job = baking(...a);
+  for (;;) { const bit = job.next(); if (bit.done) return bit.value; }
+}
+// Hetzelfde in hapjes, zie slow.js.
+export function* baking(build, extra = []) {
   const root = new THREE.Group(), list = [];
   build(root, tools());
   root.updateMatrixWorld(true);
-  root.traverse(m => { if (m.isMesh) list.push([m.geometry.clone().applyMatrix4(m.matrixWorld), m.material.color.toArray(), { gloss:m.userData.gloss || 0 }]); });
+  const all = [];
+  root.traverse(m => { if (m.isMesh) all.push(m); });
+  yield;
+  for (const m of all) { list.push([m.geometry.clone().applyMatrix4(m.matrixWorld), m.material.color.toArray(), { gloss:m.userData.gloss || 0 }]); if (list.length % 40 === 0) yield; }
+  yield;
   return join([...list, ...extra]);
 }
 
@@ -247,7 +257,7 @@ export const paper = () => once('paper', () => {
 
 /* ---------- Saturn V, hoogte 1 ----------
    Verhoudingen in meters (110,6 hoog, 10,1 breed) en daarna verkleind. */
-export const saturn = () => once('saturn', () => {
+export const saturn = slow(function* () {
   const m = 1 / 110.6, tau = Math.PI * 2, W = '#eceef1', B = '#15171f', S = '#aeb6c2', RED = '#c93a30', L = [], G = .38, R = 5.05, r3 = 3.32, r4 = 1.98;
   const polar = (a, r, y) => [Math.sin(a) * r, y, Math.cos(a) * r];
   const drum = (r0, r1, y0, y1, c, n = 56, gloss = G) => L.push([new THREE.CylinderGeometry(r1, r0, y1 - y0, n, 1, true).translate(0, (y0 + y1) / 2, 0), c, { gloss }]);
@@ -284,6 +294,7 @@ export const saturn = () => once('saturn', () => {
   wall(R, R, 19, 25.6, checks(1), { n:80, deep:.17 }); wall(R, R, 25.6, 35.6, frost(25.6, 35.6), { rows:16 }); wall(R, R, 35.6, 41.8, checks(0), { n:80, deep:.17 });
   for (const a of [0, 2]) patch(6.4, 14.2, a);
   for (const y of [3.3, 6.4, 14.4, 19, 25.6, 35.6, 41.9]) ring(R + .03, y, .1);
+  yield;
   // Vinnen, motorkappen en de vijf straalpijpen.
   for (let i = 0; i < 4; i++) {
     const a = i * Math.PI / 2 + Math.PI / 4, [x, , z] = polar(a, 1, 0);
@@ -296,16 +307,19 @@ export const saturn = () => once('saturn', () => {
     L.push([new THREE.LatheGeometry(bell, 26).translate(x, 0, z), '#4b4a52', { gloss:.55 }]);
     for (const [y, r] of [[.12, 1.73], [.7, 1.56], [1.3, 1.38], [1.9, 1.15]]) L.push([new THREE.TorusGeometry(r, .055, 5, 26).rotateX(Math.PI / 2).translate(x, y, z), '#85828a', { gloss:.5 }]);
   }
+  yield;
   // Tweede trap: golfplaat met acht duwraketjes, zwarte band, koude tanks.
   wall(R, R, 42, 47, white, { n:80, deep:.17 }); ring(R + .03, 47, .1); drum(R + .03, R + .03, 47.2, 48.3, B); wall(R, R, 48.3, 62.6, frost(48.3, 62.6), { rows:22 }); wall(R, R, 62.6, 66.6, white, { n:80, deep:.15 });
   for (let i = 0; i < 8; i++) at(new THREE.CapsuleGeometry(.3, 2.1, 4, 10), i * Math.PI / 4 + .2, R + .22, 44.6, W);
   for (const y of [42, 55.5, 62.6, 66.7]) ring(R + .02, y, y === 55.5 ? .04 : .1);
+  yield;
   // Taps tussenstuk met zwarte kwarten, en de slanke derde trap.
   const cone = y => R + (r3 - R) * (y - 66.8) / 6.6;
   wall(R, r3, 66.8, 73.4, white, { n:72, deep:.09 }); for (const a of [0, 2]) patch(67.6, 72.9, a, cone(67.6) + .08, cone(72.9) + .08); ring(r3 + .04, 73.4, .09);
   wall(r3, r3, 73.4, 76.4, checks(0), { n:56, deep:.1 }); wall(r3, r3, 76.4, 83, frost(76.4, 83), { n:72, rows:12 }); wall(r3, r3, 83, 85.3, white, { n:56, deep:.1 });
   drum(r3 + .02, r3 + .02, 85.4, 86.4, '#20232d'); for (const y of [76.4, 83, 86.5]) ring(r3 + .02, y, .06);
   for (const a of [2.2, 2.2 + Math.PI]) { at(new THREE.CapsuleGeometry(.42, 1.7, 4, 12), a, r3 + .2, 74.9, W); at(new THREE.BoxGeometry(.5, .3, .5), a, r3 + .5, 76.1, S); }
+  yield;
   // Kabelgoten langs de hele romp.
   for (const [a, y0, y1, r] of [[-.42, 6.6, 41.6, R], [2.6, 6.6, 41.6, R], [-.3, 48.4, 66, R], [2.9, 48.4, 66, R], [-.35, 76.5, 85.2, r3], [2.8, 76.5, 85.2, r3]]) at(new THREE.CapsuleGeometry(.17, y1 - y0, 3, 8), a, r + .1, (y0 + y1) / 2, '#dfe2e7');
   // Kap van de maanlander, servicemodule en capsule.
@@ -320,6 +334,7 @@ export const saturn = () => once('saturn', () => {
     for (const [x, y] of [[-.42, 0], [.42, 0], [0, .46], [0, -.46]]) L.push([place(new THREE.ConeGeometry(.13, .3, 8), ...polar(a + x / r4, r4 + .22, 97.7 + y), 1, 1, 1, [0, a, x ? Math.sign(x) * Math.PI / 2 : y > 0 ? Math.PI : 0]), '#4a4f5c', { gloss:.5 }]);
   }
   drum(r4, .55, 99, 102.1, W, 44); L.push([place(new THREE.CylinderGeometry(.3, .3, .06, 16).rotateX(Math.PI / 2), ...polar(-.2, 1.31, 100.45), 1, 1, 1, [-.42, -.2, 0]), '#1b2233', { gloss:1 }]);
+  yield;
   // Vluchttorentje: open vakwerk met de raket erboven, vier uitlaten en een spitse neus.
   for (let i = 0; i < 4; i++) for (let s = 0; s < 3; s++) {
     const y0 = 101.6 + s * 1.05, y1 = y0 + 1.05, r = .62 - s * .09, q = r - .09, a = i * Math.PI / 2 + Math.PI / 4, b = a + Math.PI / 2;
@@ -332,6 +347,7 @@ export const saturn = () => once('saturn', () => {
   for (const turn of [Math.PI / 4, Math.PI * 1.25]) [...'USA'].forEach((ch, i) => {
     for (const [x, y, w, h] of strokes[ch]) at(new THREE.BoxGeometry(w * 1.25, h * 2, .08), turn + x * 1.25 / R, R + .045, 33.4 - i * 2.85 + y * 2, RED);
   });
+  yield;
   const g = join(L).scale(m, m, m), P = g.attributes.position, K = g.attributes.color;
   // Zachte schaduw: donkerder tussen de motoren.
   for (let i = 0; i < P.count; i++) { const y = P.getY(i) / m, k = y < 5 ? .6 + .4 * y / 5 : 1; K.setXYZ(i, K.getX(i) * k, K.getY(i) * k, K.getZ(i) * k); }
