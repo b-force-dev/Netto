@@ -14,6 +14,7 @@ import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { grit, lens, shadows } from './optics.js';
 import { hickville } from './hickville.js';
+import { refit } from './narrow.js';
 
 // Eén eenheid is een meter. Vloer op y = 0, de muur met de haard staat op z = WALL.
 const WALL=-2.35, BREAST=.34, FIRE=-1.32, OUT=2.8, BEAT=3.6;   // OUT: vanaf hier (nullen in de gok) kijk je van buiten
@@ -313,7 +314,7 @@ export function hiccups(root,kit,item) {
   }
   if (item.signs) for (const [i,m] of ['+','×','='].entries()) { const s=kit.sign(inside,'#c9964f',m,FIRE-.26+i*.26,.945,WALL+BREAST+.17,.075,.014); s.traverse(q=>q.isMesh&&(q.material.roughness=.4)); }
 
-  const see=lens(scene,item,{ near:.1,far:900,room:.95 });
+  const see=lens(scene,item,{ near:.1,far:900,room:.95 }); let aim=()=>{}; refit(scene,see,()=>aim());
   const O=new THREE.Object3D(), M=u.uRig.value, N=new THREE.Matrix4(), Q=V(), Q2=V(), upright=V(0,1,0), quat=new THREE.Quaternion();
   let n=0, first=true, born=0, since=1e3, was=null, clock=0; const s={ l:0,on:0 };
   // Eén hik: een sprong, een nahuppeltje en, op veren, nadeinen. x: seconden sinds de hik, a: hoogte.
@@ -340,7 +341,7 @@ export function hiccups(root,kit,item) {
         if (out) town.light(hemi,sun,rim);
         else { mood(root,{ sky:.80,skyColor:'#bfb0da',groundColor:'#7a4430',key:1.55,keyColor:'#ffd9ab',rim:.9,rimColor:'#7f9be8' }); rim.position.set(3,3.2,-1.5); sun.position.set(3.4,4.6,4.4); sun.target.position.set(-.2,.6,-.7); Object.assign(sun.shadow.camera,{ left:-3.6,right:3.6,top:2.8,bottom:-2.6,near:.5,far:14 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias=-.0006; sun.shadow.normalBias=.018; lampLight.intensity=11; fire.intensity=5; scene.fog=null; } }
       see.used=0;
-      if (out) { town.update(l,x,t,see); return; }
+      if (out) { aim=()=>{}; town.update(l,x,t,see); return; }
       u.uAge.value=age*s.on; pose(age,x); clockT.value=t; const a=age*s.on;
       // Alles wat aan een los ding vastzit.
       const at=(o,i)=>{ o.matrix.copy(M[i]); o.matrixAutoUpdate=false; o.matrixWorldNeedsUpdate=true; }; at(headAt,id.chair); at(lampAt,id.lamp);
@@ -356,7 +357,8 @@ export function hiccups(root,kit,item) {
       springs.update(legs.length,(o,i)=>{ const [p,fx,fz]=legs[i], q=P[p], y=q.up; if (y<.004||a<.10) { o.scale.setScalar(1e-4); return; } Q.set(fx,0,fz).applyMatrix4(M[p+1]); const r=q.r*smooth(.10,.2,a); o.position.set(Q.x,.014,Q.z); o.rotation.y=i; o.scale.set(r,Math.max(.01,Q.y-.014),r); });
       const tied=smooth(.42,.55,a); wires.update(tied>.01?3:0,(o,i)=>{ const b=[.4,2.5,4.4][i]; Q.set(0,1.02,0).applyMatrix4(M[id.lamp]); Q2.set(1.70+Math.sin(b)*.44,.05,.24+Math.cos(b)*.44); const d=Q.distanceTo(Q2); o.position.copy(Q).lerp(Q2,.5); quat.setFromUnitVectors(upright,Q.sub(Q2).normalize()); o.quaternion.copy(quat); o.scale.set(.0045*tied,d,.0045*tied); });
       sprout(s.on?smooth(.05,1,a):0); rug.position.y=.009+.25*bounce(x-.02,.05*a,0);
+      aim=()=>{ see.used=0;
       const slim=smooth(1.05,.70,see.wide), thin=smooth(.56,.24,see.wide), x0=mix(mix(-1.72,-1.42,slim),-.38,thin), x1=mix(mix(2.02,1.34,slim),1.12,thin); see.turn=mix(.09,.02,slim); see.tilt=mix(mix(.115,.19,slim),.05,smooth(.62,.46,see.wide)); const top=mix(2.42,2.50,slim);
-      see.put(x0,.0,.62); see.put(x1,.0,.35); see.put(x1,top-.62,.3); see.put(x0-.08,top-.1,WALL+.4); see.put(.2,.0,mix(.84,.95,slim)); see.put(.2,top-.1,WALL+.4);
+      see.put(x0,.0,.62); see.put(x1,.0,.35); see.put(x1,top-.62,.3); see.put(x0-.08,top-.1,WALL+.4); see.put(.2,.0,mix(.84,.95,slim)); see.put(.2,top-.1,WALL+.4); }; aim();
     }};
 }

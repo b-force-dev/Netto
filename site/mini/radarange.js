@@ -10,6 +10,7 @@ import { mood } from './growth.js';
 import { smooth } from './diorama.js';
 import { HEX, dome, lens, shadows } from './optics.js';
 import { grove } from './hickville.js';
+import { refit } from './narrow.js';
 import { BACK, CELLAR, CUT, R, WIDE, X0, diner, halfWidth, plaatje, sag, tau } from './diner.js';
 
 const SIZE=.4, OUT=3.62;      // de kast is getekend met 1 eenheid = 40 centimeter; bij OUT (nullen in de gok) breekt de vloer
@@ -97,7 +98,7 @@ export function oven(root,kit,item) {
   const cord=mesh(all,new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({ color:'#d8453a',roughness:.7 })), eye=mesh(all,bake((g,{ ring,disc,ball })=>{ shine(disc(g,'#c9d0d6',0,.008,0,.05,.016),.9); shine(ring(g,'#c9d0d6',0,.05,0,.032,.008),.9); for (const s of [-1,1]) { const m=ring(g,'#d8453a',s*.050,.075,.01,.034,.009); m.rotation.y=.5*s; m.scale.y=.7; } ball(g,'#d8453a',0,.075,.01,.016); }),skin,X0,0,.36); cord.castShadow=true;
   const steam=batch(all,new THREE.IcosahedronGeometry(1,2),new THREE.MeshBasicMaterial({ color:'#fff4e4',transparent:true,opacity:.10,depthWrite:false }),12);
 
-  const see=lens(scene,item,{ near:.1,far:500,room:.96 }), Q=V(), s={ l:0,on:0,y:0 }; let n=0, first=true, span=0, corded=-1;
+  let aim=()=>{}; const see=lens(scene,item,{ near:.1,far:500,room:.96 }), Q=V(), s={ l:0,on:0,y:0 }; let n=0, first=true, span=0, corded=-1; refit(scene,see,()=>aim());
   return { width:4,height:4,dir:[0,.2,1],look:[0,1,0],
     set(v) { n=v; },
     update(t,dt) {
@@ -120,8 +121,9 @@ export function oven(root,kit,item) {
       const tie=light>.02; cord.visible=eye.visible=tie; if (tie&&Math.abs(corded-t)>1e-4) { corded=t; Q.set(0,.07,.46*SIZE).applyEuler(cab.rotation).add(cab.position); cord.geometry.dispose(); const a=[X0,.075,.36], b=[Q.x,Q.y,Q.z], q=.05*Math.sin(t*.8); cord.geometry=wire([a,[mix(a[0],b[0],.35)+.006+q*.10,mix(a[1],b[1],.35),mix(a[2],b[2],.35)],[mix(a[0],b[0],.7)-.004+q*.12,mix(a[1],b[1],.7),mix(a[2],b[2],.7)],b],.0085,6,18); } eye.scale.setScalar(tie?smooth(0,.12,light):1);
       steam.update(12,(o,i)=>{ const q=(t*.16+i/12)%1; o.position.set(-2.80+.10*Math.sin(q*7+i)-.10*q,1.16+q*.85,BACK+.38+.05*Math.sin(i)); o.scale.setScalar(.03+.10*q*(1-q*.6)); });
       uUp.value=smooth(5.2,7.0,l); far.visible=l>3.7;
+      aim=()=>{ see.used=0;
       const slim=smooth(1.05,.70,see.wide), W=read(VIEW,l,1)*(1-.36*slim*smooth(4.4,3.8,l)), H=read(VIEW,l,2), C=read(VIEW,l,3); see.turn=mix(-.085,-.03,slim)*smooth(6.5,3.8,l)+.012*Math.sin(t*.13); see.tilt=mix(.085,.05,smooth(4,6,l)); const mid=mix(0,X0,slim*smooth(4.4,3.8,l));
-      if (Math.abs(W/span-1)>.02) { span=W; const r=Math.min(W*1.25,34); sun.target.position.set(0,C,-.5); sun.position.set(-1.3*r,C+1.5*r,2.3*r); Object.assign(sun.shadow.camera,{ left:-r,right:r,top:r,bottom:-r,near:.1,far:r*6 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias=.006*r; }
-      for (const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]) see.put(mid+a*W,C+b*H,b<0?CUT:mix(BACK,CUT,.4));
+      if (Math.abs(W/span-1)>.02) { span=W; const r=Math.min(W*1.25,34); sun.target.position.set(0,C,-.5); sun.position.set(-1.3*r,C+1.5*r,2.3*r); Object.assign(sun.shadow.camera,{ left:-r,right:r,top:r,bottom:-r,near:.1,far:r*6 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias=.006*r; sun.updateMatrixWorld(); sun.target.updateMatrixWorld(); }
+      for (const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]) see.put(mid+a*W,C+b*H,b<0?CUT:mix(BACK,CUT,.4)); }; aim();
     }};
 }

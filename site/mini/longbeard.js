@@ -11,6 +11,7 @@ import { glide } from './flow.js';
 import { coat, pelt } from './fur.js';
 import { grit, lens, shadows } from './optics.js';
 import { bird, fjord } from './fjord.js';
+import { refit } from './narrow.js';
 import { onHead, beardNear, hairy, knitwear, rocker, sailor, stubbled, tau } from './sailor.js';
 
 // Eén eenheid is een meter. De achterwand staat op z = WALL, de deur op x = DOOR. Zonder gok hangt de baard tot halverwege zijn borst.
@@ -95,18 +96,19 @@ export function longBeard(root,kit,item) {
     }` }),FIRE,.45,WALL+.52); flame.renderOrder=3;
   const fire=new THREE.PointLight('#ff8a3c',7,5.5,1.5), lamp=new THREE.PointLight('#ffc07a',3,4,1.6); fire.position.set(FIRE+.25,.55,WALL+1.0); lamp.position.set(FIRE+.6,1.75,WALL+.75); room.add(fire,lamp);
 
-  const see=lens(scene,item,{ near:.08,far:900,room:.96 }); let n=0, first=true, was=null; const s={ l:Math.log10(IDLE),far:Math.log10(IDLE) };
+  const see=lens(scene,item,{ near:.08,far:900,room:.96 }); let frame=()=>{}; refit(scene,see,()=>frame()); let n=0, first=true, was=null; const s={ l:Math.log10(IDLE),far:Math.log10(IDLE) };
   return { width:4,height:4,dir:[0,.2,1],look:[0,1,0],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const lg=Math.log10(Math.max(1,n||IDLE)), k=glide(dt,5); s.l+=(lg-s.l)*k; if (Math.abs(lg-s.l)<.0015) s.l=lg; const l=s.l, out=l>OUT;
       if (out!==was) { was=out; room.visible=!out; yonder.group.visible=out; if (out) yonder.light(hemi,sun,rim); else { mood(root,{ sky:.85,skyColor:'#c3cbe6',groundColor:'#7d5030',key:1.95,keyColor:'#ffdcb4',rim:1.0,rimColor:'#8fb4ff' }); rim.position.set(3,3,-2.2); sun.position.set(-1.9,4.3,5.2); sun.target.position.set(-.1,.5,-.4); Object.assign(sun.shadow.camera,{ left:-3.4,right:3.4,top:2.7,bottom:-2.5,near:.5,far:13 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias=-.0006; sun.shadow.normalBias=.014; } }
-      see.used=0; if (out) { yonder.update(l,t,see); return; }
+      see.used=0; if (out) { frame=()=>{}; yonder.update(l,t,see); return; }
       const L=10**l/100; u.uReach.value=L; u.uTip.value=mix(.12,.42,smooth(.3,2.5,L)); clock.value=t; fire.intensity=7+.7*Math.sin(t*2.1)+.5*Math.sin(t*3.7+1); warm.material.color.setRGB(.20+.015*Math.sin(t*2.1),.034,.006);
       jokes.forEach((o,i)=>{ const { born,size }=o.userData, g=smooth(born,born*1.12+.05,L); o.visible=g>.01; o.scale.setScalar(size*Math.max(.01,g)); }); robin.rotation.y=.45+.35*Math.sin(t*.45); jokes[1].rotation.y=.6+.3*Math.sin(t*.6); jokes[3].scale.y*=1+.022*Math.sin(t*1.5);
       // Van dichtbij bij stoppels naar de hele kamer als de baard over de vloer gaat.
+      frame=()=>{ see.used=0;
       const slim=smooth(1.05,.70,see.wide), near=smooth(1.35,.25,l), wide=smooth(1.9,2.65,l), X0=mix(mix(-1.95,-1.05,near),-2.60,wide), X1=mix(mix(.95,.05,near),2.66,wide), Y0=mix(mix(-.02,1.02,near),-.02,wide), Y1=mix(mix(1.92,1.84,near),2.30,wide), cut=slim*wide, thin=smooth(.56,.24,see.wide);
-      const far=smooth(6.4,9.5,L); see.turn=mix(mix(.14,.10,near),.03,wide); see.tilt=mix(mix(mix(.10,.04,near),mix(.20,mix(.13,.085,far),slim),wide),.05,thin); const x0=mix(mix(X0,mix(-2.62,-2.45,far),cut),-1.12,thin), x1=mix(mix(X1,mix(.80,2.35,far),cut),.12,thin); for (const x of [x0,x1]) { see.put(x,Y0,mix(mix(.35,-.25,near),1.22,wide)); see.put(x,Y1,mix(-.3,-1.1,wide)); }
+      const far=smooth(6.4,9.5,L); see.turn=mix(mix(.14,.10,near),.03,wide); see.tilt=mix(mix(mix(.10,.04,near),mix(.20,mix(.13,.085,far),slim),wide),.05,thin); const x0=mix(mix(X0,mix(-2.62,-2.45,far),cut),-1.12,thin), x1=mix(mix(X1,mix(.80,2.35,far),cut),.12,thin); for (const x of [x0,x1]) { see.put(x,Y0,mix(mix(.35,-.25,near),1.22,wide)); see.put(x,Y1,mix(-.3,-1.1,wide)); } }; frame();
     }};
 }
