@@ -183,18 +183,18 @@ function clouds(scene, u) {
 
 /* ---------- wat er staat, in meters met de voorkant naar +z ---------- */
 // Lanceerrail: planken op dwarsliggers, het houten "spoor" van achttien meter.
-const rail = () => once('rail', () => bake((g, { box }) => {
+export const rail = () => once('rail', () => bake((g, { box }) => {
   for (let i = 0; i < 6; i++) box(g, i % 2 ? '#9a6d42' : '#8f6239', 0, .15, -1.55 - i * 3.05, .07, .15, 3.02, .012);
   shine(box(g, '#77797c', 0, .232, -9.2, .05, .014, 18.3), .5);
   for (let i = 0; i < 15; i++) { const b = box(g, i % 3 ? '#7f5836' : '#8d6640', (rnd(i) - .5) * .12, .05, -.35 - i * 1.27, .95, .09, .17, .015); b.rotation.y = (rnd(i + 5) - .5) * .1; }
 }));
 // Het wagentje waar het toestel op rust; het blijft achter op de rail.
-const truck = () => once('truck', () => bake((g, { box, disc }) => {
+export const truck = () => once('truck', () => bake((g, { box, disc }) => {
   box(g, '#a87a4c', 0, .345, 0, 1.75, .07, .24, .015); box(g, '#8b6240', 0, .3, 0, .26, .06, 1.5, .015);
   for (const z of [-.6, .6]) { const w = shine(disc(g, '#5b6068', 0, .275, z, .045, .09, .045, 14), .5); w.rotation.z = Math.PI / 2; }
 }));
 // De twee schuren van het kamp: ruwe planken, teerpapier op het dak.
-const shed = (w, d, open) => once('shed' + w, () => bake((g, { box, rod }) => {
+export const shed = (w, d, open) => once('shed' + w, () => bake((g, { box, rod }) => {
   const plank = ['#8d7b68', '#7f6d5b', '#998772', '#75644f'], H = 2.5, up = 1.15, a = Math.atan2(up, w / 2), L = Math.hypot(up, w / 2) + .3;
   const wide = Math.round(w / .3), deep = Math.round(d / .3);
   for (const s of [-1, 1]) {
@@ -208,7 +208,7 @@ const shed = (w, d, open) => once('shed' + w, () => bake((g, { box, rod }) => {
   rod(g, '#4d5157', [w * .3, 3, -d * .25], [w * .3, 4.6, -d * .25], .07);
 }));
 // Witte vuurtoren met een zwarte lantaarn en een huisje van de wachter.
-const lighthouse = slow(() => baking((g, { disc, box, ring, rod, ball }) => {
+export const lighthouse = slow(() => baking((g, { disc, box, ring, rod, ball }) => {
   const white = '#efe9dd', dark = '#2f3a44';
   disc(g, '#b7a68e', 0, .5, 0, 5.4, 1.8, 5, 32);
   for (let i = 0; i < 8; i++) { const a = 3.9 - i * .2, b = a - .2; disc(g, i === 2 || i === 5 ? '#b5432f' : i === 3 || i === 6 ? white : white, 0, 3.4 + i * 4.1, 0, a, 4.12, b, 36); }
