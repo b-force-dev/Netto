@@ -78,9 +78,9 @@ export function peregrine(root,kit,item) {
     mesh(root,geo,paint());
   }
   const air=batch(dive,new THREE.SphereGeometry(1,6,4),new THREE.MeshBasicMaterial({color:'#e4faff',transparent:true,opacity:.46,depthWrite:false}),38);
-  let speed=.59,target=speed,shift=0;
+  let speed=.3,target=speed,shift=0;
   return {width:6.5,height:6.6,dir:[0,0,9],halo:'#ffc091',
-    set(n){ target=n?n/(n+235):.59; },
+    set(n){ target=n?n/(n+235):.3; },
     update(t,dt){
       speed+=(target-speed)*glide(dt);
       dive.rotation.z=.06+speed*1.33;

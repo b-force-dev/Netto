@@ -100,6 +100,11 @@ export function corcovado(root,kit,item) {
     const a=u*tau,r=1.14+(1-v)**.81*(3.74+.4*Math.sin(a*7));
     return [Math.sin(a)*r,-5+v*2.34+.121*noise(Math.sin(a)*4,v*21,Math.cos(a)*4),Math.cos(a)*r];
   },(u,v,x,y,z)=>mix('#254439','#99aa4b',noise(x*5,y*4,z*4))),paint());
+  // De bergtop loopt door tot onder de voet, ook als het beeld klein is.
+  mesh(root,surface(60,14,(u,v)=>{
+    const a=u*tau,r=1.22*(1-v);
+    return [Math.sin(a)*r,-2.72+.05*Math.sin(v*Math.PI/2)+.121*(1-v)*noise(Math.sin(a)*4,21,Math.cos(a)*4),Math.cos(a)*r];
+  },(u,v,x,y,z)=>mix('#5d7a3c','#c2b184',clamp(v*1.5-.2+.4*noise(x*5,2,z*5)))),paint());
   disc(base,'#6d6651',0,-2.698,0,1.34,.174,1.238,36);
   for(const [w,y,h,c] of [[2.28,-2.61,.192,'#a49485'],[1.93,-2.47,.128,'#685c52'],[1.636,-2.186,.517,'#827567'],[1.81,-1.89,.12,shade],[1.68,-1.794,.08,stone]]) box(base,c,0,y,0,w,h,w*.72,.034);
   for(let i=0;i<11;i++) box(base,'#a28d7e',.147*(i-5),-2.182,.592,.113,.468,.024);
@@ -121,13 +126,14 @@ export function corcovado(root,kit,item) {
   }
   solid(base);
   carving(kit,statue);
-  const sleeves=[-1,1].map(s=>sleeve(kit,statue,s));
-  let span=1.69,goal=span;
+  for(const s of [-1,1])sleeve(kit,statue,s)(1.3);
+  let size=.56,goal=size;
   return {width:7.94,height:7.05,dir:[.96,2.38,10],halo:'#ffe9a8',
-    set(n){goal=n ? .27+2.42*n/(n+21):1.69;},
+    set(n){goal=n ? 1.33*n/(n+17):.56;},
     update(t,dt){
-      span+=(goal-span)*glide(dt);
-      for(const size of sleeves)size(span);
+      size+=(goal-size)*glide(dt);
+      statue.scale.setScalar(size);
+      statue.position.y=-2.78*(1-size);
       statue.rotation.y=.041*Math.sin(t*.38);
     }};
 }
