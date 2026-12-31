@@ -1,4 +1,6 @@
-export default [0,1,2].map(() => (root,kit) => {
-    kit.ball(root,'#cdd8e8',0,0,0,1);
-    return { width:6, height:6 };
-});
+// Een helikopter op Mars, een trein in de bergen en een wagentje op de maan.
+import { marsCopter } from './marscopter.js';
+import { train } from './train.js';
+import { moonRover } from './moonrover.js';
+
+export default [marsCopter,train,moonRover];

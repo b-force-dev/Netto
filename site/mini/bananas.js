@@ -85,7 +85,7 @@ export function bananas(root,kit,item) {
     if (R!==rings) { rings=R; stem.geometry.dispose(); stem.geometry=stalk(R); knob.position.y=-(R*STEP+.25)-.46; }
     size=R;
   }
-  if (item.signs) for (const [m,y,turn] of [['+',-.3,.32],['×',-.52,.0],['÷',-.3,-.32]]) { const g=group(knob); g.rotation.y=turn+.12; const r=.262*Math.sin(Math.PI*(.12-.88*y)**.8)**.8; kit.sign(g,'#d1718d',m,0,y,r+.012,.115,.03).rotation.x=y<-.45?.3:0; }
+  if (item.signs) for (const [m,y,turn] of [['+',-.22,-.36],['×',-.48,.12]]) { const g=group(knob); g.rotation.y=turn+.12; const r=.262*Math.sin(Math.PI*(.12-.88*y)**.8)**.8; kit.sign(g,'#d1718d',m,0,y,r+.012,.115,.03).rotation.x=y<-.45?.3:0; }
   let first=true, tall=0;
   return {
     height:7.4,width:5.8,dir:DIR,look:[0,0,0],halo:'#a98bff',
