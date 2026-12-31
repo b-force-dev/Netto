@@ -159,7 +159,7 @@ export function setupPage(page, titleText = names[page], backLink = page ? href(
   return $('#content');
 }
 export async function copy(button, text) {
-  const old = button.innerHTML;
+  const old = button.dataset.text ??= button.innerHTML; // bij een tweede klik staat er al 'Gekopieerd'
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = t('Gekopieerd', 'Copied');
