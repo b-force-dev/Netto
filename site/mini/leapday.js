@@ -1,3 +1,4 @@
 import { longJump } from './longjump.js';
+import { burgerPower } from './burgerpower.js';
 
-export default [longJump, longJump, longJump];
+export default [longJump, burgerPower, burgerPower];
