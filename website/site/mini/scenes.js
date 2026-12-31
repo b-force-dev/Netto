@@ -8,9 +8,9 @@ export function scenes(puzzle, canvas, setColour, subjects) {
   const stage = new Stage(canvas, 30);
   const made = new Map(), kit = tools(), glow = glowTexture();
 
-  function create(item) {
+  function create(item, coloured = canvas.closest('#tomorrow') || document.body) {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(getComputedStyle(canvas.closest('#tomorrow') || document.body).getPropertyValue('--bg').trim());
+    scene.background = new THREE.Color(getComputedStyle(coloured).getPropertyValue('--bg').trim());
     lights(scene, '#f4f9ff', '#7b8dbc', 2.85);
     const rim = new THREE.DirectionalLight('#a1dcff', 2.35);
     rim.position.set(6,4,-6);
@@ -44,14 +44,25 @@ export function scenes(puzzle, canvas, setColour, subjects) {
       },
     };
   }
+  // Het resultaat is klaar zodra een nieuw beeld er staat.
   function show(item, n, real=false) {
     let world = made.get(item);
-    if (!world || world !== stage.world) {
-      setColour(item.palette);
-      if (!world) { world = create(item); made.set(item,world); }
-      stage.show(world);
-    }
+    const fresh = !world || world !== stage.world;
+    if (fresh) setColour(item.palette);
+    if (!world) { world = create(item); made.set(item,world); }
     world.set(n,real);
+    if (fresh) return stage.show(world);
+  }
+  // Bouwt een beeld dat straks pas aan de beurt is, in zijn eigen kleur.
+  function prepare(item) {
+    if (made.has(item)) return;
+    const colour = document.body.appendChild(document.createElement('i'));
+    colour.dataset.world = item.palette;
+    const world = create(item, colour);
+    colour.remove();
+    made.set(item,world);
+    world.set(0,false);
+    stage.prepare(world);
   }
   function answer(item) { show(item,item.truth,true); }
   // Aan het eind staan de drie dingen naast elkaar, elk in hun eigen kleur, met de som ertussen.
@@ -89,6 +100,7 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     },
   };
   function together({ items, truth, op }, chosen = -1, opening = false) {
+    let ready;
     if (stage.world !== sum) {
       sum.parts = items.map((item,i) => {
         show(item, truth[i], true);
@@ -100,10 +112,11 @@ export function scenes(puzzle, canvas, setColour, subjects) {
       box.innerHTML = [op, '='].map(sign => `<b>${sign}</b>`).join('');
       canvas.parentElement.append(box);
       sum.signs = [...box.children];
-      stage.show(sum);
+      ready = stage.show(sum);
     }
     sum.chosen = chosen;
     stage.dirty = true;
+    return ready;
   }
   const partAt = x => sum.parts.findLastIndex(part => x >= part.from);
 
@@ -134,7 +147,7 @@ export function scenes(puzzle, canvas, setColour, subjects) {
   }
   function skip(game) {
     stage.clearTimers();
-    together(game);
+    return together(game);
   }
-  return { look:show, together, partAt, reveal, skip };
+  return { look:show, prepare, together, partAt, reveal, skip };
 }

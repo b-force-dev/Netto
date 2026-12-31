@@ -60,21 +60,33 @@ export function scenes(puzzle, canvas, setColour) {
     stack: () => new StackFinale(stage),
   };
   const made = new Map();
-  function show(key) {
-    if (!made.has(key)) made.set(key, types[key]());
-    const world = made.get(key);
+  let ready;
+  function make(key, item) {
+    if (!made.has(key)) {
+      made.set(key, types[key]());
+      if (item?.signs) signs[key]?.(made.get(key), tools());
+    }
+    return made.get(key);
+  }
+  function show(key, item) {
+    const world = make(key, item);
     setColour(worldColours[key]);
     if (stage.world !== world) {
       world.reset();
       world.shownFor = null;
-      stage.show(world);
+      ready = stage.show(world);
     }
     return world;
   }
   function look(item, n) {
-    const fresh = !made.has(item.world), w = show(item.world);
-    if (fresh && item.signs) signs[item.world]?.(w, tools());
+    ready = null;
+    const w = show(item.world, item);
     if (w.shownFor !== n) { w.set(n); w.shownFor = n; }
+    return ready;
+  }
+  // Bouwt een beeld dat straks pas aan de beurt is; na de vragen is dat het slot.
+  function prepare({ world }) {
+    stage.prepare(make(made.has(world) ? puzzle.finale : world));
   }
 
   // De originele onthulling telt het eerste antwoord uit en speelt daarna de som.
@@ -119,12 +131,14 @@ export function scenes(puzzle, canvas, setColour) {
   }
   function skip({ truth, guesses }) {
     stage.clearTimers();
+    ready = null;
     const f = show(puzzle.finale);
     f.reset();
     f.play(truth, guesses, k => {
       if (k === 'done') { stage.speed = 1; f.after?.(); }
     });
     stage.speed = 14;
+    return ready;
   }
-  return { look, reveal, skip };
+  return { look, prepare, reveal, skip };
 }

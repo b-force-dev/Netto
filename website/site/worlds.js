@@ -42,7 +42,7 @@ export class Stage {
       if (!canvas.isConnected || canvas.hidden) {
         resize.disconnect();
         this.clearTimers();
-        this.r.dispose();
+        Promise.resolve(this.busy).then(() => this.r.dispose());
         return;
       }
       requestAnimationFrame(loop);
@@ -100,6 +100,27 @@ export class Stage {
     this.world = world; this.cur = null; this.dirty = true;
     // De achtergrond volgt de kleur van de pagina, zodat paneel en beeld altijd in elkaar overlopen.
     world.scene?.userData.paper?.(getComputedStyle(document.body).getPropertyValue('--bg').trim());
+    const all = world.parts ? world.parts.map(part => part.world) : [world], { classList } = this.r.domElement;
+    this.ready = all.every(w => w.compiled);
+    classList.toggle('wait', !this.ready);
+    return Promise.all(all.map(w => this.prepare(w))).then(() => {
+      if (this.world !== world) return;
+      this.ready = this.dirty = true;
+      classList.remove('wait');
+    });
+  }
+  // Shaders compileren duurt soms seconden. De videokaart doet dat naast de pagina, zodat typen gewoon doorgaat.
+  prepare(world) {
+    if (!world.compiling) {
+      this.advance(world, 0);
+      world.compiling = this.r.compileAsync(world.scene, this.cam).then(() => { world.compiled = true; });
+      this.busy = Promise.all([this.busy, world.compiling]);
+    }
+    return world.compiling;
+  }
+  advance(world, dt) {
+    world.high = this.rect.h > this.rect.w * .95;
+    world.update(this.now, dt, this.cam);
   }
   wait(s) { return new Promise(r => this.timers.push([this.now + s, r])); }
   clearTimers() { this.timers = []; }
@@ -107,10 +128,9 @@ export class Stage {
     const d = dt * this.speed; this.now += d; this.time.value = this.now;
     const due = this.timers.filter(t => t[0] <= this.now);
     if (due.length) { this.timers = this.timers.filter(t => t[0] > this.now); due.forEach(t => t[1]()); }
-    const w = this.world; if (!w) return;
+    const w = this.world; if (!w || !this.ready) return;
     if (w.draw) return w.draw(this, d); // meerdere beelden naast elkaar
-    w.high = this.rect.h > this.rect.w * .95;
-    w.update(this.now, d, this.cam);
+    this.advance(w, d);
     const v = w.view(), g = this.rect, H = this.H, tan = Math.tan(this.cam.fov * Math.PI / 360);
     const goal = { look: v.look, dir: v.dir, d: v.d ? v.d : v.fitH ? Math.max(v.fitH / (2 * tan * g.h / H), v.fitW / (2 * tan * g.w / H)) : v.R / (tan * Math.min(g.w, g.h * (v.tall || 1)) / H), cx: g.x + g.w / 2, cy: g.y + g.h / 2 };
     if (!this.cur) this.cur = { look: goal.look.clone(), dir: goal.dir.clone(), d: goal.d * (calm() ? 1 : 1.35), cx: goal.cx, cy: goal.cy };

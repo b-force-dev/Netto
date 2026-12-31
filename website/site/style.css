@@ -22,6 +22,7 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 /* ---------- beeld ---------- */
 #view{flex:1;min-height:0;display:flex}#stage{position:relative;flex:1;overflow:hidden}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;animation:veil .45s ease-out}
+#c.wait{animation:none;opacity:0}#c.wait~#labels{visibility:hidden}
 @keyframes veil{from{opacity:0}}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#fff}#view:is([data-world=pups],[data-world=flight]) #labels{color:var(--ink)}
 #labels span{position:absolute;left:0;top:0;font-weight:600;font-size:13px;line-height:1.15;text-align:center;white-space:nowrap;will-change:transform}#labels .tick{font-size:12px;opacity:.9}#view[data-world=tower] .tick{text-shadow:0 0 3px #14163bcc}#labels span:not(.tick):not(.pill){background:var(--ink);color:#fff;border-radius:7px;padding:3px 8px}#labels .pill{font-weight:700;font-size:14px;color:var(--ink);background:#fff;border-radius:7px;padding:2px 7px}

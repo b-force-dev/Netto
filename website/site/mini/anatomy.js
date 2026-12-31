@@ -2,8 +2,6 @@
 import * as THREE from 'three';
 import { Clay, orb, wire } from '../clay.js';
 
-/* Klei voor grote figuren. Per blokje ruimte onthoudt hij welke delen ertoe doen; de vorm blijft precies gelijk, het bouwen gaat veel sneller. */
-const BIN=.06, HALF=BIN*.8661, sqrt=Math.sqrt;
 // Zachte ruis van 0 tot 1, zonder sinussen en daardoor snel.
 const chip=(i,j,k)=>{ let h=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,2147483647-1000003)|0; h=Math.imul(h^h>>>13,1274126177); return ((h^h>>>16)>>>0)/4294967296; };
 export function noise(x,y,z) {
@@ -11,36 +9,9 @@ export function noise(x,y,z) {
   const row=(b,c)=>{ const a=chip(i,b,c); return a+(chip(i+1,b,c)-a)*u; }, a=row(j,k), b=row(j,k+1), p=a+(row(j+1,k)-a)*v, q=b+(row(j+1,k+1)-b)*v;
   return p+(q-p)*w;
 }
+// Klei voor grote figuren, met vaste blokjes ruimte (zie near in clay.js) en zonder gewrichten.
 export class Body extends Clay {
-  // Dezelfde vormen als in klei, zonder het trage Math.hypot.
-  ball([px,py,pz],r,o={}) {
-    const [a,b,c]=Array.isArray(r)?r:[r,r,r], m=o.rot?new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...o.rot)).elements:null, low=-Math.min(a,b,c), A=1/a, B=1/b, C=1/c;
-    return this.add((x,y,z)=>{
-      x-=px; y-=py; z-=pz;
-      if (m) { const u=m[0]*x+m[1]*y+m[2]*z, v=m[4]*x+m[5]*y+m[6]*z; z=m[8]*x+m[9]*y+m[10]*z; x=u; y=v; }
-      x*=A; y*=B; z*=C; const k0=sqrt(x*x+y*y+z*z); x*=A; y*=B; z*=C; const k1=sqrt(x*x+y*y+z*z);
-      return k1<1e-9?low:k0*(k0-1)/k1;
-    },[px,py,pz,Math.max(a,b,c)],o);
-  }
-  limb([ax,ay,az],b,ra,rb=ra,o={}) {
-    const dx=b[0]-ax, dy=b[1]-ay, dz=b[2]-az, n=dx*dx+dy*dy+dz*dz, w=rb-ra;
-    return this.add((x,y,z)=>{ x-=ax; y-=ay; z-=az; let h=(x*dx+y*dy+z*dz)/n; h=h<0?0:h>1?1:h; x-=dx*h; y-=dy*h; z-=dz*h; return sqrt(x*x+y*y+z*z)-ra-w*h; },
-      [ax+dx/2,ay+dy/2,az+dz/2,sqrt(n)/2+Math.max(ra,rb)],o);
-  }
-  add(...a) { this.bins=null; return super.add(...a); }
-  near(x,y,z) {
-    const i=Math.floor(x/BIN)+512, j=Math.floor(y/BIN)+512, k=Math.floor(z/BIN)+512, key=(i*1024+j)*1024+k, bins=this.bins??=new Map();
-    let list=bins.get(key);
-    if (!list) {
-      const X=(i-511.5)*BIN, Y=(j-511.5)*BIN, Z=(k-511.5)*BIN, d=this.sum(this.parts,X,Y,Z);
-      list=this.parts.filter(p=>Math.hypot(X-p.bx,Y-p.by,Z-p.bz)-p.br-p.k-2*HALF<(p.cut?-d:d));
-      bins.set(key,list);
-    }
-    return list;
-  }
-  sum(parts,x,y,z) { const all=this.parts, bump=this.bump; this.parts=parts; this.bump=null; const d=super.distance(x,y,z); this.parts=all; this.bump=bump; return d; }
-  distance(x,y,z) { const d=this.sum(this.near(x,y,z),x,y,z); return this.bump?d-this.bump(x,y,z):d; }
-  colorAt(x,y,z,out) { const all=this.parts; this.parts=this.near(x,y,z); super.colorAt(x,y,z,out); this.parts=all; }
+  bin=.06;
   bonesAt() { return [[0,1]]; }
 }
 const vec=a=>new THREE.Vector3(...a), E=new THREE.Euler();
