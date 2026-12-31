@@ -125,8 +125,8 @@ function privacy(page) {
         'Does your browser ask sites not to track you? Then we save neither, unless you create an account. In that case we do save your results.'),
       t('Een vraag die je instuurt, bewaren we met het antwoord en de bron die je invult.', 'If you submit a question, we save it with the answer and source you enter.'))}
     ${part(t('Met een account', 'With an account'),
-      t('Dan bewaren we ook je naam, je wachtwoord in onleesbare vorm en een code voor elke browser waarin je bent ingelogd. Iedereen kan je naam, score en reeks op de ranglijst zien.',
-        'We also save your name, a scrambled form of your password and a code for each browser you are logged in on. Everyone can see your name, score and streak on the leaderboard.'))}
+      t('Dan bewaren we ook je naam, het beeld dat je kiest, je wachtwoord in onleesbare vorm en een code voor elke browser waarin je bent ingelogd. Iedereen kan je naam, beeld, score en reeks op de ranglijst zien.',
+        'We also save your name, the picture you choose, a scrambled form of your password and a code for each browser you are logged in on. Everyone can see your name, picture, score and streak on the leaderboard.'))}
     ${part(t('Alleen in je browser', 'Only in your browser'),
       t('Je instellingen en spellen die nog niet af zijn. Zonder account staan ook je reeks en je statistieken alleen hier. We gebruiken geen cookies.',
         'Your settings and unfinished games. Without an account, your streak and statistics are only kept here too. We don’t use cookies.'))}

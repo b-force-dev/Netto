@@ -8,10 +8,12 @@ globalThis.localStorage = new Proxy({
   getItem:key => kept.get(key) ?? null, setItem:(key, value) => kept.set(key, value), removeItem:key => kept.delete(key),
 }, { ownKeys:() => [...kept.keys()], getOwnPropertyDescriptor:(_, key) => ({ value:kept.get(key), enumerable:true, configurable:true }) });
 globalThis.window = {};
-globalThis.location = { hostname:'netto.example' };
+globalThis.location = { hostname:'netto.example', search:'' };
+globalThis.document = { querySelector:() => null, documentElement:{ dataset:{} } };
 const { dailyDays, dailyStreak, read, record, results, write } = await import('../store.js');
 const { dateKey, dailyId, firstDay, shiftDay } = await import('../rules.js');
 const session = await import('../session.js');
+const { covers, face, maybePortrait, myPortraits } = await import('../catalog.js');
 
 const RealDate = Date;
 const at = text => { globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [text])); } static now() { return new RealDate(text).getTime(); } }; };
@@ -38,7 +40,8 @@ function makeServer() {
     }
     if (name === 'netto_account_create') { save(body.p_results); server.player = body.p_player; return { status:'ok', token:server.token = 'sleutel' }; }
     if (!inside) return { status:'expired' };
-    if (name === 'netto_account_progress') { save(body.p_results ?? []); return { status:'ok', id:server.id, name:'Mila', player:server.player, results:[...server.days.values()].map(r => ({ ...r })) }; }
+    if (name === 'netto_account_progress') { save(body.p_results ?? []); return { status:'ok', id:server.id, name:'Mila', picture:server.picture, player:server.player, results:[...server.days.values()].map(r => ({ ...r })) }; }
+    if (name === 'netto_account_picture') return { status:'ok', picture:server.picture = body.p_picture };
     if (name === 'netto_account_logout' || name === 'netto_account_delete') { server.token = null; return { status:'ok' }; }
   } };
 }
@@ -182,4 +185,39 @@ test('Twee keer tegelijk ophalen geeft één verzoek, en beide horen welke dagen
   const [one, two] = await Promise.all([session.sync(), session.sync()]);
   assert.equal(server.calls.length, calls + 1);
   assert.deepEqual([one.added, two.added], [[day(1)], [day(1)]]);
+});
+
+test('Bij een naam staat alleen een beeld van een Daily van vóór vandaag', () => {
+  const ids = [0, 1, 2, 3, 4].map(n => dailyId(day(n)));
+  assert.deepEqual(ids.map(id => maybePortrait(id)), [true, true, true, false, false]);
+  for (const id of [null, undefined, 0, -1, 12345, '1', '<b>', {}, 'constructor']) assert.equal(maybePortrait(id), false, String(id));
+  assert.match(face('Mila', ids[0]), new RegExp(`>M<img src="[^"]*/pics/${ids[0]}-${covers[ids[0]]}\\.webp"`));
+  for (const id of [ids[3], ids[4], 12345, null]) assert.equal(face('mila', id), '<i class="face" aria-hidden="true">M</i>');
+  assert.equal(face('<b>', null), '<i class="face" aria-hidden="true"></i>');
+  // Morgen mag het beeld van vandaag wel.
+  at(day(4) + 'T00:00:10');
+  assert.equal(maybePortrait(ids[3]), true);
+});
+
+test('Komt een puzzel vandaag terug, dan ziet alleen wie hem al speelde het beeld', () => {
+  let n = 1;
+  while (dailyId(day(n)) !== dailyId(firstDay)) n++;
+  at(day(n) + 'T12:00:00');
+  assert.equal(maybePortrait(dailyId(firstDay)), false);
+  play(firstDay);
+  assert.equal(maybePortrait(dailyId(firstDay)), true);
+});
+
+test('Een beeld kiezen kan uit eigen gespeelde dagen, en het komt mee naar een ander apparaat', async () => {
+  for (const n of [0, 2, 3]) play(day(n));
+  assert.deepEqual(myPortraits().map(p => p.id), [dailyId(day(2)), dailyId(firstDay)]);
+  await session.login('Mila', 'lang genoeg');
+  assert.equal(session.account().picture, null);
+  assert.equal(await session.choosePicture(dailyId(firstDay)), 'ok');
+  assert.equal(session.account().picture, dailyId(firstDay));
+  kept.clear();
+  await session.login('Mila', 'lang genoeg');
+  assert.equal(session.account().picture, dailyId(firstDay));
+  assert.equal(await session.choosePicture(null), 'ok');
+  assert.equal(session.account().picture, null);
 });

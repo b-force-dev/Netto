@@ -15,7 +15,7 @@ export function player() {
   if (!who) write('player', who = crypto.randomUUID());
   return who;
 }
-// { id, name, token }. Zonder token is de sessie verlopen, maar staat de voortgang van dit account nog in deze browser.
+// { id, name, token, picture }. Zonder token is de sessie verlopen, maar staat de voortgang van dit account nog in deze browser.
 export const account = () => read('account');
 export const loggedIn = () => Boolean(account()?.token);
 export const offset = () => -new Date().getTimezoneOffset();
@@ -48,7 +48,7 @@ async function exchange(now) {
   if (todo.length) data = await mine('progress', { p_results:todo, p_offset:offset() });
   if (data?.status !== 'ok') return data?.status === 'expired' ? data : null;
   // Na een wachtwoordwijziging heeft het account een nieuw spelernummer.
-  write('account', { ...account(), name:data.name });
+  write('account', { ...account(), name:data.name, picture:data.picture ?? null });
   write('player', data.player);
   write('synced', Date.now());
   if (data.results.some(r => r.day === today)) write('sent', today);
@@ -60,7 +60,7 @@ async function enter(data) {
   // Er komt altijd een sleutel terug. Alleen als die werkt, klopte het wachtwoord (waarom: zie netto_account_login).
   const me = await ask('netto_account_progress', { p_token:data.token });
   if (me?.status !== 'ok') return me ? 'wrong' : null;
-  write('account', { id:me.id, name:me.name, token:data.token });
+  write('account', { id:me.id, name:me.name, token:data.token, picture:me.picture ?? null });
   write('player', me.player);
   await sync(true);
   return 'ok';
@@ -74,6 +74,12 @@ export const login = async (name, password) => enter(await ask('netto_account_lo
 export async function rename(name) {
   const data = await mine('rename', { p_name:name });
   if (data?.status === 'ok') write('account', { ...account(), name:data.name });
+  return data?.status ?? null;
+}
+// Het nummer van een puzzel, of null voor de eerste letter.
+export async function choosePicture(id) {
+  const data = await mine('picture', { p_picture:id });
+  if (data?.status === 'ok') write('account', { ...account(), picture:data.picture });
   return data?.status ?? null;
 }
 export async function changePassword(old, fresh) {

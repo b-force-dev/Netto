@@ -3,7 +3,8 @@ import { $, setupPage, title, names, esc, href, icon } from './ui.js';
 import { t } from './taal.js';
 import { dateKey } from './rules.js';
 import { clearProgress, dailyStreak, results } from './store.js';
-import { account, changePassword, create, login, loggedIn, logout, remove, rename } from './session.js';
+import { covers, face, myPortraits } from './catalog.js';
+import { account, changePassword, choosePicture, create, login, loggedIn, logout, remove, rename } from './session.js';
 
 const later = t('Dit werkt nu even niet. Probeer het later opnieuw.', 'This isn’t working right now. Please try again later.');
 const busy = t('Te veel pogingen. Wacht een kwartier.', 'Too many tries. Please wait 15 minutes.');
@@ -164,8 +165,14 @@ export function showAccount(focus) {
     if (focus) start();
     return;
   }
-  const { name } = account();
+  const { name, picture = null } = account(), choices = myPortraits();
   page.innerHTML = title(names.account) + `<div class="sides"><div><div class="preferences">
+      <details class="change"><summary><span>${t('Beeld', 'Picture')}</span>${face(name, picture)}${icon('pen')}</summary>
+        <div class="faces" role="group" aria-label="${t('Beeld', 'Picture')}">${[null, ...choices].map(p => `<button value="${p?.id ?? ''}" aria-pressed="${(p?.id ?? null) === picture}"
+          aria-label="${p ? esc(p.items[covers[p.id]].name) : t('Eerste letter', 'First letter')}">${face(name, p?.id)}</button>`).join('')}</div>
+        <p>${choices.length ? t('Beelden van de Daily’s die je hebt gespeeld. Iedereen ziet jouw keuze op de ranglijst.', 'From the Dailies you’ve finished. Everyone can see your choice on the leaderboard.')
+          : t('Speel een Daily. Vanaf de dag erna kun je het beeld ervan kiezen.', 'Finish a Daily, and from the next day you can use its picture.')}</p>
+        <p class="wrong" role="alert"></p></details>
       <details class="change"><summary><span>${t('Naam', 'Name')}</span><b>${esc(name)}</b>${icon('pen')}</summary>
         <form class="join" novalidate>${field('username', t('Nieuwe naam', 'New name'), 'autocomplete="username" autocapitalize="words" maxlength="16"', name)}
           <p class="wrong" data-form role="alert"></p><button class="action primary">${t('Opslaan', 'Save')}</button></form></details>
@@ -178,10 +185,30 @@ export function showAccount(focus) {
     <p role="status" id="saved"></p>
     <div class="page-actions leave"><button class="action quiet" id="log-out">${t('Uitloggen', 'Log out')}</button>
       <button class="subtle danger" id="delete-account">${t('Account verwijderen', 'Delete account')}</button></div></div>
-    <section class="panel"><h2>${t('Jouw Netto', 'Your Netto')}</h2>${mine() || `<p>${t('Nog geen uitslagen.', 'No results yet.')}</p>`}</section></div>`;
+    <section class="panel"><h2 class="who">${face(name, picture)}<span>${esc(name)}</span></h2>${mine() || `<p>${t('Nog geen uitslagen.', 'No results yet.')}</p>`}</section></div>`;
   const [nameForm, passwordForm] = page.querySelectorAll('form');
   // Een verlopen sessie: opnieuw inloggen.
   const known = status => status === 'expired' ? (again(), null) : { form:status === 'busy' ? busy : later };
+  const faces = page.querySelector('.faces');
+  let latest = 0, saving = Promise.resolve();
+  faces.onclick = async ({ target }) => {
+    const button = target.closest('button'), id = Number(button?.value) || null, nr = ++latest;
+    if (!button) return;
+    const show = id => {
+      document.querySelectorAll('.tool.account .face, .who .face, .change summary .face').forEach(el => { el.outerHTML = face(name, id); });
+      faces.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (Number(b.value) || null) === id));
+    };
+    const say = faces.parentElement.querySelector('.wrong');
+    say.textContent = $('#saved').textContent = '';
+    show(id);
+    // Na elkaar opslaan, zodat de laatste keuze blijft staan.
+    const status = await (saving = saving.then(() => nr === latest ? choosePicture(id) : null));
+    if (nr !== latest || !faces.isConnected) return;
+    if (status === 'ok') return void ($('#saved').textContent = t('Opgeslagen', 'Saved'));
+    if (status === 'expired') return again();
+    show(account()?.picture ?? null);
+    say.textContent = later;
+  };
   onSubmit(nameForm, async ({ username }) => {
     if (!goodName(username)) return { username:shortName };
     const status = await rename(username);
