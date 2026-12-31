@@ -43,7 +43,7 @@ const briar=slow(function*() {
   const all=[[1.92,2.02,.75,V(-.30,.45,1).normalize(),-1,.30]]; // de eerste, naast de zuil
   const add=(p,n,key,size,u=0,y=0,fall=9)=>all.push([p[0],p[1],p[2],n,key,size,u,y,fall]);
   for (let j=0; j<28; j++) for (let i=-27; i<=27; i++) { const k=i*61+j*7, u=(i+(j%2)*.5)*.36+(rnd(k)-.5)*.20, y=.24+j*.355+(rnd(k+3)-.5)*.2, e=rim(u,y); if (e<.10&&y>SILL-.12) continue; const side=Math.max(0,Math.abs(u)-HALF-.25), path=y>SPRING?SPRING+2*HALF*Math.atan2(y-SPRING,Math.abs(u)+HALF):y, out=y<SILL?Math.abs(Math.abs(u)-HALF-.3):Math.max(0,e-.25);
-    add(onWall(u,y,.10+.16*rnd(k+5)+(e<.80&&y>SILL-.6?.68:0)),V(-Math.sin(u/R)+(rnd(k+8)-.5)*.7,(rnd(k+9)-.35)*.7,1).normalize(),path*.5+out*5.0+1.3*rnd(k+11)+(side>4?2:0),.20+.075*rnd(k+13),u,y,fallsAt(u,y)-.12); }
+    add(onWall(u,y,.10+.16*rnd(k+5)+(e<.80&&y>SILL-.6?.68:0)),V(-Math.sin(u/R)+(rnd(k+8)-.5)*.7,(rnd(k+9)-.35)*.7,1).normalize(),path*1.05+out*1.75+2.6*rnd(k+11)+(side>4?2:0),.20+.075*rnd(k+13),u,y,fallsAt(u,y)-.12); }
   for (let j=0; j<17; j++) for (let i=-14; i<=14; i++) { const k=i*53+j*19+7, x=(i+(j%2)*.5)*.52+(rnd(k)-.5)*.3, z=-4.2+j*.52+(rnd(k+1)-.5)*.3, d=Math.hypot(x,z); if (d<1.75||Math.hypot(x,z-CZ)>R-.45||(Math.abs(x)<1.3&&z>1.2&&rnd(k+4)<.5)) continue; add([x,.16+.22*rnd(k+2),z],V((rnd(k+5)-.5)*.9,1.1,.8).normalize(),27+(z+4.2)*1.3+3*rnd(k+3),.21+.08*rnd(k+6),x,0); }
   for (let i=0; i<70; i++) { const a=i*2.4, y=.3+i/70*1.7, r=y<.55?1.45:.86; add([Math.sin(a)*r,y,Math.cos(a)*r],V(Math.sin(a),.3,Math.cos(a)).normalize(),33+i*.05,.19,0,0); }
   yield; all.sort((a,b)=>a[4]-b[4]); const list=all.slice(0,1400), N=list.length, pos=new Float32Array(N*4*3*3), nor=new Float32Array(N*4*3*3), idx=[], P=V(), A=V(), B=V(), M=V(), T=V(), X=V(), Y=V(), D=V();
