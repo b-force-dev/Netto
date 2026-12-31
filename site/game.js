@@ -158,7 +158,7 @@ function countUp(el, goal) {
 // Zonder dag is het de oefenpuzzel: hetzelfde bord, maar met aanwijzingen en zonder dat het meetelt.
 export async function play(key, puzzle) {
   const practice = !key, vs = params.get('vs');
-  const round = practice ? practiceRound() : dailyRound(key), { saved } = round;
+  const round = practice ? practiceRound() : dailyRound(key, puzzle.id), { saved } = round;
   const label = practice ? t('Oefenpuzzel', 'Practice puzzle') : 'Daily · ' + dateText(key);
   const max = limit(puzzle);
   const body = document.body;

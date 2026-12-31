@@ -1,9 +1,10 @@
 // Een vraag naar een vriend sturen, en alvast de eerste vraag van morgen schatten.
 import { params } from './address.js';
 import { t, fmt } from './taal.js';
-import { dailyId, dateKey, limit, shiftDay } from './rules.js';
-import { read, write, settings } from './store.js';
-import { byNumber, covers, library, loadScenes, picture } from './catalog.js';
+import { dateKey, limit, shiftDay } from './rules.js';
+import { write, settings } from './store.js';
+import { covers, loadScenes, picture, puzzleOf } from './catalog.js';
+import { openGame } from './round.js';
 import { $, esc, href, icon, nextDaily } from './ui.js';
 
 // ?ask=1.2.2027-01-02: vraag 1 van die dag, en de vriend zat er 2 naast.
@@ -36,8 +37,8 @@ export function against(item, mine, theirs) {
 // De schatting wordt het begin van de Daily van morgen. Je kunt hem dan nog veranderen.
 export function tomorrow(today, hold) {
   const day = shiftDay(today, 1), key = 'draft.daily.' + day;
-  const puzzle = byNumber(library, dailyId(day)), i = covers[puzzle.id], item = puzzle.items[i], max = limit(puzzle);
-  let value = read(key)?.guesses?.[i] || 0, scene, canvas;
+  const puzzle = puzzleOf(day), i = covers[puzzle.id], item = puzzle.items[i], max = limit(puzzle);
+  let value = openGame(day, puzzle.id)?.guesses?.[i] || 0, scene, canvas;
   const wide = matchMedia('(min-width:860px)');
   document.body.insertAdjacentHTML('beforeend', `<section id="tomorrow" data-world="marine" aria-label="${t('Morgen', 'Tomorrow')}">
     <div class="scene" aria-hidden="true"></div>
@@ -60,9 +61,9 @@ export function tomorrow(today, hold) {
   }
   function set(n, typing) {
     value = n;
-    const guesses = read(key)?.guesses || [0, 0, 0];
+    const guesses = openGame(day, puzzle.id)?.guesses || [0, 0, 0];
     guesses[i] = n;
-    write(key, guesses.some(Boolean) ? { guesses, at:i } : null);
+    write(key, guesses.some(Boolean) ? { id:puzzle.id, guesses, at:i } : null);
     paint(typing);
   }
   // Op een laptop hoort het beeld bij de blauwe strook; op een telefoon krijgt het een eigen scherm.

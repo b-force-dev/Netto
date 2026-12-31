@@ -1,8 +1,8 @@
 import { href, icon, params, setupPage } from './ui.js';
 import { NL, t } from './taal.js';
 import { canSave, read, settings } from './store.js';
-import { dateKey, dailyId, firstDay, isDate } from './rules.js';
-import { byNumber, library } from './catalog.js';
+import { dateKey, firstDay, isDate } from './rules.js';
+import { puzzleOf } from './catalog.js';
 import { practice } from './practice.js';
 import { sync } from './session.js';
 
@@ -36,7 +36,7 @@ async function route() {
     const day = params.get('daily') || ask || dateKey();
     if (!isDate(day) || day > dateKey() || day < firstDay && !read('result.daily.' + day)) return home();
     const { play } = await import('./game.js');
-    return play(day, byNumber(library, dailyId(day)));
+    return play(day, puzzleOf(day));
   }
   if (params.has('practice')) {
     // Van oefenen gaat niets naar de server, ook geen bezoekersmeting. js/usage.js staat klaar zodra de pagina gelezen is.

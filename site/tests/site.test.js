@@ -151,3 +151,16 @@ test('De oefenpuzzel klopt, maar telt nergens mee', async () => {
   assert.ok(saved.box.has('netto.site.1.result.daily.'+firstDay));
   assert.deepEqual([sent.length,events.length],[1,1]);
 });
+
+test('Een gespeelde dag en een open spel houden hun eigen puzzel als de volgorde verandert', async () => {
+  const { puzzleOf } = await import('../catalog.js'), { dailyRound } = await import('../round.js'), { record, write } = await import('../store.js');
+  const played = shiftDay(firstDay,1), open = shiftDay(firstDay,2), other = dailyId(open);
+  assert.equal(puzzleOf(played).id,dailyId(played));
+  record('daily',played,{ id:other, score:80, guesses:[3,37,111] });
+  assert.equal(puzzleOf(played).id,other);
+  dailyRound(open,other).keep({ guesses:[3,0,0], at:1 });
+  assert.deepEqual(dailyRound(open,other).draft.guesses,[3,0,0]);
+  assert.equal(dailyRound(open,dailyId(played)).draft,null);
+  write('draft.daily.'+open,{ guesses:[3,0,0], at:1 }); // uit een oudere versie
+  assert.deepEqual(dailyRound(open,other).draft.guesses,[3,0,0]);
+});
