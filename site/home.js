@@ -34,9 +34,10 @@ export function home() {
         `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
         : t('Drie vragen.<br>Jouw antwoorden moeten samen één som vormen.', 'Three questions.<br>Your answers must make one sum.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
-        ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
-        <a class="how-link" href="${href('how', { vs:friend && params.get('vs') })}">${names.how}</a></div>
+        ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a></div>
     </section>`;
+  // De uitleg brengt je daarna terug naar de uitdaging van je vriend.
+  if (friend) document.querySelector('.tool.how').href = href('how', { vs:params.get('vs') });
   resend();
   showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
