@@ -1,4 +1,4 @@
-import { longWord } from './longword.js';
+import { longWord } from './foldout.js';
 import { manhattan } from './guilders.js';
 import { tShirt } from './tshirt.js';
 
