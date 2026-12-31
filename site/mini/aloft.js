@@ -1,5 +1,5 @@
 import { montgolfier } from './montgolfier.js';
-import { skeleton } from './bones.js';
+import { boneHand } from './bonehand.js';
 import { soda } from './sugar.js';
 
-export default [montgolfier,skeleton,soda];
+export default [montgolfier,boneHand,soda];
