@@ -30,7 +30,7 @@ const sets = {
   12: { palettes:['nebula','sunset','teal'], load:() => import('./mini/devices.js') },
   14: { palettes:['indigo','sunset','teal'], load:() => import('./mini/italy.js') },
   15: { palettes:['indigo','sunset','orchid'], load:() => import('./mini/liberty.js') },
-  16: { palettes:['marine','lagoon','orchid'], load:() => import('./mini/heights.js') },
+  16: { palettes:['marine','lagoon','dune'], load:() => import('./mini/heights.js') },
   17: { palettes:['nebula','marine','sunset'], load:() => import('./mini/family.js') },
   18: { palettes:['nebula','indigo','orchid'], load:() => import('./mini/nursery.js') },
   19: { palettes:['sunset','lagoon','nebula'], load:() => import('./mini/eggs.js') },
@@ -59,6 +59,8 @@ const sets = {
   42: { palettes:['summit','indigo','sunset'], load:() => import('./mini/storm.js') },
   43: { palettes:['marine','teal','sunset'], load:() => import('./mini/depths.js') },
   44: { palettes:['nebula','lagoon','sunset'], load:() => import('./mini/heaps.js') },
+  45: { palettes:['sunset','summit','marine'], load:() => import('./mini/entrances.js') },
+  47: { palettes:['teal','orchid','indigo'], load:() => import('./mini/oddities.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
@@ -72,7 +74,7 @@ export const library = bank.map(entry => {
 // Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
 export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
   19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0,
-  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2, 43:0, 44:1 };
+  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2, 43:0, 44:1, 45:0, 47:0 };
 
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);

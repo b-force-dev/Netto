@@ -5,12 +5,14 @@ import { blot } from '../studio.js';
 import { mood } from './growth.js';
 import { glide } from './flow.js';
 import { light } from './contour.js';
+import { retreat } from './haze.js';
 
 // De lichten van de stad onderaan de toren, langs de lanen van het Champ-de-Mars.
 function paris(root,kit) {
   const {group,box,ball,batch,solid,flat}=kit;
   const streets=group(root);
   box(streets,'#212341',0,-.091,0,42,.16,39);
+  box(streets,'#212341',0,-.091,49.5,90,.16,60); // voor een hoge smalle strook
   for(const s of [-1,1]) {
     const avenue=group(streets,s*2.15,0,0);
     avenue.rotation.y=s*.27;
@@ -61,7 +63,7 @@ function paris(root,kit) {
 export function eiffel(root,kit,item) {
   const {group,mesh,box,sign,batch,solid}=kit;
   mood(root,{keyColor:'#f6c98a',rimColor:'#a5bcff',key:1.715,sky:.687,rim:1.315});
-  root.parent.fog=new THREE.FogExp2('#555491',.033);
+  root.parent.fog=new THREE.FogExp2('#555491',.033); retreat(root.parent,13.5);
   const city=group(root,0,-3.39,0);
   paris(city,kit);
   const tower=group(city),level={value:.62};

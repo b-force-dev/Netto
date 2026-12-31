@@ -161,6 +161,7 @@ export function brick(root,kit) {
 
   // Kamer. Onder het pleister zit baksteen, die in een ruïne bloot komt en van boven af verdwijnt.
   cast(mesh(root,S.desk,aged({ roughness:.62 },false,'hout'))); const skinWall=aged({ roughness:.95 },true), plastered=join([[S.plaster.clone(),'#c9ad80']]); cast(mesh(root,plastered,skinWall));
+  const high=mesh(root,join([[new THREE.PlaneGeometry(48,14).translate(0,25.9,WALL),'#c9ad80']]),skinWall); high.visible=false; // voor een hoge smalle strook loopt de muur door
   const O=new THREE.Object3D(), bricks=new THREE.InstancedMesh(join([[new THREE.BoxGeometry(1.44,.50,.62),'#ffffff']]),skin,S.bricks.length); { const c=new THREE.Color(); S.bricks.forEach(([x,y,q],i)=>{ const k=S.bricks.length-1-i; O.position.set(x,y,WALL-.36+.05*(q-.5)); O.rotation.set(0,0,(q-.5)*.03); O.scale.setScalar(1); O.updateMatrix(); bricks.setMatrixAt(k,O.matrix); bricks.setColorAt(k,c.set('#9c4f35').lerp(new THREE.Color('#c98a5e'),q)); }); } bricks.frustumCulled=false; root.add(cast(bricks));
   const frame=cast(mesh(root,S.frame,skin)); const glass=mesh(root,new THREE.PlaneGeometry(PANE[1]-PANE[0],PANE[3]-PANE[2]),new THREE.MeshBasicMaterial({ color:'#dfeaff',transparent:true,opacity:.045,depthWrite:false }),(PANE[0]+PANE[1])/2,(PANE[2]+PANE[3])/2,WALL-.3);
 
@@ -195,7 +196,7 @@ export function brick(root,kit) {
   const dome=mesh(show,new THREE.LatheGeometry([[2.62,.42],[2.62,4.6],[2.55,5.3],[2.30,6.0],[1.85,6.55],[1.2,6.92],[.5,7.08],[0,7.1]].map(p=>new THREE.Vector2(...p)),56),shellGlass); dome.renderOrder=5; mesh(show,new THREE.SphereGeometry(.24,20,14),dome.material,0,7.3,0).renderOrder=5;
   const label=paint(512,128,(c,w,h)=>{ const g=c.createLinearGradient(0,0,w,h); g.addColorStop(0,'#c99a3e'); g.addColorStop(.5,'#f0cd7a'); g.addColorStop(1,'#b98630'); c.fillStyle=g; c.fillRect(0,0,w,h); c.strokeStyle='#5a3812'; c.lineWidth=4; c.strokeRect(9,9,w-18,h-18); c.fillStyle='#43260a'; c.textAlign='center'; c.textBaseline='middle'; c.font='700 45px Georgia, serif'; c.letterSpacing='2px'; c.fillText('DO NOT UNPLUG',w/2+2,h/2+3); }); const tag=group(show,0,.36,3.40); tag.rotation.x=-.42; cast(mesh(tag,new THREE.BoxGeometry(2.5,.64,.08),new THREE.MeshStandardMaterial({ color:'#8c6424',roughness:.5 }))); mesh(tag,new THREE.PlaneGeometry(2.44,.60),new THREE.MeshStandardMaterial({ map:label,roughness:.45 }),0,0,.045);
 
-  const shot=lens(scene,{ look:V(0,3,0),turn:.1,up:.16,w:7,h:7 }), goal={ look:V(),turn:.1,up:.16,w:7,h:7 }, walk=follow(5), A=new THREE.Color(), B=new THREE.Color(), dir=V();
+  const shot=lens(scene,{ look:V(0,3,0),turn:.1,up:.16,w:7,h:7 },wide=>{ high.visible=wide<.35; }), goal={ look:V(),turn:.1,up:.16,w:7,h:7 }, walk=follow(5), A=new THREE.Color(), B=new THREE.Color(), dir=V();
   let want=0, real=false, first=true, seen='', hour=START, party=0;
   function daylight(h) {
     let i=0; while (HOURS[i+1][0]<h) i++; const a=HOURS[i], b=HOURS[i+1], k=smooth(0,1,(h-a[0])/(b[0]-a[0])), day=h>5.6&&h<20.3, night=1-smooth(4.8,6.6,h)*smooth(21,19.4,h);

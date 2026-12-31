@@ -1,109 +1,82 @@
-// Een katoenen T-shirt aan een kapstok, met ernaast precies zoveel liter water als de gok. Een liter is een kubus van 10 cm: alles op ware grootte.
+/* Een wit T-shirt aan de waslijn in de zon, met zoveel liter water als je gokt, op ware grootte: flessen, een teil, dan loopt de binnenplaats vol.
+   Staat het water hoog genoeg, dan gaat het shirt zwemmen; bij een gekke gok is het dorp een zee en het shirt een zeil. */
 import * as THREE from 'three';
-import { join, noise } from '../clay.js';
-import { bake, loft, shine } from '../craft.js';
-import { matte, blot } from '../studio.js';
-import { follow, framing } from './diorama.js';
-import { farGlow } from './backdrop.js';
-import { tamed } from './flow.js';
+import { matte } from '../studio.js';
+import { V, clamp } from '../worlds.js';
+import { bake } from '../craft.js';
+import { smooth } from './diorama.js';
+import { glide } from './flow.js';
+import { mood } from './growth.js';
+import { lens } from './optics.js';
+import { LONG, TIP, shirt } from './cloth.js';
+import { FULL, HANG, KEY, LINE, RELIEF, SKY, TUB, WALL, bottle, cord, cork, dome, greenery, lemon, lineAt, litres, peg, shared, tub, village, walls, water, wood } from './patio.js';
+
+const mix=(a,b,k)=>a+(b-a)*k, FLOOR=10000, BOTTLES=9, SWIM=1.12, BRIM=FULL+WALL*FLOOR, PEG=.166, CLIP=.366; // vloer van tien vierkante meter: 10.000 liter is een meter water
+// Hoogte van het water op de plaats. Boven de muur loopt ook het dorp onder, steeds langzamer.
+const depth=n=>n<=FULL?0:n<=BRIM?(n-FULL)/FLOOR:WALL+19*(Math.log10(n/BRIM)/(9-Math.log10(BRIM)))**.85;
+const inTub=n=>{ let a=0, b=TUB.h-.012; if (n>=FULL) return b; for (let i=0; i<22; i++) { const m=(a+b)/2; if (litres(m)<n) a=m; else b=m; } return a; };
+
+// Plooien die vanaf de knijpers uitwaaieren.
+const DRAPE=`float drape(vec2 q){ float a=abs(q.x), h=0.; vec2 e=vec2(a-.19,-.031-q.y); float d=length(e), t=atan(e.x,e.y+.02); h+=.0075*sin(t*9.+sin(q.x*7.)*1.4+.6)*smoothstep(.015,.10,d)*exp(-d*3.4); e=vec2(a-.392,-.165-q.y); d=length(e); t=atan(e.x,e.y+.02); h+=.004*sin(t*8.+1.)*smoothstep(.01,.05,d)*exp(-d*9.); return h; }`;
+const linen=u=>{ const m=new THREE.MeshStandardMaterial({ color:'#e9e5dd',roughness:.96,side:2 }); m.onBeforeCompile=s=>{ Object.assign(s.uniforms,{ uSun:u.uSun,uGrit:u.uGrit }); s.vertexShader='attribute float aDent; attribute vec3 aTrim, aFlat; varying float vDent; varying vec3 vTrim, vFlat;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvDent=aDent; vTrim=aTrim; vFlat=aFlat;');
+  s.fragmentShader='varying float vDent; varying vec3 vTrim, vFlat; uniform vec3 uSun; uniform sampler2D uGrit; '+RELIEF+DRAPE+'\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float in_=gl_FrontFacing?1.:0., px=fwidth(vFlat.y)*.7; float hem=1.-smoothstep(.0012,.0012+px+.0006,abs(vTrim.x-.021)), cuff=1.-smoothstep(.0012,.0012+px+.0006,abs(vTrim.z-.020)), band=1.-smoothstep(.018,.019+px,vTrim.y), line=1.-smoothstep(.0014,.0014+px+.0006,abs(vTrim.y-.020)); float rib=.5+.5*sin(vFlat.x*2400.); float weave=texture2D(uGrit,vFlat.xy*6.).a;
+      diffuseColor.rgb*=(1.-.13*max(hem,max(cuff,line)))*(1.-.05*band*rib)*(.955+.06*weave); diffuseColor.rgb*=mix(vec3(1.),vec3(.70,.76,.88),clamp((gl_FrontFacing?vDent:-vDent)*1.7,0.,1.)); diffuseColor.rgb*=mix(vec3(.80,.80,.84),vec3(1.),in_);`)
+    .replace('#include <normal_fragment_maps>',`{ vec2 q=vFlat.xy; q.x+=.03*sin(q.y*9.); float r=texture2D(uGrit,q*vec2(.80,.24)+.13).r*.62+texture2D(uGrit,vec2(q.x+q.y*.5,q.y-q.x*.35)*vec2(1.7,.75)+.5).g*.38; normal=relief(normal,-vViewPosition,((r-.5)*.013+drape(vFlat.xy))*(gl_FrontFacing?1.:-1.)*smoothstep(.0,.05,vTrim.x)*smoothstep(.0,.04,vTrim.y)); }`).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{ vec3 L=normalize((viewMatrix*vec4(uSun,0.)).xyz); totalEmissiveRadiance+=vec3(1.,.93,.80)*.34*max(-dot(normalize(normal),L),0.); }'); }; return m; };
+const rig=()=>bake((g,{ rod,ball,disc })=>{ rod(g,'#b98552',[0,.02,0],[0,2.22,-.0],.021); rod(g,'#c99561',[-.56,2.0,.0],[.56,2.0,.0],.013); ball(g,'#d9a86f',0,2.23,0,.030); for (const s of [-1,1]) { rod(g,'#efe6d0',[s*.27,1.29,.17],[s*.36,.31,.10],.0035); rod(g,'#efe6d0',[0,2.18,0],[s*.55,2.0,0],.003); } disc(g,'#8f6a44',0,.160,0,.342,.02,.342,40); });
 
 let shapes;
-// Het shirt bestaat uit een lijf en twee mouwen van stof, met plooien die vanaf de schouders vallen. Maten in centimeters, zoom op y = 0.
-const fold=(x,y)=>{
-  const k=Math.min(1,y/62), low=(1-k)**.7, pull=Math.exp(-(((y-47)/13)**2));
-  return low*(1.25*Math.sin(x*.34+.5*Math.sin(y*.06))+.5*Math.sin(x*.77+1.3+y*.03))+pull*.75*Math.sin((Math.abs(x)*.8+y)*.42)*Math.min(1,Math.abs(x)/8)+(noise(x*.13+9,y*.09,3)-.5)*1.3;
-};
-const BODY=[[0,25.6,5.4,0],[.9,25.7,5.5,0],[14,25.1,5.3,0],[30,24.4,5.1,0],[44,23.8,5,0],[52,23.4,4.9,0],[57.5,22.4,4.6,0],[61.2,19.8,4.2,.4],[64.2,15.6,3.8,1.6],[66.6,11.6,3.9,4],[68,9.3,4.3,6.6],[69.4,8.7,4.6,7.4],[70,8.3,4.4,7.7],[69.6,7.9,4.2,7.6],[67.6,8.4,4,7]];
-function shirt() {
-  const N=120, at=y=>{ const out=[]; for (let j=0; j<N; j++) { const a=j/N*Math.PI*2; out.push(y(Math.sin(a),Math.cos(a))); } return out; };
-  const smoothRows=[];
-  for (let i=0; i<BODY.length-1; i++) { const steps=BODY[i+1][0]-BODY[i][0]>6?7:3; for (let q=0; q<steps; q++) smoothRows.push(BODY[i].map((v,k)=>v+(BODY[i+1][k]-v)*q/steps)); }
-  smoothRows.push(BODY.at(-1));
-  const flat=(s,p)=>Math.sign(s)*Math.abs(s)**p;
-  const rows=[[3,24.6,4.6,0],[0,24.9,4.8,0],...smoothRows].map(([y,w,d,dip],i)=>at((s,c)=>{
-    const x=flat(s,.86)*w, f=i<2?fold(x,0):fold(x,y)*Math.min(1,(71-y)/9), z=flat(c,.8)*d+f*(.35+.65*Math.abs(c));
-    return [x,y-(c>0?dip:dip*.22)*Math.abs(c)**1.4-.7*(1-Math.min(1,y/9))*Math.cos(x*.3),z];
-  }));
-  const shade=(x,y)=>{
-    const pit=1-.3*Math.exp(-(((Math.abs(x)-23)/4.5)**2)-(((y-45)/8)**2)), crease=.93+.07*Math.min(1,Math.max(-1,fold(x,y)*.9)), hem=Math.abs(y-2.4)<.35&&y>1?.86:1;
-    return [.98,.955,.91].map(v=>v*pit*crease*hem);
-  };
-  const list=[[loft(rows.reverse(),{caps:false,color:shade}),null]];
-  for (const s of [-1,1]) {
-    const rings=[], ax=.79, ay=-.61;
-    for (let i=0; i<=22; i++) {
-      const k=i/20, inner=i>20, u=inner?1-(i-20)*.1:k, r=(9.9-1.3*u)*(inner?.93:1), d=(4.7-.5*u)*(inner?.9:1), L=22*u, e=Math.min(1,k/.42), out=e*e*(3-2*e), ring=[];
-      for (let j=0; j<56; j++) {
-        const a=j/56*Math.PI*2, p=flat(Math.cos(a),.9)*r*(Math.cos(a)>0?.74+.26*out:1), z=flat(Math.sin(a),.85)*d*(.6+.4*out), wave=(.75*Math.sin(p*.55+u*5)+.5*Math.sin(u*13+p*.3))*(.4+.6*Math.abs(Math.sin(a)));
-        const x=14.5+ax*L-ay*p*.9, y=53.6+ay*L*(1+.12*u)+ax*p*.98;
-        ring.push([s*x,y,z+wave*Math.min(1,k*3)]);
-      }
-      rings.push(s>0?ring:ring.reverse());
-    }
-    list.push([loft(rings.reverse(),{caps:false,color:(x,y)=>{ const u=((Math.abs(x)-14.5)*ax+(y-53.6)*ay)/22; return [.98,.955,.91].map(v=>v*(Math.abs(u-.9)<.018?.85:1)*(.9+.1*Math.min(1,Math.max(0,u*2.2)))); }}),null]);
-  }
-  // Geribde halsboord.
-  const neck=Array.from({length:60},(_,i)=>{ const a=i/60*Math.PI*2, c=Math.cos(a); return new THREE.Vector3(flat(Math.sin(a),.86)*8.8,69.5-(c>0?7.4:1.6)*Math.abs(c)**1.4,flat(c,.8)*4.7); });
-  list.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(neck,true),90,.95,8,true),'#ece5d6']);
-  return join(list);
-}
-const hanger=()=>bake((g,{ curve,rod })=>{
-  curve(g,'#c98d4c',[[-17,56.5,0],[-11,61,0],[-3,66.4,0],[0,67.2,0],[3,66.4,0],[11,61,0],[17,56.5,0]],1);
-  shine(curve(g,'#cfd6e2',[[0,67.4,0],[0,77,0],[.4,79,0],[2.9,81,0],[3.2,84,0],[.2,86.2,0],[-2.6,84.4,0]],.32),.9);
-});
-// Kapstok van messing, 172 cm hoog.
-const stand=()=>bake((g,{ disc,rod,ball,curve })=>{
-  shine(disc(g,'#3d3558',0,1.2,0,19,2.4,18,48),.4); shine(disc(g,'#e0b25a',0,2.8,0,4,1,2.4,28),.8);
-  shine(rod(g,'#e0b25a',[0,2,0],[0,168,0],1.15),.8); shine(ball(g,'#f0cb7c',0,169.5,0,2.4),.9);
-  shine(curve(g,'#e0b25a',[[0,160,0],[4,163.5,3],[8,165,8],[8.5,164.4,12.2]],.75),.8);
-});
+export function tShirt(root,kit,item) {
+  const { group,mesh }=kit, scene=root.parent; shapes??={ wood:wood(),cord:cord(),tub:tub(),bottle:bottle(),cork:cork(),peg:peg(),lemon:lemon(),village:village(),rig:rig() };
+  const u=shared(); dome(root,SKY,u); mood(root,{ sky:1.40,skyColor:'#cfe2ff',groundColor:'#c79a72',key:3.5,keyColor:'#fff0d2',rim:.7,rimColor:'#ffd9a8' }); scene.fog=new THREE.Fog('#cee6ee',30,1400);
+  const [,sun,back]=scene.children.filter(o=>o.isLight); back.position.set(4,4,-6); sun.position.copy(KEY).multiplyScalar(12); scene.add(sun.target); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.normalBias=.012; sun.shadow.radius=2.2; Object.assign(sun.shadow.camera,{ left:-2.7,right:2.7,top:2.5,bottom:-2.3,near:4,far:20 });
+  const paint=matte(), home=group(root); walls(home,u); const things=mesh(home,shapes.wood,paint); things.castShadow=things.receiveShadow=true; greenery(home,u); mesh(home,shapes.cord,paint).castShadow=true; const town=mesh(root,shapes.village,paint);
+  const pool=water(root,u), cloth=shirt(), wear=group(root), tee=mesh(wear,cloth.geometry,linen(u)); tee.castShadow=tee.receiveShadow=true; tee.frustumCulled=false;
+  const pegs=[-CLIP,-PEG,PEG,CLIP].map(x=>{ const p=mesh(home,shapes.peg,paint,x,lineAt(x)-.004,0); p.castShadow=true; return p; });
+  const bath=group(root), basin=mesh(bath,shapes.tub,paint), mast=mesh(bath,shapes.rig,paint); basin.castShadow=basin.receiveShadow=mast.castShadow=true;
+  const still=new THREE.ShaderMaterial({ transparent:true,uniforms:u,vertexShader:'varying vec3 w; varying float r; void main(){ r=length(position.xz); vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',fragmentShader:`varying vec3 w; varying float r; uniform sampler2D uWave; ${SKY} void main(){ vec3 d=normalize(w-cameraPosition); vec2 n=(texture2D(uWave,w.xz*.5+uTime*.02).rg-.5)*.5; vec3 N=normalize(vec3(n.x*.25,1.,n.y*.25)), q=reflect(d,N); float f=.03+.97*pow(1.-max(dot(-d,N),0.),4.2); vec3 c=mix(hex(76.,186.,200.),heaven(vec3(q.x,abs(q.y),q.z)),clamp(f+.12,0.,1.)); c*=.82+.18*smoothstep(1.,.86,r); c+=pow(max(dot(q,uSun),0.),300.)*2.; gl_FragColor=vec4(c,.86);
+    #include <colorspace_fragment>
+  }` }), fill=mesh(bath,new THREE.CircleGeometry(1,48).rotateX(-Math.PI/2),still);
+  const glass=new THREE.MeshPhysicalMaterial({ color:'#bfeaf0',roughness:.06,transparent:true,opacity:.42,depthWrite:false,specularIntensity:1 }), inside=new THREE.MeshStandardMaterial({ color:'#5cc3d6',roughness:.12,transparent:true,opacity:.78 }), shelf=group(home), row=[]; for (let i=0; i<BOTTLES; i++) { const b=group(shelf); const a=mesh(b,shapes.bottle,inside); a.scale.set(.90,.90,.90); a.position.y=.006; mesh(b,shapes.bottle,glass).renderOrder=2; mesh(b,shapes.cork,paint).castShadow=true; a.castShadow=true; row.push(b); }
+  const fruit=new THREE.InstancedMesh(shapes.lemon,paint,HANG.length+5); fruit.castShadow=true; fruit.frustumCulled=false; root.add(fruit); const o=new THREE.Object3D();
 
-export function tShirt(root,kit) {
-  shapes??={shirt:shirt(),hanger:hanger(),stand:stand()};
-  const { group,mesh }=kit, view={width:7.8,height:7.2,dir:[2.0,2.1,10],look:[0,0,0],halo:'#8fb0ff'};
-  const all=group(root), frame=framing(all,view.dir,7.3,6.7), walk=follow(8), glow=farGlow(root), skin=matte(), cloth=matte({roughness:.95,side:THREE.DoubleSide});
-  const rack=group(all); mesh(rack,shapes.stand,skin); blot(rack,34,30,'#070b2e',.6,.1);
-  const wear=group(rack,8.6,78,14); mesh(wear,shapes.shirt,cloth); mesh(wear,shapes.hanger,skin);
-  // Glazen bak: ribbe 1, bodem op y = 0.
-  const tank=group(all), clock={value:0};
-  const water=new THREE.MeshStandardMaterial({color:'#49b4f2',roughness:.12,transparent:true,opacity:.8,emissive:'#0a4f9a',emissiveIntensity:.5});
-  water.onBeforeCompile=sh=>{
-    sh.uniforms.clock=clock;
-    sh.vertexShader='varying vec3 vW; varying vec3 vN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz; vN=normal;');
-    sh.fragmentShader='varying vec3 vW; varying vec3 vN; uniform float clock;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      vec2 q=vN.y>.5?vW.xz*2.2:vec2(vW.x+vW.z,vW.y)*1.5;
-      float a=sin(q.x*3.1+sin(q.y*2.3+clock*.7)*1.3+clock*.5)+sin(q.y*3.7-sin(q.x*1.9-clock*.6)*1.5-clock*.4);
-      float web=pow(1.-min(1.,abs(a)*.9),4.);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.95,1.),web*(vN.y>.5?.5:.2));
-      if (vN.y>.5) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.6,.9,1.),.35);`);
-  };
-  const body=mesh(tank,new THREE.BoxGeometry(1,1,1).translate(0,.5,0),water); body.renderOrder=2;
-  const back=mesh(tank,new THREE.BoxGeometry(1,1,1).translate(0,.5,0),new THREE.MeshBasicMaterial({color:'#1c63b8',side:THREE.BackSide,transparent:true,opacity:.75}));
-  back.renderOrder=1;
-  const glass=new THREE.MeshPhongMaterial({color:'#e6f6ff',specular:'#ffffff',shininess:80,transparent:true,opacity:.72});
-  const bars=[], unit=new THREE.BoxGeometry(1,1,1);
-  for (const x of [-1,1]) for (const z of [-1,1]) bars.push(['y',x,z]);
-  for (const y of [0,1]) for (const s of [-1,1]) bars.push(['x',y,s],['z',y,s]);
-  const edges=bars.map(b=>{ const m=mesh(tank,unit,glass); m.renderOrder=3; return [b,m]; });
-  const under=blot(tank,1,1,'#070b2e',.6,.1);
-  return {
-    ...view,
-    set(n) { walk.set(tamed(n,20000,60000)); tank.visible=Boolean(n); },
+  /* ---------- het shirt ---------- : hangen, zwemmen of zeilen */
+  const hangers=[-1,1].flatMap(s=>[[.178,-.027,PEG-.009],[.190,-.031,PEG],[.202,-.035,PEG+.009],[.385,-.160,CLIP-.010],[.400,-.167,CLIP+.006]].map(([x,y,to])=>[cloth.near(s*x,y),s*to])), yard=[-1,1].flatMap(s=>[[.12,-.006],[.18,-.028],[TIP[0],TIP[1]],[.30,-.095],[.402,-.168]].map(([x,y])=>[cloth.near(s*x,y),s*x*1.10])), corners=[-1,1].map(s=>[cloth.near(s*.268,-LONG),s*.27]);
+  const gust=[0,0,0]; let mode=-1, clock=0; const anchor=V(), was=V();
+  const breeze=(t,k)=>(x,y,z,f)=>{ const g=.55+.45*Math.sin(t*.63)+.35*Math.sin(t*1.37+1.); f[0]=k*(.5*Math.sin(t*.9+y*3.)+.25); f[1]=.12*k*Math.sin(t*1.3+x*6.); f[2]=k*(.9*g+.55*Math.sin(t*2.1+x*5.+y*4.)-.25); };
+  function swim(t) { const R=cloth.rest; return (i,f)=>{ const x=R[i*3], y=R[i*3+1], z=R[i*3+2], a=Math.abs(x), s=Math.sign(x), w=1.075+.075*Math.min(1,-2*y/LONG); f[0]=x*w; f[1]=z*.6+.018*Math.sin(t*2.0-y*9.)+.018*Math.sin(t*1.3+x*19.-y*4.)+.042; f[2]=-(y+.36); f[3]=80; const e=y>-.34?Math.max(0,a-(.245)):0; if (e>0) { const p=t*1.9+(s>0?0:Math.PI), k=Math.cos(p); f[0]=s*(.245*w+e*(.95-.35*Math.abs(k))); f[1]=z*.6+Math.max(-.03,e*Math.sin(p))+.030; f[2]=-(y+.36)-e*.95*k; } }; }
+  function sail(h,t) {
+    if (mode===0) cloth.step(h,{ pins:hangers.map(([i,x])=>[i,x,lineAt(x)-LINE-.012,0]),wind:breeze(t,1),gravity:5.2 });
+    else if (mode===1) cloth.step(h,{ guide:swim(t),gravity:0,drag:.93 });
+    else cloth.step(h,{ pins:[...yard.map(([i,x])=>[i,x,-.004,.016]),...corners.map(([i,x])=>[i,x,-LONG+.012,.17])],wind:(x,y,z,f)=>{ f[0]=.2*Math.sin(t); f[1]=.1; f[2]=2.6+.6*Math.sin(t*1.7+x*4); },gravity:3.5,times:5 });
+  }
+  function run(steps,t) { for (let i=0; i<steps; i++) sail(1/90,t+i/90); cloth.dress(); }
+
+  const view=lens(scene,item,{ near:.05,far:4200,room:.96 }), goal=Array.from({ length:7 },()=>V()), pts=goal.map(()=>V()), s={ turn:0,tilt:.1,l:0 }; let n=0, first=true, late=0;
+  function aim(n,y,l,tall) {
+    if (mode===2) { const k=smooth(4.4,9,l), r=mix(1.35,3.0,k); [[-r*mix(1,.8,tall),y,0],[r*mix(1,.8,tall),y,0],[0,y+2.45+1.2*k,0],[0,y-.35-.5*k,.6],[0,y,0],[0,y,0],[0,y+1,0]].forEach((p,i)=>goal[i].set(...p)); return [.11,mix(.17,.075,k)]; }
+    if (mode===1) { const k=smooth(SWIM,WALL,y); [[-.95-.5*k,y,0],[1.0+.5*k,y,0],[0,y+.25,-.75],[0,y-.10,1.15],[0,y,.3],[0,y,.3],[0,y,.5]].forEach((p,i)=>goal[i].set(...p)); return [.10,.58]; }
+    const few=n&&n<30?1-smooth(9,30,n):0, w=n?mix(1.12,.74,tall)-.10*few:mix(.98,.60,tall); [[-w,1.2,0],[w,1.2,0],[0,n?2.72+.1*tall:2.74,-1.2],[0,mix(n?-.02:.46,Math.max(0,y-.16),smooth(.1,.5,y)),.52],[-w,LINE,0],[w,LINE,0],[0,1,0]].forEach((p,i)=>goal[i].set(...p)); return [.10,mix(.115,.175,smooth(.004,.25,y))+.02*few];
+  }
+  return { width:6,height:4,dir:[0,.15,1],look:[0,.5,0],
+    set(v) { n=v; },
     update(t,dt) {
-      glow(); clock.value=t;
-      const n=walk.step(dt), side=10*Math.cbrt(n||1), rim=side*1.07+1.2, thick=Math.max(.5,side*.017);
-      wear.rotation.y=.12+.1*Math.sin(t*.55); wear.rotation.z=.012*Math.sin(t*.8);
-      if (!n) { frame([[-36,54,74,170,-4,30]]); return; }
-      const x=58+side*.68, z=-side*.18;
-      tank.position.set(x,0,z);
-      body.scale.set(side,side,side); back.scale.set(side*.995,side*.995,side*.995);
-      const w=side/2+thick/2;
-      for (const [[axis,a,b],m] of edges) {
-        if (axis==='y') { m.position.set(a*w,rim/2,b*w); m.scale.set(thick,rim,thick); }
-        else { m.position.set(axis==='x'?0:b*w,a*rim+(a?-.5:.5)*thick,axis==='x'?b*w:0); m.scale.set(axis==='x'?side+thick*2:thick,thick,axis==='x'?thick:side+thick*2); }
-      }
-      under.scale.set(side*.72,1,side*.72);
-      frame([[-37,54,0,172,-20,30],[x-w,x+w,0,rim,z-w,z+w]]);
-    },
-  };
+      if (first) { const glow=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; }
+      u.uTime.value=t; const k=first?1:glide(dt,4.2), L=Math.log10(Math.max(1,n)), tall=smooth(1.05,.62,view.wide||1); s.l+=(L-s.l)*(first?1:glide(dt,4.5)); if (Math.abs(L-s.l)<.0008) s.l=L;
+      const real=n?s.l===L?n:10**s.l:0, y=depth(real), level=y, next=y<SWIM?0:real<=BRIM*1.02?1:2, tubbed=real>=BOTTLES+1;
+      u.uLevel.value=level; u.uPlas.value=clamp((real-FULL)/520); u.uSea.value=smooth(WALL-.4,WALL+3,level); pool.mesh.visible=real>FULL; pool.mesh.position.set(0,Math.max(level,.0035),level<WALL-.05?1.85:-900); const wide=level<WALL-.05?[4.0,6.7]:[6000,3400]; pool.mesh.scale.set(wide[0],1,wide[1]);
+      const heave=.05*u.uSea.value, bob=heave*Math.sin(t*1.1), boat=next===2;
+      anchor.set(0,next===0?LINE:next===1?level+.012*Math.sin(t*1.3):level+1.985+bob-.10,[0,.52,.05][next]);
+      const fresh=mode<0; if (next!==mode) { if (!fresh) cloth.move(was.x-anchor.x,was.y-anchor.y,was.z-anchor.z); mode=next; late=0; }
+      was.copy(anchor); wear.position.copy(anchor); wear.rotation.set(0,0,0); if (boat) { wear.rotation.z=.035*Math.sin(t*.9); }
+      if (fresh) run(260,t); else if (!dt) { if (late++<1) run(200,t); } else { clock+=Math.min(dt,.05); let q=0; while (clock>1/90&&q++<3) { clock-=1/90; sail(1/90,t); } if (q>2) clock=0; cloth.dress(); }
+
+      // Flessen, dan de teil, en als er een zee is vaart de teil.
+      const count=real&&!tubbed?Math.ceil(real-1e-6):0; row.forEach((b,i)=>{ b.visible=i<count; const c=(count-1)/2, r=count>5?i%2:0; b.position.set((i-c)*(count>5?.075:.105),0,.36+r*.115); b.rotation.y=i*1.7; });
+      bath.visible=tubbed; mast.visible=boat; const wet=inTub(real); fill.visible=tubbed&&!boat&&(level<TUB.h); fill.position.y=Math.max(wet,level+.001); fill.scale.setScalar(mix(TUB.r0,TUB.r1,wet/TUB.h)-.012); if (boat) { bath.position.set(0,level-.10+bob,.05); bath.rotation.set(.03*Math.sin(t*.8),0,.035*Math.sin(t*.9)); } else { bath.position.set(0,0,TUB.z); bath.rotation.set(0,0,0); }
+      const dry=home.visible=level<WALL+2.6; pegs.forEach((p,i)=>{ p.rotation.z=[.16,-.05,.06,-.13][i]+.02*Math.sin(t*1.4+i); }); town.visible=true;
+      for (let i=0; i<HANG.length+5; i++) { const j=i-HANG.length; if (j<0) { o.position.set(...HANG[i]); o.rotation.set(.05*Math.sin(t+i),i,.06*Math.sin(t*1.2+i*2)); o.scale.setScalar(level<HANG[i][1]-.05&&dry?1:.001); } else { const x=[-.86,.74,-1.25,1.3,.15][j], z=[.30,.52,-.55,-.75,-.95][j]; o.position.set(x+.05*Math.sin(t*.3+j),level+.004+.006*Math.sin(t*1.4+j),z+.05*Math.cos(t*.25+j)); o.rotation.set(1.4+.1*Math.sin(t+j),j*2,.3); o.scale.setScalar(level>.075&&level<WALL?1:.001); } o.updateMatrix(); fruit.setMatrixAt(i,o.matrix); } fruit.instanceMatrix.needsUpdate=true;
+      const at=boat?level:0; sun.target.position.set(0,at,-.1); sun.position.copy(KEY).multiplyScalar(12).add(sun.target.position);
+      const [turn,tilt]=aim(real,level,s.l,tall); goal.forEach((g,i)=>pts[i].lerp(g,k)); s.turn=mix(s.turn,turn,k); s.tilt=mix(s.tilt,tilt,k); view.turn=s.turn; view.tilt=s.tilt; view.used=0; for (const p of pts) view.put(p.x,p.y,p.z); first=false;
+    } };
 }

@@ -1,7 +1,7 @@
 // Snelste goal, jaren in de cel en de oudste kat op haar taart.
 import { cake, cakeFrame, DECK } from './ages.js';
 import { sittingCat } from './pets.js';
-import { fastestGoal } from './topcorner.js';
+import { kickoff } from './kickoff.js';
 import { prison } from './cell.js';
 
 function oldestCat(root,kit) {
@@ -21,4 +21,4 @@ function oldestCat(root,kit) {
   };
 }
 
-export default [fastestGoal, prison, oldestCat];
+export default [kickoff, prison, oldestCat];

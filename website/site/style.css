@@ -76,7 +76,7 @@ body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}inp
 [data-phase=reveal] #ask p{display:none}[data-phase=reveal] #ask>button{visibility:hidden}
 [data-phase=reveal] #say{grid-area:1/1/2/3;align-self:end;min-height:64px;padding-bottom:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance}
 [data-phase=reveal] #say small{font:600 17px/1.25 var(--text);letter-spacing:0;color:var(--soft);animation:rise .35s both}
-[data-phase=reveal] .lab{font-size:13px;line-height:17px}[data-phase=reveal] .lab span{opacity:.8}
+[data-phase=reveal] .lab{font-size:13px;line-height:17px}[data-phase=reveal] .lab span{opacity:.8}[data-phase=reveal] .lab i{display:block;padding-inline:5px;white-space:normal;text-wrap:balance}
 .num.new{animation:pop .45s}@keyframes pop{from{transform:scale(1.3)}}
 
 

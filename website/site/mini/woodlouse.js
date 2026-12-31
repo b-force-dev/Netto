@@ -10,6 +10,7 @@ import { tau } from './kit.js';
 import { mood } from './growth.js';
 import { smooth } from './diorama.js';
 import { glide } from './flow.js';
+import { retreat } from './haze.js';
 
 const PITCH=.50, FINE=24, SEGS=860, EXACT=800, MOST=1700, mix=(a,b,k)=>a+(b-a)*k;
 const GREY='#687082', col=c=>new THREE.Color(c);
@@ -92,7 +93,7 @@ export function woodlouse(root,kit) {
   shapes??={ seg:[segment(true),segment(false)],leg:[leg(true),leg(false)],head:head(),feel:[feeler(-1),feeler(1)],tail:tail(),ball:ball(),trunks:trunks(),log:log(),tuft:tuft(),shroom:mushroom(),frond:frond(),leaf:leaf() };
   mood(root,{ sky:1.15,key:4.6,rim:1.5,skyColor:'#dff0c8',groundColor:'#4a5a2c',keyColor:'#ffd896',rimColor:'#e8f6ff',from:[-6,6.6,-3.6] });
   const [,sun,fill]=scene.children.filter(o=>o.isLight); fill.position.set(3.5,5,9); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera,{ left:-8,right:8,top:7,bottom:-7,near:.5,far:24 }); sun.shadow.bias=-.0008; sun.shadow.normalBias=.03; sun.shadow.radius=4; sun.target.position.set(.6,0,-1.5); root.add(sun.target);
-  const FOG=col('#6b9a5c'); scene.fog=new THREE.Fog(FOG,11,48);
+  const FOG=col('#6b9a5c'); scene.fog=new THREE.Fog(FOG,11,48); retreat(scene,9.5);
 
   /* ---------- lucht: warm licht tussen de stammen, met onscherpe lichtvlekken ---------- */
   const clock={ value:0 }, sky=new THREE.ShaderMaterial({ side:THREE.BackSide,depthTest:false,depthWrite:false,uniforms:{ fog:{ value:FOG } },vertexShader:'varying vec3 dir; void main(){ dir=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww; }',
@@ -106,6 +107,8 @@ export function woodlouse(root,kit) {
   const soil=(()=>{ const W=70, H=56, pos=[], idx=[]; for (let j=0; j<=H; j++) for (let i=0; i<=W; i++) { const q=j/H, z=8-72*q**1.75, x=(i/W-.5)*(20+(8-z)*1.5); pos.push(x,height(x,z),z); if (i<W&&j<H) { const a=j*(W+1)+i, b=a+W+1; idx.push(a,a+1,b,b,a+1,b+1); } } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return tinted(g,(c,x,y,z)=>c.set('#7a5638').lerp(col('#6f9a34'),smooth(.75,1.7,away(x,z)+.9*(noise(x*.8,3,z*.8)-.5)))); })();
   const earth=matte({ roughness:.95 }), was=earth.onBeforeCompile; earth.onBeforeCompile=sh=>{ was(sh); sh.uniforms.grit={ value:humus() }; sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vXZ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvXZ=position.xz;'); sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vXZ; uniform sampler2D grit;').replace('#include <color_fragment>','#include <color_fragment>\nfloat g1=texture2D(grit,vXZ*.23).r, g2=texture2D(grit,vXZ.yx*.071).r; diffuseColor.rgb*=.35+1.35*g1*g1+.45*g2;'); }; earth.customProgramCacheKey=()=>'bosgrond';
   const soilMesh=mesh(root,soil,earth); soilMesh.receiveShadow=true;
+  // Voor een hoge smalle strook loopt de bosgrond naar voren door.
+  { const g=new THREE.PlaneGeometry(90,40,60,30).rotateX(-Math.PI/2).translate(0,0,27.8), p=g.attributes.position; for (let i=0; i<p.count; i++) p.setY(i,height(p.getX(i),p.getZ(i))-.04); g.computeVertexNormals(); mesh(root,tinted(g,c=>c.set('#6f9a34')),earth); }
   const wood=mesh(root,shapes.trunks,matte({ roughness:.95 })); wood.receiveShadow=true;
   const nearTree=(x,z,m)=>TREES.some(([X,Z,R])=>Math.hypot(x-X,z-Z)<R*m);
   const sow=(n,seed,{ x=9,front=5.2,back=-17,free=()=>0,power=1.35 }={})=>{ const out=[]; for (let i=0; out.length<n&&i<n*14; i++) { const z=front+(back-front)*rnd(i*3.7+seed)**power, X=(rnd(i*7.1+seed)-.5)*2*(x+Math.max(0,-z)*.55); if (away(X,z)<free(X,z)||nearTree(X,z,1.25)) continue; out.push([X,height(X,z),z,rnd(i+seed),rnd(i*1.9+seed)]); } return out; };

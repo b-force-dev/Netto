@@ -58,7 +58,7 @@ const plant=()=>bake((g,{ mesh })=>{
 function rays(parent) {
   const m=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{ time:{ value:0 } },
     vertexShader:'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader:'varying vec2 q; uniform float time; void main(){ float x=q.x+(1.-q.y)*.12, s=.5+.5*sin(x*23.+time*.23), r=.5+.5*sin(x*51.-time*.31+2.); float a=pow(s,3.)*.7+pow(r,5.)*.4; a*=smoothstep(0.,.85,q.y)*smoothstep(0.,.25,q.x)*smoothstep(1.,.75,q.x)*smoothstep(1.,.93,q.y); gl_FragColor=vec4(vec3(.36,.72,1.)*a*.2,1.); }' });
+    fragmentShader:'varying vec2 q; uniform float time; void main(){ float x=q.x+(1.-q.y)*.12, s=.5+.5*sin(x*23.+time*.23), r=.5+.5*sin(x*51.-time*.31+2.); float a=pow(s,3.)*.7+pow(r,5.)*.4; a*=smoothstep(0.,.85,q.y)*smoothstep(0.,.25,q.x)*smoothstep(1.,.75,q.x)*smoothstep(1.,.86,q.y); gl_FragColor=vec4(vec3(.36,.72,1.)*a*.2,1.); }' });
   const p=new THREE.Mesh(new THREE.PlaneGeometry(15,9.5),m); p.position.set(0,1.4,-3.6); p.renderOrder=-1; parent.add(p); return m.uniforms.time;
 }
 
