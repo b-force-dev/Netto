@@ -96,19 +96,20 @@ export function descent(root,kit,item) {
         gl_FragColor=vec4(vec3(.42,.86,1.)*s*exp(-y*.20)*smoothstep(0.,.12,v.x)*smoothstep(1.,.88,v.x)*rays*.62,1.); }` })); shafts.position.set(0,0,-3.6); shafts.renderOrder=3;
 
   /* ---------- materiaal dat nat is: lichtnet van boven, waterkleur langs de rand ---------- */
-  const wet=(o={},{ rim=.35,ripple=1,extra,sandy=0 }={})=>{
+  const wet=(o={},{ rim=.35,ripple=1,extra,sandy=0,haze=1 }={})=>{
     const m=matte(o,extra), was=m.onBeforeCompile;
     m.onBeforeCompile=sh=>{ was(sh); Object.assign(sh.uniforms,U);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 at4=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nat4=instanceMatrix*at4;\n#endif\nvAt=(modelMatrix*at4).xyz;');
       sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vAt; uniform sampler2D net,sand; uniform float time,sunny,hot,ys,lift; uniform vec3 top,mid,ground;')
-        .replace('#include <color_fragment>','#include <color_fragment>\n'+(sandy?'float grain=texture2D(sand,vAt.xz*vec2(.115,.15)).r*.7+texture2D(sand,vAt.zx*.41).g*.3; diffuseColor.rgb*=ground*(.52+.80*grain);':''))
+        .replace('#include <color_fragment>','#include <color_fragment>\n'+(sandy?'float grain=texture2D(sand,vAt.xz*vec2(.115,.15)).r*.7+texture2D(sand,vAt.zx*.41).g*.3; diffuseColor.rgb*=ground*(.52+.80*grain);':haze<1?'vec2 wv=vec2(vAt.z*.8+vAt.x*.5,vAt.y*2.4+.6*sin(vAt.z*.7)); float st=texture2D(sand,wv*vec2(.035,.10)).r*.6+texture2D(sand,wv.yx*vec2(.31,.17)).g*.4, lip=smoothstep(.30,.72,st); diffuseColor.rgb*=.34+.72*lip;':''))
         .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
           { vec3 up=inverseTransformDirection(normal,viewMatrix); float wet=lift>.5?1.:smoothstep(.02,-.10,vAt.y-ys);
             float lines=min(texture2D(net,vAt.xz*.17+vec2(time*.012,vAt.y*.05)).r,texture2D(net,vAt.zx*.21-vec2(time*.015,vAt.y*.04)).r);
             totalEmissiveRadiance+=diffuseColor.rgb*vec3(.86,1.,.94)*lines*max(0.,up.y)*sunny*wet*${(2.6*ripple).toFixed(2)};
             totalEmissiveRadiance+=top*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.)*${rim.toFixed(2)};
-            ${sandy?`float crack=texture2D(net,vAt.xz*.10+.013*vec2(sin(vAt.z*3.),cos(vAt.x*3.))).r; totalEmissiveRadiance+=mix(vec3(1.,.13,.0),vec3(1.,.66,.10),crack*crack)*smoothstep(.10,.80,crack)*hot*(2.3+.25*sin(time*.9+vAt.x));`:'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.26,.05)*max(0.,.35-up.y)*hot*1.5;'} }`); };
-    m.customProgramCacheKey=()=>['nat',rim,ripple,sandy,extra?.key].join();
+            ${sandy?`float crack=texture2D(net,vAt.xz*.10+.013*vec2(sin(vAt.z*3.),cos(vAt.x*3.))).r; totalEmissiveRadiance+=mix(vec3(1.,.13,.0),vec3(1.,.66,.10),crack*crack)*smoothstep(.10,.80,crack)*hot*(2.3+.25*sin(time*.9+vAt.x));`:'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.26,.05)*max(0.,.35-up.y)*hot*1.5;'} }`)
+        .replace('#include <fog_fragment>',THREE.ShaderChunk.fog_fragment.replaceAll('vFogDepth',haze<1?'(vFogDepth*mix('+haze.toFixed(2)+',.95,min(1.,hot)))':'vFogDepth')); };
+    m.customProgramCacheKey=()=>['nat',rim,ripple,sandy,haze,extra?.key].join();
     return m;
   };
 
@@ -150,7 +151,7 @@ export function descent(root,kit,item) {
     crop(shapes.tube,spots(12,66),.95,['#ffd23c','#b56af0','#ff7a4c','#ff9ac0']),
     crop(shapes.fan,spots(7,90,{ near:3 }),1.15,['#f0487a','#9a4af0','#ff9a3c']),
   ], stones=crop(shapes.rock,spots(24,120,{ near:3.0,far:20 }),.78,['#b8aa9a','#9c969a','#c8b69e'],{ roughness:.9 },{ cast:true }), vases=crop(shapes.glass,spots(12,160,{ near:2.9,far:11 }),1.0,['#eaf6ff','#ffe9cf','#d6f0ea'],{ roughness:.5 });
-  const walls=shapes.cliff.map((g,i)=>{ const m=mesh(bed,g,wet({ roughness:.9,emissive:'#1d4585',emissiveIntensity:1.25 },{ rim:1.6,ripple:0 })); m.scale.set(30,24,3.4); return m; });
+  const walls=shapes.cliff.map((g,i)=>{ const m=mesh(bed,g,wet({ roughness:.9,emissive:'#050f24',emissiveIntensity:1 },{ rim:.45,ripple:0,haze:.42 })); m.scale.set(30,24,3.4); return m; });
 
   /* ---------- dieren ---------- */
   const wag=(key,body)=>({ key,uniforms:{ clock:U.time },head:'uniform float clock;\n',body });
