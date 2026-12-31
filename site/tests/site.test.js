@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { dailyId, firstDay, shiftDay, isDate, streak, target, fits, limit, score, squares, heat, secondsToMidnight } from '../rules.js';
+import { dailyId, firstDay, shiftDay, isDate, streak, target, fits, limit, score, secondsToMidnight } from '../rules.js';
 import { PUZZLES } from '../puzzles.js';
 import { frameDogs } from '../framing.js';
 import library from '../bank/library.js';
@@ -25,7 +25,7 @@ test('De puzzels volgen de nummers, vragen en antwoorden van de bron', () => {
       const q = 'q'+(i+1), field = row[q], label = row[q+'_label'];
       assert.equal(item.truth,field ? field.answer : row[q+'_answer']);
       assert.ok(item.q);
-      if (!puzzle.finale) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
+      if (puzzle.loadModels) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
       if (item.src) assert.match(item.src,/^https?:\/\//);
     });
   }
@@ -58,20 +58,18 @@ test('De som wordt exact beoordeeld', () => {
 test('Score en kleurgrenzen', () => {
   assert.equal(score([50,28,22],[44,24,20]),88);
   assert.equal(score([1000,1,1001],[1001,1,1002]),99);
-  assert.equal(heat(4,5),1);
-  assert.equal(heat(5,4),1);
-  assert.equal(heat(2,5),0);
-  assert.equal(squares([40,24,16],[44,24,20]),'🟨🟩🟨');
 });
 
 test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargrenzen', () => {
-  for (const start of ['2024-02-25','2026-03-20','2026-10-23','2026-12-27']) {
-    const ids = library.map((_,i)=>dailyId(shiftDay(start,i))).sort((a,b)=>a-b);
-    assert.deepEqual(ids,library.map(p=>p.id));
-    assert.equal(dailyId(start),dailyId(shiftDay(start,library.length)));
+  // Deze staan in de bibliotheek, maar komen niet als Daily. Vanaf 46 wachten ze nog op hun beelden.
+  const used = library.filter(p => p.id < 46 && ![8,29,31,38,41].includes(p.id));
+  for (const start of ['2027-01-11','2027-03-20','2027-10-23','2028-02-25']) {
+    const ids = used.map((_,i)=>dailyId(shiftDay(start,i))).sort((a,b)=>a-b);
+    assert.deepEqual(ids,used.map(p=>p.id));
+    assert.equal(dailyId(start),dailyId(shiftDay(start,used.length)));
   }
   // Al gespeelde dagen mogen niet veranderen als er puzzels bij komen.
-  assert.deepEqual([0,1,2,3,4,5].map(i => dailyId(shiftDay(firstDay,i))),[1,5,13,2,6,14]);
+  assert.deepEqual([0,1,2,3,4,5].map(i => dailyId(shiftDay('2026-12-27',i))),[1,5,13,2,6,14]);
   assert.equal(isDate('2026-02-29'),false);
   assert.equal(isDate('2024-02-29'),true);
   assert.equal(isDate('2026-12-00'),false);
@@ -115,4 +113,68 @@ test('Het beeldkader houdt de honden in beeld als de laatste niet de buitenste i
       }
     }
   }
+});
+
+test('De lijst met gedeelde 3D-bestanden is precies wat elk beeld nodig heeft', () => {
+  const site = new URL('../', import.meta.url), found = new Set();
+  function collect(file) {
+    if (found.has(file)) return;
+    found.add(file);
+    for (const [, name] of readFileSync(new URL(file, site), 'utf8').matchAll(/(?:^|[;\n])\s*import[^'"()]*['"]([^'"]+)['"]/g)) {
+      collect(name === 'three' ? 'vendor/three.module.min.js' : new URL(name, new URL(file, site)).href.slice(site.href.length));
+    }
+  }
+  collect('mini/scenes.js');
+  found.add('vendor/three.core.min.js'); // geladen door three.module.min.js
+  const [, list] = /shared = (\[[^\]]+\])/.exec(readFileSync(new URL('catalog.js', site), 'utf8'));
+  const page = [...readFileSync(new URL('../index.html', site), 'utf8').matchAll(/modulepreload" href="site\/([^"]+)/g)].map(match => match[1]);
+  assert.deepEqual([...found].filter(file => file !== 'mini/scenes.js' && !page.includes(file)).sort(), [...runInNewContext(list)].sort());
+});
+
+// Een namaakbrowser met opslag en een server die alles onthoudt wat hij krijgt.
+test('De oefenpuzzel klopt, maar telt nergens mee', async () => {
+  const storage = () => { const box = new Map(); return { box, getItem:k => box.get(k) ?? null, setItem:(k,v) => box.set(k,String(v)), removeItem:k => box.delete(k) }; };
+  const saved = storage(), tab = storage(), sent = [], events = [];
+  const fake = { localStorage:saved, sessionStorage:tab, window:globalThis, location:{ hostname:'example.org', search:'' },
+    document:{ querySelector:() => null, documentElement:{ dataset:{} } }, nettoTrack:name => events.push(name), addEventListener() {},
+    fetch:async url => { sent.push(url); return { ok:true, json:async () => ({ players:1 }) }; } };
+  for (const [name,value] of Object.entries(fake)) Object.defineProperty(globalThis,name,{ value, configurable:true, writable:true });
+  const { practice } = await import('../practice.js'), { practiceRound, dailyRound } = await import('../round.js');
+  const answers = practice.items.map(item => item.truth);
+  assert.ok(fits(practice,answers));
+  assert.ok(practice.items.every(item => item.q && /^https:/.test(item.src)));
+  assert.ok(!library.some(p => p.id === practice.id));
+
+  saved.box.clear();
+  const result = { id:practice.id, score:100, guesses:answers }, round = practiceRound();
+  round.track('start');
+  round.keep({ guesses:answers, at:2 });
+  assert.deepEqual(practiceRound().draft,{ guesses:answers, at:2 }); // na verversen ga je verder
+  assert.equal(round.finish(result),true);
+  assert.equal(await round.compare(result),null);
+  round.track('finish');
+  assert.equal(practiceRound().saved,null);
+  assert.equal(practiceRound().draft,null);
+  assert.deepEqual([saved.box.size,tab.box.size,sent.length,events.length],[0,0,0,0]);
+
+  // Ter controle: een Daily doet dit allemaal wel.
+  const daily = dailyRound(firstDay);
+  daily.track('finish');
+  assert.equal(daily.finish({ ...result, id:1 }),true);
+  await daily.compare({ ...result, id:1 });
+  assert.ok(saved.box.has('netto.site.1.result.daily.'+firstDay));
+  assert.deepEqual([sent.length,events.length],[1,1]);
+});
+
+test('Een gespeelde dag en een open spel houden hun eigen puzzel als de volgorde verandert', async () => {
+  const { puzzleOf } = await import('../catalog.js'), { dailyRound } = await import('../round.js'), { record, write } = await import('../store.js');
+  const played = shiftDay(firstDay,1), open = shiftDay(firstDay,2), other = dailyId(open);
+  assert.equal(puzzleOf(played).id,dailyId(played));
+  record('daily',played,{ id:other, score:80, guesses:[3,37,111] });
+  assert.equal(puzzleOf(played).id,other);
+  dailyRound(open,other).keep({ guesses:[3,0,0], at:1 });
+  assert.deepEqual(dailyRound(open,other).draft.guesses,[3,0,0]);
+  assert.equal(dailyRound(open,dailyId(played)).draft,null);
+  write('draft.daily.'+open,{ guesses:[3,0,0], at:1 }); // uit een oudere versie
+  assert.deepEqual(dailyRound(open,other).draft.guesses,[3,0,0]);
 });

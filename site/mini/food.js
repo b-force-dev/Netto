@@ -21,8 +21,9 @@ function lettuce(parent,{mesh},y,seed) {
   }
 }
 
-export function burger(root,kit) {
+export function burger(space,kit) {
   const {group,ball,box,lathe,disc,batch,solid}=kit;
+  const root=group(space),low=-2.483;
   const stack=group(root);
   const bread='#d8832b',toast='#f6aa42',meat='#612c20';
   const base=group(stack),middle=group(stack),crown=group(stack);
@@ -62,15 +63,16 @@ export function burger(root,kit) {
   const shelf=group(root,0,-2.445,.332);
   const price=coins(shelf,kit,'¢');
   blot(root,3.8,1.98,'#3b1725',.41,-2.483);
-  let move=0,aim=0;
+  let move=0,aim=0,lift=0;
   return {
     height:7.09,width:7.59,dir:[.533,3.747,10],halo:'#ffb561',
-    set(n){price(n);aim=n?1:0;},
+    // Hoge stapels tillen de burger op; het geheel blijft in beeld.
+    set(n){lift=Math.max(0,price(n)-.95);aim=n?1:0;const k=6.8/(6.8+lift);root.scale.setScalar(k);root.position.y=low*(1-k);},
     update(t,dt){
       move+=(aim-move)*(dt ? 1-Math.exp(-dt*8):1);
       stack.rotation.y=Math.sin(.4*t)*.32;
       stack.scale.setScalar(1.177-.281*move);
-      stack.position.set(0,.852*move+Math.sin(1.25*t)*.061,-.51*move);
+      stack.position.set(0,.852*move+lift+Math.sin(1.25*t)*.061,-.51*move);
       base.position.y=-.098*move;
       crown.position.y=.098*move;
     },

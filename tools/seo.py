@@ -33,7 +33,7 @@ SITE_URL = os.environ.get("NETTO_URL", "https://b-force-dev.github.io/Netto/").r
 SERVER_URL = "https://bqatnnouxkjdzvvhqbly.supabase.co"  # het enige andere adres waar de site mee praat
 SITE_NAME = "Netto"
 SOCIAL_IMAGE = "og-image.jpg"          # 1200 x 630
-SOCIAL_IMAGE_ALT_EN = "Netto: guess three numbers that make one sum. A new one every day."
+SOCIAL_IMAGE_ALT_EN = "Netto: guess three numbers that fit one sum. A new puzzle every day."
 SOCIAL_IMAGE_ALT_NL = "Netto: schat drie getallen die samen één som vormen. Elke dag een nieuwe."
 
 HEAD_BEGIN = "<!-- seo:begin (gegenereerd door tools/seo.py, niet met de hand wijzigen) -->"
@@ -46,26 +46,26 @@ NOSCRIPT_RE = re.compile(re.escape(NOSCRIPT_BEGIN) + r".*?" + re.escape(NOSCRIPT
 # Routes die in de sitemap komen: de blijvende pagina's, geen losse puzzels of datums.
 # Volgorde = volgorde in de sitemap. Elke route staat ook in PAGES hieronder.
 SITEMAP_ROUTES = (
-    "", "daily", "how-to-play", "daily-archive", "about",
+    "", "daily", "how-to-play", "daily-archive", "about", "privacy",
 )
 
 # Zoekwoorden staan in gewone zinnen, niet als lijstje: ze zijn bedoeld voor mensen.
 PAGES: dict[str, dict] = {
     "": {
-        "title": ("Netto – guess three numbers that make one sum",
+        "title": ("Netto: guess three numbers that fit one sum",
                   "Netto – schat drie getallen die samen één som vormen"),
         "description": (
-            "A free daily guessing game. Three surprising questions, three numbers, and your answers have to make the sum work. One new puzzle every day.",
+            "A free daily guessing game. Three surprising questions, and your answers must fit one sum. One new puzzle every day.",
             "Een gratis dagelijks schatspel. Drie verrassende vragen, drie getallen, en jouw antwoorden moeten samen de som kloppend maken. Elke dag een nieuwe.",
         ),
-        "h1": "Netto: a daily estimation game",
+        "h1": "Netto: a daily guessing game",
         "body": [
-            "Every day Netto asks three questions that each have a number as the answer. Together the three answers make one sum, such as 8 × 11 = 88. Guess all three, make your sum fit and see how close you were.",
+            "Every day Netto asks three questions that each have a number as the answer. Together the three answers form one sum, as in 8 × 11 = 88. Guess all three, make your own numbers fit and see how close you were.",
             "There is one new puzzle every day. Missed one? You can still play earlier days from the calendar.",
         ],
     },
     "daily": {
-        "title": ("Today's Netto – guess three numbers that make one sum",
+        "title": ("Today's Netto: guess three numbers that fit one sum",
                   "De Netto van vandaag – schat drie getallen die samen één som vormen"),
         "description": (
             "Today's Netto: three surprising questions and one sum that has to fit. One try. How close can you get?",
@@ -111,8 +111,8 @@ PAGES: dict[str, dict] = {
         "title": ("Leaderboard – see how you rank | Netto",
                   "Ranglijst – zie hoe jij scoort | Netto"),
         "description": (
-            "Today's best scores and the longest streaks in Netto. Pick a name and join.",
-            "De beste scores van vandaag en de langste reeksen in Netto. Kies een naam en doe mee.",
+            "Today's best scores and the longest streaks in Netto. Create an account and join.",
+            "De beste scores van vandaag en de langste reeksen in Netto. Maak een account en doe mee.",
         ),
         "h1": "Leaderboard",
         "body": ["Today's best scores and the longest streaks."],
@@ -130,12 +130,31 @@ PAGES: dict[str, dict] = {
             "B-Force writes and checks the questions. Every answer comes with its source.",
         ],
     },
+    "privacy": {
+        "title": ("Privacy | Netto", "Privacy | Netto"),
+        "description": (
+            "What Netto saves when you play, what an account adds, and how to remove it. No ads, no cookies.",
+            "Wat Netto bewaart als je speelt, wat er bij een account bijkomt en hoe je het weghaalt. Geen advertenties, geen cookies.",
+        ),
+        "h1": "Privacy",
+        "body": ["What Netto saves when you play, what an account adds, and how to remove it."],
+    },
 }
 
 # Pagina's die bestaan maar geen zoekresultaat horen te zijn.
 # Zelfde vorm als PAGES; ontbrekende velden vallen terug op de startpagina.
 UTILITY_PAGES: dict[str, dict] = {
     "settings": {"title": ("Settings | Netto", "Instellingen | Netto"), "h1": "Settings"},
+    "submit-question": {"title": ("Suggest a question | Netto", "Stuur een vraag in | Netto"), "h1": "Suggest a question"},
+    "practice": {
+        "title": ("Practice puzzle – learn to play Netto", "Oefenpuzzel – leer Netto spelen"),
+        "description": (
+            "Two questions you probably know, one you probably don't. Let the sum do the rest.",
+            "Twee vragen die je vast weet, en één die je vast niet weet. De som doet de rest.",
+        ),
+        "h1": "Practice puzzle",
+    },
+    "account": {"title": ("Account | Netto", "Account | Netto"), "h1": "Account"},
     "stats": {"title": ("Statistics | Netto", "Statistieken | Netto"), "h1": "Statistics"},
     "admin": {"title": ("Admin | Netto", "Beheer | Netto"), "h1": "Admin"},
 }

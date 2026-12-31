@@ -1,9 +1,14 @@
 // Alleen laden voor de drie puzzels met een eigen wereld.
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
-import { FlightWorld, TowerWorld, StackFinale } from './lengths.js';
-import { FetchFinale } from './sums.js';
-import { DialWorld, RelayFinale } from './time.js';
-import { fmt } from './taal.js';
+import { LaunchWorld, launchPieces } from './launchpad.js';
+import { LitterWorld } from './litter.js';
+import { HopWorld } from './firsthop.js';
+import { reveals } from './reveal.js';
+import { ZooWorld, face, board, zooPieces } from './zoo.js';
+import { KittyHawkWorld, kittyPieces } from './kittyhawk.js';
+import { PaperWorld } from './glider.js';
+import { shell } from './paperhall.js';
+import { gently } from './slow.js';
 import { worldColours } from './puzzles.js';
 import { tools } from './mini/kit.js';
 
@@ -23,107 +28,62 @@ const signs = {
       jet.matrixWorldNeedsUpdate = true;
     };
   },
-  // Stopwatch: een rode plus op de plek van een stip, en twee tekens in de wijzerplaat naast de 60.
+  // Dierentuin: in de palen en planken van het hek gebrand.
   'time-elephant'(world, { sign }) {
-    for (const [minute, mark, r, color] of [[50, '+', 3.71, '#d9503f'], [54.6, '×', 1.95, '#c9a765'], [5.4, '÷', 1.95, '#c9a765']]) {
-      const a = minute / 60 * Math.PI * 2;
-      sign(world.scene, color, mark, Math.sin(a) * r, .012, -Math.cos(a) * r, .28, .03).rotation.x = -Math.PI / 2;
+    for (const [mark, { x, y, z, a }, size] of [['+', face(2), .19], ['÷', board(2), .15], ['×', board(5), .15], ['−', face(6), .19]]) {
+      sign(world.fence, '#5b3420', mark, x, y, z, size, .012).rotation.y = a;
     }
   },
-  // Maanraket: rode tekens rond de tweede trap, geschilderd zoals de letters eronder. Maten in meters.
+  // Maanraket: rode tekens op de romp, geschilderd zoals de letters. Maten in meters.
   tower(world, { sign, group }) {
     const paint = group(world.rocket);
     paint.scale.setScalar(1 / 110.6);
-    for (const [i, mark] of [...'+×÷='].entries()) {
-      const a = (i + .5) * Math.PI / 2;
-      sign(paint, '#cf3a31', mark, Math.sin(a) * 4.95, 55.5, Math.cos(a) * 4.95, 3.5, .5).rotation.y = a;
+    for (const [mark, a, y, r, size] of [['+', .63, 57.6, 5.06, 3.1], ['×', 1.3, 51.6, 5.06, 3.1], ['÷', .96, 79.7, 3.34, 2.3], ['=', .62, 16.7, 5.06, 2.7]]) {
+      sign(paint, '#c93a30', mark, Math.sin(a) * r, y, Math.cos(a) * r, size, .5).rotation.y = a;
     }
   },
 };
 
+// Zware onderdelen die tijdens het typen in hapjes klaargemaakt worden.
+const pieces = { tower:launchPieces, 'time-elephant':zooPieces, 'time-flyer':kittyPieces, 'time-paper':[shell] };
+
 export function scenes(puzzle, canvas, setColour) {
-  const stage = new Stage(canvas);
-  const dial = (who, bg) => () => new DialWorld(stage, who, puzzle.time, bg);
+  const stage = new Stage(canvas, 30);
   const types = {
     rate: () => new EarthWorld(stage),
-    litter: () => new PuppyWorld(stage),
+    litter: () => new LitterWorld(stage),
     fleet: () => new JetWorld(stage),
     dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
-    flight: () => new FlightWorld(stage),
-    tower: () => new TowerWorld(stage),
-    'time-elephant': dial('elephant', '#5b35c8'),
-    'time-flyer': dial('flyer', '#b4472a'),
-    'time-paper': dial('paper', '#1763c7'),
-    relay: () => new RelayFinale(stage, puzzle),
-    fetch: () => new FetchFinale(stage, puzzle.things),
-    stack: () => new StackFinale(stage),
+    flight: () => new HopWorld(stage),
+    tower: () => new LaunchWorld(stage),
+    'time-elephant': () => new ZooWorld(stage),
+    'time-flyer': () => new KittyHawkWorld(stage),
+    'time-paper': () => new PaperWorld(stage),
   };
   const made = new Map();
-  function show(key) {
-    if (!made.has(key)) made.set(key, types[key]());
-    const world = made.get(key);
-    setColour(worldColours[key]);
-    if (stage.world !== world) {
-      world.reset();
-      world.shownFor = null;
-      stage.show(world);
+  function make({ world:key, signs:marks }) {
+    if (!made.has(key)) {
+      made.set(key, types[key]());
+      if (marks) signs[key]?.(made.get(key), tools());
     }
-    return world;
+    return made.get(key);
   }
-  function look(item, n) {
-    const fresh = !made.has(item.world), w = show(item.world);
-    if (fresh && item.signs) signs[item.world]?.(w, tools());
-    if (w.shownFor !== n) { w.set(n); w.shownFor = n; }
-  }
-
-  // De originele onthulling telt het eerste antwoord uit en speelt daarna de som.
-  async function reveal({ guesses, truth, on, say, set, done }) {
-    const it = puzzle.items[0], n1 = truth[0], beats = puzzle.beats;
-    await stage.wait(1);
-    const world = show(it.world);
-    on(0);
-    world.reset();
-    world.set(guesses[0]);
-    await stage.wait(.9);
-    world.freeze();
-    await stage.wait(.6);
-    const step = Math.max(1, Math.round(n1 / 60));
-    const beat = it.speed ? step / it.speed : Math.min(.45, 2.6 / (n1 / step));
-    for (let n = 0; n < n1;) {
-      n = Math.min(n1, n + step);
-      world.add(n - 1);
-      set(0, n);
-      await stage.wait(beat);
+  // Het resultaat is klaar zodra een nieuw beeld er staat. real = het echte getal bij de onthulling.
+  function show(item, n, real = false) {
+    const world = make(item), fresh = world !== stage.world, state = n + (real ? '!' : '');
+    if (fresh) setColour(worldColours[item.world]);
+    if (world.state !== state) {
+      if (fresh) world.reset();
+      world.set(n, real);
+      world.state = state;
+      stage.dirty = true;
     }
-    if (guesses[0] > n1) world.poof();
-    say(fmt(n1) + ' ' + it.is);
-    await stage.wait(1.7);
-    const finale = show(puzzle.finale);
-    finale.reset();
-    on(1);
-    say(beats.a);
-    finale.play(truth, guesses, (key, n) => {
-      if (key === 'b') { set(1, n); if (n === 1 && beats.b) say(beats.b); }
-      if (key === 'lift') { say(beats.lift); on(puzzle.op === '+' ? 1 : 2); }
-      if (key === 'c') {
-        set(2, n);
-        if (puzzle.op === '×' && n <= truth[1] + 2) { say(beats.lift); on(2); }
-      }
-      if (key === 'done') {
-        truth.forEach((v, i) => set(i, v));
-        say(beats.done);
-        stage.wait(1.8).then(() => { finale.after?.(); done(); });
-      }
-    });
+    if (fresh) return stage.show(world);
   }
-  function skip({ truth, guesses }) {
-    stage.clearTimers();
-    const f = show(puzzle.finale);
-    f.reset();
-    f.play(truth, guesses, k => {
-      if (k === 'done') { stage.speed = 1; f.after?.(); }
-    });
-    stage.speed = 14;
-  }
-  return { look, reveal, skip };
+  // Bouwt een beeld dat straks pas aan de beurt is.
+  const prepare = async item => {
+    await gently(pieces[item.world], () => made.has(item.world));
+    stage[pieces[item.world] ? 'rehearse' : 'prepare'](make(item));
+  };
+  return { look:show, prepare, ...reveals(stage, canvas, show, make) };
 }

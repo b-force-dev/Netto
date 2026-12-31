@@ -1,7 +1,6 @@
--- Andere spelers: vergelijken na de Daily en de ranglijst (site/others.js, site/board.js).
--- Draaien in de SQL Editor van Supabase. Nog een keer draaien kan geen kwaad.
+-- Andere spelers: vergelijken na de Daily (site/others.js). Namen en de ranglijst staan in accounts.sql.
+-- Draaien in de SQL Editor van Supabase, vóór accounts.sql. Nog een keer draaien kan geen kwaad.
 -- Bewaart per dag en willekeurig spelernummer één uitslag: drie gokken en de score.
--- Een naam staat er alleen bij als de speler die zelf voor de ranglijst invult.
 begin;
 create schema if not exists netto_private;
 create table if not exists netto_private.daily_results (
@@ -13,8 +12,13 @@ create table if not exists netto_private.daily_results (
   -- Gespeeld op de dag zelf, volgens de klok van de speler. Ingehaalde dagen tellen niet voor de ranglijst.
   on_time boolean not null,
   created_at timestamptz not null default now(),
+  -- Op de dag zelf gespeeld volgens de browser, ook als de uitslag pas later binnenkwam. Alleen voor de eigen kalender.
+  own_day boolean not null default false,
   primary key (day, player)
 );
+-- Stond de tabel er al van vóór de accounts, dan komt de kolom er hier bij.
+alter table netto_private.daily_results add column if not exists own_day boolean not null default false;
+update netto_private.daily_results set own_day = true where on_time and not own_day;
 create index if not exists daily_results_player on netto_private.daily_results (player, day);
 create index if not exists daily_results_created on netto_private.daily_results (created_at);
 alter table netto_private.daily_results enable row level security;
@@ -30,13 +34,25 @@ create table if not exists netto_private.daily_senders (
 alter table netto_private.daily_senders enable row level security;
 revoke all on netto_private.daily_senders from anon, authenticated;
 
+-- Het internetadres. Bij IPv6 krijgt één aansluiting een heel netwerk, vaak een /48 of /56; daar telt de /48.
+create or replace function netto_private.visitor()
+returns text language plpgsql stable set search_path = '' as $$
+declare
+  headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
+  address text := btrim(coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for', ''));
+begin
+  return case when family(address::inet) = 6 then network(set_masklen(address::inet, 48))::text else host(address::inet) end;
+exception when invalid_text_representation then return address;
+end $$;
+
+revoke all on function netto_private.visitor() from public, anon, authenticated;
+
 create or replace function public.netto_daily_compare(
   p_day date, p_player uuid, p_puzzle integer, p_g1 integer, p_g2 integer, p_g3 integer, p_score integer, p_offset integer
 ) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   mine smallint;
-  headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
-  address text := coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for');
+  address text := nullif(netto_private.visitor(), '');
   this_hour timestamptz := date_trunc('hour', now());
   sent integer;
 begin
@@ -59,9 +75,9 @@ begin
     if sent > 300 then return null; end if;
   end if;
   -- Alleen de eerste uitslag telt.
-  insert into netto_private.daily_results(day, player, puzzle, g1, g2, g3, score, on_time)
-    select p_day, p_player, p_puzzle, p_g1, p_g2, p_g3, p_score,
-      (now() at time zone 'utc' + make_interval(mins => p_offset))::date = p_day
+  insert into netto_private.daily_results(day, player, puzzle, g1, g2, g3, score, on_time, own_day)
+    select p_day, p_player, p_puzzle, p_g1, p_g2, p_g3, p_score, today.here = p_day, today.here = p_day
+    from (select (now() at time zone 'utc' + make_interval(mins => p_offset))::date as here) today
     -- En een rem voor iedereen samen, zodat de database niet zomaar volloopt.
     where (select count(*) from (select from netto_private.daily_results where created_at > now() - interval '1 hour' limit 20000) recent) < 20000
     on conflict do nothing;
@@ -82,71 +98,8 @@ begin
         percentile_disc(.5) within group (order by g3)))
     from netto_private.daily_results where day = p_day and puzzle = p_puzzle);
 end $$;
+-- De vorige versie: een naam op de ranglijst zonder account.
+drop function if exists public.netto_leaderboard_name(uuid, text);
 revoke all on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer,integer) from public;
 grant execute on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer,integer) to anon, authenticated;
-
--- De ranglijst. Een naam weghalen: update netto_private.daily_names set hidden = true where name = '…';
-create table if not exists netto_private.daily_names (
-  player uuid primary key,
-  name text not null,
-  hidden boolean not null default false,
-  created_at timestamptz not null default now()
-);
-create unique index if not exists daily_names_name on netto_private.daily_names (lower(name));
-alter table netto_private.daily_names enable row level security;
-revoke all on netto_private.daily_names from anon, authenticated;
-
-create or replace function public.netto_leaderboard_name(p_player uuid, p_name text)
-returns text language plpgsql security definer set search_path = '' as $$
-declare
-  clean text := btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g'));
-  plain text := regexp_replace(translate(lower(clean), '013457', 'oieast'), '[^[:alpha:]]', '', 'g');
-begin
-  if p_player is null then raise exception 'Invalid player.' using errcode = '22023'; end if;
-  if clean = '' then
-    -- Een verborgen speler blijft verborgen.
-    delete from netto_private.daily_names where player = p_player and not hidden;
-    return 'ok';
-  end if;
-  if clean !~ '^[[:alnum:]][[:alnum:] _.-]{0,14}[[:alnum:]]$'
-    or plain ~ '(fuck|shit|cunt|bitch|nazi|hitler|nigg|fagg|rapist|porn|penis|vagina|kanker|hoer|neuk|kutwijf)'
-    or plain in ('admin', 'netto', 'moderator')
-    -- Alleen wie een Daily heeft gespeeld, kan een naam kiezen.
-    or not exists (select 1 from netto_private.daily_results where player = p_player) then
-    return 'invalid';
-  end if;
-  insert into netto_private.daily_names(player, name) values (p_player, clean)
-    on conflict (player) do update set name = excluded.name;
-  return 'ok';
-exception when unique_violation then return 'taken';
-end $$;
-
-create or replace function public.netto_leaderboard(p_day date, p_player uuid)
-returns jsonb language sql stable security definer set search_path = '' as $$
-  with played as (
-    select r.day, r.player, r.score, r.created_at, n.name
-    from netto_private.daily_results r join netto_private.daily_names n using (player)
-    where not n.hidden and r.on_time and r.day between p_day - 400 and p_day
-  ), today as (
-    select rank() over (order by score desc) as place, row_number() over (order by score desc, created_at, player) as line,
-      name, score::integer as value, player = p_player as you
-    from played where day = p_day
-  ), runs as (
-    -- Dagen op rij krijgen dezelfde start: de datum min het volgnummer.
-    select player, name, count(*)::integer as value, max(day) as last
-    from (select player, name, day, day - (row_number() over (partition by player order by day))::integer as start from played) d
-    group by player, name, start
-  ), streaks as (
-    select rank() over (order by value desc) as place, row_number() over (order by value desc, name) as line,
-      name, value, player = p_player as you
-    from runs where last >= p_day - 1
-  )
-  select jsonb_build_object(
-    'today', (select coalesce(jsonb_agg(jsonb_build_object('place', place, 'name', name, 'value', value, 'you', you) order by line), '[]')
-      from today where line <= 50 or you),
-    'streaks', (select coalesce(jsonb_agg(jsonb_build_object('place', place, 'name', name, 'value', value, 'you', you) order by line), '[]')
-      from streaks where line <= 50 or you));
-$$;
-revoke all on function public.netto_leaderboard_name(uuid,text), public.netto_leaderboard(date,uuid) from public;
-grant execute on function public.netto_leaderboard_name(uuid,text), public.netto_leaderboard(date,uuid) to anon, authenticated;
 commit;

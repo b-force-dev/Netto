@@ -16,14 +16,25 @@ function cat() {
   x.strokeStyle=INK.d; x.lineWidth=1.25; x.lineCap='round'; x.beginPath(); x.moveTo(5.5,13.2); x.bezierCurveTo(1.6,13.6,1.2,11,2.6,9.2); x.stroke(); oval(INK.w,2.6,9.1,.66,.7);
   box(INK.o,5,8.6,6,6,1.4); oval(INK.w,8,12.1,1.55,2.1); box(INK.d,5,14,2.1,2,.5); box(INK.d,8.9,14,2.1,2,.5); box(INK.w,5,15.2,2.1,.8,.3); box(INK.w,8.9,15.2,2.1,.8,.3); box(INK.o,3.9,9.7,1.6,3,.7); box(INK.o,10.5,9.7,1.6,3,.7);
   blob(INK.o,[[3,3.6],[3.05,0],[4,0],[6.4,2.6]]); blob(INK.o,[[13,3.6],[12.95,0],[12,0],[9.6,2.6]]); blob(INK.p,[[3.75,2.4],[3.8,1.05],[5.1,2.4]]); blob(INK.p,[[12.25,2.4],[12.2,1.05],[10.9,2.4]]);
-  box(INK.o,2.9,2,10.2,6.3,2.6); box(INK.d,7.4,2,1.2,1.5,.3); oval(INK.w,8,7.05,2.9,1.35); oval(INK.k,5.5,5.05,.62,1.12); oval(INK.k,10.5,5.05,.62,1.12); oval('#ffffff',5.68,4.6,.2,.28); oval('#ffffff',10.68,4.6,.2,.28); blob(INK.k,[[7.05,6.05],[8.95,6.05],[8,7.0]]);
+  box(INK.o,2.9,2,10.2,6.3,2.6); box(INK.d,7.4,2,1.2,1.5,.3); oval(INK.w,8,7.05,2.9,1.35);
   box(INK.b,4,8.05,8,1.75,.7); box(INK.n,4,9.2,8,.6,.3); box(INK.b,10.1,9,1.75,3.2,.45); box(INK.n,10.1,11.5,1.75,.7,.25);
-  const data=x.getImageData(0,0,n,n).data; return drawing={ c,data,n };
+  
+  // Ogen en neus horen alleen bij het fijne beeld; op een grof raster worden ze apart gezet.
+  const bare=x.getImageData(0,0,n,n).data; oval(INK.k,5.5,5.05,.62,1.12); oval(INK.k,10.5,5.05,.62,1.12); oval('#ffffff',5.68,4.6,.2,.28); oval('#ffffff',10.68,4.6,.2,.28); blob(INK.k,[[7.05,6.05],[8.95,6.05],[8,7.0]]);
+  return drawing={ c,data:x.getImageData(0,0,n,n).data,bare,n };
+}
+// Op elk grof raster staan de ogen even groot en recht tegenover elkaar, met de neus precies in het midden.
+function features(n) {
+  const u=n/16, set=new Set(), fill=(x,y,w,h)=>{ for (let j=0; j<h; j++) for (let i=0; i<w; i++) { set.add((y+j)*n+x+i); set.add((y+j)*n+n-1-x-i); } };
+  const w=Math.max(1,Math.round(1.2*u)), h=Math.max(1,Math.round(2.2*u)), x=Math.max(1,Math.round(5.5*u-w/2)), y=Math.round(5.05*u-h/2); fill(Math.min(x,Math.floor((n-1)/2)-w),y,w,h);
+  if (n>7) { const half=Math.max(1,Math.round(.95*u+(n%2)*.5)), tall=Math.max(1,Math.round(.95*u)), top=Math.max(y+h,Math.round(6.05*u)); for (let j=0; j<tall; j++) { const wide=Math.max(1,half-j); fill(Math.ceil(n/2)-wide,top+j,wide,1); } }
+  return set;
 }
 // Eén raster van n rijen: per vak wint de kleur die er het meest in voorkomt.
 function sample(n) {
-  const { data,n:N }=cat(), q=N/n, S=6, out=[];
+  const all=cat(), { n:N }=all, own=n>4&&n<40, data=own?all.bare:all.data, q=N/n, S=6, out=[], dark=own?features(n):null;
   for (let j=0; j<n; j++) for (let i=0; i<n; i++) {
+    if (dark?.has(j*n+i)) { out.push([i,j,.106,.086,.149]); continue; }
     const votes=new Map(); for (let b=0; b<S; b++) for (let a=0; a<S; a++) { const p=4*(Math.floor((j+(b+.5)/S)*q)*N+Math.floor((i+(a+.5)/S)*q)), key=data[p+3]<128?-1:(data[p]>>3)<<10|(data[p+1]>>3)<<5|data[p+2]>>3; const v=votes.get(key)||{ c:0,p }; v.c++; votes.set(key,v); }
     let best=null, solid=0; for (const [key,v] of votes) if (key>=0) { solid+=v.c; if (!best||v.c>best.c) best=v; }
     if (solid>=S*S*.5||n===1) out.push([i,j,data[best.p]/255,data[best.p+1]/255,data[best.p+2]/255]);

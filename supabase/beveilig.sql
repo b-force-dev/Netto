@@ -45,7 +45,7 @@ alter default privileges for role postgres in schema public revoke execute on fu
 create or replace function netto_private.usage_cap()
 returns trigger language plpgsql set search_path = '' as $$
 begin
-  if (select count(*) from (select from netto_private.usage_events where day = new.day limit 50000) today) >= 50000 then return null; end if;
+  if (select count(*) from (select from netto_private.usage_events where day = new.day limit 20000) today) >= 20000 then return null; end if;
   return new;
 end $$;
 drop trigger if exists usage_cap on netto_private.usage_events;
@@ -53,8 +53,8 @@ create trigger usage_cap before insert on netto_private.usage_events for each ro
 
 commit;
 
--- Controle: deze lijst hoort alleen is_admin, netto_admin_*, netto_daily_compare, netto_inbox_*, netto_keur_*,
--- netto_leaderboard, netto_leaderboard_name en netto_track te tonen.
+-- Controle: deze lijst hoort alleen is_admin, netto_account_*, netto_admin_*, netto_daily_compare, netto_inbox_*, netto_keur_*,
+-- netto_leaderboard, netto_submit_question, netto_count, netto_news en netto_track te tonen.
 select p.proname as functie, has_function_privilege('anon', p.oid, 'execute') as zonder_inloggen
 from pg_proc p where p.pronamespace = 'public'::regnamespace
   and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))

@@ -1,4 +1,4 @@
-import { dateKey, isDate, streak } from './rules.js';
+import { asDate, dateKey, firstDay, isDate, shiftDay, streak, valid } from './rules.js';
 
 // Een eigen sleutel per ronde, zodat twee tabbladen elkaars scores niet overschrijven.
 const prefix = 'netto.site.1.';
@@ -9,51 +9,79 @@ function offline() {
   document.documentElement.dataset.storage = 'off';
 }
 export const canSave = () => available;
+// Een uitslag zonder score of tijdstip is kapot. Die dag telt dan als nog niet gespeeld.
+const broken = (key, value) => key.startsWith('result.') && !(Number.isFinite(value?.when) && Number.isFinite(value.score));
 export function read(key, fallback = null) {
   let raw;
-  try { raw = available ? localStorage.getItem(prefix + key) : memory.get(key); }
-  catch { offline(); raw = memory.get(key); }
+  try { raw = localStorage.getItem(prefix + key); } catch { offline(); }
+  // Volle opslag kun je nog wel lezen. Wat er niet meer in past, staat zolang in het geheugen.
+  if (!available && memory.has(key)) raw = memory.get(key);
   if (raw == null) return fallback;
-  try { return JSON.parse(raw) ?? fallback; } catch { return fallback; }
+  try {
+    const value = JSON.parse(raw) ?? fallback;
+    return broken(key, value) ? fallback : value;
+  } catch { return fallback; }
 }
 export function write(key, value) {
   const raw = JSON.stringify(value);
-  if (value == null) memory.delete(key);
-  else memory.set(key, raw);
-  if (!available) return;
+  memory.set(key, value == null ? null : raw);
   try {
     if (value == null) localStorage.removeItem(prefix + key);
     else localStorage.setItem(prefix + key, raw);
   } catch { offline(); }
 }
 function keys() {
-  try {
-    if (available) return Object.keys(localStorage).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length));
-  } catch { offline(); }
-  return [...memory.keys()];
+  let all = [];
+  try { all = Object.keys(localStorage).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length)); } catch { offline(); }
+  return available ? all : [...new Set([...all, ...memory.keys()])];
 }
+export const coarse = Boolean(globalThis.matchMedia?.('(pointer:coarse)').matches);
 export const settings = () => ({
   motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   worlds: true,
   calculator: true,
+  keys: coarse,
   ...read('options', {}),
 });
 export const configure = change => write('options', { ...settings(), ...change });
 export function clearProgress() {
-  // De plek op de ranglijst blijft. Daar kun je je naam zelf weghalen.
-  for (const k of keys()) if (!['options', 'player', 'name', 'sent'].includes(k)) write(k, null);
+  for (const k of keys()) if (k !== 'options') write(k, null);
+}
+// Bij uitloggen: de voortgang van dat account weg uit deze browser, alleen voor dagen die veilig op de server staan.
+export function forget(days) {
+  const gone = new Set([...days.map(day => 'result.daily.' + day), 'account', 'player', 'sent', 'synced']);
+  for (const k of keys()) if (gone.has(k) || k.startsWith('draft.')) write(k, null);
 }
 export function record(mode, key, result) {
   const path = 'result.' + mode + '.' + key;
-  if (!read(path)) write(path, { ...result, when: Date.now() });
+  if (!read(path)) write(path, { ...result, when: Date.now(), onTime: key === dateKey() });
   write('draft.' + mode + '.' + key, null);
 }
 export function results(mode) {
   const start = 'result.' + mode + '.';
-  return keys().filter(k => k.startsWith(start)).map(k => ({
-    ...read(k), key: k.slice(start.length),
-  })).filter(r => Number.isFinite(r.when) && Number.isFinite(r.score))
+  return keys().filter(k => k.startsWith(start) && read(k)).map(k => ({ ...read(k), key: k.slice(start.length) }))
     .sort((a, b) => b.when - a.when);
 }
-export const dailyDays = () => results('daily').filter(r => isDate(r.key) && r.key === dateKey(new Date(r.when))).map(r => r.key);
+// Op de dag zelf gespeeld. Oude uitslagen hebben alleen een tijdstip; onTime klopt ook na een reis of vanaf een ander apparaat.
+const onTime = r => r.onTime ?? r.key === dateKey(new Date(r.when));
+export const dailyDays = () => results('daily').filter(r => isDate(r.key) && onTime(r)).map(r => r.key);
 export const dailyStreak = () => streak(dailyDays());
+
+// Uitslagen die nog niet in het account staan, in de vorm die supabase/accounts.sql leest.
+// Ook een dag die daar als ingehaald staat, maar hier op tijd is gespeeld: anders klopt de reeks elders niet.
+export function unsaved(saved) {
+  const known = new Map(saved.map(r => [r.day, r.own]));
+  return results('daily').filter(r => isDate(r.key) && r.key >= firstDay && r.key <= dateKey() && valid(r.id, 9999)
+    && r.guesses?.length === 3 && r.guesses.every(n => valid(n, 999999999)) && Number.isInteger(r.score) && r.score >= 0 && r.score <= 100
+    && (!known.has(r.key) || !known.get(r.key) && onTime(r)))
+    .map(({ key, id, guesses:[g1, g2, g3], score, ...r }) => ({ day:key, puzzle:id, g1, g2, g3, score, own:onTime({ key, ...r }) }));
+}
+// Uitslagen van de server erbij. Wat hier al staat, blijft staan. Geeft de nieuwe dagen terug.
+export function fill(saved) {
+  return saved.filter(({ day, puzzle, guesses, score, own }) => {
+    const path = 'result.daily.' + day;
+    if (!isDate(day) || read(path) || !Number.isInteger(score) || !Array.isArray(guesses)) return false;
+    write(path, { id:puzzle, score, guesses, onTime:own, when:asDate(own ? day : shiftDay(day, 1)).getTime() });
+    return true;
+  }).map(r => r.day);
+}

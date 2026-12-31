@@ -5,7 +5,7 @@ export const operations = {
   '×': { calc: (a, b) => a * b, solve: (i, [a, b, c]) => [c / b, c / a, a * b][i] },
   '÷': { calc: (a, b) => a / b, solve: (i, [a, b, c]) => [b * c, a / c, a / b][i] },
 };
-export const limit = p => p.items.some(it => it.truth > 99999) ? 999999999 : 99999;
+export const limit = p => p.items.some(it => it.truth > 999999) ? 999999999 : 999999;
 export const valid = (x, max) => Number.isInteger(x) && x > 0 && x <= max;
 
 export function fits({ op }, values) {
@@ -19,8 +19,6 @@ export function target({ op }, values, i) {
 }
 
 export const near = (a, b) => Math.min(a, b) / Math.max(a, b);
-export const heat = (a, b) => a === b ? 2 : near(a, b) >= .8 ? 1 : 0;
-export const squares = (v, truth) => v.map((x, i) => ['⬛', '🟨', '🟩'][heat(x, truth[i])]).join('');
 export function score(v, truth) {
   const ratio = v.reduce((sum, x, i) => sum + near(x, truth[i]), 0) / truth.length;
   return ratio === 1 ? 100 : Math.min(99, Math.round(100 * ratio));
@@ -42,12 +40,19 @@ export function shiftDay(key, n) {
   return dateKey(d);
 }
 
-// De eerste Daily. Nieuwe puzzels komen achteraan, zodat gespeelde dagen niet veranderen.
-export const firstDay = '2026-12-27';
-const dailyOrder = [1, 5, 13, 2, 6, 14, 3, 10, 17, 7, 4, 15, 8, 11, 18, 12, 9, 16];
+// De eerste Daily. Op de dag van de lancering begint de kalender opnieuw: de proefdagen ervoor verklappen anders antwoorden van later.
+const trial = '2026-12-27', launch = '2027-01-11';
+export const firstDay = dateKey() >= launch ? launch : trial;
+// Een nieuwe volgorde krijgt een eigen begindag, zodat gespeelde dagen niet veranderen.
+const orders = [
+  // Vanaf de lancering: de sterkste eerst, en hetzelfde onderwerp of rekenteken niet vlak na elkaar.
+  [launch, [1, 3, 9, 19, 36, 42, 13, 43, 2, 12, 18, 25, 26, 40, 6, 44, 10, 28, 35, 21, 5, 32, 37, 14, 17, 23, 30, 11, 24, 16, 34, 4, 22, 7, 15, 33, 27, 20, 39, 45]],
+  [trial, [1, 5, 13, 2, 6, 14, 3, 10, 17, 4, 15, 37, 11, 18, 12]],
+];
 export function dailyId(key) {
-  const d = dayIndex(key) - dayIndex(firstDay);
-  return dailyOrder[((d % dailyOrder.length) + dailyOrder.length) % dailyOrder.length];
+  const [start, ids] = orders.find(([day]) => key >= day) || orders.at(-1);
+  const d = dayIndex(key) - dayIndex(start);
+  return ids[((d % ids.length) + ids.length) % ids.length];
 }
 
 export function streak(keys, today = dateKey()) {

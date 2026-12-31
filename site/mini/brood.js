@@ -91,7 +91,7 @@ function braid() {
   const m=new THREE.CanvasTexture(c); m.colorSpace=THREE.SRGBColorSpace; m.anisotropy=8; return m;
 }
 
-const ORBIT=2.399963, WIDE=3.95, FRONT=7, crowd=n=>.21-.1*Math.min(1,Math.max(0,(n-420)/1300)), base=big=>.92*big;
+const ORBIT=2.399963, WIDE=3.95, FRONT=7, crowd=n=>.215-.13*n/(n+1600), base=big=>.92*big;
 // Eerst een halve kring vooraan, daarna steeds ruimere ringen. Het kleed blijft even groot.
 function measure(n) {
   const big=1.9-.45*n/(n+60); let size=1.35;
@@ -114,17 +114,17 @@ export function kittens(root,kit) {
   head.scale.setScalar(1.06);
   const clock={value:0}, fur=coats(clock), packs=[];
   const pack=(p,k)=>packs[p*3+k]??=(()=>{ const g=(shapes.k[p*3+k]??=kitten(p,k)).clone(), most=LIMITS[k], seed=new Float32Array(most*3); for (let i=0; i<most; i++) { seed[i*3]=rnd(i*11+p*5+2); seed[i*3+1]=rnd(i*7+p+1); seed[i*3+2]=p===3?0:1; } g.setAttribute('aSeed',new THREE.InstancedBufferAttribute(seed,3)); return batch(all,g,fur,most); })();
-  const dots=new THREE.InstancedMesh(blotGeo(),blotMaterial('#0c1f2a',.5),420); dots.count=0; dots.frustumCulled=false; dots.renderOrder=1; all.add(dots);
+  const dots=new THREE.InstancedMesh(blotGeo(),blotMaterial('#0c1f2a',.5),900); dots.count=0; dots.frustumCulled=false; dots.renderOrder=1; all.add(dots);
   let want=0, now=0, drawn=-1, big=1.95; const at=new THREE.Vector2(), one=new THREE.Object3D();
   function lay() {
-    const m=measure(now), count=Math.ceil(now), k=want<=LIMITS[0]?0:want<=LIMITS[1]?1:2; big=now?m.big:1.95;
-    const by=[[],[],[],[]]; for (let i=0; i<count; i++) by[POSES[i%POSES.length]].push(i);
-    packs.forEach((p,q)=>{ if (p&&q%3!==k) p.update(0); });
-    by.forEach((l,p)=>{ if (l.length||packs[p*3+k]) pack(p,k).update(l.length,(o,j)=>{
+    const m=measure(now), count=Math.ceil(now), near=want<=LIMITS[0]; big=now?m.big:1.95;
+    // Boven de 420 stappen de achterste kittens één voor één over op een lichter model, zodat er nooit iets verspringt.
+    const fine=LIMITS[1]*(1-.9*Math.min(1,Math.max(0,want-LIMITS[1])/1100)), by=Array.from({length:12},()=>[]); for (let i=0; i<count; i++) by[POSES[i%POSES.length]*3+(near?0:i<fine?1:2)].push(i);
+    by.forEach((l,q)=>{ const p=q/3|0; if (l.length||packs[q]) pack(p,q%3).update(l.length,(o,j)=>{
       const i=l[j]; spot(i,big,m,at); const grow=Math.min(1,Math.max(.05,(now-i)*.4+(now===want?1:.1)));
       o.position.set(at.x,.012,at.y); o.rotation.y=at.x*-.05+(rnd(i*3+1)-.5)*(p===2?2.4:1.2)+(p===2?.5:0);
       const s=m.size*(.94+.2*rnd(i+5))*grow; o.scale.set(s,s*(2-grow),s); return PAINT[Math.floor(rnd(i*13+4)*PAINT.length)]; }); });
-    dots.count=Math.min(count,420); for (let i=0; i<dots.count; i++) { spot(i,big,m,at); one.position.set(at.x,.016,at.y); one.scale.set(m.size*.42,1,m.size*.4); one.updateMatrix(); dots.setMatrixAt(i,one.matrix); } dots.instanceMatrix.needsUpdate=true;
+    dots.count=Math.min(count,900); for (let i=0; i<dots.count; i++) { spot(i,big,m,at); one.position.set(at.x,.016,at.y); one.scale.set(m.size*.42,1,m.size*.4); one.updateMatrix(); dots.setMatrixAt(i,one.matrix); } dots.instanceMatrix.needsUpdate=true;
   }
   return {
     height:7.0,width:8.7,dir:[.4,4.5,10],look:[0,-.75,0],halo:'#ffc08f',

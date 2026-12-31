@@ -35,7 +35,7 @@ CACHE = os.path.join(WORTEL, 'fotos', 'assets', 'controle')
 VELLEN = os.path.join(WORTEL, 'fotos', 'contactvellen')
 KOLOMMEN, RIJEN = 5, 4
 CEL = 300
-AGENT = 'Netto-fotocontrole/1.0 (penoftafel@gmail.com)'
+AGENT = 'photo-check/1.0'
 
 try:
     import certifi

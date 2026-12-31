@@ -49,7 +49,7 @@ WORTEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REVIEW = os.path.join(WORTEL, 'vragen', 'vragen_review_compleet.xlsx')
 FOTOS = os.path.join(WORTEL, 'fotos')
 UIT = os.path.join(FOTOS, 'onderwerpfotos_bulk.json')
-AGENT = 'Netto-fotozoeker/1.0 (penoftafel@gmail.com) fotokeuze voor een quizspel'
+AGENT = 'photo-search/1.0'
 PAUZE = 0.35   # ruim onder de tien verzoeken per seconde die Wikipedia toestaat
 GROEP = 50     # Commons neemt vijftig titels per verzoek
 

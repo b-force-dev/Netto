@@ -120,15 +120,15 @@ export function phoneScale(root,kit) {
   const mobile=phone(pans[0],kit); mobile.position.set(.1,6.15+7.38,.4); mobile.rotation.set(-.07,.34,0,'YXZ');
   blot(pans[0],3.7,1.5,'#5a2f10',.6,6.24).position.z=.3;
   const pile=batch(pans[1],weight(),skin,MANY);
-  let spots=[], count=0, tilt=.155, speed=0, drop=0;
+  let spots=[], count=0, tilt=.155, speed=0, drop=0, still=false;
   return {
     height:7.0,width:8.1,dir:[.5,2.1,10],look:[0,-.05,0],halo:'#7fc4ff',
-    set(n) {
-      const was=spots.length; count=n; spots=n?laid(n):[]; drop=was?.35:1;
+    set(n,real) {
+      still=!!real; const was=spots.length; count=n; spots=n?laid(n):[]; drop=was?.35:1;
     },
     update(t,dt) {
-      // Zonder gewichten hangt de telefoon laag. Met gewichten veert de balans naar het midden.
-      const goal=count?0:.155;
+      // Zonder gewichten hangt de telefoon laag. Met gewichten blijft hij zacht schommelen; pas bij de onthulling staat hij stil.
+      const goal=!count?.155:still?0:.062*Math.sin(t*1.25+.9);
       if (dt) for (let i=0; i<3; i++) { const h=dt/3; speed+=((goal-tilt)*42-speed*4.6)*h; tilt+=speed*h; } else { tilt=goal; speed=0; }
       drop+=(0-drop)*glide(dt,9);
       lever.rotation.z=tilt;

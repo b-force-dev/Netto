@@ -1,7 +1,7 @@
 /* Gedeelde navigatie op de site en in de werelden. */
 .nav-keys { display:flex; flex:none; gap:7px; align-items:center; margin-right:6px }
-.nav-keys .nav-key, #sidebar .nav-key {
-  padding:0; display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:12px;
+.nav-keys .nav-key, :is(#sidebar,#float) .nav-key {
+  padding:0; display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:12px;
   color:inherit; background:var(--tile); text-decoration:none; transition:background .15s;
 }
 .nav-key .icon { width:21px; height:21px }
@@ -10,72 +10,87 @@
 .playing .nav-keys { margin-right:4px }
 .playing .nav-key { width:39px; height:39px; border-radius:11px; background:var(--key) }
 .playing #brand { letter-spacing:-.04em }
-html:has(#sidebar[open]) { overflow:hidden }
-#sidebar {
-  --fg:#fff; --hot:#fff; --drawer:#124891;
-  position:fixed; z-index:8; inset:0 auto 0 0; overflow:auto; overscroll-behavior:contain;
-  margin:0; height:100dvh; width:328px; max-width:calc(100vw - 44px); max-height:none;
-  padding:0 15px max(16px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
-  border:0; border-radius:0; box-shadow:16px 0 64px #021a3f55;
-  color:#fff; background:var(--drawer); text-align:left; scrollbar-width:thin; scrollbar-color:#ffffff40 transparent;
+html:has(#sidebar[open],#float[open]) { overflow:hidden }
+/* Een los paneel in de kleur van de pagina, met de sluitknop op de plek van de menuknop. */
+:is(#sidebar,#float) {
+  --fg:#fff; --panel:color-mix(in srgb,var(--bg) 80%,#04102c); --key:var(--tile);
+  position:fixed; z-index:8; inset:12px auto auto 12px; overflow:auto; overscroll-behavior:contain;
+  margin:0; width:min(400px,100vw - 16px); max-width:none; height:auto; max-height:calc(var(--available-height,100dvh) - 24px);
+  padding:0 12px 12px; border:0; border-radius:28px; box-shadow:0 24px 70px #020f2a80;
+  color:#fff; background:var(--panel); text-align:left; scrollbar-width:thin; scrollbar-color:#ffffff40 transparent;
 }
-#sidebar[open] { animation:drawer-in .19s cubic-bezier(.15,.8,.25,1) }
-#sidebar::backdrop { background:#031c43a8; backdrop-filter:blur(5px); animation:veil-in .19s ease-out }
-@keyframes drawer-in { from { transform:translateX(-100%) } }
+:is(#sidebar,#float)[open] { animation:drawer-in .19s cubic-bezier(.15,.8,.25,1) }
+:is(#sidebar,#float)::backdrop { background:#031c4380; animation:veil-in .19s ease-out }
+@keyframes drawer-in { from { opacity:0; transform:translateX(-28px) } }
 @keyframes veil-in { from { opacity:0 } }
 #sidebar .drawer-head {
   position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between;
-  padding:calc(14px + env(safe-area-inset-top)) 3px 13px 10px; background:var(--drawer);
+  margin-inline:-12px; padding:13px 22px 11px 12px; background:var(--panel);
 }
-#sidebar .drawer-head a { font:400 31px/1 var(--head); color:inherit; letter-spacing:-.055em; text-decoration:none }
-#sidebar nav { display:grid; gap:2px; padding-top:11px }
-#sidebar h2 {
-  margin:14px 0 3px; padding:0 13px; font:700 14px/1.6 var(--text);
-  color:#cfe1fa;
+#sidebar .drawer-head a { font:400 25px/1 var(--head); color:inherit; letter-spacing:-.05em; text-decoration:none }
+#sidebar nav { display:grid; gap:10px }
+#sidebar :is(section,.tiles a) { background:var(--tile); border-radius:18px }
+#sidebar nav a { color:inherit; text-decoration:none }
+#sidebar nav a:focus-visible { outline:2px solid #fff; outline-offset:2px }
+#sidebar small { font-size:14px; font-weight:500; color:#ffffffd0 }
+#sidebar .today {
+  display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 16px 15px 18px; border-radius:18px;
+  background:#fff; color:var(--bg); font:400 27px/1.1 var(--head); letter-spacing:-.03em;
 }
-#sidebar nav a {
-  display:flex; gap:13px; align-items:center; width:100%; min-height:44px; padding:5px 13px;
-  border-radius:11px; text-decoration:none; color:inherit; font-size:17px; font-weight:700; scroll-margin-top:88px;
-}
-#sidebar nav .icon { width:19px; height:19px; color:#cfe1fa }
-#sidebar nav a[aria-current] { background:var(--tile-on) }
-#sidebar nav a:focus-visible { outline:2px solid white; outline-offset:-2px }
+#sidebar .today span { display:grid; gap:4px }
+#sidebar .today small { font-family:var(--text); letter-spacing:0; color:inherit; opacity:.85 }
+#sidebar .today b { font:inherit; display:flex; align-items:baseline }
+#sidebar .today .icon { width:27px; height:27px }
+#sidebar .more { display:flex; align-items:center; gap:10px; min-height:48px; padding:4px 12px 4px 16px; border-radius:18px; font-size:17px; font-weight:700 }
+#sidebar .more>span { margin-left:auto; display:flex; align-items:center; gap:4px; font-size:14px; font-weight:600; color:#ffffffd0 }
+#sidebar .more .icon { width:19px; height:19px }
+#sidebar .more>span .icon { width:16px; height:16px }
+#sidebar .week { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; padding:0 12px 12px }
+#sidebar .week>* { display:grid; justify-items:center; gap:1px; padding:6px 0 7px; border-radius:11px; font-variant-numeric:tabular-nums }
+#sidebar .week a { background:var(--tile) }
+#sidebar .week span { opacity:.5 }
+#sidebar .week b { font-size:16px }
+#sidebar .week .done { background:#fff; color:var(--bg) }
+#sidebar .week .done small { color:inherit }
+#sidebar .week [data-today]:not(.done) { box-shadow:inset 0 0 0 2px #fff }
+#sidebar .top { margin:0; padding:0 16px 8px; list-style:none }
+#sidebar .top li { display:flex; gap:12px; align-items:center; min-height:36px; border-top:1px solid #ffffff24; font-size:16px }
+#sidebar .top li span { min-width:1ch; color:#ffffffd0; font-variant-numeric:tabular-nums }
+#sidebar .top li b { font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#sidebar .top li strong { margin-left:auto; font-variant-numeric:tabular-nums }
+#sidebar .top .you b::after { content:" (you)"; font-weight:500 }
+#sidebar .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+#sidebar .tiles a { display:grid; align-content:space-between; gap:9px; min-height:80px; padding:13px 15px 12px; font-size:16px; font-weight:700 }
+#sidebar .tiles .icon { width:21px; height:21px; flex:none }
+#sidebar .tiles a:last-child { grid-column:1/-1; display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:50px }
+#sidebar :is(section:has([aria-current]),a[aria-current]:not(.more)) { background:var(--tile-on) }
 @media(hover:hover) {
-  .nav-keys .nav-key:hover, #sidebar .nav-key:hover, #sidebar nav a:not([aria-current]):hover {
-    background:var(--tile-on);
-  }
+  .nav-keys .nav-key:hover, :is(#sidebar,#float) :is(.nav-key,.row):hover, #sidebar :is(.more,.tiles a):hover, #sidebar .week a:not(.done):hover { background:var(--tile-on) }
+}
+/* Op een lage laptop past het hele menu zonder scrollen. */
+@media(max-height:690px) {
+  #sidebar .drawer-head { padding-block:9px 7px }
+  #sidebar nav, #sidebar .tiles { gap:8px }
+  #sidebar .today { padding-block:10px 11px }
+  #sidebar .more { min-height:42px }
+  #sidebar .week { padding-bottom:10px }
+  #sidebar .top li { min-height:31px }
+  #sidebar .tiles a { display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:48px; padding:6px 13px; font-size:15px; line-height:1.15 }
+  #sidebar .tiles .icon { width:19px; height:19px }
 }
 @media(min-width:860px) and (min-height:720px) {
   .playing header { padding-inline:40px; height:72px }
 }
-@media(max-height:790px) {
-  #sidebar nav { gap:1px; padding-top:6px }
-  #sidebar nav a { min-height:40px }
-  #sidebar h2 { margin:9px 0 3px }
-  #sidebar .drawer-head { padding-block:calc(9px + env(safe-area-inset-top)) 9px }
-}
-@media(max-height:630px) {
-  #sidebar { padding-bottom:max(6px,env(safe-area-inset-bottom)) }
-  #sidebar nav { padding-top:0 }
-  #sidebar nav a { min-height:clamp(35px,7vh,40px); font-size:15px }
-  #sidebar h2 { margin:5px 0 1px; font-size:11px }
-  #sidebar .drawer-head { padding-block:6px }
-}
-@media(min-height:630px) and (max-height:680px) {
-  #sidebar { padding-bottom:max(6px,env(safe-area-inset-bottom)) }
-  #sidebar nav { gap:0; padding-top:5px }
-  #sidebar h2 { margin:4px 0 1px; font-size:11px }
-  #sidebar .drawer-head { padding-block:6px }
-}
 @media(max-width:859px) {
   .playing header { padding-inline:10px 14px; height:calc(52px + env(safe-area-inset-top)) }
-  .playing .nav-key { width:41px; height:41px }
+  .playing .nav-key { width:44px; height:44px }
   .nav-keys { gap:5px; margin-right:1px }
 }
 @media(max-width:480px) {
+  #sidebar, #float { inset:8px auto auto 8px; max-height:calc(var(--available-height,100dvh) - 16px) }
+  #float { width:calc(100vw - 16px) }
   .topbar { gap:8px }
-  .topbar .nav-key { width:41px; height:41px }
-  .portal:not([data-page=home]) .topbar .how { display:none }
+  .topbar .nav-key { width:44px; height:44px }
 }
 @media(max-width:365px) {
   .portal .topbar .wordmark { font-size:24px; padding-right:0 }
@@ -83,10 +98,81 @@ html:has(#sidebar[open]) { overflow:hidden }
   .topbar .nav-keys { gap:4px }
 }
 @media(max-width:345px) {
-  .portal .topbar .how, .portal:not([data-page=home]) .topbar .settings, .playing #brand { display:none }
+  .playing #brand { display:none }
 }
 @media(max-width:859px) and (max-height:490px) {
   .playing header { height:39px; padding-top:0 }
   .playing .nav-key { width:36px; height:36px }
 }
 .playing[data-keyboard] .nav-key { width:36px; height:36px }
+
+/* Account en Instellingen zweven in hetzelfde paneel over de pagina. Account hangt rechts, met de sluitknop op de plek van je beeld;
+   Instellingen neemt links de plek van het menu over. Op een telefoon vult het paneel de breedte. */
+#float {
+  --bg:inherit; --blue:var(--panel); --light:#ffffffd0; --field:color-mix(in srgb,var(--panel) 66%,#020b22);
+  min-height:0; padding:0 12px 14px;
+}
+#float[data-side=right] { width:min(420px,100vw - 16px); inset-inline:auto 12px }
+#float[data-side=right][open] { animation-name:drawer-in-right }
+@keyframes drawer-in-right { from { opacity:0; transform:translateX(28px) } }
+#float[data-swap], #float[data-swap]::backdrop { animation:none }
+/* Boven een lichte wereld is het paneel gewoon blauw, anders is witte tekst slecht te lezen. */
+:is([data-world=pups],[data-world=flight]) :is(#sidebar,#float) { --bg:#124891 }
+.float-head {
+  position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px;
+  margin-inline:-12px; padding:13px 12px 11px; background:var(--panel);
+}
+#float h2 { flex:1; min-width:0; font:400 25px/1.1 var(--head); letter-spacing:-.04em; outline:0; overflow-wrap:anywhere }
+#float .back[hidden]+h2 { padding-left:8px }
+#float[data-side=left] .exit { order:-1 }
+.float-body { display:grid; gap:14px; padding:2px 8px 0 }
+#float p { font-size:15px; line-height:1.45; color:var(--light); text-wrap:pretty }
+#float p:empty { display:none }
+#float .lead-in { font-size:17px; color:#fff }
+#float .wrong { color:#ffd0a8; font-size:16px; font-weight:600 }
+#float .saved { color:var(--green); font-weight:600 }
+#float p a { color:#fff; text-decoration:underline; text-underline-offset:3px }
+#float .rows { margin-inline:-8px; border-radius:18px; background:var(--tile); overflow:hidden }
+#float :is(.row,.setting) { display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:8px 16px; font:700 17px/1.25 var(--text); text-align:left; cursor:pointer }
+#float :is(.row,.setting)+* { border-top:1px solid #ffffff24 }
+#float .row { transition:background .15s }
+#float .row .icon { width:17px; height:17px; margin-left:auto; color:var(--light) }
+#float .row span { margin-left:auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px; font-weight:500; color:var(--light) }
+#float .row span+.icon { margin-left:-4px }
+#float :is(.row,.setting):focus-visible { outline-offset:-3px; border-radius:18px }
+#float .setting { justify-content:space-between }
+#float .setting small { display:block; margin-top:1px; font-size:14px; font-weight:500; color:var(--light) }
+#float .who { display:flex; align-items:center; gap:16px; font-size:24px; line-height:1.2; color:#fff }
+#float .who b { min-width:0; overflow-wrap:anywhere }
+#float .who .face { width:72px; height:72px; font-size:30px }
+#float .figures { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:10px; margin:2px 0 4px }
+#float .figures dt { font-size:14px }
+#float .figures dd { font-size:30px }
+#float .tabs { margin:0 -8px 16px; background:var(--field) }
+#float .join { max-width:none; gap:14px }
+#float .join input { height:50px }
+#float .action { min-height:50px }
+#float .page-actions { gap:10px }
+#float .join .page-actions .action { flex:1 }
+#float .action.remove { background:#c02e42; color:#fff }
+#float .leave { justify-content:space-between }
+#float .leave .action { min-height:46px }
+#float .danger { justify-self:start }
+#float .faces { padding:0 }
+#float .faces~p { padding:0 }
+#float .faces .face { font-size:22px }
+@media(max-height:690px) {
+  .float-head { padding-block:9px 7px }
+  .float-body { gap:11px }
+  #float :is(.row,.setting) { min-height:48px; padding-block:6px }
+  #float .who .face { width:60px; height:60px; font-size:26px }
+  #float .join { gap:11px }
+}
+/* Met het toetsenbord open blijft de knop in beeld. */
+@media(max-height:540px) {
+  #float .why { display:none }
+  #float .join .field { gap:5px }
+}
+@media(max-width:480px) {
+  #float[data-side=right] { width:calc(100vw - 16px); inset-inline:8px }
+}

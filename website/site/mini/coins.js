@@ -48,21 +48,22 @@ export function coins(root,kit,symbol='$') {
     const top=mesh(column,lid,face);
     return {column,map,edge,top};
   });
+  // Eerst stapels van tien. Vanaf zestig groeien alle zes de stapels mee, steeds iets langzamer. Geeft de hoogte terug.
   return n=>{
-    const limit=10*Math.max(1,Math.ceil(n/60));
-    const cols=Math.ceil(n/limit);
-    const size=Math.min(1.43,6.1/Math.max(1,cols));
+    const cols=Math.min(6,Math.ceil(n/10)), size=Math.min(1.43,6.1/Math.max(1,cols));
+    const each=n/6, full=n>60, coin=.091+.163/Math.max(n,1), high=10*coin*(1+Math.min(9,Math.log(Math.max(1,each/10))));
     stacks.forEach(({column,map,edge,top},i)=>{
       column.visible=i<cols;
       if(!column.visible)return;
-      const amount=Math.min(limit,n-i*limit);
-      const height=(.091+.163/Math.max(n,1))*amount*Math.min(1,12/limit);
+      const amount=full?Math.floor(each)+(i<n%6?1:0):Math.min(10,n-i*10);
+      const height=full?high*amount/each:coin*amount;
       column.position.set((i-(cols-1)/2)*size*1.082,0,Math.abs(i-(cols-1)/2)*-.073);
       column.scale.set(size,1,size);
       edge.scale.y=height;
       edge.position.y=height/2;
-      map.repeat.set(78,amount);
+      map.repeat.set(78,Math.min(amount,Math.round(height/.06)));
       top.position.y=height;
     });
+    return full?high:0;
   };
 }

@@ -6,62 +6,26 @@ const col = h => new THREE.Color(h);
 
 // Voegt losse vormen samen tot een vorm, met kleur en "deel" (staart, kop) per punt.
 export function merge(list) {
-  const pos = [], nor = [], clr = [], part = [], idx = [];
+  const count = list.reduce((n, [g]) => n + g.attributes.position.count, 0), out = new THREE.BufferGeometry(), idx = [];
+  const [pos, nor, clr, part] = [['position', 3], ['normal', 3], ['color', 3], ['aPart', 1]].map(([name, size]) =>
+    out.setAttribute(name, new THREE.BufferAttribute(new Float32Array(count * size), size)).attributes[name].array);
+  let base = 0;
   for (const [g, color, p = 0] of list) {
-    const base = pos.length / 3, P = g.attributes.position, N = g.attributes.normal;
-    const c = Array.isArray(color) ? color : col(color).toArray();
-    for (let i = 0; i < P.count; i++) {
-      pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i));
-      clr.push(c[0], c[1], c[2]); part.push(p);
-    }
+    const { position, normal } = g.attributes, n = position.count, c = Array.isArray(color) ? color : col(color).toArray();
+    pos.set(position.array, base * 3);
+    nor.set(normal.array, base * 3);
+    for (let i = base; i < base + n; i++) { clr[i*3] = c[0]; clr[i*3+1] = c[1]; clr[i*3+2] = c[2]; }
+    part.fill(p, base, base + n);
     if (g.index) for (const i of g.index.array) idx.push(base + i);
-    else for (let i = 0; i < P.count; i++) idx.push(base + i);
+    else for (let i = 0; i < n; i++) idx.push(base + i);
+    base += n;
   }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  out.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3));
-  out.setAttribute('aPart', new THREE.Float32BufferAttribute(part, 1));
   out.setIndex(idx);
   return out;
 }
 
-const E = new THREE.Euler(), Q = new THREE.Quaternion(), M = new THREE.Matrix4();
-function put(g, x, y, z, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) {
-  M.compose(new THREE.Vector3(x, y, z), Q.setFromEuler(E.set(rx, ry, rz)), new THREE.Vector3(sx, sy, sz));
-  return g.applyMatrix4(M);
-}
-
 const steps = new THREE.DataTexture(new Uint8Array([120, 190, 255, 255]), 4, 1, THREE.RedFormat);
 steps.minFilter = steps.magFilter = THREE.NearestFilter; steps.needsUpdate = true;
-export const toon = (o = {}) => new THREE.MeshToonMaterial({ gradientMap: steps, vertexColors: true, ...o });
-
-/* ---------- honden ---------- */
-const COAT = [1, 1, 1], DARK = [.62, .6, .62], LIGHT = [1.45, 1.4, 1.35], INK = [.03, .025, .04], WHITE = [2.6, 2.6, 2.6];
-
-export function puppyGeo(low) {
-  const s = (r) => low ? (r > .25 ? new THREE.SphereGeometry(r, 7, 5) : new THREE.OctahedronGeometry(r * 1.1)) : new THREE.SphereGeometry(r, 16, 12);
-  const leg = () => low ? new THREE.BoxGeometry(.18, .34, .2) : new THREE.CapsuleGeometry(.105, .16, 3, 10);
-  const L = [
-    [put(s(.5), 0, .46, -.08, .72, .68, 1.02), COAT],
-    [put(s(.36), 0, .9, .4, 1, .95, .95), COAT, 2],
-    [put(s(.2), 0, .78, .67, 1.15, .8, 1), LIGHT, 2],
-    [put(s(.07), 0, .87, .86, 1.25, .9, .9), INK, 2],
-    [put(s(.056), -.145, .96, .7), INK, 2], [put(s(.056), .145, .96, .7), INK, 2],
-    [put(s(.17), -.35, .86, .36, .42, 1.25, .85, 0, 0, -.22), DARK, 2],
-    [put(s(.17), .35, .86, .36, .42, 1.25, .85, 0, 0, .22), DARK, 2],
-    [put(leg(), -.2, .17, .24), COAT], [put(leg(), .2, .17, .24), COAT],
-    [put(leg(), -.21, .17, -.36), COAT], [put(leg(), .21, .17, -.36), COAT],
-    [put(low ? new THREE.BoxGeometry(.09, .4, .09) : new THREE.CapsuleGeometry(.05, .32, 3, 8), 0, .78, -.62, 1, 1, 1, -.55), COAT, 1],
-  ];
-  if (!low) L.push(
-    [put(s(.24), 0, .42, .3, 1, 1.1, .7), LIGHT],
-    [put(s(.11), -.1, .71, .72, 1, .95, .9), LIGHT, 2], [put(s(.11), .1, .71, .72, 1, .95, .9), LIGHT, 2],
-    [put(s(.05), 0, .635, .79, 1, .5, 1.3), '#ff6f8b', 2],
-    [put(s(.019), -.127, .985, .748), WHITE, 2], [put(s(.019), .163, .985, .748), WHITE, 2],
-  );
-  return merge(L);
-}
 
 /* ---------- bliksem ---------- */
 export function boltGeo() {
@@ -71,11 +35,6 @@ export function boltGeo() {
   for (let i = 0; i < n.count; i++) c.push(...(Math.abs(n.getZ(i)) > .5 ? a : b));
   g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
   return g;
-}
-
-export function cloudGeo() {
-  const b = (x, y, z, r) => [put(new THREE.IcosahedronGeometry(r, 3), x, y, z, 1, .72, 1), '#fff'];
-  return merge([b(0, 0, 0, 1.15), b(1.15, -.15, .2, .8), b(-1.2, -.18, .1, .85), b(.5, -.1, .85, .75), b(-.55, -.12, -.8, .8), b(2, -.3, 0, .45), b(-2.05, -.32, -.2, .5)]);
 }
 
 export function glowTexture() {
@@ -108,13 +67,6 @@ export function makeEarth(R, { sea = '#1b2bc4', coast = '#3a50ee', land = '#7f98
   const im = new THREE.InstancedMesh(one, new THREE.MeshToonMaterial({ color: '#dfe6ff', gradientMap: steps }), puffs.length);
   puffs.forEach((m, i) => im.setMatrixAt(i, m)); group.add(im);
   return group;
-}
-
-export function makeHalo(R) {
-  return new THREE.Mesh(new THREE.SphereGeometry(R * 1.13, 48, 32), new THREE.ShaderMaterial({
-    side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: 'varying vec3 n; varying vec3 v; void main(){ n = normalize(normalMatrix*normal); vec4 p = modelViewMatrix*vec4(position,1.); v = normalize(-p.xyz); gl_Position = projectionMatrix*p; }',
-    fragmentShader: 'varying vec3 n; varying vec3 v; void main(){ float k = pow(clamp(-dot(n,v)*2.1,0.,1.),2.2); gl_FragColor = vec4(.35,.5,1.,1.)*k*.8; }' }));
 }
 
 export function makeStars() {

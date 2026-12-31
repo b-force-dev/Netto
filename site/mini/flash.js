@@ -1,148 +1,59 @@
-// Eén bliksem onder een onweerswolk. Hoe langer hij duurt, hoe verder hij zich vertakt en hoe langer hij nagloeit.
+/* De langste bliksemflits: een zomernacht boven een meer. Eén ontlading kruipt zo lang en zo ver door de lucht als de gok.
+   Zonder gok gloeit het alleen diep in de wolken. Nergens geknipper: alles groeit en gloeit rustig. */
 import * as THREE from 'three';
-import { Clay, noise } from '../clay.js';
-import { bake, shine } from '../craft.js';
-import { glowTexture } from '../models.js';
-import { matte } from '../studio.js';
-import { rnd } from '../worlds.js';
-import { glide } from './flow.js';
-import { ground, mood } from './growth.js';
+import { Water } from '../daybreak.js';
+import { V, calm, clamp } from '../worlds.js';
+import { mood } from './growth.js';
 import { smooth } from './diorama.js';
+import { glide } from './flow.js';
+import { farmstead } from './farmstead.js';
+import { thunder } from './thunder.js';
 
-const TOP=1.25, FLOOR=-3.05;
+const mix=(a,b,k)=>a+(b-a)*k, SPACE=4.35; // vanaf hier (log10) zie je de aarde van buiten
+const crawl=l=>.075*10**(.42*l), around=l=>.62*10**((l-SPACE)*.27);
 
-/* Alle takken liggen vast. Elk stukje weet wanneer het aan de beurt is (order, 0..1) en hoe dik het is. */
-function tree() {
-  const list=[];
-  let seed=7;
-  const roll=()=>rnd(seed+=1.37);
-  function branch(x,y,z,dx,dy,steps,wide,order,pace,depth) {
-    for (let i=0; i<steps; i++) {
-      const long=.17+.13*roll(), bend=(roll()-.5)*1.5;
-      const l=Math.hypot(dx,dy)||1, ux=dx/l, uy=dy/l, nx=x+(ux-uy*bend)*long, ny=y+(uy+ux*bend)*long, nz=z+(roll()-.5)*.12;
-      if (ny<FLOOR) ny>FLOOR-.3&&list.push([x,y,z,x+(nx-x)*.5,FLOOR,nz,wide,order]);
-      if (ny<FLOOR||ny>TOP+.1||Math.abs(nx)>3.75) return;
-      const w=wide*(1-.55*i/steps*(depth?1:.35));
-      list.push([x,y,z,nx,ny,nz,w,order]);
-      x=nx; y=ny; z=nz; order+=pace;
-      if (depth<3 && i>0 && roll()<[.4,.3,.16][depth]) {
-        const side=roll()<.5?-1:1, a=.55+.75*roll(), c=Math.cos(a), s=Math.sin(a)*side;
-        branch(x,y,z,ux*c-uy*s,ux*s+uy*c-.3,Math.round((depth?5:9)+roll()*(depth?6:10)),w*.42,order+.02,pace*1.15,depth+1);
-      }
-    }
-  }
-  // De hoofdstraal, twee zijstralen en lange kruipers langs de onderkant van de wolk.
-  branch(.25,TOP-.2,.2,-.12,-1,34,.05,0,.0125,0);
-  for (const s of [-1,1]) {
-    branch(.25+s*.1,TOP-.32,.25,s,-.1,30,.036,.3,.014,1);
-    branch(s*1.7,TOP-.4,.3,s*.25,-1,26,.034,.5,.012,0);
-    branch(s*2.8,TOP-.35,.1,s*.1,-1,26,.032,.66,.011,0);
-    branch(s*.9,TOP-.3,.35,s*.8,-.5,24,.028,.58,.014,1);
-  }
-  return list;
-}
-
-// Elk stukje is een vlak naar de camera, met een witte kern en een paarse gloed die zacht uitloopt.
-function lightning(parent) {
-  const list=tree(), pos=[], a=[], b=[], par=[], idx=[];
-  list.forEach(([ax,ay,az,bx,by,bz,w,o],i)=>{
-    for (const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]) { pos.push(u,v,0); a.push(ax,ay,az); b.push(bx,by,bz); par.push(w,o); }
-    idx.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3);
-  });
-  const g=new THREE.BufferGeometry();
-  for (const [name,data,size] of [['position',pos,3],['pa',a,3],['pb',b,3],['par',par,2]]) g.setAttribute(name,new THREE.Float32BufferAttribute(data,size));
-  g.setIndex(idx);
-  const u={reach:{value:.2},power:{value:1},time:{value:0},bold:{value:1}};
-  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:u,blending:THREE.CustomBlending,blendEquation:THREE.MaxEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,
-    vertexShader:`attribute vec3 pa,pb; attribute vec2 par; varying vec2 p; varying float l,w,on,glow,dim; uniform float reach,bold;
-      void main(){
-        on=clamp((reach-par.y)*85.,0.,1.); w=par.x*bold; glow=.05+w*9.; dim=.45+.55*smoothstep(.004,.03,w);
-        vec4 A=modelViewMatrix*vec4(pa,1.),B=modelViewMatrix*vec4(mix(pa,pb,on),1.);
-        vec2 d=B.xy-A.xy; l=length(d); d=l>1e-4?d/l:vec2(0.,1.);
-        vec2 n=vec2(-d.y,d.x); float along=position.y>0.?l+glow:-glow;
-        p=vec2(position.x*glow,along);
-        vec4 q=mix(A,B,clamp(along/max(l,1e-4),0.,1.)); q.xy=A.xy+d*along+n*position.x*glow;
-        gl_Position=on>0.?projectionMatrix*q:vec4(2.,2.,2.,1.);
-      }`,
-    fragmentShader:`varying vec2 p; varying float l,w,on,glow,dim; uniform float power;
-      void main(){
-        float d=length(vec2(p.x,p.y-clamp(p.y,0.,l))), aa=fwidth(p.x);
-        float core=1.-smoothstep(w*.42,w*.42+aa+.002,d), halo=pow(max(0.,1.-d/glow),3.);
-        vec3 c=vec3(.42,.36,1.)*halo*.85+vec3(1.,.97,1.)*core+vec3(.75,.7,1.)*pow(max(0.,1.-d/(w*2.6+.02)),2.)*.8;
-        gl_FragColor=vec4(c*power*dim,1.);
-        #include <colorspace_fragment>
-      }`,
-  }));
-  m.frustumCulled=false; m.renderOrder=3;
-  parent.add(m);
-  return u;
-}
-
-// Een zware aambeeldwolk: platte donkere onderkant, bolle toppen die nog licht vangen.
-const cloud = () => {
-  const c=new Clay('#ffffff',.3);
-  c.ball([0,.05,0],[3.5,.42,1.15]);
-  for (let i=0; i<30; i++) {
-    const u=(i+.5)/30*2-1, x=u*3.35, h=(1-u*u)**.6, r=.36+.42*h*(.7+.6*rnd(i+3));
-    c.ball([x,.2+.62*h*rnd(i),(rnd(i+9)-.5)*1.1],[r*1.12,r,r],{k:.13});
-  }
-  for (let i=0; i<11; i++) { const a=i*2.4, q=.95*Math.sqrt(rnd(i+2)); c.ball([.25+Math.sin(a)*q*1.35,1.2+.62*rnd(i+31),Math.cos(a)*q*.55],.5+.22*rnd(i+5),{k:.12}); }
-  c.rough((x,y,z)=>(noise(x*2.3,y*2.3+4,z*2.3)-.5)*.16*smooth(-.2,.3,y));
-  c.add((x,y,z)=>-(y+.2),[0,-1.2,0,6],{cut:false,k:.01}).parts.pop();
-  const g=c.build({cell:.092,box:[-4.1,-.6,-1.7,4.1,2.6,1.7],shade:.7});
-  return g;
-};
-
-// Een boerderij met een windmolen, laag aan de horizon; alleen om te zien hoe groot de bui is.
-const farm = () => bake((g,{group,box,plate,rod,ball,disc})=>{
-  const house=(x,z,w,h,d,wall,roof,turn)=>{ const q=group(g,x,0,z); q.rotation.y=turn; box(q,wall,0,h/2,0,w,h,d,.01); const r=plate(q,roof,[[-d*.6,0],[0,d*.55],[d*.6,0]],w+.06,.006); r.rotation.y=Math.PI/2; r.position.y=h; return q; };
-  const a=house(0,0,.52,.2,.3,'#d9d3ea','#7a3d5c',.3); for (const x of [-.15,.13]) shine(box(a,'#ffd98a',x,.11,.155,.07,.08,.01,.004),.5); box(a,'#5a4468',0,.075,.155,.06,.14,.01);
-  const b=house(.62,-.12,.4,.26,.32,'#8c3f52','#4a3a63',-.2); box(b,'#e6dcf2',0,.1,.165,.15,.19,.01);
-  for (const [x,z,s] of [[-.6,.05,1],[-.82,-.1,.8],[1.02,.02,.9]]) { rod(g,'#4a3a4f',[x,0,z],[x,.2*s,z],.022); ball(g,'#2f5a62',x,.32*s,z,.15*s,.19*s,.15*s); }
-  const t=group(g,-.36,0,-.2); for (const [x,z] of [[-.07,-.07],[.07,-.07],[-.07,.07],[.07,.07]]) rod(t,'#b9b4d4',[x,0,z],[x*.3,.6,z*.3],.009); ball(t,'#b9b4d4',0,.62,0,.02);
-  for (let i=0; i<9; i++) { const p=group(t,0,.63,.04); p.rotation.z=i/9*Math.PI*2; box(p,'#e8e4f8',0,.075,0,.03,.12,.006); }
-  for (let i=0; i<9; i++) box(g,'#cfc8e2',-1.05+i*.13,.05,.34,.014,.1,.014); box(g,'#cfc8e2',-.53,.075,.34,1.08,.014,.01);
-});
-
-let shapes;
 export function flash(root,kit) {
-  shapes ??= { cloud:cloud(), farm:farm() };
-  mood(root,{sky:.95,key:1.7,rim:2.4,skyColor:'#c9d0ff',groundColor:'#3b3a86',keyColor:'#f3e6ff',rimColor:'#8aa0ff',from:[-5,8,5]});
-  const { group,mesh }=kit, sky=group(root,0,TOP+.1,-.2);
-  const vapour=matte({roughness:1,color:'#7d83bd'}); vapour.emissive=new THREE.Color('#6f5cff'); vapour.emissiveIntensity=0;
-  // De wolk licht van binnen op, het sterkst rond de plek waar de flits begint.
-  const lit={value:0}, spread={value:.4};
-  const own=vapour.onBeforeCompile;
-  vapour.onBeforeCompile=sh=>{ own(sh); Object.assign(sh.uniforms,{lit,spread});
-    sh.vertexShader='varying vec3 vC;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC=position;');
-    sh.fragmentShader='varying vec3 vC; uniform float lit,spread;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>',`float e=exp(-(pow((vC.x-.2)/(.5+3.*spread),2.)+pow((vC.y+.1)/(.45+.8*spread),2.)));
-      totalEmissiveRadiance+=vec3(.62,.5,1.)*e*lit;`); };
-  vapour.customProgramCacheKey=()=>'onweerswolk';
-  mesh(sky,shapes.cloud,vapour);
-  const land=group(root,0,FLOOR,0), c=new THREE.Color();
-  const field=ground(land,{rx:6.2,rz:4.4,fade:.6,height:(x,z)=>.3*(noise(x*.55+4,1,z*.6)-.5)*smooth(.4,2.2,Math.hypot(x-.1,z-.2)),color:(x,z)=>c.set(Math.floor(x*1.1+z*.5+20)%2?'#3f4f96':'#4a5fa4').lerp(new THREE.Color('#5a78a8'),noise(x*3,1,z*3)*.5),material:{depthWrite:false}});
-  const yard=mesh(land,shapes.farm,matte(),1.75,.04,.75); yard.scale.setScalar(.95); yard.rotation.y=-.2;
-  const u=lightning(root);
-  const pool=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:'#8d7bff',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-  pool.position.set(-.05,FLOOR+.1,.4); root.add(pool);
-  let n=0, reach=.2, age=9;
-  return {
-    height:7.5,width:7.4,dir:[0,.7,10],look:[0,-.15,0],halo:'#7d74ff',
-    set(v) { if (v&&v!==n) age=0; n=v; },
-    update(t,dt) {
-      age+=dt;
-      // De gok bepaalt hoe ver hij reikt; zo lang als de gok (hooguit twaalf seconden) blijft hij staan.
-      const size=n?Math.min(1.12,.1+.62*Math.log10(1+n)/1.62*.82+Math.max(0,Math.log10(n/60))*.09):.36, hold=n?Math.min(12,n):6, cycle=hold+1.6, k=n?age%cycle:t%cycle;
-      reach+=(size-reach)*glide(dt,9);
-      const grow=dt?smooth(0,.35,k):1, fade=dt?1-.93*smooth(hold,hold+.9,k):1;
-      const flick=dt?.94+.06*Math.sin(t*23)*Math.sin(t*9.3)+.25*Math.exp(-k*7):1;
-      u.reach.value=reach*grow; u.power.value=fade*flick; u.bold.value=1.15;
-      lit.value=(.25+.75*smooth(0,.5,reach))*1.05*fade*flick; spread.value=smooth(0,1.05,reach);
-      const hit=smooth(.3,.45,reach*grow)*fade*flick;
-      pool.scale.set(2.6+5*reach,.9+.6*reach,1); pool.material.opacity=.6*hit;
-      field.material.emissive.set('#5d57c8'); field.material.emissiveIntensity=.35*hit;
-      sky.position.x=.1*Math.sin(t*.2);
-    },
+  const scene=root.parent, ground=kit.group(root), space=kit.group(root); space.visible=false;
+  scene.background=null; scene.fog=new THREE.Fog('#2c3568',70,1100);
+  const storm=thunder(root,ground,space), farm=farmstead(ground), lake=new Water(ground); lake.scene=scene; lake.mesh.renderOrder=-1;
+  const [hemi,moon,back]=scene.children.filter(o=>o.isLight); moon.position.set(-6.2,5.5,-1.5).multiplyScalar(6); moon.castShadow=false;
+  back.castShadow=true; back.shadow.mapSize.set(1024,1024); back.shadow.bias=-.0006; back.shadow.normalBias=.02; back.shadow.radius=6; Object.assign(back.shadow.camera,{ left:-7,right:7,top:6,bottom:-6,near:1,far:60 }); back.target.position.set(0,.6,-10); back.position.set(2.5,14,-34); scene.add(back.target);
+  // Een zachte overgang naar de ruimte, en terug.
+  const veil=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ transparent:true,depthTest:false,depthWrite:false,uniforms:{ k:{ value:0 } },vertexShader:'void main(){ gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:'uniform float k; void main(){ gl_FragColor=vec4(.055,.065,.20,k); }' })); veil.frustumCulled=false; veil.renderOrder=99; veil.visible=false; root.add(veil);
+  lake.hide.push(veil,...farm.dry);
+
+  const s={ l:-1.4,idle:1,read:0,sun:0,tempt:0,fade:0,far:0 }, P=V(), L=V(); let n=0, first=true, wide=1, warm=0, turn=0;
+  scene.onBeforeRender=(r,q,c)=>{
+    if (c===lake.eye) { r.shadowMap.autoUpdate=false; return; } // de spiegeling mist spullen en mag de schaduwen dus niet hertekenen
+    if (!warm) { warm=1; if (!calm()) { lake.turn=1; lake.busy=true; lake.warm(r,c).then(()=>{ lake.busy=false; }); } }
+    if (lake.busy) lake.turn=1;
+    storm.cook(r);
+    // Vaste plek aan de oever; hoe hoger het vrije stuk beeld, hoe meer lucht en water.
+    const tan=Math.tan(c.fov*Math.PI/360), v=c.view?.enabled&&c.view; let w=c.aspect, tall=1; if (v) { const H=v.fullHeight, x=v.fullWidth/2-v.offsetX, y=H/2-v.offsetY; w=2*Math.min(x,v.fullWidth-x)/H; tall=2*Math.min(y,H-y)/H; }
+    wide=smooth(.55,1.0,w); const X=tan*w, Y=tan*tall;
+    if (!space.visible) { const up=Math.atan(.32*Y), step=mix(3.4,0,smooth(.15,.33,X)); c.position.set(0,1.72+.16*step,step); L.set(0,Math.sin(up),-Math.cos(up)).add(c.position); c.near=.3; c.far=4000; }
+    else { const k=smooth(SPACE,6.6,s.l), fit=1/Math.sin(Math.atan(Math.min(X,Y)*.86)); c.position.set(0,mix(-1.05,0,k),mix(2.1,fit,k)); L.set(0,mix(-.02,0,k),mix(.72,0,k)); c.near=.05; c.far=100; }
+    c.lookAt(L); c.updateProjectionMatrix(); c.updateMatrixWorld(true);
   };
+  scene.onAfterRender=(r,q,c)=>{ if (c===lake.eye) r.shadowMap.autoUpdate=true; };
+  return { width:4,height:4,dir:[0,.1,1],look:[0,1,0],halo:'#7f78ff',
+    set(v) { n=v; },
+    update(t,dt) {
+      if (first) { first=false; for (const o of scene.children) if (o.isSprite) o.visible=false; }
+      const lg=n?Math.log10(n):-1.4, k=glide(dt,2.6), go=(key,to,q=k)=>{ s[key]+=(to-s[key])*q; if (Math.abs(to-s[key])<.0006) s[key]=to; };
+      go('l',lg); go('idle',n?0:1); const l=s.l, E=smooth(-.4,3.5,l);
+      go('read',n?smooth(1.35,2.5,lg):0,glide(dt,1.8)); go('sun',n?smooth(.7,2.6,lg):0,glide(dt,1.8)); go('tempt',n?smooth(1.5,2.8,lg):0,glide(dt,1.5));
+      // Van land naar ruimte gaat via donkerblauw.
+      const out=lg>=SPACE&&n>0; if (out!==space.visible) { if (!dt) { space.visible=out; s.fade=0; } else { s.fade=Math.min(1,s.fade+dt*3.2); if (s.fade===1) space.visible=out; } } else if (s.fade) s.fade=Math.max(0,s.fade-dt*2.4); if (!dt) s.fade=0;
+      ground.visible=!space.visible; veil.visible=s.fade>0; veil.material.uniforms.k.value=smooth(0,1,s.fade);
+      const u=storm.u, front=l<=-1.39?0:crawl(l)*smooth(-1.4,-.4,l); u.uTime.value=t; u.uIdle.value=mix(.45,1,s.idle); u.uSpace.value=space.visible?1:0; u.uFront.value=front;
+      if (ground.visible) {
+        storm.sky.show(front); storm.sky.uniforms.uWide.value=mix(.020,.030,E); storm.sky.uniforms.uCore.value=mix(.0015,.0012,E); u.uPower.value=mix(1.5,.8,smooth(0,3.2,l)); lake.uniforms.time.value=t*.8; if (!dt) lake.turn=0;
+        mood(root,{ sky:mix(.62,2.5,E),skyColor:new THREE.Color('#7f90dc').lerp(new THREE.Color('#d6ccff'),E),groundColor:new THREE.Color('#1b2146').lerp(new THREE.Color('#6d6a8c'),E),key:mix(1.25,.9,E),keyColor:'#b9c8ff',rim:mix(.25,3.6,E),rimColor:'#dcd0ff' });
+        scene.fog.color.set('#333d72').lerp(new THREE.Color('#8d86c6'),E); farm.update({ t,glow:E,read:s.read,sun:s.sun,tempt:s.tempt,wide });
+      } else {
+        const p=storm.planet(), a=around(Math.max(SPACE,l)); p.u.uFront.value=a; p.u.uAll.value=smooth(5,8.6,l); p.net.show(a); p.net.uniforms.uWide.value=mix(.030,.020,smooth(SPACE,7,l)); p.net.uniforms.uCore.value=.0010;
+        space.rotation.set(-.12,58*Math.PI/180-.10+(dt?t*.012%6.283:0),0,'XYZ');
+      }
+    } };
 }

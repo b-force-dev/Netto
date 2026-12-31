@@ -266,10 +266,11 @@ window.nettoInbox = ({ client, el, toast }) => {
     const seg = el('div', 'seg');
     seg.setAttribute('role', 'group');
     seg.setAttribute('aria-label', 'Status');
-    const choices = Object.entries(STATUS).map(([status, name]) => {
+    // Een speler krijgt een melding op het startscherm zodra zijn vraag is goedgekeurd (supabase/news.sql).
+    const choices = Object.entries(player ? { ...STATUS, verwerkt:'✅ Goedgekeurd' } : STATUS).map(([status, name]) => {
       const on = item.status === status;
       const b = button(on ? 'on' : '', name, () => {
-        if (!on) act(choices, 'netto_inbox_zet', { p_soort: player ? 'speler' : 'concept', p_id: item.id, p_status: status }, SAVED[status]);
+        if (!on) act(choices, 'netto_inbox_zet', { p_soort: player ? 'speler' : 'concept', p_id: item.id, p_status: status }, player && status === 'verwerkt' ? 'Goedgekeurd. De speler krijgt een melding.' : SAVED[status]);
       });
       b.setAttribute('aria-pressed', String(on));
       return b;

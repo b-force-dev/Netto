@@ -95,9 +95,9 @@ export function headlessHen(root,kit) {
       const n=walk.step(dt); if (n!==drawn) { drawn=n; tally(n?Math.max(1,n):0); }
       // Zij groeide echt: van klein kippetje tot flinke hen. Bij een heel hoge gok groeit ze het hok voorbij.
       const L=Math.min(4.6,Math.log10(1+n)), fat=1+.2*Math.min(L,1.3)+.12*Math.max(0,L-1.3), size=1.85*(1+.12*Math.min(L,1.3)+.36*Math.max(0,L-1.3)**1.2);
-      const pace=1.15/Math.sqrt(size/1.85), rx=.95, rz=.42*Math.sqrt(size/1.85);
+      const pace=1.15/Math.sqrt(size/1.85), rx=.62, rz=.42*Math.sqrt(size/1.85);
       place+=dt*pace*.55; step+=dt*pace*7.6;
-      const a=place+5.5, mid=-1.2-.85*(size-1.85), x=mid+rx*Math.sin(a), z=2.75+rz*Math.cos(a)+.45*(size-1.85), vx=rx*Math.cos(a), vz=-rz*Math.sin(a);
+      const a=place+5.5, mid=-3.1-.85*(size-1.85), x=mid+rx*Math.sin(a), z=2.75+rz*Math.cos(a)+.45*(size-1.85), vx=rx*Math.cos(a), vz=-rz*Math.sin(a);
       hen.position.set(x,0,z); hen.scale.setScalar(size); hen.rotation.y=Math.atan2(vx,vz*1.6+.25);
       const s=Math.sin(step), hop=Math.abs(Math.cos(step));
       body.position.set(.03*s,.02+.035*hop,0); body.scale.set(fat,1+(fat-1)*.55,1+(fat-1)*.45); body.rotation.set(-.05+.045*Math.sin(step*2),.07*s,-.07*s);

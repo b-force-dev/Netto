@@ -81,7 +81,7 @@ function lady() {
   return join(list);
 }
 const BASE=.62;
-function pedestal() {
+export function pedestal() {
   const g=(w,h,y,d=w,x=0,z=0)=>[tint(new THREE.BoxGeometry(w,h,d,Math.ceil(w*60),Math.ceil(h*60),Math.ceil(d*60)).translate(x,y,z),(X,Y,Z)=>{ const r=Math.floor((Y+5)/.026), c=noise(Math.floor((X+Z)/.05+r*.5)*3.1,r*1.7,1), l=((Y+5)/.026)%1; return GRANITE.clone().lerp(GRANITE2,.55*c+.18*noise(X*90,Y*90,Z*90)).multiplyScalar(l<.14?.80:1); })];
   const list=[g(.30,.018,-.009),g(.335,.016,-.026),g(.29,.040,-.054),g(.35,.014,-.081)];
   const shaft=new THREE.BoxGeometry(1,.40,1,24,30,24).translate(0,-.288,0), P=shaft.attributes.position; for (let i=0; i<P.count; i++) { const k=.275+.075*(-.088-P.getY(i))/.40; P.setX(i,P.getX(i)*k); P.setZ(i,P.getZ(i)*k); } shaft.computeVertexNormals();
@@ -94,7 +94,7 @@ function pedestal() {
 // ---- Wie er op de hand zit of staat, op ware grootte ----
 const beetle=()=>{ const f=new Clay('#d8261c',.05); f.ball([0,.42,-.05],[.50,.40,.60]); const g=f.build({cell:.045,box:[-.6,-.05,-.75,.6,.95,.7],shade:.5}), P=g.attributes.position, C=g.attributes.color, dots=[[.27,.12],[.33,-.28],[.14,-.52],[0,.40]]; for (let i=0; i<P.count; i++) { const x=Math.abs(P.getX(i)), z=P.getZ(i), d=Math.min(...dots.map(([a,b])=>Math.hypot(x-a,z-b)/.12)); if (d<1||x<.018) C.setXYZ(i,.02,.015,.02); }
   return join([[g,null,{gloss:.85}],[orb(0,.33,.56,.27,.22,.20),'#15121a',{gloss:.7}],[orb(0,.28,.74,.15,.13,.10),'#15121a',{gloss:.7}],...[-1,1].flatMap(s=>[[orb(s*.17,.42,.66,.07,.06,.05),'#fff5e6'],[wire([[s*.07,.34,.80],[s*.15,.42,.95],[s*.22,.40,1.02]],.014,5),'#15121a'],...[-.35,.0,.32].map(z=>[wire([[s*.36,.22,z],[s*.58,.20,z*1.15],[s*.68,.0,z*1.3]],.028,5),'#15121a'])])]); };
-function gull() {
+export function gull() {
   const f=new Clay('#fbfaf5',.05); f.ball([0,.52,-.02],[.155,.165,.30],{rot:[-.20,0,0]}).limb([0,.60,.17],[0,.80,.24],.10,.072).ball([0,.86,.26],[.082,.080,.098]).limb([0,.48,-.25],[0,.45,-.52],.075,.03);
   f.ball([.128,.56,-.10],[.05,.12,.31],{both:true,c:'#a4adb9',k:.02,rot:[-.16,.05,0]}).limb([.09,.52,-.33],[.03,.49,-.66],.045,.012,{both:true,c:'#23242c',k:.02});
   const list=[[f.build({cell:.021,box:[-.26,.28,-.72,.26,1.0,.42],shade:.6})]]; const b=new Clay('#f2b22c',.02); b.limb([0,.85,.34],[0,.845,.44],.030,.022).limb([0,.845,.44],[0,.815,.468],.020,.009).ball([0,.822,.435],[.012,.012,.02],{c:'#cf3b25'}); list.push([b.build({cell:.011,box:[-.06,.77,.30,.06,.91,.50],shade:.3}),null,{gloss:.4}]);

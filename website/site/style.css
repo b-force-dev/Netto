@@ -3,11 +3,11 @@
 :root{--bg:#0c1156;--fg:#fff;--soft:#c3ccff;--ink:#14163B;--key:#ffffff24;--head:'Archivo Black',system-ui,sans-serif;--text:'Space Grotesk',system-ui,sans-serif}
 [data-world=pups]{--bg:#ffd23f;--fg:#2b1606;--soft:#5d3506;--key:rgba(90,45,0,.15)}
 [data-world=dogs]{--bg:#0f8285;--soft:#d3f3ee}[data-world=flight]{--bg:#8fd6ee;--fg:#10244a;--soft:#23406d;--key:rgba(16,36,74,.14)}
-[data-world=tower]{--bg:#1465a8;--soft:#e2f2ff}[data-world=stack]{--bg:#133a8c;--soft:#cfdcff}[data-world=tray]{--bg:#141a72}[data-world=zoo]{--bg:#5b35c8;--soft:#e4dcff}[data-world=dune]{--bg:#a83f24;--soft:#ffe3d6}[data-world=sky]{--bg:#1763c7;--soft:#dbe9ff}[data-world=lanes]{--bg:#3d2a9c;--soft:#ddd5ff}[data-world=relay]{--bg:#33208f;--soft:#ddd5ff}[data-world=jets]{--bg:#4a1a5e;--soft:#ffdfe0}
+[data-world=tower]{--bg:#1465a8;--soft:#e2f2ff}[data-world=stack]{--bg:#133a8c;--soft:#cfdcff}[data-world=zoo]{--bg:#5b35c8;--soft:#e4dcff}[data-world=dune]{--bg:#a83f24;--soft:#ffe3d6}[data-world=sky]{--bg:#1763c7;--soft:#dbe9ff}[data-world=relay]{--bg:#33208f;--soft:#ddd5ff}[data-world=jets]{--bg:#4a1a5e;--soft:#ffdfe0}
 [data-world=nebula]{--bg:#342498;--soft:#e6dcff}[data-world=teal]{--bg:#07686d;--soft:#cffaf3}[data-world=indigo]{--bg:#162173;--soft:#d5dcff}[data-world=marine]{--bg:#124891;--soft:#d8eaff}[data-world=orchid]{--bg:#5b237e;--soft:#f4d8ff}[data-world=sunset]{--bg:#932e41;--soft:#ffe6da}[data-world=altitude]{--bg:#1261ad;--soft:#d9ecff}[data-world=lagoon]{--bg:#075c78;--soft:#c8f7ff}[data-world=summit]{--bg:#384799;--soft:#dce7ff}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html,body{height:100%}body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;color:var(--fg);font:500 16px/1.35 var(--text);background:var(--bg);transition:background-color .3s}
+html,body{height:100%}html{touch-action:manipulation}body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;color:var(--fg);font:500 16px/1.35 var(--text);background:var(--bg);transition:background-color .3s}
 button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}p{margin:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 header{flex:none;display:flex;align-items:center;gap:10px;z-index:3}
@@ -16,12 +16,13 @@ header{flex:none;display:flex;align-items:center;gap:10px;z-index:3}
 .playing{--side:5vw;--end:5vw;height:var(--available-height,100dvh)}
 body.playing header{position:relative;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--end) 0 var(--side);color:var(--fg);background:var(--bg);transition:background-color .3s}
 body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height:34px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
-.playing #brand{font:400 27px/1 var(--head);letter-spacing:-.054em;color:inherit;text-decoration:none}
+.playing #brand{padding:9px 6px 9px 0;font:400 27px/1 var(--head);letter-spacing:-.054em;color:inherit;text-decoration:none}
 #round-link{display:flex;align-items:center;min-height:40px;margin-left:auto;font-size:15px;font-weight:600;line-height:1.15;text-align:right}
 
 /* ---------- beeld ---------- */
 #view{flex:1;min-height:0;display:flex}#stage{position:relative;flex:1;overflow:hidden}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;animation:veil .45s ease-out}
+#c.wait{animation:none;opacity:0}#c.wait~#labels{visibility:hidden}
 @keyframes veil{from{opacity:0}}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#fff}#view:is([data-world=pups],[data-world=flight]) #labels{color:var(--ink)}
 #labels span{position:absolute;left:0;top:0;font-weight:600;font-size:13px;line-height:1.15;text-align:center;white-space:nowrap;will-change:transform}#labels .tick{font-size:12px;opacity:.9}#view[data-world=tower] .tick{text-shadow:0 0 3px #14163bcc}#labels span:not(.tick):not(.pill){background:var(--ink);color:#fff;border-radius:7px;padding:3px 8px}#labels .pill{font-weight:700;font-size:14px;color:var(--ink);background:#fff;border-radius:7px;padding:2px 7px}
@@ -38,12 +39,15 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 #ask{display:contents}
 #ask p{grid-area:1/1/2/3;align-self:end;padding-bottom:8px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 5 5}
 #ask p[data-size=medium]{font-size:21px}#ask p[data-size=long]{font-size:18px}
+/* Alleen bij de oefenpuzzel: één regel, altijd vlak boven de som. */
+#hint{grid-area:3/1/4/3;min-height:21px;font-size:15px;font-weight:600;line-height:21px;color:var(--soft);text-wrap:balance}
+body:not([data-phase=play]) #hint{display:none}
 #ask>button{grid-row:5;height:50px;border-radius:50px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:background-color .15s,color .15s}
 #ask>button:disabled{opacity:.4;cursor:default}#ask svg{width:21px;pointer-events:none}
 #ask>button.down{background:var(--fg);color:var(--bg)}
 #foot{grid-area:6/1/7/3;display:flex;gap:10px;min-width:0}
-#go,#copy{flex:1;min-width:0;min-height:58px;padding:8px 16px;border-radius:58px;font-weight:700;font-size:19px;line-height:1.12;transition:background-color .16s,color .16s,transform .16s}
-#go{background:var(--fg);color:var(--bg)}#go.soft,#copy{background:var(--key);color:var(--fg)}
+#go{flex:1;min-width:0;min-height:58px;padding:8px 16px;border-radius:58px;font-weight:700;font-size:19px;line-height:1.12;transition:background-color .16s,color .16s,transform .16s}
+#go{background:var(--fg);color:var(--bg)}#go.soft{background:var(--key);color:var(--fg)}
 #go:has(.icon){display:flex;align-items:center;justify-content:center;gap:9px}#go .icon{width:22px;height:22px;flex:none}
 #go:disabled{background:none;color:var(--soft);cursor:default}
 #go:enabled:active{transform:scale(.985)}
@@ -60,7 +64,7 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 input.num::placeholder{color:inherit;opacity:.5}input.num:focus{outline:0}input.num:focus::placeholder{color:transparent}input.num::selection{background:color-mix(in srgb,var(--on) 14%,transparent)}
 .fit .num{color:#08754f}.bad .num{color:#cf1f2c}
 .lab{font-weight:600;font-size:14px;line-height:18px;white-space:nowrap}.lab i{font-style:normal}.lab span{display:block}
-[data-phase=play] .lab i{display:none}
+[data-phase=play] .lab i{display:none}[data-phase=play] .lab .warn{font-size:12px;letter-spacing:-.03em}
 .op{display:grid;place-items:center;height:32px;margin:0 -6px;font:700 25px/1 var(--text);border-radius:50%;transition:background-color .18s}
 :is(.fit,.bad) .op{position:relative;z-index:2;background:#fff;box-shadow:0 0 0 3px var(--bg)}
 .fit .op{color:#08754f}.bad .op{color:#cf1f2c}
@@ -72,14 +76,14 @@ body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}inp
 [data-phase=reveal] #ask p{display:none}[data-phase=reveal] #ask>button{visibility:hidden}
 [data-phase=reveal] #say{grid-area:1/1/2/3;align-self:end;min-height:64px;padding-bottom:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance}
 [data-phase=reveal] #say small{font:600 17px/1.25 var(--text);letter-spacing:0;color:var(--soft);animation:rise .35s both}
-[data-phase=reveal] .lab{font-size:13px;line-height:17px}[data-phase=reveal] .lab span{opacity:.8}
+[data-phase=reveal] .lab{font-size:13px;line-height:17px}[data-phase=reveal] .lab span{opacity:.8}[data-phase=reveal] .lab i{display:block;padding-inline:5px;white-space:normal;text-wrap:balance}
 .num.new{animation:pop .45s}@keyframes pop{from{transform:scale(1.3)}}
 
 
 
 @media (hover:hover){
   [data-phase=play] .tile:not(.on):hover{box-shadow:0 0 0 2px var(--fg)}
-  #ask>button:not(.down):hover,#go.soft:hover,#copy:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
+  #ask>button:not(.down):hover,#go.soft:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
   #go:enabled:hover{transform:translateY(-2px)}
 }
 
@@ -99,7 +103,29 @@ body:not([data-phase=play]) #calculator{display:none}
 @media (hover:hover){#calculator .pad button:hover{background:#cfdcf3}#calculator .pad [data-key='=']:hover{background:#1c5cb5}}
 @media (min-width:860px){#calculator{position:fixed;right:28px;bottom:28px}#calculator .open{width:56px;height:56px}}
 @media (max-height:640px){#calculator .pad button{height:36px}#calculator output{font-size:23px;line-height:32px}}
-@media (max-width:859px){[data-keyboard=short] #calculator{display:none}}
+/* Op een telefoon staat de knop naast de toetsen, zodat het scherm van de rekenmachine altijd past. Liggend is er geen plek voor. */
+@media (max-width:859px){#calculator{display:flex;align-items:flex-end;pointer-events:none}#calculator>*{pointer-events:auto}#calculator .pad{width:min(264px,90vw - 56px)}[data-keyboard=short] #calculator{display:none}}
+@media (max-width:859px) and (max-height:490px){#calculator{display:none}}
+
+/* Eigen cijfers op een aanraakscherm: twee smalle rijen, met min en plus erbij. */
+#board .keys{display:none}
+[data-digits][data-phase=play] #board{grid-template-columns:repeat(7,1fr);column-gap:6px}
+[data-digits][data-phase=play] :is(#ask p,#hint,#sum,#foot){grid-column:1/-1}[data-digits][data-phase=play] #foot{grid-row:7}
+[data-digits][data-phase=play] #board .keys{display:contents}
+#board .keys button,[data-digits][data-phase=play] #ask>button{height:46px;border-radius:14px;background:var(--key);color:var(--fg);font-size:21px;font-weight:700;display:grid;place-items:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#board .keys button{grid-row:5}#board .keys button:nth-child(n+6):nth-child(-n+10){grid-row:6;margin-top:-4px}#board .keys button:last-child{grid-area:5/6/6/8}#board .keys .icon{width:24px;height:24px}
+[data-digits][data-phase=play] #ask>button{grid-area:6/6/7/7;margin-top:-4px;touch-action:none}[data-digits][data-phase=play] #ask>button:last-child{grid-column:7}
+/* Ook een tik tussen twee toetsen raakt. */
+[data-digits] #board :is(.keys,#ask)>button{position:relative}[data-digits] #board :is(.keys,#ask)>button::after{content:'';position:absolute;inset:-2px -3px}
+#board .keys button:active,[data-digits][data-phase=play] #ask>button.down{background:var(--fg);color:var(--bg)}
+[data-digits] [data-fresh] input.num:not(:focus){background:color-mix(in srgb,var(--on) 13%,transparent)}
+@media (max-width:859px) and (max-height:710px){#board .keys button,[data-digits][data-phase=play] #ask>button{height:42px}}
+@media (max-width:859px) and (max-height:490px){
+  [data-digits][data-phase=play] #board{grid-template-columns:repeat(13,1fr)}[data-digits][data-phase=play] #foot{grid-row:6}
+  #board .keys button,[data-digits][data-phase=play] #board #ask>button{grid-area:5/auto;margin:0;height:38px}
+  [data-digits][data-phase=play] #board #ask>button:first-child{grid-column:12}[data-digits][data-phase=play] #board #ask>button:last-child{grid-column:13}
+}
+@media (min-width:860px){[data-digits][data-phase=play] #board{grid-template-rows:1fr auto auto auto auto auto auto}}
 
 /* ---------- telefoon ---------- */
 @media (min-width:600px) and (max-width:859px){#board{--side:calc((100vw - 540px)/2);--end:var(--side)}}
@@ -108,7 +134,7 @@ body:not([data-phase=play]) #calculator{display:none}
   #board{gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
   #ask p,[data-phase=reveal] #say{font-size:21px;padding-bottom:4px}#ask p[data-size=medium]{font-size:18px}#ask p[data-size=long]{font-size:16px}
   .num{height:42px;line-height:42px;--s:31px}.num[data-len="3"]{--s:28px}.tile{padding-block:6px 8px;border-radius:18px}
-  #ask>button{height:44px}#go,#copy{min-height:50px;font-size:18px}
+  #ask>button{height:44px}#go{min-height:50px;font-size:18px}
 }
 @media (max-width:380px){
   #round-link{font-size:13px}.lab{font-size:13px}[data-phase=reveal] .lab{font-size:12px}.num[data-len="5"]{--s:18px}
@@ -118,7 +144,7 @@ body:not([data-phase=play]) #calculator{display:none}
   body.playing header{height:39px;padding-top:0}
   #board{gap:5px;padding-block:4px}#board::before{height:12px}
   [data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:16px;padding-bottom:2px}
-  #ask>button{height:38px;min-height:38px}#go,#copy{min-height:42px;font-size:16px}
+  #ask>button{height:38px;min-height:38px}#go{min-height:42px;font-size:16px}
   .num{height:34px;line-height:34px}.tile{padding-block:3px 5px}
 }
 @media (max-width:859px) and (max-height:350px){.playing{overflow:auto}.playing #board{margin-block:auto}[data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:15px}}
@@ -137,7 +163,7 @@ body:not([data-phase=play]) #calculator{display:none}
 @media (min-width:860px){
   .playing{--side:clamp(40px,max(5vw,(100vw - 1248px)/2),120px);--end:32px;--main:clamp(366px,31vw,450px);--panel:calc(var(--side) + var(--main) + var(--end))}
   #view{position:absolute;inset:0}
-  body.playing header{position:absolute;left:0;top:0;width:var(--panel);height:clamp(65px,10.5vh,98px);background:none}body.playing header::after{display:none}
+  body.playing header{position:absolute;left:0;top:0;width:var(--panel);padding-left:24px;height:clamp(65px,10.5vh,98px);background:none}body.playing header::after{display:none}
   .playing .nav-keys{margin-right:6px}.playing .nav-keys .nav-key{width:42px;height:42px;border-radius:12px}
   .playing #brand{font-size:32px}#round-link{font-size:16px}
   #board{position:absolute;left:0;top:0;bottom:0;width:var(--panel);padding-block:clamp(65px,10.5vh,98px) clamp(24px,9.5vh - 26px,84px);gap:12px;grid-template-rows:1fr auto auto auto auto auto}
@@ -151,12 +177,15 @@ body:not([data-phase=play]) #calculator{display:none}
   .num{--s:50px;height:66px;line-height:66px}.num[data-len="3"]{--s:41px}.num[data-len="4"]{--s:31px}.num[data-len="5"]{--s:25px}.num[data-len="6"]{--s:21px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:15px}
   .lab{font-size:16px;line-height:20px}[data-phase=reveal] .lab{font-size:14.5px;line-height:19px}
   .op{height:36px;font-size:29px}.bad .op.eq::after{font-size:29px}
-  #go,#copy{min-height:58px}
+  #go{min-height:58px}
 }
 @media (min-width:860px) and (min-height:720px){
   #board{gap:14px}#ask p,[data-phase=reveal] #say{padding-bottom:26px}
   .num{--s:56px;height:84px;line-height:84px}.num[data-len="3"]{--s:46px}
-  #ask>button{height:56px}#go,#copy{min-height:66px;font-size:21px}
+  #ask>button{height:56px}#go{min-height:66px;font-size:21px}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Heel smalle telefoons: vier en zes cijfers pasten net niet in het vakje. */
+@media (max-width:350px){.num[data-len="4"]{--s:22px}.num[data-len="6"]{--s:14.5px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:11px}}

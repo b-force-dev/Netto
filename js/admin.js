@@ -1,4 +1,4 @@
-// Admin van Netto: inloggen (in twee stappen), wachtwoord herstellen en de bezoekersmeting.
+// Admin van Netto: inloggen (in twee stappen), wachtwoord herstellen, berichten aan spelers en de cijfers.
 // De echte controle zit in de database: elke functie vraagt daar public.is_admin().
 (() => {
   // In een frame van een andere site kan iemand je laten klikken op iets wat je niet ziet.
@@ -98,6 +98,7 @@
     $('twoStepState').textContent = on ? 'Inloggen in twee stappen staat aan.'
       : 'Inloggen in twee stappen staat nog uit. Zet het aan, dan is alleen je wachtwoord niet genoeg om binnen te komen.';
     window.NettoUsageAdmin.load(client);
+    window.NettoMessagesAdmin.load(client);
   }
 
   handle('loginForm', 'submit', 'authMessage', async () => {

@@ -1,8 +1,8 @@
 // Puzzel 15. Het huisje en de vuurtoren worden ook in heights.js gebruikt.
 import { bake } from '../craft.js';
-import { pulse } from './heartbeat.js';
-import { upright } from './upright.js';
-import { finger } from './copperhand.js';
+import { bigben } from './bigben.js';
+import { grand } from './grand.js';
+import { indexFinger } from './indexfinger.js';
 
 export const home=()=>bake((g,{ box,plate,disc })=>{
   box(g,'#fff0d6',0,.32,0,.7,.64,.6); plate(g,'#fff0d6',[[-.35,.62],[0,.92],[.35,.62]],.58,.005);
@@ -16,4 +16,4 @@ export const lighthouse=()=>bake((g,{ disc,ball,flat })=>{
   disc(g,'#e2504a',0,2.27,0,.25,.24,.02,16); ball(g,'#2b3358',0,2.42,0,.045);
 });
 
-export default [pulse,upright,finger];
+export default [bigben,grand,indexFinger];

@@ -1,44 +1,54 @@
 import * as THREE from 'three';
 import { blot } from '../studio.js';
 import { tau } from './kit.js';
-import { distanceRows } from './counted.js';
 import { strides } from './sprint.js';
 import { brickCar } from './brickcar.js';
+import { tamed, glide } from './flow.js';
 
-// Voor iedere regeringsjaargang komt één steen in de voorste band.
-function stones(parent,kit) {
-  const capacity=540;
-  const setting=kit.batch(parent,new THREE.CylinderGeometry(1,1,.28,10),'#ffc849',capacity);
-  const gems=kit.batch(parent,new THREE.OctahedronGeometry(1,1),kit.gloss('#ffffff',47),capacity);
-  const tint=['#ff3959','#62caff','#32e0ac','#f5efff','#f74255'];
-  const distant=kit.group(parent,0,-.789,0);
-  const surface=new THREE.CylinderGeometry(1.913,1.913,.961,64,1,true,-1.233,2.466);
-  const rows=distanceRows(distant,kit,x=>{
-    x.fillStyle='#ffcb48';x.beginPath();x.arc(48,48,44,0,tau);x.fill();
-    x.fillStyle='#42deff';x.beginPath();x.arc(48,48,34,0,tau);x.fill();
-  },{surface});
-  return n=>{
-    distant.visible=n>capacity;
-    setting.mesh.visible=gems.mesh.visible=!distant.visible;
-    if(distant.visible)return rows(n,4.717,.961,51,1);
-    const cols=Math.max(1,Math.min(n,Math.ceil(Math.sqrt(n*4.52))));
-    const lines=Math.max(1,Math.ceil(n/cols));
-    const s=Math.min(.755,4.291/cols,.939/lines);
-    const pose=(o,i,base)=>{
-      const row=Math.floor(i/cols),num=Math.min(cols,n-row*cols);
-      const a=(i%cols-(num-1)/2)*s/1.803;
-      const r=base?1.884:1.961;
-      o.position.set(Math.sin(a)*r,-.788+((lines-1)*.5-row)*s,Math.cos(a)*r);
-      o.rotation.set(base?Math.PI/2:.026,a,.067,'YXZ');
-      o.scale.setScalar(s*(base?.458:.395));
-    };
-    setting.update(n,(o,i)=>pose(o,i,true));
-    gems.update(n,(o,i)=>{pose(o,i,false);return tint[(i+2*Math.floor(i/cols))%5];});
+// Voor elk jaar op de troon brandt er één kaars rond de kroon: eerst vooraan, dan de kring rond, dan de volgende kring.
+const EXACT=1500, MOST=2600, GAP=.36, INNER=2.5;
+let places;
+function around() {
+  if(places)return places;
+  places=[];
+  for(let r=INNER;places.length<MOST;r+=GAP){
+    const room=Math.floor(tau*r/GAP);
+    for(let i=0;i<room&&places.length<MOST;i++){
+      const a=.12+Math.ceil(i/2)*(i%2?1:-1)*tau/room;
+      places.push([Math.sin(a)*r,Math.cos(a)*r]);
+    }
+  }
+  return places;
+}
+const reach=n=>.42+Math.sqrt((INNER-.18)**2+n*GAP*GAP/Math.PI);
+function candles(parent,kit) {
+  const time={value:0}, spots=around(), wax=['#fff4dc','#e8445a','#fff4dc','#4f7fe0','#fff4dc','#f0b63a'];
+  const fire=new THREE.LatheGeometry([[0,0],[.05,.06],[.056,.12],[.03,.23],[0,.34]].map(p=>new THREE.Vector2(...p)),7);
+  const glow=new THREE.MeshBasicMaterial({color:'#ffffff'});
+  glow.onBeforeCompile=s=>{ // de vlammen wiegen in de shader, dat kost niets per kaars
+    s.uniforms.time=time;
+    s.vertexShader='uniform float time;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      float seed=instanceMatrix[3].x*7.3+instanceMatrix[3].z*4.1, up=position.y*position.y*3.;
+      transformed.x+=up*.09*sin(time*5.+seed); transformed.y*=1.+.09*sin(time*8.+seed*1.7);`);
+  };
+  const sticks=kit.batch(parent,new THREE.CylinderGeometry(.062,.066,1,7).translate(0,.5,0),new THREE.MeshStandardMaterial({color:'#fff',roughness:.6}),MOST);
+  const feet=kit.batch(parent,new THREE.CylinderGeometry(.1,.125,.07,8).translate(0,.035,0),'#e9ab35',MOST);
+  const flames=kit.batch(parent,fire,glow,MOST);
+  const tall=i=>.74+.15*Math.sin(Math.ceil(i/2)*2.3+i%2);
+  return {
+    time,
+    lay(n){
+      const count=Math.ceil(n), grow=i=>Math.max(.02,Math.min(1,n-i));
+      const at=(o,i,y,w,h)=>{ const [x,z]=spots[i]; o.position.set(x,y,z); o.scale.set(w,h,w); };
+      sticks.update(count,(o,i)=>{ at(o,i,0,1,tall(i)*grow(i)); return wax[Math.ceil(i/2)%6]; });
+      feet.update(count,(o,i)=>at(o,i,0,grow(i),1));
+      flames.update(count,(o,i)=>{ at(o,i,tall(i)*grow(i)+.03,grow(i),grow(i)); return i%3?'#ffb52e':'#ffd05a'; });
+    },
   };
 }
 function crown(root,kit,item) {
   const {sign,group,ball,rod,disc,lathe,ring,curve,plate,solid}=kit;
-  const display=group(root,0,-.316,0),body=group(display);
+  const all=group(root),display=group(all,0,1.86,0),body=group(display);
   const gold='#eca725',bright='#ffd66b',red='#a82148',wine='#680d2f',ink='#301f46';
   lathe(body,red,[[0,-.474],[1.813,-.423],[2.013,-.179],[2.146,.23],[2.081,.614],[1.896,.962],[1.478,1.253],[.949,1.362],[.41,1.225],[0,1.166]],72);
   for(let i=0;i<8;i++){
@@ -65,6 +75,12 @@ function crown(root,kit,item) {
     const a=tau*(i+.5)/8;
     sign(body,bright,'×÷+−'[i%4],Math.sin(a)*1.9,-.79,Math.cos(a)*1.9,.42,.07).rotation.y=a;
   }
+  else for(let i=0;i<8;i++){
+    const a=tau*(i+.5)/8,gem=group(body,Math.sin(a)*1.9,-.79,Math.cos(a)*1.9);
+    gem.rotation.y=a;
+    disc(gem,bright,0,0,0,.33,.1).rotation.x=Math.PI/2;
+    ball(gem,i%2?'#2f6fe0':'#d8243f',0,0,.05,.25,.25,.13);
+  }
   for(const y of [-1.367,-.219]){
     ring(body,bright,0,y,0,1.896,.092).rotation.x=Math.PI/2;
     ring(body,gold,0,y-.078,0,1.864,.049).rotation.x=Math.PI/2;
@@ -77,12 +93,28 @@ function crown(root,kit,item) {
   rod(body,bright,[-.252,2.453,0],[.252,2.453,0],.079);
   for(const [x,y] of [[-.277,2.453],[.277,2.453],[0,2.754]])ball(body,gold,x,y,0,.096);
   solid(body);
-  const add=stones(display,kit);
-  blot(root,3.814,2.751,'#221534',.41,-2.337);
+  // Een fluwelen plateau dat met de kaarsen meegroeit.
+  const cloth=group(all),row=candles(all,kit);
+  disc(cloth,'#4b1a4d',0,-.06,0,1,.12,1,96);
+  const hem=ring(cloth,gold,0,-.05,0,1,.022);
+  hem.rotation.x=Math.PI/2;
+  blot(all,3,3,'#1c0b24',.5,.012);
+  blot(root,4,2.6,'#221534',.45,-2.42);
+  let want=0,now=0,seen=-1;
   return {
-    height:6.37,width:6.92,dir:[.363,1.699,10],halo:'#ffce7e',
-    set:add,
-    update(t){display.rotation.y=.048+.111*Math.sin(t*.658);display.position.y=-.366+.049*Math.sin(t*1.216);},
+    height:6.7,width:7.3,dir:[.363,3.5,10],look:[0,-.1,0],halo:'#ffce7e',
+    set(n){want=tamed(n,EXACT,MOST);},
+    update(t,dt){
+      now+=(want-now)*glide(dt,5);
+      if(Math.abs(want-now)<.03)now=want;
+      if(now!==seen){
+        seen=now;row.lay(now);
+        const R=reach(now),fit=3.08/R;
+        cloth.scale.set(R,1,R);all.scale.setScalar(fit);all.position.y=-2.25+.5*(1-Math.min(1,fit));
+      }
+      row.time.value=t;
+      all.rotation.y=.05+.09*Math.sin(t*.4);
+    },
   };
 }
 

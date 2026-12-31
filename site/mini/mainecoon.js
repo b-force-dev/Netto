@@ -8,7 +8,7 @@ import { mood } from './growth.js';
 import { farGlow } from './backdrop.js';
 
 const COAT='#a9743f', DARK='#3b2417', WARM='#d8a266', CREAM='#fdf3e0', PINK='#d98b80';
-const REAL=123;            // zo lang is het model zoals het geboetseerd is, in centimeters
+const REAL=90, IDLE=46;    // zo lang is het model zoals het geboetseerd is, en zonder gok, in centimeters
 let model;
 
 /* Neus naar +z, staart naar -z, vloer op y = 0. Eén eenheid is ongeveer 30 cm.
@@ -171,7 +171,7 @@ export function maineCoon(root,kit,item) {
     set(n) { walk.set(tamed(n,420,1000)); },
     update(t,dt) {
       glow();
-      const n=walk.step(dt)||REAL*.95, s=Math.min(1,n/((BASE-TIGHT)*UNIT)), extra=n/UNIT/s-BASE;
+      const n=walk.step(dt)||IDLE, s=Math.min(1,n/((BASE-TIGHT)*UNIT)), extra=n/UNIT/s-BASE;
       long.value=extra;
       cat.scale.set(s,s*(1+.012*Math.sin(t*1.9)),s);
       tail.position.set(0,.12,-1.06-extra); tail.rotation.y=.09*Math.sin(t*.8);

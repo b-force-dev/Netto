@@ -7,7 +7,7 @@ De [README](../README.md) laat het spel zien. Hier staat hoe het in elkaar zit.
 | Adres | Bestanden | Wat |
 |---|---|---|
 | `/` | `index.html` + `site/` | Het spel: elke dag één Daily, met kalender, statistieken en ranglijst |
-| `/admin.html` | `js/admin.js`, `js/usage-admin.js`, `css/admin.css` | Inloggen, beveiliging en bezoekersmeting |
+| `/admin.html` | `js/admin.js`, `js/usage-admin.js`, `js/news-admin.js`, `css/admin.css` | Inloggen, beveiliging, berichten aan spelers en cijfers |
 | `/keuren.html` | `js/keuren.js`, `js/keuren-inbox.js`, `css/keuren.css` | De Vragenbank |
 
 Netto Classic is dicht sinds december 2026. Oude links openen de startpagina (`tools/bouw_routes.py`), en de link
@@ -20,13 +20,21 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 
 - `site.js` — kiest de pagina; `address.js` — leest het adres; `ui.js` — kop, menu, iconen;
 - `home.js`, `stats.js` (kalender en statistieken), `pages.js` — de pagina's;
+- `float.js` — het zwevende paneel van Account en Instellingen, over de pagina waar je bent; `settings.js` — de instellingen.
+  Een wijziging gaat als `netto:change` naar de pagina erachter: `site.js` ververst die, `game.js` past het speelbord zelf aan;
 - `game.js` — het speelbord: vraag voor vraag, som kloppend maken, onthulling, uitslag;
+- `practice.js` — de oefenpuzzel van How to play (`?practice=1`); `round.js` — wat een ronde bewaart en meetelt: de Daily wel, oefenen niet;
+- `tryout.js` — het stukje spel op How to play; `lost.js` — het kaartenhuis van `404.html`;
 - `rules.js` — som, score, datums en de volgorde van de Dailies;
 - `others.js` — vergelijken met andere spelers en de ranglijst (server: `supabase/daily_compare.sql`);
 - `board.js` — de pagina met de ranglijst;
+- `session.js` — accounts: inloggen, uitslagen samenvoegen, uitloggen (server: `supabase/accounts.sql`);
+- `account.js` — Account in het paneel, en het formulier voor aanmaken en inloggen (ook op de ranglijst);
 - `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
-- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet;
+- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet, `about` (zonder
+  rekentekens), `submit` voor Suggest a question,
+  `how` en `lost` voor How to play en `404.html`;
 - `taal.js` — het spel is Engels; de Nederlandse teksten staan uit; `store.js` — localStorage; `live.js` — alleen online.
 
 **De Daily** wordt in de browser gekozen: vanaf 27 december 2026 (`firstDay`) komen de puzzels uit
@@ -66,6 +74,7 @@ python -m http.server 8765
 node --test site/tests/site.test.js
 node tests/daily-reliability.cjs
 node tests/daily-server.cjs
+node tests/accounts-db.mjs <map met node_modules/@electric-sql/pglite>   # alle SQL voor spelers, in een echte Postgres
 ```
 
 ## Website-kopie synchroniseren

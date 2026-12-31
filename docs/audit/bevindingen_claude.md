@@ -255,7 +255,7 @@ Geen enkele tabel accepteert een schrijfactie van een uitgelogde bezoeker.
 Twee policies op `question_submissions` hangen aan een e-mailadres in plaats van
 aan `is_admin()`:
 
-  "alleen admin keurt goed of af"  -> (auth.jwt() ->> 'email') = 'berendschroten@gmail.com'
+  "alleen admin keurt goed of af"  -> (auth.jwt() ->> 'email') = '<admin-adres>'
   "alleen admin leest inzendingen" -> idem
 
 Ze doen naast de `is_admin()`-policies hetzelfde werk, en permissive policies

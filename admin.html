@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/admin.css?v=4">
+  <link rel="stylesheet" href="css/admin.css?v=5">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha256-TsO36HseQcOxHmL/OloGa7jzXMGKnwbql+A+1YlSt4I=" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -81,10 +81,23 @@
         </form>
         <p id="securityMessage" class="message" role="alert"></p>
       </section>
+      <section class="panel" id="messagesPanel">
+        <h2>Bericht aan spelers</h2>
+        <p class="muted-dark">Verschijnt als kaartje op de homepage, tot de speler het wegklikt. Schrijf in het Engels en kort.</p>
+        <form id="messageForm">
+          <label>Bericht <input name="text" maxlength="200" required placeholder="Thanks for playing today!" lang="en"></label>
+          <div class="message-days"><label>Van <input name="from" type="date" required></label>
+            <label>Tot en met <input name="until" type="date" required></label>
+            <button type="submit">Plaatsen</button></div>
+        </form>
+        <p id="messageStatus" class="message" role="alert"></p>
+        <ul id="messageList"></ul>
+      </section>
       <section class="panel" id="usagePanel"></section>
     </section>
   </main>
-  <script src="js/usage-admin.js?v=2"></script>
-  <script src="js/admin.js?v=2"></script>
+  <script src="js/usage-admin.js?v=3"></script>
+  <script src="js/news-admin.js?v=2"></script>
+  <script src="js/admin.js?v=3"></script>
 </body>
 </html>

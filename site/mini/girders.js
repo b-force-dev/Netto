@@ -4,6 +4,7 @@ import { rnd } from '../worlds.js';
 import { bake, shine } from '../craft.js';
 import { blot, matte } from '../studio.js';
 import { glide } from './flow.js';
+import { board } from './dayboard.js';
 
 const TIERS=[[2.708,.391,1.763,0],[2.335,.526,1.579,.39],[1.949,.641,1.387,.915],[1.461,2.573,1.162,1.556],[1.139,.387,.964,4.129],[.839,.327,.763,4.516],[.587,.331,.61,4.843]];
 const ROOF=5.174, FLOOR=.143, SIZE=1.13;
@@ -73,11 +74,14 @@ export function girders(root,kit) {
     const a=i*2.399963, r=2.35+.37*Math.sqrt(i), x=Math.sin(a)*r*1.12, z=Math.cos(a)*r*.92;
     o.position.set(x,0,z); o.scale.set(.52+.2*rnd(i),(.35+.95*rnd(i+8))*(z>1?.42:1),.5+.2*rnd(i+3)); return ['#ffffff','#d5dcff','#b9c6f6'][i%3];
   });
+  const days=board(), sign=kit.group(city,-.95,0,2.72); sign.rotation.y=.3;
+  for (const x of [-.72,.72]) kit.box(sign,'#5a4a3a',x,.55,-.05,.09,1.1,.09);
+  kit.box(sign,'#8d3a20',0,1.25,-.03,1.94,1.24,.07); const face=new THREE.Mesh(new THREE.PlaneGeometry(1.84,1.15),new THREE.MeshBasicMaterial({ map:days.map,toneMapped:false })); face.position.set(0,1.25,.012); sign.add(face);
   let want=ROOF, now=ROOF, done=1, whole=true, first=true;
   return {
     height:8.5,width:6.4,dir:[3.4,1.75,10],look:[0,0,0],halo:'#9aa8ff',
     // Zonder getal en bij het antwoord staat het gebouw er helemaal. Daartussen blijft het altijd in aanbouw.
-    set(n,real) { whole=!n||real; want=whole?ROOF:.32+4.55*n/(n+300); if (!whole&&done>.99&&now>=ROOF-.01) now=want; },
+    set(n,real) { days.show(n); whole=!n||real; want=whole?ROOF:.32+4.55*n/(n+300); if (!whole&&done>.99&&now>=ROOF-.01) now=want; },
     update(t,dt) {
       const k=first?1:glide(dt,4); first=false;
       now+=(want-now)*k; done+=((whole&&now>ROOF-.12?1:0)-done)*(whole?k:1);
