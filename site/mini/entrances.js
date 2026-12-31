@@ -1,3 +1,4 @@
 import { amphitheatre } from './amphitheatre.js';
+import { cavyLeap } from './cavyleap.js';
 
-export default [amphitheatre, amphitheatre, amphitheatre];
+export default [amphitheatre, cavyLeap, amphitheatre];

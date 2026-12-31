@@ -7,8 +7,9 @@ import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { tau } from './kit.js';
 import { dome, lens } from './optics.js';
-import { AIR, SKY, SUN, city, dusty, flames, ground, people, shared, trees } from './oldrome.js';
+import { SKY, SUN, city, dusty, flames, ground, people, shared, trees } from './oldrome.js';
 import { circle, oval, spot, wall } from './arcade.js';
+import { earthBall } from './planets.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, ORBIT=5.35, FOLK=170, IDLE=1.30, NEAR=24, GLOBE=30;
 /* Alle maten volgen de gok zonder sprongen: omtrek, hoogte, breedte van een boog en hoe lang gerekt het ovaal is. */
@@ -100,17 +101,7 @@ export function amphitheatre(root,kit,item) {
   }
 
   /* De aarde met haar kroon. */
-  const crown=wall(space,u), globe=new THREE.Mesh(new THREE.SphereGeometry(GLOBE,96,64),new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 n, p; void main(){ n=normalize(position); p=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }',
-    fragmentShader:`varying vec3 n, p; ${AIR} vec4 tri(vec3 q){ vec3 w=pow(abs(n),vec3(6.)); w/=w.x+w.y+w.z; return texture2D(uGrit,q.yz)*w.x+texture2D(uGrit,q.xz)*w.y+texture2D(uGrit,q.xy)*w.z; }
-      void main(){ vec4 a=tri(n*.62+.13), b=tri(n*2.3+.4), c=tri(n*8.7+.2), d=tri(n*1.35+vec3(uTime*.0006,.3,.7)+(a.rgb-.5)*.22), f=tri(n*31.); float land=smoothstep(.485,.515,a.r*.62+b.g*.26+c.r*.12); float dry=smoothstep(.40,.62,a.g*.5+b.r*.5);
-        vec3 sea=mix(hex(18.,62.,110.),hex(40.,128.,150.),smoothstep(.40,.49,a.r*.62+b.g*.26+c.r*.12)), soil=mix(hex(88.,112.,58.),hex(206.,164.,104.),dry)*(.66+.42*c.g+.30*f.a), col=mix(sea,soil,land); float cloud=smoothstep(.50,.70,d.g*.5+b.r*.26+c.r*.24); col=mix(col,vec3(1.,.95,.88),cloud*.86);
-        vec3 N=normalize((viewMatrix*vec4(0.)).xyz+normalize(p-uMid)), v=normalize(p-cameraPosition); float l=dot(N,SUN), day=smoothstep(-.16,.62,l); vec3 key=mix(hex(255.,132.,72.),vec3(1.10,.98,.84),smoothstep(.0,.42,l)); col=col*(key*day*1.12+hex(74.,70.,130.)*.22); float edge=pow(1.-clamp(dot(N,-v),0.,1.),3.); col+=mix(hex(90.,120.,230.),hex(255.,170.,110.),day*.5)*edge*(.10+.9*day);
-        gl_FragColor=vec4(col,1.);
-        #include <colorspace_fragment>
-      }`.replace('varying vec3 n, p;','varying vec3 n, p; uniform vec3 uMid;') })); u.uMid={ value:V() }; space.add(globe); space.rotation.set(.62,0,-.30);
-  const glow=new THREE.Mesh(new THREE.SphereGeometry(GLOBE*1.035,96,64),new THREE.ShaderMaterial({ uniforms:u,side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:'varying vec3 n, p; void main(){ p=(modelMatrix*vec4(position,1.)).xyz; n=normalize(mat3(modelMatrix)*position); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }',fragmentShader:`varying vec3 n, p; ${AIR} void main(){ vec3 v=normalize(p-cameraPosition); float k=clamp(dot(n,v),0.,1.), day=smoothstep(-.35,.55,dot(n,SUN)); gl_FragColor=vec4(mix(hex(110.,130.,255.),hex(255.,176.,120.),day*.55)*pow(k*3.4,2.2)*.55*day,1.);
-        #include <colorspace_fragment>
-      }` })); space.add(glow);
+  const crown=wall(space,u), globe=earthBall(space,GLOBE,SUN,u.uTime); space.rotation.set(.62,0,-.30);
 
   const see=lens(scene,item,{ near:.3,far:4000,room:.94 });
   let n=0, first=true, shape='', key='', out=null, dressed=''; const s={ l:IDLE,idle:1 }, now={ C:[0,0] };
@@ -151,7 +142,7 @@ export function amphitheatre(root,kit,item) {
       } else {
         const l=s.l, q=1, x0=0; let H=mix(3.2,10.5,smooth(ORBIT,9,l)); const N=Math.round(mix(400,470,smooth(ORBIT,9,l))), id=[H.toFixed(3),N].join(), v=crown.v;
         if (id!==key) { key=id; H=(Math.floor(H/(1.95*.46))+.35)*1.95*.46; circle(crown,GLOBE,H); const b=v.uP.value/N, g=Math.min(1,b/.98); v.uN.value=N; v.uTh.value=1.95*g; v.uTop.value=Math.floor((H-.4*g)/(1.95*g))*1.95*g; v.uA.value=b*.86; v.uSpr.value=1.02*g; v.uUp.value=1; v.uLace.value=.93; v.uCol.value=b*.055; v.uG.value=g; v.uGlow.value=1.1; v.uBend.value=1; crown.profile(H,1.95*g,g,.9*g); }
-        space.rotation.y=0; space.updateMatrixWorld(); u.uMid.value.setFromMatrixPosition(space.matrixWorld); see.near=.2; see.far=900;
+        space.rotation.y=0; space.updateMatrixWorld(); globe.sync(); see.near=.2; see.far=900;
         see.turn=mix(.10,.0,q)+.02*Math.sin(t*.1); see.tilt=mix(.34,.10,q); const R=GLOBE+H;
         const put=(a,r,e)=>{ pts[0].set(Math.sin(a)*r,e,Math.cos(a)*r).applyMatrix4(space.matrixWorld); see.put(pts[0].x,pts[0].y,pts[0].z); };
         for (const a of [-1,1]) { put(mix(a*.30,a*Math.PI/2,q),mix(R+.6,R*1.01,q),0); put(mix(a*.30,Math.PI/2+a*Math.PI/2,q),mix(R+.6,R*1.01,q),0); } see.put(0,mix(16,GLOBE*1.02,q),mix(GLOBE*.85,0,q)); see.put(0,mix(8,-GLOBE*1.02,q),mix(GLOBE,0,q));
