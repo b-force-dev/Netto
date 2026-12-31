@@ -5,7 +5,7 @@ export const operations = {
   '×': { calc: (a, b) => a * b, solve: (i, [a, b, c]) => [c / b, c / a, a * b][i] },
   '÷': { calc: (a, b) => a / b, solve: (i, [a, b, c]) => [b * c, a / c, a / b][i] },
 };
-export const limit = p => p.items.some(it => it.truth > 99999) ? 999999999 : 99999;
+export const limit = p => p.items.some(it => it.truth > 999999) ? 999999999 : 999999;
 export const valid = (x, max) => Number.isInteger(x) && x > 0 && x <= max;
 
 export function fits({ op }, values) {

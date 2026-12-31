@@ -4,6 +4,7 @@ import { rnd } from '../worlds.js';
 import { bake, shine } from '../craft.js';
 import { blot, matte } from '../studio.js';
 import { glide } from './flow.js';
+import { board } from './dayboard.js';
 
 const TIERS=[[2.708,.391,1.763,0],[2.335,.526,1.579,.39],[1.949,.641,1.387,.915],[1.461,2.573,1.162,1.556],[1.139,.387,.964,4.129],[.839,.327,.763,4.516],[.587,.331,.61,4.843]];
 const ROOF=5.174, FLOOR=.143, SIZE=1.13;

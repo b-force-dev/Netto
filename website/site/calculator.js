@@ -48,7 +48,10 @@ export function calculator() {
     pad.hidden = !on;
     open.setAttribute('aria-expanded', on);
     open.innerHTML = icon(on ? 'exit' : 'calculator');
-    if (on) pad.focus({ preventScroll:true });
+    pad.style.translate = '';
+    if (!on) return;
+    pad.style.translate = `0 ${Math.max(0, 8 - pad.getBoundingClientRect().top)}px`; // nooit boven het scherm uit
+    pad.focus({ preventScroll:true });
   }
   open.onclick = () => show(pad.hidden);
   pad.onclick = e => { if (e.target.dataset.key) press(e.target.dataset.key); };
