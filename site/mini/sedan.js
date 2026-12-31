@@ -8,7 +8,7 @@ const LACK=20, PAINT='#24535a', BLACK='#17191d', CHROME='#d4d6d8', CREAM='#efe2c
 export function sedan() {
   const c=new Clay(PAINT,.09); c.bin=.14;
   // Koets, motorkap en een schuin vlak naar achteren.
-  c.slab([0,.86,-.72],[1.38,.62,2.1],.16).slab([0,1.36,-.66],[1.26,.62,1.55],.24,{ k:.12 }).ball([0,.95,-1.62],[.6,.5,.42],{ k:.2 }).slab([0,.88,.86],[.72,.5,1.3],.19,{ k:.1 }).slab([0,.58,.0],[.95,.24,3.3],.06,{ k:.06 });
+  c.slab([0,.86,-.72],[1.38,.62,2.1],.16).slab([0,1.36,-.66],[1.26,.62,1.55],.24,{ k:.12 }).ball([0,.95,-1.62],[.6,.5,.42],{ k:.2 }).slab([0,.88,.86],[.72,.5,1.3],.19,{ k:.1 }).slab([0,.58,-.25],[.95,.24,2.9],.06,{ k:.06 });
   // Spatborden: lange bogen over de wielen, met een treeplank ertussen.
   const arch=(z,r,a,b,w0,w1)=>{ let last=null; for (let i=0;i<=9;i++) { const k=i/9, t=a+(b-a)*k, p=[.735,.36+Math.sin(t)*r,z+Math.cos(t)*r]; if (last) c.limb(last,p,w0+(w1-w0)*(i-1)/9,w0+(w1-w0)*k,{ both:true,k:.055,c:PAINT }); last=p; } };
   arch(1.28,.46,-.1,2.7,.085,.12); arch(-1.32,.47,.35,3.35,.12,.085); c.limb([.76,.55,.83],[.79,.35,.42],.115,.055,{ both:true,k:.05 }).slab([.8,.31,-.22],[.27,.05,1.5],.02,{ both:true,c:BLACK,k:.015,edge:.004 });

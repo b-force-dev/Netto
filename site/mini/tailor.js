@@ -86,7 +86,7 @@ function top(p,o) {
     const s=i?-1:1, sh=T.p(s*.182*big*wide,.17,-.012), k=kind==='jacket'?1:f?.68:.86, d=sub(a.wrist,a.elbow), n=d.map(v=>v/len(d)), end=a.wrist.map((v,q)=>v-n[q]*cuff);
     bar(c,T,[s*.05,.215,-.02],[s*.168*big*wide,.178,-.014],.056*(f?.8:1),.053*k,.045); c.limb(sh,a.elbow,.0645*k,.056*k,{ k:.035 }).limb(a.elbow,a.wrist,.058*k,.047*k,{ k:.02 });
     // De mouw stopt recht af voor de hand.
-    c.add((x,y,z)=>-((x-end[0])*n[0]+(y-end[1])*n[1]+(z-end[2])*n[2]),[a.wrist[0]+n[0]*.02,a.wrist[1]+n[1]*.02,a.wrist[2]+n[2]*.02,.085],{ cut:true,k:.004 });
+    if (!a.tucked) c.add((x,y,z)=>-((x-end[0])*n[0]+(y-end[1])*n[1]+(z-end[2])*n[2]),[a.wrist[0]+n[0]*.02,a.wrist[1]+n[1]*.02,a.wrist[2]+n[2]*.02,.085],{ cut:true,k:.004 });
     wrists.push([end,n]);
   });
   if (!f) { const E=p.P; c.add((x,y,z)=>y-hem-.012*Math.cos(clamp((x-E.o[0])*8,-1.5,1.5)),[E.o[0],hem-.2,E.o[2],.31],{ cut:true,k:.004 }); }

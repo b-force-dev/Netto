@@ -1,20 +1,20 @@
-/* Een heer uit de jaren dertig in een licht linnen pak: gewicht op één been, een hand in de jaszak en de andere aan de rand van zijn hoed.
+/* Een heer uit de jaren dertig in een blauwgrijs zomerpak: gewicht op één been, een hand in de jaszak en de andere aan de rand van zijn hoed.
    In meters voor iemand van 1,80, voorkant naar +z. Zijn gezicht blijft in de schaduw van de hoed. */
 import * as THREE from 'three';
-import { join, orb } from '../clay.js';
-import { Body, frame, place, noise, egg, bar } from './anatomy.js';
-import { person, around } from './tailor.js';
+import { join } from '../clay.js';
+import { Body, frame, place, noise } from './anatomy.js';
+import { person } from './tailor.js';
 import { loft } from '../craft.js';
 
 export const TALL=1.785;                                         // kruin van het hoofd, zonder hoed
-const LINEN='#d9c7a3', HAT='#8a6a4a', BAND='#33221c', SKIN='#d9a27c', CLOTH=10, FELT=11;
-const crease=u=>{ const q=1-Math.abs(Math.sin(u)); return q*q; }, bump=(d,w)=>Math.exp(-d*d/(w*w)), sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const LINEN='#7f91a8', HAT='#8a6a4a', BAND='#33221c', SKIN='#d9a27c', CLOTH=10, FELT=11;
+const crease=u=>{ const q=1-Math.abs(Math.sin(u)); return q*q; }, bump=(d,w)=>Math.exp(-d*d/(w*w));
 
 const POSE={
   P:frame([-.03,.97,0],[.085,1,0],[.04,0,1]), T:frame([-.012,1.28,-.01],[-.06,1,-.03],[-.04,0,1]), H:[-.018,1.667,.016], look:[-.07,1,.05], face:[-.2,-.1,1],
   legs:[{ knee:[.112,.508,.085],ankle:[.18,.085,.07],front:[.5,0,1] },{ knee:[-.108,.505,.01],ankle:[-.1,.085,-.03],front:[-.28,0,1] }],
-  arms:[{ elbow:[.432,1.4,.09],wrist:[.222,1.592,.175],front:[-.2,.8,.5],down:[-.66,.72,-.12],palm:[-.5,-.45,-.75],hand:{ curl:[.34,.36,.4,.46],thumb:[.3,.62],spread:.09 } },
-    { elbow:[-.335,1.195,-.085],wrist:[-.2,.992,.075],front:[-.2,0,1],hidden:true }],
+  arms:[{ elbow:[.415,1.455,.135],wrist:[.207,1.632,.205],front:[-.2,.8,.5],down:[-.123,.098,-.062],palm:[-.35,-.5,-.8],hand:{ curl:[.3,.32,.36,.42],thumb:[.3,.6],spread:.09 } },
+    { elbow:[-.345,1.2,-.085],wrist:[-.186,.955,.082],front:[-.2,0,1],hidden:true,tucked:true }],
 };
 // Plooien trekken van de knoop naar de schouder en de zak, en zakken in de broek tot op de schoen.
 const BUTTON=[-.01,1.15,.13], ELBOWS=[[POSE.arms[0].elbow,1],[POSE.arms[1].elbow,-1]];
@@ -24,6 +24,8 @@ const drape={
     if (y<1.42&&r<.3) w+=.0075*front*crease(a*4.6+.5*noise(x*8,y*8,2)+(x>0?.4:1.1))*bump(r-.11,.085);
     if (x>0&&x<.28&&y>1.08) w+=.0085*crease((y-1.5*x)*21+noise(x*7,y*7,z*7)*1.4)*bump(x-.135,.075)*bump(y-1.3,.1);                       // opgetrokken door de geheven arm
     if (x<-.05&&y<1.22) w+=.006*crease((y+.8*x)*26+noise(x*9,y*9,5)*1.2)*bump(x+.17,.06)*bump(y-1.03,.09);                           // boven de hand in de zak
+    // De hand in de zak: een bolling, met een plooi waar de mouw naar binnen gaat.
+    if (x<-.05&&y<1.08&&z>-.04) w+=.021*Math.exp(-(((x+.158)/.062)**2+((y-.9)/.075)**2))-.012*bump(y-.985-.25*(x+.17),.013)*bump(x+.17,.07);
     if (y<1.06) w+=.007*Math.sin(Math.atan2(x,z)*9+1+noise(x*5,1,z*5)*2)*Math.min(1,(1.06-y)/.2);                 // de panden vallen los
     // Mouwen: ringen die schuin om de elleboog lopen.
     for (const [E,s] of ELBOWS) { if ((x-E[0])*s<-.19) continue; const d=Math.hypot(x-E[0],y-E[1],z-E[2]); if (d<.19) w+=.0105*(1-d/.19)*crease(s>0?(x*28-y*16+z*14):(y*27-x*12+z*18)); }
@@ -54,26 +56,18 @@ function hat(q=1) {
   L.push([loft(brim,{ caps:false }),HAT,{ gloss:FELT }]);
   return L;
 }
-// Omslag onderaan de broekspijp.
-function turnup(l,q) {
-  const c=new Body(LINEN,.02), L=frame(l.ankle,sub(l.knee,l.ankle),l.front), y=l.ankle[1]-.085+.03;
-  bar(c,L,[0,.12,0],[0,-.08,.006],.0835,.0835,.03); bar(c,L,[0,.1,.036],[0,-.06,.052],.058,.058,.03);
-  c.add((X,Y)=>Math.max(Y-(y+.047),y-Y),[l.ankle[0],y,l.ankle[2],1],{ k:.004 }); const d=c.parts.pop(); // doorsnede in plaats van som
-  const body=c.distance.bind(c), out=new Body(LINEN,.004); out.add((x,Y,z)=>Math.max(body(x,Y,z)-.0025*Math.sin(Y*40+x*30),d.f(x,Y,z)),[l.ankle[0],y,l.ankle[2],.3],{ k:.004 });
-  return [out.build({ cell:.0095*q,box:around([[l.ankle[0],y,l.ankle[2]-.02],[l.ankle[0],y+.05,l.ankle[2]+.06]],.115),shade:.7 }),null,{ gloss:CLOTH }];
-}
-// Opgestikte zak waar de hand in zit: een bol stuk stof met een open bovenrand.
-function pocket(q) {
-  const c=new Body(LINEN,.02), F=frame([-.152,.93,.108],[.1,1,.02],[-.62,0,1]);
-  egg(c,F,[0,-.005,-.012],[.072,.088,.042],.02); bar(c,F,[-.045,.05,-.006],[.05,.046,-.006],.024,.024,.02); c.limb(F.p(-.06,.078,.03),F.p(.062,.074,.03),.005,.005,{ cut:true,k:.008 });
-  c.rough((x,y,z)=>.004*crease(y*60+x*24));
-  return [c.build({ cell:.0095*q,box:around([F.p(0,-.02,0)],.13),shade:.75 }),null,{ gloss:CLOTH }];
+// Zet stof en schoenen klaar: zachtere schaduw in de plooien, een echte maat schoen en geen pochet.
+function dress(p) {
+  const linen=new THREE.Color(LINEN).toArray(), ratio=linen[0]/linen[2], list=p.body.filter((_,i)=>i!==p.body.length-6);
+  return list.map(([g,c,o],i)=>{
+    if (i>1&&i<12) { const [x,,z]=POSE.legs[i<7?0:1].ankle; g.translate(-x,0,-z).scale(1.13,1.06,1.2).translate(x,0,z); }
+    const a=g.attributes.color?.array; if (!a||o?.gloss) return [g,c,o]; let d=0; for (let k=0;k<a.length;k+=3) d+=Math.abs(a[k]/(a[k+2]+.004)-ratio); if (d/(a.length/3)>.3) return [g,c,o];
+    for (let k=0;k<a.length;k++) a[k]=linen[k%3]*(.36+.64*Math.min(1,a[k]/linen[k%3])); return [g,null,{ gloss:CLOTH }];
+  });
 }
 
 export function gentleman(q=1.12) {
-  const p=person({ style:'crop',hair:'#4a3020',coat:LINEN,pants:LINEN,wide:1.12,tie:'#7d2430',shirt:'#f7f2e6',shoes:'#5a321d',sole:'#2a1812',buttons:'#5b4026',skin:SKIN,lips:'#b06a57',head:.98,rough:q,trim:q*1.15,smile:1.6,hem:.79,pose:POSE,drape });
-  const linen=new THREE.Color(LINEN).toArray(), near=g=>{ const a=g.attributes.color.array; let d=0; for (let i=0;i<a.length;i+=3) d+=Math.abs(a[i]/(a[i+2]+.02)-linen[0]/(linen[2]+.02)); return d/(a.length/3)<.35; };
-  const body=p.body.map(([g,c,o])=>[g,c,g.attributes.color&&!o?.gloss&&near(g)?{ gloss:CLOTH }:o]);
-  const head=p.head.map(([g,c,o])=>[place(g,p.at,p.big),c,o]), cap=hat(q).map(([g,c,o])=>[place(g.rotateZ(-.05).rotateX(.13).translate(0,.004,.006),p.at,p.big*1.03),c,o]);
-  return join([...body,...head,...cap,...POSE.legs.map(l=>turnup(l,q)),pocket(q)]);
+  const p=person({ style:'crop',hair:'#4a3020',coat:LINEN,pants:LINEN,wide:1.1,tie:'#8a2531',shirt:'#f7f2e6',shoes:'#5a321d',sole:'#2a1812',buttons:'#2c2f3a',skin:SKIN,lips:'#b06a57',head:.98,rough:q,trim:1,smile:1.6,hem:.79,pose:POSE,drape });
+  const head=p.head.map(([g,c,o])=>[place(g,p.at,p.big),c,o]), cap=hat(q).map(([g,c,o])=>[place(g.rotateZ(-.05).rotateX(.19).translate(0,-.002,.006),p.at,p.big*1.03),c,o]);
+  return join([...dress(p),...head,...cap]);
 }

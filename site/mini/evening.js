@@ -70,15 +70,15 @@ export function evening() {
   const letters=map=>lit({ map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2 },'','letters');
   const earth=lit({ vertexColors:false },`
     vec2 q=vAt.xz, fw=fwidth(q)+1e-6; float w=max(fw.x,fw.y), town=smoothstep(300.,240.,abs(q.x));
-    float side=max(smoothstep(6.+w,6.-w,abs(q.x+27.)),smoothstep(5.5+w,5.5-w,abs(q.x-36.)))*smoothstep(-230.,-225.,q.y)*step(q.y,1.), road=max(smoothstep(-w,w,q.y)*smoothstep(11.+w,11.-w,q.y),side);
+    float side=max(smoothstep(6.+w,6.-w,abs(q.x+27.)),smoothstep(5.5+w,5.5-w,abs(q.x-36.)))*smoothstep(-230.,-225.,q.y)*step(q.y,1.), road=max(smoothstep(-w,w,q.y)*smoothstep(11.+w,11.-w,q.y)*smoothstep(-97.-w,-97.+w,q.x),side);
     // Akkers en weiden rond het stadje.
     vec2 g=mat2(.96,.28,-.28,.96)*q/vec2(210.,150.); vec2 id=floor(g), f=fract(g); float t=h2(id); vec3 land=mix(mix(${hex('#7f8f45')},${hex('#d1ac57')},smoothstep(.35,.6,t)),mix(${hex('#5f7f3c')},${hex('#b98f52')},smoothstep(.7,.9,t)),step(.62,t));
     land*=.93+.1*sin(g.x*(60.+40.*t))*clamp(1.2-w*.4,0.,1.); land=mix(land,${hex('#4c6430')},smoothstep(.035,.02,min(min(f.x,1.-f.x),min(f.y,1.-f.y)))); float yard=smoothstep(330.,270.,length(q*vec2(1.,1.15)+vec2(0.,70.)));
     vec3 grass=mix(${hex('#71853f')},${hex('#8f9a4a')},fbm(q*.35))*(.82+.36*fbm(q*3.)); land=mix(land*(.9+.2*fbm(q*.02)),grass,yard);
     // Asfalt met grof grind, sporen en teernaden; langs de stoep een betonnen goot.
     float gr=0.; for(int i=0;i<4;i++){ float s=pow(4.,float(i))*9.; gr+=(n2(q*s+float(i)*7.)-.5)*clamp(1.4-w*s*1.4,0.,1.); }
-    vec3 tar=mix(${hex('#7d736c')},${hex('#94887c')},fbm(q*vec2(.16,.7)+3.))*(1.+.30*gr); tar*=1.-.16*exp(-pow((abs(abs(q.y-5.5)-2.7)-.75)*2.4,2.)); float seam=abs(q.y-5.5+.5*(n2(vec2(q.x*.5,3.))-.5)); tar=mix(tar,${hex('#3f3a3b')},.55*smoothstep(.03+w,.02,seam));
-    float gut=smoothstep(.46+w,.45,q.y)*step(0.,q.y); tar=mix(tar,${hex('#b3a898')}*(.86+.22*fbm(q*3.)+.22*gr)*(1.-.3*smoothstep(.014+w,.01,abs(fract(q.x/3.)-.5)*3.)),gut);
+    vec3 tar=mix(${hex('#6d6a6b')},${hex('#85807c')},fbm(q*vec2(.16,.7)+3.))*(1.+.30*gr); tar*=1.-.16*exp(-pow((abs(abs(q.y-5.5)-2.7)-.75)*2.4,2.)); float seam=abs(q.y-5.5+.5*(n2(vec2(q.x*.5,3.))-.5)); tar=mix(tar,${hex('#3f3a3b')},.55*smoothstep(.03+w,.02,seam));
+    float gut=smoothstep(.46+w,.45,q.y)*step(0.,q.y); tar=mix(tar,${hex('#a19c95')}*(.86+.22*fbm(q*3.)+.22*gr)*(1.-.3*smoothstep(.014+w,.01,abs(fract(q.x/3.)-.5)*3.)),gut);
     col=mix(land,tar,road*town); float edge=exp(-max(0.,q.y)*9.)*step(-.05,q.y)*step(abs(q.x-4.),26.); col*=1.-.32*edge*clamp(1.-w*3.,0.,1.);
   `,'earth');
   const dome=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({ side:THREE.BackSide,depthTest:false,depthWrite:false,uniforms:u,
