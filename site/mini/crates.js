@@ -1,7 +1,7 @@
 // Het Vrijheidsbeeld wordt ingescheept: een havenkade op een mistige ochtend. Elke kist van de gok staat er echt, zolang je ze nog kunt tellen.
 // Eén kist is zo groot dat het hele beeld erin moet; hoe meer kisten, hoe kleiner ze worden. Daarna een berg, en ten slotte een stad van kisten.
 import * as THREE from 'three';
-import { V, clamp, rnd } from '../worlds.js';
+import { V, calm, clamp, rnd } from '../worlds.js';
 import { place } from '../clay.js';
 import { bake } from '../craft.js';
 import { matte } from '../studio.js';
@@ -11,7 +11,7 @@ import { glide } from './flow.js';
 import { EDGE, WATER, SUN, GLSL, REACH, TOP, sky, mirror, quay, water, town, steamer, flag, crane, misty } from './harbour.js';
 import { copper, torch, crown, tablet, straw, TORCH } from './ladyparts.js';
 
-const EXACT=5000, FINE=420, BACK=EDGE+2.4, SMALL=.1, FULL=900;
+const EXACT=5000, FINE=420, BACK=EDGE+2.4, SMALL=.1;
 // Ribbe van een kist in meters.
 const edgeOf=n=>1.9+11.5*Math.max(1,Math.min(n,EXACT))**-.42;
 
@@ -81,7 +81,7 @@ const slots=[];
 {
   for (let i=-24; i<=24; i++) for (let j=0; j<26; j++) for (let k=0; k<34; k++) {
     const p=2.6, c=((Math.abs(i)/1.42)**p+(j/.98)**p+(k/.80)**p)**(1/p); if (c>24) continue;
-    slots.push({ i,j,k,c:c*.45+.55*(Math.abs(i)/2+j/1.45+k/1.3)+.6*rnd(i*31+j*7+3)*Math.min(1,.3+c*.25)+(i<0?.02:0) });
+    slots.push({ i,j,k,c:c*.55+.45*(Math.abs(i)/2+j/1.45+k/1.3)+.6*rnd(i*31+j*7+3)*Math.min(1,.3+c*.25)+(i<0?.02:0) });
   }
   slots.sort((a,b)=>a.c-b.c); slots.length=EXACT;
 }
@@ -135,48 +135,49 @@ export function crates(root,kit) {
   const low=mist(all,Array.from({ length:26 },(_,i)=>({ from:[40-190*rnd(i*1.3),WATER+1.2+2.2*rnd(i+4),EDGE-22-60*rnd(i+9)],go:[6,0,0],size:[9,20],pace:.012+.008*rnd(i),soft:.42 })),{ color:'#ffe6cc',shade:'#c3b4cb',rise:.03 });
   glass.hide=[ground.floor,sea.mesh,wall,cords,low.mesh,...beds,loose];
 
-  const walk=follow(6), o=new THREE.Object3D(), size=1; let want=0, rest=1, seen='', drawn=0, redraw=true, lit='', heights=new Map(), box=[-6,12,0,11,-6,7], shown=box.slice(), cam_={ turn:.66,up:.12 }, tick=0, some=false;
+  const walk=follow(6), o=new THREE.Object3D(); let want=0, rest=1, seen='', drawn=0, redraw=true, lit='', heights=new Map(), box=[-6,12,0,11,-6,7], shown=box.slice(), cam_={ turn:.66,up:.12 }, tick=0, some=false;
   const key=(i,j)=>i*100+j;
   // Zet de stapel neer en kiest de kisten waar de fakkel en de kroon uitsteken.
   function lay(n,settled) {
-    const count=Math.min(EXACT,Math.max(1,Math.round(n))), s=edgeOf(n), near=count<=FINE; wood.side.value=s*size; heights=new Map();
+    const count=Math.min(EXACT,Math.max(1,Math.round(n))), s=edgeOf(n), near=count<=FINE; wood.side.value=s; heights=new Map();
     for (let q=0; q<count; q++) { const { i,j }=slots[q]; heights.set(key(i,j),(heights.get(key(i,j))||0)+1); }
     const at=(i,j)=>heights.get(key(i,j))||0, X=i=>i*s, Z=j=>BACK+(j+.5)*s, wob=(i,j,k)=>(rnd(i*13+j*17+k*5)-.5)*.05; let x0=1e9,x1=-1e9,z1=0,top=0; const cols=[];
     for (const [q,h] of heights) { const i=Math.round(q/100), j=q-i*100; cols.push([i,j,h]); x0=Math.min(x0,X(i)-s/2); x1=Math.max(x1,X(i)+s/2); z1=Math.max(z1,Z(j)+s/2); top=Math.max(top,h); }
+    // De fakkel op de hoogste zuil in het midden; de kroon lager en meer naar voren, waar niets hem raakt.
+    const free=([i,j,h])=>[-1,0,1].every(a=>[-1,0,1].every(b=>at(i+a,j+b)<=h)), open=cols.filter(free), score=(c,f)=>open.filter(f).sort((a,b)=>c(b)-c(a))[0]||null;
+    const A=score(([i,j,h])=>h*3-Math.abs(i)*1.1-j*.9,()=>true)||cols[0], wide=count<4?1:2;
+    const B=score(([i,j,h])=>h*1.2+j*1.5-Math.abs(i-1.5)*.55,([i,j])=>Math.max(Math.abs(i-A[0]),Math.abs(j-A[1]))>=wide)||score(([i,j,h])=>h+j+i*.2,([i,j])=>i!==A[0]||j!==A[1]);
+    const calmAt=(i,j)=>[A,B].some(c=>c&&Math.max(Math.abs(i-c[0]),Math.abs(j-c[1]))<=(c===A?0:1)); // een vallende kist raakt het koper niet
     if (near) {
       fine.count=count; stacks.count=0; const level=new Map(); let cord=0;
       for (let q=0; q<count; q++) { const { i,j }=slots[q], k=level.get(key(i,j))||0; level.set(key(i,j),k+1);
-        const fall=(1-smooth(0,1,(n-q)/(.10*n+1)))*(1-settled)*s*1.4; o.position.set(X(i),k*s+fall,Z(j)); o.rotation.set(0,wob(i,j,k)+(rnd(i*3+j*7+k*11)>.5?Math.PI:0),0); o.scale.setScalar(s); o.updateMatrix(); fine.setMatrixAt(q,o.matrix);
+        const fall=calmAt(i,j)?0:(1-smooth(0,1,(n-q)/(.05*n+1)))*(1-settled)*s*.8; o.position.set(X(i),k*s+fall,Z(j)); o.rotation.set(0,wob(i,j,k)+(rnd(i*3+j*7+k*11)>.5?Math.PI:0),0); o.scale.setScalar(s); o.updateMatrix(); fine.setMatrixAt(q,o.matrix);
         if (rnd(i*9+j*5+k*3+2)>.72) cords.setMatrixAt(cord++,o.matrix); }
       cords.count=cord; cords.instanceMatrix.needsUpdate=fine.instanceMatrix.needsUpdate=true;
     } else {
       fine.count=cords.count=0; stacks.count=Math.min(1200,cols.length);
       cols.forEach(([i,j,h],q)=>{ if (q>=1200) return; o.position.set(X(i),0,Z(j)); o.rotation.set(0,wob(i,j,1)*.6,0); o.scale.set(s,h*s,s); o.updateMatrix(); stacks.setMatrixAt(q,o.matrix); }); stacks.instanceMatrix.needsUpdate=true;
     }
-    // De fakkel op de hoogste zuil in het midden; de kroon lager en meer naar voren, waar niets hem raakt.
-    const free=([i,j,h])=>[-1,0,1].every(a=>[-1,0,1].every(b=>at(i+a,j+b)<=h)), open=cols.filter(free), score=(c,f)=>open.filter(f).sort((a,b)=>c(b)-c(a))[0]||null;
-    const A=score(([i,j,h])=>h*3-Math.abs(i)*1.1-j*.9,()=>true)||cols[0], wide=count<4?1:2;
-    const B=score(([i,j,h])=>h*1.2+j*1.5-Math.abs(i-1.5)*.55,([i,j])=>Math.max(Math.abs(i-A[0]),Math.abs(j-A[1]))>=wide)||score(([i,j,h])=>h+j+i*.2,([i,j])=>i!==A[0]||j!==A[1]);
     const part=.86*s**.42, lone=!B, sink=.985*s;
     hand.position.set(X(A[0])-(lone?s*.20:0),A[2]*s,Z(A[1])+(lone?-s*.10:0)); hand.scale.setScalar(part); hand.rotation.set(.02,.50,-.05);
-    const C=B||A; diadem.position.set(X(C[0])+(lone?s*.19:0),C[2]*s-.24*Math.min(part*.86,s*.42),Z(C[1])+(lone?s*.12:0)); diadem.scale.setScalar(Math.min(part*.86,s*.42)); diadem.rotation.set(.10,.58,lone?-.10:-.04);
+    const C=B||A; diadem.position.set(X(C[0])+(lone?s*.19:0),C[2]*s-.36*Math.min(part*.86,s*.42),Z(C[1])+(lone?s*.12:0)); diadem.scale.setScalar(Math.min(part*.86,s*.42)); diadem.rotation.set(.10,.58,lone?-.10:-.04);
     [A,C].forEach((c,q)=>{ beds[q].visible=!(q&&lone); beds[q].position.set(X(c[0]),c[2]*s-.012*s,Z(c[1])); beds[q].rotation.y=wob(c[0],c[1],c[2]-1); beds[q].scale.set(s*.9,s,s*.9); });
     const t=clamp(Math.log10(Math.max(1,n)/EXACT)/5.3); // 0 bij vijfduizend, 1 bij een miljard
-    city.count=0; if (t>0) { const reach=70+3100*t**2.2, high=5+9*t; let c=0; for (const b of blocks) { const k=smooth(reach,reach*.62,b.far); if (k<=0) continue; const h=Math.max(1,Math.round(high*b.tall*k)), w=Math.round(b.w/s); o.rotation.set(0,b.turn,0); o.position.set(b.x,0,b.z); o.scale.set(w*s,h*s,w*s); o.updateMatrix(); city.setMatrixAt(c++,o.matrix); if (b.seed>.45&&h>3) { const v=Math.max(2,Math.round(w*.55)), u=Math.max(1,Math.round(h*.35)); o.position.set(b.x+(rnd(b.seed*99)-.5)*(w-v)*s*.8,h*s,b.z+(rnd(b.seed*77)-.5)*(w-v)*s*.8); o.scale.set(v*s,u*s,v*s); o.updateMatrix(); city.setMatrixAt(c++,o.matrix); } } city.count=c; city.instanceMatrix.needsUpdate=true; }
+    city.count=0; if (t>0) { const reach=130+3000*t**1.7, high=5+9*t; let c=0; for (const b of blocks) { const k=smooth(reach,reach*.62,b.far); if (k<=0) continue; const h=Math.max(1,Math.round(high*b.tall*k)), w=Math.round(b.w/s); o.rotation.set(0,b.turn,0); o.position.set(b.x,0,b.z); o.scale.set(w*s,h*s,w*s); o.updateMatrix(); city.setMatrixAt(c++,o.matrix); if (b.seed>.45&&h>3) { const v=Math.max(2,Math.round(w*.55)), u=Math.max(1,Math.round(h*.35)); o.position.set(b.x+(rnd(b.seed*99)-.5)*(w-v)*s*.8,h*s,b.z+(rnd(b.seed*77)-.5)*(w-v)*s*.8); o.scale.set(v*s,u*s,v*s); o.updateMatrix(); city.setMatrixAt(c++,o.matrix); } } city.count=c; city.instanceMatrix.needsUpdate=true; }
     box=[x0,x1,0,top*s+part*TORCH*.96,BACK,z1];
-    if (t>0) { const g=smooth(0,.6,t); box=[x0-34*g,x1,0,box[3]+6*g,BACK-12*g,z1+22*g]; }
+    if (t>0) { const g=smooth(0,.6,t); box=[x0-34*g,x1,0,box[3]+6*g,BACK-10*g,z1+58*g]; }
   }
   const P=V(), B=V(), R=V(), U=V(), L=V();
   // Kijkt vanuit een vaste hoek en gaat zo ver achteruit dat alles in het vrije stuk beeld past, breed en smal.
   function aim(r,s,cam) {
     const v=cam.view?.enabled&&cam.view, tan=Math.tan(cam.fov*Math.PI/360); let w=tan*cam.aspect, h=tan;
     if (v) { const H=v.fullHeight, cx=v.fullWidth/2-v.offsetX, cy=H/2-v.offsetY; w=tan*2*Math.min(cx,v.fullWidth-cx)/H; h=tan*2*Math.min(cy,H-cy)/H; }
-    w*=.90; h*=.84; const { turn,up }=cam_; B.set(Math.sin(turn)*Math.cos(up),Math.sin(up),Math.cos(turn)*Math.cos(up)); R.set(Math.cos(turn),0,-Math.sin(turn)); U.crossVectors(B,R);
+    w*=.90+.07*smooth(1.1,.75,w/h); h*=.84; const up=cam_.up, turn=cam_.turn+.20*smooth(1.1,.75,w/h)*(some?1:0); B.set(Math.sin(turn)*Math.cos(up),Math.sin(up),Math.cos(turn)*Math.cos(up)); R.set(Math.cos(turn),0,-Math.sin(turn)); U.crossVectors(B,R);
     L.set((shown[0]+shown[1])/2,(shown[2]+shown[3])/2,(shown[4]+shown[5])/2); let D=60;
     for (let q=0; q<9; q++) { let far=0; const pts=[]; for (let c=0; c<8; c++) { P.set(shown[c&1],shown[2+(c>>1&1)],shown[4+(c>>2)]).sub(L); const a=P.dot(R), b=P.dot(U), d=P.dot(B); pts.push([a,b,d]); far=Math.max(far,Math.abs(a)/w+d,Math.abs(b)/h+d); } D=far; let l=1e9,q0=-1e9,b=1e9,t=-1e9; for (const [x,y,d] of pts) { const k=D/(D-d); l=Math.min(l,x*k); q0=Math.max(q0,x*k); b=Math.min(b,y*k); t=Math.max(t,y*k); } L.addScaledVector(R,(l+q0)/2).addScaledVector(U,(b+t)/2); }
     P.copy(L).addScaledVector(B,D).multiplyScalar(SMALL); cam.matrixWorld.makeBasis(R,U,B).setPosition(P); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
     // De nevel begint achter het onderwerp, hoe ver we ook staan.
-    scene.fog.near=(D+8)*SMALL; scene.fog.far=(D*1.9+430+(some?0:0))*SMALL; sea.uniforms.far.value.set((D+20)*SMALL,(D+430)*SMALL); return D;
+    scene.fog.near=(D+8)*SMALL; scene.fog.far=(D*1.9+430)*SMALL; sea.uniforms.far.value.set((D+20)*SMALL,(D+430)*SMALL); return D;
   }
   function light() {
     const c=[(shown[0]+shown[1])/2-6,6,BACK+4], q=Math.max(26,Math.min(80,(shown[1]-shown[0])*.75+16))*SMALL, C=sun.shadow.camera; sun.target.position.set(...c).multiplyScalar(SMALL); sun.position.copy(sun.target.position).addScaledVector(SUN,14); Object.assign(C,{ left:-q*1.25,right:q*1.25,top:q,bottom:-q,near:.5,far:30 }); C.updateProjectionMatrix(); sun.shadow.needsUpdate=true;
@@ -186,8 +187,8 @@ export function crates(root,kit) {
     if (glass.busy) return;
     const D=aim(r,s,cam), now=[cam.aspect.toFixed(3),D.toFixed(1),cam.view?.offsetX|0].join();
     if (now!==last) { last=now; redraw=true; }
-    if (!ready) { if (ready===false) { ready=null; const old=r.getRenderTarget(); r.setRenderTarget(glass.target); r.compileAsync(scene,cam).then(()=>{ ready=redraw=true; }); r.setRenderTarget(old); } }
-    if (ready&&(redraw||tick++%6===0)) { redraw=false; glass.draw(r,scene,cam); }
+    if (!ready) { if (calm()) ready=true; else if (ready===false) { ready=null; const old=r.getRenderTarget(); r.setRenderTarget(glass.target); r.compileAsync(scene,cam).then(()=>{ ready=redraw=true; }); r.setRenderTarget(old); } }
+    if (ready&&(redraw||tick++%6===0)) { redraw=false; glass.draw(r,scene,cam); glass.uniforms.seen.value=1; }
   };
   light();
   return {
@@ -197,9 +198,9 @@ export function crates(root,kit) {
       for (const c of scene.children) if (c.isSprite) c.visible=false;
       const n=walk.step(dt), moving=some&&n!==want; rest=!dt?1:moving?0:Math.min(1,rest+dt*4); loose.visible=!some; for (const b of beds) b.visible=some&&b.visible;
       if (some) { const k=n.toFixed(3)+'/'+rest.toFixed(2); if (k!==seen) { seen=k; lay(n,rest); redraw=true; lit=''; } }
-      else { box=[-5.2,11.2,0,12.6,-4,7.5]; hand.position.set(0,.42,0); hand.scale.setScalar(2.45); hand.rotation.set(.02,.50,-.05); diadem.position.set(7.0,.50,3.4); diadem.scale.setScalar(2.0); diadem.rotation.set(.10,.50,-.05); for (const b of beds) b.visible=false; }
+      else { box=[-5.2,11.2,0,12.6,-4,7.5]; hand.position.set(0,.42,0); hand.scale.setScalar(2.45); hand.rotation.set(.02,.50,-.05); diadem.position.set(7.0,.02,3.4); diadem.scale.setScalar(2.0); diadem.rotation.set(.10,.50,-.05); for (const b of beds) b.visible=false; }
       const ease=glide(dt,drawn?6:0); shown=shown.map((v,i)=>v+(box[i]-v)*(drawn?ease:1)); drawn=1;
-      const lg=some?Math.log10(Math.max(1,n)):0, up=some?.075+.055*clamp(lg)+.05*clamp(lg-1)+.05*clamp(lg-2)+.03*clamp((lg-4)/3):.10; cam_.up+=(up-cam_.up)*ease; cam_.turn+=(.66+.66*smooth(3.7,5.6,lg)-cam_.turn)*ease; 
+      const lg=some?Math.log10(Math.max(1,n)):0, up=some?.075+.055*clamp(lg)+.05*clamp(lg-1)+.05*clamp(lg-2)+.06*clamp((lg-4)/3):.10; cam_.up+=(up-cam_.up)*ease; cam_.turn+=(.66+.66*smooth(3.7,5.6,lg)-cam_.turn)*ease; 
       lift.position.set(shown[0]-REACH-3.6,0,BACK+3.2); lift.rotation.y=-.10; hoist.rotation.set(.02*Math.sin(t*.7),lift.rotation.y+.5+.10*Math.sin(t*.4),.022*Math.sin(t*.9+1));
       const place_=shown.map(v=>v.toFixed(1)).join()+some; if (place_!==lit) { lit=place_; light(); redraw=true; }
       ship.position.y=WATER+.10*Math.sin(t*.5); ship.rotation.x=.006*Math.sin(t*.6);

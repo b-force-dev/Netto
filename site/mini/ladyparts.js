@@ -33,11 +33,11 @@ export function torch() {
   // Onderarm, pols en handpalm achter de steel.
   f.limb([.04,-.5,-.10],[.02,.95,-.12],.44,.31).limb([.02,.95,-.12],[.0,1.35,-.10],.31,.33,{k:.12}).slab([.02,1.86,-.11],[.80,.98,.40],.18,{k:.16}).ball([-.27,1.52,.02],[.20,.32,.24],{k:.14});
   // Vier vingers om de steel, van rechts naar links.
-  [[2.23,.128],[1.98,.136],[1.72,.132],[1.48,.116]].forEach(([y,r],i)=>{ const e=.03*i; f.tube([[.33,y+.02,-.08],[.44-e*.6,y+.01,.22],[.24-e*.4,y-.02,.52],[-.05-e*.3,y-.05,.55],[-.21+e*.4,y-.07,.43]],[r,r*1.04,r*.98,r*.88,r*.72],{ k:.045 }).ball([.45-e*.6,y+.015,.25],[r*.98,r*.94,r*1.04],{ k:.05 }).ball([.21-e*.4,y-.015,.55],[r*.98,r*.92,r*.92],{ k:.05 }); });
+  [[2.23,.128],[1.98,.136],[1.72,.132],[1.48,.116]].forEach(([y,r],i)=>{ const e=.03*i; f.tube([[.33,y+.02,-.08],[.44-e*.6,y+.01,.22],[.24-e*.4,y-.02,.52],[-.05-e*.3,y-.05,.55],[-.21+e*.4,y-.07,.43]],[r,r*1.04,r*.98,r*.88,r*.72],{ k:.05 }).ball([.42-e*.6,y+.03,.30],[r*.98,r*.88,r*1.02],{ k:.08 }); });
   // De duim ligt er schuin overheen, naar boven.
   f.tube([[-.36,1.55,.02],[-.46,1.86,.24],[-.33,2.16,.47],[-.16,2.41,.53]],[.17,.150,.132,.100],{ k:.05 }).ball([-.335,2.15,.47],[.142,.15,.142],{ k:.04 }).ball([-.135,2.44,.60],[.062,.085,.022],{ c:PALE,k:.014,rot:[-.3,-.2,-.5] });
   f.rough((x,y,z)=>{ let d=0; if (y<1.35) for (const h of [1.16,1.22]) d-=.012*Math.exp(-(((y-h-.02*Math.sin(x*6))/.018)**2)); return d; });
-  const list=[[f.build({ cell:.041,box:[-.86,-.4,-.72,.86,2.72,.92],shade:.78 })]];
+  const list=[[f.build({ cell:.047,box:[-.86,-.4,-.72,.86,2.72,.92],shade:.78 })]];
   // Wijde mouw, teruggevallen tot in het stro: diepe plooien met een omgeslagen rand.
   const M=132, N=30, pos=[], clr=[], idx=[], a=new THREE.Color(DEEP), b=new THREE.Color(GREEN), t=new THREE.Color();
   for (let i=0; i<=N; i++) for (let j=0; j<M; j++) { const v=i/N, q=tau*j/M, inner=v<.14, k=inner?0:(v-.14)/.86, w=1-Math.abs(Math.sin(q*4.5+.8*Math.sin(q*2)+k*.8)), r=inner?.36+.13*Math.sin(v/.14*Math.PI/2):.49+.30*k**1.15+(.03+.13*k)*w**1.5+.03*k*Math.sin(q*3+1);
@@ -58,9 +58,9 @@ export function torch() {
 export function crown() {
   const c=new Clay(GREEN,.05); c.ball([0,.20,-.05],[.90,1.10,.94]);
   // Haar in golvende lokken vanaf de scheiding, om het hoofd heen naar achteren. Boven de band welft haar kruin.
-  for (let q=0; q<6; q++) { const p=[], r=[]; for (let i=0; i<=13; i++) { const u=i/13, a=.03+2.75*u, R=.955+.028*Math.sin(u*13+q*2.4)+(q%2)*.02; p.push([Math.sin(a)*R,.46-q*.135-.10*Math.sin(Math.min(1,u*2.2)*Math.PI/2)+.022*Math.sin(u*13+q*.7),Math.cos(a)*R*1.02-.04]); r.push(.092*(.75+.25*Math.sin(Math.min(1,u*5)*Math.PI/2))); } c.tube(p,r,{ both:true,k:.018,c:q%2?GREEN:'#69b49b' }); }
+  for (let q=0; q<4; q++) { const p=[], r=[]; for (let i=0; i<=13; i++) { const u=i/13, a=.03+2.75*u, R=.955+.028*Math.sin(u*13+q*2.4)+(q%2)*.02; p.push([Math.sin(a)*R,.46-q*.135-.10*Math.sin(Math.min(1,u*2.2)*Math.PI/2)+.022*Math.sin(u*13+q*.7),Math.cos(a)*R*1.02-.04]); r.push(.092*(.75+.25*Math.sin(Math.min(1,u*5)*Math.PI/2))); } c.tube(p,r,{ both:true,k:.018,c:q%2?GREEN:'#69b49b' }); }
   c.rough((x,y,z)=>.006*Math.sin(y*74+1.2*Math.sin(Math.atan2(Math.abs(x),z)*7)));
-  const list=[[c.build({ cell:.043,box:[-1.26,-.42,-1.26,1.26,1.40,1.26],shade:.9 })]];
+  const list=[[c.build({ cell:.043,box:[-1.26,-.02,-1.26,1.26,1.40,1.26],shade:.9 })]];
   list.push([bake((g,{ group,lathe,box,ball,disc })=>{
     const d=group(g,0,.48,-.04); d.rotation.x=-.10;
     lathe(d,GREEN,[[.90,-.04],[1.04,-.04],[1.09,.0],[1.09,.05],[1.03,.09],[1.06,.42],[1.13,.46],[1.15,.52],[1.12,.57],[1.02,.58],[.94,.50],[.92,.1]],96);

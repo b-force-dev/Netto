@@ -37,7 +37,7 @@ export function sky(parent) {
 export function mirror(all) {
   const target=new THREE.WebGLRenderTarget(512,512,{ type:THREE.HalfFloatType,samples:0 }), eye=new THREE.PerspectiveCamera(), size=new THREE.Vector2(), flip=new THREE.Matrix4().makeScale(1,-1,1);
   target.texture.generateMipmaps=false; eye.matrixAutoUpdate=eye.matrixWorldAutoUpdate=false;
-  const uniforms={ glass:{ value:target.texture },place:{ value:new THREE.Matrix4() } }, api={ uniforms,target,hide:[],busy:false,
+  const uniforms={ glass:{ value:target.texture },place:{ value:new THREE.Matrix4() },seen:{ value:0 } }, api={ uniforms,target,hide:[],busy:false,
     draw(r,scene,cam) {
       r.getDrawingBufferSize(size); const f=Math.min(1,620/Math.max(size.x,size.y)); target.setSize(Math.round(size.x*f),Math.round(size.y*f));
       eye.matrixWorld.copy(flip).multiply(cam.matrixWorld).multiply(flip); eye.matrixWorldInverse.copy(eye.matrixWorld).invert();
@@ -55,7 +55,7 @@ export function quay(all,glass) {
   const mat=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.62 });
   mat.onBeforeCompile=s=>{ Object.assign(s.uniforms,glass.uniforms);
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\n${VARY} uniform mat4 place;`).replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position; vGlass=place*modelMatrix*vec4(position,1.);');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\n${VARY} uniform sampler2D glass; ${GLSL}
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\n${VARY} uniform sampler2D glass; uniform float seen; ${GLSL}
       // Een straat van platte keien in halfsteensverband. xyz = helling en hoogte, w = nummer van de kei.
       vec4 cobble(vec2 p){ p+=.05*(vec2(n2(p*1.3),n2(p*1.3+9.))-.5); vec2 g=p/vec2(.62,.40); float row=floor(g.y); g.x+=h2(vec2(row,3.))*.7+mod(row,2.)*.5; vec2 id=floor(g), f=fract(g)-.5; vec2 e=pow(abs(f)*2.,vec2(4.)); float high=1.-smoothstep(.45,1.15,e.x+e.y); return vec4(-sign(f)*e*high*vec2(.7,1.),high,h2(id+.5)); }
       vec4 kei; float wet, fine;`)
@@ -71,10 +71,10 @@ export function quay(all,glass) {
       .replace('#include <opaque_fragment>',`
         { vec3 v=normalize(cameraPosition-vAt*.1); float edge=pow(1.-clamp(v.y,0.,1.),4.); vec2 uv=vGlass.xy/vGlass.w+kei.xy*vec2(.004,.012)*fine*(1.-.7*wet)+(vec2(n2(vAt.xz*2.1),n2(vAt.xz*1.7+5.))-.5)*vec2(.004,.010)*(1.-wet);
           vec3 q=vec3(0.); float sum=0., wide=mix(.011,.0018,wet); for (int i=-3; i<=3; i++) { float f=float(i), a=1.-abs(f)*.22; q+=min(texture2D(glass,clamp(uv+vec2(0.,f*wide),.002,.998)).rgb,2.)*a; sum+=a; } q/=sum;
-          outgoingLight=mix(outgoingLight,q,mix((.10+.34*edge)*mix(.75,kei.z,fine),.30+.62*edge,wet)); }
+          outgoingLight=mix(outgoingLight,q,seen*mix((.10+.34*edge)*mix(.75,kei.z,fine),.30+.62*edge,wet)); }
         #include <opaque_fragment>`)
       .replace('#include <fog_fragment>',`#ifdef USE_FOG
-        gl_FragColor.rgb=mix(gl_FragColor.rgb,hazeOf(vAt*.1-cameraPosition),smoothstep(fogNear,fogFar,vFogDepth)*.96);
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(hazeOf(vAt*.1-cameraPosition),1.)).rgb,smoothstep(fogNear,fogFar,vFogDepth)*.96);
         #endif`); };
   mat.customProgramCacheKey=()=>'kade';
   const g=new THREE.PlaneGeometry(6000,3000).rotateX(-Math.PI/2).translate(0,0,1500+EDGE), m=new THREE.Mesh(g,mat); m.receiveShadow=true; all.add(m);
@@ -91,10 +91,10 @@ export function water(all,glass) {
   const uniforms={ ...glass.uniforms,time:{ value:0 },far:{ value:new THREE.Vector2(6,60) } };
   const m=new THREE.Mesh(new THREE.PlaneGeometry(6000,2600).rotateX(-Math.PI/2).translate(0,WATER,EDGE-1300),new THREE.ShaderMaterial({ uniforms,
     vertexShader:`${VARY} uniform mat4 place; varying float deep; void main(){ vAt=position; vec4 w=modelMatrix*vec4(position,1.); vGlass=place*w; vec4 e=viewMatrix*w; deep=-e.z; gl_Position=projectionMatrix*e; }`,
-    fragmentShader:`${VARY} uniform sampler2D glass; uniform float time; uniform vec2 far; varying float deep; ${GLSL}
+    fragmentShader:`${VARY} uniform sampler2D glass; uniform float time, seen; uniform vec2 far; varying float deep; ${GLSL}
       void main(){ vec3 v=cameraPosition-vAt*.1; float k=1./(1.+length(v)*.05), edge=pow(1.-clamp(normalize(v).y,0.,1.),3.); vec2 p=vAt.xz*vec2(.32,.75);
         vec2 r=vec2(fbm(p+vec2(time*.10,time*.14)),fbm(p*1.7+vec2(9.-time*.12,time*.08)))-.5; vec2 uv=vGlass.xy/vGlass.w+r*vec2(.022,.055)*k;
-        vec3 c=vec3(0.); float sum=0.; for (int i=-2; i<=2; i++) { float f=float(i), a=1.-abs(f)*.3; c+=min(texture2D(glass,clamp(uv+vec2(0.,f*.008*(.4+k)),.002,.998)).rgb,2.)*a; sum+=a; } c/=sum;
+        vec3 c=vec3(0.); float sum=0.; for (int i=-2; i<=2; i++) { float f=float(i), a=1.-abs(f)*.3; c+=min(texture2D(glass,clamp(uv+vec2(0.,f*.008*(.4+k)),.002,.998)).rgb,2.)*a; sum+=a; } c=mix(hazeOf(-v)*.8,c/sum,seen);
         c=mix(hex(22.,58.,78.),c,.36+.56*edge)+hex(255.,226.,180.)*.12*smoothstep(.56,.8,r.x+.5)*k;
         c=mix(c,hazeOf(-v),smoothstep(far.x,far.y,deep)*.94);
         gl_FragColor=vec4(c,1.);
@@ -137,7 +137,7 @@ export function steamer() {
   L.push([hull,null,{ gloss:.45 }]);
   // Dek binnen de verschansing.
   const deck=[], di=[]; for (let i=0; i<N; i++) { const u=Math.min(.995,i/(N-1)), y=sheer(u), b=beamAt(u)*.97; deck.push(X(u,y),y,b,X(u,y),y,-b); if (i) { const n=i*2; di.push(n-2,n,n-1,n-1,n,n+1); } }
-  const dg=new THREE.BufferGeometry(); dg.setAttribute('position',new THREE.Float32BufferAttribute(deck,3)); dg.setIndex(di); dg.computeVertexNormals(); L.push([dg,'#b98d5e']);
+  const dg=new THREE.BufferGeometry(); dg.setAttribute('position',new THREE.Float32BufferAttribute(deck,3)); dg.setIndex(di); dg.computeVertexNormals(); L.push([dg,'#b39a7e']);
   for (let i=0; i<17; i++) { const u=.17+i*.040, b=beamAt(u); for (const s of [1,-1]) L.push([new THREE.CylinderGeometry(.17,.17,.12,12).rotateX(Math.PI/2).translate(X(u,1.75),1.75,s*b*.955),'#d9b36a',{ gloss:.6 }],[new THREE.CylinderGeometry(.12,.12,.14,12).rotateX(Math.PI/2).translate(X(u,1.75),1.75,s*b*.955),'#0d1326',{ gloss:.9 }]); }
   L.push([bake((g,{ box,disc,lathe,rod,ball })=>{
     // Dekhuizen, schoorsteen en luchtkokers.
@@ -203,7 +203,7 @@ export function misty(m, key='') {
       #endif
       vFar=(modelMatrix*q).xyz; }`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vFar; ${s.fragmentShader.includes('float h2(')?'':GLSL}`).replace('#include <fog_fragment>',`#ifdef USE_FOG
-      gl_FragColor.rgb=mix(gl_FragColor.rgb,hazeOf(vFar-cameraPosition),smoothstep(fogNear,fogFar,vFogDepth)*.96);
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(hazeOf(vFar-cameraPosition),1.)).rgb,smoothstep(fogNear,fogFar,vFogDepth)*.96);
       #endif`); };
   m.customProgramCacheKey=()=>'nevel'+key+old; return m;
 }
