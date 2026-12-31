@@ -10,6 +10,7 @@ import { mood, follow } from './growth.js';
 import { smooth } from './diorama.js';
 import { tamed, glide } from './flow.js';
 import { farGlow } from './backdrop.js';
+import { SPECK, speckles } from './speckle.js';
 
 const A=2.15, B=2.5, D=3.3, LOW=-4.2, DEEP=1.35;        // breedte van beide kusten, diepte van het blok, onderkant, waterdiepte
 const TY=-2.75, C=.42, R=.95, HEAD=1.75, MOST=320;       // tunnel: hoogte, afstand tot het snijvlak, straal; lengte van de kaap; meeste lampen
@@ -23,8 +24,7 @@ const coastB=z=>.22*Math.sin(z*1.7+.6)+.1*Math.sin(z*4.1);
 const topB=(x,z)=>.62*(1-Math.exp(-x*1.25))+.42*smooth(.5,2.1,x)*smooth(-.2,-2.6,z)+.05*noise(x*2,4,z*2)*smooth(.1,.6,x);
 const bed=(near,far,x,z)=>-DEEP*(1-Math.exp(-2.8*Math.max(0,near)))*(1-Math.exp(-.85*Math.max(0,far)))+.09*(noise(x*.8,2,z*.9)-.5)*smooth(.2,1,Math.min(near,far));
 
-const GLSL=`float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+const GLSL=SPECK+`float n2(vec2 p){return speck(p);}
   float swell(vec2 q,float t){return .020*sin(q.x*1.9+t*.8)+.012*sin(q.x*3.7-t*1.1+q.y*2.);}
   float web(vec2 q,float t){vec2 w=q+.35*vec2(n2(q*1.3+t*.2),n2(q*1.3-t*.17+9.));float a=abs(n2(w*2.6+t*.25)-.5),b=abs(n2(w*3.4-t*.3+4.)-.5);return pow(1.-min(1.,min(a,b)*4.),3.)*.8;}
   vec3 drown(vec3 c,vec3 p){float d=max(0.,-p.y), k=d*.9+max(0.,-p.z)*.5*smoothstep(0.,.25,d); // water slikt eerst het rood in
@@ -106,7 +106,7 @@ const pane=u=>new THREE.ShaderMaterial({ uniforms:u,transparent:true,depthWrite:
 /* Mat land: gras waar het vlak is, krijt waar het steil is, en onder water steeds blauwer. */
 function turf(chalk) {
   const m=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.92 }), jut={ value:1 };
-  m.onBeforeCompile=sh=>{ sh.uniforms.jut=jut;
+  m.onBeforeCompile=sh=>{ sh.uniforms.jut=jut; sh.uniforms.speckles=speckles();
     sh.vertexShader='varying vec3 vAt,vUp;uniform float jut;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\nvAt=position;vUp=normal;${chalk?'if(transformed.x>0.)transformed.x*=jut;':''}`);
     sh.fragmentShader='varying vec3 vAt,vUp;\n'+GLSL+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       vec3 at=vAt; float up=normalize(vUp).y, s=at.x*.8-at.z*1.2, a=n2(at.xz*3.1), b=n2(at.xz*19.), g=n2(at.xz*vec2(46.,31.));
@@ -122,7 +122,7 @@ function turf(chalk) {
 }
 function seabed(u) {
   const m=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:1 });
-  m.onBeforeCompile=sh=>{ sh.uniforms.t=u.t; sh.vertexShader='varying vec3 vAt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;');
+  m.onBeforeCompile=sh=>{ sh.uniforms.t=u.t; sh.uniforms.speckles=speckles(); sh.vertexShader='varying vec3 vAt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;');
     sh.fragmentShader='varying vec3 vAt;uniform float t;\n'+GLSL+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       vec2 q=vAt.xz; float rip=.5+.5*sin(q.x*17.+3.*n2(q*1.6)+q.y*4.); diffuseColor.rgb=mix(${L('#d9b877')},${L('#ffe9b4')},rip*.5+n2(q*9.)*.5);
       diffuseColor.rgb=mix(diffuseColor.rgb,${L('#4e7a5c')},smoothstep(.66,.8,n2(q*1.7+3.))*.55); diffuseColor.rgb=drown(diffuseColor.rgb,vAt)*(1.+web(q*.8,t)*.9);`); };
@@ -212,7 +212,7 @@ export function tunnel(root,kit,item) {
   const { group,mesh,batch,sign }=kit, scene=root.parent, view={ width:8,height:8,dir:[0,0,1],look:[0,0,0],halo:'#6d8cff' };
   mood(root,{ sky:1.6,key:2.75,rim:1.5,skyColor:'#f2faff',groundColor:'#6d86b4',keyColor:'#fff0d2',rimColor:'#a9d8ff',from:[-1.5,8,9] });
   const all=group(root), glowBack=farGlow(root), paint=matte(), lacquer=matte({ roughness:.42 });
-  const u={ t:{value:0},len:{value:7},lamps:{value:0},lit:{value:1},eye:{value:V(0,5,14)},ends:{value:new THREE.Vector2(-A,9)},sea:{value:new THREE.Vector2(0,7)},boat:{value:new THREE.Vector4()},go:{value:new THREE.Vector2(1,0)},train:{value:new THREE.Vector4()} };
+  const u={ speckles:speckles(),t:{value:0},len:{value:7},lamps:{value:0},lit:{value:1},eye:{value:V(0,5,14)},ends:{value:new THREE.Vector2(-A,9)},sea:{value:new THREE.Vector2(0,7)},boat:{value:new THREE.Vector4()},go:{value:new THREE.Vector2(1,0)},train:{value:new THREE.Vector4()} };
   const still=m=>{ m.frustumCulled=false; return m; };
   // Vlakken die meerekken met de zee: een rij kolommen, opnieuw gevuld zodra de lengte verandert.
   function sheet(cols,rows,extra,material,order=0) { material.side=THREE.DoubleSide;
