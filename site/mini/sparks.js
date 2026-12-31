@@ -1,5 +1,5 @@
+import { brainLights } from './brainlights.js';
 import { brick } from './brick.js';
-import { brain } from './brain.js';
 import { eel } from './eel.js';
 
-export default [brick,brain,eel];
+export default [brick,brainLights,eel];
