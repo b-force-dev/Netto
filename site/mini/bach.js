@@ -9,7 +9,7 @@ import { glowTexture } from '../models.js';
 import { smooth, follow } from './diorama.js';
 import { lens, pan, dark, paint } from './lens.js';
 
-const EXACT=1300, HIGH=48, MID=250, FLOOD=2800, PITCH=.46, FRONT=5, DROP=-.7, tau=Math.PI*2;
+const EXACT=1300, HIGH=48, MID=250, FLOOD=4000, PITCH=.46, FRONT=5, DROP=-.7, tau=Math.PI*2;
 const mix=(a,b,k)=>a+(b-a)*k;
 
 /* ---------- schoen ----------
@@ -235,7 +235,13 @@ export function bach(root,kit) {
   const stars=[]; for (let i=0;i<420;i++) { const q=rnd(i)*tau, y=.12+.85*rnd(i*3+1), r=Math.sqrt(1-y*y); stars.push(Math.cos(q)*r*170,y*170,-Math.abs(Math.sin(q))*r*170); } const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(stars,3)); outside.add(new THREE.Points(sg,new THREE.PointsMaterial({color:'#dfe8ff',size:1.7,sizeAttenuation:false,fog:false,transparent:true,opacity:.8})));
   mesh(outside,new THREE.SphereGeometry(5,24,16),new THREE.MeshBasicMaterial({color:'#fff4cf',fog:false}),-40,62,-150); const ring=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:'#8fb0ff',transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); ring.position.set(-40,62,-149); ring.scale.setScalar(60); outside.add(ring);
   // De zee van schoenen: een golvende ondergrond met een laag losse schoenen erop.
-  const sea=new THREE.PlaneGeometry(90,60,60,40).rotateX(-Math.PI/2).translate(0,0,24), seaMesh=mesh(outside,sea,new THREE.MeshStandardMaterial({map:paint(512,512,(c,w)=>{ c.fillStyle='#20161a'; c.fillRect(0,0,w,w); for (let i=0;i<900;i++) { c.save(); c.translate(rnd(i)*w,rnd(i*3+1)*w); c.rotate(rnd(i*7)*7); c.fillStyle=LEATHER[Math.floor(rnd(i*5)*10)]; c.globalAlpha=.75; c.beginPath(); c.ellipse(0,0,15,6.5,0,0,7); c.fill(); c.globalAlpha=1; c.fillStyle='#120a0c'; c.beginPath(); c.ellipse(-6,0,5,3.4,0,0,7); c.fill(); c.fillStyle='#e8dcc0'; c.fillRect(2,-2.5,3,5); c.restore(); } },{repeat:[13,9]}),roughness:.7}),0,0,0); seaMesh.frustumCulled=false; seaMesh.visible=false;
+  const sea=new THREE.PlaneGeometry(90,60,60,40).rotateX(-Math.PI/2).translate(0,0,24), seaMesh=mesh(outside,sea,new THREE.MeshStandardMaterial({map:paint(512,512,(c,w)=>{ c.fillStyle='#140c10'; c.fillRect(0,0,w,w); const tint=new THREE.Color(), rib='rgba(0,0,0,.6)';
+    for (let i=0;i<620;i++) { const X=rnd(i)*w, Y=rnd(i*3+1)*w, a=rnd(i*7)*7, z=.62+.38*i/620; for (const ox of [-w,0,w]) for (const oy of [-w,0,w]) { const x=X+ox, y=Y+oy; if (x<-40||x>w+40||y<-40||y>w+40) continue; c.save(); c.translate(x,y); c.rotate(a); c.scale(1.15,1.15);
+      c.fillStyle=rib; c.beginPath(); c.ellipse(1,3,21,10,0,0,7); c.fill(); // schaduw op de laag eronder
+      tint.set(LEATHER[Math.floor(rnd(i*5)*10)]); const q=c.createLinearGradient(0,-9,0,9), k=v=>'#'+tint.clone().multiplyScalar(v*z).getHexString(); q.addColorStop(0,k(1.25)); q.addColorStop(.45,k(.85)); q.addColorStop(1,k(.32));
+      c.fillStyle=q; c.beginPath(); c.moveTo(-17,-5); c.bezierCurveTo(-8,-8,-3,-5,4,-6); c.bezierCurveTo(12,-7,20,-3,20,0); c.bezierCurveTo(20,4,11,7,3,6); c.bezierCurveTo(-3,5,-9,7,-17,5); c.bezierCurveTo(-20,3,-20,-3,-17,-5); c.fill();
+      c.fillStyle='#0c0709'; c.beginPath(); c.ellipse(-10,0,6.4,3.6,0,0,7); c.fill(); c.strokeStyle='rgba(255,232,190,'+.30*z+')'; c.lineWidth=1.3; c.beginPath(); c.moveTo(5,-4.2); c.quadraticCurveTo(13,-5,17,-1.5); c.stroke();
+      c.strokeStyle='rgba(236,206,140,'+.85*z+')'; c.lineWidth=1.6; c.strokeRect(-1.5,-2.6,4,5.2); c.restore(); } } },{repeat:[15,10]}),color:'#c9bcbd',roughness:1}),0,0,0); seaMesh.frustumCulled=false; seaMesh.visible=false;
 
   // Schoenen in drie finesses.
   const leather=shoeSkin(clock), rack=(geo,most)=>{ const g=geo.clone(), m=new THREE.InstancedMesh(g,leather,most); g.setAttribute('tik',new THREE.InstancedBufferAttribute(new Float32Array(most*2),2)); m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(most*3).fill(1),3); m.count=0; m.frustumCulled=false; m.castShadow=m.receiveShadow=true; root.add(m); return m; };
@@ -254,7 +260,7 @@ export function bach(root,kit) {
       done(m);
     } else { // stap 1300 tot een miljard: de stapel stijgt van een laagje tot boven de deur
       const t=clamp((Math.log10(n)-Math.log10(EXACT))/(9-Math.log10(EXACT))); flood=.25+8.6*t**1.05; const P=sea.attributes.position; for (let i=0;i<P.count;i++) P.setY(i,heap(P.getX(i),P.getZ(i),flood)); P.needsUpdate=true; sea.computeVertexNormals();
-      let c=0; for (let i=0;c<FLOOD&&i<FLOOD*2;i++) { const d=2.6*Math.exp(rnd(i*1.7+1)*2.2), q=(rnd(i*2.9+7)-.5)*1.9, x=Math.sin(q)*d*1.1, z=foot-Math.cos(q)*d; if (z<FRONT+.6&&Math.abs(x)>ARCH-.2||z<1) continue; const s=(.24+.13*rnd(i*3))*(1+d*.04); put(lows,c++,x,heap(x,z,flood)+s*.04,z,s,rnd(i*11)*tau,LEATHER[Math.floor(rnd(i*13)*10)],i,0,(rnd(i*5)-.5)*1.5,(rnd(i*7)-.5)*2.6); } lows.count=c; done(lows);
+      let c=0; for (let i=0;c<FLOOD&&i<FLOOD*2;i++) { const d=2.6*Math.exp(rnd(i*1.7+1)**.78*2.2), q=(rnd(i*2.9+7)-.5)*1.9, x=Math.sin(q)*d*1.1, z=foot-Math.cos(q)*d; if (z<FRONT+.6&&Math.abs(x)>ARCH-.2||z<1) continue; const s=(.24+.13*rnd(i*3))*(1+d*.04); put(lows,c++,x,heap(x,z,flood)+s*.04,z,s,rnd(i*11)*tau,LEATHER[Math.floor(rnd(i*13)*10)],i,0,(rnd(i*5)-.5)*1.5,(rnd(i*7)-.5)*2.6); } lows.count=c; done(lows);
     }
     // Hoe voller de kamer, hoe hoger de lamp: van de kandelaar naar de kroonluchter.
     const w=smooth(1.5,5,Math.sqrt(Math.min(n,400)*.12)); key.position.set(mix(-2.9,-1.1,w),mix(2.5,4.6,w),mix(2.5,1.2,w)); key.target.position.set(.2,0,mix(-.4,1.4,w)); key.angle=mix(.86,1.22,w); power=mix(88,125,w); street.intensity=1.5*smooth(5.5,11,Math.sqrt(Math.min(n,EXACT)*.12))+.9*(n>EXACT?1:0); door.intensity=n>EXACT?90/(1+flood*.8):150; key.shadow.needsUpdate=true;

@@ -98,7 +98,7 @@ const START=16.4;
 const age={ dust:{ value:0 },moss:{ value:0 },ruin:{ value:0 } };
 // Ruis komt uit een klein plaatje; dat is veel sneller dan rekenen per beeldpunt.
 let grain; const ruis=()=>grain??=(()=>{ const n=128, d=new Uint8Array(n*n*4), w=v=>Math.sin(v/n*tau)*3.2, q=v=>Math.cos(v/n*tau)*3.2; for (let y=0;y<n;y++) for (let x=0;x<n;x++) { const a=noise(w(x)+20,q(x)+w(y)+20,q(y)+20), b=noise(w(x)*3+50,q(x)*3+w(y)*3+50,q(y)*3+50); d.set([255*clamp((a*.65+b*.35-.5)*1.7+.5),255*b,0,255],(y*n+x)*4); } const t=new THREE.DataTexture(d,n,n); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter; t.generateMipmaps=true; t.needsUpdate=true; return t; })();
-function aged(options={},crumble=false) {
+function aged(options={},crumble=false,stuff='') {
   const m=matte(options), before=m.onBeforeCompile;
   m.onBeforeCompile=(sh,r)=>{ before(sh,r); Object.assign(sh.uniforms,age,{ ruis:{ value:ruis() } });
     sh.vertexShader='varying vec3 oudP; varying float oudUp;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -108,20 +108,31 @@ function aged(options={},crumble=false) {
       #endif
       oudP=(modelMatrix*oud).xyz; oudUp=normalize(mat3(modelMatrix)*oudN).y;`);
     sh.fragmentShader='varying vec3 oudP; varying float oudUp; uniform float dust,moss,ruin; uniform sampler2D ruis;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      ${{ '':'',
+        hout:`float langs=oudUp>.5?oudP.z:oudP.y*1.3+7., plank=floor((langs+4.45)/1.72), nerf=texture2D(ruis,vec2(oudP.x*.021+plank*.37,langs*.21+plank*.61)).r, fijn=texture2D(ruis,vec2(oudP.x*.09+plank*.23,langs*2.3)).g;
+          diffuseColor.rgb*=.74+.30*smoothstep(.15,.85,.5+.5*sin(langs*15.+nerf*30.))*(.55+.45*fijn)+.30*fijn; diffuseColor.rgb*=1.-.30*smoothstep(.055,.0,abs(length(oudP.xz-vec2(-1.02,2.42))-.70))*step(.5,oudUp)*(.35+.65*fijn);`,
+        brood:`float kruim=texture2D(ruis,oudP.xz*1.7+oudP.y*1.3).r, korrel=texture2D(ruis,oudP.xz*4.1+oudP.yy*3.).g; diffuseColor.rgb*=.80+.26*kruim+.16*korrel;` }[stuff]}
       ${crumble?'vec2 gat=texture2D(ruis,oudP.xy*.045).rg; if (ruin>.01&&oudP.y+gat.r*7.+gat.g*1.6>25.-ruin*24.) discard;':''}
       float up=smoothstep(.1,.85,oudUp), spot=texture2D(ruis,oudP.xz*.11+oudP.y*vec2(.13,.07)).r; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.47,.41,.33),dust*(.16+.60*up)*(.72+.4*spot));
       float green=smoothstep(.0,.12,moss)*smoothstep(1.02-moss*.72,1.22-moss*.72,up*.62+spot*.62); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.045,.11,.025),vec3(.16,.26,.05),spot),green*.92);`);
   };
-  m.customProgramCacheKey=()=>'oud'+crumble;
+  m.customProgramCacheKey=()=>'oud'+crumble+stuff;
   return m;
 }
 function treeGeo() { const L=[], put=(a,b,r,d)=>{ L.push([wire([a,[(a[0]+b[0])/2+.3*(rnd(d+a[1])-.5),(a[1]+b[1])/2,(a[2]+b[2])/2],b],r,5,4),'#5b3d2a']); if (d>3) return; const n=d<1?4:3; for (let i=0;i<n;i++) { const q=i/n*tau+d*1.3+rnd(i+d*7+b[0])*.8, l=(3.3-d*.62)*(.8+.4*rnd(i*3+d+b[1])); put(b,[b[0]+Math.cos(q)*l*.72,b[1]+l*(.55+.3*rnd(i+d)),b[2]+Math.sin(q)*l*.5],r*.58,d+1.4); } }; put([0,-1,0],[.1,4.2,0],.42,0); return join(L); }
-const crown=Array.from({ length:760 },(_,i)=>{ const q=rnd(i)*tau, u=rnd(i*3+1)*2-1, r=Math.cbrt(rnd(i*7+2)), s=Math.sqrt(1-u*u); return [Math.cos(q)*s*r*4.3,8.4+u*r*3.3,Math.sin(q)*s*r*3.0,rnd(i*5)*tau,.7+.6*rnd(i*9),rnd(i*11)]; });
-const tuftGeo=()=>{ const L=[]; for (let k=0;k<5;k++) L.push([new THREE.CircleGeometry(.40,5).rotateX(rnd(k*3)*3).rotateY(k*1.3).translate((rnd(k)-.5)*.7,(rnd(k+4)-.5)*.6,(rnd(k+8)-.5)*.7),[.72+.28*rnd(k*7),.72+.28*rnd(k*7),.72+.28*rnd(k*7)]]); return join(L); };
+const crown=Array.from({ length:1300 },(_,i)=>{ const q=rnd(i)*tau, u=rnd(i*3+1)*2-1, r=Math.cbrt(rnd(i*7+2)), s=Math.sqrt(1-u*u); return [Math.cos(q)*s*r*4.3,8.4+u*r*3.3,Math.sin(q)*s*r*3.0,rnd(i*5)*tau,.7+.6*rnd(i*9),rnd(i*11)]; });
+const tuftGeo=()=>{ const L=[]; for (let k=0;k<6;k++) L.push([new THREE.CircleGeometry(.36,5).scale(.60,1,1).rotateX(rnd(k*3)*3).rotateY(k*1.3).translate((rnd(k)-.5)*.7,(rnd(k+4)-.5)*.6,(rnd(k+8)-.5)*.7),[.72+.28*rnd(k*7),.72+.28*rnd(k*7),.72+.28*rnd(k*7)]]); return join(L); };
 function land() { // tuin, heg en heuvels met een paar huizen
-  const L=[], hill=(z,y,amp,c,f)=>{ const s=new THREE.Shape(); s.moveTo(-70,-40); for (let x=-70;x<=70;x+=2.5) s.lineTo(x,y+amp*Math.sin(x*f+z)+amp*.5*Math.sin(x*f*2.3+z*2)); s.lineTo(70,-40); s.closePath(); const g=new THREE.ShapeGeometry(s).translate(0,0,z), P=g.attributes.position, k=[], C=new THREE.Color(c); for (let i=0;i<P.count;i++) { const f=P.getY(i)<-20?.45:1.12; k.push(C.r*f,C.g*f,C.b*f); } g.setAttribute('color',new THREE.Float32BufferAttribute(k,3)); L.push([g,null]);
-    for (let i=0;i<26;i++) { const x=-46+92*rnd(i*3+z), top=y+amp*Math.sin(x*f+z)+amp*.5*Math.sin(x*f*2.3+z*2), r=(.5+.9*rnd(i*7+z))*(-z/42), q=C.clone().multiplyScalar(.50+.22*rnd(i)); L.push([new THREE.CircleGeometry(r,16).scale(1.1,1,1).translate(x,top+r*.35,z+.1),q.toArray()],[new THREE.CircleGeometry(r*.72,14).translate(x-r*.2,top+r*.62,z+.15),q.multiplyScalar(1.35).toArray()]); } };
-  hill(-78,5.5,2.6,'#7f9ab0',.075); hill(-62,2.2,2.2,'#7da072',.09); hill(-46,-1.2,1.4,'#6b9a52',.08); hill(-30,-4.6,.5,'#5b9142',.12);
+  const L=[], hill=(z,y,amp,c,f)=>{ const ridge=x=>y+amp*Math.sin(x*f+z)+amp*.5*Math.sin(x*f*2.3+z*2), s=new THREE.Shape(); s.moveTo(-70,-40); for (let x=-70;x<=70;x+=2.5) s.lineTo(x,y+amp*Math.sin(x*f+z)+amp*.5*Math.sin(x*f*2.3+z*2)); s.lineTo(70,-40); s.closePath(); const g=new THREE.ShapeGeometry(s).translate(0,0,z), P=g.attributes.position, k=[], C=new THREE.Color(c); for (let i=0;i<P.count;i++) { const f=P.getY(i)<-20?.45:1.12; k.push(C.r*f,C.g*f,C.b*f); } g.setAttribute('color',new THREE.Float32BufferAttribute(k,3)); L.push([g,null]);
+    for (let i=0;i<26;i++) { const x=-46+92*rnd(i*3+z), r=(.5+.9*rnd(i*7+z))*(-z/42), base=ridge(x)-.1*r, tall=1+.45*rnd(i*13+z); L.push([new THREE.PlaneGeometry(r*.16,r*1.1).translate(x,base+r*.4,z+.08),C.clone().multiplyScalar(.34).toArray()]); tree(x,base+r*(.75+.35*tall),z+.1,r,tall,C,i*17+z); } return ridge; };
+  // Een kroon van losse plukjes: donker van onderen, licht van boven.
+  const tree=(x,y,z,r,tall,C,seed)=>{ for (let k=0;k<30;k++) { const q=rnd(seed+k*2.3)*tau, d=Math.sqrt(k/30), a=Math.cos(q)*d, b=Math.sin(q)*d, v=.50+.30*(b*.5+.5)+.12*a+.20*rnd(seed+k*5.1); L.push([new THREE.CircleGeometry(r*(.30+.14*rnd(seed+k)),5).scale(1.15,.85,1).rotateZ(rnd(seed+k*7)*tau).translate(x+a*r*.95,y+b*r*.80*tall,z+.004*(30-k)),[C.r*v,C.g*v,C.b*v]]); } };
+  // Akkers en heggen die met de heuvel meelopen.
+  const field=(ridge,x0,x1,d0,d1,z,c,lean)=>{ const g=new THREE.PlaneGeometry(1,1,8,1), P=g.attributes.position; for (let i=0;i<P.count;i++) { const u=P.getX(i)+.5, low=P.getY(i)<0, x=mix(x0,x1,u)+(low?lean:0); P.setXYZ(i,x,ridge(x)-(low?d1:d0),z+.03); } L.push([g,c]); };
+  const hedge=(ridge,x0,x1,d,z,c,r)=>{ const C=new THREE.Color(c); for (let x=x0,i=0;x<x1;x+=r*1.1,i++) for (let k=0;k<3;k++) { const v=.55+.5*rnd(i*3+k+z); L.push([new THREE.CircleGeometry(r*(.7+.5*rnd(i+k*5)),5).rotateZ(rnd(i*7+k)*tau).translate(x+(rnd(i+k)-.5)*r,ridge(x)-d+k*r*.35,z+.06-.004*k),[C.r*v,C.g*v,C.b*v]]); } };
+  hill(-78,5.5,2.6,'#7f9ab0',.075); const far=hill(-62,2.2,2.2,'#7da072',.09), near=hill(-46,-1.2,1.4,'#6b9a52',.08);
+  field(far,-30,-17,.9,4.2,-62,'#a3b06a',-4); field(far,-16,-6,.7,3.4,-62,'#8fae78',-1); field(far,3,13,.9,3.6,-62,'#b6ad66',2); field(far,14,30,.8,4.4,-62,'#8cab70',5); hedge(far,-17,-5,3.6,-62,'#6c8f5c',.42); hedge(far,2,18,3.9,-62,'#6c8f5c',.42);
+  field(near,-6,4,.8,3.2,-46,'#84ad5c',1); field(near,5,18,.9,3.4,-46,'#a3ad57',3); hedge(near,-7,19,.75,-46,'#567f41',.34); hill(-30,-4.6,.5,'#5b9142',.12);
   for (const [x,z,s,y] of [[-15,-45.5,1.5,-1.6],[-9.4,-45.5,1.25,-1.4],[21,-61.5,1.6,2.6]]) { L.push([new THREE.BoxGeometry(3*s,2.2*s,1).translate(x,y+1.1*s,z),'#f0e3cc'],[new THREE.PlaneGeometry(.9*s,2.2*s).translate(x+1.06*s,y+1.1*s,z+.52),'#c7b49c'],[new THREE.PlaneGeometry(.5*s,1.0*s).translate(x+.15*s,y+.5*s,z+.54),'#7a4a30'],...[-.95,-.3].map(q=>[new THREE.PlaneGeometry(.42*s,.55*s).translate(x+q*s,y+1.45*s,z+.54),'#51606e']));  L.push([new THREE.CylinderGeometry(.01,1,1,4).rotateY(Math.PI/4).scale(2.5*s,1.5*s,.8).translate(x,y+2.95*s,z),'#b5553c']); L.push([new THREE.BoxGeometry(.35*s,1*s,.4).translate(x+.8*s,y+3.2*s,z),'#8c4636']); }
   return join(L);
 }
@@ -149,7 +160,7 @@ export function brick(root,kit) {
   const lit=LIT.map(p=>mesh(root,new THREE.PlaneGeometry(.55,.7),new THREE.MeshBasicMaterial({ color:'#ffc765',transparent:true }),...p));
 
   // Kamer. Onder het pleister zit baksteen, die in een ruïne bloot komt en van boven af verdwijnt.
-  cast(mesh(root,S.desk,skin)); const skinWall=aged({ roughness:.95 },true), plastered=join([[S.plaster.clone(),'#c9ad80']]); cast(mesh(root,plastered,skinWall));
+  cast(mesh(root,S.desk,aged({ roughness:.62 },false,'hout'))); const skinWall=aged({ roughness:.95 },true), plastered=join([[S.plaster.clone(),'#c9ad80']]); cast(mesh(root,plastered,skinWall));
   const O=new THREE.Object3D(), bricks=new THREE.InstancedMesh(join([[new THREE.BoxGeometry(1.44,.50,.62),'#ffffff']]),skin,S.bricks.length); { const c=new THREE.Color(); S.bricks.forEach(([x,y,q],i)=>{ const k=S.bricks.length-1-i; O.position.set(x,y,WALL-.36+.05*(q-.5)); O.rotation.set(0,0,(q-.5)*.03); O.scale.setScalar(1); O.updateMatrix(); bricks.setMatrixAt(k,O.matrix); bricks.setColorAt(k,c.set('#9c4f35').lerp(new THREE.Color('#c98a5e'),q)); }); } bricks.frustumCulled=false; root.add(cast(bricks));
   const frame=cast(mesh(root,S.frame,skin)); const glass=mesh(root,new THREE.PlaneGeometry(PANE[1]-PANE[0],PANE[3]-PANE[2]),new THREE.MeshBasicMaterial({ color:'#dfeaff',transparent:true,opacity:.045,depthWrite:false }),(PANE[0]+PANE[1])/2,(PANE[2]+PANE[3])/2,WALL-.3);
 
@@ -159,9 +170,9 @@ export function brick(root,kit) {
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false })); glow.position.set(3.5,2.4,7.4); set.add(glow); blot(root,1.15,1.25,'#1c0c06',.55,.015).position.set(.15,.015,.2);
 
   // Koffie, boterham, lamp en plant.
-  const cup=group(root,-2.65,0,1.25); cup.rotation.y=2.7; cast(mesh(cup,S.mug,skin)); const coffee=mesh(cup,new THREE.CircleGeometry(.715,32).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ color:'#3b1c0e',roughness:.18 })); coffee.receiveShadow=true;
+  const cup=group(root,-2.65,0,1.25); cup.rotation.y=2.7; cast(mesh(cup,S.mug,skin)); const coffee=mesh(cup,new THREE.CircleGeometry(.715,32).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({ color:'#3a1a0b' })); coffee.receiveShadow=true;
   const steam=mist(root,Array.from({ length:16 },(_,i)=>({ from:[-2.65+(rnd(i)-.5)*.6,1.6,1.25+(rnd(i+5)-.5)*.5],go:[.35*(rnd(i*3)-.4),2.5+rnd(i*7),0],size:[.20,.85],pace:.17+.05*rnd(i),soft:.62 })),{ color:'#fff6ea',shade:'#cfc6d8',rise:.3 });
-  const dish=group(root,3.0,0,1.55); cast(mesh(dish,S.plate,skin)); const food=group(dish,0,.11,0); food.rotation.y=.42; const bread=S.bread.map(g=>cast(mesh(food,g,skin))); const second=cast(mesh(food,S.bread[0],skin,.25,0,-.95)); second.rotation.y=Math.PI+.25; second.visible=false;
+  const dish=group(root,3.0,0,1.55); cast(mesh(dish,S.plate,skin)); const food=group(dish,0,.11,0); food.rotation.y=.42; const loaf=aged({ roughness:.8 },false,'brood'), bread=S.bread.map(g=>cast(mesh(food,g,loaf))); const second=cast(mesh(food,S.bread[0],loaf,.25,0,-.95)); second.rotation.y=Math.PI+.25; second.visible=false;
   const mould=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.075,0),new THREE.MeshStandardMaterial({ roughness:1 }),230); { const c=new THREE.Color(); for (let i=0;i<230;i++) { const u=rnd(i*3), x=-1.05+1.35*u; O.position.set(x,.10+.72*rnd(i*5)*(i%3?1:.3),mix(.52,-.28+.5*(1-u)-.2,rnd(i*7))); O.scale.set(.7+rnd(i),.5+.6*rnd(i*9),.7+rnd(i*11)); O.rotation.set(rnd(i)*6,0,0); O.updateMatrix(); mould.setMatrixAt(i,O.matrix); mould.setColorAt(i,c.set(['#6f9a86','#e9efe6','#4f7f78','#a9c4a0'][i%4])); } } mould.frustumCulled=false; food.add(mould);
   const crumbs=new THREE.InstancedMesh(new THREE.TetrahedronGeometry(.05),new THREE.MeshStandardMaterial({ color:'#c98d4c' }),22); for (let i=0;i<22;i++) { const q=rnd(i)*tau, r=.3+1.2*rnd(i*3); O.position.set(Math.cos(q)*r,.13+.12*Math.max(0,r-.9),Math.sin(q)*r); O.rotation.set(q,q*2,0); O.scale.setScalar(.6+rnd(i*7)); O.updateMatrix(); crumbs.setMatrixAt(i,O.matrix); } dish.add(crumbs);
   const spots=[]; for (const [x,z,r] of [[-2.65,1.25,.95],[2.7,1.55,1.9],[3.9,-2.5,1.1],[-4.6,-2.5,1.5]]) spots.push(blot(root,r,r,'#1c0c06',.5,.015)), spots.at(-1).position.set(x,.015,z);
@@ -211,7 +222,7 @@ export function brick(root,kit) {
         frame.visible=glass.visible=ruin<.42; bricks.visible=ruin>.02; bricks.count=Math.round(S.bricks.length*(1-.62*ruin));
         const autumn=smooth(3.15,3.35,L)*smooth(3.65,3.55,L), snow=smooth(3.55,3.68,L)*smooth(3.95,3.85,L); winter.value=snow; leafy.color.set('#5f9a3c').lerp(B.set('#e0762a'),autumn).multiply(A).multiplyScalar(1.25); crowns.forEach(m=>{ m.count=Math.round(crown.length*(1-snow*.97)); }); trees.forEach(({ g,s },i)=>g.scale.setScalar(s*(1+.75*smooth(3.9,5.6,L)+.5*ruin)));
         sun.shadow.needsUpdate=true; }
-      const old=smooth(4.4,4.7,L), ruin=age.ruin.value; if (!want) { goal.look.set(.15,2.35,.2); Object.assign(goal,{ turn:.10,up:.16,w:8.3,h:6.1 }); } else { goal.look.set(.15,2.35+old*.62+ruin*.85,.2); Object.assign(goal,{ turn:mix(.10,-.06,old),up:mix(.16,.14,old),w:8.3+old*1.0+ruin*1.6,h:6.3+old*2.5+ruin*1.5 }); }
+      const old=smooth(4.4,4.7,L), ruin=age.ruin.value; if (!want) { goal.look.set(.15,2.35,.2); Object.assign(goal,{ turn:.10,up:.16,w:8.3,h:6.1 }); } else { goal.look.set(.15,2.35+old*.62+ruin*.85,.2); Object.assign(goal,{ turn:mix(.10,-.06,old),up:mix(.16,.14,old),w:8.3+old*1.0+ruin*1.6,h:6.3+old*2.5+ruin*1.5 }); if (show.visible) { goal.look.y=Math.max(goal.look.y,3.72); goal.h=Math.max(goal.h,9.6); } }
       pan(shot,goal,first||!dt?1:1-Math.exp(-dt*4)); first=false; party=dt?Math.max(0,party-dt):0;
       const beat=.5+.5*Math.sin(t*2.1); if (real) led.color.setRGB(.25,1.6,.45); else led.color.setRGB(1.5,.25+.25*beat,.10+.1*beat); glow.material.color.set(real?'#4dff7a':'#ff5a30'); glow.scale.setScalar(4+3*beat); red.color.setRGB(real?.3:1,real?1:.2+.16*beat,real?.4:.12);
       handset.rotation.z=party?.07*Math.sin(party*46)*smooth(0,.4,party)*smooth(1.6,1.4,party):0; steam.uniforms.time.value=t; coffee.rotation.y=t*.1;
