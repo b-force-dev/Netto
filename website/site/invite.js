@@ -2,9 +2,10 @@
 import { params } from './address.js';
 import { t, fmt } from './taal.js';
 import { dailyId, dateKey, limit, shiftDay } from './rules.js';
-import { read, write, settings } from './store.js';
+import { read, write, settings, coarse } from './store.js';
 import { byNumber, covers, library, loadScenes, picture } from './catalog.js';
 import { $, esc, href, icon, nextDaily } from './ui.js';
+import { digits } from './keys.js';
 
 // ?ask=1.2.2027-01-02: vraag 1 van die dag, en de vriend zat er 2 naast.
 export function asked(day) {
@@ -38,7 +39,7 @@ export function tomorrow(today, hold) {
   const day = shiftDay(today, 1), key = 'draft.daily.' + day;
   const puzzle = byNumber(library, dailyId(day)), i = covers[puzzle.id], item = puzzle.items[i], max = limit(puzzle);
   let value = read(key)?.guesses?.[i] || 0, scene, canvas, watcher;
-  const wide = matchMedia('(min-width:860px)');
+  const wide = matchMedia('(min-width:860px)'), tapping = coarse && settings().keys;
   document.body.insertAdjacentHTML('beforeend', `<section id="tomorrow" data-world="marine" aria-label="${t('Morgen', 'Tomorrow')}">
     <div class="scene" aria-hidden="true"></div>
     <div class="words"><p class="when">${t('Morgen', 'Tomorrow')} <span>${icon('clock')}<i role="timer"></i></span></p>
@@ -51,7 +52,7 @@ export function tomorrow(today, hold) {
   const box = $('#tomorrow'), field = box.querySelector('input'), stage = box.querySelector('.scene');
 
   function paint(typing) {
-    if (!typing) field.value = value || '';
+    if (!typing) field.value = value && tapping ? fmt(value) : value || '';
     field.dataset.len = String(value || '').length;
     box.querySelector('.note').textContent = !value ? t('Doe je eerste gok', 'Make your first guess')
       : t('Bewaard. Je kunt het morgen nog veranderen.', 'Saved. You can still change it tomorrow.');
@@ -97,12 +98,20 @@ export function tomorrow(today, hold) {
     if (field.value !== digits) field.value = digits;
     set(Math.min(max, Number(digits) || 0), true);
   };
+  let fresh = true; // het eerste cijfer begint een nieuw getal, net als in het spel
+  if (tapping) digits(key => {
+    const old = String(value || ''), text = key ? (fresh ? '' : old) + key : old.slice(0, -1);
+    if (fresh && key === '0' || text.length > String(max).length) return;
+    fresh = false;
+    set(Number(text));
+  }, box.querySelector('.guess'), [field]);
   field.onfocus = () => field.select();
   field.onkeydown = e => { if (e.key === 'Enter') field.blur(); };
   box.querySelectorAll('.guess button').forEach((button, k) => hold(button, () => {
     const step = n => {
       const next = Math.min(max, Math.max(1, value + (k ? n : -n)));
       if (next === value) return false;
+      fresh = true;
       set(next);
       return true;
     };

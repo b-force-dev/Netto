@@ -4,15 +4,15 @@ import { coarse } from './store.js';
 
 // Eigen cijfers onder de som. Het toetsenbord van een telefoon zou het halve beeld bedekken.
 // Op een pc zijn ze aan te zetten bij Instellingen; daar blijft het gewone toetsenbord ook werken.
-export function digits(press) {
+export function digits(press, spot = document.querySelector('#ask'), fields = document.querySelectorAll('.tile input')) {
   document.body.toggleAttribute('data-digits', true);
-  document.querySelector('#ask').insertAdjacentHTML('afterend', `<div id="keys" role="group" aria-label="${t('Cijfers', 'Digits')}">${[...'1234567890'].map(n =>
+  spot.insertAdjacentHTML('afterend', `<div class="keys" role="group" aria-label="${t('Cijfers', 'Digits')}">${[...'1234567890'].map(n =>
     `<button type="button" data-key="${n}">${n}</button>`).join('')}<button type="button" data-key="" aria-label="${t('Wissen', 'Delete')}">${icon('erase')}</button></div>`);
-  for (const field of document.querySelectorAll('.tile input')) {
+  for (const field of fields) {
     field.inputMode = 'none';
     if (coarse) field.addEventListener('mousedown', e => e.preventDefault());
   }
-  const box = document.querySelector('#keys');
+  const box = spot.nextElementSibling;
   box.addEventListener('pointerdown', e => {
     const button = e.target.closest('button');
     if (button && !e.button) press(button.dataset.key);

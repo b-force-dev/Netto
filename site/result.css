@@ -111,10 +111,15 @@
   .open[data-phase=done] #tomorrow { display:none }
   .open[data-phase=done] #board { padding-bottom:max(16px,env(safe-area-inset-bottom)) }
   /* Een eigen scherm: het beeld van morgen groeit mee met je getal. */
-  #tomorrow.open { position:fixed; inset:0; z-index:6; display:grid; grid-template-rows:minmax(0,1fr) auto auto auto; gap:16px; padding:env(safe-area-inset-top) 20px max(20px,env(safe-area-inset-bottom)); background:var(--bg) }
+  #tomorrow.open { position:fixed; inset:0; z-index:6; display:grid; grid-template-rows:minmax(0,1fr); grid-auto-rows:auto; gap:16px; padding:env(safe-area-inset-top) 20px max(20px,env(safe-area-inset-bottom)); background:var(--bg) }
   #tomorrow.open .scene { margin:0 -20px; min-height:0; -webkit-mask:linear-gradient(#000 80%,transparent); mask:linear-gradient(#000 80%,transparent) }
   #tomorrow.open .scene img { display:block; width:100%; height:100%; object-fit:contain }
   #tomorrow.open .words { display:grid; gap:9px }
+  #tomorrow.open .keys { display:grid; grid-template-columns:repeat(6,1fr); gap:6px }
+  #tomorrow .keys button { height:44px; border-radius:14px; background:var(--tile); font-size:21px; font-weight:700; display:grid; place-items:center }
+  #tomorrow .keys button:last-child { grid-area:1/6/3/7; height:auto }
+  #tomorrow .keys button:active { background:#fff; color:var(--bg) }
+  #tomorrow .keys .icon { width:24px; height:24px }
   #tomorrow.open h2 { font-size:27px }
   #tomorrow.open p { font-size:16px }
   #tomorrow.open .when { justify-content:space-between }

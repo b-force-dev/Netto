@@ -107,21 +107,21 @@ body:not([data-phase=play]) #calculator{display:none}
 @media (max-width:859px) and (max-height:490px){#calculator{display:none}}
 
 /* Eigen cijfers op een aanraakscherm: twee smalle rijen, met min en plus erbij. */
-#keys{display:none}
+#board .keys{display:none}
 [data-digits][data-phase=play] #board{grid-template-columns:repeat(7,1fr);column-gap:6px}
 [data-digits][data-phase=play] :is(#ask p,#hint,#sum,#foot){grid-column:1/-1}[data-digits][data-phase=play] #foot{grid-row:7}
-[data-digits][data-phase=play] #keys{display:contents}
-#keys button,[data-digits][data-phase=play] #ask>button{height:46px;border-radius:14px;background:var(--key);color:var(--fg);font-size:21px;font-weight:700;display:grid;place-items:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#keys button{grid-row:5}#keys button:nth-child(n+6):nth-child(-n+10){grid-row:6;margin-top:-4px}#keys button:last-child{grid-area:5/6/6/8}#keys .icon{width:24px;height:24px}
+[data-digits][data-phase=play] #board .keys{display:contents}
+#board .keys button,[data-digits][data-phase=play] #ask>button{height:46px;border-radius:14px;background:var(--key);color:var(--fg);font-size:21px;font-weight:700;display:grid;place-items:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#board .keys button{grid-row:5}#board .keys button:nth-child(n+6):nth-child(-n+10){grid-row:6;margin-top:-4px}#board .keys button:last-child{grid-area:5/6/6/8}#board .keys .icon{width:24px;height:24px}
 [data-digits][data-phase=play] #ask>button{grid-area:6/6/7/7;margin-top:-4px;touch-action:none}[data-digits][data-phase=play] #ask>button:last-child{grid-column:7}
 /* Ook een tik tussen twee toetsen raakt. */
-[data-digits] :is(#keys,#ask)>button{position:relative}[data-digits] :is(#keys,#ask)>button::after{content:'';position:absolute;inset:-2px -3px}
-#keys button:active,[data-digits][data-phase=play] #ask>button.down{background:var(--fg);color:var(--bg)}
+[data-digits] #board :is(.keys,#ask)>button{position:relative}[data-digits] #board :is(.keys,#ask)>button::after{content:'';position:absolute;inset:-2px -3px}
+#board .keys button:active,[data-digits][data-phase=play] #ask>button.down{background:var(--fg);color:var(--bg)}
 [data-digits] [data-fresh] input.num:not(:focus){background:color-mix(in srgb,var(--on) 13%,transparent)}
-@media (max-width:859px) and (max-height:710px){#keys button,[data-digits][data-phase=play] #ask>button{height:42px}}
+@media (max-width:859px) and (max-height:710px){#board .keys button,[data-digits][data-phase=play] #ask>button{height:42px}}
 @media (max-width:859px) and (max-height:490px){
   [data-digits][data-phase=play] #board{grid-template-columns:repeat(13,1fr)}[data-digits][data-phase=play] #foot{grid-row:6}
-  #board #keys button,[data-digits][data-phase=play] #board #ask>button{grid-area:5/auto;margin:0;height:38px}
+  #board .keys button,[data-digits][data-phase=play] #board #ask>button{grid-area:5/auto;margin:0;height:38px}
   [data-digits][data-phase=play] #board #ask>button:first-child{grid-column:12}[data-digits][data-phase=play] #board #ask>button:last-child{grid-column:13}
 }
 @media (min-width:860px){[data-digits][data-phase=play] #board{grid-template-rows:1fr auto auto auto auto auto auto}}
