@@ -126,11 +126,13 @@ function bellShape() {
     disc(g,metal,0,3.62,0,.62,.3,.5,40); disc(g,metal,0,3.86,0,.72,.22,.66,40); for (const x of [-.42,.42]) { disc(g,'#5b5a55',x,4.02,0,.14,.16,.14,6); disc(g,'#5b5a55',x,4.4,0,.075,1.1,.075,14); }
   });
   skin.computeVertexNormals();
+  // De binnenkant zelf omgekeerd: dan kan hij dezelfde shader gebruiken als de buitenkant.
+  const turn=inner.index.array; for (let i=0; i<turn.length; i+=3) [turn[i],turn[i+1]]=[turn[i+1],turn[i]]; const N=inner.attributes.normal.array; for (let i=0; i<N.length; i++) N[i]=-N[i];
   return { skin, inner, ornament };
 }
 /* Donker brons met regenstrepen. De slagplek slijt blank en deukt in; spot = midden, wear = straal, dent = diepte. */
-function bronze(u,side=THREE.FrontSide) {
-  const m=matte({roughness:.5,metalness:.28,side}), base=m.onBeforeCompile;
+function bronze(u) {
+  const m=matte({roughness:.5,metalness:.28}), base=m.onBeforeCompile;
   m.onBeforeCompile=sh=>{ base(sh); Object.assign(sh.uniforms,u);
     const pit='float pit(vec3 p){vec3 d=(p-spot)/vec3(dentw,dentw*1.35,dentw);return exp(-dot(d,d));}\n';
     sh.vertexShader='uniform vec3 spot;uniform float dent,dentw;varying vec3 vP;varying vec3 vN;\n'+pit+sh.vertexShader
@@ -171,7 +173,7 @@ const FACE=.47;                                  // van het hart van de steel to
 let shapes;
 export function bigben(root,kit) {
   shapes ??= { city:city(), wall:wall(), trim:trim(), frame:frame(), bell:bellShape(), hammer:hammer(), dove:dove(), tower:belfry({ WIDE,TALL,BACK,T }) };
-  const { group,mesh,box,batch }=kit;
+  const { group,mesh,batch }=kit;
   mood(root,{sky:.8,key:3.1,rim:2.6,skyColor:'#b9b4ea',groundColor:'#7a5668',keyColor:'#ffd9a6',rimColor:'#ffb070',from:[-6,7,8]});
   const all=group(root,0,FOOT,0), sand=stone(), paint=matte();
   mesh(all,new THREE.PlaneGeometry(15.6,11.7),new THREE.MeshBasicMaterial({map:shapes.city}),0,4.03,BACK-T-.6);
@@ -186,23 +188,27 @@ export function bigben(root,kit) {
   const u={skin:{value:1},spot:{value:new THREE.Vector3(dir.x*reach,HIT,dir.z*reach)},wear:{value:0},dent:{value:0},dentw:{value:.5},glow:{value:0}};
   const bell=group(all,0,HANG,.2), metal=bronze(u), body=group(bell,0,-DROP,0); body.scale.setScalar(BIG);
   mesh(body,shapes.bell.skin,metal); mesh(body,shapes.bell.ornament,metal);
-  mesh(body,shapes.bell.inner,bronze({...u,skin:{value:0}},THREE.BackSide));
+  mesh(body,shapes.bell.inner,bronze({...u,skin:{value:0}}));
   // De hamer hangt aan een arm van de stoel, in het vlak van de slag.
   const side=group(all,0,0,.2); side.rotation.y=-SIDE;
   const PX=reach*BIG+FACE+.12, PY=HANG-DROP+HIT*BIG+ARM;
-  box(side,'#3f7472',PX+.14,PY+.02,-.3,.34,.42,.12,.03); box(side,'#3f7472',PX+.14,PY+.02,.3,.34,.42,.12,.03); for (const z of [-.3,.3]) box(side,'#2f5a5c',PX+.14,(PY+6.1)/2,z,.24,6.1-PY,.12,.03);
+  mesh(side,bake((g,{ box })=>{ for (const z of [-.3,.3]) { box(g,'#3f7472',PX+.14,PY+.02,z,.34,.42,.12,.03); box(g,'#2f5a5c',PX+.14,(PY+6.1)/2,z,.24,6.1-PY,.12,.03); } }),matte({roughness:.74}));
   const swing=group(side,PX,PY,0), steel=matte({roughness:.55}); mesh(swing,shapes.hammer,steel);
-  const mist=matte({roughness:.55,transparent:true,opacity:.16,depthWrite:false}), ghosts=[1,2,3].map(()=>{ const g=group(side,PX,PY,0); mesh(g,shapes.hammer,mist); return g; });
-
-  const sit=batch(all,shapes.dove,paint,5), birds=flock(all,AIR), sitters=roost(all,{ WIDE,BACK,SILL:SILL+.01,ledge:H+.17,frame:6.78,
-    // Vrij van de klok, de poten van de stoel, de hamer, het luik en het touw. h = hoe hoog de duiven staan.
-    keep:(x,z,h)=>{ const y=(h-HANG+DROP+.25)/BIG, r=Math.hypot(x,z-.2); return r>(h<.05?2.45:y>3.7?0:outer(Math.max(0,y))*BIG+.42)&&(h>6||Math.abs(Math.abs(x)-W+.15)>.62||Math.abs(z-.2)>.62)&&(h>3.2||Math.hypot(x-dir.x*3.15,z-.2-dir.z*3.15)>.95)&&(h>.3||Math.hypot(x+3.1,z-2.3)>1&&Math.hypot(x-5.5,z+.9)>.95); } });
-  const dust=batch(all,new THREE.IcosahedronGeometry(.035,0),'#e8cfa4',260);
+  const sit=batch(all,shapes.dove,paint,5);
+  // Wat je zonder gok nog niet ziet: de waas van de hamer, de vliegende en zittende duiven en het stof.
+  let mist, ghosts=[], birds, sitters, dust;
+  function* crowd() {
+    mist=matte({roughness:.55,transparent:true,opacity:.16,depthWrite:false}); ghosts=[1,2,3].map(()=>{ const g=group(side,PX,PY,0); mesh(g,shapes.hammer,mist); return g; });
+    yield; birds=flock(all,AIR); yield; sitters=roost(all,{ WIDE,BACK,SILL:SILL+.01,ledge:H+.17,frame:6.78,
+      // Vrij van de klok, de poten van de stoel, de hamer, het luik en het touw. h = hoe hoog de duiven staan.
+      keep:(x,z,h)=>{ const y=(h-HANG+DROP+.25)/BIG, r=Math.hypot(x,z-.2); return r>(h<.05?2.45:y>3.7?0:outer(Math.max(0,y))*BIG+.42)&&(h>6||Math.abs(Math.abs(x)-W+.15)>.62||Math.abs(z-.2)>.62)&&(h>3.2||Math.hypot(x-dir.x*3.15,z-.2-dir.z*3.15)>.95)&&(h>.3||Math.hypot(x+3.1,z-2.3)>1&&Math.hypot(x-5.5,z+.9)>.95); } });
+    yield; dust=batch(all,new THREE.IcosahedronGeometry(.035,0),'#e8cfa4',260);
+  }
   const perch=[[-3.35,SILL+.01],[-2.7,SILL+.01],[3.2,SILL+.01],[.75,6.78],[-1.7,6.78]];
 
   let want=0, wild=0, beat=0, since=9;
   return {
-    width:10.9,height:8.6,dir:[1.1,1.15,10],look:[-.12,-.05,0],halo:'#ffb77a',
+    width:10.9,height:8.6,dir:[1.1,1.15,10],look:[-.12,-.05,0],halo:'#ffb77a',more:crowd,
     set(n) { want=n?Math.log10(n)+.35:0; if (!n) since=9; },
     update(t,dt) {
       wild+=(want-wild)*glide(dt,4);
@@ -220,13 +226,14 @@ export function bigben(root,kit) {
       let open=wide;
       if (rate>.01&&dt) { if (left<back) open=wide*(1-(1-left/back)**2); else if (gone<out) open=wide*(1-(1-gone/out)**2); }
       swing.rotation.z=touch+open;
-      const blur=smooth(2.2,5.2,wild); mist.opacity=.2*blur;
+      const blur=smooth(2.2,5.2,wild); if (mist) mist.opacity=.2*blur;
       ghosts.forEach((g,i)=>{ g.visible=blur>.02; g.rotation.z=touch+wide*((i+.5)/3+.12*Math.sin(t*31+i*2)); });
       // Elke slag jaagt één duif op, op de gok af tot een paar honderd. De duiven die nog zitten, zijn die van het lege beeld.
       // Precies één duif per slag zolang er plek is; daarna stijgen ze, steeds iets hoger.
-      const up=want?10**Math.max(0,wild-.35):0, count=want&&wild>.2?Math.max(1,Math.round(up)):0, flying=Math.min(AIR,Math.ceil(count/4)), full=AIR+sitters.places, sea=up>full?6.4*(1-(full/up)**.39):0;
+      const up=want?10**Math.max(0,wild-.35):0, count=want&&wild>.2?Math.max(1,Math.round(up)):0;
       sit.update(count?0:5,(o,i)=>{ const [px,py]=perch[i]; o.position.set(px,py,py>5?.25:BACK+.24); o.scale.setScalar(.62); o.rotation.y=.5*Math.sin(i*2.7+1)+.35*Math.sin(t*.6+i*1.9); return ['#ffffff','#e6e9ff','#ffeede'][i%3]; });
-      birds(flying,t); sitters(count-flying,sea);
+      if (!dust) return;
+      const flying=Math.min(AIR,Math.ceil(count/4)), full=AIR+sitters.places, sea=up>full?6.4*(1-(full/up)**.39):0; birds(flying,t); sitters(count-flying,sea);
       // Stof en gruis dat bij elke dreun van de balk komt.
       dust.update(Math.round(250*smooth(.6,6.4,wild)),(o,i)=>{ const q=(t*(.22+.14*rnd(i+2))+rnd(i))%1, z=.2+1.1*(rnd(i+40)-.4); o.position.set((rnd(i+7)-.5)*2*(W-.75)+.12*Math.sin(t+i),5.95*(1-q*q)+.03,z<.2&&Math.abs(o.position.x)<9?z-1.2:z+1.0); o.scale.setScalar((.5+1.1*rnd(i+11))*Math.min(1,8*q)); o.rotation.set(i,t*2+i,0); });
       const quake=.03*force*force; all.position.set(quake*Math.sin(t*41),FOOT+quake*.7*Math.sin(t*37),0);

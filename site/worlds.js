@@ -7,6 +7,7 @@ import { matte, daylight, halo, sky, blot } from './studio.js';
 import { makeGlobe, stormClouds } from './globe.js';
 import { label } from './taal.js';
 import { frameDogs } from './framing.js';
+import { steps } from './slow.js';
 
 export const CAP = 5000;          // zoveel dingen tekenen we echt; daarboven zeggen we het eerlijk
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,9 +112,10 @@ export class Stage {
     const all = world.parts ? world.parts.map(part => part.world) : [world], { classList } = this.r.domElement;
     this.ready = all.every(w => w.compiled && w.drawn);
     classList.toggle('wait', !this.ready);
-    return Promise.all(all.map(w => this.prepare(w))).then(async () => {
+    const early = world.split || world.first; // dit beeld staat er al voordat alles klaar is
+    return Promise.all(all.map(w => early ? this.premiere(w) : this.prepare(w))).then(async () => {
       if (this.world !== world) return;
-      if (!this.ready) {
+      if (!this.ready && !early) {
         // Het eerste beeld is het traagst: dan gaan alle vormen en plaatjes naar de videokaart. Dat gebeurt nog onzichtbaar.
         if (!world.draw) this.debut(world.scene);
         this.ready = true; this.step(1e-4); this.ready = false;
@@ -127,7 +129,7 @@ export class Stage {
     });
   }
   // Wat nog verstopt is, komt vaak bij het eerste getal tevoorschijn en zou dan haperen. Hier tekent alles één keer mee in één beeldpunt.
-  // Met only tekent alleen dat ene onderdeel, met alle lampen aan.
+  // Met only tekenen alleen die onderdelen, met alle lampen aan.
   debut(scene, cam = this.cam, only = null) {
     const { r } = this, undo = [], lit = new Set(), { shadowMap } = r;
     const put = (o, key, value) => { const was = o[key]; if (was !== value) { o[key] = value; undo.push(() => { o[key] = was; }); } };
@@ -136,7 +138,7 @@ export class Stage {
       if (only) put(o.layers, 'mask', o.layers.mask | cam.layers.mask);
       for (let p = o; p; p = p.parent) lit.add(p); // een lamp erbij zou alle shaders veranderen
     });
-    if (only) put(only.layers, 'mask', only.layers.mask | cam.layers.mask);
+    for (const o of only || []) put(o.layers, 'mask', o.layers.mask | cam.layers.mask);
     scene.traverse(o => {
       if (lit.has(o)) return;
       put(o, 'visible', true); put(o, 'frustumCulled', false);
@@ -155,16 +157,80 @@ export class Stage {
     world.scene.traverse(o => { if (o.material) things.push(o); });
     for (const thing of things) {
       if (busy()) return;
-      await new Promise(done => { this.chores.push(() => { if (!busy()) this.debut(world.scene, cam, thing); done(); }); this.dirty = true; });
+      await new Promise(done => { this.chores.push(() => { if (!busy()) this.debut(world.scene, cam, [thing]); done(); }); this.dirty = true; });
     }
     await this.settled();
     world.drawn = true;
   }
+  /* Een beeld met split staat er eerder: eerst alleen wat je zonder getal ziet, daarna in stilte de rest. De rest doet pas mee als alles klaar is.
+     start() maakt de vormen die meteen in beeld zijn terwijl de shaders al compileren, more() maakt wat nog verstopt zit.
+     Geeft more() onderweg een getal, dan oefent eerst alles wat er al is, en hoeven gokken tot dat getal niet op de rest te wachten. */
+  premiere(world) {
+    if (world.first) return world.first;
+    const { r } = this, { scene, start, more } = world, on = new Set(), off = new Map(), list = all => ({ traverse:f => all.forEach(f) });
+    world.split = false;
+    this.shadows(world);
+    this.advance(world, 0);
+    scene.traverseVisible(o => { if (o.material && o.count !== 0 && o.geometry?.instanceCount !== 0) on.add(o); });
+    const hide = () => scene.traverse(o => { if (o.material && !on.has(o) && !off.has(o)) { off.set(o, o.layers.mask); o.layers.mask = 0; } });
+    hide();
+    world.hold = true;
+    world.reach = 0;
+    world.first = Promise.all([world.warm?.(r, this.cam), r.compileAsync(list(on), this.cam, scene), this.shades(world, list(on)), steps(start?.())]).then(async () => {
+      scene.traverse(o => { if (o.material && !off.has(o)) on.add(o); }); // wat start() erbij zette, hoort bij het eerste beeld
+      if (this.world !== world) return;
+      this.ready = true; this.step(1e-4); this.ready = false;
+      await this.settled();
+    });
+    const cam = this.cam.clone();
+    cam.layers.set(30);
+    const rehearsal = async () => {
+      // In bundels: per beeldje hooguit één nieuwe stof en niet te veel punten. Wacht er al een getal (rush), dan mag het in grotere happen.
+      const queue = [...off.keys()], size = o => o.geometry?.attributes.position?.count || 0;
+      while (queue.length) await new Promise(done => {
+        this.chores.push(() => {
+          const set = [], stuff = new Set(), many = world.rush ? 3 : 1;
+          let points = 0;
+          while (queue.length) {
+            const o = queue[0];
+            stuff.add(o.material);
+            points += size(o);
+            if (set.length && (stuff.size > many || points > 3e4 * many)) break;
+            set.push(queue.shift());
+          }
+          this.debut(scene, cam, set);
+          done();
+        });
+        this.dirty = true;
+      });
+      await this.settled();
+      for (const [o, mask] of off) { o.layers.mask = mask; on.add(o); }
+      off.clear();
+    };
+    world.compiling = world.first.then(async () => {
+      const job = more?.();
+      for (let reach = 0; reach !== undefined;) {
+        reach = await steps(job, 12, hide); // wat er net bij kwam, doet nog niet mee
+        hide();
+        const late = list([...off.keys()]), made = Promise.all([r.compileAsync(late, this.cam, scene), this.shades(world, late)]);
+        this.busy = Promise.all([this.busy, made]);
+        await made;
+        await rehearsal();
+        if (reach === undefined) { world.compiled = world.drawn = true; world.hold = false; } else world.reach = reach;
+        world.release?.();
+        this.dirty = true;
+      }
+    });
+    return world.first;
+  }
+  shadows(world) {
+    const { shadowMap } = this.r;
+    if (world.scene.userData.shadows) { shadowMap.enabled = true; shadowMap.type = world.scene.userData.shadows; }
+  }
   // Shaders compileren duurt soms seconden. De videokaart doet dat naast de pagina, zodat typen gewoon doorgaat.
   prepare(world) {
     if (!world.compiling) {
-      const { shadowMap } = this.r;
-      if (world.scene.userData.shadows) { shadowMap.enabled = true; shadowMap.type = world.scene.userData.shadows; }
+      this.shadows(world);
       this.advance(world, 0);
       world.compiling = Promise.all([world.warm?.(this.r, this.cam), this.r.compileAsync(world.scene, this.cam), this.shades(world)]).then(() => this.settled()).then(() => { world.compiled = true; });
       this.busy = Promise.all([this.busy, world.compiling]);
@@ -172,9 +238,9 @@ export class Stage {
     return world.compiling;
   }
   // De schaduwkaart tekent met eigen shaders. Three maakt die pas in het eerste beeld en houdt dan alles op; zo staan ze klaar.
-  shades(world) {
+  shades(world, root = world.scene) {
     const { r } = this, known = new Set(), kit = new THREE.Group();
-    if (r.shadowMap.enabled) world.scene.traverse(m => {
+    if (r.shadowMap.enabled) root.traverse(m => {
       const q = m.material;
       if (!m.castShadow || !q || Array.isArray(q)) return;
       const own = m.customDepthMaterial, cut = q.alphaToCoverage ? .5 : q.alphaTest, side = q.shadowSide ?? FLIP[q.side];
@@ -186,7 +252,7 @@ export class Stage {
       kit.children.push(Object.assign(Object.create(m), { material, children:[] }));
     });
     if (!kit.children.length) return;
-    world.shades = kit; // vasthouden, anders gooit three de shaders weer weg
+    (world.shades ??= []).push(kit); // vasthouden, anders gooit three de shaders weer weg
     const old = r.getRenderTarget(), other = new THREE.WebGLRenderTarget(1, 1);
     r.setRenderTarget(other);
     const done = r.compileAsync(kit, this.cam, world.scene);
@@ -213,8 +279,8 @@ export class Stage {
     const d = dt * this.speed; this.now += d; this.time.value = this.now;
     const due = this.timers.filter(t => t[0] <= this.now);
     if (due.length) { this.timers = this.timers.filter(t => t[0] > this.now); due.forEach(t => t[1]()); }
-    const w = this.world; if (!w || !this.ready) return;
-    if (this.hurry || !this.timers.length) this.chores.shift()?.(); // tijdens de onthulling wacht het oefenen, tenzij het beeld nu nodig is
+    const w = this.world; if (!w || !this.ready) { if (w?.parts) this.chores.shift()?.(); return; } // de uitslag wacht soms op de rest van een beeld
+    if (this.hurry || !this.timers.length || this.world?.hold) this.chores.shift()?.(); // tijdens de onthulling wacht het oefenen, tenzij het beeld nu nodig is
     if (w.draw) return w.draw(this, d); // meerdere beelden naast elkaar
     this.advance(w, d);
     const v = w.view(), g = this.rect, H = this.H, tan = Math.tan(this.cam.fov * Math.PI / 360);

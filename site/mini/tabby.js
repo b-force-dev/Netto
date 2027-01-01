@@ -90,13 +90,13 @@ export function kittenFur({ time,count,lift='0.' }) {
 
 /* ---------- plaatjes voor ver weg ---------- : driehoeken van achter naar voren op een canvas, elke tegel een andere houding en vacht. */
 export const TILES=[['sit',.5,0],['loaf',1.2,2],['stand',-1.0,1],['curl',.2,5],['walk',1.3,3],['sit',-.6,4],['play',.9,2],['roll',-.8,0],['wash',.3,6],['loaf',-.7,7],['reach',.5,2],['sit',.1,3]];
-export function album(geos,sun) {
+export function* album(geos,sun) {
   const S=128, c=document.createElement('canvas'); c.width=S*TILES.length; c.height=S; const x=c.getContext('2d'), a=V(), b=V(), d=V(), n=V(), e=V();
-  TILES.forEach(([name,turn,kind],k)=>{ const g=geos[name], P=g.attributes.position, K=g.attributes.color.array, B=g.attributes.skinIndex.array, I=g.index.array, Y=new THREE.Matrix4().makeRotationY(turn), M=new THREE.Matrix4().makeRotationX(.34).multiply(Y), list=[], C=COATS[kind], W=COATS[4];
-    for (let i=0; i<I.length; i+=3) { [a,b,d].forEach((v,j)=>v.fromBufferAttribute(P,I[i+j])); const mx=(a.x+b.x)/2, my=(a.y+b.y)/2, mz=(a.z+b.z)/2, o=I[i], zone=B[o*4]; let t=[K[o*3],K[o*3+1],K[o*3+2]];
+  for (const [k,[name,turn,kind]] of TILES.entries()) { const g=geos[name], P=g.attributes.position, K=g.attributes.color.array, B=g.attributes.skinIndex.array, I=g.index.array, Y=new THREE.Matrix4().makeRotationY(turn), M=new THREE.Matrix4().makeRotationX(.34).multiply(Y), list=[], C=COATS[kind], W=COATS[4];
+    for (let i=0; i<I.length; i+=3) { if (i%3600===3597) yield; [a,b,d].forEach((v,j)=>v.fromBufferAttribute(P,I[i+j])); const mx=(a.x+b.x)/2, my=(a.y+b.y)/2, mz=(a.z+b.z)/2, o=I[i], zone=B[o*4]; let t=[K[o*3],K[o*3+1],K[o*3+2]];
       if (!zone) { const ao=Math.max(.05,t[0]), w=t[1]/ao, p=t[2]/ao, s=kind<3?smooth(.0,.6,Math.sin(mz*38+my*21+3*noise(mx*5,my*5,mz*5)))*.75:0; let q=C.map(v=>v*(1-s*(kind===2?.45:.85))); if (kind===4) q=noise(mx*5.2+4,my*5.2,mz*5.2)>.55?(noise(mx*3.4,my*3.4+9,mz*3.4)>.5?COATS[2]:COATS[3]):q; if (kind===7&&p>.4) q=[.085,.05,.038]; if (w>.5&&[0,3,6].includes(kind)) q=W; t=q.map(v=>v*ao*1.08); } else if (zone===2) t=[.42,.6,.2]; else if (zone===3) t=t[0]<.3?C:t;
       n.copy(b).sub(a).cross(e.copy(d).sub(a)).normalize().applyMatrix4(Y); const lit=.50+.22*n.y+.62*Math.max(0,n.dot(sun)), q=[a,b,d].map(v=>{ v.applyMatrix4(M); return [S*(k+.5)+v.x*S*1.02,S*.92-v.y*S*1.02,v.z]; }); list.push([(q[0][2]+q[1][2]+q[2][2])/3,q,t.map(v=>255*Math.min(1,Math.max(0,v*lit))**.4545)]); }
-    list.sort((p,q)=>p[0]-q[0]); x.lineWidth=1; x.lineJoin='round'; for (const [,q,t] of list) { x.fillStyle=x.strokeStyle=`rgb(${t.map(Math.round)})`; x.beginPath(); x.moveTo(q[0][0],q[0][1]); x.lineTo(q[1][0],q[1][1]); x.lineTo(q[2][0],q[2][1]); x.closePath(); x.fill(); x.stroke(); } });
+    list.sort((p,q)=>p[0]-q[0]); x.lineWidth=1; x.lineJoin='round'; let drawn=0; for (const [,q,t] of list) { if (++drawn%1200===0) yield; x.fillStyle=x.strokeStyle=`rgb(${t.map(Math.round)})`; x.beginPath(); x.moveTo(q[0][0],q[0][1]); x.lineTo(q[1][0],q[1][1]); x.lineTo(q[2][0],q[2][1]); x.closePath(); x.fill(); x.stroke(); } yield; }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t;
 }
 // Een tapijt van kittens dat naadloos herhaalt.
@@ -139,7 +139,9 @@ const once=f=>{ let v; return ()=>v??=f(); }, clay=once(mother), torso=once(()=>
 export function tabby(parent) {
   const shapes={ ...clay(),body:torso(),head:crown() }; const all=new THREE.Group(), neck=new THREE.Group(); parent.add(all); all.add(neck); neck.position.set(0,1.44,.115);
   const glow=m=>{ const old=m.onBeforeCompile, key=m.customProgramCacheKey()+'zon'; m.onBeforeCompile=(s,r)=>{ old.call(m,s,r); s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','{ float k=pow(1.-clamp(abs(dot(normalize(vViewPosition),normal)),0.,1.),2.6); outgoingLight+=(diffuseColor.rgb+.02)*vec3(1.,.90,.72)*k*.8; }\n#include <opaque_fragment>'); }; m.customProgramCacheKey=()=>key; return m; };
-  const fur=coat(all,shapes.body,glow(pelt({ fluff:.052,grain:[92,30,92],comb:[0,-.95,-.25],layers:7,tint:TABBY }))), skull=coat(neck,shapes.head,glow(pelt({ fluff:.028,grain:[125,95,60],comb:[0,-.15,-.75],layers:6,bare:'smoothstep(.055,.085,length(vec3((abs(position.x)-.122)*.85,position.y-.07,(position.z-.24)*.7)))' })));
+  // Lijf en kop delen één shader: de strepen horen bij het lijf, kale plekken rond de ogen bij de kop.
+  const shared={ same:'poes',tint:`if (uPart<.5) { ${TABBY} }`,bare:'mix(1.,smoothstep(.055,.085,length(vec3((abs(position.x)-.122)*.85,position.y-.07,(position.z-.24)*.7))),uPart)' };
+  const fur=coat(all,shapes.body,glow(pelt({ ...shared,part:0,fluff:.052,grain:[92,30,92],comb:[0,-.95,-.25],layers:7 }))), skull=coat(neck,shapes.head,glow(pelt({ ...shared,part:1,fluff:.028,grain:[125,95,60],comb:[0,-.15,-.75],layers:6 })));
   const solid=matte({ roughness:.7,side:THREE.DoubleSide }), face=new THREE.Mesh(shapes.face,solid); face.castShadow=true; neck.add(face); fur.receiveShadow=skull.receiveShadow=face.receiveShadow=true;
   const ghost=new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false }); for (const [g,p] of [[shapes.body,all],[shapes.head,neck]]) { const m=new THREE.Mesh(g,ghost); m.castShadow=true; p.add(m); }
   const lids=both.map(k=>{ const g=new THREE.Group(); g.position.set(k*.120,.070,.2165); g.rotation.set(0,k*.34,k*.18); neck.add(g); const m=new THREE.Mesh(shapes.lid,solid); g.add(m); return m; });
