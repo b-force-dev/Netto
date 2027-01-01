@@ -4,13 +4,14 @@ import { Clay, join, orb, wire, noise } from '../clay.js';
 import { bake } from '../craft.js';
 import { matte, blot } from '../studio.js';
 import { follow, framing, smooth } from './diorama.js';
-import { farGlow } from './backdrop.js';
 import { tamed } from './flow.js';
-import { ground } from './growth.js';
-import { rnd } from '../worlds.js';
+import { mood } from './growth.js';
+import { paddock, sunlit } from './paddock.js';
+import { V, rnd } from '../worlds.js';
 
 const WHITE='#f7f1e4', BLACK='#26222b', PAD='#4a4048';
 let shapes;
+const mixed=(a,b,k)=>a+(b-a)*k;
 const tuft=(x,y,z,a=1)=>((noise(x*9,y*9,z*9)-.5)*.03+(noise(x*21+3,y*21,z*21)-.5)*.014)*a;
 
 /* Zittend, van opzij en van voren herkenbaar: ronde buik, zwarte schouderband, armen en benen. Hoogte ongeveer 2, voorkant naar +z. */
@@ -79,31 +80,37 @@ const culm=()=>bake((g,{ disc })=>{ for (let i=0; i<9; i++) { disc(g,['#5f9a45',
 export function bamboo(root,kit) {
   shapes??={panda:panda(),twig:twig(),shoot:shoot(),sheath:sheath(),culm:culm(),leaf:join([[leaf(1,.085),'#ffffff']])};
   const { group,mesh,batch }=kit, view={width:7.4,height:7.2,dir:[1.1,1.5,10],look:[0,0,0],halo:'#7fe3b8'};
-  const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), glow=farGlow(root), skin=matte(), two=matte({side:THREE.DoubleSide});
-  const tone=new THREE.Color(), a=new THREE.Color('#2f7d4e'), b=new THREE.Color('#5aa85a');
-  ground(all,{rx:330,rz:250,fade:.75,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.03+30,1,z*.03+30))});
+  const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), skin=matte(), two=matte({side:THREE.DoubleSide});
+  // Zacht groen licht tussen de stengels: een bosbodem met blad en mos, en bamboe die in de nevel verdwijnt.
+  const SUN=V(5,9,4); mood(root,{ sky:1.25,skyColor:'#e6f4cf',groundColor:'#5d6a3a',key:3.0,keyColor:'#fff3c8',rim:1.6,rimColor:'#d8f0b0' }); sunlit(root,SUN,6);
+  const air=paddock({ sun:SUN,top:'#4f8a4a',mid:'#8fbe6c',low:'#dcebae',hills:['#d3e6a6','#c6dd98'],cover:3 }); air.sky(root);
+  air.land(all,{ key:'bosbodem',size:9000,bare:`vec2 k=vL.xz; float s=length(fwidth(k)); vec4 A=texture2D(uGrit,k*.0021), B=texture2D(uGrit,k*.0092), E=texture2D(uGrit,k*vec2(.034,.027)), G=texture2D(uGrit,k*vec2(.019,.046)+.3);
+    vec3 mos=mix(hex(62.,104.,44.),hex(132.,166.,74.),B.g*.7+E.a*.3), blad=mix(hex(120.,88.,50.),hex(206.,176.,112.),clamp(E.a*.45*smoothstep(3.,.3,s)+G.g*.75-.05,0.,1.)); c=mix(mos,blad,smoothstep(.40,.62,A.r*.6+B.r*.4)); c*=.82+.3*G.r;` });
+  const ver=air.dress({ key:'bamboe',options:{ vertexColors:false },glsl:`float v=fract(vL.y*26.+.5), ring=smoothstep(.06,.0,abs(v-.5)); vec3 c=mix(hex(74.,122.,52.),hex(128.,170.,78.),texture2D(uGrit,vec2(vW.x*.7,vL.y*.5)).r); diffuseColor.rgb*=mix(c,hex(196.,214.,140.),ring*.7);` });
+  const far=batch(all,new THREE.CylinderGeometry(.9,1,1,7,1,true).translate(0,.5,0),ver,150); far.update(150,(o,i)=>{ const q=i/150, r=230+3600*q**1.7, a=(rnd(i*3+1)-.5)*mixed(2.9,1.5,q); let x=Math.sin(a)*r*1.15; if (Math.abs(x-34)<50+.10*r) x=34+(x<34?-1:1)*(50+.10*r+60*rnd(i+6)); o.position.set(x,-2,-Math.cos(a)*r+(q<.2?40:0)); /* achter de scheut blijft het licht */ o.rotation.set((rnd(i+7)-.5)*.05,i,(rnd(i+2)-.5)*.09); o.scale.set(6.5+4*rnd(i+8),1900+900*rnd(i+4),6.5+4*rnd(i+8)); return ['#ffffff','#e3f0d4','#f4ffd8'][i%3]; });
   // Panda links. Hij groeit een beetje mee met de scheut, zodat hij niet verraadt hoe hoog die is.
   const bear=group(all,-58,0,0); bear.scale.setScalar(48); bear.rotation.y=.42;
   mesh(bear,shapes.panda.body,skin); blot(bear,1.0,.95,'#0c2f26',.62,.012);
   const head=group(bear,0,1.38,.12); mesh(head,shapes.panda.head,skin);
   const snack=mesh(bear,shapes.twig,two,.4,.98,.84); snack.rotation.set(.15,-.2,-.75); snack.scale.setScalar(.92);
   // Bosje bamboe achter de panda.
-  const stems=[]; for (let i=0; i<9; i++) stems.push([-150+i*27+16*(rnd(i)-.5),-85-45*rnd(i+4),5.2+2.6*rnd(i+8),(rnd(i+2)-.5)*.1]);
+  const stems=[]; for (let i=0; i<9; i++) stems.push([(i<6?-165:-52)+i*27+16*(rnd(i)-.5),-85-45*rnd(i+4),5.2+2.6*rnd(i+8),(rnd(i+2)-.5)*.1]);
   const wood=batch(all,shapes.culm,skin,9), leaves=batch(all,shapes.leaf,two,150);
   const plant=group(all,34,0,14), stalk=mesh(plant,shapes.shoot,skin), wraps=batch(plant,shapes.sheath,two,26);
   const soil=mesh(plant,new THREE.SphereGeometry(1,20,8,0,Math.PI*2,0,Math.PI/2),'#5b3a24'), shade=blot(plant,1,1,'#0c2f26',.55,.3);
+  root.traverse(m=>{ if (m.isMesh&&!m.material.transparent&&m.material!==ver&&m.material.customProgramCacheKey?.().slice(0,3)!=='wei'&&m.material.type!=='ShaderMaterial') m.castShadow=m.receiveShadow=true; });
   let tall=0;
   function grove(high) {
     if (Math.abs(high-tall)<1) return;
     tall=high;
-    wood.update(9,(o,i)=>{ const [x,z,w,q]=stems[i]; o.position.set(x,-1,z); o.rotation.z=q; o.scale.set(w,high*(.9+.25*rnd(i+1)),w); return i%2?'#c9dcc4':'#aecbb4'; });
+    wood.update(9,(o,i)=>{ const [x,z,w,q]=stems[i]; o.position.set(x,-1,z); o.rotation.z=q; o.scale.set(w,2100*(.9+.25*rnd(i+1)),w); return i%2?'#e6f0d2':'#cfe2bd'; });
     leaves.update(150,(o,i)=>{ const [x,z,,q]=stems[i%9], h=high*(.42+.62*rnd(i*3)); o.position.set(x-q*h,h,z); o.rotation.set(1.1+.9*rnd(i+5),rnd(i*7)*6.28,0,'YXZ'); o.scale.setScalar(26+20*rnd(i+2)); return ['#3f8a4a','#57a350','#2f7446','#76b757'][i%4]; });
   }
   return {
     ...view,
     set(n) { walk.set(tamed(n,700,1500)); plant.visible=Boolean(n); },
     update(t,dt) {
-      glow();
+      air.u.uTime.value=t;
       const n=walk.step(dt), show=n||60, wide=Math.min(9.5,Math.max(.6,1.35*show**.42)), k=.1*show**.42, top=Math.max(118,n*1.04);
       bear.position.x=30-88*k; grove(Math.max(190,Math.min(420,top*1.2)));
       stalk.scale.set(wide,show,wide);
@@ -115,7 +122,8 @@ export function bamboo(root,kit) {
       head.rotation.set(-Math.max(-.32,Math.min(.62,look*.62))+.03*Math.sin(t*.7),(n?.42:0)+.08*Math.sin(t*.5),.06*Math.sin(t*.43),'YXZ');
       bear.scale.set(48*k,48*k*(1+.008*Math.sin(t*1.7)),48*k); snack.rotation.z=-.75+.05*Math.sin(t*2.6);
       const X=bear.position.x, box=[X-50*k,X+46*k,0,98*k,-20*k,45*k];
-      frame(n?[box,[30-6*k,34+32*Math.min(1,k),-4*k,n+4*k,0,24],[X-54*k,30+48*k,-6*k,60*k,-30*k,60*k]]:[[X-54*k,X+58*k,-4*k,102*k,-20*k,50*k]],n&&[[X-12*k,60*k,-6*k,96*k,0,30*k],.0,1]);
+      const size=frame(n?[box,[30-6*k,34+32*Math.min(1,k),-4*k,n+4*k,0,24],[X-54*k,30+48*k,-6*k,60*k,-30*k,60*k]]:[[X-54*k,X+58*k,-4*k,102*k,-20*k,50*k]],n&&[[X-12*k,60*k,-6*k,96*k,0,30*k],.0,1]);
+      air.u.uNear.value=(root.parent.userData.dist??13)+80*size; air.u.uHaze.value=1100*size;
     },
   };
 }
