@@ -77,11 +77,11 @@ export function bungee(root,kit) {
   const cord=mesh(root,new THREE.CylinderGeometry(1,1,1,8,64,true).translate(0,.5,0),rope); cord.frustumCulled=false;
 
   let want=0, now=0, first=true, typed=0, glow; const tip=V(), foot=V(), P=(v,x,y,z)=>v.set(x,y,z).multiplyScalar(land.scale.x).add(land.position);
-  // Van een gok naar de maten van het beeld. Voorbij de rand van de ruimte wordt alles samengedrukt.
+  // Van een gok naar de maten van het beeld. De mast boven op de toren hoort er helemaal bij. Voorbij de rand van de ruimte wordt alles samengedrukt.
   function lay(n,idle,t) {
     const deep=n>SKY?SKY*(n/SKY)**.22:n, T=mix(deep+mix(.3,Math.max(2.35,.5*deep),smooth(1.5,4.2,deep)),IDLE,idle), s=(T/400)**.75, low=deep<STEPS&&idle<.5;
-    const far=smooth(5.3,6.5,Math.log10(Math.max(1,deep))), F=Math.exp(mix(Math.log(T*mix(1.45,2.5,far)+2.7*smooth(9,1,T)),Math.log(4.6),idle)), k=HIGH/F, reach=(POD+ARM)*s;
-    const edge=low?-.62:-reach, fx=mix(mix(-.055*F,-.02*F,far),edge+.42,idle), fy=mix(T*mix(.5,-.12,far)+.46*smooth(6,1,T),T+.70,idle);
+    const far=smooth(5.3,6.5,Math.log10(Math.max(1,deep))), mast=T+98*s, near=low?T*1.45+2.7*smooth(9,1,T):(mast+.17*T)*1.04, F=Math.exp(mix(mix(Math.log(near),Math.log(T*2.5),far),Math.log(4.6),idle)), k=HIGH/F, reach=(POD+ARM)*s;
+    const edge=low?-.62:-reach, fx=mix(mix(-.055*F,-.02*F,far),edge+.42,idle), fy=mix(low?T*.5+.46*smooth(6,1,T):mix((mast-.17*T)/2,-.12*T,far),T+.70,idle);
     land.scale.setScalar(k); land.position.set(-fx*k,-fy*k,0); u.unit.value=k; u.origin.value.copy(land.position); u.time.value=t;
     spire.group.visible=!low; if (!low) spire.set(T,s); grove(low?.02:s,F); steps.visible=low; park.visible=F<120; blocks.visible=spans.visible=F<6e4; puffs.material.uniforms.show.value=smooth(900,3200,T)*(1-smooth(2e5,9e5,T)); puffs.visible=puffs.material.uniforms.show.value>0;
     if (low) { board.position.set(-.12,T,0); const lev=Math.max(2,Math.round(T/.42)), out=.30; tread.update(lev-1+4,(o,i)=>{ if (i<4) { const sx=i<2?1:-1, z=i%2?.3:-.3, top=T-.06; o.position.set(-.12+(sx>0?.30+out*T*.22:-.34-out*T*.10),top/2,z); o.scale.set(.07,top+.02,.07); o.rotation.z=sx>0?Math.atan(out*T*.44/top):-Math.atan(out*T*.20/top); return '#a9713f'; } const q=(i-3)/lev, y=T*q; o.position.set(-.12+.30+out*T*.44*(1-q)+.02,y,0); o.scale.set(.24,.045,.66); return i%2?'#c98f5a':'#b87c49'; }); shade.scale.set(.9+.18*T,1,.6); shade.material.opacity=.5; } else shade.material.opacity=0;
