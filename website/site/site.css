@@ -214,6 +214,8 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 .distribution .scale { margin-top:8px; font-size:15px; color:var(--light) }
 .aim p { margin:-6px 0 0; color:var(--light); font-weight:600 }
 .aim .graph { grid-template-columns:repeat(9,1fr) }
+.stats-body .graph .me:nth-child(n+9)::before { left:auto; right:0; transform:none }
+.stats-body .graph .me:nth-child(-n+2)::before { left:0; right:auto; transform:none }
 .aim .graph .me::before { content:none }
 .stats-body :is(.history,.guesses), .guesses>:only-child { grid-column:1/-1 }
 .history a { display:flex; gap:10px; align-items:center; min-height:46px; border-top:1px solid var(--line); font-weight:600 }
