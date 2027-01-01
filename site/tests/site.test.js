@@ -9,25 +9,24 @@ import { frameDogs } from '../framing.js';
 import library from '../bank/library.js';
 
 const puzzles = library.map(p => p.items ? p : PUZZLES.find(w => w.id === p.id));
-test('De puzzels volgen de nummers, vragen en antwoorden van de bron', () => {
-  const context = { window:{} };
-  for (const name of ['frontend_puzzles','puzzels_definitief']) {
-    runInNewContext(readFileSync(new URL('../../data/netto_' + name + '.js', import.meta.url), 'utf8'), context);
-  }
-  const source = context.window.NETTO_REBUILT_PUZZLES.library;
-  assert.equal(puzzles.length,source.length);
+// De puzzelbank is zelf de bron sinds de oude bibliotheek van Netto Classic bij puzzel 18 ophield.
+test('Elke puzzel is compleet: vraag, antwoord, eenheid, weetje en bron', () => {
+  const english = text => Array.isArray(text) ? text[1] : text;
+  const asked = new Set();
   assert.equal(new Set(puzzles.map(p => p.id)).size,puzzles.length);
   for (const puzzle of puzzles) {
-    const row = source.find(p => p.number === puzzle.id);
-    assert.ok(row);
-    assert.equal(puzzle.op,row.op1 ?? row.operator);
-    puzzle.items.forEach((item,i) => {
-      const q = 'q'+(i+1), field = row[q], label = row[q+'_label'];
-      assert.equal(item.truth,field ? field.answer : row[q+'_answer']);
-      assert.ok(item.q);
-      if (puzzle.loadModels) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
-      if (item.src) assert.match(item.src,/^https?:\/\//);
-    });
+    assert.match(puzzle.op,/^[+−×÷]$/);
+    assert.equal(puzzle.items.length,3);
+    for (const item of puzzle.items) {
+      const q = english(item.q);
+      assert.match(q,/\?$/,`${puzzle.id}: ${q}`);
+      assert.doesNotMatch(q,/\b(about|approximately|roughly|rounded|at least)\b/i,`${puzzle.id}: ${q}`);
+      assert.ok(!asked.has(q),`${puzzle.id}: dubbele vraag`);
+      asked.add(q);
+      assert.ok(Number.isInteger(item.truth) && item.truth > 1 && item.truth <= 999999,`${puzzle.id}: ${q}`);
+      for (const text of [item.name,item.lab,item.fact]) assert.ok(english(text)?.trim(),`${puzzle.id}: ${q}`);
+      assert.match(item.src,/^https:\/\//);
+    }
   }
   assert.deepEqual(PUZZLES.map(p=>p.id).sort((a,b)=>a-b), [1,5,13]);
 });
