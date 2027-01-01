@@ -1,13 +1,14 @@
 /* Een oude stal op een heuvelachtige boerderij, op een gouden ochtend. De voorkant (z=2.7) is open; het erf loopt naar +z.
    Eén eenheid is ongeveer driekwart meter. De zon staat linksvoor en schijnt onder de dakrand door naar binnen. */
 import * as THREE from 'three';
-import { bake, shine } from '../craft.js';
+import { baking, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { noise } from './anatomy.js';
 import { smooth } from './diorama.js';
 import { HEX, dome, grit } from './optics.js';
+import { portions } from './portions.js';
 
 export const SUN=V(-.70,.315,.56).normalize();
 const vec=a=>`vec3(${a.map(v=>v.toFixed(4))})`, mix=(a,b,k)=>a+(b-a)*k;
@@ -27,9 +28,12 @@ export const sky=(root,u)=>dome(root,GLSL+`vec3 heaven(vec3 d){ float h=max(d.y,
     vec2 q=vec2(atan(d.x,-d.z)*.42+time*.0006,h*1.5); float n=texture2D(grain,q).r*.62+texture2D(grain,q*vec2(2.3,3.1)+.3).g*.38, k=smoothstep(.50,.70,n)*smoothstep(.02,.12,h); c=mix(c,mix(hex(246.,240.,230.),hex(255.,238.,204.),s),k*.85); return c; }`,u);
 
 /* ---------- land ---------- */
-export function terrain(root,u,carpet) {
+function ground() {
   const N=70, S=104, pos=[], idx=[]; for (let i=0; i<=N; i++) for (let j=0; j<S; j++) { const a=j/S*tau, r=.01+7*(i/N)+520*(i/N)**4, x=Math.sin(a)*r, z=Math.cos(a)*r; pos.push(x,land(x,z)-.015,z); if (i<N) { const p=i*S+j, q=i*S+(j+1)%S; idx.push(p,p+S,q,q,p+S,q+S); } }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+export function terrain(root,u,carpet) {
+  const g=barnyard().ground;
   const m=new THREE.MeshStandardMaterial({ roughness:.95 }); m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u,{ carpet:{ value:carpet } }); s.vertexShader=`varying vec3 vAt; ${GLSL}\n`+s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
       if (heap>0.) { float e=.6+.02*length(position); objectNormal=normalize(objectNormal/max(objectNormal.y,.1)+vec3(piled(position.xz-vec2(e,0.))-piled(position.xz+vec2(e,0.)),0.,piled(position.xz-vec2(0.,e))-piled(position.xz+vec2(0.,e)))/(2.*e)); }`).replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=piled(position.xz); vAt=transformed;');
     s.fragmentShader=`varying vec3 vAt; uniform float flood; uniform sampler2D carpet; ${GLSL}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -48,37 +52,46 @@ export function terrain(root,u,carpet) {
 }
 
 /* ---------- stro ---------- */
-function strawArt() {
+function* strawArt() {
   const S=1024, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'); x.fillStyle='#6e431c'; x.fillRect(0,0,S,S); x.lineCap='round';
-  for (let i=0; i<5200; i++) { const f=i/5200, X=S*rnd(i*3+1), Y=S*rnd(i*7+2), a=rnd(i*11)*tau, l=26+70*rnd(i*13), b=(rnd(i*5)-.5)*16, q=mix(.42,1.04,f)*(.8+.3*rnd(i*17)); const col=[238*q,190*q,104*q].map(v=>Math.min(255,Math.round(v)));
+  for (let i=0; i<5200; i++) { if (i%500===499) yield; const f=i/5200, X=S*rnd(i*3+1), Y=S*rnd(i*7+2), a=rnd(i*11)*tau, l=26+70*rnd(i*13), b=(rnd(i*5)-.5)*16, q=mix(.42,1.04,f)*(.8+.3*rnd(i*17)); const col=[238*q,190*q,104*q].map(v=>Math.min(255,Math.round(v)));
     for (const dx of [-S,0,S]) for (const dy of [-S,0,S]) { if (X+dx<-100||X+dx>S+100||Y+dy<-100||Y+dy>S+100) continue; const u=Math.cos(a)*l, v=Math.sin(a)*l; x.beginPath(); x.moveTo(X+dx-u/2,Y+dy-v/2); x.quadraticCurveTo(X+dx+b,Y+dy+b,X+dx+u/2,Y+dy+v/2); x.strokeStyle='rgba(50,24,6,.42)'; x.lineWidth=7; x.stroke(); x.strokeStyle=`rgb(${col})`; x.lineWidth=2.6+2.2*rnd(i*19); x.stroke(); } }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8; return t;
 }
 export const bed=(x,z)=>.10*(noise(x*.9+3,1,z*.9+7)-.5)+.05*(noise(x*2.6,2,z*2.6)-.5);
-export function straw(root,u) {
-  const art=strawArt(), A=60, B=36, pos=[], uv=[], idx=[]; for (let j=0; j<=B; j++) for (let i=0; i<=A; i++) { const x=-SIDE+.1+(2*SIDE-.2)*i/A, z=REAR+(FRONT+2.6-REAR)*j/B, e=smooth(FRONT+2.6,FRONT+.6,z+.8*noise(x*1.4,4,z)); pos.push(x,(bed(x,z)+.04)*e-.06*(1-e),z); uv.push(x*.40,z*.40); if (i<A&&j<B) { const p=j*(A+1)+i; idx.push(p,p+A+1,p+1,p+1,p+A+1,p+A+2); } }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
-  const floor=new THREE.Mesh(g,new THREE.MeshStandardMaterial({ map:art,roughness:.88,bumpMap:art,bumpScale:2.2 })); floor.receiveShadow=true; root.add(floor);
-  // Losse halmen: een geknikte, spitse reep van twee driehoeken.
-  const h=new THREE.BufferGeometry(); h.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,0,.0325,.0115,0,.0325,-.0115,.5,0,0],3)); h.setIndex([0,1,2,2,1,3]); h.computeVertexNormals();
-  const N=11500, m=new THREE.InstancedMesh(h,new THREE.MeshStandardMaterial({ roughness:.5,side:2 }),N), o=new THREE.Object3D(), c=new THREE.Color(), tint=['#e9b65a','#f7d488','#cf9440','#fbe2a4','#b87d33'];
-  for (let i=0; i<N; i++) { const near=i<8200, r=near?rnd(i*3)**.75*3.6:0, a=rnd(i*7)*tau; let x=near?Math.sin(a)*r*1.25-.1:(rnd(i*5)*2-1)*(SIDE-.3), z=near?Math.cos(a)*r*.80+.6:REAR+.3+(FRONT-REAR+1.6)*rnd(i*9);
+function litterbed() {
+  const A=60, B=36, pos=[], uv=[], idx=[]; for (let j=0; j<=B; j++) for (let i=0; i<=A; i++) { const x=-SIDE+.1+(2*SIDE-.2)*i/A, z=REAR+(FRONT+2.6-REAR)*j/B, e=smooth(FRONT+2.6,FRONT+.6,z+.8*noise(x*1.4,4,z)); pos.push(x,(bed(x,z)+.04)*e-.06*(1-e),z); uv.push(x*.40,z*.40); if (i<A&&j<B) { const p=j*(A+1)+i; idx.push(p,p+A+1,p+1,p+1,p+A+1,p+A+2); } }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+// Losse halmen: waar ze liggen en hun kleur.
+function* blades() {
+  const N=11500, m=new THREE.InstancedMesh(new THREE.BufferGeometry(),null,N), o=new THREE.Object3D(), c=new THREE.Color(), tint=['#e9b65a','#f7d488','#cf9440','#fbe2a4','#b87d33'];
+  for (let i=0; i<N; i++) { if (i%2000===1999) yield; const near=i<8200, r=near?rnd(i*3)**.75*3.6:0, a=rnd(i*7)*tau; let x=near?Math.sin(a)*r*1.25-.1:(rnd(i*5)*2-1)*(SIDE-.3), z=near?Math.cos(a)*r*.80+.6:REAR+.3+(FRONT-REAR+1.6)*rnd(i*9);
     // Rond haar lijf ligt het stro opgehoopt.
     let lift=0, tip=(rnd(i*11)-.5)*.34; if (i<1700) { const k=rnd(i*13)*tau, e=1+.16*rnd(i*17); x=Math.sin(k)*1.62*e+(Math.sin(k)>0?-.12:.0); z=.12+Math.cos(k)*(Math.cos(k)>0?.62:.58)*e; lift=.10*rnd(i*19); tip=(rnd(i*11)-.5)*.95; }
     const e=smooth(FRONT+2.6,FRONT+.6,z); o.position.set(x,(bed(x,z)+.04)*e+.008+(lift+.03*rnd(i*21))*(.3+.7*e),z); o.rotation.set((rnd(i*31)-.5)*1.6,rnd(i*23)*tau,tip*(.4+.6*e),'YXZ'); o.scale.set(.24+.44*rnd(i*29),1,1); o.updateMatrix(); m.setMatrixAt(i,o.matrix); m.setColorAt(i,c.set(tint[i%5])); }
+  return m;
+}
+export function straw(root,u) {
+  const { art,litterbed:g,blades:lie }=barnyard();
+  const floor=new THREE.Mesh(g,new THREE.MeshStandardMaterial({ map:art,roughness:.88,bumpMap:art,bumpScale:2.2 })); floor.receiveShadow=true; root.add(floor);
+  // Een losse halm: een geknikte, spitse reep van twee driehoeken.
+  const h=new THREE.BufferGeometry(); h.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,0,.0325,.0115,0,.0325,-.0115,.5,0,0],3)); h.setIndex([0,1,2,2,1,3]); h.computeVertexNormals();
+  const m=new THREE.InstancedMesh(h,new THREE.MeshStandardMaterial({ roughness:.5,side:2 }),lie.count);
+  m.instanceMatrix=lie.instanceMatrix; m.instanceColor=lie.instanceColor;
   m.receiveShadow=true; m.castShadow=false; m.frustumCulled=false; root.add(m); return { floor,blades:m,art };
 }
 
 /* ---------- stal ---------- : grenen planken, eiken gebint, een halve deur en een rood pannendak. */
 const DOOR=[1.75,3.35,2.72], WIN=[-3.55,-2.35,1.45,2.35];
 function planks() {
-  return bake((g,{ box })=>{ const tone=i=>['#8d6844','#9d7750','#7d5a3a','#a88259','#86623f'][Math.floor(5*rnd(i*7+3))];
+  return baking((g,{ box })=>{ const tone=i=>['#8d6844','#9d7750','#7d5a3a','#a88259','#86623f'][Math.floor(5*rnd(i*7+3))];
     const wall=(x,y0,y1,z,w,d,turn,i)=>{ const b=box(g,tone(i),x,(y0+y1)/2,z,turn?d:w,y1-y0,turn?w:d); return b; };
     for (let i=0; i<37; i++) { const w=2*SIDE/37, x=-SIDE+w*(i+.5), top=EAVE+.02, off=.022*(rnd(i*5)-.5); const cuts=x>DOOR[0]&&x<DOOR[1]?[[DOOR[2],top]]:x>WIN[0]&&x<WIN[1]?[[0,WIN[2]],[WIN[3],top]]:[[0,top]]; for (const [a,b] of cuts) wall(x,a,b,REAR+off,w-.004-.05*rnd(i*9)**7,.07,false,i); }
     for (const s of [-1,1]) for (let i=0; i<20; i++) { const w=(FRONT-REAR)/20, z=REAR+w*(i+.5); if (s<0&&i>6) continue; wall(s*SIDE,0,EAVE-.02+(RIDGE-EAVE-.28)*(1-Math.abs(z-MID)/(FRONT-MID)),z,w-.02,.07,true,i+60*s+90); }
   });
 }
-const oak=()=>bake((g,{ box,rod,group })=>{ const A='#6b4a30', B='#7b573a', C='#5b3d27';
+const oak=()=>baking((g,{ box,rod,group })=>{ const A='#6b4a30', B='#7b573a', C='#5b3d27';
   for (const x of [-SIDE,-1.95,1.95,SIDE]) for (const z of [REAR+.16,FRONT]) { if (z>0&&Math.abs(x)<3) continue; box(g,A,x,EAVE/2,z,.24,EAVE,.24,.03); }
   for (const x of [-SIDE,-1.95,1.95,SIDE]) { box(g,B,x,EAVE-.05,MID,.20,.24,FRONT-REAR+.2,.03); for (const s of [-1,1]) rod(g,B,[x,EAVE-.16,MID+s*(FRONT-MID)],[x,RIDGE-.26,MID],.075); rod(g,B,[x,EAVE,MID],[x,RIDGE-.2,MID],.09); }
   box(g,A,0,EAVE-.17,FRONT,2*SIDE+.5,.30,.24,.03); box(g,A,0,EAVE,REAR+.12,2*SIDE+.3,.26,.2,.03); box(g,A,0,RIDGE-.12,MID,2*SIDE+.4,.2,.18,.02); 
@@ -103,7 +116,7 @@ function timber(u,along,dim=1) {
 }
 /* Spullen: zinken en houten emmer, een drinkbak uit een boomstam, een hooivork en een lantaarn. Plekken staan ook in PROPS, zodat er niemand doorheen ligt. */
 export const PROPS={ pail:[-3.15,1.55,.33,.62],tub:[3.10,1.75,.42,.50],trough:[4.45,-.6],bales:[[4.35,-2.35,0],[3.95+.0,-2.35,1]] };
-const gear=()=>bake((g,{ box,rod,disc,ring,group,lathe,curve })=>{
+const gear=()=>baking((g,{ box,rod,disc,ring,group,lathe,curve })=>{
   const [px,pz,pr,ph]=PROPS.pail, p=group(g,px,.02,pz); lathe(p,'#aab4b8',[[pr*.70,0],[pr*.74,.03],[pr*.98,ph*.86],[pr*1.02,ph*.88],[pr*1.0,ph],[pr*.94,ph],[pr*.90,ph*.86],[pr*.68,.05],[0,.05]],36); for (const y of [.30,.62]) shine(ring(p,'#8b969b',0,ph*y,0,pr*mix(.72,.98,y)+.004,.010),.6).rotation.x=Math.PI/2; curve(p,'#7d878c',Array.from({ length:11 },(_,i)=>{ const a=-.12+i/10*(Math.PI+.24); return [Math.cos(a)*pr*1.04,ph*.86-Math.sin(a)*.30*.55,Math.sin(a)*pr*1.16]; }),.014);
   const [tx,tz,tr,th]=PROPS.tub, t=group(g,tx,.02,tz); for (let i=0; i<18; i++) { const a=i/18*tau, b=box(t,i%3?'#a57a4c':'#8f673f',Math.sin(a)*tr,th/2,Math.cos(a)*tr,tr*.345,th+.04*rnd(i),.05,.01); b.rotation.y=a; } disc(t,'#6d4c30',0,.05,0,tr*.96,.05,tr*.96,20); for (const y of [.12,.36]) { const r=ring(t,'#4c4a4c',0,y,0,tr+.032,.017); r.rotation.x=Math.PI/2; r.scale.z=1.8; }
   // Vork tegen de achterwand, touw en lantaarn.
@@ -112,9 +125,9 @@ const gear=()=>bake((g,{ box,rod,disc,ring,group,lathe,curve })=>{
   curve(g,'#c9a467',Array.from({ length:26 },(_,i)=>{ const a=i/25*tau*3; return [.55+.17*Math.sin(a),1.95+.24*Math.cos(a)-.1,REAR+.16+.012*(i%5)]; }),.020);
 });
 export function barn(root,u,art) {
-  const g=new THREE.Group(); root.add(g); const wall=new THREE.Mesh(planks(),timber(u,'y')), frame=new THREE.Mesh(oak(),timber(u,'x',.7)), kit=new THREE.Mesh(gear(),matte({ roughness:.5 }));
+  const g=new THREE.Group(), S=barnyard(); root.add(g); const wall=new THREE.Mesh(S.planks,timber(u,'y')), frame=new THREE.Mesh(S.oak,timber(u,'x',.7)), kit=new THREE.Mesh(S.gear,matte({ roughness:.5 }));
   const clay=matte({ roughness:.8,side:THREE.DoubleSide }), base=clay.onBeforeCompile; clay.onBeforeCompile=s=>{ base(s); Object.assign(s.uniforms,u); s.vertexShader='varying vec3 vAt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;'); s.fragmentShader=`varying vec3 vAt; uniform float cut; ${GLSL}\n`+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if (vAt.z>cut) discard; if (!gl_FrontFacing) diffuseColor.rgb=mix(diffuseColor.rgb,hex(96.,66.,44.),.8)*.34; else diffuseColor.rgb*=.80+.4*texture2D(grain,vAt.xz*.9).g;').replace('#include <opaque_fragment>','outgoingLight=misty(outgoingLight,vAt-eye);\n#include <opaque_fragment>'); }; clay.customProgramCacheKey=()=>'pannen';
-  const roof=new THREE.Mesh(tiles(),clay); for (const o of [wall,frame,kit,roof]) { o.castShadow=o.receiveShadow=true; g.add(o); }
+  const roof=new THREE.Mesh(S.tiles,clay); for (const o of [wall,frame,kit,roof]) { o.castShadow=o.receiveShadow=true; g.add(o); }
   // Strobalen rechtsachter.
   const hay=new THREE.MeshStandardMaterial({ map:art,roughness:.9 }), cube=new THREE.BoxGeometry(1.35,.62,.72,6,3,4), P=cube.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), k=.035*(noise(x*9,y*9,z*9)-.5); P.setXYZ(i,x+k,y*(1-.10*Math.abs(Math.sin(x*4.6)))+k,z*(1-.08*Math.abs(Math.sin(x*4.6)))+k); } const T=cube.attributes.uv; for (let i=0; i<T.count; i++) T.setXY(i,T.getX(i)*.62,T.getY(i)*.30); cube.computeVertexNormals();
   const stack=new THREE.InstancedMesh(cube,hay,BALES.length), o=new THREE.Object3D(), c=new THREE.Color(); BALES.forEach(([x,y,z,a],i)=>{ o.position.set(x,y,z); o.rotation.set(0,a,0); o.updateMatrix(); stack.setMatrixAt(i,o.matrix); stack.setColorAt(i,c.set(['#fff2d8','#ffe6b8','#f0dcb4'][i%3]).multiplyScalar(1.9)); }); stack.castShadow=stack.receiveShadow=true; stack.frustumCulled=false; g.add(stack);
@@ -147,16 +160,21 @@ export function cards(root,u,map,list,{ w,h,low=0,tiles=1,follow=false,sway=0,li
   const o=new THREE.Mesh(b,m); o.frustumCulled=false; root.add(o); return { mesh:o,show(n) { b.instanceCount=n; o.visible=n>0; } };
 }
 // Vier ronde loofbomen, blad voor blad, met de zon van links.
-function crowns() {
+function* crowns() {
   const c=document.createElement('canvas'), W=c.width=1024, H=c.height=300, x=c.getContext('2d'); for (let k=0; k<4; k++) { const X=128+256*k; x.fillStyle='#4a3524'; x.fillRect(X-7,215,14,85); const B=Array.from({ length:11 },(_,i)=>[X+(rnd(i*3+k*31)-.5)*142,138+(rnd(i*5+k*17)-.5)*150*(1-.6*Math.abs(rnd(i*3+k*31)-.5)),34+24*rnd(i*7+k)]);
-    for (let i=0; i<5200; i++) { const [bx,by,r]=B[Math.floor(11*rnd(i*3+k*7))], a=rnd(i*5+1)*tau, d=r*Math.sqrt(rnd(i*7+2)), px=bx+Math.cos(a)*d, py=by+Math.sin(a)*d*.86, f=i/5200, l=Math.max(0,Math.min(1,.42-.0050*(px-X)-.0050*(py-120)-.35*Math.sin(a)*d/r+.35*(rnd(i*11)-.5))), q=.3+.7*f; x.fillStyle=`rgb(${[mix(34,190,l*q),mix(56,184,l*q),mix(26,82,l*q)].map(Math.round)})`; x.beginPath(); x.ellipse(px,py,2.4+2.6*rnd(i*13),1.8+1.6*rnd(i*17),rnd(i*19)*3,0,tau); x.fill(); } }
+    for (let i=0; i<5200; i++) { if (i%1300===1299) yield; const [bx,by,r]=B[Math.floor(11*rnd(i*3+k*7))], a=rnd(i*5+1)*tau, d=r*Math.sqrt(rnd(i*7+2)), px=bx+Math.cos(a)*d, py=by+Math.sin(a)*d*.86, f=i/5200, l=Math.max(0,Math.min(1,.42-.0050*(px-X)-.0050*(py-120)-.35*Math.sin(a)*d/r+.35*(rnd(i*11)-.5))), q=.3+.7*f; x.fillStyle=`rgb(${[mix(34,190,l*q),mix(56,184,l*q),mix(26,82,l*q)].map(Math.round)})`; x.beginPath(); x.ellipse(px,py,2.4+2.6*rnd(i*13),1.8+1.6*rnd(i*17),rnd(i*19)*3,0,tau); x.fill(); } }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t;
 }
-export function trees(root,u) {
+function grove() {
   const L=[[-9.6,-5.5,7.5,0],[10.4,-7.5,8.6,1],[-14.5,-3,6.2,2],[15.5,-2.5,6.8,3],[5.5,-13,7,2]].map(([x,z,s,k])=>[x,land(x,z)-.1,z,s,k,1]); for (let i=0; i<520&&L.length<230; i++) { const a=rnd(i*3+5)*tau, r=26+190*rnd(i*7+1)**1.5, x=Math.sin(a)*r, z=4+Math.cos(a)*r; if (z>-4||noise(x*.045,2,z*.045)<.52) continue; L.push([x,land(x,z)-.2,z,4.5+4.5*rnd(i*11),i%4,.85+.3*rnd(i*13)]); }
-  return cards(root,u,crowns(),L,{ w:.853,h:1,tiles:4,sway:.03 });
+  return L;
+}
+export function trees(root,u) {
+  const S=barnyard(); return cards(root,u,S.crowns,S.grove,{ w:.853,h:1,tiles:4,sway:.03 });
 }
 // Een hek van ruwe palen om het erf, en een hooiwagen.
-export const yard=(u)=>{ const g=bake((g,{ box,rod,group,ring,disc })=>{
+const fence=()=>baking((g,{ box,rod,group,ring,disc })=>{
     for (const s of [-1,1]) for (let i=0; i<9; i++) { const a=s*(1.72+i*.0)+0, x=s*(SIDE+.9+i*1.05), z=FRONT-.6+i*.62+.15*i*i*.12, nx=s*(SIDE+.9+(i+1)*1.05), nz=FRONT-.6+(i+1)*.62+.15*(i+1)*(i+1)*.12; rod(g,'#8b7257',[x,-.1,z],[x+.03*(rnd(i)-.5),1.35+.1*rnd(i*3),z],.075); if (i<8) for (const y of [.52,1.05]) rod(g,i%2?'#a08767':'#927a5b',[x,y+.05*(rnd(i*7+y)-.5),z+.07],[nx,y+.05*(rnd(i*7+7+y)-.5),nz+.07],.048); }
-  }), m=new THREE.Mesh(g,timber(u,'x',0)); m.castShadow=m.receiveShadow=true; return m; };
+  });
+export const yard=(u)=>{ const m=new THREE.Mesh(barnyard().fence,timber(u,'x',0)); m.castShadow=m.receiveShadow=true; return m; };
+export const barnyard=portions({ grit,ground,art:strawArt,litterbed,blades,planks,oak,gear,tiles,crowns,grove,fence });

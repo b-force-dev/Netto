@@ -2,20 +2,21 @@
    Eén big is een verwende prins op een kussen. Daarna drinken, slapen en stoeien ze, puilt de stal uit, loopt het erf vol en worden het heuvels van biggen. */
 import * as THREE from 'three';
 import { matte, blotTexture } from '../studio.js';
-import { bake } from '../craft.js';
+import { baking } from '../craft.js';
 import { V, clamp, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
 import { lens, shadows } from './optics.js';
 import { EYES, FUZZ, HEAD, POSES, TILES, album, carpet, hide, lid, pig, sow } from './piglet.js';
-import { BALES, EAVE, FRONT, MID, PROPS, REAR, RIDGE, SIDE, SUN, barn, beams, bed, cards, land, shared, sky, straw, terrain, trees, yard } from './barnyard.js';
+import { BALES, EAVE, FRONT, MID, PROPS, REAR, RIDGE, SIDE, SUN, barn, barnyard, beams, bed, cards, land, shared, sky, straw, terrain, trees, yard } from './barnyard.js';
+import { portions } from './portions.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, SIZE=.46, FINE=70, SOLID=460, MOST=9000, PINK='vec3(1.06,.82,.73)';
 
 /* ---------- plaatsen ----------
    Elk nummer heeft een vaste plek: eerst rond de moeder, dan de stal, de emmers, de balen en de halve deur, dan het erf. Niemand ligt door een ander heen. */
-function places() {
+function* places() {
   const L=[], cell=new Map(), key=(x,z)=>Math.floor(x/.5)*4096+Math.floor(z/.5), wide={ stand:.098,walk:.11,loaf:.118,side:.15,sit:.12,roll:.12,drink:.095,peek:.12 };
   const rings=(x,z,a,p,s)=>{ const r=wide[p]*s/.42, u=Math.sin(a), v=Math.cos(a), o=p==='side'?.075:0; return [-.135,.01,.155].map(d=>[x+u*d*s/.42+v*o,z+v*d*s/.42-u*o,r]); };
   const put=c=>{ for (const q of c) { const k=key(q[0],q[1]); cell.has(k)?cell.get(k).push(q):cell.set(k,[q]); } };
@@ -35,19 +36,20 @@ function places() {
   [[64,4.35,1.28,-2.1,'sit',-.5],[104,4.7,1.28,-1.75,'loaf',-.8],[90,4.15,.66,-1.45,'stand',-.6],[132,4.8,.66,-1.5,'side',-.4],[120,-4.5,.66,-2.4,'sit',.7],[72,-4.35,.66,-1.5,'loaf',1.0],[160,-4.75,.66,-1.9,'stand',.6],[190,-4.2,.66,-2.45,'loaf',.3]].forEach(([o,x,y,z,p,a])=>extra.push([o,x,z,a,p,y]));
   [[170,-1.0],[200,-.55],[214,.9],[240,1.35],[262,-2.6],[280,2.7]].forEach(([o,x],i)=>extra.push([o,x,FRONT-.0,.25*(i%3-1),i%2?'sit':'loaf',EAVE+.15]));
   // De rest zoekt zelf een plekje, steeds iets verder van de moeder.
-  const kinds=['loaf','side','stand','walk','loaf','sit','roll','stand','loaf','walk','side','loaf'], C=[]; for (let i=0; i<110000; i++) { const inn=i<9000, x=inn?(rnd(i*3+1)*2-1)*(SIDE-.35):(rnd(i*3+1)*2-1)*25, z=inn?mix(REAR+.35,FRONT+.1,rnd(i*7+2)):-15+42*rnd(i*7+2); if (!inn&&(Math.hypot(x*.9,z-4)>22.5||Math.abs(x)<SIDE+.7&&z>REAR-.7&&z<FRONT+.2)) continue; const m=inn?Math.hypot((x-.1)/1.5,(z-.95)/(z>.95?.95:1.15))*(1+.12*rnd(i*5)):3.0+.5*Math.hypot(x*.62,(z-FRONT)*(z>FRONT?.9:1.3))*(1+.06*rnd(i*5)); C.push([m,x,z,i]); } C.sort((a,b)=>a[0]-b[0]);
-  const want=MOST-extra.length; for (const [,x,z,i] of C) { if (L.length>=want) break; if (i<9000&&Math.abs(x)>SIDE-.3) continue; const far=z>FRONT+3, p=kinds[Math.floor(12*rnd(i*11+3))], a=far?(rnd(i*13)-.5)*5:(rnd(i*13)-.5)*3.6-x*.12, s=SIZE*(.90+.16*rnd(i*17)); if (free(rings(x,z,a,p,s))) add(x,z,a,p,{ s }); }
+  const kinds=['loaf','side','stand','walk','loaf','sit','roll','stand','loaf','walk','side','loaf'], C=[]; /* in vakjes naar afstand, dan hoeft alleen gesorteerd te worden wat echt nodig is */ for (let i=0; i<110000; i++) { if (i%4000===3999) yield; const inn=i<9000, x=inn?(rnd(i*3+1)*2-1)*(SIDE-.35):(rnd(i*3+1)*2-1)*25, z=inn?mix(REAR+.35,FRONT+.1,rnd(i*7+2)):-15+42*rnd(i*7+2); if (!inn&&(Math.hypot(x*.9,z-4)>22.5||Math.abs(x)<SIDE+.7&&z>REAR-.7&&z<FRONT+.2)) continue; const m=inn?Math.hypot((x-.1)/1.5,(z-.95)/(z>.95?.95:1.15))*(1+.12*rnd(i*5)):3.0+.5*Math.hypot(x*.62,(z-FRONT)*(z>FRONT?.9:1.3))*(1+.06*rnd(i*5)); (C[Math.floor(m*8)]??=[]).push([m,x,z,i]); }
+  const want=MOST-extra.length; for (const ring of C) { if (!ring) continue; if (L.length>=want) break; yield; ring.sort((a,b)=>a[0]-b[0]); for (const [,x,z,i] of ring) { if (L.length>=want) break; if (i<9000&&Math.abs(x)>SIDE-.3) continue; const far=z>FRONT+3, p=kinds[Math.floor(12*rnd(i*11+3))], a=far?(rnd(i*13)-.5)*5:(rnd(i*13)-.5)*3.6-x*.12, s=SIZE*(.90+.16*rnd(i*17)); if (free(rings(x,z,a,p,s))) add(x,z,a,p,{ s }); } }
   extra.sort((a,b)=>a[0]-b[0]); for (const [o,x,z,a,p,y] of extra) L.splice(o,0,{ x,z,a,p,y,s:p==='peek'?.46:SIZE });
   L.forEach((q,i)=>{ q.order=i; }); return L;
 }
 // Fluwelen kussen met kwasten, alleen voor een enig kind.
-const pillow=()=>bake((g,{ mesh,ball,rod })=>{ const q=new THREE.SphereGeometry(1,40,24), P=q.attributes.position, e=v=>Math.sign(v)*Math.abs(v)**.42; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), X=e(x), Z=e(z), r=Math.max(Math.abs(X),Math.abs(Z)); P.setXYZ(i,X*.40*(1-.10*(1-Math.abs(Z))*.0-.07*(1-Z*Z)),.095+Math.sign(y)*Math.abs(y)**.8*.085*(1-.25*Math.exp(-(x*x+z*z)*9)*(y>0?1:0)),Z*.33*(1-.08*(1-X*X))); } q.computeVertexNormals(); mesh(g,q,'#a02138'); for (const s of [-1,1]) for (const t of [-1,1]) { ball(g,'#e0ad4c',s*.385,.09,t*.315,.024); for (let i=0; i<7; i++) rod(g,'#d49c3c',[s*.392,.085,t*.322],[s*(.42+.012*(i%3)),.012,t*(.33+.010*(i-3))],.0055); } });
+const pillow=()=>baking((g,{ mesh,ball,rod })=>{ const q=new THREE.SphereGeometry(1,40,24), P=q.attributes.position, e=v=>Math.sign(v)*Math.abs(v)**.42; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), X=e(x), Z=e(z), r=Math.max(Math.abs(X),Math.abs(Z)); P.setXYZ(i,X*.40*(1-.10*(1-Math.abs(Z))*.0-.07*(1-Z*Z)),.095+Math.sign(y)*Math.abs(y)**.8*.085*(1-.25*Math.exp(-(x*x+z*z)*9)*(y>0?1:0)),Z*.33*(1-.08*(1-X*X))); } q.computeVertexNormals(); mesh(g,q,'#a02138'); for (const s of [-1,1]) for (const t of [-1,1]) { ball(g,'#e0ad4c',s*.385,.09,t*.315,.024); for (let i=0; i<7; i++) rod(g,'#d49c3c',[s*.392,.085,t*.322],[s*(.42+.012*(i%3)),.012,t*(.33+.010*(i-3))],.0055); } });
 
-let shapes;
+// De biggen: dichtbij fijn, daarna eenvoudiger; van de fijne komen de plaatjes voor ver weg.
+function* herd() { const fine={}, low={}, tiny={}; for (const n of Object.keys(POSES)) { fine[n]=yield* pig(n); low[n]=yield* pig(n,1); tiny[n]=yield* pig(n,2); } const art=yield* album(fine,SUN); yield; return { fine,low,tiny,art,rug:carpet(art) }; }
+const stock=portions({ herd,mother:()=>sow(),fuzz:()=>sow(true),lid,pillow,spots:places });
 export function litter(root,kit,item) {
   const scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null;
-  shapes??=(()=>{ const names=Object.keys(POSES), fine={}, low={}, tiny={}; for (const n of names) { fine[n]=pig(n); low[n]=pig(n,1); tiny[n]=pig(n,2); } const art=album(fine,SUN); return { fine,low,tiny,art,rug:carpet(art),mother:sow(),fuzz:sow(true),lid:lid(),pillow:pillow(),spots:places() }; })();
-  const S=shapes, spots=S.spots; const u=shared(), count={ value:0 };
+  const all=stock(), S={ ...all.herd,...all }, spots=S.spots; const u=shared(), count={ value:0 };
   const hemi=new THREE.HemisphereLight('#d9dfec','#a9845c',1.35), sun=new THREE.DirectionalLight('#ffe0b2',3.3), back=new THREE.DirectionalLight('#ffe4b4',1.0); back.position.set(3,3.2,-5); scene.add(hemi,sun,sun.target,back);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0007; sun.shadow.normalBias=.022; sun.shadow.radius=3; Object.assign(sun.shadow.camera,{ near:1,far:70 }); sun.shadow.autoUpdate=false;
   sky(root,u); terrain(root,u,S.rug); const bedding=straw(root,u), stable=barn(root,u,bedding.art), light=beams(root,u); trees(root,u); root.add(yard(u));
@@ -104,3 +106,4 @@ export function litter(root,kit,item) {
       const z=Math.max(4.4,mix(4.4,17,smooth(1.6,3.3,x))), id=z.toFixed(1)+shown+solo.toFixed(2); if (id!==seen) { seen=id; Object.assign(sun.shadow.camera,{ left:-z,right:z,top:z*.8,bottom:-z*.8 }); sun.shadow.camera.updateProjectionMatrix(); sun.target.position.set(0,.6,z>6?2:.4); sun.position.copy(sun.target.position).addScaledVector(SUN,z*1.5+12); sun.shadow.needsUpdate=true; } begin=false;
     } };
 }
+litter.pieces=[...barnyard.pieces,...stock.pieces];
