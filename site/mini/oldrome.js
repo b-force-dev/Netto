@@ -53,7 +53,7 @@ function many(parent,geo,mat,spots,cast=true) { // spots: [x,y,z,turn,sx,sy,sz,c
 
 /* ---------- grond ---------- : groot plein van travertijn, daaromheen stoffige straten en gras */
 export function ground(parent,u) {
-  const g=new THREE.RingGeometry(.05,9000,72,60), P=g.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), r=Math.hypot(x,y), k=(.05+9000*(r/9000)**4)/r; P.setXY(i,x*k,y*k); } g.rotateX(-Math.PI/2); g.deleteAttribute('uv');
+  const g=new THREE.RingGeometry(.05,9000,48,36), P=g.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), r=Math.hypot(x,y), k=(.05+9000*(r/9000)**4)/r; P.setXY(i,x*k,y*k); } g.rotateX(-Math.PI/2); g.deleteAttribute('uv');
   const m=dusty({ ...u },{ key:'grond',options:{ vertexColors:false,roughness:.95 },glsl:`vec2 p=vW.xz; float t=length(vW-cameraPosition), D=off(p), fine=smoothstep(70.,14.,t); vec3 a=mix(texture2D(uGrit,p*.021).rgb,texture2D(uGrit,p*.0021).rgb,smoothstep(80.,400.,t)), b=texture2D(uGrit,p*.16+a.rg*.1).rgb, n=texture2D(uGrit,p*.9).rga;
       vec3 dirt=mix(hex(150.,116.,84.),hex(206.,170.,126.),a.r*.6+b.g*.4)*(.82+.36*n.y), grass=mix(hex(84.,88.,46.),hex(146.,134.,72.),b.r)*(.75+.5*n.z);
       vec3 far=mix(dirt,grass,smoothstep(.50,.62,a.g*.7+b.b*.18+n.x*.12));
@@ -87,25 +87,26 @@ export function city(parent,u,open) {
 }
 
 /* ---------- bomen ---------- */
+// near: fijner gevormd, voor de bomen op het plein.
 // De parasolden: een kale stam die zich splitst onder een plat scherm van naalden.
-function parasol(seed) {
-  const list=[], bark='#7a4f38', top=V((rnd(seed)-.5)*.5,3.1,(rnd(seed+1)-.5)*.5), at=[]; list.push([wire([[0,-.05,0],[top.x*.3+.08,1.2,top.z*.3],[top.x*.8,2.4,top.z*.8],top.toArray()],.115,7,12),bark]);
-  for (let i=0; i<6; i++) { const a=i/6*tau+rnd(seed+i), r=.75+.55*rnd(seed+i+3), e=[top.x+Math.sin(a)*r,3.85+.15*rnd(i+seed),top.z+Math.cos(a)*r]; list.push([wire([[top.x*.85,2.5+.5*rnd(i),top.z*.85],[top.x+Math.sin(a)*r*.5,3.35,top.z+Math.cos(a)*r*.5],e],.045,5,8),bark]); at.push(e); }
+function parasol(seed,near) {
+  const list=[], bark='#7a4f38', top=V((rnd(seed)-.5)*.5,3.1,(rnd(seed+1)-.5)*.5), at=[]; list.push([wire([[0,-.05,0],[top.x*.3+.08,1.2,top.z*.3],[top.x*.8,2.4,top.z*.8],top.toArray()],.115,near?6:4,near?8:4),bark]);
+  for (let i=0; i<6; i++) { const a=i/6*tau+rnd(seed+i), r=.75+.55*rnd(seed+i+3), e=[top.x+Math.sin(a)*r,3.85+.15*rnd(i+seed),top.z+Math.cos(a)*r]; list.push([wire([[top.x*.85,2.5+.5*rnd(i),top.z*.85],[top.x+Math.sin(a)*r*.5,3.35,top.z+Math.cos(a)*r*.5],e],.045,near?4:3,near?6:3),bark]); at.push(e); }
   const needles=new THREE.Color(), blobs=[[top.x,4.05,top.z,1.0],...at.map(e=>[e[0],e[1]+.12,e[2],.82+.22*rnd(e[0]*9)])];
   for (let i=0; i<7; i++) { const a=i/7*tau+.4, r=1.62+.2*rnd(seed+i+30); blobs.push([top.x+Math.sin(a)*r,3.92+.16*rnd(i+seed*3),top.z+Math.cos(a)*r,.58+.18*rnd(i+seed+8)]); }
-  for (const [x,y,z,r] of blobs) { const g=new THREE.SphereGeometry(1,12,7), P=g.attributes.position, col=[]; for (let i=0; i<P.count; i++) { const v=V().fromBufferAttribute(P,i), n=noise(v.x*3.1+x*5+9,v.y*3.1+9,v.z*3.1+z*5+9), f=noise(v.x*9+x+30,v.y*9+30,v.z*9+z+30), k=.80+.30*n+.20*f, low=v.y<0?.34:.56; P.setXYZ(i,x+v.x*r*k,y+v.y*r*low*k,z+v.z*r*k); needles.setRGB(.052,.085,.024).multiplyScalar(.42+1.15*smooth(-.7,.8,v.y)+.9*(f-.4)); col.push(needles.r*1.25,needles.g,needles.b); }
+  for (const [x,y,z,r] of blobs) { const g=new THREE.SphereGeometry(1,near?10:6,near?6:4), P=g.attributes.position, col=[]; for (let i=0; i<P.count; i++) { const v=V().fromBufferAttribute(P,i), n=noise(v.x*3.1+x*5+9,v.y*3.1+9,v.z*3.1+z*5+9), f=noise(v.x*9+x+30,v.y*9+30,v.z*9+z+30), k=.80+.30*n+.20*f, low=v.y<0?.34:.56; P.setXYZ(i,x+v.x*r*k,y+v.y*r*low*k,z+v.z*r*k); needles.setRGB(.052,.085,.024).multiplyScalar(.42+1.15*smooth(-.7,.8,v.y)+.9*(f-.4)); col.push(needles.r*1.25,needles.g,needles.b); }
     g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.deleteAttribute('uv'); g.computeVertexNormals(); list.push([g]); }
   return join(list);
 }
 function cypress() {
-  const g=new THREE.SphereGeometry(1,12,20), P=g.attributes.position, col=[]; for (let i=0; i<P.count; i++) { const v=V().fromBufferAttribute(P,i), t=v.y*.5+.5, n=noise(v.x*5+9,v.y*13,v.z*5+9), f=noise(v.x*13+40,v.y*26+40,v.z*13), r=.36*Math.sin(Math.PI*Math.min(1,.10+t*.9))**.62*(.78+.34*n+.16*f), l=Math.hypot(v.x,v.z)||1; P.setXYZ(i,v.x/l*r*Math.min(1,l*3),.12+3.3*t,v.z/l*r*Math.min(1,l*3)); const k=.45+.9*f+.35*t; col.push(.040*k,.062*k,.022*k); }
+  const g=new THREE.SphereGeometry(1,9,13), P=g.attributes.position, col=[]; for (let i=0; i<P.count; i++) { const v=V().fromBufferAttribute(P,i), t=v.y*.5+.5, n=noise(v.x*5+9,v.y*13,v.z*5+9), f=noise(v.x*13+40,v.y*26+40,v.z*13), r=.36*Math.sin(Math.PI*Math.min(1,.10+t*.9))**.62*(.78+.34*n+.16*f), l=Math.hypot(v.x,v.z)||1; P.setXYZ(i,v.x/l*r*Math.min(1,l*3),.12+3.3*t,v.z/l*r*Math.min(1,l*3)); const k=.45+.9*f+.35*t; col.push(.040*k,.062*k,.022*k); }
   g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.deleteAttribute('uv'); g.computeVertexNormals(); return join([[g],[new THREE.CylinderGeometry(.05,.06,.4,6).translate(0,.1,0),'#5b3d2c']]);
 }
 export function trees(parent,u,spots,houses,open) {
-  const skin=dusty(u,{ land:true,key:'boom',options:{ roughness:1 },glsl:'float g=texture2D(uGrit,vL.xz*1.7+vL.y*vec2(1.3,.9)).a; if (vL.y>3.2||vColor.g>vColor.r) diffuseColor.rgb*=.30+1.5*g*g*1.4;' }), pines=[[],[]], tall=[];
+  const skin=dusty(u,{ land:true,key:'boom',options:{ roughness:1 },glsl:'float g=texture2D(uGrit,vL.xz*1.7+vL.y*vec2(1.3,.9)).a; if (vL.y>3.2||vColor.g>vColor.r) diffuseColor.rgb*=.30+1.5*g*g*1.4;' }), pines=[[],[]], far=[], tall=[];
   for (const [x,z,s] of spots) pines[pines[0].length>pines[1].length?1:0].push([x,0,z,rnd(x*3+z)*tau,s,s*(.92+.2*rnd(x)),s]);
-  for (let i=0; i<2600&&tall.length<150; i++) { const a=rnd(i*3+77)*tau, r=22+230*rnd(i*5+3)**1.5, x=Math.sin(a)*r, z=Math.cos(a)*r-10; if (!open(x,z)||houses.some(s=>(s[0]-x)**2+(s[2]-z)**2<(s[8]*.8+1.1)**2)) continue; const s=.8+.7*rnd(i+4); if (rnd(i+8)<.36) pines[i%2].push([x,0,z,rnd(i)*tau,s,s*(.9+.3*rnd(i+2)),s]); else tall.push([x,0,z,rnd(i)*tau,s,s*(.9+.5*rnd(i+3)),s]); }
-  return [many(parent,parasol(3),skin,pines[0]),many(parent,parasol(11),skin,pines[1]),many(parent,cypress(),skin,tall)];
+  for (let i=0; i<2600&&tall.length<150; i++) { const a=rnd(i*3+77)*tau, r=22+230*rnd(i*5+3)**1.5, x=Math.sin(a)*r, z=Math.cos(a)*r-10; if (!open(x,z)||houses.some(s=>(s[0]-x)**2+(s[2]-z)**2<(s[8]*.8+1.1)**2)) continue; const s=.8+.7*rnd(i+4); if (rnd(i+8)<.36) (r<52?pines[i%2]:far).push([x,0,z,rnd(i)*tau,s,s*(.9+.3*rnd(i+2)),s]); else tall.push([x,0,z,rnd(i)*tau,s,s*(.9+.5*rnd(i+3)),s]); }
+  return [many(parent,parasol(3,true),skin,pines[0]),many(parent,parasol(11,true),skin,pines[1]),many(parent,parasol(7),skin,far),many(parent,cypress(),skin,tall)];
 }
 
 /* ---------- mensen ---------- : klein en zacht, in een toga of een mantel. Hoogte 1. */
@@ -116,8 +117,8 @@ export function people() {
     b.limb([-.13,.74,.03],[.10,.40,.085],.040,.052,{ k:.03 }).limb([.12,.40,.07],[.15,.22,.0],.05,.035,{ k:.04 }); // de sjerp van stof over de schouder
     b.limb([-.135,.755,0],[-.175,.58,.055],.042,.034,{ k:.03 }); if (arm) b.limb([.135,.755,0],[.185,.62,.05],.042,.034,{ k:.03 }).limb([.185,.62,.05],[.20,.74,.17],.030,.024,{ k:.02,c:'#c88f68',edge:.02 }); else b.limb([.135,.755,0],[.165,.56,.05],.044,.036,{ k:.03 }).limb([.165,.56,.05],[.05,.52,.13],.034,.026,{ k:.02 });
     b.slab([0,.03,0],[.30,.10,.30],.05,{ k:.05 }); b.rough((x,y,z)=>{ const a=Math.atan2(x,z); return .012*Math.sin(a*9+y*5+Math.sin(y*7))*smooth(.72,.30,y); });
-    return b.build({ cell:.060,box:[-.30,-.05,-.26,.30,.95,.28],floor:0,shade:.8 }); };
-  const head=hair=>{ const h=new Clay('#d29a72',.02); h.ball([0,.935,.004],[.052,.066,.058]).ball([0,.922,.062],[.011,.013,.014],{ k:.012 }).ball([0,.955,-.014],[.060,.060,.060],{ k:.008,c:hair,edge:.01 }).ball([0,.925,.05],[.047,.042,.04],{ k:.01,c:'#d29a72',edge:.01 }); if (hair==='#4a2d20') h.ball([0,.95,-.075],[.034,.032,.03],{ k:.02,c:hair,edge:.02 }); return h.build({ cell:.031,box:[-.09,.84,-.13,.09,1.03,.10],shade:.6 }); };
+    return b.build({ cell:.084,box:[-.30,-.05,-.26,.30,.95,.28],floor:0,shade:.8 }); };
+  const head=hair=>{ const h=new Clay('#d29a72',.02); h.ball([0,.935,.004],[.052,.066,.058]).ball([0,.922,.062],[.011,.013,.014],{ k:.012 }).ball([0,.955,-.014],[.060,.060,.060],{ k:.008,c:hair,edge:.01 }).ball([0,.925,.05],[.047,.042,.04],{ k:.01,c:'#d29a72',edge:.01 }); if (hair==='#4a2d20') h.ball([0,.95,-.075],[.034,.032,.03],{ k:.02,c:hair,edge:.02 }); return h.build({ cell:.040,box:[-.09,.84,-.13,.09,1.03,.10],shade:.6 }); };
   return folk=[[robe(true),head('#2c1c16')],[robe(false),head('#4a2d20')]].map(([a,b])=>({ cloth:join([[a]]),head:join([[b]]) }));
 }
 // Vlammen en hun gloed: één plaatje dat naar je toe draait.
