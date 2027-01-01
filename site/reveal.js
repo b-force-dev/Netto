@@ -5,6 +5,8 @@ import { calm, ease } from './worlds.js';
 
 // show(item, getal, echt) zet een beeld op het toneel en geeft de wereld terug; made(item) is een wereld die er al is.
 export function reveals(stage, canvas, show, made) {
+  // Alle beelden gebruiken deze schaduw. Wisselt de soort halverwege, dan maakt three elke shader opnieuw en staat de pagina ruim een seconde stil.
+  stage.r.shadowMap.type = THREE.PCFSoftShadowMap;
   const sum = {
     still:true, labels:[], parts:[], chosen:-1,
     draw(stage, dt) {
