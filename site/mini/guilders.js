@@ -105,6 +105,6 @@ export function manhattan(root,kit,item) {
         if (hill.visible) { const r=(rest/.44)**(1/3); hill.position.set(20+.04*r,Math.max(0,1.2-.02*r),-64-.98*r); hill.scale.set(r*1.12,r*.40,r); } u.uHill.value.set(hill.position.x,hill.position.z,hill.visible?hill.scale.z*.95:0); }
       const deep=1.45*smooth(2.3,5.0,l); s.sink=deep; ship.position.y=-deep; rock.rotation.x=.012*Math.sin(t*.55)*(1-.5*smooth(3,5,l)); rock.rotation.z=.006*Math.sin(t*.42+1); rock.position.y=.04*Math.sin(t*.6);
       // De meeuw kijkt eerst over het water, dan naar het zilver, en omhoog als het te gek wordt.
-      const look=n?1:0; s.look=(s.look??look)+(look-(s.look??look))*glide(dt,3); const k=s.look, high=smooth(1.8,3.4,l); gull.rotation.y=mix(.55,-1.15,k)+.04*Math.sin(t*.4); neck.rotation.set(mix(.02+.05*Math.sin(t*.7),mix(.62,-.25,high)+.07*Math.sin(t*1.1),k),mix(.55*Math.sin(t*.31),-.10+.12*Math.sin(t*.5),k),mix(0,.22*Math.sin(t*.37),k)); gull.position.y=ground(...KEG)+.815;
+      const look=n?1:0; s.look=(s.look??look)+(look-(s.look??look))*glide(dt,3); const k=s.look, high=smooth(2.4,3.6,l); gull.rotation.y=mix(.55,-1.15,k)+.04*Math.sin(t*.4); neck.rotation.set(mix(.02+.05*Math.sin(t*.7),mix(.62,-.25,high)+.07*Math.sin(t*1.1),k),mix(.55*Math.sin(t*.31),-.10+.12*Math.sin(t*.5),k),mix(0,.22*Math.sin(t*.37),k)); gull.position.y=ground(...KEG)+.815;
     } };
 }
