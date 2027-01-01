@@ -2,6 +2,7 @@
 -- Draaien in de SQL Editor van Supabase, NA daily_compare.sql. Nog een keer draaien kan geen kwaad en wist niets.
 -- Een account is een naam en een wachtwoord, zonder e-mail. Het staat los van Supabase Auth: daar zit de admin in.
 -- Een speler van de ranglijst halen: update netto_private.accounts set hidden = true where lower(name) = lower('…');
+-- Een golf nepaccounts verbergen (eerst met select bekijken): update netto_private.accounts set hidden = true where created_at between '…' and '…';
 --
 -- Iedere functie antwoordt met een status en geeft bij een fout wachtwoord of te veel pogingen GEEN databasefout:
 -- een fout draait de hele aanroep terug, en dan telt de poging niet mee.
@@ -65,7 +66,7 @@ begin
     or clean ~ '[\u115F\u1160\u17B4\u17B5\u3164\uFFA0]'
     or (clean ~ '[A-Za-z]' and clean ~ '[\u0370-\u03FF\u0400-\u052F]')
     or plain ~ '(^nazi|siegheil|gasthe|mongool|^pedo|fuck|(^|bull|holy|eat)shit|cunt|bitch|nazis?$|hitler|nigg|fagg|rapist|^rape|porn|penis|vagina|whore|slut|pussy|retard|tranny|asshole|^cock|^kkk|kanker|^hoer|neuk|kutwijf)'
-    or plain in ('admin', 'netto', 'moderator') then
+    or plain in ('admin', 'netto', 'moderator', 'bforce', 'nettoteam', 'nettoadmin') then
     return null;
   end if;
   return clean;
@@ -253,7 +254,7 @@ begin
   end if;
   if exists (select 1 from netto_private.accounts a where lower(a.name) = lower(clean)) then return jsonb_build_object('status', 'taken'); end if;
   perform pg_advisory_xact_lock(hashtextextended(p_player::text, 11));
-  -- Per aansluiting hooguit 35 nieuwe accounts per kwartier: genoeg voor een klas, te weinig om de ranglijst te vullen.
+  -- Per aansluiting hooguit 35 nieuwe accounts per kwartier: genoeg voor een klas. De top 50 kan zo in twee kwartieren vol raken; zie bovenaan.
   if not netto_private.count_try('new', netto_private.visitor(), 35) then return jsonb_build_object('status', 'busy'); end if;
   if not netto_private.may_try(null) then return jsonb_build_object('status', 'busy'); end if;
   hashed := extensions.crypt(p_password, extensions.gen_salt('bf', 10));

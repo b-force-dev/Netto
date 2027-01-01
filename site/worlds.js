@@ -4,7 +4,7 @@ import { puppy, pom, dogMatte, makeTia } from './animals.js';
 import { concorde } from './craft.js';
 import { basket, cushion, suitcase, puffs, shadows } from './scenery.js';
 import { matte, daylight, halo, sky, blot } from './studio.js';
-import { makeGlobe } from './globe.js';
+import { makeGlobe, stormClouds } from './globe.js';
 import { label } from './taal.js';
 import { frameDogs } from './framing.js';
 
@@ -278,12 +278,12 @@ export class Glows {
 }
 
 /* ---------- 1. bliksem op aarde ---------- */
-const R = 3;
+const R = 3, boltSize = n => clamp(1.2 * n ** -.30, .078, 1.05); // hoe meer flitsen, hoe kleiner: zo blijven ze te tellen
 export class EarthWorld {
   constructor(stage) {
     this.kind = 'rate'; this.scene = new THREE.Scene(); this.scene.background = C.set('#0c1156').clone(); this.shake = 0;
     lights(this.scene, '#b9c4ff', '#2a2f8a');
-    const globe = makeGlobe(R); globe.group.rotation.x = .18; this.earth = globe.turn; this.earth.rotation.y = -1.35; this.scene.add(globe.group, this.stars = makeStars());
+    const globe = makeGlobe(R); globe.group.rotation.x = .18; this.earth = globe.turn; this.earth.rotation.y = -1.35; this.scene.add(globe.group, this.stars = makeStars()); this.clouds = stormClouds(R); this.earth.add(this.clouds.mesh);
     this.bolts = new THREE.InstancedMesh(boltGeo(), new THREE.MeshBasicMaterial({ vertexColors: true }), 3000);
     this.bolts.frustumCulled = false; this.bolts.count = 0; this.scene.add(this.bolts);
     this.ghosts = new THREE.InstancedMesh(boltGeo(), new THREE.MeshBasicMaterial({ color: '#4a5fe8' }), 1200); this.ghosts.frustumCulled = false; this.ghosts.count = 0; this.scene.add(this.ghosts); this.ghost = { n: 0 };
@@ -291,24 +291,24 @@ export class EarthWorld {
   }
   reset() { this.ghost.n = 0; this.list = []; this.stuck = []; this.rate = 0; this.acc = 0; this.total = 0; this.frozen = false; }
   set(n) {
-    if (calm()) { this.stuck = Array.from({ length: Math.min(n, 1500) }, (_, i) => ({ dir: this.dir((i + .5) / Math.min(n, 1500), i * .381966, 1.2), size: clamp(1.25 * n ** -.19, .24, 1.25), life: 1e9, born: -9, tilt: (rnd(i) - .5) * .7 })); return; } // zonder geknipper
+    if (calm()) { this.stuck = Array.from({ length: Math.min(n, 1500) }, (_, i) => ({ dir: this.dir((i + .5) / Math.min(n, 1500), i * .381966, 1.0), size: boltSize(n), life: 1e9, born: -9, tilt: (rnd(i) - .5) * .7 })); return; } // zonder geknipper
     if (n && !this.rate) this.acc = .99; this.rate = n;
   }
   // punt op de kant van de aarde die je ziet
-  dir(a, b, spread = 1.12) { const t = Math.acos(1 - a * (1 - Math.cos(spread))), p = b * Math.PI * 2; return V(Math.sin(t) * Math.cos(p), Math.sin(t) * Math.sin(p) + .12, Math.cos(t)).normalize(); }
+  dir(a, b, spread = 1.0) { const t = Math.acos(1 - a * (1 - Math.cos(spread))), p = b * Math.PI * 2; return V(Math.sin(t) * Math.cos(p), Math.sin(t) * Math.sin(p) + .12, Math.cos(t)).normalize(); }
   strike(dir, size, life, now, amp = 1) {
     const b = { dir, size, life, born: now, tilt: (rnd(this.seq * 3.3) - .5) * .7 }; this.seq++;
     this.glow.add(T.copy(dir).multiplyScalar(R + .1), size * 2.6, calm() ? 1.2 : .5, '#ffd64a', amp * (calm() ? .5 : 1)); return b;
   }
-  spot(i) { return this.dir((i * .7548777 + .37) % 1, (i * .5698403 + .2) % 1, 1.2); } // vaste plek per nummer
-  freeze() { const n = this.rate || this.stuck.length; this.reset(); this.frozen = true; this.ghost.n = Math.min(n, 1200); this.gsize = clamp(1.6 * n ** -.27, .2, .62); }
+  spot(i) { return this.dir((i * .7548777 + .37) % 1, (i * .5698403 + .2) % 1); } // vaste plek per nummer
+  freeze() { const n = this.rate || this.stuck.length; this.reset(); this.frozen = true; this.ghost.n = Math.min(n, 1200); this.gsize = boltSize(n); }
   add(i) { this.stuck.push(this.strike(this.spot(i), .62, 1e9, this.now)); }
   poof() { this.ghost.n = 0; }
   update(now, dt, cam) {
     this.now = now; if (!this.frozen && !calm()) this.earth.rotation.y += dt * .035;
     const n = this.rate;
     if (n) {
-      this.acc += n * dt; const size = clamp(1.25 * n ** -.19, .24, 1.25), life = n > 900 ? .32 : n > 6 ? .42 : .8;
+      this.acc += n * dt; const size = boltSize(n), life = n > 900 ? .32 : n > 6 ? .42 : .8;
       let k = Math.floor(this.acc); this.acc -= k; this.total += k; k = Math.min(k, 260);
       for (let i = 0; i < k; i++) this.list.push(this.strike(this.dir(Math.random(), Math.random()), size, life, now - Math.random() * Math.min(dt, .03), clamp(7 / n ** .55, .05, 1)));
     }
@@ -321,11 +321,12 @@ export class EarthWorld {
       Y.copy(b.dir).multiplyScalar(.75).add(UP).normalize(); X.crossVectors(Y, Z.set(0, 0, 1)).normalize(); Z.crossVectors(X, Y);
       M.makeBasis(X, Y, Z); O.rotation.set(0, 0, b.tilt * .5); O.position.set(0, 0, 0); O.scale.set(1, 1, 1); O.updateMatrix(); M.multiply(O.matrix);
       const s = b.size * (1 + .35 * Math.max(0, 1 - age / .22)) * out;
-      M.scale(T2.set(s, s * (.4 + .6 * inn), s)); T.copy(b.dir).multiplyScalar(R + .02 + (1 - inn) * 1.4); M.setPosition(T); b.ghost ? this.ghosts.setMatrixAt(gj++, M) : this.bolts.setMatrixAt(j++, M);
+      M.scale(T2.set(s, s * (.4 + .6 * inn), s)); T.copy(b.dir).multiplyScalar(R + .02 + (1 - inn) * s * .6); M.setPosition(T); b.ghost ? this.ghosts.setMatrixAt(gj++, M) : this.bolts.setMatrixAt(j++, M);
     }
     this.ghosts.count = gj; this.ghosts.instanceMatrix.needsUpdate = true; this.bolts.count = j; this.bolts.instanceMatrix.needsUpdate = true; this.glow.update(now, cam); this.stars.rotation.y = now * .004;
+    const storm = clamp(Math.log10(Math.max(1, n || this.stuck.length)) / 9), sky = this.clouds.uniforms; sky.storm.value += (storm - sky.storm.value) * (calm() ? 1 : 1 - Math.exp(-dt * 6)); sky.time.value = calm() ? 3 : now;
   }
-  view() { return { look: V(0, .12, 0), dir: V(0, .1, 1), R: 3.75 }; }
+  view() { return { look: V(0, .12, 0), dir: V(0, .1, 1), R: 3.5 }; }
 }
 
 /* ---------- menigte: puppy's of vliegtuigen, tot 5000 ----------

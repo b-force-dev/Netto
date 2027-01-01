@@ -123,7 +123,7 @@ test('Zonder rechten op tabellen en hulpfuncties', async () => {
 test('Alleen de bedoelde functies staan open', async () => {
   const open = allowed.filter(row => row.zonder_inloggen).map(row => row.functie);
   assert.deepEqual(open, ['netto_account_create', 'netto_account_delete', 'netto_account_login', 'netto_account_logout', 'netto_account_password',
-    'netto_account_picture', 'netto_account_progress', 'netto_account_rename', 'netto_count', 'netto_daily_compare', 'netto_leaderboard', 'netto_news', 'netto_submit_question', 'netto_track']);
+    'netto_account_picture', 'netto_account_progress', 'netto_account_rename', 'netto_count', 'netto_daily_compare', 'netto_leaderboard', 'netto_news', 'netto_submit_question']);
   assert.deepEqual(allowed.filter(row => !row.zonder_inloggen).map(row => row.functie), ['is_admin', 'netto_admin_counts', 'netto_admin_message_add', 'netto_admin_message_remove', 'netto_admin_messages', 'netto_admin_usage']);
   // Een nieuwe functie of tabel begint dicht, ook met de ruime standaardrechten van Supabase.
   await db.exec('create function public.later() returns integer language sql as $$ select 1 $$; create table public.later_table (id integer)');
@@ -498,8 +498,9 @@ test('Beheer: tabellen van Classic dicht, tweede stap verplicht zodra die aansta
   await assert.rejects(call('leaderboard_dag', {}), /permission denied/);
 });
 
-test('Bezoeken tellen werkt nog, met een plafond per dag', async () => {
-  const visit = () => call('netto_track', { p_event:'visit', p_visitor_id:uuid() });
+test('De oude bezoekersmeting is dicht, en het plafond per dag staat er nog', async () => {
+  await assert.rejects(call('netto_track', { p_event:'visit', p_visitor_id:uuid() }), /permission denied/);
+  const visit = () => db.query(`select public.netto_track('visit', gen_random_uuid())`);
   const count = () => one('select count(*)::integer from netto_private.usage_events');
   await visit();
   assert.equal(await count(), 1);

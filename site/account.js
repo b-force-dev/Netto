@@ -131,7 +131,7 @@ function signForm(box, mode, done) {
       password:{ password:t('Kies een ander wachtwoord.', 'Choose a different password.') },
       play:{ form:t('Speel eerst een Daily.', 'Play a Daily first.') },
       player:{ form:t('Deze browser heeft al een account. Log daarmee in.', 'This browser already has an account. Log in instead.') },
-      wrong:{ form:t('Naam of wachtwoord klopt niet.', 'Name or password is wrong.') },
+      wrong:{ form:t('Naam of wachtwoord klopt niet.', 'Wrong name or password.') },
       other:{ form:t(`In deze browser staat nog de voortgang van ${old?.name}.`, `This browser still has ${old?.name}’s progress.`) },
       busy:{ form:busy },
     })[status] ?? { form:later };
@@ -272,7 +272,7 @@ const leaveForGood = () => ask({
   async run({ password }) {
     if (!password) return { password:t('Vul je wachtwoord in.', 'Enter your password.') };
     const status = await remove(password);
-    if (status === 'ok') { news(t('Je account is verwijderd.', 'Your account is deleted.')); return null; }
+    if (status === 'ok') { news(t('Je account is verwijderd.', 'Your account has been deleted.')); return null; }
     return status === 'wrong' ? { password:wrongPassword } : known(status);
   },
 });
