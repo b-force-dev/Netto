@@ -46,7 +46,10 @@ export class Stage {
       if (!canvas.isConnected || canvas.hidden) {
         resize.disconnect();
         this.clearTimers();
-        Promise.resolve(this.busy).then(() => this.r.dispose());
+        this.over = true;
+        // Pas opruimen als er echt niets meer compileert: er kan onderweg nog werk bij komen.
+        const tidy = async () => { for (let work; work !== this.busy;) await (work = this.busy); this.r.dispose(); };
+        tidy();
         return;
       }
       requestAnimationFrame(loop);
@@ -182,6 +185,7 @@ export class Stage {
       this.ready = true; this.step(1e-4); this.ready = false;
       await this.settled();
     });
+    this.busy = Promise.all([this.busy, world.first]);
     const cam = this.cam.clone();
     cam.layers.set(30);
     const rehearsal = async () => {
@@ -211,6 +215,7 @@ export class Stage {
       const job = more?.();
       for (let reach = 0; reach !== undefined;) {
         reach = await steps(job, 12, hide); // wat er net bij kwam, doet nog niet mee
+        if (this.over) return;
         hide();
         const late = list([...off.keys()]), made = Promise.all([r.compileAsync(late, this.cam, scene), this.shades(world, late)]);
         this.busy = Promise.all([this.busy, made]);
