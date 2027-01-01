@@ -7,13 +7,14 @@ import { bake, shine } from '../craft.js';
 import { matte, blot } from '../studio.js';
 import { mist } from '../daybreak.js';
 import { smooth, follow } from './diorama.js';
+import { gently } from './flow.js';
 import { lens, pan, dark, paint } from './viewpoint.js';
 import { arena, rubber } from './arena.js';
 import { jumper } from './flop.js';
 
 const TURN=-.78, CEIL=560, mix=(a,b,k)=>a+(b-a)*k;
-// Tot zestig meter klopt de hoogte precies, daarna wordt de reis naar de sterren ingekort.
-const rise=n=>{ const m=n/100; if (m<=60) return m; const k=Math.log10(m/60)/Math.log10(1e4/60); return 60+(CEIL-60)*Math.min(1,k)+12*clamp((k-1)/2); };
+// Rond de maat van een mens groeien springer en mat een beetje mee; van tien tot zestig meter klopt de hoogte, daarna wordt de reis naar de sterren ingekort.
+const rise=n=>{ const m=gently(n/100,1.8); if (m<=60) return m; const k=Math.log10(m/60)/Math.log10(1e4/60); return 60+(CEIL-60)*Math.min(1,k)+12*clamp((k-1)/2); };
 const HALF=2.0;
 
 const mattress=()=>bake((g,{ box })=>{ const s=(m,k=.35)=>shine(m,k);
@@ -63,7 +64,7 @@ export function highJump(root,kit) {
     // Hoger dan een huis dragen vakwerkmasten de staanders; alleen het deel dat je kunt zien wordt getekend.
     let c=0; if (!near) for (const s of [-1,1]) for (let k=0;k<80;k++) { const y=tall-3-k*2.0*(k>30?1+(k-30)*.05:1); if (y<-2) break; O.position.set(s*(HALF+.12),y,0); O.scale.set(1,k>30?1+(k-30)*.1:1,1); O.updateMatrix(); lattice.setMatrixAt(c++,O.matrix); } lattice.count=c; lattice.instanceMatrix.needsUpdate=true;
     if (n) { bar.position.set(0,Math.max(.0165+.014,H-.0165),0); bar.rotation.set(0,0,0); } else { bar.position.set(-.1,.034,.62); bar.rotation.set(0,.07,0); }
-    flyer.visible=shade.visible=!!n; flyer.position.y=Math.max(H+.185,1.21); shade.position.set(0,H<1.1?.03:.785,H<1.1?.25:-.75); shade.material.opacity=.5*smooth(9,1,H);
+    flyer.visible=shade.visible=!!n; flyer.position.y=Math.max(H+.33,1.21); shade.position.set(0,H<1.1?.03:.785,H<1.1?.25:-.75); shade.material.opacity=.5*smooth(9,1,H);
     const at=n?Math.max(.6,H):.6; key.target.position.set(0,near?Math.min(at,1.4):at,-1); key.position.copy(key.target.position).add(from); key.shadow.needsUpdate=true;
   }
   function aim() {
@@ -79,7 +80,7 @@ export function highJump(root,kit) {
       const n=walk.step(dt); if (n!==seen) { seen=n; lay(n); }
       aim(); pan(shot,goal,first||!dt?1:1-Math.exp(-dt*5)); first=false;
       // Slow motion: hij kantelt een klein beetje om de lat heen.
-      flyer.position.y=Math.max(H+.185,1.21)+.012*Math.sin(t*.9); flyer.rotation.set(.05*Math.sin(t*.7),.03*Math.sin(t*.45),0); flyer.position.z=.02*Math.sin(t*.6);
+      flyer.position.y=Math.max(H+.33,1.21)+.012*Math.sin(t*.9); flyer.rotation.set(.05*Math.sin(t*.7),.03*Math.sin(t*.45),0); flyer.position.z=.02*Math.sin(t*.6);
       const high=clamp((H-60)/(CEIL-60)), eye=shot.look.y+Math.sin(shot.up)*8; place.step(t,high,eye); clouds.uniforms.time.value=t; clouds.uniforms.power.value=smooth(40,90,H); clouds.mesh.visible=H>40; clouds.mesh.position.y=Math.max(0,H-152); moon.visible=H>60;
       scene.fog.near=60+300*high; scene.fog.far=420+600*high;
     },
