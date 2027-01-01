@@ -139,6 +139,7 @@
 }
 /* Kleine telefoon */
 @media(max-width:859px) and (max-height:710px) {
+  [data-phase=done] { overflow:auto }
   [data-phase=done] #board { row-gap:12px }
   [data-phase=done]:has(#tomorrow) #board { padding-bottom:12px }
   [data-phase=done] #say { font-size:14px }
@@ -155,7 +156,6 @@
   #tomorrow:not(.open) label { min-height:66px }
 }
 @media(max-width:859px) and (max-height:500px) {
-  [data-phase=done] { overflow:auto }
   [data-phase=done] #board { row-gap:6px }
   [data-phase=done] #say>b { font-size:34px }
   body[data-phase=done] header::after { display:none }
