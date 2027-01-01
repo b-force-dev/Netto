@@ -29,7 +29,7 @@ const sheet=function*(n,range,scale) { const d=new Uint8Array(n*n*4); for (let j
 const canvas=(w,h,draw,wrap=true,srgb=true)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); if (wrap) t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; if (srgb) t.colorSpace=THREE.SRGBColorSpace; return t; };
 // Herhaalbare ruis: rood en groen golven, blauw wolken.
 export const grain=n=>whole(graining(n));
-function* graining(n=160) {
+export function* graining(n=160) {
   const d=new Uint8Array(n*n*4), loop=(x,y,f,s)=>{ const u=x*f, v=y*f, a=noise(u,v,s), b=noise(u-f,v,s), c=noise(u,v-f,s), e=noise(u-f,v-f,s); return (a*(1-x)+b*x)*(1-y)+(c*(1-x)+e*x)*y; };
   for (let j=0; j<n; j++) for (let i=0; i<n; i++) { if (!i&&j%4===3) yield; const x=i/n, y=j/n, o=(j*n+i)*4; d[o]=255*(loop(x,y,14,1)*.6+loop(x,y,31,2)*.4); d[o+1]=255*(loop(x,y,13,5)*.6+loop(x,y,29,6)*.4); d[o+2]=255*(loop(x,y,5,8)*.5+loop(x,y,11,9)*.28+loop(x,y,24,10)*.15+loop(x,y,48,11)*.07); d[o+3]=255; }
   const t=new THREE.DataTexture(d,n,n); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter; t.generateMipmaps=true; t.needsUpdate=true; return t;
