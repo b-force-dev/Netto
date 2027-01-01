@@ -5,7 +5,7 @@ import { read, results, settings, dailyStreak, dailyDays } from './store.js';
 import { gameLink, graph } from './game.js';
 import { backdrop, glow, setColour } from './home.js';
 import { amount } from './invite.js';
-import { covers, loadScenes, picture, puzzleOf } from './catalog.js';
+import { covers, loadScenes, photoOf, picture, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 
 const figures = data => `<dl class="figures">${data.map(([label, value]) =>
@@ -170,7 +170,7 @@ async function showGuess(box, { item, i, puzzle, guess }) {
   const canvas = box.querySelector('canvas');
   const photo = () => {
     box.classList.remove('ready');
-    if (canvas.isConnected) canvas.replaceWith(Object.assign(new Image(), { src:picture(puzzle.id, i), alt:'' }));
+    if (canvas.isConnected) canvas.replaceWith(Object.assign(new Image(), { src:photoOf(puzzle.id, i), alt:'' }));
   };
   setColour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return photo();
@@ -200,23 +200,22 @@ function statistics(page) {
     <strong>${r.score}/100</strong>${icon('next')}</a>`).join('');
   const wild = all.at(-1), close = all[0], perfect = wild?.ratio === 1;
   const link = guess => gameLink(guess.day,{from:'stats'});
-  if (wild) document.body.insertAdjacentHTML('afterbegin','<div class="day" aria-hidden="true"><canvas></canvas><div id="labels"></div></div>');
   page.innerHTML = !count ? `<section class="intro-day none"><h1>${names.stats}</h1><p>${t('Nog geen uitslagen.','No results yet.')}</p>
        <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${read('draft.daily.' + dateKey()) ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily')}</a></section>`
-    : (wild ? `<section class="intro-day"><h1>${names.stats}</h1>
-       <h2>${perfect ? t('Je beste gok','Your best guess') : t('Je wildste gok','Your wildest guess')}</h2>
+    : title(names.stats) + (wild ? `<section class="panel wild"><div class="view" aria-hidden="true"><canvas></canvas><div id="labels"></div></div>
+       <div><h2>${perfect ? t('Je beste gok','Your best guess') : t('Je wildste gok','Your wildest guess')}</h2>
        <p>${esc(wild.item.q)}</p>
        <p class="said"><b>${said(wild)[0]}</b> ${said(wild)[1]}</p>
-       <a class="subtle" href="${link(wild)}">${dateText(wild.day,{day:'numeric',month:'long',year:'numeric'})}${icon('next')}</a></section>` : title(names.stats)) +
+       <a class="subtle" href="${link(wild)}">${dateText(wild.day,{day:'numeric',month:'long',year:'numeric'})}${icon('next')}</a></div></section>` : '') +
      figures(figureList) + `<div class="split stats-body">
        ${count > 2 ? `<section class="panel distribution"><h2>${t('Scores','Scores')}</h2>${graph(bands,data[0]?.score,t('Hoe vaak je elke score haalde','How often you got each score'),t('Laatste','Latest'))}</section>` : ''}
        ${count > 2 && all.length > 5 ? aim(all) : ''}
        <section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div>
          ${count > 5 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
-       ${wild && !perfect ? `<section class="panel guess"><h2>${t('Dichtstbij','Your closest guess')}</h2><a href="${link(close)}"><img src="${picture(close.puzzle.id, close.i)}" alt="" width="390" height="520" loading="lazy" decoding="async">
+       ${wild && !perfect ? `<section class="panel guess"><h2>${t('Dichtstbij','Your closest guess')}</h2><a href="${link(close)}"><img src="${photoOf(close.puzzle.id, close.i)}" alt="" loading="lazy" decoding="async">
          <span>${esc(close.item.q)}<small>${said(close).join(' ')}</small></span></a></section>` : ''}
      </div>`;
-  if (wild) showGuess($('.day'), wild);
+  if (wild) showGuess($('.view'), wild);
   if (!count) { // het beeld van vandaag, net als op het startscherm
     const puzzle = puzzleOf(dateKey());
     backdrop(puzzle, covers[puzzle.id]);
