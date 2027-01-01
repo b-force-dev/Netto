@@ -161,7 +161,7 @@ export function restingHeart(root,kit) {
   return { width:8,height:7.5,dir:[0,.05,1],look:[0,2.25,0],halo:'#000000',
     set(v) {
       if (v===n) return;
-      const fresh=!n; n=v; const pace=Math.min(n,FAST)/60; want=Math.min(DENSE,Math.max(1,n)**.62/ROOM); if (fresh) dens=want;
+      const fresh=!n; n=v; const pace=Math.min(n,FAST)/60; want=Math.min(DENSE,Math.max(1,n)**.72*.72/ROOM); if (fresh) dens=want;
       wave.pace.value=pace; wave.age.value=0; wave.phase.value=-.2*pace; // de eerste slag komt meteen na het typen
     },
     update(t,dt) {

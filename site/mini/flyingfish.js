@@ -129,13 +129,13 @@ export function flyingFish(root,kit,item) {
   moon.renderOrder=-15;
   // Hoogte boven zee. Elke stap in de gok is overal bijna twee keer zo hoog.
   const height=n=>n<1e5?.75*n:7.5e4*(n/1e5)**.68, TAIL=V(1.62,-.62,-.75), start=V(),p=V(),eye=V(),aim=V();
-  const s={l:0,on:0,w:5.6,h:4.9,tilt:-.19};
+  const s={l:0,on:0,w:5.6,h:4.9,tilt:-.19,rise:0};
   let n=0,first=true;
   scene.onBeforeRender=(_,__,c)=>{
     const v=c.view?.enabled&&c.view,tan=Math.tan(c.fov*Math.PI/360); let w=tan*c.aspect,h=tan;
     if(v){const H=v.fullHeight,cx=v.fullWidth/2-v.offsetX,cy=H/2-v.offsetY;w=tan*2*Math.min(cx,v.fullWidth-cx)/H;h=tan*2*Math.min(cy,H-cy)/H;}
     const D=Math.max(s.w*(w<h*.35?.86:1)/2/w,s.h/2/h),low=u.alt.value*.55; // nooit onder water, ook niet van ver in een smalle strook
-    aim.set(.1,.18,0); eye.set(.1,Math.max(.18+Math.sin(s.tilt)*Math.min(D,16),.35-low),Math.cos(s.tilt)*D);
+    const up=Math.max(.18+s.rise+Math.sin(s.tilt)*Math.min(D,16),.35-low); eye.set(.1,up,Math.cos(s.tilt)*D); aim.set(.1,up-Math.sin(s.tilt)*Math.min(D,16),0); // hoger vliegen is ook hoger in beeld
     c.position.copy(eye); c.lookAt(aim); c.near=.5; c.far=9000; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     moon.position.set(eye.x-6.2*Math.min(1,w/h),eye.y+1.0,eye.z-40); moon.scale.setScalar(1.35);
   };
@@ -145,7 +145,7 @@ export function flyingFish(root,kit,item) {
     update(t,dt){
       if(first){first=false;const glow=scene.children.find(o=>o.isSprite);if(glow)glow.visible=false;}
       const k=glide(dt,6),on=n?1:0,go=(key,to)=>{s[key]+=(to-s[key])*k;if(Math.abs(to-s[key])<1e-4)s[key]=to;};
-      if(n){if(s.on<.02)s.l=Math.log10(n);go('l',Math.log10(n));} go('on',on); go('tilt',on?.05+.078*Math.min(s.l,3.2)-.05*smooth(5.5,7.5,s.l):-.19); go('w',on?5.8+.36*Math.min(s.l,4):5.6); go('h',on?4.7+.4*Math.min(s.l,4):4.9);
+      if(n){if(s.on<.02)s.l=Math.log10(n);go('l',Math.log10(n));} go('on',on); go('tilt',on?.05+.078*Math.min(s.l,3.2)-.05*smooth(5.5,7.5,s.l):-.19); go('w',on?5.8+.36*Math.min(s.l,4):5.6); go('rise',on?.65-.55*Math.min(s.l,3.2):0); go('h',on?4.7+.4*Math.min(s.l,4):4.9);
       const m=10**s.l,sea=height(m),alt=on?sea+(1-s.on)*4:sea*s.on+6*(1-s.on),young=on*smooth(.9,0,s.l); u.time.value=t; u.alt.value=alt; u.space.value=on?smooth(5.1,7.6,s.l):0;
       fish.position.set(0,.06*Math.sin(t*1.9)*(1-young),0); fish.rotation.set(-.096+.043*Math.sin(t*1.41),.50,-.15-.34*young,'ZYX');
       near.visible=!!on&&alt<9; near.position.y=-alt;
