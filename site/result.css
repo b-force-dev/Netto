@@ -7,11 +7,11 @@
 }
 [data-phase=done]:has(#tomorrow) #board { padding-bottom:16px }
 [data-phase=done] #ask>button { display:none }
-[data-phase=done] #say { grid-area:1/1; display:flex; justify-content:space-between; align-items:flex-end; gap:14px; font-size:15px; font-weight:600; line-height:1.35 }
+[data-phase=done] #say { grid-area:1/1; display:flex; justify-content:space-between; align-items:flex-end; gap:10px; font-size:15px; font-weight:600; line-height:1.35 }
 [data-phase=done] #say>b { font:400 clamp(62px,min(19vw,10svh),84px)/.86 var(--head); letter-spacing:-.04em; margin-left:-.03em; white-space:nowrap }
 [data-phase=done] #say>b small { font:700 .3em/1 var(--text); letter-spacing:-.02em; color:var(--soft) }
 [data-phase=done] #say i { font-style:normal; font-variant-numeric:tabular-nums }
-#others { display:grid; justify-items:end; text-align:right; padding-bottom:2px; white-space:nowrap }
+#others { display:grid; justify-items:end; text-align:right; padding-bottom:2px; text-wrap:balance }
 #others b { font-weight:700; font-size:1.2em }
 
 [data-phase=done] #sum { grid-area:2/1; margin:0 }
