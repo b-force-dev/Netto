@@ -215,10 +215,11 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 .aim p { margin:-6px 0 0; color:var(--light); font-weight:600 }
 .aim .graph { grid-template-columns:repeat(9,1fr) }
 .aim .graph .me::before { content:none }
-.stats-body>:nth-child(3):last-child { grid-column:1/-1 }
+.stats-body .history, .guesses>:only-child { grid-column:1/-1 }
 .history a { display:flex; gap:10px; align-items:center; min-height:46px; border-top:1px solid var(--line); font-weight:600 }
 .history a:first-child { border-top:0 }
-.history:not(.all) a:nth-child(n+6) { display:none }
+.history:not(.all) a:nth-child(n+7) { display:none }
+@media(min-width:860px) { .history>div { display:grid; grid-template-columns:1fr 1fr; column-gap:44px } .history a:nth-child(2) { border-top:0 } }
 .history strong { margin-left:auto; font-variant-numeric:tabular-nums }
 .history .icon { color:var(--light); width:18px; height:18px; transition:transform .16s }
 .nothing { display:flex; flex-direction:column; align-items:flex-start; gap:clamp(20px,4.2svh,38px); padding-top:clamp(48px,14svh,150px) }
@@ -643,40 +644,33 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .faces~.wrong:empty { display:none }
 @media(hover:hover) { .faces button:not([aria-pressed=true]):hover { box-shadow:inset 0 0 0 3px #ffffff66 } }
 
-/* Statistieken: elk onderdeel heeft een eigen vlak. Bovenaan je wildste gok: links de vraag, rechts de twee getallen. */
+/* Statistieken: elk onderdeel heeft een eigen vlak. Bovenaan staan je wildste en je beste gok naast elkaar. */
 [data-page=stats][data-world] { --light:var(--soft) }
 [data-page=stats][data-world=pups] { --fg:#2b1606 }
 [data-page=stats][data-world=flight] { --fg:#10244a }
 [data-page=stats]:is([data-world=pups],[data-world=flight]) { --tile:#ffffff59; --tile-on:#ffffff80; --line:#00000024 }
-.wild { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px clamp(28px,5vw,72px); align-items:center }
-.wild h2 { margin-bottom:12px; color:var(--light) }
-.panel.wild p { margin:0; color:var(--fg); font-size:clamp(20px,1.9vw,26px); font-weight:600; line-height:1.3; text-wrap:balance }
-.wild dl { display:flex; gap:clamp(28px,4vw,56px); margin:0 }
-.wild dl>div { display:flex; flex-direction:column-reverse }
-.wild dt { margin-top:4px; color:var(--light); font-weight:500 }
-.wild dd { margin:0; font:400 clamp(38px,4.4vw,60px)/1 var(--head); letter-spacing:-.035em; font-variant-numeric:tabular-nums }
-.wild .cover { position:absolute; z-index:1; inset:0; border-radius:inherit }
 [data-page=stats] .figures { padding:24px; border-radius:22px; background:var(--tile) }
-[data-page=stats] .wild+.figures { margin:20px 0 }
+[data-page=stats] .guesses+.figures { margin:20px 0 }
 [data-page=stats]:has(.none) #content { margin-top:0 }
 [data-page=stats] .none { min-height:calc(100svh - 180px) }
 [data-page=stats] .none h1 { margin-bottom:12px; font-size:clamp(36px,4.6vw,58px) }
 [data-page=stats] .none .play { margin-top:clamp(20px,4svh,34px) }
-.stats-body .guess { position:relative; display:flex; flex-direction:column; overflow:hidden; padding:0; min-height:300px }
-.stats-body .guess h2 { position:absolute; z-index:2; color:#fff; pointer-events:none; margin:24px }
-.stats-body .guess a { flex:1; display:flex; align-items:flex-end; padding:24px; color:#fff; text-decoration:none; font-weight:600; line-height:1.35 }
-.stats-body .guess img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42% }
-.stats-body .guess a::before { content:''; position:absolute; z-index:1; inset:0; background:linear-gradient(#0009,transparent 32%,transparent 45%,#000b) }
-.stats-body .guess span { position:relative; z-index:1; text-wrap:balance }
-.stats-body .guess small { display:block; margin-top:4px; font-size:1em; font-weight:500 }
+.guesses .guess { position:relative; display:flex; flex-direction:column; align-self:stretch; overflow:hidden; padding:0; min-height:clamp(250px,42svh,360px) }
+.guesses .guess h2 { position:absolute; z-index:2; color:#fff; pointer-events:none; margin:24px }
+.guesses .guess a { flex:1; display:flex; align-items:flex-end; padding:24px; color:#fff; text-decoration:none; font-weight:600; line-height:1.35 }
+.guesses .guess img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42% }
+.guesses .guess a::before { content:''; position:absolute; z-index:1; inset:0; background:linear-gradient(#0009,transparent 32%,transparent 45%,#000b) }
+.guesses .guess span { position:relative; z-index:1; text-wrap:balance }
+.guesses .guess small { display:block; margin-top:4px; font-size:1em; font-weight:500 }
 @media(max-width:859px) {
-  .wild { grid-template-columns:minmax(0,1fr) }
-  [data-page=stats] .wild+.figures { margin:17px 0 }
+  [data-page=stats] .guesses+.figures { margin:17px 0 }
+  .guesses .guess { min-height:225px }
   [data-page=stats] .none { min-height:0; padding-top:calc(63svh - 63px) }
 }
 @media(max-width:680px) {
   [data-page=stats] .figures { padding:18px 15px; border-radius:17px }
-  .wild dl { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+  .guesses .guess h2 { margin:16px 15px }
+  .guesses .guess a { padding:16px 15px }
 }
 
 /* Een vraag insturen: links het formulier, rechts één vast beeld. */

@@ -204,6 +204,7 @@ export function venice(root,kit,item) {
   const view=lens(scene,item,{ near:.2,far:1400,room:.95,after:reflect });
   let n=0, first=true; const s={ n:0,l:0,on:0,x:bounds[0][0],z:bounds[0][1],r:bounds[0][2] }, at=V(), round=(x,y,z)=>{ const R=U.uR.value, r=Math.hypot(x,z), a=r/R, q=r>1e-5?(R+y)*Math.sin(a)/r:0; return at.set(x*q,(R+y)*Math.cos(a)-R,z*q); };
   return { width:6,height:4,dir:[.2,.3,1],look:[0,.4,0],
+    *more() { yield NEAR; if (parts.length===1) build(NEAR,MAX); },
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }

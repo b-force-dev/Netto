@@ -55,9 +55,12 @@ export const cellOf=(f,yaw,sit)=>sit?48+f*4+yaw%2:f*8+yaw, HEROCELL=60, CLUMP=62
 // Zelfde mens met een vaste jaskleur, voor het kluitje.
 const dyed=(g,t)=>{ const o=g.clone(), c=o.attributes.color=g.attributes.color.clone(); for (let i=0; i<c.count; i++) { const r=c.getX(i), v=c.getY(i), b=c.getZ(i), k=Math.max(0,v-Math.max(r,b)); if (k>.02) c.setXYZ(i,r+t.r*k*1.9,v-k+t.g*k*1.9,b+t.b*k*1.9); } return o; };
 let cast;
+// Ieder mens is een eigen onderdeel, zodat ze in vrije momenten klaarstaan en de vraag niet stilstaat.
+const grown=new Map(), grow=o=>grown.get(o)||grown.set(o,folk(o)).get(o), duo=([a,b])=>[a,{ ...a,...b }], UPS=CAST.map(duo), SITTING=SAT.map(duo);
+export const people=[...UPS.flat(),...SITTING.flat(),HERO].map(o=>()=>grow(o));
 /* Alle figuren naast elkaar voor één platte camera: dat is het vel. */
 function sheet(from,look) {
-  cast??={ up:CAST.map(([a,b])=>[folk(a),folk({ ...a,...b })]),sat:SAT.map(([a,b])=>[folk(a),folk({ ...a,...b })]),hero:folk(HERO) };
+  cast??={ up:UPS.map(q=>q.map(grow)),sat:SITTING.map(q=>q.map(grow)),hero:grow(HERO) };
   const scene=new THREE.Scene(), m=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.8 }), put=(g,col,row,yaw,s=1,dx=0,dy=0,dz=0)=>{ const o=new THREE.Mesh(g,m), t=new THREE.Group(); t.position.set((col+.5*s)*W+dx,(ROWS-row-s)*H+.07*s+dy,dz); t.rotation.x=.13; t.scale.setScalar(s); o.rotation.y=yaw; t.add(o); scene.add(t); }, yaws=[-.45,.55,1.45,2.75];
   cast.up.forEach((q,f)=>q.forEach((g,c)=>yaws.forEach((a,y)=>{ const n=f*8+c*4+y; put(g,n%COLS,Math.floor(n/COLS),a); })));
   cast.sat.forEach((q,f)=>q.forEach((g,c)=>[-.5,.7].forEach((a,y)=>{ const n=48+f*4+c*2+y; put(g,n%COLS,Math.floor(n/COLS),a); })));

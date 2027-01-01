@@ -13,7 +13,7 @@ import { KEY, SKY, dome, floes, manhattan, river, shared } from './gotham.js';
 import { FIN, FLOAT, SLIDE, liner, onWing, slides } from './liner.js';
 import { PIER, RAFT, aboard, ferry, inRaft, pier, raft } from './ferry.js';
 import { goose } from './goose.js';
-import { CLUMP, HEROCELL, KINDS, SITS, TINTS, YAWS, cellOf, crowd, photograph } from './passengers.js';
+import { CLUMP, HEROCELL, KINDS, SITS, TINTS, YAWS, cellOf, crowd, people, photograph } from './passengers.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, YAW=.55, PITCH=.022, C=Math.cos(YAW), S=Math.sin(YAW), world=(x,z)=>[x*C+z*S,-x*S+z*C];
 const BIG=1.42, FERRIES=[[41,-9],[-37,-23],[9,-45],[-53,15],[64,22],[60,-52]], PIERS=[[-138,-120],[158,-150]], RAFTS=13, GEESE=[[-9.6,23.6,3.0,.8],[-2.4,28.5,3.5,-.35]]; // ganzen: x, z, maat en draai
@@ -105,3 +105,4 @@ function foam(parent,u) {
   return { mesh:m,put(i,x,z,turn,p) { at.setXYZW(i,x,z,turn,0); power.setX(i,p); },done(on) { m.visible=on; at.needsUpdate=power.needsUpdate=true; } };
 }
 export { tau };
+hudson.pieces=people;
