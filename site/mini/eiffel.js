@@ -110,21 +110,23 @@ export function eiffel(root,kit,item) {
     const x=Math.max(0,outer-.246)*Math.max(0,1-h**2);
     return [x,h*7.1,outer+.018];
   };
-  const treads=batch(tower,new THREE.BoxGeometry(.058,.0023,.025),kit.flat('#fff5b4'),1665);
-  treads.update(1665,(o,i)=>{
-    const h=(i+1)/1665*.841;
+  // Elke tree heeft een vaste plek; het licht klimt steeds langzamer en houdt nergens op. Tot EXACT brandt er precies een tree per tel.
+  const EXACT=5200, MORE=800, rise=n=>1.015*n/(n+4500), knee=rise(EXACT);
+  const treads=batch(tower,new THREE.BoxGeometry(.058,.0023,.025),kit.flat('#fff5b4'),EXACT+MORE);
+  treads.update(EXACT+MORE,(o,i)=>{
+    const h=i<EXACT?rise(i+1):knee+(1-knee)*(i+1-EXACT)/MORE;
     o.position.set(...path(h));
     const span=.026+.066*Math.max(0,1-h*2);
-    o.position.x+=span*(1-Math.abs(i%122-61)/30.5);
+    o.position.x+=span*(1-Math.abs(h/.0616%1-.5)*4);
   });
   let now=.62,goal=now;
   return {width:6.14,height:8.21,dir:[2.39,.79,10],halo:'#ff9557',
-    set(n){goal=n?(n<=1665?n/1665*.841:.841+.174*(n-1665)/(n-516)):.62;},
+    set(n){goal=n?rise(n):.62;},
     update(t,dt) {
       now+=(goal-now)*glide(dt,5);
       level.value=now;
       bulbs.mesh.count=4*Math.round(92*clamp(now/.84));
-      treads.mesh.count=Math.round(1665*clamp(now/.841));
+      treads.mesh.count=Math.round(now<knee?4500*now/(1.015-now):EXACT+MORE*clamp((now-knee)/(1-knee)));
       front.position.set(...path(now));
       front.material.opacity=.79+.1*Math.cos(t*2.3);
       tip.material.opacity=.61+.27*Math.sin(t*2);

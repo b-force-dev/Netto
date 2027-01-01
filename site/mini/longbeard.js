@@ -108,7 +108,7 @@ export function longBeard(root,kit,item) {
       jokes.forEach((o,i)=>{ const { born,size }=o.userData, g=smooth(born,born*1.12+.05,L); o.visible=g>.01; o.scale.setScalar(size*Math.max(.01,g)); }); robin.rotation.y=.45+.35*Math.sin(t*.45); jokes[1].rotation.y=.6+.3*Math.sin(t*.6); jokes[3].scale.y*=1+.022*Math.sin(t*1.5);
       // Van dichtbij bij stoppels naar de hele kamer als de baard over de vloer gaat.
       frame=()=>{ see.used=0;
-      const slim=smooth(1.05,.70,see.wide), near=smooth(1.35,.25,l), wide=smooth(1.9,2.65,l), X0=mix(mix(-1.95,-1.05,near),-2.60,wide), X1=mix(mix(.95,.05,near),2.66,wide), Y0=mix(mix(-.02,1.02,near),-.02,wide), Y1=mix(mix(1.92,1.84,near),2.30,wide), cut=slim*wide, thin=smooth(.56,.24,see.wide);
-      const far=smooth(6.4,9.5,L); see.turn=mix(mix(.14,.10,near),.03,wide); see.tilt=mix(mix(mix(.10,.04,near),mix(.20,mix(.13,.085,far),slim),wide),.05,thin); const x0=mix(mix(X0,mix(-2.62,-2.45,far),cut),-1.12,thin), x1=mix(mix(X1,mix(.80,2.35,far),cut),.12,thin); for (const x of [x0,x1]) { see.put(x,Y0,mix(mix(.35,-.25,near),1.22,wide)); see.put(x,Y1,mix(-.3,-1.1,wide)); } }; frame();
+      const slim=smooth(1.05,.70,see.wide), near=smooth(1.35,.25,l), wide=smooth(1.7,3.05,l), X0=mix(mix(-1.95,-1.05,near),-2.60,wide), X1=mix(mix(.95,.05,near),2.66,wide), Y0=mix(mix(-.02,1.02,near),-.02,wide), Y1=mix(mix(1.92,1.84,near),2.30,wide), cut=slim*wide, thin=smooth(.56,.24,see.wide);
+      const far=smooth(3.2,10,L); see.turn=mix(mix(.14,.10,near),.03,wide); see.tilt=mix(mix(mix(.10,.04,near),mix(.20,mix(.13,.085,far),slim),wide),.05,thin); const x0=mix(mix(X0,mix(-2.62,-2.45,far),cut),-1.12,thin), x1=mix(mix(X1,mix(.80,2.35,far),cut),.12,thin); for (const x of [x0,x1]) { see.put(x,Y0,mix(mix(.35,-.25,near),1.22,wide)); see.put(x,Y1,mix(-.3,-1.1,wide)); } }; frame();
     }};
 }

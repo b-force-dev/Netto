@@ -181,7 +181,7 @@ export function opportunity(root,kit) {
   light(sun,'#ffb974',0,0,1.14,8);
   let progress=.334,goal=progress;
   return {width:6.82,height:6.95,dir:[0,0,10],halo:'#ff9966',
-    set(n){goal=n?n/(n+43):.334;},
+    set(n){goal=n?n/(n+150):.334;},
     update(t,dt) {
       progress+=(goal-progress)*glide(dt);
       const f=progress,s=3.07+17.1*f+Math.max(0,f-.74)*13;

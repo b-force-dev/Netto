@@ -10,7 +10,7 @@ import { farGlow } from './backdrop.js';
 import { smooth, framing } from './diorama.js';
 import { glide } from './flow.js';
 
-const TURN=-.55, L=new THREE.Vector3(-.62,.66,.46).normalize(), HEAP=[-.75,5.0], KILO=.05, EXACT=800;
+const TURN=-.55, L=new THREE.Vector3(-.62,.66,.46).normalize(), HEAP=[-.75,5.0], KILO=.05, EXACT=1200, FULL=800; // FULL: maat van de hoop waarop de plekken zijn afgesteld
 const SILVER='#b9bcc6', DARK='#33323f', BLACK='#201f2a', PALE='#d8d8dc';
 const oct=(w,c)=>[[-w,-c],[-c,-w],[c,-w],[w,-c],[w,c],[c,w],[-c,w],[-w,c]]; // achthoek, van bovenaf
 const turned=g=>g.rotateY(TURN);
@@ -86,7 +86,7 @@ const soil=(u,shade)=>new THREE.ShaderMaterial({ transparent:!shade,uniforms:u,
     }` });
 function stone(seed) {
   const c=new Clay('#ffffff',.12).ball([0,0,0],[1.12,.84,.94]); for (let i=0; i<8; i++) { const a=rnd(seed*11+i)*tau, b=(rnd(seed*17+i*3)-.45)*2, q=[Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)]; c.slab(q.map(v=>v*1.42),[1.6,1.6,1.6],.05,{ cut:true,k:.07,rot:[-b,a,0,'YXZ'] }); }
-  c.rough((x,y,z)=>.16*(noise(x*2.2+seed*5,y*2.2,z*2.2)-.5)+.09*(noise(x*5+seed,y*5,z*5)-.5)); return c.build({ cell:.17,box:[-1.3,-1.2,-1.3,1.3,1.2,1.3],shade:.35 });
+  c.rough((x,y,z)=>.16*(noise(x*2.2+seed*5,y*2.2,z*2.2)-.5)+.09*(noise(x*5+seed,y*5,z*5)-.5)); return c.build({ cell:.24,box:[-1.3,-1.2,-1.3,1.3,1.2,1.3],shade:.35 });
 }
 function basalt() {
   const m=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.88 });
@@ -99,7 +99,7 @@ function basalt() {
 function heapUp() {
   const N=.034, W=80, h=new Float32Array(W*W), out=[], cell=v=>Math.min(W-3,Math.max(2,Math.round(v/N)+W/2));
   for (let i=0; i<EXACT; i++) {
-    let best; for (let q=0; q<18; q++) { const a=rnd(i*31+q*7)*tau, r=(.08+.74*Math.sqrt(i/EXACT))*Math.sqrt(rnd(i*17+q*13+5))*1.12, x=Math.sin(a)*r, z=Math.cos(a)*r, u=cell(x), v=cell(z); let y=0; for (let p=-1; p<2; p++) for (let k=-1; k<2; k++) y+=h[(v+k)*W+u+p]/9; const cost=y*.8+.42*r+.03*rnd(q+i*3); if (!best||cost<best[0]) best=[cost,x,z,y]; }
+    let best; for (let q=0; q<18; q++) { const a=rnd(i*31+q*7)*tau, r=(.08+.74*Math.sqrt(i/FULL))*Math.sqrt(rnd(i*17+q*13+5))*1.12, x=Math.sin(a)*r, z=Math.cos(a)*r, u=cell(x), v=cell(z); let y=0; for (let p=-1; p<2; p++) for (let k=-1; k<2; k++) y+=h[(v+k)*W+u+p]/9; const cost=y*.8+.42*r+.03*rnd(q+i*3); if (!best||cost<best[0]) best=[cost,x,z,y]; }
     const [,x,z,y]=best, s=KILO*(.88+.3*rnd(i*7)), u=cell(x), v=cell(z); out.push([x,y+s*.62,z,s]);
     for (let p=-2; p<3; p++) for (let k=-2; k<3; k++) { const d=Math.hypot(p,k)*N/s; if (d<1.25) h[(v+k)*W+u+p]=Math.max(h[(v+k)*W+u+p],y+s*1.4*Math.sqrt(1-(d/1.3)**2)); }
   }
@@ -135,7 +135,7 @@ export function moonrocks(root,kit,item) {
   const rise=(x,z,R)=>{ const d=Math.hypot(x,z)/R; return d>=1?0:R*.42*(1-d)**.95*(1+.07*Math.sin(x*2.1/R*3+1)*Math.cos(z/R*5)); }, tone=new THREE.Color();
   let want=0, now=0, drawn=-1, zoom=0, first=true, R=.1;
   function draw(n) {
-    const c=Math.min(EXACT,Math.ceil(n-1e-6)), e=Math.log10(Math.max(1,n)/EXACT), mix=smooth(0,.35,e); R=n<=EXACT?Math.max(.1,.9*Math.sqrt(n/EXACT)):Math.max(1.05,wide(n)); under.scale.set(R*1.25+.08,1,R*1.2+.08); under.position.x=R*.16+.02; bulk.visible=mix>.02; under.visible=n>0;
+    const c=Math.min(EXACT,Math.ceil(n-1e-6)), e=Math.log10(Math.max(1,n)/EXACT), mix=smooth(0,.35,e); R=n<=EXACT?Math.max(.1,.9*Math.sqrt(n/FULL)):Math.max(1.11,wide(n)); under.scale.set(R*1.25+.08,1,R*1.2+.08); under.position.x=R*.16+.02; bulk.visible=mix>.02; under.visible=n>0;
     if (bulk.visible) { const P=bulk.geometry.attributes.position; for (let i=0; i<=RA; i++) for (let j=0; j<RB; j++) { const a=j/RB*tau, x=Math.sin(a)*i/RA*R, z=Math.cos(a)*i/RA*R; P.setXYZ(i*RB+j,x,rise(x,z,R)*mix-.03*R,z); } P.needsUpdate=true; bulk.geometry.computeVertexNormals(); }
     const big=R/Math.sqrt(EXACT)*1.62;
     piles.forEach((b,k)=>b.update(Math.max(0,Math.ceil((c-k)/4)),(o,j)=>{ const i=j*4+k, [x,y,z,s]=shapes.spots[i], pop=Math.min(1,n-i); let px=x, py=y, pz=z, q=s; if (mix>0) { const a=i*2.399963, r=R*Math.sqrt((i+.5)/EXACT)*1.03, X=Math.sin(a)*r, Z=Math.cos(a)*r, S=big*(.65+.75*rnd(i*7)**2); px+=(X-x)*mix; pz+=(Z-z)*mix; py+=(rise(X,Z,R)+S*.2-y)*mix; q+=(S-s)*mix; } o.position.set(px,py+(1-pop)*.35,pz); o.rotation.set(rnd(i)*6,rnd(i*3)*6,rnd(i*5)*6); o.scale.setScalar(q*Math.max(.05,pop)); const g=.8+.32*rnd(i*9); return tone.setRGB(g*1.0,g*.985,g*(1+.05*rnd(i))).getHex(); }));
@@ -147,7 +147,7 @@ export function moonrocks(root,kit,item) {
     update(t,dt) {
       glow(); const k=first?1:glide(dt,5); first=false; if (want>40&&now>20) now*=(want/now)**k; else now+=(want-now)*k; if (Math.abs(want-now)<.02*Math.max(1,want*.01)) now=want;
       zoom+=((want?1:0)-zoom)*(dt?glide(dt,3.2):1); if (now!==drawn) { drawn=now; draw(now); }
-      const l=Math.log10(1+now), F=1+1.25*smooth(1.2,3,l)*(1-smooth(3.4,4.8,l)), k2=zoom*(.34+.6*(1-smooth(.2,2.3,l)))*(1-smooth(2.6,4.3,l)), x=HEAP[0], z=HEAP[1], q=R*F*1.05, tiny=.6*(1-smooth(.5,2.1,l)); near[0]=-2.75+1.0*tiny; near[1]=x+Math.max(1.05-.5*tiny,q); near[2]=0; near[3]=1.9-1.1*tiny; near[4]=3.5+.7*tiny; near[5]=z+Math.max(.35,q); boxes[0]=ship.map((v,i)=>v+(near[i]-v)*k2); boxes[1]=[x-q*.8,x+q*.8,0,R*F*.42,z-q,z+q*.7]; heap.scale.setScalar(F); frame(want||zoom>.01?boxes:[ship]); globe.material.uniforms.time.value=t; globe.rotation.y=t*.02;
+      const l=Math.log10(1+now), F=1+1.25*smooth(1.2,3,l)*(1-smooth(3.4,4.8,l)), k2=zoom*(.34+.6*(1-smooth(.2,2.9,l)))*(1-smooth(1.9,4.3,l)), x=HEAP[0], z=HEAP[1], q=R*F*1.05, tiny=.6*(1-smooth(.5,2.1,l)); near[0]=-2.75+1.0*tiny; near[1]=x+Math.max(1.05-.5*tiny,q); near[2]=0; near[3]=1.9-1.1*tiny; near[4]=3.5+.7*tiny; near[5]=z+Math.max(.35,q); boxes[0]=ship.map((v,i)=>v+(near[i]-v)*k2); boxes[1]=[x-q*.8,x+q*.8,0,R*F*.42,z-q,z+q*.7]; heap.scale.setScalar(F); frame(want||zoom>.01?boxes:[ship]); globe.material.uniforms.time.value=t; globe.rotation.y=t*.02;
     },
   };
 }

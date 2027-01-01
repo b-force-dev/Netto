@@ -91,7 +91,7 @@ const web=()=>paint(256,256,(c,w)=>{ c.clearRect(0,0,w,w); c.strokeStyle='rgba(2
 /* ---------- uren ---------- */
 // Kleuren van de lucht door de dag: uur, boven, horizon, licht op het land, zonlicht, kracht van de zon.
 const HOURS=[[0,'#081238','#1c2f6a','#26336a','#8fb0ff',.75],[4.6,'#0d1a48','#33457f','#303c70','#8fb0ff',.6],[6.2,'#3c5a9c','#f2a878','#8a7c92','#ffb37a',1.5],[8,'#5f9fdc','#f6dcae','#d8ceb0','#ffe0ae',3.6],[12,'#4d9ae6','#cfe8f6','#ffffff','#fff4dc',3.9],[15,'#5a9ede','#f0e2c0','#fff2d2','#ffe6b4',4.4],[17.5,'#6b8fc8','#ffc57c','#f2bf90','#ffbe72',5.0],[19.6,'#4a5298','#ff8a55','#b87888','#ff8a50',2.6],[21,'#1c2a68','#7a4f86','#4a4a80','#9a94e0',.7],[24,'#081238','#1c2f6a','#26336a','#8fb0ff',.75]].map(([h,...q])=>[h,...q.map(c=>typeof c==='string'?new THREE.Color(c):c)]);
-const START=16.4;
+const START=3, REST=16.4; // stekker erin om drie uur 's nachts; zonder gok, en na dagen, is het late middag
 
 
 // Materiaal dat oud kan worden: stof op alles wat naar boven wijst, later mos, en pleister dat van de muur valt.
@@ -197,7 +197,7 @@ export function brick(root,kit) {
   const label=paint(512,128,(c,w,h)=>{ const g=c.createLinearGradient(0,0,w,h); g.addColorStop(0,'#c99a3e'); g.addColorStop(.5,'#f0cd7a'); g.addColorStop(1,'#b98630'); c.fillStyle=g; c.fillRect(0,0,w,h); c.strokeStyle='#5a3812'; c.lineWidth=4; c.strokeRect(9,9,w-18,h-18); c.fillStyle='#43260a'; c.textAlign='center'; c.textBaseline='middle'; c.font='700 45px Georgia, serif'; c.letterSpacing='2px'; c.fillText('DO NOT UNPLUG',w/2+2,h/2+3); }); const tag=group(show,0,.36,3.40); tag.rotation.x=-.42; cast(mesh(tag,new THREE.BoxGeometry(2.5,.64,.08),new THREE.MeshStandardMaterial({ color:'#8c6424',roughness:.5 }))); mesh(tag,new THREE.PlaneGeometry(2.44,.60),new THREE.MeshStandardMaterial({ map:label,roughness:.45 }),0,0,.045);
 
   const shot=lens(scene,{ look:V(0,3,0),turn:.1,up:.16,w:7,h:7 },wide=>{ high.visible=wide<.35; }), goal={ look:V(),turn:.1,up:.16,w:7,h:7 }, walk=follow(5), A=new THREE.Color(), B=new THREE.Color(), dir=V();
-  let want=0, real=false, first=true, seen='', hour=START, party=0;
+  let want=0, real=false, first=true, seen='', hour=REST, party=0;
   function daylight(h) {
     let i=0; while (HOURS[i+1][0]<h) i++; const a=HOURS[i], b=HOURS[i+1], k=smooth(0,1,(h-a[0])/(b[0]-a[0])), day=h>5.6&&h<20.3, night=1-smooth(4.8,6.6,h)*smooth(21,19.4,h);
     air.top.value.copy(a[1]).lerp(b[1],k); air.low.value.copy(a[2]).lerp(b[2],k); A.copy(a[3]).lerp(b[3],k); outside.color.copy(A).multiplyScalar(1.05); sun.color.copy(a[4]).lerp(b[4],k); const u=clamp((h-6)/14); sun.intensity=mix(a[5],b[5],k)*(day?smooth(5.6,6.6,h)*smooth(20.3,19.3,h):.9*Math.max(smooth(20.3,21.3,h),smooth(5.6,4.6,h)));
@@ -212,14 +212,14 @@ export function brick(root,kit) {
       if (first) for (const c of scene.children) if (c.isSprite) c.visible=false;
       const n=walk.step(dt), L=Math.log10(Math.max(1,n)), few=n<=72;
       // Tot drie dagen klopt het uur van de dag. De zon draait nooit sneller dan een dag in anderhalve seconde, dus het flitst niet.
-      const aim=few?(START+n)%24:START+.4, gap=((aim-hour)%24+36)%24-12; hour=first||!dt?aim:(hour+Math.sign(gap)*Math.min(Math.abs(gap),dt*16)+24)%24;
+      const aim=want&&few?(START+n)%24:want?REST+.4:REST, gap=((aim-hour)%24+36)%24-12; hour=first||!dt?aim:(hour+Math.sign(gap)*Math.min(Math.abs(gap),dt*16)+24)%24;
       const key=n.toFixed(2)+hour.toFixed(2);
       if (key!==seen) { seen=key; const night=daylight(hour), museum=L>4.55, ruin=smooth(5.0,6.35,L);
         age.dust.value=smooth(2.5,4.1,L)*(museum?.75:1); age.moss.value=smooth(4.7,6.2,L); age.ruin.value=ruin;
-        const level=n<=0?1:clamp(1-Math.max(0,n-1)/5.5,.10,.96)*(1-smooth(2.0,2.9,L)*.9); coffee.position.y=mix(.24,1.50,level); coffee.scale.setScalar(mix(.93,1,level)); coffee.visible=L<3; steam.uniforms.power.value=smooth(4.2,.6,n)*.9; steam.mesh.visible=n<4.2;
-        const state=n<.6?0:n<4.5?1:2; bread.forEach((m,i)=>m.visible=i===state); crumbs.visible=n>=.6&&L<4.5; const rot=smooth(1.6,2.5,L); mould.count=Math.round(230*rot); mould.visible=rot>0; const eaten=smooth(3.9,3.3,L); food.visible=eaten>.02; food.scale.setScalar(Math.max(.02,eaten));
+        const level=n<=0?1:clamp(1/(1+Math.max(0,n-1)/9),.10,.96)*(1-smooth(2.0,2.9,L)*.9); coffee.position.y=mix(.24,1.50,level); coffee.scale.setScalar(mix(.93,1,level)); coffee.visible=L<3; steam.uniforms.power.value=smooth(4.2,.6,n)*.9; steam.mesh.visible=n<4.2;
+        const state=n<.6?0:n<4.5?1:2; bread.forEach((m,i)=>m.visible=i===state); crumbs.visible=n>=.6&&L<4.5; const rot=smooth(.75,2.4,L); mould.count=Math.round(230*rot); mould.visible=rot>0; const eaten=smooth(3.9,3.3,L); food.visible=eaten>.02; food.scale.setScalar(Math.max(.02,eaten));
         const on=night*(L<3.3?1:0); bulb.intensity=150*on; bulbMesh.material.color.setRGB(.55+2*on,.5+1.6*on,.42+.9*on); haze.material.opacity=.75*on; lit.forEach(m=>m.material.opacity=night);
-        grow(smooth(.9,3.9,L)*(museum?.8:1)); climb(smooth(3.35,4.9,L)*.85+.15*ruin,museum); light.visible=L<4.55; silk.opacity=.62*smooth(2.65,3.5,L); webs.forEach((w,i)=>w.visible=silk.opacity>.01&&(i<2?ruin<.4:!museum)); show.visible=museum; set.position.y=museum?.42:0; cup.position.x=museum?-3.75:-2.65; dish.position.x=museum?4.9:2.7; spots[0].position.x=cup.position.x; spots[1].position.x=dish.position.x; spots[2].visible=!museum;
+        grow(smooth(.5,3.6,L)*(museum?.8:1)); climb(smooth(3.35,4.9,L)*.85+.15*ruin,museum); light.visible=L<4.55; silk.opacity=.62*smooth(2.65,3.5,L); webs.forEach((w,i)=>w.visible=silk.opacity>.01&&(i<2?ruin<.4:!museum)); show.visible=museum; set.position.y=museum?.42:0; cup.position.x=museum?-3.75:-2.65; dish.position.x=museum?4.9:2.7; spots[0].position.x=cup.position.x; spots[1].position.x=dish.position.x; spots[2].visible=!museum;
         frame.visible=glass.visible=ruin<.42; bricks.visible=ruin>.02; bricks.count=Math.round(S.bricks.length*(1-.62*ruin));
         const autumn=smooth(3.15,3.35,L)*smooth(3.65,3.55,L), snow=smooth(3.55,3.68,L)*smooth(3.95,3.85,L); winter.value=snow; leafy.color.set('#5f9a3c').lerp(B.set('#e0762a'),autumn).multiply(A).multiplyScalar(1.25); crowns.forEach(m=>{ m.count=Math.round(crown.length*(1-snow*.97)); }); trees.forEach(({ g,s },i)=>g.scale.setScalar(s*(1+.75*smooth(3.9,5.6,L)+.5*ruin)));
         sun.shadow.needsUpdate=true; }

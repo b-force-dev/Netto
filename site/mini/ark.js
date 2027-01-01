@@ -133,20 +133,21 @@ export function ark(root,kit) {
   batch(all,blade,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.9 }),3000).update(3000,(o,i)=>{ const j=Math.floor(i/12), z=5.5-24*rnd(j*1.7)**1.4, a=rnd(i+9)*6.3, w=.17*Math.sqrt(rnd(i+50)); o.position.set((rnd(j*2.3+4)-.5)*(12+(5.5-z)*.9)+w*Math.sin(a),-.01,z+w*Math.cos(a)); o.rotation.set(.5*(rnd(i+5)-.2),a,0,'YXZ'); o.scale.set(1.1,.35+.6*rnd(i+3),1); return ['#8aa94a','#7c9f45','#a3ac50','#6f9a45'][j%4]; });
 
   // De ark draait en schaalt om de voet van de loopplank; daar staan de dieren.
-  const yard=group(all,1.15,0,-.6), ship=group(yard), cut={ value:5 }, form=hull(ship,cut);
+  // Hoe langer het schip, hoe verder we achteruit lopen: alles samen wordt kleiner.
+  const lot=group(all), yard=group(lot,1.15,0,-.6), ship=group(yard), cut={ value:5 }, form=hull(ship,cut);
   mesh(ship,stem(),skin); const back=mesh(ship,sternpost(),skin), door=mesh(ship,gate(),skin,DOOR,0,0);
   const ribs=mesh(ship,frames(),new THREE.MeshStandardMaterial({ vertexColors:true,transparent:true,roughness:.8 })); ribs.renderOrder=2;
   const pane=batch(ship,new THREE.BoxGeometry(.34,.36,.03),'#1d100c',240), sash=batch(ship,bake((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#8a4f27',s*.19,0,0,.06,.46,.08); box(g,'#8a4f27',0,s*.20,0,.44,.06,.08); } box(g,'#d6a566',-.40,0,.0,.30,.42,.04); }),skin,240);
   const logs=batch(ship,new THREE.CylinderGeometry(.17,.17,3.0,12).rotateX(Math.PI/2),'#8a5c36',150);
   const shade=blot(ship,1,1,'#14301c',.62,-LIFT+.012);
 
-  const herd=[], put=(m,x,z,turn,size,w,d)=>{ const g=group(all,x,0,z); g.rotation.y=turn; g.add(m); m.scale.setScalar(size); blot(g,w,d,'#17301a',.55,.012); herd.push(g); return g; };
+  const herd=[], put=(m,x,z,turn,size,w,d)=>{ const g=group(lot,x,0,z); g.rotation.y=turn; g.add(m); m.scale.setScalar(size); blot(g,w,d,'#17301a',.55,.012); herd.push(g); return g; };
   const el=[makeElephant(),makeElephant()], tall=giraffe(), slow=tortoise();
   put(el[0].g,2.5,-.2,-1.72,.80,.62,1.0); put(el[1].g,3.2,-1.6,-1.80,.74,.6,.95);
   const necks=[[4.15,-.75,-1.62,.86],[4.6,-2.4,-1.9,.80]].map(([x,z,r,s])=>put(new THREE.Mesh(tall,skin),x,z,r,s,.42,.75));
   const pair=[[1.75,2.35,-1.95,.66],[2.8,2.6,-1.75,.56]].map(([x,z,r,s])=>put(new THREE.Mesh(slow,skin),x,z,r,s,.32,.40));
 
-  let len=36, goal=36, open=5, wide1=5, shown='', first=true, bare=true;
+  let len=36, goal=36, back2=1, away=1, open=5, wide1=5, shown='', first=true, bare=true;
   function lay() {
     const long=len+6, k=len/long, turn=.225+.75*(6/(len+6)); // korte ark meer van opzij, lange loopt weg naar de horizon
     form(long); back.position.x=long; ship.scale.setScalar(k); ship.position.y=LIFT*k;
@@ -159,10 +160,11 @@ export function ark(root,kit) {
   }
   return {
     height:8.7,width:10.2,dir:[0,3.05,10],look:[.05,.3,0],halo:'#ffd98a',
-    set(n) { bare=!n; goal=n?tamed(n/6,70,330):36; },
+    set(n) { bare=!n; goal=n?tamed(n/6,170,330):36; away=n?clamp((n/54)**-.34,.16,1):1; },
     update(t,dt) {
       if (first) { const glow=scene.children.find(o=>o.isSprite); if (glow) glow.visible=false; }
       const k=first?1:glide(dt,5); len*=(goal/len)**k; if (Math.abs(goal/len-1)<.002) len=goal;
+      back2+=(away-back2)*k; if (Math.abs(away-back2)<.001) back2=away; lot.scale.setScalar(back2); lot.position.set(.9*(1-back2),0,1.6*(1-back2));
       const end=bare?3.9:len+9; wide1+=(end-wide1)*(first?1:glide(dt,6)); if (Math.abs(end-wide1)<.03) wide1=end;
       cut.value=wide1; ribs.visible=wide1<11; back.visible=wide1>len+6; first=false;
       const key=len.toFixed(3)+wide1.toFixed(2)+bare; if (key!==shown) { shown=key; lay(); }

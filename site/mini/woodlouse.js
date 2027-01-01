@@ -141,7 +141,8 @@ export function woodlouse(root,kit) {
   function frame(s,scale,into) { const f=clamp(s/D,0,list.length-2), i=Math.floor(f), a=list[i], b=list[i+1], prev=list[Math.max(0,i-2)], next=list[Math.min(list.length-1,i+3)]; P.copy(a.p); if (!b.cut) P.lerp(b.p,f-i); if (s<0) P.addScaledVector(X.subVectors(list[0].p,list[6].p).normalize(),-s); X.subVectors(a.cut||prev.cut?a.p:prev.p,next.cut?b.p:next.p).normalize(); Y.copy(a.up); Y.addScaledVector(X,-Y.dot(X)).normalize(); Z.crossVectors(X,Y); into.makeBasis(X,Y,Z).setPosition(P); into.scale(Q.set(scale,scale,scale)); return into; }
   let raw=0, now=0, size=0, open=0, one=0, slow=1, shown='', pool, first=true, began=false; const bank=new THREE.Matrix4(), local=new THREE.Matrix4(), turn=new THREE.Matrix4();
   const legsOf=n=>n<=EXACT?n:Math.min(MOST,Math.round(EXACT+(MOST-EXACT)*Math.log10(n/EXACT)/Math.log10(999999999/EXACT)));
-  const sizeOf=n=>mix(.37,1.42,1/(1+(Math.max(3,n/2)/8)**1.1));
+  // Meer poten: smallere ringen dichter op elkaar, zodat het lijf lang een gewone pissebed blijft en pas ver weg een trein wordt.
+  const snug=k=>clamp(1.6/(1+k/8),.5,1), sizeOf=n=>mix(.37,1.42,1/(1+(Math.max(3,n/2)/8)**1.1));
 
   return {
     width:5.2,height:5.5,dir:[0,.36,1],look:[.05,.98,0],halo:'#6b9a5c',
@@ -156,7 +157,7 @@ export function woodlouse(root,kit) {
       // Opgerold wiebelt hij zachtjes heen en weer.
       if (curl.visible) { const r=1.42*(1-open)+.001, roll=.13*Math.sin(t*.7); curl.position.set(.05-roll*r,height(.05,.55)+r*.97,.55); curl.rotation.y=-1.08; orbit.rotation.z=.30+roll; curl.scale.setScalar(r); }
       if (!beast.visible) return;
-      const count=Math.max(3,Math.ceil(n/2)), c=size*mix(.55,1,open), p=PITCH*c, len=(count+1.9)*p, stroll=count<40?.16*Math.sin(t*.42)*(1-one):0, s0=Math.max(.25,2.55-len*.5)+stroll;
+      const count=Math.max(3,Math.ceil(n/2)), c=size*mix(.55,1,open), q0=snug(count), p=PITCH*c*q0, len=count*p+1.9*PITCH*c, stroll=count<40?.16*Math.sin(t*.42)*(1-one):0, s0=Math.max(.25,2.55-len*.5)+stroll;
       step.value=t*(count<40?3.4*(1-one):4.2);
       // Eén poot: het hele lijf hangt erboven en hinkelt, met een zucht tussen elke sprong.
       const beat=dt?(t*.95)%1:.0, air=beat<.42?Math.sin(beat/.42*Math.PI):0, squash=one*(beat>=.42&&beat<.62?Math.sin((beat-.42)/.2*Math.PI)*.09:0); beast.position.y=one*c*(1.02+.55*air-squash); beast.rotation.set(one*.10*Math.sin(t*1.1),0,0);
@@ -165,14 +166,14 @@ export function woodlouse(root,kit) {
       const wide=i=>1-.27*Math.exp(-i/1.15)-.20*Math.exp(-(count-1-i)/1.0), droop=one*.16;
       for (let i=0; i<count; i++) {
         frame(s0+(i+1)*p,c,M); if (one) { local.makeRotationZ(-droop*(1-i)); M.multiply(local); }
-        const w=wide(i), seg=segs[i<FINE?0:1], j=i<FINE?i:i-FINE; local.makeScale(1,.80+.20*w,w); turn.multiplyMatrices(M,local); seg.setMatrixAt(j,turn); seg.setColorAt(j,tint.setScalar(.92+.16*rnd(i*3+1)));
+        const w=wide(i), seg=segs[i<FINE?0:1], j=i<FINE?i:i-FINE; local.makeScale(q0,.80+.20*w,w); turn.multiplyMatrices(M,local); seg.setMatrixAt(j,turn); seg.setColorAt(j,tint.setScalar(.92+.16*rnd(i*3+1)));
         // Eerst de paren van voren naar achteren; de laatste poot kan alleen staan. Bij één of twee poten zitten ze in het midden.
         const mine=n<=2?(i===1?n:0):Math.min(2,Math.max(0,n-i*2)), fan=.55*Math.exp(-i/1.6)-.60*Math.exp(-(Math.ceil(n/2)-1-i)/1.6);
-        for (let q=0; q<mine; q++) { const side=q?-1:1, set=legs[i<FINE?0:1], at=i<FINE?a++:b++; local.makeRotationY(side>0?0:Math.PI); if (one&&n===1) { bank.makeRotationX(one*Math.PI*.5).scale(Q.set(1.5,1,1.5)); bank.setPosition(0,one*.86,-one*.40); local.multiply(bank); } else { bank.makeRotationY(fan*side); local.premultiply(bank); } bank.makeScale(1,1,.90+.10*w); local.multiply(bank); turn.multiplyMatrices(M,local); set.setMatrixAt(at,turn); set.geometry.attributes.gait.setXY(at,-i*.95+(q?Math.PI:0),side); }
+        for (let q=0; q<mine; q++) { const side=q?-1:1, set=legs[i<FINE?0:1], at=i<FINE?a++:b++; local.makeRotationY(side>0?0:Math.PI); if (one&&n===1) { bank.makeRotationX(one*Math.PI*.5).scale(Q.set(1.5,1,1.5)); bank.setPosition(0,one*.86,-one*.40); local.multiply(bank); } else { bank.makeRotationY(fan*side); local.premultiply(bank); } bank.makeScale(.35+.65*q0,1,.90+.10*w); local.multiply(bank); turn.multiplyMatrices(M,local); set.setMatrixAt(at,turn); set.geometry.attributes.gait.setXY(at,-i*.95+(q?Math.PI:0),side); }
       }
       legs[0].count=a; legs[1].count=b; for (const m of [...segs,...legs]) { m.instanceMatrix.needsUpdate=true; if (m.instanceColor) m.instanceColor.needsUpdate=true; } for (const m of legs) m.geometry.attributes.gait.needsUpdate=true;
       const put=(m,s,rot)=>{ frame(s,c,M); if (rot) M.multiply(local.makeRotationZ(rot)); m.matrixAutoUpdate=false; m.matrix.copy(M); };
-      put(face,s0+.46*p,-one*.55); face.matrix.multiply(local.makeScale(.90,.92,.90)); put(rear,s0+(count+.55)*p,one*.42);
+      put(face,s0+p-.54*PITCH*c,-one*.55); face.matrix.multiply(local.makeScale(.90,.92,.90)); put(rear,s0+count*p+.55*PITCH*c,one*.42);
       feel.forEach((m,i)=>{ const s=i?1:-1; m.rotation.set(0,s*(.10*Math.sin(t*1.3+i*1.7)),.14*Math.sin(t*1.7+i*2)*(1-one)-one*1.0); });
     },
   };

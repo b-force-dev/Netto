@@ -73,7 +73,7 @@ function copper(u) {
 }
 
 /* ---------- trap ---------- */
-const climb=n=>{ const h=.054*Math.min(n,1e5)**.796; return n>1e5?h*Math.min(1,Math.pow(Math.min(n,5e5)/1e5,Math.log(MOON/h)/Math.log(5))/(MOON/h))*(MOON/h):h; };
+const climb=n=>{ const h=.043*Math.min(n,1e5)**.796; return n>1e5?h*Math.min(1,Math.pow(Math.min(n,5e5)/1e5,Math.log(MOON/h)/Math.log(5))/(MOON/h))*(MOON/h):h; };
 const radius=h=>{ const e=h-7.7; return mix(mix(.52,.225,smooth(4.9,6.0,h)),.235,smooth(6.9,7.5,h))+.045*(e>30?e:Math.log(1+Math.exp(e*1.6))/1.6); };
 const EDGE=15, FINE=.03, GROW=Math.log(1.01), TABLE=(()=>{ const out=[0]; let h=0, a=0; for (let i=1; i<1010; i++) { const n=i<=500?i*FINE:EDGE*Math.exp((i-500)*GROW); a+=(n-h)*Math.PI/radius((n+h)/2); h=n; out.push(a); } return out; })();
 const slot=h=>h<=EDGE?h/FINE:500+Math.log(h/EDGE)/GROW, turnAt=h=>{ const q=clamp(slot(h),0,1008), i=Math.floor(q); return mix(TABLE[i],TABLE[i+1],q-i); };

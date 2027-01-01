@@ -12,7 +12,7 @@ import { noise } from './anatomy.js';
 import { peak, alpine } from './summit.js';
 
 // Alles in rijtuiglengtes. PITCH is een rijtuig met zijn koppeling.
-const DIR=[-.66,.36,1], PITCH=1.05, HEAD=5.2, ROWS=7, IDLE=9, MOST=150, RISE=.075, FLOOR=-4.3;
+const DIR=[-.66,.36,1], PITCH=1.05, HEAD=5.2, ROWS=7, IDLE=9, FINE=24, SHRINK=190, RISE=.075, FLOOR=-4.3;
 const wide=i=>8-.35*i, rowZ=(i,x)=>i?-5.3-3.3*(i-1)+.008*x*x:1.2-2.7*Math.sin(x*Math.PI/16)**2, gully=z=>1.7+.9*Math.sin(z*.33);
 
 function layout() {
@@ -100,6 +100,8 @@ function carriage(kind) {
       const a=group(g,0,base+tall+.02,-.12); for (const s of [-1,1]) { const l=box(a,'#4a4d57',s*.03,.035,.02,.007,.007,.15); l.rotation.x=-.5; } box(a,'#4a4d57',0,.075,.085,.13,.008,.014); }
   });
 }
+// Hetzelfde rijtuig voor verderop, in een paar vlakken.
+const distant=()=>join([['#d3202a',.265,.285,.93,.2275],['#c9ced6',.23,.03,.90,.383],['#ffffff',.269,.014,.93,.155],['#1c2233',.273,.1,.86,.26],['#d3202a',.279,.102,.05,.26,-.19],['#d3202a',.279,.102,.05,.26,.19],['#2b2b33',.21,.07,.86,.05],['#26262e',.16,.18,1.05,.2]].map(([c,w,h,d,y,z=0])=>[new THREE.BoxGeometry(w,h,d).translate(0,y,z),c]));
 const conifer=()=>{ const L=[[new THREE.CylinderGeometry(.035,.05,.22,5).translate(0,.1,0),'#6a4c38']]; for (const [y,r,h,c] of [[.36,.27,.46,'#2f6b4a'],[.62,.21,.42,'#38794f'],[.88,.14,.4,'#468a58']]) { const g=new THREE.ConeGeometry(r,h,8,1).translate(0,y,0), p=g.attributes.position; for (let i=0;i<p.count;i++) if (p.getY(i)<y-h*.3) p.setY(i,p.getY(i)+(i%2?.04:-.03)); L.push([g,c]); } return join(L); };
 const chalet=()=>bake((g,{ box,plate })=>{ box(g,'#f3ead8',0,.12,0,.56,.26,.44); box(g,'#8a5a3a',0,.33,0,.58,.2,.46); const r=plate(g,'#5b4a4a',[[-.42,.4],[0,.66],[.42,.4],[.42,.45],[0,.72],[-.42,.45]],.62,.005); const gable=plate(g,'#7a4d31',[[-.29,.42],[0,.63],[.29,.42]],.44,0); for (const x of [-.16,0,.16]) box(g,'#3b4256',x,.33,.235,.07,.08,.01); box(g,'#3b4256',-.12,.13,.225,.08,.08,.01); box(g,'#7a4d31',.12,.1,.225,.09,.19,.01); box(g,'#c1884f',0,.26,.29,.6,.03,.12); });
 function portal() {
@@ -110,14 +112,14 @@ function portal() {
 let shapes;
 export function train(root,kit,item={}) {
   mood(root,{ sky:1.5,key:3.1,rim:1.9,skyColor:'#e6f1ff',groundColor:'#7c8f86',keyColor:'#fff0d2',rimColor:'#a9ccff',from:[-6,9,6] });
-  way??=layout();
+  way??=layout(); const reach=(way.L-10-HEAD)/PITCH, most=Math.floor(reach/(1-reach/SHRINK)); // zoveel rijtuigen passen er tot de tunnel boven
   const { group,mesh,batch }=kit, home=!!item.signs, B=way.span, first=B[0];
   shapes??=(()=>{
     const stone=B.map(([a,b],i)=>i?arches(a-.2,b+.2,3,-2.9,.44,.26):arches(a-.35,b+.35,7,-5.6,.54,.44)), bed=[], S0=2.2, S1=way.L-20;
     bed.push([sweep(S0,S1,[[-.32,-.12],[-.2,-.005],[.2,-.005],[.32,-.12]],4),'#8d8377']); for (const u of [-.09,.09]) bed.push([sweep(S0,S1,slab(u-.013,u+.013,-.01,.026),4),'#5b5560',{ gloss:.5 }]);
     B.forEach(([a,b],i)=>{ const u=i?.22:.27, o=i?.2:.35; for (const s of [-1,1]) { bed.push([sweep(a-o,b+o,slab(s*u-.05,s*u+.05,-.13,-.05),3),'#e4dac6'],[sweep(a-o,b+o,slab(s*u-.028,s*u+.028,-.05,i?.03:.055),3),'#cfc3ae']); } });
     const ties=[]; for (let s=S0;s<S1;s+=.17) ties.push(s);
-    return { stone,bed:join(bed),land:terrain(),front:terrain(70,24,v=>110-88*v**.6,v=>120-60*v,()=>-20),cars:[carriage('kop'),carriage('mid')],tree:conifer(),chalet:chalet(),portal:portal(),ties,peaks:[peak(3),peak(11)] };
+    return { stone,bed:join(bed),land:terrain(),front:terrain(70,24,v=>110-88*v**.6,v=>120-60*v,()=>-20),cars:[carriage('kop'),carriage('mid'),distant()],tree:conifer(),chalet:chalet(),portal:portal(),ties,peaks:[peak(3),peak(11)] };
   })();
   const S=shapes, skin=matte({ roughness:.72 }), world=group(root), scene=root.parent, o3=new THREE.Object3D(), p0=V(), p1=V();
   const fog=scene.fog=new THREE.Fog(scene.background,10,60); let size=1;
@@ -142,21 +144,22 @@ export function train(root,kit,item={}) {
   if (home) { const g=group(world), w=(first[1]-first[0]+.7)/7; for (const [m,k,y] of [['+',2,-.7],['×',3,-.7],['÷',4,-.7],['=',5,-.7]]) { const s=first[0]-.35+w*k, q=group(g); face(q,s); q.rotation.y-=Math.PI/2; const out=way.side[Math.round(s/way.step)]; const f=Math.sign(out.z)*.285; q.position.x+=out.x*f; q.position.z+=out.z*f; kit.sign(q,'#7a6c5a',m,0,y,0,.4,.06); } }
 
   /* ---------- de trein ---------- */
-  const red=matte({ roughness:.5 }), heads=batch(world,S.cars[0],red,2), mids=batch(world,S.cars[1],red,MOST);
-  const seat=(o,s,flip)=>{ way.at(s-.33,p0); way.at(s+.33,p1); o.position.copy(p0).add(p1).multiplyScalar(.5); o.position.y+=.024; const d=p0.sub(p1); if (flip) d.negate(); o.rotation.set(-Math.atan2(d.y,Math.hypot(d.x,d.z)),Math.atan2(d.x,d.z),0,'YXZ'); };
-  const box=framing(world,DIR,6.8,5.6), most=Math.floor((way.L-10-HEAD)/PITCH), mix=(a,b,k)=>a+(b-a)*k, idle=home?26:IDLE;
+  const red=matte({ roughness:.5 }), heads=batch(world,S.cars[0],red,2), mids=batch(world,S.cars[1],red,FINE), rear=batch(world,S.cars[2],red,most);
+  // Hoe langer de trein, hoe kleiner elk rijtuig naast de berg: het aantal blijft precies kloppen en er is geen lengte waarbij hij opeens niet meer groeit.
+  let small=1; const seat=(o,s,flip)=>{ way.at(s-.33*small,p0); way.at(s+.33*small,p1); o.scale.set(small**.6,small**.6,small); o.position.copy(p0).add(p1).multiplyScalar(.5); o.position.y+=.024; const d=p0.sub(p1); if (flip) d.negate(); o.rotation.set(-Math.atan2(d.y,Math.hypot(d.x,d.z)),Math.atan2(d.x,d.z),0,'YXZ'); };
+  const box=framing(world,DIR,6.8,5.6), mix=(a,b,k)=>a+(b-a)*k, idle=home?26:IDLE;
   let want=idle, now=idle, start=true, was=-1;
   return {
     height:5.8,width:6.9,dir:DIR,look:[0,0,0],halo:'#cfe3ff',
     set(n) { want=n?Math.max(1,Math.min(most,n)):idle; },
     update(t,dt) {
       now+=(want-now)*(start?1:glide(dt,3.4)); if (Math.abs(want-now)<.04) now=want; start=false; flow.value=t;
-      const n=Math.max(1,Math.round(now)), s0=HEAD-.9*Math.sin(t*.13), tail=n>1&&HEAD+n*PITCH<end;
-      heads.update(tail?2:1,(o,i)=>seat(o,s0+(i?(n-1)*PITCH:0),!!i)); mids.update(Math.max(0,n-1-(tail?1:0)),(o,i)=>seat(o,s0+(i+1)*PITCH));
+      const n=Math.max(1,Math.round(now)); small=1/(1+now/SHRINK); const step=PITCH*small, s0=HEAD-.9*Math.sin(t*.13), tail=n>1&&HEAD+n*step<end, middle=Math.max(0,n-1-(tail?1:0));
+      heads.update(tail?2:1,(o,i)=>seat(o,s0+(i?(n-1)*step:0),!!i)); mids.update(Math.min(FINE,middle),(o,i)=>seat(o,s0+(i+1)*step)); rear.update(Math.max(0,middle-FINE),(o,i)=>seat(o,s0+(i+1+FINE)*step));
       if (now!==was) {
         was=now; // Eerst het viaduct van dichtbij, daarna steeds meer van de berg.
-        const a=smooth(4,22,now), b=smooth(16,most*.92,now), f=(p,q,r)=>mix(mix(p,q,a),r,b), top=RISE*(HEAD+now*PITCH);
-        const s=box([[f(-8.2,-7.8,-10),f(.6,8.4,10),f(-2.7,-3.6,-3.6),f(1.1,2.0,top+1.6),f(-1,-3,-2-.155*now),f(1.6,2,2.4)]]);
+        const long=now*small, a=smooth(4,22,long), b=smooth(16,reach*.92,long), f=(p,q,r)=>mix(mix(p,q,a),r,b), top=RISE*(HEAD+long*PITCH);
+        const s=box([[f(-8.2,-9.3,-10),f(.6,8.4,10),f(-2.7,-3.6,-3.6),f(1.1,2.0,top+1.6),f(-1,-3,-2-.155*long),f(1.6,2,2.4)]]);
         size=s;
       }
     },

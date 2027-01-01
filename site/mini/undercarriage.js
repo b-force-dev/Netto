@@ -16,8 +16,8 @@ const wheel=()=>bake((g,{ lathe,disc,ball })=>{
 const strut=()=>bake((g,{ rod,box,ball })=>{ // van y = 0 (as) tot y = 1
   shine(rod(g,'#d5dbe6',[0,0,0],[0,.55,0],.13),.7); shine(rod(g,'#eef1f6',[0,.45,0],[0,1,0],.2),.4); shine(rod(g,'#aab3c2',[.12,.2,0],[.75,.96,0],.075),.4); ball(g,'#8f98a8',0,0,0,.2,.05,.2);
 });
-/* Verdeelt n wielen: twee aan de neus, de rest in blokken onder romp en vleugels. Bij 22 staat het echte landingsgestel er: 2 + 4 + 4 + 6 + 6. */
-function layout(n) {
+/* Verdeelt n wielen: twee aan de neus, de rest in blokken onder romp en vleugels. Elk blok krijgt er zo'n vier, dus bij elk aantal hangt er een net onderstel; alleen de uitslag toont de echte groepen. */
+function layout(n,real) {
   if (!n) return { wheels:[],legs:[] };
   const wheels=[], legs=[], put=(x,z,count,top)=>{ if (!count) return; const axles=Math.ceil(count/2), gap=1.72; legs.push([x,z,top,axles]); for (let i=0; i<count; i++) { const a=Math.floor(i/2), pair=i===count-1&&count%2?0:(i%2?1:-1)*.62; wheels.push([x+(a-(axles-1)/2)*gap,z+pair]); } };
   if (n===1) { put(34,0,1,-4.4); return { wheels,legs }; }
@@ -27,8 +27,8 @@ function layout(n) {
   // Vakken in volgorde van gebruik: [x, z, bovenkant van de poot].
   const bays=[[36.8,-2.5,-4.3],[36.8,2.5,-4.3],[32.9,-6.3,-2.7],[32.9,6.3,-2.7]], more=[]; for (const x of [28,43.6,20.5,13.5]) for (const z of [-1.9,1.9]) more.push([x,z,-4.1]);
   for (const z of [10.6,14.9,19.3,23.6,28,32.4]) for (const s of [-1,1]) more.push([30.6+z*.5,s*z,-2.2+z*.075]);
-  const count=left<=56?4:Math.min(bays.length+more.length,Math.ceil(left/12)), use=[...bays,...more].slice(0,Math.ceil(count/2)*2), share=use.map(()=>0);
-  if (count===4) { let q=0; while (left>0) { const i=[0,1,2,3,0,1,2,3,0,1,2,3][q++%12], take=Math.min(2,left); share[i]+=take; left-=take; } }
+  const count=real?4:Math.min(bays.length+more.length,2*Math.ceil(left/8)), use=[...bays,...more].slice(0,count), share=use.map(()=>0);
+  if (real) { let q=0; while (left>0) { const i=[0,1,2,3,0,1,2,3,0,1,2,3][q++%12], take=Math.min(2,left); share[i]+=take; left-=take; } }
   else { let q=0; while (left>0) { const take=Math.min(2,left); share[q++%use.length]+=take; left-=take; } }
   use.forEach(([x,z,top],i)=>put(x,z,share[i],top));
   return { wheels,legs };
@@ -59,7 +59,7 @@ export function overhead(root,kit) {
   const drift=clouds(root,'#dfeeff',[[4.6,5.6,-8,1.5],[-4.8,1.0,-9,1.7]]);
   const craft=group(group(root),0,0,0), body=group(craft,-25*M,0,0); body.scale.setScalar(M); craft.rotation.y=.86; for (const g of [plane.shell,plane.lid]) mesh(body,g,livery());
   const wheels=batch(body,shapes.wheel,paint,MOST), poles=batch(body,shapes.strut,paint,80), beams=batch(body,new THREE.BoxGeometry(1,.2,.22),'#aab3c2',80), doors=batch(body,new THREE.BoxGeometry(1,1,.07),'#8fa0bb',160);
-  let plan=layout(0), n=0, out=0, spin=0;
+  let plan=layout(0), n=0, echt=false, out=0, spin=0;
   function lay() {
     const low=DOWN+R+(1-out)*2.6, k=Math.max(.001,out);
     wheels.update(plan.wheels.length,(o,i)=>{ const [x,z]=plan.wheels[i]; o.position.set(x,low,z); o.rotation.z=spin; o.scale.setScalar(k); });
@@ -69,7 +69,7 @@ export function overhead(root,kit) {
   }
   return {
     height:6.6,width:tall?7.0:7.6,dir:[-.8,-4.7,8.8],look:[.1,.1,0],halo:'#a9d6ff',
-    set(v) { if (v===n) return; if (!n||!v) out=0; else out=Math.min(out,.72); n=v; plan=layout(count(v)); lay(); },
+    set(v,real) { if (v===n&&!!real===echt) return; echt=!!real; if (!n||!v) out=0; else out=Math.min(out,.72); n=v; plan=layout(count(v),echt&&v<=56); lay(); },
     update(t,dt) {
       const k=glide(dt,5); out=n?out+(1-out)*k:0; spin=(spin+dt*3)%tau; if (n&&(dt||out===1)) lay();
       craft.position.set(.05*Math.sin(t*.5),.06*Math.sin(t*.8),0); craft.rotation.x=.022*Math.sin(t*.6); craft.rotation.z=-.05+.01*Math.sin(t*.7); drift(t);

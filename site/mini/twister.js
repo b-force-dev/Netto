@@ -100,9 +100,11 @@ export function twister(root) {
   const flying=[
     ...cloths.map((m,i)=>({ m,home:m,from:1.78+.07*i,r:12+i*2,y:12+i*3,a:.95+i*tau/4,s:1.5 })),
     { m:put(root,P.cow()),rest:[7.4,0,15.5],turn:-1.05,from:2.02,r:17,y:16.5,a:.95-tau/8,s:1.9 },
-    { m:put(root,P.tractor()),rest:[-1.6,0,1.2],turn:-.45,from:2.16,r:20,y:10.5,a:.95+tau*3/8,s:1.7 },
-    { m:put(root,P.houseRoof()),rest:[hx,P.WALL+.15,hz],turn:0,from:2.24,r:20,y:19,a:.95-tau*3/8,s:1 },
-    { m:put(root,P.barnRoof()),rest:[bx,5.35,bz],turn:0,from:2.3,r:21,y:22,a:.95+tau/8,s:.95 },
+    { m:put(root,P.tractor()),rest:[-1.6,0,1.2],turn:-.45,from:2.14,r:20,y:10.5,a:.95+tau*3/8,s:1.7 },
+    { m:put(root,P.houseRoof()),rest:[hx,P.WALL+.15,hz],turn:0,from:2.98,r:20,y:19,a:.95-tau*3/8,s:1 },
+    { m:put(root,P.barnRoof()),rest:[bx,5.35,bz],turn:0,from:2.46,r:21,y:22,a:.95+tau/8,s:.95 },
+    // Hoe harder het waait, hoe meer koeien.
+    ...[[-4.5,14.5,2.30,15,8,.30],[13.2,10.5,2.64,23,14,.57],[-14.5,11,2.82,17,25,.80],[3.2,8.6,3.16,24,20,.02]].map(([x,z,from,r,y,a],i)=>({ m:put(root,P.cow()),rest:[x,0,z],turn:i*1.9,from,r,y,a:.95+a*tau,s:1.7 })),
   ];
   for (const f of flying.slice(0,4)) { const at=line.localToWorld(V(f.m.position.x,2.45,0)); line.updateMatrixWorld(true); at.copy(V(f.m.position.x,2.45,0)).applyMatrix4(line.matrixWorld); f.rest=at.toArray(); f.turn=.38; root.add(f.m); }
 
@@ -140,10 +142,10 @@ export function twister(root) {
       u.time.value=t; u.turn.value=T; u.gust.value=blow; u.swirl.value=.15*s.on*smooth(.8,1.8,l)+.85*smooth(1.7,3.4,l); u.dim.value=.9*smooth(1.5,3.3,l);
       flap.value=smooth(.35,2.1,l)*.95+.03*s.on;
       sun.intensity=5.2*(1-.38*smooth(1.5,3.4,l)); wheel.rotation.z=-T*2.2*smooth(.2,1.6,l)-.2;
-      foliage.count=Math.round(1500*(1-.93*smooth(1.7,2.7,l)));
+      foliage.count=Math.round(1500*(1-.93*smooth(1.7,3.5,l)));
 
       // Slurf, stof en splinters.
-      own.reach.value=Math.max(.02,reach); own.power.value=smooth(1.6,1.8,l); own.size.value.set(2.2+2.6*smooth(1.9,3.4,l)+5.2*smooth(3.4,8.5,l),30+16*wild+16*sky,CEIL+3);
+      own.reach.value=Math.max(.02,reach); own.power.value=smooth(1.6,1.8,l); own.size.value.set(1.7+5.0*smooth(1.7,4.1,l)+3.3*smooth(3.4,8.5,l),19+36*wild+9*sky,CEIL+3);
       cloud.power.value=smooth(1.85,2.2,l)*(1-.45*sky); cloud.ring.value.set(5+6*smooth(1.9,3.6,l)+7*sky,4+9*wild+9*sky,3.4+2.6*wild+2.6*sky);
       for (const m of [...tube,skirt]) m.visible=own.power.value>.005; skirt.visible=cloud.power.value>.005;
       bits.field.value.set(8+6*wild+5*sky,10+26*wild,.9+.5*wild); wood.geometry.instanceCount=Math.round(420*smooth(1.9,3.6,l)); wood.visible=wood.geometry.instanceCount>0;

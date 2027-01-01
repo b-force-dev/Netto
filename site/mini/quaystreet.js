@@ -160,7 +160,7 @@ function sea(u) {
 const once={}, make={ house:houseShape,land:landShape,cap:capShape,props,lamp:lampShape,arch:archShape,man:walker,gull:gullShape,mouse:mouseShape,boatA:()=>trawler('#2f6f8f','#f3ead8'),boatB:()=>trawler('#c9483a','#f3ead8'),abroad,grit,ripples }, S=key=>once[key]??=make[key]();
 /* Lengte in beeld. Van een voordeur weet iedereen hoe groot hij is; daarom groeit het stadje een stuk met de gok mee en ziet de straat er
    van 20 cm tot 150 m overal gewoon uit. Op ware grootte: 1 cm, 40 tot 150 meter en het echte antwoord bij de onthulling. Daarboven krimpt de wereld. */
-const KNOTS=[[.01,.01],[.06,.17],[.20,1.1],[.60,2.85],[7,5.15],[40,40]].map(q=>q.map(Math.log));
+const KNOTS=[[.01,.01],[.06,.17],[.20,.95],[.60,2.1],[2,3.75],[7,6.4],[40,40]].map(q=>q.map(Math.log));
 const shown=m=>{ if (m<40) { const x=Math.log(m), i=Math.max(1,KNOTS.findIndex(q=>x<=q[0])), [a,b]=[KNOTS[i-1],KNOTS[i]]; return Math.exp(mix(a[1],b[1],(x-a[0])/(b[0]-a[0]))); } return m<=TRUE?m:TRUE+(LAST-TRUE)*Math.log(m/TRUE)/Math.log(9999.99/TRUE); };
 const curl=L=>L<=TRUE?0:tau*.80*((L-TRUE)/(LAST-TRUE))**1.5/L;
 const wayWide=L=>Math.min(5,.62*L+.02*Math.min(1,L)), storey=w=>2.6*smooth(1.2,2.0,w);

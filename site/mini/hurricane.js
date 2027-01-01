@@ -153,7 +153,7 @@ export function hurricane(root,kit,item) {
     set(v) { n=v; },
     update(t,dt) {
       if (first) { const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
-      const k=first?1:glide(dt,2.8), go=(key,to)=>{ s[key]+=(to-s[key])*k; if (Math.abs(to-s[key])<5e-4) s[key]=to; }; first=false; go('x',n?Math.log10(n):1.08); go('on',n?1:0); const x=s.x, v=10**x, force=v*v/(v*v+170*170), look=mix(0,x,smooth(0,1,s.on)); // zonder gok: een briesje bij zonsondergang
+      const k=first?1:glide(dt,2.8), go=(key,to)=>{ s[key]+=(to-s[key])*k; if (Math.abs(to-s[key])<5e-4) s[key]=to; }; first=false; go('x',n?Math.log10(n):1.08); go('on',n?1:0); const x=s.x, v=10**x, force=v*v/(v*v+400*400), look=mix(0,x,smooth(0,1,s.on)); // zonder gok: een briesje bij zonsondergang
       let i=1; while (i<DAY.length-1&&DAY[i][0]<look) i++; const P=DAY[i-1], Q=DAY[i], q=smooth(P[0],Q[0],look), at=j=>mix(P[j],Q[j],q); for (const [j,c] of tones) c.value.set(P[j]).lerp(c2.set(Q[j]),q);
       const pace=.35+2.1*force+.5*smooth(3,6,x); run+=dt*pace; u.uTime.value=t; u.uRun.value=run; u.uSpin.value+=dt*(.0025+.018*force+.03*smooth(3,6,x)); u.uRoll.value+=dt*(.75+1.1*force); u.uForce.value=force; u.uFog.value=at(10); u.uCover.value=at(11); u.uWarp.value=smooth(6.4,8.6,x);
       u.uSwell.value=.28+.25*smooth(0,1.6,x)+3.3*force; u.uLevel.value=.62*force; u.uEdge.value=x<3.3?-500:mix(-62,95,smooth(3.35,5.3,x)**1.0); u.uStrip.value=x<4.4?-500:mix(-60,110,smooth(4.5,6.5,x)); sea.visible=x<5.28; sand.visible=x<6.48; rock.visible=x>3.2; headland.position.x=1500*smooth(4.6,5.8,x); headland.visible=x<5.75;

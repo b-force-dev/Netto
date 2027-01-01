@@ -30,7 +30,7 @@ function places() {
   add(-.42,1.72,-.6,'walk'); add(.28,1.0+.55,.5,'stand'); add(1.86,1.25,-.95,'loaf'); add(.15,.02,1.25,'loaf',{ y:.955 }); add(-1.55,1.45,1.1,'side'); add(.80,1.95,-.2,'sit'); add(.62,.0,-1.2,'side',{ y:.945 }); add(-.72,2.05,.9,'stand'); add(.18,2.05,-1.9,'roll');
   // Kijkers uit emmers, over de deur en op de balen; hun nummer loopt met de rest mee.
   const [px,pz,pr,ph]=PROPS.pail, [tx,tz,tr,th]=PROPS.tub, far=REAR, extra=[];
-  extra.push([40,px+.02,pz+.06,.35,'peek',ph-.30],[66,px-.12,pz-.10,-.35,'peek',ph-.29],[52,tx-.16,tz+.16,-.45,'peek',th-.24],[80,tx+.17,tz+.10,.15,'peek',th-.23],[112,tx+.0,tz-.18,-.2,'peek',th-.20]);
+  extra.push([19,px+.02,pz+.06,.35,'peek',ph-.30],[66,px-.12,pz-.10,-.35,'peek',ph-.29],[27,tx-.16,tz+.16,-.45,'peek',th-.24],[80,tx+.17,tz+.10,.15,'peek',th-.23],[112,tx+.0,tz-.18,-.2,'peek',th-.20]);
   [[58,1.98,.1],[74,2.55,-.15],[95,2.26,0],[126,2.86,.2],[150,3.12,-.2]].forEach(([o,x,a])=>extra.push([o,x,far-.06,a,'peek',1.36-.205]));
   [[64,4.35,1.28,-2.1,'sit',-.5],[104,4.7,1.28,-1.75,'loaf',-.8],[90,4.15,.66,-1.45,'stand',-.6],[132,4.8,.66,-1.5,'side',-.4],[120,-4.5,.66,-2.4,'sit',.7],[72,-4.35,.66,-1.5,'loaf',1.0],[160,-4.75,.66,-1.9,'stand',.6],[190,-4.2,.66,-2.45,'loaf',.3]].forEach(([o,x,y,z,p,a])=>extra.push([o,x,z,a,p,y]));
   [[170,-1.0],[200,-.55],[214,.9],[240,1.35],[262,-2.6],[280,2.7]].forEach(([o,x],i)=>extra.push([o,x,FRONT-.0,.25*(i%3-1),i%2?'sit':'loaf',EAVE+.15]));
@@ -74,6 +74,8 @@ export function litter(root,kit,item) {
 
   // Hoe ver het gezelschap reikt bij elk aantal, voor het kader.
   const reach=[]; { let l=-1.9, r=1.5, f=1.15, h=1.1; for (const q of spots) { if (Math.abs(q.x)<16&&q.z<24) { l=Math.min(l,q.x-.24); r=Math.max(r,q.x+.24); f=Math.max(f,q.z+.24); h=Math.max(h,q.y+.45); } reach.push([l,r,f,h]); } }
+  // Het kader loopt vooruit op wat er nog komt, zodat het bij geen enkel aantal een sprong maakt.
+  const ahead=m=>{ const e=[0,0,0,0]; for (let k=0; k<12; k++) { const q=reach[clamp(Math.round(m*4**(k/11))-1,0,reach.length-1)]; q.forEach((v,j)=>{ e[j]+=v/12; }); } return e; };
   const view=lens(scene,item,{ near:.1,far:900,room:.95,after:c=>u.eye.value.copy(c.position) });
   let want=0, now=0, idle=true, begin=true, calmness=1, solo=0, glow, seen='', frame=null, eave=0;
   return { width:7,height:5,dir:[.1,.3,1],look:[0,.5,0],halo:'#ffd79a',
@@ -88,7 +90,7 @@ export function litter(root,kit,item) {
       const x=idle?0:now, wild=smooth(3.9,8.6,x); u.flood.value=x>3.75?18+500*smooth(3.75,7.6,x)**1.6:0; u.heap.value=smooth(4.3,8.4,x); hills.show(Math.round(loose.length*smooth(3.95,5.4,x))); roof.show(Math.round(top.length*smooth(3.0,4.6,x)));
       light.show.value=1-smooth(2.9,3.7,x)*.7;
       // Kader: van portret, via de hele stal en het erf, naar de heuvels.
-      const e=reach[clamp(shown-1,0,reach.length-1)], out=smooth(2.1,3.0,x), room=smooth(1.45,2.3,x), slim=smooth(1.05,.72,view.wide), goal=[idle?-1.72:n<1.6?-2.28:mix(Math.max(-12.5,Math.min(-1.95,e[0])),-11,smooth(4,6,x)),idle?1.36:n<1.6?-.42:mix(Math.min(12.5,Math.max(1.5,e[1])),11,smooth(4,6,x)),idle?1.0:n<1.6?1.22:mix(Math.min(12,e[2]),13,smooth(4,6,x)),idle?1.42:n<1.6?1.02:Math.max(1.5,mix(1.5,e[3],smooth(1.3,2.1,x))),mix(idle?-.36:-.24,-.02,smooth(.8,2.4,x)),mix(idle?.13:.17,.25,smooth(.6,2.2,x))-.03*smooth(3.4,4.6,x)-.055*wild,smooth(2.45,3.1,x),wild];
+      const e=ahead(Math.max(1,shown)), out=smooth(2.1,3.0,x), slim=smooth(1.05,.72,view.wide), goal=[idle?-1.72:n<1.6?-2.28:mix(Math.max(-12.5,Math.min(-1.95,e[0])),-11,smooth(4,6,x)),idle?1.36:n<1.6?-.42:mix(Math.min(12.5,Math.max(1.5,e[1])),11,smooth(4,6,x)),idle?1.0:n<1.6?1.22:mix(Math.min(12,e[2]),13,smooth(4,6,x)),idle?1.42:n<1.6?1.02:Math.max(1.5,mix(1.5,e[3],smooth(.8,2.4,x))),mix(idle?-.36:-.24,-.02,smooth(.8,2.4,x)),mix(idle?.13:.17,.25,smooth(.6,2.2,x))-.03*smooth(3.4,4.6,x)-.055*wild,smooth(2.45,3.1,x),wild];
       frame??=goal.slice(); goal.forEach((v,i)=>{ frame[i]+=(v-frame[i])*(begin?1:glide(dt,4.4)); }); const [l,r,f,h,turn,tilt,o1,w1]=frame;
       // Kijkt de camera van buiten naar binnen, dan schuift het voorste dakvlak weg, tot de hele stal in beeld is.
       u.cut.value=mix(FRONT+.7,MID+.12,idle?0:smooth(.75,1.15,x)*(1-smooth(2.0,2.23,x)));
@@ -98,7 +100,7 @@ export function litter(root,kit,item) {
       { const wide=(r-l)*tight, tall=wide/Math.max(.3,view.wide), used=y*Math.cos(tilt)+(f+.5)*Math.sin(tilt), air=Math.max(0,tall-used)*mix(.62,.5,slim); view.put(0,y+air/Math.cos(tilt),0); }
       if (o1>0) { view.put(0,mix(.9,RIDGE+1.1+4.6*w1,o1),mix(0,-.2,o1)); }
       // Slaperige ogen: ze knippert traag, en kijkt op bij heel veel biggen.
-      const wink=(t*.19)%1, nap=.10+.16*Math.sin(t*.33), shut=dt&&wink<.10?Math.sin(wink/.10*Math.PI):0, awe=idle?0:smooth(1.9,3.2,x); for (const q of lids) q.rotation.x=mix(mix(.13+.22*nap,-.70,awe),.95,shut);
+      const wink=(t*.19)%1, nap=.10+.16*Math.sin(t*.33), shut=dt&&wink<.10?Math.sin(wink/.10*Math.PI):0, awe=idle?0:smooth(1.0,3.2,x); for (const q of lids) q.rotation.x=mix(mix(.13+.22*nap,-.70,awe),.95,shut);
       const z=Math.max(4.4,mix(4.4,17,smooth(1.6,3.3,x))), id=z.toFixed(1)+shown+solo.toFixed(2); if (id!==seen) { seen=id; Object.assign(sun.shadow.camera,{ left:-z,right:z,top:z*.8,bottom:-z*.8 }); sun.shadow.camera.updateProjectionMatrix(); sun.target.position.set(0,.6,z>6?2:.4); sun.position.copy(sun.target.position).addScaledVector(SUN,z*1.5+12); sun.shadow.needsUpdate=true; } begin=false;
     } };
 }

@@ -16,7 +16,7 @@ const mix=(a,b,k)=>a+(b-a)*k, W1=14, W2=11, PER=250, ORBIT=4.45, IDLE=1.05, GLOB
 /* De maten volgen de gok zonder sprongen: straal R, cabine w, en hoe ver de kleine wielen (k2) en nog kleinere (k3) zijn uitgeklapt. */
 function plan(c) {
   const l=Math.log10(Math.max(1,c)), x=Math.max(0,l-1), R=10**(.70+.075*l+.21*x*x/(x+.8)), k2=smooth(2.70,2.86,l), k3=smooth(3.40,3.58,l), S=R/6/(1+(R/8.5)**2)**.34*1.12;
-  const loop=mix(mix(tau*R,W1*tau*.196*R,k2),W1*W2*tau*.040*R,k3), fit=loop/(c*1.22), w=(1.75**-3+fit**-3)**(-1/3), off=w*.5+mix(.21*S,.13*Math.min(w,S),k2);
+  const loop=mix(mix(tau*R,W1*tau*.196*R,k2),W1*W2*tau*.040*R,k3), fit=loop/(c*1.22), w=(2.5**-3+fit**-3)**(-1/3), off=w*.5+mix(.21*S,.13*Math.min(w,S),k2);
   const R2=mix(.2136*R-off*1.15,.166*R,k3), R3=.262*R2-off, out=R+mix(off+w*.5,.216*R,k2);
   return { l,R,S,w,off,k2,k3,R2,R3,out,H:out+.34+.12*S };
 }
@@ -104,7 +104,7 @@ export function bigWheel(root,kit,item) {
       const l=s.l, c=l===lg&&n?n:10**l, orbit=l>ORBIT; u.uTime.value=t; see.used=0; if (orbit!==out) { out=orbit; river.visible=!orbit; space.visible=orbit; u.uSpace.value=orbit?1:0; u.uBall.value=orbit?1:6000; u.uFoot.value=orbit?1e6:324; }
       if (!orbit) {
         const p=plan(c), alone=smooth(1.9,1,c)*(1-s.idle); spin+=dt*.055*(1-alone); if (alone>0) spin-=spin*glide(dt,3)*alone; if (spin>tau) spin-=tau;
-        const A=mix(spin,.46*Math.sin(t*.85+.75),alone); Object.assign(P,{}); for (const [key,x] of Object.entries({ uN:c,uR:p.R,uS:p.S,uH:p.H,uA:A-Math.PI/c,uA2:A*-2.2,uA3:A*5,uD:p.w*(1-s.idle),uOff:p.off,uK2:p.k2,uK3:p.k3,uR2:p.R2,uR3:p.R3,uFoot2:1.9+.12*p.H,uPearl:.75*smooth(1.7,2.45,l) })) v[key].value=x;
+        const A=mix(spin,.46*Math.sin(t*.85+.75),alone); Object.assign(P,{}); for (const [key,x] of Object.entries({ uN:c,uR:p.R,uS:p.S,uH:p.H,uA:A-Math.PI/c,uA2:A*-2.2,uA3:A*5,uD:p.w*(1-s.idle),uOff:p.off,uK2:p.k2,uK3:p.k3,uR2:p.R2,uR3:p.R3,uFoot2:1.9+.12*p.H,uPearl:.75*smooth(2.2,2.9,l) })) v[key].value=x;
         glass.geometry.instanceCount=s.idle<1?Math.ceil(c-1e-6):0; arms.visible=s.idle<1&&c<=700; arms.geometry.instanceCount=4*Math.min(700,Math.ceil(c-1e-6)); subs.visible=p.k2>0;
         hub.position.set(0,p.H,0); hub.scale.setScalar(p.S); feet.forEach((m,i)=>{ m.position.set((i?1:-1)*.40*p.H,0,-v.uFoot2.value); m.scale.setScalar(.45+.55*p.S); });
         const high=smooth(2.2,4.2,l); see.turn=mix(.52,.36,high)+.02*Math.sin(t*.11); see.tilt=mix(.045,.17,high); see.near=.3; see.far=14000; u.uHigh.value=.5*high; u.uHaze.value=420+p.R*22; u.uNear.value=30+p.R*2.4;
