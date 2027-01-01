@@ -11,13 +11,15 @@ import { HEX, dome, grit, lens, ripples, shadows } from './optics.js';
 import { portions } from './portions.js';
 import * as fair from './funface.js';
 
-const { FACE,LIP,PIER,BACK,FRONT }=fair, mix=(a,b,k)=>a+(b-a)*k, SEA=-255, DENSE=1.05, BIG=.42; // BIG: het masker is ruim een derde groter dan het lijkt, dus een tong van zoveel gram oogt er kleiner
+const { FACE,LIP,PIER,BACK,FRONT }=fair, mix=(a,b,k)=>a+(b-a)*k, SEA=-255, DENSE=1.05;
 const read=(T,x,c)=>{ let i=1; while (i<T.length-1&&T[i][0]<x) i++; const a=T[i-1], b=T[i]; return mix(a[c],b[c],clamp((x-a[0])/(b[0]-a[0]))); };
 const aim=(az,el)=>V(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)), MOON=aim(.125,.262), DISC=.078;
 const EYE0=V(-105,232,2085); // vanaf hier kijken we bij de grote getallen; daar is het pad door de lucht op uitgelijnd
 
 /* ---------- maat ---------- : log van het gewicht; breedte en dikte in cm. De lengte volgt uit het gewicht. */
-const SIZE=[[0,.95,.36],[1,1.85,.86],[2,3.75,1.9],[3,7.4,2.1],[4,15,2.0],[5,38,2.0],[6,60,1.9],[7,60,2.5],[8,60,2.9],[9,60,4.0]];
+const SIZE=[[0,.95,.36],[1,2.8,.72],[2,5.8,1.5],[3,8.2,2.05],[4,15,2.0],[5,38,2.0],[6,60,1.9],[7,60,2.5],[8,60,2.9],[9,60,4.0]];
+// Hoeveel van het gewicht je ziet: zo is elke stap rond de honderd gram duidelijk langer.
+const BIG=[[0,.42],[1.1,.72],[1.45,1.1],[2,1.05],[3,.80],[4,.42],[9,.42]];
 
 /* ---------- pad ---------- : over de lip, langs de kraam, over de planken en dan de lucht in */
 const WAY=[[0,155.4,1],[0,155.4,6],[0,155.2,8.2],[0,153.9,9.8],[0,151,10.8],[0,145,11.5],[0,135,12.0],[0,118,12.8],[0,108.5,15],[0,104.5,21],[0,104.1,29],[0,104.1,42],[0,102.8,48.5],[0,97,51.5],[0,80,52.5],[0,40,53],[0,12,55],[0,2.5,62],[0,.5,76],[5,.4,130],[30,.4,230],[105,.4,320],[215,.4,345],[312,.4,280],[348,2,160],[346,20,0],[338,62,-190],[342,138,-400]];
@@ -82,7 +84,7 @@ export function tongue(root,kit,item) {
   { const m=body.material, old=m.onBeforeCompile; m.onBeforeCompile=s=>{ old(s); s.vertexShader='attribute vec2 aRow; varying float vRow, vTop;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRow=aRow.x; vTop=aRow.y;'); s.fragmentShader='varying float vRow, vTop;\n'+s.fragmentShader; }; flesh.R=new Float32Array(RINGS*SIDES*2); flesh.g.setAttribute('aRow',new THREE.BufferAttribute(flesh.R,2)); }
   const tip=V(), G=V(), T2=V(), steps=new Float64Array(RINGS);
   const wide=(s,W)=>mix(Math.min(W,12.4),W*(1+.85*Math.max(0,s-way.far)/1500),smooth(9,52,s));
-  function measure(g) { const x=Math.log10(Math.max(1,g)), W=read(SIZE,x,1), T=read(SIZE,x,2), area=g*BIG/DENSE/(.84*T)/W; let lo=0, hi=1.2e5; for (let i=0; i<50; i++) { const L=(lo+hi)/2, e=Math.max(0,L-way.far); if (L+.85*e*e/3000<area) lo=L; else hi=L; } return { W,T,L:lo }; }
+  function measure(g) { const x=Math.log10(Math.max(1,g)), W=read(SIZE,x,1), T=read(SIZE,x,2), area=g*read(BIG,x,1)/DENSE/(.84*T)/W; let lo=0, hi=1.2e5; for (let i=0; i<50; i++) { const L=(lo+hi)/2, e=Math.max(0,L-way.far); if (L+.85*e*e/3000<area) lo=L; else hi=L; } return { W,T,L:lo }; }
   function lay(g,out,t) { // out: 0..1, hoe ver de tong naar buiten is
     const { W,T,L:full }=measure(g), L=Math.max(.02,full*out), Wt=wide(L,W), near=Math.min(L,70), cap=Math.min(L*.5,Wt*mix(.85,2.8,smooth(way.far,way.far+4000,L))), A=L>70?50:RINGS-26, first=7.4-Math.min(5.7,L*.62), dy=FACE+lipTop-155.4, lift=Math.min(L*.5,26+Wt*1.2);
     for (let i=0; i<RINGS; i++) { if (L<=70) steps[i]=i<A?(L-cap)*i/A:L-cap*(1-(i-A)/(RINGS-1-A))**1.8; else { const B0=RINGS-26, end=Math.max(70,L-cap), K=420; if (i<A) steps[i]=70*i/A*(end>70?1:end/70); else if (i<B0) steps[i]=70+K*(Math.exp((i-A)/(B0-A)*Math.log(1+(end-70)/K))-1); else steps[i]=L-(L-end)*(1-(i-B0)/(RINGS-1-B0))**1.8; } }

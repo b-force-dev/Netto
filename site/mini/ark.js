@@ -6,6 +6,7 @@ import { makeElephant } from '../animals.js';
 import { bake } from '../craft.js';
 import { blot } from '../studio.js';
 import { yard } from './arkyard.js';
+import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { giraffe, tortoise } from './herd.js';
 import { refit } from './narrow.js';
@@ -106,7 +107,7 @@ const gate=()=>bake((g,{ box,rod })=>{
 });
 
 // Lengte van het schip in eenheden. Heel kleine gokken blijven net zichtbaar, heel grote lopen steeds trager de horizon tegemoet.
-const length=n=>{ const m=n<=2400?n:2400*(1+.55*Math.log(n/2400)); return m/6+.75*Math.exp(-m/40); };
+const length=n=>{ const m=n<=2400?n:n<=8000?2400*(n/2400)**.75:5922*(1+.21*Math.min(4,Math.log(n/8000))); return m/6+.75*Math.exp(-m/40); };
 let shapes;
 export function ark(root,kit,item) {
   shapes??={ stem:stem(),back:sternpost(),gate:gate(),sash:bake((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#8a4f27',s*.19,0,0,.06,.46,.08); box(g,'#8a4f27',0,s*.20,0,.44,.06,.08); } box(g,'#d6a566',-.40,0,.0,.30,.42,.04); box(g,'#1d100c',0,0,-.01,.34,.36,.03); }),giraffe:giraffe(),tortoise:tortoise() };
@@ -123,7 +124,7 @@ export function ark(root,kit,item) {
   const necks=[[4.15,-.75,-1.62,.86],[4.6,-2.4,-1.9,.80]].map(([x,z,r,s])=>put(new THREE.Mesh(shapes.giraffe,skin),x,z,r,s,.42,.75));
   const pair=[[1.75,2.0,-1.95,.66],[2.8,2.25,-1.75,.56]].map(([x,z,r,s])=>put(new THREE.Mesh(shapes.tortoise,skin),x,z,r,s,.32,.40));
 
-  const BARE=46, FRONT=-.17, TURN=.29; let len=BARE, goal=BARE, turn=FRONT, bare=true, shown='', first=true, k=1;
+  const BARE=46, FRONT=-.17, TURN=.29; let high=0, len=BARE, goal=BARE, turn=FRONT, bare=true, shown='', first=true, k=1;
   const end=V3(), bow=V3(); function V3() { return new THREE.Vector3(); }
   function lay() {
     const long=8+48*(len/50)**.70; k=len/long; form(long); back.position.x=long; ship.scale.setScalar(k); ship.position.y=LIFT*k;
@@ -140,10 +141,10 @@ export function ark(root,kit,item) {
     set(n) { bare=!n; goal=n?length(n):BARE; },
     update(t,dt) {
       if (first) { const pool=scene.children.find(o=>o.isSprite); if (pool) pool.visible=false; }
-      const q=first||calm()?1:glide(dt,4.5), to=bare?FRONT:TURN; first=false; len*=(goal/len)**q; if (Math.abs(goal/len-1)<.002) len=goal; turn+=(to-turn)*q; if (Math.abs(to-turn)<.002) turn=to;
+      const q=first||calm()?1:glide(dt,4.5), to=bare?FRONT:TURN+.34*high; high=bare?0:smooth(70,620,goal); first=false; len*=(goal/len)**q; if (Math.abs(goal/len-1)<.002) len=goal; turn+=(to-turn)*q; if (Math.abs(to-turn)<.002) turn=to;
       const key=len.toFixed(3)+turn.toFixed(3); if (key!==shown) { shown=key; lay(); } w.u.time.value=t;
       // Het beeld volgt dieren en schip samen; het verre eind telt maar voor een deel mee, zodat een langer schip ook echt langer wordt.
-      aims=()=>{ see.used=0; see.turn=.02*Math.sin(t*.1); see.tilt=bare?.15:.19; const top=3.9*k, thin=Math.min(1,Math.max(0,(.62-see.wide)/.3)), far=Math.min(1,85/len), slim=see.wide<.95; see.put((slim?4.9:6.0)-1.6*thin,0,1.9); see.put(5.4-2.0*thin,2.3,-2.6); see.tilt+=.16*thin*(bare?.3:1); if (thin<1) see.put(-.9,0,4.3); see.put(-1.6,0,1.5); see.put(bow.x-.9*k,0,bow.z+1.0*k); see.put(bow.x,top+.3,bow.z); if (!bare) see.put(end.x+1.5*k,top*.8,end.z); else see.put(bow.x,5.6*k,bow.z-3); };
+      aims=()=>{ see.used=0; see.turn=.02*Math.sin(t*.1); see.tilt=bare?.15:.19+.14*smooth(70,620,len); const top=3.9*k, thin=Math.min(1,Math.max(0,(.62-see.wide)/.3)), far=Math.min(1,85/len), slim=see.wide<.95; see.put((slim?4.9:6.0)-1.6*thin,0,1.9); see.put(5.4-2.0*thin,2.3,-2.6); see.tilt+=.16*thin*(bare?.3:1); if (thin<1) see.put(-.9,0,4.3); see.put(-1.6,0,1.5); see.put(bow.x-.9*k,0,bow.z+1.0*k); see.put(bow.x,top+.3,bow.z); if (!bare) see.put(end.x+1.5*k,top*.8,end.z); else see.put(bow.x,5.6*k,bow.z-3); };
       aims(); const S=Math.min(70,11+.55*len); aim(bare?0:.10*len,0,bare?-2:-.26*len,bare?13:S);
       el.forEach((e,i)=>e.pose(0,0,.05+.05*Math.sin(t*.6+i*2),t+i*3));
       necks.forEach((g,i)=>{ g.children[0].rotation.z=.012*Math.sin(t*.7+i*2); g.children[0].rotation.x=.014*Math.sin(t*.5+i); });

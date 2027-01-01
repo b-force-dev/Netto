@@ -58,7 +58,7 @@ export function sculpture(root,kit,item) {
       glow??=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; u.time.value=t;
       const k=begin?1:glide(dt,3.4); now+=(want-now)*k; if (Math.abs(want-now)<.0008) now=want; const aim=idle?0:1; free+=(aim-free)*(begin?1:glide(dt,4.2)); if (Math.abs(aim-free)<.004) free=aim;
       const H=10**now/100, P=1.25*Math.max(1,H/2.6)**.72*(1-smooth(8e3,2e5,H)), W=Math.max(.80,.255*H), s=UNIT/H, ball=smooth(.50,.20,H)*free, out=smooth(15,20,H), lift=.185*H*ball;
-      u.unit.value=s; u.tall.value=H; u.plinth.value=P; shut+=((H>18?1:0)-shut)*(begin?1:glide(dt,5)); if (Math.abs(shut-(H>18?1:0))<.02) shut=H>18?1:0; u.shut.value=shut; u.burst.value=smooth(15.4,17.2,H); room.wide.value=W;
+      u.unit.value=s; u.tall.value=H; u.plinth.value=P; shut=H>23?1:0; /* heel of open, nooit half */ u.shut.value=shut; u.burst.value=smooth(15.4,17.2,H); room.wide.value=W;
       world.scale.setScalar(s); room.group.visible=H<70; shellOut.visible=shut>0&&H<90; beam.see((1-smooth(12,17,H))*smooth(.12,.6,H)); sky.visible=far.visible=town.group.visible=H>1.6; town.foot.value=H>45?W*1.5:0; far.visible&&=H<5.5e3; town.group.visible&&=H<2.5e4;
       mist.see(smooth(220,700,H)*(1-smooth(9e3,3e4,H))); flock.see(smooth(24,60,H)*(1-smooth(2.5e3,7e3,H))); flock.at.value.set(.1,(P+.93*H)*s,.1); flock.span.value.set(1.25,.42,1.0); flock.size.value=.052;
       base.scale.set(W*s,P*s,W*s); base.visible=P/H>.004; man.position.y=(P+lift)*s; man.scale.setScalar(UNIT); man.rotation.y=-.34+.03*Math.sin(t*.22)*free;

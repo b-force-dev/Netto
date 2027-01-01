@@ -134,7 +134,7 @@ const LIGHT=`
   vec3 way=normalize(vW-cameraPosition); float far=length(vW-cameraPosition);
   vLight=sum*RECIPROCAL_PI+hex(255.,190.,96.)*GLOW*(.35+.65*pow(max(dot(way,normalize(sun)),0.),3.));
   vHaze=vec4(haze(way),1.-exp(-max(0.,far-9.)*.0135));`;
-export function leafy({ glow=.55,wind=0,grass=false,clear=.4,quick=false,...options }={}) {
+export function leafy({ misty=1,glow=.55,wind=0,grass=false,clear=.4,quick=false,...options }={}) {
   const m=new THREE.MeshLambertMaterial({ map:flora(),alphaTest:clear,alphaToCoverage:true,side:THREE.DoubleSide,vertexColors:true,...options });
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,air);
@@ -154,7 +154,7 @@ export function leafy({ glow=.55,wind=0,grass=false,clear=.4,quick=false,...opti
         #endif
         vW=(modelMatrix*vw).xyz;`);
     if (quick) {
-      sh.vertexShader=`${HAZE}\n`+sh.vertexShader.replace('#include <shadowmap_pars_vertex>','#include <shadowmap_pars_vertex>\n'+QUICK).replace('#include <fog_vertex>','#include <fog_vertex>\n'+LIGHT.replace('GLOW',glow.toFixed(2)));
+      sh.vertexShader=`${HAZE}\n`+sh.vertexShader.replace('#include <shadowmap_pars_vertex>','#include <shadowmap_pars_vertex>\n'+QUICK).replace('#include <fog_vertex>','#include <fog_vertex>\n'+LIGHT.replace('GLOW',glow.toFixed(2)).replace('*.0135)',`*${(.0135*misty).toFixed(5)})`));
       sh.fragmentShader='varying vec3 vLight; varying vec4 vHaze;\n'+sh.fragmentShader
         .replace('#include <map_fragment>',LOD).replace('#include <normal_fragment_begin>','').replace('#include <normal_fragment_maps>','')
         .replace('#include <lights_lambert_fragment>','').replace('#include <lights_fragment_begin>','').replace('#include <lights_fragment_maps>','').replace('#include <lights_fragment_end>','reflectedLight.directDiffuse=diffuseColor.rgb*vLight;')
@@ -168,9 +168,9 @@ export function leafy({ glow=.55,wind=0,grass=false,clear=.4,quick=false,...opti
         vec3 way=normalize(vW-cameraPosition); float far=length(vW-cameraPosition);
         outgoingLight+=diffuseColor.rgb*hex(255.,190.,96.)*${glow.toFixed(2)}*(.35+.65*pow(max(dot(way,normalize(sun)),0.),3.));
         #include <opaque_fragment>
-        gl_FragColor.rgb=mix(gl_FragColor.rgb,haze(way),1.-exp(-max(0.,far-9.)*.0135));`);
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,haze(way),1.-exp(-max(0.,far-9.)*${(.0135*misty).toFixed(5)}));`);
   };
-  m.customProgramCacheKey=()=>['groen',glow,wind,grass,quick].join('|');
+  m.customProgramCacheKey=()=>['groen',glow,wind,grass,quick,misty].join('|');
   return m;
 }
 
@@ -261,7 +261,7 @@ export function grasses(parent,count,low) {
 }
 
 /* Grond en groene hoop delen deze verf: ruis in meters, zodat niets uitrekt als de hoop groeit. */
-export function earth(leaves=false) {
+export function earth(leaves=false,misty=.5) {
   const m=new THREE.MeshLambertMaterial({ vertexColors:!leaves,map:leaves?flora():null });
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,air);
@@ -279,10 +279,10 @@ export function earth(leaves=false) {
         diffuseColor.rgb=mix(diffuseColor.rgb,hex(84.,102.,38.)*(.5+.9*v),green);`)
       .replace('#include <opaque_fragment>',`#include <opaque_fragment>
         vec3 way=normalize(vW-cameraPosition); float far=length(vW-cameraPosition);
-        ${leaves?'gl_FragColor.rgb+=diffuseColor.rgb*.25; far=9.+(far-9.)*.5;':'far=9.+(far-9.)*(1.-.5*green);'}
+        ${leaves?`gl_FragColor.rgb+=diffuseColor.rgb*.25; far=9.+(far-9.)*${misty.toFixed(2)};`:'far=9.+(far-9.)*(1.-.5*green);'}
         gl_FragColor.rgb=mix(gl_FragColor.rgb,haze(way),1.-exp(-max(0.,far-9.)*.0135));`);
   };
-  m.customProgramCacheKey=()=>'aarde'+leaves;
+  m.customProgramCacheKey=()=>'aarde'+leaves+misty;
   return m;
 }
 export function plain(parent) {

@@ -85,16 +85,16 @@ export function savanna(root,kit,item) {
   body.position.copy(SPOT); body.rotation.y=YAW; root.add(body);
   body.traverse(m=>{ if (m.isMesh) m.castShadow=m.receiveShadow=true; });
   if (item.signs) for (const [mark,y,z,size,turn] of [['+',2.02,-.36,.3,.1],['÷',1.9,-1.08,.27,-.1],['×',1.47,.74,.2,.08]]) body.add(mud(skins[0].geometry,mark,y,z,size,turn));
-  const green=leafy({ glow:.42 }), bite=new THREE.Mesh(tuft(),green); bite.castShadow=true; beast.trunk.tip.add(bite);
+  const green=leafy({ glow:.42,misty:.12 }), bite=new THREE.Mesh(tuft(),green); bite.castShadow=true; beast.trunk.tip.add(bite);
   bite.rotation.x=Math.PI/2; bite.position.set(0,-.02,.03);
 
   /* De hoop: een vaste huid van blad met losse plukken en takken erop. */
-  const RINGS=34, SPAN=72, geo=new THREE.BufferGeometry(), skin=new THREE.Mesh(geo,earth(true)), idx=[];
+  const RINGS=34, SPAN=72, geo=new THREE.BufferGeometry(), skin=new THREE.Mesh(geo,earth(true,.12)), idx=[];
   geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RINGS+1)*SPAN*3),3));
   for (let i=0; i<RINGS; i++) for (let j=0; j<SPAN; j++) { const p=i*SPAN+j,q=i*SPAN+(j+1)%SPAN; idx.push(p,p+SPAN,q,q,p+SPAN,q+SPAN); }
   geo.setIndex(idx); skin.frustumCulled=false; skin.castShadow=skin.receiveShadow=true; root.add(skin);
   const heap=(g,most,mat=green)=>{ const m=new THREE.InstancedMesh(g,mat,most); m.count=0; m.frustumCulled=false; m.castShadow=m.receiveShadow=true; root.add(m); return m; };
-  const PLUKS=1500, STICKS=44, pluks=heap(sprig(),PLUKS,leafy({ glow:.42,quick:true })), sticks=heap(branch(),STICKS), o=new THREE.Object3D(), tint=new THREE.Color(), up=V(0,1,0), nrm=V(), spin=new THREE.Quaternion();
+  const PLUKS=1500, STICKS=44, pluks=heap(sprig(),PLUKS,leafy({ glow:.42,quick:true,misty:.12 })), sticks=heap(branch(),STICKS), o=new THREE.Object3D(), tint=new THREE.Color(), up=V(0,1,0), nrm=V(), spin=new THREE.Quaternion();
   const TINTS=['#ffffff','#e9f5c4','#fff0b4','#cfe8b8','#f4ffd8','#ffe7a6'].map(c=>new THREE.Color(c));
   // De voorste plukken eerst: wat daarachter verdwijnt hoeft de videokaart dan niet te tekenen.
   let order=[];
