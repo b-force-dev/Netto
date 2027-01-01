@@ -1,14 +1,14 @@
 // De grote klok in de klokkenzolder, met Londen in het avondlicht. Hoe hoger de gok, hoe vaker de hamer slaat:
-// de slagplek slijt blank en deukt in, stof valt van de balk, duiven gaan ervandoor en de klok begint te zwaaien.
+// de slagplek slijt blank en deukt in, stof valt van de balk, de klok begint te zwaaien en elke slag jaagt één duif de lucht in.
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
-import { join, orb } from '../clay.js';
 import { matte, blot } from '../studio.js';
 import { rnd } from '../worlds.js';
 import { smooth } from './diorama.js';
-import { glide } from './flow.js';
+import { glide, tamed } from './flow.js';
 import { mood } from './growth.js';
 import { dove } from './pisa.js';
+import { belfry, flock } from './belfry.js';
 import { tau } from './kit.js';
 
 const W=4.35, H=7.1, BACK=-3.1, T=.5;            // halve breedte, hoogte, plek en dikte van de achterwand
@@ -77,9 +77,9 @@ function gothic(path,x,half,sill,spring) {
   path.lineTo(x+half,sill); path.lineTo(x-half,sill);
   return spring+top;
 }
-const ARCHES=[[-2.75,1.12],[0,1.12],[2.75,1.12]], SILL=1.05, SPRING=3.72;
+const ARCHES=[-5.5,-2.75,0,2.75,5.5].map(x=>[x,1.12]), WIDE=7.4, TALL=12.5, SILL=1.05, SPRING=3.72;
 function wall() {
-  const s=new THREE.Shape(); s.moveTo(-W,0); s.lineTo(W,0); s.lineTo(W,H); s.lineTo(-W,H); s.lineTo(-W,0);
+  const s=new THREE.Shape(); s.moveTo(-WIDE,0); s.lineTo(WIDE,0); s.lineTo(WIDE,TALL); s.lineTo(-WIDE,TALL); s.lineTo(-WIDE,0);
   for (const [x,half] of ARCHES) { const p=new THREE.Path(); gothic(p,x,half,SILL,SPRING); s.holes.push(p); }
   return new THREE.ExtrudeGeometry(s,{depth:T,bevelEnabled:false}).translate(0,0,BACK-T);
 }
@@ -90,8 +90,8 @@ const trim=()=>bake((g,{ mesh,box })=>{
     mesh(g,new THREE.ExtrudeGeometry(outer,{depth:.13,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}).translate(0,0,BACK),light);
     box(g,light,x,SILL-.09,BACK+.13,half*2+.6,.2,.6,.05);
   }
-  box(g,light,0,H+.06,BACK-T/2+.04,2*W+.2,.2,T+.3,.05);
-  box(g,rim,0,H-.42,BACK+.05,2*W,.14,.2,.04);
+  box(g,light,0,H+.06,BACK+.1,2*WIDE,.22,.4,.05);
+  box(g,rim,0,H-.42,BACK+.05,2*WIDE,.14,.2,.04);
 });
 // Geklonken ijzeren stoel waar de klok in hangt.
 const frame=()=>bake((g,{ box,ball,disc })=>{
@@ -166,25 +166,19 @@ const hammer=()=>bake((g,{ box,disc,ball,rod })=>{
 });
 const FACE=.47;                                  // van het hart van de steel tot het slagvlak
 
-/* ---------- vliegende duif ---------- */
-const flying=()=>{ const e=(x,y,z,a,b,c)=>orb(x,y,z,a,b,c,[0,0,0],10);
-  return join([[e(0,0,0,.14,.14,.36),'#dfe5f5'],[e(0,.06,.32,.1,.1,.12),'#93a4cc'],[e(0,.05,.45,.03,.025,.06),'#ffb84d'],[e(0,.02,-.42,.13,.03,.2),'#93a4cc']]); };
-const wing=()=>{ const s=new THREE.Shape(); s.moveTo(0,.16); s.quadraticCurveTo(.4,.3,.82,-.02); s.quadraticCurveTo(.5,-.1,.36,-.2); s.quadraticCurveTo(.16,-.22,0,-.17);
-  return new THREE.ExtrudeGeometry(s,{depth:.03,bevelEnabled:false}).rotateX(Math.PI/2); };
-
 let shapes;
 export function bigben(root,kit) {
-  shapes ??= { city:city(), wall:wall(), trim:trim(), frame:frame(), bell:bellShape(), hammer:hammer(), dove:dove(), flying:flying(), wing:wing() };
+  shapes ??= { city:city(), wall:wall(), trim:trim(), frame:frame(), bell:bellShape(), hammer:hammer(), dove:dove(), tower:belfry({ WIDE,TALL,BACK,T }) };
   const { group,mesh,box,batch }=kit;
-  mood(root,{sky:1.0,key:2.9,rim:2.6,skyColor:'#c9c4f2',groundColor:'#7a5668',keyColor:'#ffd9a6',rimColor:'#ffb070',from:[-6,7,8]});
+  mood(root,{sky:.8,key:3.1,rim:2.6,skyColor:'#b9b4ea',groundColor:'#7a5668',keyColor:'#ffd9a6',rimColor:'#ffb070',from:[-6,7,8]});
   const all=group(root,0,FOOT,0), sand=stone(), paint=matte();
-  mesh(all,new THREE.PlaneGeometry(2*W+1.2,(2*W+1.2)*.75).scale(.93,.93,1),new THREE.MeshBasicMaterial({map:shapes.city}),0,3.45,BACK-T-.6);
+  mesh(all,new THREE.PlaneGeometry(15.6,11.7),new THREE.MeshBasicMaterial({map:shapes.city}),0,4.03,BACK-T-.6);
   mesh(all,shapes.wall,sand); mesh(all,shapes.trim,paint);
-  mesh(all,new THREE.BoxGeometry(2*W+.6,.4,5).translate(0,-.2,BACK+2),sand); box(all,'#e3c9a0',0,-.05,BACK+4.54,2*W+.7,.22,.16,.05);
+  mesh(all,shapes.tower.stone,sand); mesh(all,shapes.tower.wood,paint); shapes.tower.beams(all);
   mesh(all,shapes.frame,paint);
   blot(all,2.9,1.7,'#1c0f26',.62,.02).position.set(0,.02,.3);
   for (const s of [-1,1]) blot(all,.9,.8,'#1c0f26',.55,.021).position.set(s*(W-.15),.021,.25);
-  blot(all,W,.7,'#1c0f26',.5,.015).position.set(0,.015,BACK+.15);
+  blot(all,WIDE,.8,'#1c0f26',.5,.015).position.set(0,.015,BACK+.15);
 
   const dir=new THREE.Vector3(Math.cos(SIDE),0,Math.sin(SIDE)), reach=outer(HIT);
   const u={skin:{value:1},spot:{value:new THREE.Vector3(dir.x*reach,HIT,dir.z*reach)},wear:{value:0},dent:{value:0},dentw:{value:.5},glow:{value:0}};
@@ -198,7 +192,7 @@ export function bigben(root,kit) {
   const swing=group(side,PX,PY,0), steel=matte({roughness:.55}); mesh(swing,shapes.hammer,steel);
   const mist=matte({roughness:.55,transparent:true,opacity:.16,depthWrite:false}), ghosts=[1,2,3].map(()=>{ const g=group(side,PX,PY,0); mesh(g,shapes.hammer,mist); return g; });
 
-  const sit=batch(all,shapes.dove,paint,5), fly=batch(all,shapes.flying,paint,40), wings=batch(all,shapes.wing,'#eef1fb',80);
+  const sit=batch(all,shapes.dove,paint,5), birds=flock(all,1100);
   const dust=batch(all,new THREE.IcosahedronGeometry(.035,0),'#e8cfa4',260);
   const perch=[[-3.35,SILL+.01],[-2.7,SILL+.01],[3.2,SILL+.01],[.75,6.78],[-1.7,6.78]];
 
@@ -224,12 +218,10 @@ export function bigben(root,kit) {
       swing.rotation.z=touch+open;
       const blur=smooth(2.2,5.2,wild); mist.opacity=.2*blur;
       ghosts.forEach((g,i)=>{ g.visible=blur>.02; g.rotation.z=touch+wide*((i+.5)/3+.12*Math.sin(t*31+i*2)); });
-      // Duiven: eerst op de rand, daarna één voor één de lucht in, en het worden er steeds meer.
-      const fled=Math.min(5,Math.floor(5*smooth(.2,2.2,wild)+.2)), flock=Math.round(34*smooth(1.4,5.2,wild));
-      sit.update(5-fled,(o,i)=>{ const [px,py]=perch[i]; o.position.set(px,py,py>5?.25:BACK+.24); o.scale.setScalar(.62); o.rotation.y=.5*Math.sin(i*2.7+1)+.35*Math.sin(t*.6+i*1.9); return ['#ffffff','#e6e9ff','#ffeede'][i%3]; });
-      const path=(o,i)=>{ const q=t*(.5+.25*rnd(i+9))+i*2.4, r=2.9+1.5*rnd(i+3); o.position.set(Math.sin(q)*r,3.9+2.3*(rnd(i+17)-.5)+.35*Math.sin(q*1.7),BACK-T-.35+.2*Math.cos(q)); o.rotation.y=Math.cos(q)>0?Math.PI/2:-Math.PI/2; o.scale.setScalar(.5+.2*rnd(i+5)); };
-      fly.update(flock,(o,i)=>{ path(o,i); return ['#ffffff','#dfe4f6','#ffe6cf'][i%3]; });
-      wings.update(flock*2,(o,j)=>{ const i=j>>1, m=j%2?-1:1, flap=.75*Math.sin(t*(13+3*rnd(i))+i); path(o,i); o.rotation.set(0,o.rotation.y+(m<0?Math.PI:0),flap,'YXZ'); return i%3?'#c9d3ee':'#eef1fb'; });
+      // Elke slag jaagt één duif op, op de gok af tot een paar honderd. De duiven die nog zitten, zijn die van het lege beeld.
+      const up=want?10**Math.max(0,wild-.35):0, count=want&&wild>.2?Math.max(1,Math.round(tamed(up,600,1100))):0;
+      sit.update(Math.max(0,5-count),(o,i)=>{ const [px,py]=perch[i]; o.position.set(px,py,py>5?.25:BACK+.24); o.scale.setScalar(.62); o.rotation.y=.5*Math.sin(i*2.7+1)+.35*Math.sin(t*.6+i*1.9); return ['#ffffff','#e6e9ff','#ffeede'][i%3]; });
+      birds(count,t);
       // Stof en gruis dat bij elke dreun van de balk komt.
       dust.update(Math.round(250*smooth(.6,6.4,wild)),(o,i)=>{ const q=(t*(.22+.14*rnd(i+2))+rnd(i))%1, z=.2+1.1*(rnd(i+40)-.4); o.position.set((rnd(i+7)-.5)*2*(W-.75)+.12*Math.sin(t+i),5.95*(1-q*q)+.03,z<.2&&Math.abs(o.position.x)<9?z-1.2:z+1.0); o.scale.setScalar((.5+1.1*rnd(i+11))*Math.min(1,8*q)); o.rotation.set(i,t*2+i,0); });
       const quake=.03*force*force; all.position.set(quake*Math.sin(t*41),FOOT+quake*.7*Math.sin(t*37),0);
