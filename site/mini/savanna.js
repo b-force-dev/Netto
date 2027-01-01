@@ -7,6 +7,7 @@ import { tau } from './kit.js';
 import { mood } from './growth.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
+import { herds, sectors, slicesOf } from './sectors.js';
 import { air, heaven, plain, grasses, trees, earth, leafy, sprig, branch, tuft, hills, veldPieces } from './bushveld.js';
 
 const SPOT=V(.35,0,-.35), YAW=-.92, WAY=V(Math.sin(YAW),0,Math.cos(YAW));
@@ -76,9 +77,9 @@ export function savanna(root,kit,item) {
   fill.position.set(-3.5,5,9);
   sun.castShadow=true; sun.shadow.mapSize.set(1536,1536); sun.shadow.bias=-.0008; sun.shadow.normalBias=.03; sun.shadow.radius=4; scene.add(sun.target);
 
-  plain(root);
+  sectors(plain(root),slicesOf(12));
   trees(root,[[-15,-27,1.1,.4],[12.5,-27,1.1,2],[-24,-40,1.05,1],[3,-52,1,3.1],[25,-46,1.2,.2],[-46,-66,1.1,2.4],[-13,-70,1,1.9],[44,-74,1.2,.9],[17,-88,1,2.7]]);
-  const grass=grasses(root,7800,(x,z)=>{ const d=Math.hypot(x-SPOT.x,z-SPOT.z); return clamp(smooth(6.5,2.2,d)*.95+smooth(1.5,3.5,z)*smooth(9,4,Math.abs(x))*.55); });
+  herds(grasses(root,7800,(x,z)=>{ const d=Math.hypot(x-SPOT.x,z-SPOT.z); return clamp(smooth(6.5,2.2,d)*.95+smooth(1.5,3.5,z)*smooth(9,4,Math.abs(x))*.55); }),slicesOf(14),.5);
 
   const range=hills(root);
   const beast=makeTusker(), body=beast.g, skins=body.children.filter(m=>m.isSkinnedMesh), swell=belly(skins[0]);
