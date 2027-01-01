@@ -1,14 +1,16 @@
-// De ark van Noach op de werf, in een weiland. Zes el is één eenheid. Zonder gok is alleen de boeg af; daarna loopt het schip zo ver door als je denkt.
+/* De ark van Noach op de werf, onder zware wolken. Zes el is één eenheid. Het schip ligt zo ver door als je denkt, en wordt daarbij ook breder en hoger:
+   geen enkele gok heeft dus als enige de goede verhouding. Zonder gok kijk je recht op de boeg, en is de lengte niet te zien. */
 import * as THREE from 'three';
-import { rnd, clamp } from '../worlds.js';
-import { noise } from '../clay.js';
+import { calm, clamp } from '../worlds.js';
 import { makeElephant } from '../animals.js';
 import { bake } from '../craft.js';
-import { matte, blot } from '../studio.js';
-import { mood, ground } from './growth.js';
-import { glide, tamed } from './flow.js';
+import { blot } from '../studio.js';
+import { yard } from './arkyard.js';
+import { glide } from './flow.js';
 import { giraffe, tortoise } from './herd.js';
-import { retreat } from './haze.js';
+import { refit } from './narrow.js';
+import { outdoors } from './openfield.js';
+import { lens } from './optics.js';
 
 const DOOR=3.55, DECK=2.3, WALL=1.12, PEAK=.86, HALF=1.27, FIRST=2.25;
 const round=t=>{ t=clamp(t); return Math.sqrt(1-(1-t)**2); };
@@ -23,7 +25,7 @@ const side=(s,t,long)=>{ // t = 0 kiel tot 1 reling
 };
 
 /* De hele romp is één vorm die bij elke lengte opnieuw wordt uitgerekend. Vellen van rijen punten: [x, y, z, plek langs, plek dwars]. */
-const NOSE=22, MID=14, TAIL=20, ROWS=NOSE+MID+TAIL;
+const NOSE=22, MID=10, TAIL=20, ROWS=NOSE+MID+TAIL;
 function station(i,long) {
   if (i<=NOSE) return 2.9*(i/NOSE)**1.5;
   if (i<=NOSE+MID) return 2.9+(long-2.1-2.9)*(i-NOSE)/MID;
@@ -31,7 +33,7 @@ function station(i,long) {
 }
 function sheets() {
   const list=[], add=(rows,cols,kind,tint,at,flip=false)=>list.push({ rows,cols,kind,tint,at,flip });
-  const J=22;
+  const J=18;
   for (const q of [1,-1]) {
     add(ROWS,J,0,'#ffffff',(i,j,L)=>{ const s=station(i,L), [y,z]=side(s,j/J,L); return [s+rake(s,y,L),y,q*z,s,j/J*4.1]; },q<0);
     add(ROWS,J,0,'#8f7a66',(i,j,L)=>{ const s=station(i,L), [y,z]=side(s,j/J,L); return [s+rake(s,y,L)+.02,y+.02,q*Math.max(0,z-.07),s,j/J*4.1]; },q>0);
@@ -53,17 +55,16 @@ function sheets() {
   }
   return list;
 }
-function wood(cut) {
+function wood() {
   const m=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.8,side:THREE.DoubleSide });
-  m.onBeforeCompile=sh=>{ sh.uniforms.cut=cut;
-    sh.vertexShader='attribute vec3 at;varying vec3 vAt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=at;');
-    sh.fragmentShader=`varying vec3 vAt;uniform float cut;
+  m.onBeforeCompile=sh=>{ 
+    sh.vertexShader='attribute vec3 at;varying vec3 vPlank;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPlank=at;');
+    sh.fragmentShader=`varying vec3 vPlank;
       float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
       `+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      { float s=vAt.x, r=vAt.y, kind=floor(vAt.z+.5), high=kind==1.?.2:kind==2.?.16:kind==3.?9.:.187, wide=kind==1.?.21:kind==3.?2.6:2.1;
+      { float s=vPlank.x, r=vPlank.y, kind=floor(vPlank.z+.5), high=kind==1.?.2:kind==2.?.16:kind==3.?9.:.187, wide=kind==1.?.21:kind==3.?2.6:2.1;
         float row=floor(r/high), off=h1(vec2(row,kind+3.)), k=s/wide+off*(kind==1.?1.:4.), one=floor(k), id=h1(vec2(one,row+kind*17.));
-        if (s>cut+1.5*h1(vec2(row,5.))-(kind==1.?.5:0.)) discard;
         float fx=fract(k)*wide, fy=fract(r/high)*high, wx=fwidth(s), wy=fwidth(r), ax=smoothstep(.16,.03,wx), ay=smoothstep(.10,.03,wy);
         float seam=kind==3.?0.:(1.-smoothstep(.008,.014+wy,min(fy,high-fy)))*ay; float butt=(1.-smoothstep(.007,.013+wx,min(fx,wide-fx)))*ax*ay;
         float far=ax*ay, grain=n2(vec2(s*2.2+id*40.,r*46.))*.6+n2(vec2(s*7.+id*9.,r*110.))*.4;
@@ -75,24 +76,16 @@ function wood(cut) {
         diffuseColor.rgb*=c; }`); };
   m.customProgramCacheKey=()=>'arkhout'; return m;
 }
-function hull(parent,cut) {
+function hull(parent,w) {
   const list=sheets(), pos=[], at=[], clr=[], idx=[], c=new THREE.Color();
   for (const q of list) { const base=pos.length/3; c.set(q.tint); q.base=base;
     for (let i=0;i<=q.rows;i++) for (let j=0;j<=q.cols;j++) { pos.push(0,0,0); at.push(0,0,q.kind); clr.push(c.r,c.g,c.b); if (i<q.rows&&j<q.cols) { const a=base+i*(q.cols+1)+j, b=a+q.cols+1; q.flip?idx.push(a,a+1,b,a+1,b+1,b):idx.push(a,b,a+1,a+1,b,b+1); } } }
   const g=new THREE.BufferGeometry(), P=new THREE.Float32BufferAttribute(pos,3), A=new THREE.Float32BufferAttribute(at,3);
   g.setAttribute('position',P); g.setAttribute('at',A); g.setAttribute('color',new THREE.Float32BufferAttribute(clr,3)); g.setIndex(idx);
-  const m=new THREE.Mesh(g,wood(cut)); m.frustumCulled=false; parent.add(m);
+  const m=new THREE.Mesh(g,outdoors(wood(),w,{ key:'romp' })); m.frustumCulled=false; m.castShadow=m.receiveShadow=true; parent.add(m);
   return long=>{ for (const q of list) for (let i=0,v=q.base;i<=q.rows;i++) for (let j=0;j<=q.cols;j++,v++) { const p=q.at(i,j,long); P.setXYZ(v,p[0],p[1],p[2]); A.setXY(v,p[3],p[4]); } P.needsUpdate=A.needsUpdate=true; g.computeVertexNormals(); };
 }
 
-// Kiel en spanten van het deel dat nog niet af is; verderop lossen ze op.
-function frames() {
-  const list=[], far=60, tone=new THREE.Color('#c98d52'), pos=[], nor=[], clr=[], idx=[];
-  for (let s=1.2;s<10.4;s+=.62) for (const q of [-1,1]) { const pts=[]; for (let j=0;j<=12;j++) { const [y,z]=side(s,j/12,far); pts.push(new THREE.Vector3(s,y+.05,q*Math.max(0,z-.12))); } list.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),18,.062,5)); }
-  list.push(new THREE.BoxGeometry(10.2,.2,.26,40,1,1).translate(5.3,-.02,0));
-  for (const g of list) { const P=g.attributes.position, N=g.attributes.normal, b=pos.length/3; for (let i=0;i<P.count;i++) { pos.push(P.getX(i),P.getY(i),P.getZ(i)); nor.push(N.getX(i),N.getY(i),N.getZ(i)); const k=clamp((9.6-P.getX(i))/3.4); clr.push(tone.r,tone.g,tone.b,k*k*(3-2*k)); } for (const i of g.index.array) idx.push(b+i); }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(clr,4)); g.setIndex(idx); return g;
-}
 const stem=()=>bake((g,{ curve,ball })=>{
   const p=[]; for (let i=0;i<=8;i++) { const y=-.05+i/8*4.15; p.push([rake(0,Math.max(0,y),60)-.02,y,0]); }
   curve(g,'#8a4f27',p,.13); ball(g,'#a8683a',p[8][0],p[8][1]+.06,0,.16,.145,.145);
@@ -112,62 +105,46 @@ const gate=()=>bake((g,{ box,rod })=>{
   for (const s of [-1,1]) rod(g,'#7a4422',[s*.5,at(.45)[0]-.04,at(.45)[1]],[s*.5,-LIFT,at(.45)[1]],.055);
 });
 
-// Lichte nevel boven de horizon, die naar boven oplost in de kleur van de pagina.
-function sky(scene,haze) {
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ haze:{ value:haze } },
-    vertexShader:'varying float up;void main(){up=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying float up;uniform vec3 haze;void main(){float k=1.-smoothstep(.555,1.,up);gl_FragColor=vec4(haze,k*k);
-      #include <colorspace_fragment>
-    }` }));
-  m.scale.set(900,110,1); m.position.set(0,0,-230); m.renderOrder=-5; m.frustumCulled=false; scene.add(m);
-}
-
-export function ark(root,kit) {
-  mood(root,{ sky:1.35,key:3.1,rim:1.9,skyColor:'#fff6e2',groundColor:'#5d7f4e',keyColor:'#ffe2b0',rimColor:'#ffd79a',from:[2,8,9] });
-  const scene=root.parent, FLOOR=-2.75, all=kit.group(root,0,FLOOR,0), haze=scene.background.clone().lerp(new THREE.Color('#a9dcbb'),.42);
-  scene.fog=new THREE.FogExp2(haze,.0135); retreat(scene,16);
-  sky(scene,haze);
-  const { group,mesh,batch }=kit, skin=matte();
-  const mead=ground(all,{ rx:120,rz:120,rings:70,sides:110,fade:.3,height:()=>0,color:(x,z)=>{ const k=noise(x*.24+5,1,(z-60)*.24)*.75+noise(x*.8,4,z*.8)*.25; return new THREE.Color('#5c8a3c').lerp(new THREE.Color('#a9ae4e'),k*.9); } }); mead.position.z=-60;
-  const blade=new THREE.BufferGeometry(); blade.setAttribute('position',new THREE.Float32BufferAttribute([-.02,0,0,.02,0,0,-.012,.08,.01,.012,.08,.01,0,.16,.04],3)); blade.setAttribute('normal',new THREE.Float32BufferAttribute(Array(5).fill([0,1,.3]).flat(),3)); blade.setAttribute('color',new THREE.Float32BufferAttribute([.55,.55,.55,.55,.55,.55,.85,.85,.85,.85,.85,.85,1.15,1.15,1.15],3)); blade.setIndex([0,1,2,1,3,2,2,3,4,2,1,0,2,3,1,4,3,2]);
-  batch(all,blade,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.9 }),3000).update(3000,(o,i)=>{ const j=Math.floor(i/12), z=5.5-24*rnd(j*1.7)**1.4, a=rnd(i+9)*6.3, w=.17*Math.sqrt(rnd(i+50)); o.position.set((rnd(j*2.3+4)-.5)*(12+(5.5-z)*.9)+w*Math.sin(a),-.01,z+w*Math.cos(a)); o.rotation.set(.5*(rnd(i+5)-.2),a,0,'YXZ'); o.scale.set(1.1,.35+.6*rnd(i+3),1); return ['#8aa94a','#7c9f45','#a3ac50','#6f9a45'][j%4]; });
-
+// Lengte van het schip in eenheden. Heel kleine gokken blijven net zichtbaar, heel grote lopen steeds trager de horizon tegemoet.
+const length=n=>{ const m=n<=2400?n:2400*(1+.55*Math.log(n/2400)); return m/6+.75*Math.exp(-m/40); };
+let shapes;
+export function ark(root,kit,item) {
+  shapes??={ stem:stem(),back:sternpost(),gate:gate(),sash:bake((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#8a4f27',s*.19,0,0,.06,.46,.08); box(g,'#8a4f27',0,s*.20,0,.44,.06,.08); } box(g,'#d6a566',-.40,0,.0,.30,.42,.04); box(g,'#1d100c',0,0,-.01,.34,.36,.03); }),giraffe:giraffe(),tortoise:tortoise() };
+  const scene=root.parent, { group,mesh,batch }=kit, { w,aim,skin }=yard(root), cast=o=>{ o.castShadow=o.receiveShadow=true; return o; };
   // De ark draait en schaalt om de voet van de loopplank; daar staan de dieren.
-  // Hoe langer het schip, hoe verder we achteruit lopen: alles samen wordt kleiner.
-  const lot=group(all), yard=group(lot,1.15,0,-.6), ship=group(yard), cut={ value:5 }, form=hull(ship,cut);
-  mesh(ship,stem(),skin); const back=mesh(ship,sternpost(),skin), door=mesh(ship,gate(),skin,DOOR,0,0);
-  const ribs=mesh(ship,frames(),new THREE.MeshStandardMaterial({ vertexColors:true,transparent:true,roughness:.8 })); ribs.renderOrder=2;
-  const pane=batch(ship,new THREE.BoxGeometry(.34,.36,.03),'#1d100c',240), sash=batch(ship,bake((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#8a4f27',s*.19,0,0,.06,.46,.08); box(g,'#8a4f27',0,s*.20,0,.44,.06,.08); } box(g,'#d6a566',-.40,0,.0,.30,.42,.04); }),skin,240);
-  const logs=batch(ship,new THREE.CylinderGeometry(.17,.17,3.0,12).rotateX(Math.PI/2),'#8a5c36',150);
-  const shade=blot(ship,1,1,'#14301c',.62,-LIFT+.012);
+  const spot=group(root,1.15,0,-.6), ship=group(spot), form=hull(ship,w);
+  cast(mesh(ship,shapes.stem,skin)); const back=cast(mesh(ship,shapes.back,skin)); cast(mesh(ship,shapes.gate,skin,DOOR,0,0));
+  const sash=batch(ship,shapes.sash,skin,420), logs=batch(ship,new THREE.CylinderGeometry(.17,.17,3.0,8).rotateX(Math.PI/2),outdoors(new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.9 }),w,{ key:'stam' }),210); cast(logs.mesh); sash.mesh.receiveShadow=true;
+  const shade=blot(ship,1,1,'#1c140c',.62,-LIFT+.02);
 
-  const herd=[], put=(m,x,z,turn,size,w,d)=>{ const g=group(lot,x,0,z); g.rotation.y=turn; g.add(m); m.scale.setScalar(size); blot(g,w,d,'#17301a',.55,.012); herd.push(g); return g; };
-  const el=[makeElephant(),makeElephant()], tall=giraffe(), slow=tortoise();
+  const herd=[], put=(m,x,z,turn,size,wide,d)=>{ const g=group(spot,x,0,z); g.rotation.y=turn; g.add(m); m.scale.setScalar(size); m.traverse(o=>{ if (o.isMesh) { o.receiveShadow=true; o.castShadow=size>=.8; } }); blot(g,wide,d,'#1c140c',.5,.03); herd.push(g); return g; };
+  const el=[makeElephant(),makeElephant()]; el.forEach(e=>e.g.traverse(o=>{ if (o.isMesh&&!o.material.userData.out) { o.material=o.material.clone(); o.material.userData.out=true; o.material.color.set('#e6d6c0'); outdoors(o.material,w,{ key:'olifant' }); } }));
   put(el[0].g,2.5,-.2,-1.72,.80,.62,1.0); put(el[1].g,3.2,-1.6,-1.80,.74,.6,.95);
-  const necks=[[4.15,-.75,-1.62,.86],[4.6,-2.4,-1.9,.80]].map(([x,z,r,s])=>put(new THREE.Mesh(tall,skin),x,z,r,s,.42,.75));
-  const pair=[[1.75,2.35,-1.95,.66],[2.8,2.6,-1.75,.56]].map(([x,z,r,s])=>put(new THREE.Mesh(slow,skin),x,z,r,s,.32,.40));
+  const necks=[[4.15,-.75,-1.62,.86],[4.6,-2.4,-1.9,.80]].map(([x,z,r,s])=>put(new THREE.Mesh(shapes.giraffe,skin),x,z,r,s,.42,.75));
+  const pair=[[1.75,2.0,-1.95,.66],[2.8,2.25,-1.75,.56]].map(([x,z,r,s])=>put(new THREE.Mesh(shapes.tortoise,skin),x,z,r,s,.32,.40));
 
-  let len=36, goal=36, back2=1, away=1, open=5, wide1=5, shown='', first=true, bare=true;
+  const BARE=46, FRONT=-.17, TURN=.29; let len=BARE, goal=BARE, turn=FRONT, bare=true, shown='', first=true, k=1;
+  const end=V3(), bow=V3(); function V3() { return new THREE.Vector3(); }
   function lay() {
-    const long=len+6, k=len/long, turn=.225+.75*(6/(len+6)); // korte ark meer van opzij, lange loopt weg naar de horizon
-    form(long); back.position.x=long; ship.scale.setScalar(k); ship.position.y=LIFT*k;
-    ship.rotation.y=Math.PI/2-turn; const reach=1.94+RUN; // voet van de plank blijft op zijn plek
-    ship.position.x=-k*(DOOR*Math.sin(turn)+reach*Math.cos(turn)); ship.position.z=-k*(-DOOR*Math.cos(turn)+reach*Math.sin(turn));
-    const last=Math.min(long-1.9,wide1), n=Math.max(0,Math.floor((last-FIRST-.55)/.95)+1), spot=(o,i)=>{ o.position.set(FIRST+.75+i*.95,DECK+.62,HALF+.02); };
-    pane.update(n,spot); sash.update(n,spot);
-    logs.update(Math.floor((Math.min(long,bare?9:1e9)-.7)/1.9)+1,(o,i)=>{ o.position.set(.8+i*1.9,-.17,0); return i%2?'#8a5c36':'#9c6b41'; });
-    const l=bare?8:long; shade.scale.set(l/2+1.1,1,3.7); shade.position.x=l/2;
+    const long=8+48*(len/50)**.70; k=len/long; form(long); back.position.x=long; ship.scale.setScalar(k); ship.position.y=LIFT*k;
+    ship.rotation.y=Math.PI/2-turn; const reach=1.94+RUN, s=Math.sin(turn), c=Math.cos(turn); // voet van de plank blijft op zijn plek
+    ship.position.x=-k*(DOOR*s+reach*c); ship.position.z=-k*(-DOOR*c+reach*s);
+    bow.copy(ship.position).add(spot.position); end.set(bow.x+k*long*s,0,bow.z-k*long*c);
+    sash.update(Math.max(0,Math.floor((long-1.9-FIRST-.55)/.95)+1),(o,i)=>{ o.position.set(FIRST+.75+i*.95,DECK+.62,HALF+.02); });
+    logs.update(Math.floor((long-.7)/1.9)+1,(o,i)=>{ o.position.set(.8+i*1.9,-.17,0); return i%2?'#8a5c36':'#9c6b41'; });
+    shade.scale.set(long/2+.9,1,3.0); shade.position.x=long/2;
   }
+  const see=lens(scene,item,{ near:.1,far:4200,room:.95,after:()=>{ w.u.thick.value=.0034*Math.min(1,26/see.dist); } }); let aims=()=>{}; refit(scene,see,()=>aims());
   return {
-    height:8.7,width:10.2,dir:[0,3.05,10],look:[.05,.3,0],halo:'#ffd98a',
-    set(n) { bare=!n; goal=n?tamed(n/6,170,330):36; away=n?clamp((n/54)**-.34,.16,1):1; },
+    height:8.7,width:10.2,dir:[0,3.05,10],look:[.05,.3,0],
+    set(n) { bare=!n; goal=n?length(n):BARE; },
     update(t,dt) {
-      if (first) { const glow=scene.children.find(o=>o.isSprite); if (glow) glow.visible=false; }
-      const k=first?1:glide(dt,5); len*=(goal/len)**k; if (Math.abs(goal/len-1)<.002) len=goal;
-      back2+=(away-back2)*k; if (Math.abs(away-back2)<.001) back2=away; lot.scale.setScalar(back2); lot.position.set(.9*(1-back2),0,1.6*(1-back2));
-      const end=bare?3.9:len+9; wide1+=(end-wide1)*(first?1:glide(dt,6)); if (Math.abs(end-wide1)<.03) wide1=end;
-      cut.value=wide1; ribs.visible=wide1<11; back.visible=wide1>len+6; first=false;
-      const key=len.toFixed(3)+wide1.toFixed(2)+bare; if (key!==shown) { shown=key; lay(); }
+      if (first) { const pool=scene.children.find(o=>o.isSprite); if (pool) pool.visible=false; }
+      const q=first||calm()?1:glide(dt,4.5), to=bare?FRONT:TURN; first=false; len*=(goal/len)**q; if (Math.abs(goal/len-1)<.002) len=goal; turn+=(to-turn)*q; if (Math.abs(to-turn)<.002) turn=to;
+      const key=len.toFixed(3)+turn.toFixed(3); if (key!==shown) { shown=key; lay(); } w.u.time.value=t;
+      // Het beeld volgt dieren en schip samen; het verre eind telt maar voor een deel mee, zodat een langer schip ook echt langer wordt.
+      aims=()=>{ see.used=0; see.turn=.02*Math.sin(t*.1); see.tilt=bare?.15:.19; const top=3.9*k, thin=Math.min(1,Math.max(0,(.62-see.wide)/.3)), far=Math.min(1,85/len), slim=see.wide<.95; see.put((slim?4.9:6.0)-1.6*thin,0,1.9); see.put(5.4-2.0*thin,2.3,-2.6); see.tilt+=.16*thin*(bare?.3:1); if (thin<1) see.put(-.9,0,4.3); see.put(-1.6,0,1.5); see.put(bow.x-.9*k,0,bow.z+1.0*k); see.put(bow.x,top+.3,bow.z); if (!bare) see.put(end.x+1.5*k,top*.8,end.z); else see.put(bow.x,5.6*k,bow.z-3); };
+      aims(); const S=Math.min(70,11+.55*len); aim(bare?0:.10*len,0,bare?-2:-.26*len,bare?13:S);
       el.forEach((e,i)=>e.pose(0,0,.05+.05*Math.sin(t*.6+i*2),t+i*3));
       necks.forEach((g,i)=>{ g.children[0].rotation.z=.012*Math.sin(t*.7+i*2); g.children[0].rotation.x=.014*Math.sin(t*.5+i); });
       pair.forEach((g,i)=>{ g.children[0].rotation.y=.05*Math.sin(t*.5+i*2); });
