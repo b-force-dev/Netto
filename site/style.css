@@ -174,14 +174,14 @@ body:not([data-phase=play]) #calculator{display:none}
   [data-phase=reveal] #say{gap:9px}[data-phase=reveal] #say small{font-size:20px}
   #sum{grid-template-columns:1fr 24px 1fr 24px 1fr}
   .tile{border-radius:22px;padding:10px 5px 13px}
-  .num{--s:50px;height:66px;line-height:66px}.num[data-len="3"]{--s:41px}.num[data-len="4"]{--s:31px}.num[data-len="5"]{--s:25px}.num[data-len="6"]{--s:21px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:15px}
+  .num{--s:50px;height:66px;line-height:66px}.num[data-len="3"]{--s:41px}.num[data-len="4"]{--s:30px}.num[data-len="5"]{--s:25px}.num[data-len="6"]{--s:21px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:15px}
   .lab{font-size:16px;line-height:20px}[data-phase=reveal] .lab{font-size:14.5px;line-height:19px}
   .op{height:36px;font-size:29px}.bad .op.eq::after{font-size:29px}
   #go{min-height:58px}
 }
 @media (min-width:860px) and (min-height:720px){
   #board{gap:14px}#ask p,[data-phase=reveal] #say{padding-bottom:26px}
-  .num{--s:56px;height:84px;line-height:84px}.num[data-len="3"]{--s:46px}
+  .num{--s:56px;height:84px;line-height:84px}.num[data-len="3"]{--s:45px}
   #ask>button{height:56px}#go{min-height:66px;font-size:21px}
 }
 
@@ -198,4 +198,4 @@ body:not([data-phase=play]) #calculator{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Heel smalle telefoons: vier en zes cijfers pasten net niet in het vakje. */
-@media (max-width:350px){.num[data-len="4"]{--s:22px}.num[data-len="6"]{--s:14.5px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:11px}}
+@media (max-width:350px){[data-phase=play] .lab .warn{font-size:11px}.num[data-len="4"]{--s:22px}.num[data-len="6"]{--s:14.5px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:11px}}
