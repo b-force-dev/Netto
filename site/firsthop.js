@@ -144,7 +144,7 @@ export class HopWorld {
     this.sun.target.position.set(x, base + .2, .6); this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 15);
     const far = x > 200; this.palms.visible = x > 230; for (const p of this.old) p.visible = x > 200; this.light.visible = !far;
     /* Camera: van opzij zolang de hele vlucht in beeld past; daarna schuin van voren, zodat het spoor achter het toestel naar de verte loopt. */
-    const g = this.stage.rect, wide = g.w / g.h, X = this.x * go, slim = smooth(1.45, .62, wide), turn = smooth(mix(1.6, .5, slim), mix(12, 3.4, slim), X), away = smooth(60, 420, X), T = Math.tan(18 * Math.PI / 180);
+    const g = this.stage.rect, wide = g.w / g.h, X = this.x * go, slim = smooth(1.45, .62, wide), turn = smooth(mix(1.6, .5, slim), mix(28, 3.4, slim), X), away = smooth(60, 420, X), T = Math.tan(18 * Math.PI / 180);
     const phi = mix(mix(.62, .5, go), mix(1.0, 1.2, slim), turn), rise = mix(mix(.17, mix(.2, .27, smooth(1, 14, X)), go), mix(.25, .2, away) + .05 * slim, turn), dir = V(Math.sin(phi), rise, Math.cos(phi)).normalize();
     // Van opzij: rail en toestel passen er samen in. Schuin: het toestel vult een vast deel van de breedte, hoe smal het beeld ook is.
     const span = mix(3.5, X * .9 * Math.cos(phi) / .878 + mix(4.1, 3.3, slim), go), fit = Math.max(span / (2 * T * .92 * wide), mix(2.5, 3.4, go) / (2 * T * .9)) + mix(0, .4, go);

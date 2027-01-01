@@ -410,7 +410,7 @@ export class PuppyWorld {
       const ease1 = (o, on) => { o.k = calm() ? on : (o.k ?? on) + (on - (o.k ?? on)) * Math.min(1, dt * 12); o.visible = o.k > .02; o.scale.setScalar(Math.max(o.k, .01)); return o.k; };
       const b = this.ball, hop = calm() ? 0 : Math.abs(Math.sin(now * 2.1)) * .34, k = ease1(b, this.asked || this.mode === 'real' ? 0 : 1);
       b.position.set(1.12, .36 * k + hop, 1.2); b.rotation.set(now * .9, now * .5, 0); this.ballSpot.visible = b.visible; this.ballSpot.position.set(1.12, .02, 1.24); this.ballSpot.scale.set(.5 * k / (1 + hop), 1, .42 * k / (1 + hop));
-      const q = ease1(this.trunk, n < 6 && this.ghost.max < 6 ? 1 : 0); this.trunk.position.set(.35, 0, -2.0); this.trunk.rotation.y = -.16; this.trunk.scale.multiplyScalar(.86); this.trunkSpot.visible = this.trunk.visible; this.trunkSpot.position.set(.35, .02, -1.9); this.trunkSpot.scale.set(1.75 * q, 1, .85 * q);
+      const q = ease1(this.trunk, n < 6 && this.ghost.max < 6 ? 1 : 0); this.trunk.position.set(-.95, 0, -2.1); this.trunk.rotation.y = -.16; this.trunk.scale.multiplyScalar(.86); this.trunkSpot.visible = this.trunk.visible; this.trunkSpot.position.set(-.95, .02, -2.0); this.trunkSpot.scale.set(1.75 * q, 1, .85 * q);
     }
     const t = this.tia; if (!t) return; t.lids.forEach(l => l.rotation.x = -.3 - this.shock * .7);
     if (!calm()) { t.head.rotation.y = Math.sin(now * .6) * .22; t.head.rotation.z = Math.sin(now * .43) * .06; t.head.rotation.x = .1 - this.shock * .16 + Math.sin(now * 1.3) * .03;
