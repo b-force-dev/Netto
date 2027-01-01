@@ -9,3 +9,9 @@ export function tamed(n, exact, most) {
   const over = n-exact, room = most-exact;
   return exact+room*over/(over+room);
 }
+
+// Rond maat `mid` groeit de omgeving een beetje mee: het ding lijkt dan minder snel te groot of te klein. Veel kleiner of veel groter klopt het weer precies.
+export function gently(size, mid, soft=.3) {
+  const x = Math.log(size/mid);
+  return size*Math.exp(-soft*x*Math.exp(-((x/2)**4)));
+}
