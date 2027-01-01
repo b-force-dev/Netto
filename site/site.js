@@ -5,6 +5,7 @@ import { dateKey, firstDay, isDate } from './rules.js';
 import { puzzleOf } from './catalog.js';
 import { practice } from './practice.js';
 import { sync } from './session.js';
+import { move } from './ahead.js';
 
 document.documentElement.lang = NL ? 'nl' : 'en';
 document.documentElement.dataset.motion = settings().motion ? 'on' : 'off';
@@ -25,6 +26,9 @@ if (window.visualViewport) {
 }
 // Ook bij terugnavigeren moet de net gespeelde puzzel als gespeeld tellen.
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+// Het spel begint op de pagina van het startscherm. Terug en vooruit gaan daarna tussen die twee adressen.
+let shown = location.search;
+addEventListener('popstate', () => { if (location.search !== shown) location.reload(); });
 
 // In een ander tabblad uitgelogd of een ander account: deze pagina laat dan niets van de vorige speler meer zien.
 addEventListener('storage', ({ key, oldValue, newValue }) => {
@@ -37,10 +41,11 @@ const floats = ['account', 'settings'];
 const home = async () => (await import('./home.js')).home();
 
 // Een vraag van een vriend (?ask=) opent meteen die Daily.
-const day = params.get('daily') || params.get('ask')?.split('.')[2] || params.has('daily') && dateKey();
+const asked = () => params.get('daily') || params.get('ask')?.split('.')[2] || params.has('daily') && dateKey();
 
 const page = params.get('page');
 async function route() {
+  const day = asked();
   if (day) {
     if (!isDate(day) || day > dateKey() || day < firstDay && !read('result.daily.' + day)) return home();
     const { play } = await import('./game.js');
@@ -63,6 +68,13 @@ document.addEventListener('click', event => {
   const link = event.target.closest?.('a[href]');
   if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const url = new URL(link.href), id = url.searchParams.get('page');
+  if (link.matches('.start .play') && document.body.dataset.page === 'home') {
+    event.preventDefault();
+    move(link.href);
+    shown = location.search;
+    scrollTo(0, 0);
+    return route().catch(error => { console.error(error); location.reload(); });
+  }
   if (!floats.includes(id) || url.origin + url.pathname !== new URL('./', document.baseURI).href) return;
   event.preventDefault();
   float(id, link).catch(() => location.assign(link.href));
@@ -73,7 +85,7 @@ document.addEventListener('netto:change', async ({ detail:what }) => {
   const { page:here, phase } = document.body.dataset, account = what === 'account';
   if (document.body.classList.contains('playing')) {
     // Deze dag blijkt al gespeeld op een ander apparaat: dan volgt die uitslag.
-    if (account && phase === 'play' && day && read('result.daily.' + day)) afterFloat(() => location.reload());
+    if (account && phase === 'play' && asked() && read('result.daily.' + asked())) afterFloat(() => location.reload());
     return;
   }
   if (account) renewTools();
@@ -85,7 +97,7 @@ document.addEventListener('netto:change', async ({ detail:what }) => {
 });
 
 route().then(() => {
-  if (floats.includes(page) && !day && !params.has('practice')) return float(page);
+  if (floats.includes(page) && !asked() && !params.has('practice')) return float(page);
   // Vast ophalen, zodat het paneel bij de eerste klik meteen opent.
   (window.requestIdleCallback || setTimeout)(() => { for (const file of ['float', ...floats]) import(`./${file}.js`).catch(() => {}); });
 }).catch(error => {
@@ -101,6 +113,6 @@ route().then(() => {
 sync().then(state => {
   if (!state?.added?.length || !canSave()) return;
   const page = document.body.dataset.page;
-  const waiting = document.body.dataset.phase === 'play' && state.added.includes(day);
+  const waiting = document.body.dataset.phase === 'play' && state.added.includes(asked());
   if (waiting || document.body.classList.contains('portal') && ['home', 'calendar', 'stats', 'leaderboard'].includes(page)) afterFloat(() => location.reload());
 });

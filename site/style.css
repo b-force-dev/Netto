@@ -27,10 +27,9 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#fff}#view:is([data-world=pups],[data-world=flight]) #labels{color:var(--ink)}
 #labels span{position:absolute;left:0;top:0;font-weight:600;font-size:13px;line-height:1.15;text-align:center;white-space:nowrap;will-change:transform}#labels .tick{font-size:12px;opacity:.9}#view[data-world=tower] .tick{text-shadow:0 0 3px #14163bcc}#labels span:not(.tick):not(.pill){background:var(--ink);color:#fff;border-radius:7px;padding:3px 8px}#labels .pill{font-weight:700;font-size:14px;color:var(--ink);background:#fff;border-radius:7px;padding:2px 7px}
 #labels .dim{background:#ffffff40;color:#fff}[data-phase=done] #labels{display:none}
-/* Zonder 3D: een foto op een rustige gloed. Zolang het 3D-beeld laadt, blijft de plek leeg. */
-#picture{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:radial-gradient(closest-side,#ffffff26,transparent)}
-.loading #picture{animation:veil .3s 1.5s both}
-#picture img{height:100%;width:auto;max-width:100%;object-fit:cover;animation:veil .3s ease-out;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
+/* Zonder 3D: een foto op een rustige gloed. Dezelfde foto houdt de plek warm zolang het 3D-beeld laadt. */
+#picture{position:absolute;inset:0;display:grid;grid-template:100%/100%;place-items:center;container-type:size;background:radial-gradient(closest-side,#ffffff26,transparent)}
+#picture img{height:100%;width:auto;max-width:100%;object-fit:cover;animation:veil .15s ease-out;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 
 /* ---------- bord: de vraag, de som, min en plus, een knop ---------- */
 #board{flex:none;position:relative;z-index:2;background:var(--bg);transition:background-color .3s;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px var(--end) max(16px,env(safe-area-inset-bottom)) var(--side)}
