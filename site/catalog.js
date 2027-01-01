@@ -69,7 +69,7 @@ const sets = {
   57: { palettes:['sunset','orchid','teal'], load:() => import('./mini/sugarrush.js') },
   58: { palettes:['teal','indigo','lagoon'], load:() => import('./mini/dogtongue.js') },
   59: { palettes:['teal','sunset','indigo'], load:() => import('./mini/boardgame.js') },
-  60: { palettes:['altitude','teal','summit'], load:() => import('./mini/freshpaint.js') },
+  60: { palettes:['sunset','teal','summit'], load:() => import('./mini/freshpaint.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
