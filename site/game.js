@@ -3,7 +3,7 @@ import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, dateKey, shiftDay, firstDay } from './rules.js';
 import { read, results, settings, coarse } from './store.js';
 import { worldColours } from './puzzles.js';
-import { loadScenes, picture } from './catalog.js';
+import { loadScenes, photoOf } from './catalog.js';
 import { beaten } from './others.js';
 import { dailyRound, practiceRound } from './round.js';
 import { against, amount, asked, dare, tomorrow } from './invite.js';
@@ -88,13 +88,15 @@ function adopt({ box, side, scene, cover }) {
 function makeArt(puzzle) {
   let shown;
   const container = $('#picture');
+  // Alle foto's liggen klaar, zodat er bij de volgende vraag geen leeg vak is. Samen zijn ze kleiner dan één gewone foto.
+  const photos = puzzle.items.map((item, i) => Object.assign(new Image(), { src:photoOf(puzzle.id, i), alt:'' }));
   return item => {
     container.hidden = false;
-    const next = picture(puzzle.id, puzzle.items.indexOf(item));
+    const next = photos[puzzle.items.indexOf(item)];
     if (shown === next) return;
     shown = next;
     setColour(item.palette || worldColours[item.world] || 'marine');
-    container.innerHTML = `<img src="${next}" alt="">`;
+    next.decode().catch(() => {}).then(() => { if (shown === next) container.replaceChildren(next); });
   };
 }
 function setColour(colour) {
@@ -208,7 +210,11 @@ export async function play(key, puzzle) {
     for (const field of document.querySelectorAll('.tile input')) field.enterKeyHint = values.every(Boolean) ? 'done' : 'next';
   }
   function look() {
-    if (scene) return scene.look(items[at], values[at])?.then(ahead);
+    if (scene) {
+      const ready = scene.look(items[at], values[at])?.then(ahead);
+      if (phase === 'play' && $('#c').className === 'wait') illustrate(items[at]); // ook als het vorige beeld nog niet klaar was
+      return ready;
+    }
     illustrate(items[at]);
   }
   // De volgende beelden worden een voor een gebouwd terwijl je deze vraag bekijkt. Dan staan ze er straks meteen.
@@ -222,7 +228,6 @@ export async function play(key, puzzle) {
       await calmly();
       while (phase === 'play' && !quiet()) await new Promise(done => setTimeout(done, 120));
       if (phase !== 'play' || !scene) break;
-      new Image().src = picture(puzzle.id, i % 3);
       await scene.prepare(items[i % 3]);
     }
     working = false;
@@ -628,6 +633,7 @@ export async function play(key, puzzle) {
         clearTimeout(soon);
         if (!scene || !canvas.isConnected || canvas.className !== 'wait') return;
         if (phase !== 'done' && changes.at(-1).oldValue === 'wait') return illustrate(items[at]);
+        if (phase === 'play') return illustrate(items[at]); // de foto is hetzelfde beeld, dus die mag er meteen staan
         $('#picture').hidden = true;
         if (phase !== 'done') soon = setTimeout(() => { if (phase !== 'done') illustrate(items[at]); }, 120);
       }).observe(canvas, { attributeFilter:['class'], attributeOldValue:true });

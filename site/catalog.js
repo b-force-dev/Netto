@@ -88,6 +88,8 @@ export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1,
 
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
+// Dezelfde camera als in het spel, zodat het 3D-beeld er ongemerkt overheen komt: l = laptop, s = hoog vak op de telefoon, w = laag vak.
+export const photoOf = (id, i) => asset(`pics/${id}-${i}-${innerWidth >= 860 ? 'l' : innerHeight > 470 + innerWidth / 1.4 ? 's' : 'w'}.webp`);
 // Deze bestanden gebruikt elk 3D-beeld. Vooraf genoemd komen ze tegelijk binnen, anders ontdekt de browser ze pas na elkaar.
 export const shared = ['vendor/three.module.min.js', 'vendor/three.core.min.js', 'worlds.js', 'models.js', 'animals.js', 'craft.js', 'scenery.js',
   'studio.js', 'globe.js', 'framing.js', 'reveal.js', 'clay.js', 'slow.js', 'land.js', 'mini/kit.js'];
