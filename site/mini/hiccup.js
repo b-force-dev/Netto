@@ -3,7 +3,7 @@
 // Daarna hikt het hele huis, dan de straat en ten slotte de aarde (hickville.js).
 import * as THREE from 'three';
 import { Clay, join, noise, orb, wire } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { baking, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { V, clamp, rnd } from '../worlds.js';
 import { coat, pelt } from './fur.js';
@@ -13,8 +13,9 @@ import { mood } from './growth.js';
 import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { grit, lens, shadows } from './optics.js';
-import { hickville } from './hickville.js';
+import { hickville, townPieces } from './hickville.js';
 import { refit } from './narrow.js';
+import { portions } from './portions.js';
 
 // Eén eenheid is een meter. Vloer op y = 0, de muur met de haard staat op z = WALL.
 const WALL=-2.35, BREAST=.34, FIRE=-1.32, OUT=2.8, BEAT=3.6;   // OUT: vanaf hier (nullen in de gok) kijk je van buiten
@@ -46,7 +47,7 @@ function rigged(u) {
 }
 
 /* ---------- de fauteuil en wie erin zit ---------- */
-function armchair() {
+function* armchair() {
   const VELVET='#b8532d', c=new Body(VELVET,.03); c.bin=.09;
   c.slab([0,.29,.02],[.74,.24,.78],.05).slab([0,.43,.07],[.56,.16,.72],.07,{ k:.012 });
   c.slab([0,.74,-.34],[.80,.96,.17],.08,{ rot:[-.13,0,0] }).limb([-.30,1.20,-.42],[.30,1.20,-.42],.088,.088,{ k:.05 }).ball([0,1.225,-.42],[.30,.085,.085],{ k:.05 });
@@ -55,7 +56,7 @@ function armchair() {
   // Naden in de rug en een zachte zit.
   c.limb([-.30,.32,-.405],[-.33,1.12,-.505],.006,.006,{ both:true,cut:true,k:.02 }).limb([-.32,1.12,-.51],[.32,1.12,-.51],.006,.006,{ cut:true,k:.02 }).limb([-.33,.20,-.38],[.33,.20,-.38],.005,.005,{ cut:true,k:.014 });
   c.rough((x,y,z)=>.005*(noise(x*9,y*9,z*9)-.5)+.0025*(noise(x*40,y*40,z*40)-.5));
-  const L=[[c.build({ cell:.024,box:[-.60,.13,-.66,.60,1.36,.54],shade:.9 }),null,{ gloss:.12 }]];
+  const L=[[yield* c.sculpt({ cell:.024,box:[-.60,.13,-.66,.60,1.36,.54],shade:.9 }),null,{ gloss:.12 }]];
   for (const x of [-.33,.33]) for (const z of [-.30,.34]) L.push([new THREE.CylinderGeometry(.034,.020,.18,12).translate(x,.09,z),'#4a2716',{ gloss:.6 }]);
   // Koperen siernagels langs de achterkant.
   for (const s of [-1,1]) for (let i=0; i<17; i++) { const y=.24+i*.054; L.push([orb(s*.372,y,-.355-.13*(y-.26)-.006,.0095,.0095,.006,[0,0,0],7),'#e0aa55',{ gloss:.9 }]); }
@@ -63,7 +64,7 @@ function armchair() {
   return join(L);
 }
 const GLASS=[.392,1.065,.475];
-function sitter() {
+function* sitter() {
   // Gebreide mouw, een hand om het glas, en benen in een streepjespyjama op de poef.
   const s=new Body('#d8b06a',.02); s.limb([.36,.70,-.10],[.375,.715,.10],.075,.066).limb([.375,.715,.10],[.408,.958,.350],.068,.050).limb([.406,.945,.337],[.411,.978,.371],.055,.055,{ k:.008,c:'#c39a55',edge:.01 });
   s.rough((x,y,z)=>.0035*Math.sin((y*.6+z)*150)+.006*(noise(x*18,y*18,z*18)-.5));
@@ -71,21 +72,21 @@ function sitter() {
   const p=new Body('#e9e0cc',.03);
   p.limb([.12,.52,.30],[.125,.545,.62],.088,.076,{ both:true }).limb([.125,.545,.62],[.09,.475,1.03],.074,.055,{ both:true }).limb([.092,.478,1.01],[.089,.470,1.055],.060,.060,{ both:true,k:.006 });
   p.rough((x,y,z)=>.006*(noise(x*14,y*14,z*14)-.5)+.004*Math.sin(z*46+x*18)*smooth(.8,1.0,z));
-  const pj=p.build({ cell:.0145,box:[-.24,.34,.20,.24,.68,1.14],shade:.85 }), P=pj.attributes.position, C=pj.attributes.color, blue=new THREE.Color('#5a7fae'), w=new THREE.Color();
+  const pj=yield* p.sculpt({ cell:.0145,box:[-.24,.34,.20,.24,.68,1.14],shade:.85 }), P=pj.attributes.position, C=pj.attributes.color, blue=new THREE.Color('#5a7fae'), w=new THREE.Color();
   for (let i=0; i<P.count; i++) { const x=P.getX(i), sgn=x>0?1:-1, a=Math.atan2(P.getY(i)-mix(.545,.475,clamp((P.getZ(i)-.62)/.4)),x-sgn*mix(.125,.09,clamp((P.getZ(i)-.62)/.4))), k=smooth(.25,.55,Math.sin(a*7)); w.fromBufferAttribute(C,i); const l=w.g/.74; w.lerp(blue.clone().multiplyScalar(l),k*.85); C.setXYZ(i,w.r,w.g,w.b); }
-  const socks=[-1,1].flatMap(q=>[[wire([[q*.09,.47,1.03],[q*.092,.474,1.10],[q*.096,.53,1.145],[q*.10,.60,1.155]],.040,10,10),'#8a2f36'],[orb(q*.10,.605,1.155,.041,.05,.038),'#8a2f36']]);
-  return join([[s.build({ cell:.0125,box:[.26,.60,-.20,.50,1.06,.45],shade:.8 })],[h.build({ cell:.0072,box:[.26,.90,.32,.50,1.16,.58],shade:.85 })],[pj],...socks]);
+  yield; const socks=[-1,1].flatMap(q=>[[wire([[q*.09,.47,1.03],[q*.092,.474,1.10],[q*.096,.53,1.145],[q*.10,.60,1.155]],.040,10,10),'#8a2f36'],[orb(q*.10,.605,1.155,.041,.05,.038),'#8a2f36']]);
+  const arm=yield* s.sculpt({ cell:.0125,box:[.26,.60,-.20,.50,1.06,.45],shade:.8 }), fist=yield* h.sculpt({ cell:.0072,box:[.26,.90,.32,.50,1.16,.58],shade:.85 }); return join([[arm],[fist],[pj],...socks]);
 }
 // Een slof, staand met de neus omhoog, hart op de hiel.
-function slipper() {
+function* slipper() {
   const c=new Body('#3f6f63',.02); c.limb([0,.03,.0],[0,.18,.012],.054,.056).ball([0,.215,.018],[.058,.062,.045]).ball([0,.03,.0],[.054,.055,.050]).slab([0,.115,.062],[.13,.30,.05],.02,{ cut:true,k:.008 });
   c.ball([0,.035,-.052],[.040,.075,.045],{ cut:true,k:.012 }).rough((x,y,z)=>.0025*Math.sin(x*190)*Math.sin(y*190));
-  return join([[c.build({ cell:.0095,box:[-.09,-.05,-.08,.09,.31,.09],shade:.75 })],[new THREE.CapsuleGeometry(.052,.175,4,16).scale(1,1,.24).translate(0,.115,.050),'#c9a06a'],[wire([[-.052,.120,.020],[-.046,.128,-.034],[0,.132,-.047],[.046,.128,-.034],[.052,.120,.020]],.0135,8,16),'#f1e4cb'],[orb(0,.20,-.040,.026,.026,.024,undefined,10),'#f1e4cb']]);
+  return join([[yield* c.sculpt({ cell:.0095,box:[-.09,-.05,-.08,.09,.31,.09],shade:.75 })],[new THREE.CapsuleGeometry(.052,.175,4,16).scale(1,1,.24).translate(0,.115,.050),'#c9a06a'],[wire([[-.052,.120,.020],[-.046,.128,-.034],[0,.132,-.047],[.046,.128,-.034],[.052,.120,.020]],.0135,8,16),'#f1e4cb'],[orb(0,.20,-.040,.026,.026,.024,undefined,10),'#f1e4cb']]);
 }
 // De pluk haar: kort en eigenwijs, en met de jaren steeds langer over de rugleuning.
-function tuft() {
+function* tuft() {
   const pos=[], half=[], far=[], clr=[], idx=[], N=12, S=5, A=V(), B=V(), T=V(), U=V(), W=V();
-  for (let k=0; k<210; k++) {
+  for (let k=0; k<210; k++) { if (k%25===24) yield;
     const a=rnd(k)*tau, r=.115*Math.sqrt(rnd(k+50)), x0=Math.sin(a)*r, z0=-.30+Math.cos(a)*r*.62, up=.07+.11*rnd(k+9), lean=(rnd(k+3)-.5)*.26, curl=(rnd(k+17)-.5)*.20, fall=.50+.55*rnd(k+23), side=x0*2.4+(rnd(k+31)-.5)*.10, tone=.80+.3*rnd(k+41);
     const short=u=>A.set(x0*(1+u*.9)+lean*u*u+curl*Math.sin(u*3),1.235+up*Math.sin(u*1.75),z0-.02*u-.05*u*u).clone(), path=v=>{ return v<.3?B.set(x0*(1+v),1.25+.10*Math.sin(v/.3*1.57),z0-(z0+.40)*v/.3*.6-.03*v).clone():B.set(x0*1.3+side*(v-.3)*.9+.022*Math.sin(v*9+k),1.35-(v-.3)**1.25*fall*1.25,-.40-.125*smooth(.3,.48,v)+.13*(1.33-clamp(1.35-(v-.3)*fall,.3,1.33))*.9-.015*rnd(k)).clone(); }, mid=u=>path(u*.40), long=u=>path(u*1.15);
     const base=pos.length/3; for (let i=0; i<=N; i++) for (const [f,out] of [[short,pos],[mid,half],[long,far]]) { const u=i/N, p=f(u); T.copy(f(Math.min(1,u+.03))).sub(f(Math.max(0,u-.03))).normalize(); U.set(.3,.1,1).cross(T).normalize(); W.crossVectors(T,U); const w=.0078*(1-u*u*.93);
@@ -96,7 +97,7 @@ function tuft() {
 }
 
 /* ---------- de kat ---------- */
-function cat() {
+function* cat() {
   const GREY='#7d8290', WHITE='#f6f1e6', rough=(x,y,z)=>((noise(x*11,y*6,z*11)-.5)*.045+(noise(x*25,y*12,z*25)-.5)*.018)*clamp((y-.04)*7);
   const b=new Clay(GREY,.1);
   b.ball([0,.38,-.32],[.43,.38,.44]).limb([0,.5,-.24],[0,1.04,.06],.37,.27).ball([.3,.3,-.12],[.2,.29,.33],{ both:true,rot:[.25,0,-.08] }).ball([0,.82,.15],[.25,.33,.2],{ c:WHITE,edge:.1 }).ball([.15,.92,.1],[.15,.22,.17],{ both:true })
@@ -115,7 +116,7 @@ function cat() {
   const hat=join([[new THREE.SphereGeometry(.335,36,14,0,tau,0,Math.PI*.46).scale(1,.86,1).translate(0,.115,-.03),'#c9ced4',{ gloss:.85 }],[new THREE.TorusGeometry(.337,.018,8,44).rotateX(Math.PI/2).translate(0,.150,-.03),'#dfe3e6',{ gloss:.9 }],...[-1,1].map(s=>[new THREE.TorusGeometry(.07,.014,7,18,Math.PI).rotateX(Math.PI/2).rotateY(s*Math.PI/2).translate(s*.335,.155,-.03),'#dfe3e6',{ gloss:.9 }]),
     ...Array.from({ length:46 },(_,i)=>{ const y=1-.78*(i+.8)/46, a=i*2.39996, r=Math.sqrt(1-y*y); return [new THREE.CylinderGeometry(.0125,.0125,.012,7).rotateX(Math.PI/2).lookAt(V(Math.sin(a)*r,y,Math.cos(a)*r)).translate(Math.sin(a)*r*.334,.115+y*.334*.86,-.03+Math.cos(a)*r*.334),'#2c2f38']; }),
     [wire([[-.31,.13,.06],[-.27,-.08,.12],[-.14,-.235,.19],[0,-.262,.215],[.14,-.235,.19],[.27,-.08,.12],[.31,.13,.06]],.013,7,30),'#a33a2c']]);
-  return { body:join([[b.build({ cell:.040,box:[-.62,-.06,-.95,.95,1.42,.68],floor:0,shade:.75 })]]),head:join([[h.build({ cell:.0235,box:[-.46,-.32,-.32,.46,.5,.46],shade:.65 })]]),face:join(f),hat };
+  return { body:join([[yield* b.sculpt({ cell:.040,box:[-.62,-.06,-.95,.95,1.42,.68],floor:0,shade:.75 })]]),head:join([[yield* h.sculpt({ cell:.0235,box:[-.46,-.32,-.32,.46,.5,.46],shade:.65 })]]),face:join(f),hat };
 }
 
 /* ---------- de kamer ---------- */
@@ -192,7 +193,7 @@ function paintings() {
   });
 }
 // Vaste delen: lambrisering, schoorsteen, raam, plinten.
-const shell=()=>bake((g,{ box,rod,disc,ball })=>{
+const shell=(g,{ box,rod,disc,ball })=>{
   const wood='#6b3d26', deep='#4f2b1b', cream='#e9dabb', H=.90;
   const dado=(x0,x1,z)=>{ box(g,wood,(x0+x1)/2,H/2,z+.012,x1-x0,H,.024); shine(box(g,wood,(x0+x1)/2,H+.012,z+.035,x1-x0,.045,.07,.012),.3); shine(box(g,deep,(x0+x1)/2,.07,z+.028,x1-x0,.14,.05,.012),.25); const n=Math.max(1,Math.round((x1-x0)/.52)), w=(x1-x0)/n; for (let i=0; i<n; i++) { box(g,deep,x0+w*(i+.5),.50,z+.026,w-.10,.62,.014); shine(box(g,'#75452b',x0+w*(i+.5),.50,z+.030,w-.15,.56,.022,.010),.25); } };
   dado(-9,FIRE-.95,WALL); dado(FIRE+.95,9,WALL); dado(FIRE-.95,FIRE-.70,WALL+BREAST); dado(FIRE+.70,FIRE+.95,WALL+BREAST);
@@ -204,20 +205,20 @@ const shell=()=>bake((g,{ box,rod,disc,ball })=>{
   for (const [x,y,q,r] of [[-.02,.10,-.02,.10],[.06,.10,.09,-.16],[-.03,.185,.04,.25]]) { const l=rod(g,'#4a2c1c',[FIRE+x-.24,y-r*.12,z+q-.04],[FIRE+x+.24,y+r*.12,z+q+.02],.045); l.userData.gloss=0; } for (const s of [-1,1]) { rod(g,'#2a2226',[FIRE+s*.22,.0,z+.13],[FIRE+s*.22,.24,z+.13],.012); ball(g,'#c9964f',FIRE+s*.22,.26,z+.13,.026).userData.gloss=.9; }
   // Het raam met kozijn en vensterbank.
   const wx=1.22, wy=1.72, ww=.98, wh=1.36; for (const s of [-1,1]) { box(g,cream,wx+s*(ww/2+.045),wy,WALL+.04,.10,wh+.18,.12,.012); box(g,cream,wx,wy+s*(wh/2+.045),WALL+.04,ww+.19,.10,.12,.012); } box(g,cream,wx,wy,WALL+.02,.045,wh,.05,.008); box(g,cream,wx,wy+.16,WALL+.02,ww,.045,.05,.008); shine(box(g,cream,wx,wy-wh/2-.09,WALL+.11,ww+.34,.045,.24,.015),.3); rod(g,'#c9964f',[wx-.86,wy+wh/2+.17,WALL+.13],[wx+.86,wy+wh/2+.17,WALL+.13],.017); for (const s of [-1,1]) shine(ball(g,'#c9964f',wx+s*.88,wy+wh/2+.17,WALL+.13,.036),.9);
-});
+};
 function curtains() { const L=[]; for (const s of [-1,1]) { const N=60, R=14, pos=[], idx=[], clr=[], c=new THREE.Color(); for (let i=0; i<=N; i++) for (let j=0; j<=R; j++) { const u=i/N, v=j/R, y=2.56-v*2.0, tie=Math.exp(-(((y-1.28)/.30)**2)), k=1-.52*tie-.10*(1-v), f=Math.sin(u*tau*6.5+s); pos.push(1.22+s*(.86-.50*u*k),y,WALL+.13+.030*f*(1.15-tie*.6)); c.set('#a5482f').multiplyScalar(.62+.38*(f*.5+.5)); clr.push(c.r,c.g,c.b); if (i<N&&j<R) { const a=i*(R+1)+j; s>0?idx.push(a,a+R+1,a+1,a+1,a+R+1,a+R+2):idx.push(a,a+1,a+R+1,a+1,a+R+2,a+R+1); } } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(clr,3)); g.setIndex(idx); g.computeVertexNormals(); const n=g.attributes.normal; for (let i=0; i<n.count; i++) if (n.getZ(i)<0) n.setXYZ(i,-n.getX(i),-n.getY(i),-n.getZ(i)); L.push([g]); L.push([wire([[1.22+s*.93,1.32,WALL+.05],[1.22+s*.75,1.24,WALL+.19],[1.22+s*.56,1.28,WALL+.16]],.016,7,12),'#d9ab5c',{ gloss:.4 }]); } return join(L); }
 
 /* Elk los ding: waar het staat, hoe hoog het springt (hop), wanneer het mee gaat doen (on),
    hoe scheef het op den duur hangt (crook), en op welke veren het komt te staan. */
-function things() {
-  const L=[], P=[], add=(o,build)=>{ const part=P.length+1; P.push({ hop:1,on:0,lag:0,crook:0,spring:0,feet:[],turn:0,sway:0,...o }); if (build) L.push({ g:build.isBufferGeometry?build:bake(build),part }); return part; };
-  const gear=(part,born,mid,build)=>L.push({ g:bake(build),part,born,mid }), four=(x,z)=>[[-x,-z],[x,-z],[-x,z],[x,z]];
+function* things() {
+  const L=[], P=[], add=(o,build)=>{ const part=P.length+1; P.push({ hop:1,on:0,lag:0,crook:0,spring:0,feet:[],turn:0,sway:0,...o }); if (build) L.push({ [build.isBufferGeometry?'g':'build']:build,part }); return part; };
+  const gear=(part,born,mid,build)=>L.push({ build,part,born,mid }), four=(x,z)=>[[-x,-z],[x,-z],[-x,z],[x,z]];
   const brass='#d6a251', steel='#aeb6bd', rope='#d9bd8a', tape='#e6dcc0';
-  L.push({ g:shell(),part:0 },{ g:curtains(),part:0 });
-  const chair=add({ at:[CHAIR[0],0,CHAIR[1]],turn:CHAIR[2],hop:1.0,spring:.30,feet:four(.33,.32),r:.066,crook:.045 },armchair()); L.push({ g:sitter(),part:chair });
+  L.push({ build:shell,part:0 },{ g:curtains(),part:0 });
+  const chair=add({ at:[CHAIR[0],0,CHAIR[1]],turn:CHAIR[2],hop:1.0,spring:.30,feet:four(.33,.32),r:.066,crook:.045 },yield* armchair()); L.push({ g:yield* sitter(),part:chair });
   const front=(x,y,z)=>{ const c=Math.cos(CHAIR[2]), s=Math.sin(CHAIR[2]); return [CHAIR[0]+x*c+z*s,y,CHAIR[1]-x*s+z*c]; };
   const pouf=add({ at:front(0,0,1.02),turn:CHAIR[2],hop:1.0,spring:.30,feet:four(.17,.13),r:.050,crook:.045 },(g,{ box,disc })=>{ box(g,'#a34724',0,.29,0,.50,.19,.38,.07); box(g,'#8a3a1e',0,.215,0,.47,.05,.35,.02); for (const [x,z] of four(.19,.13)) shine(disc(g,'#4a2716',x,.10,z,.017,.20,.026,10),.5); });
-  const slip=[-1,1].map((s,i)=>add({ at:front(s*.098,.462,1.135),ride:chair,turn:CHAIR[2],hop:.55,on:.02,lag:.05+.03*i,lean:s*.10 },slipper()));
+  const slof=yield* slipper(), slip=[-1,1].map((s,i)=>add({ at:front(s*.098,.462,1.135),ride:chair,turn:CHAIR[2],hop:.55,on:.02,lag:.05+.03*i,lean:s*.10 },slof));
   const lamp=add({ at:[1.70,0,.24],hop:.75,on:.05,lag:.05,spring:.24,feet:[[0,0]],r:.10,crook:.10,sway:.10 },(g,{ disc,rod,ball })=>{ shine(disc(g,'#5a3420',0,.02,0,.165,.04,.15,30),.5); shine(rod(g,brass,[0,.03,0],[0,1.50,0],.014),.9); for (const y of [.10,.72,1.36]) shine(ball(g,brass,0,y,0,.030,.024,.030),.9); });
   const table=add({ at:[1.38,0,-.52],hop:.7,on:.08,lag:.07,spring:.22,feet:four(.13,.13),r:.036,crook:.06 },(g,{ disc,rod,box })=>{ shine(disc(g,'#7a4527',0,.56,0,.25,.028,.25,40),.5); shine(disc(g,'#5f331c',0,.535,0,.21,.03,.23,36),.3); for (const [x,z] of four(.15,.15)) shine(rod(g,'#5f331c',[x,.0,z],[x*.72,.54,z*.72],.014),.4); disc(g,'#5f331c',0,.20,0,.13,.018,.13,24); });
   const jug=add({ at:[1.33,.575,-.55],ride:table,hop:.5,on:.06,lag:.04 },(g,{ lathe })=>{ shine(lathe(g,'#e9dfc9',[[0,0],[.062,0],[.082,.05],[.080,.11],[.052,.17],[.050,.20],[.064,.225],[.058,.222],[.044,.20],[.0,.19]],26),.7); const h=wire([[.055,.19,0],[.115,.18,0],[.118,.11,0],[.076,.07,0]],.010,8,14); g.add(new THREE.Mesh(h,new THREE.MeshStandardMaterial({ color:'#e9dfc9' }))); });
@@ -248,6 +249,7 @@ function things() {
   // Pleisters op de stoel zelf: op de rug en het oor.
   X(chair,.34,.13,.86,-.478,.17,.5); X(chair,.80,-.16,.52,-.436,.15,1.0); gear(chair,.60,[.0,.60,-.45],(g,{ box })=>{ box(g,'#5f7f9a',.20,.56,-.448,.17,.16,.008,.004).rotation.set(.13,0,.12); for (let i=0; i<4; i++) { box(g,'#efe4c8',.135+i*.042,.645+.005*i,-.442-.012,.020,.005,.008).rotation.z=.12; box(g,'#efe4c8',.145+i*.042,.474+.005*i,-.436-.006,.020,.005,.008).rotation.z=.12; } });
   X(jug,.50,.02,.09,.080,.07,.4,'#f3ead2');
+  for (const q of L) if (q.build) { q.g=yield* baking(q.build); yield; }
   return { geo:assemble(L),P,id:{ chair,pouf,slip,lamp,table,jug,book,clock,pics,pot,kast,radio } };
 }
 function coil() { const T=5.5, R=8, N=96, pos=[], idx=[], nor=[]; for (let i=0; i<=N; i++) { const u=i/N, a=u*T*tau, c=Math.cos(a), s=Math.sin(a); for (let j=0; j<R; j++) { const q=j/R*tau, r=1+.17*Math.cos(q); pos.push(c*r,u,s*r); nor.push(c*Math.cos(q),Math.sin(q),s*Math.cos(q)); if (i<N) { const p=i*R+j, o=i*R+(j+1)%R; idx.push(p,p+R,o,o,p+R,o+R); } } } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setIndex(idx);
@@ -261,24 +263,25 @@ function ivy() { // de plant in de hoek krijgt alle tijd: over de schouw, om het
 }
 
 const HAIR=['#99602f','#b9b2a8','#fbf7ee'].map(c=>new THREE.Color(c));
-let made;
-export function hiccups(root,kit,item) {
+const stock=portions({ room:things,cat,tuft,coil,ivy });
+export function* hiccups(root,kit,item) {
   const scene=root.parent, u={ uAge:{ value:0 },uRig:{ value:Array.from({ length:PARTS },()=>new THREE.Matrix4()) } };
-  made??={ ...things(),cat:cat(),tuft:tuft(),coil:coil(),ivy:ivy() };
-  const { P,id }=made, { group,mesh,lathe,batch }=kit, inside=group(root), town=hickville(root,kit);
+  const parts=stock(), made={ ...parts,...parts.room };
+  const { P,id }=made, { group,mesh,lathe,batch }=kit, inside=group(root), town=yield* hickville(root,kit); yield;
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight), lampLight=new THREE.PointLight('#ffb062',0,7,1.7), fire=new THREE.PointLight('#ff7a30',0,5,1.6); inside.add(lampLight,fire); fire.position.set(FIRE,.42,WALL+BREAST+.45);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=5; scene.add(sun.target);
 
-  const wallMat=oldWall(u,(()=>{ const m=wallpaper(); m.wrapS=m.wrapT=THREE.RepeatWrapping; return m; })(),damage()); shadows(wallMat);
+  const paper=wallpaper(); paper.wrapS=paper.wrapT=THREE.RepeatWrapping; yield; const harm=damage(); yield; const wallMat=oldWall(u,paper,harm); shadows(wallMat);
   mesh(inside,new THREE.PlaneGeometry(18,2.9),wallMat,0,1.45,WALL).receiveShadow=true; mesh(inside,new THREE.BoxGeometry(1.9,1.82,BREAST),wallMat,FIRE,1.99,WALL+BREAST/2).receiveShadow=true; mesh(inside,new THREE.BoxGeometry(.25,1.1,BREAST),wallMat,FIRE-.82,.55,WALL+BREAST/2); mesh(inside,new THREE.BoxGeometry(.25,1.1,BREAST),wallMat,FIRE+.82,.55,WALL+BREAST/2);
-  const floor=planks(); floor.wrapS=floor.wrapT=THREE.RepeatWrapping; floor.repeat.set(8,20); mesh(inside,new THREE.PlaneGeometry(24,36).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ map:floor,roughness:.5 }),0,0,WALL+18).receiveShadow=true;
+  const floor=planks(); yield; floor.wrapS=floor.wrapT=THREE.RepeatWrapping; floor.repeat.set(8,20); mesh(inside,new THREE.PlaneGeometry(24,36).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ map:floor,roughness:.5 }),0,0,WALL+18).receiveShadow=true;
   mesh(inside,new THREE.PlaneGeometry(24,36).rotateX(Math.PI/2),'#cdb79a',0,2.9,WALL+18);
-  const rug=mesh(inside,new THREE.BoxGeometry(3.05,.016,2.02),new THREE.MeshStandardMaterial({ map:carpet(),roughness:.98 }),-.22,.009,-.02); rug.receiveShadow=true; { const uv=rug.geometry.attributes.uv; for (let i=0; i<uv.count; i++) if (i<8||i>11) uv.setXY(i,.5,.004); }
+  const woven=carpet(); yield; const rug=mesh(inside,new THREE.BoxGeometry(3.05,.016,2.02),new THREE.MeshStandardMaterial({ map:woven,roughness:.98 }),-.22,.009,-.02); rug.receiveShadow=true; { const uv=rug.geometry.attributes.uv; for (let i=0; i<uv.count; i++) if (i<8||i>11) uv.setXY(i,.5,.004); }
   mesh(inside,new THREE.PlaneGeometry(.98,1.36),new THREE.MeshBasicMaterial({ map:dusk() }),1.22,1.72,WALL+.012);
   const [skin,dark]=rigged(u); shadows(skin); const all=mesh(inside,made.geo,skin); all.customDepthMaterial=dark; all.castShadow=all.receiveShadow=true; all.frustumCulled=false;
   // Doeken in de lijsten: één plaatje met zes voorstellingen.
-  const art=new THREE.MeshStandardMaterial({ map:paintings(),roughness:.6 }), views=ART.map(([,,w,h],i)=>{ const g=new THREE.PlaneGeometry(w,h), t=g.attributes.uv, k=Math.max(w,h), a=w/k*.98, b=h/k*.98; for (let q=0; q<4; q++) t.setXY(q,(i%4+.5+(t.getX(q)-.5)*a)/4,(1.5-(i>>2)+(t.getY(q)-.5)*b)/2); const m=mesh(inside,g,art); m.matrixAutoUpdate=false; m.receiveShadow=true; return m; });
+  yield; const art=new THREE.MeshStandardMaterial({ map:paintings(),roughness:.6 }), views=ART.map(([,,w,h],i)=>{ const g=new THREE.PlaneGeometry(w,h), t=g.attributes.uv, k=Math.max(w,h), a=w/k*.98, b=h/k*.98; for (let q=0; q<4; q++) t.setXY(q,(i%4+.5+(t.getX(q)-.5)*a)/4,(1.5-(i>>2)+(t.getY(q)-.5)*b)/2); const m=mesh(inside,g,art); m.matrixAutoUpdate=false; m.receiveShadow=true; return m; });
 
+  yield;
   // Lampenkap, vuur en hun schijnsel.
   const lampAt=group(inside), shade=mesh(lampAt,new THREE.CylinderGeometry(.155,.285,.30,48,4,true),new THREE.MeshBasicMaterial({ side:THREE.DoubleSide,vertexColors:true }),0,1.60,0); { const a=shade.geometry.attributes, c=[]; for (let i=0; i<a.position.count; i++) { const y=a.position.getY(i)/.3+.5, x=Math.atan2(a.position.getX(i),a.position.getZ(i)), f=(.93+.07*Math.cos(x*24))*(1-.30*Math.abs(y-.42)); c.push(1.0*f,.70*f*f,.36*f**3); } shade.geometry.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); }
   for (const y of [1.45,1.75]) { const r=mesh(lampAt,new THREE.TorusGeometry(y<1.6?.286:.156,.006,6,44).rotateX(Math.PI/2),'#a5482f',0,y,0); r.castShadow=false; }
@@ -301,6 +304,7 @@ export function hiccups(root,kit,item) {
   coat(pet,made.cat.body,fur({ fluff:.036 })).receiveShadow=true; const face=group(pet,0,1.5,.17); face.scale.setScalar(1.06); coat(face,made.cat.head,fur({ fluff:.018,grain:[130,100,60],comb:[0,-.2,-.6] })); mesh(face,made.cat.face,matte()); const hat=mesh(face,made.cat.hat,matte({ metalness:.1,roughness:.5 })); hat.castShadow=true;
   const ghost=new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false }); for (const [g,p] of [[made.cat.body,pet],[made.cat.head,face]]) { const m=new THREE.Mesh(g,ghost); m.castShadow=true; p.add(m); }
 
+  yield;
   const springMat=new THREE.MeshStandardMaterial({ color:'#c3cad0',roughness:.32,metalness:.35 }); const thick=s=>{ s.vertexShader='attribute float aUp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=aUp*.17*length(instanceMatrix[0].xyz)/max(.001,length(instanceMatrix[1].xyz));'); }; springMat.onBeforeCompile=thick;
   const legs=P.flatMap((p,i)=>p.feet.map(f=>[i,...f])), springs=batch(inside,made.coil,springMat,legs.length+12); springs.mesh.castShadow=springs.mesh.receiveShadow=true;
   // Tuidraden van de lamp naar de ogen in de vloer.
@@ -362,3 +366,4 @@ export function hiccups(root,kit,item) {
       see.put(x0,.0,.62); see.put(x1,.0,.35); see.put(x1,top-.62,.3); see.put(x0-.08,top-.1,WALL+.4); see.put(.2,.0,mix(.84,.95,slim)); see.put(.2,top-.1,WALL+.4); }; aim();
     }};
 }
+hiccups.pieces=[...townPieces,...stock.pieces];
