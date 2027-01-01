@@ -103,8 +103,33 @@ function meadow(root,uGrit) {
    Links en rechts en ver naar achteren, met ruimte voor de scheut. */
 const STEMS=Array.from({ length:64 },(_,i)=>{ const row=i/63, z=-95-1250*row**1.5-40*rnd(i+4), x=(i<9?-170+i*42:(rnd(i*3+1)-.5)*(620+2300*row))+18*(rnd(i)-.5); return { x,z,w:(5+3*rnd(i+8))*(1+.5*row),q:(rnd(i+2)-.5)*.09,h:410+290*rnd(i*7+1) }; });
 
+/* Verder naar achteren en opzij gaat het bos door tot in de nevel: rijen platte stroken met stengels erop, ver weg steeds verder uit elkaar.
+   Ze komen pas in beeld als we zo ver achteruit gaan dat je anders voorbij de bosrand kijkt. */
+const REACH=900, TALL=760;
+function thicket() {
+  const w=512, h=432, c=document.createElement('canvas'), x=c.getContext('2d'); c.width=w; c.height=h; x.fillStyle='#000'; x.fillRect(0,0,w,h); // rood = dekking, groen = licht
+  const twice=(px,draw)=>{ for (const o of [-w,0,w]) { x.save(); x.translate(px+o,0); draw(); x.restore(); } };
+  for (let i=0; i<30; i++) { const px=(i+.8*rnd(i*3+5))*w/30, top=h*(.06+.40*rnd(i*7+2)), lean=(rnd(i+2)-.5)*26, g=70+110*rnd(i*5+1), r=2+1.5*rnd(i+9);
+    twice(px,()=>{ for (let k=0; k<9; k++) { const a=k/9, b=(k+1)/9; x.strokeStyle=`rgb(255,${g+(k%2)*16|0},0)`; x.lineWidth=r*2*(1-.35*a); x.beginPath(); x.moveTo(lean*a*a,h-(h-top)*a); x.lineTo(lean*b*b,h-(h-top)*b); x.stroke(); }
+      for (let k=0; k<22; k++) { const a=.38+.64*rnd(i*31+k), cx=lean*a*a, cy=h-(h-top)*a, q=(rnd(i*17+k*3)-.5)*3.4, L=16+20*rnd(i*13+k); x.save(); x.translate(cx,cy); x.rotate(q); x.fillStyle=`rgb(255,${40+170*rnd(i*11+k*7)|0},0)`; x.beginPath(); x.moveTo(0,0); x.quadraticCurveTo(3.6,L*.4,0,L); x.quadraticCurveTo(-3.6,L*.4,0,0); x.fill(); x.restore(); } }); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.anisotropy=4; return t;
+}
+function woods(root) {
+  const pos=[], uv=[], index=[], strip=(a,b,z,i)=>{ const q=pos.length/3, o=rnd(i*3+1), t=TALL*(.9+.25*rnd(i+6)); pos.push(a,-2,z, b,-2,z, a,t,z, b,t,z); uv.push(a/REACH+o,0, b/REACH+o,0, a/REACH+o,1, b/REACH+o,1); index.push(q,q+1,q+2,q+1,q+3,q+2); };
+  const rows=[]; for (let z=300; z<110000; z*=1.16) rows.push(z); rows.reverse().forEach((z,i)=>strip(-2600-1.5*z,2600+1.5*z,-z,i)); // van ver naar dichtbij
+  [60,420,820,1300].forEach((z,i)=>{ strip(-7000,-1050-.1*z,z,i+60); strip(1050+.25*z,7000,z,i+70); });
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(index);
+  const shown={ value:0 }, m=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{ map:{ value:shapes.thicket },shown },
+    vertexShader:'varying vec2 vU; varying vec3 vW; void main(){ vU=uv; vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }',
+    fragmentShader:`uniform sampler2D map; uniform float shown; varying vec2 vU; varying vec3 vW; ${HEX} void main(){ vec3 t=texture2D(map,vU).rgb; float clear=exp(-max(0.,length(vW-cameraPosition)-13.)*.034), a=smoothstep(.12,.6,t.r)*shown*smoothstep(.0,.35,clear); if(a<.01) discard; vec3 c=mix(hex(40.,92.,54.),hex(136.,182.,92.),t.g/max(t.r,.2))*(.62+.45*vU.y); gl_FragColor=vec4(mix(hex(214.,232.,206.),c,clear),a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` });
+  const mesh=new THREE.Mesh(g,m); mesh.frustumCulled=false; mesh.renderOrder=-1; root.add(mesh); return v=>{ shown.value=v; mesh.visible=v>.01; };
+}
+
 export function bamboo(root,kit) {
-  shapes??={panda:panda(),twig:twig(),shoot:shoot(),sheath:sheath(),culm:culm(),leaf:join([[leaf(1,.085),'#ffffff']]),mottle:mottle()};
+  shapes??={panda:panda(),twig:twig(),shoot:shoot(),sheath:sheath(),culm:culm(),leaf:join([[leaf(1,.085),'#ffffff']]),mottle:mottle(),thicket:thicket()};
   const { group,mesh,batch }=kit, view={width:7.4,height:7.2,dir:[1.1,1.5,10],look:[0,0,0],halo:'#e8ffd8'};
   const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), skin=matte(), two=matte({side:THREE.DoubleSide}), uGrit=shapes.mottle;
   mood(root,{ sky:1.5,key:2.9,rim:1.3,skyColor:'#eafaf2',groundColor:'#7fa05e',keyColor:'#fff0cf',rimColor:'#fff2c0' });
@@ -114,7 +139,7 @@ export function bamboo(root,kit) {
   mesh(bear,shapes.panda.body,skin); blot(bear,1.0,.95,'#0c2f26',.5,.012);
   const head=group(bear,0,1.38,.12); mesh(head,shapes.panda.head,skin);
   const snack=mesh(bear,shapes.twig,two,.4,.98,.84); snack.rotation.set(.15,-.2,-.75); snack.scale.setScalar(.92);
-  const wood=batch(all,shapes.culm,skin,STEMS.length), leaves=batch(all,shapes.leaf,two,STEMS.length*13), fade=new THREE.Color('#cfe3c4'), C=new THREE.Color(), tint=(c,z)=>C.set(c).lerp(fade,Math.min(.72,Math.max(0,-z-110)/1500));
+  const further=woods(all), wood=batch(all,shapes.culm,skin,STEMS.length), leaves=batch(all,shapes.leaf,two,STEMS.length*13), fade=new THREE.Color('#cfe3c4'), C=new THREE.Color(), tint=(c,z)=>C.set(c).lerp(fade,Math.min(.72,Math.max(0,-z-110)/1500));
   wood.update(STEMS.length,(o,i)=>{ const s=STEMS[i]; o.position.set(s.x,-1,s.z); o.rotation.z=s.q; o.scale.set(s.w,s.h,s.w); return tint(i%2?'#c9dcc4':'#aecbb4',s.z); });
   leaves.update(STEMS.length*13,(o,i)=>{ const s=STEMS[i%STEMS.length], h=s.h*(.40+.62*rnd(i*3)); o.position.set(s.x-s.q*h,h,s.z); o.rotation.set(1.1+.9*rnd(i+5),rnd(i*7)*6.28,0,'YXZ'); o.scale.setScalar((26+20*rnd(i+2))*(1+.35*Math.min(1,-s.z/900))); return tint(['#3f8a4a','#57a350','#2f7446','#76b757'][i%4],s.z); });
   const plant=group(all,34,0,14), stalk=mesh(plant,shapes.shoot,skin), wraps=batch(plant,shapes.sheath,two,26);
@@ -127,6 +152,7 @@ export function bamboo(root,kit) {
       if (first) { first=false; const pool=root.parent.children.find(o=>o.isSprite); if (pool) pool.visible=false; }
       // Een hoge scheut is ook dikker; zo blijft hij van ver goed te zien.
       const n=walk.step(dt), show=n||60, wide=Math.max(.6,show<91?1.35*show**.42:8.98*(show/91)**.72), k=.1*show**.42;
+      further(smooth(110,620,show));
       bear.position.x=34-Math.max(6,wide)-82*k;
       stalk.scale.set(wide,show,wide);
       const many=Math.min(26,Math.max(4,Math.round(5+show/42)));
