@@ -142,14 +142,16 @@ export function serve(root,kit) {
 
   const rim=V(), cam={ eye:V(),look:V() }, LOOK=V(0,1,0), BACK=V(), SIDE=V(), RISE=V(), edge=[0,1,2,3].map(()=>V()); shapes.racket.computeBoundingBox(); const box=shapes.racket.boundingBox;
   /* Racket en bal horen altijd helemaal in beeld: eerst schuift de camera opzij, daarna pas naar achteren. */
-  function fit(c) {
-    const v=c.view?.enabled&&c.view, tan=Math.tan(c.fov*Math.PI/360)*.93; let X=tan*c.aspect, Y=tan; if (v) { const H=v.fullHeight, px=v.fullWidth/2-v.offsetX, py=H/2-v.offsetY; X=tan*2*Math.min(px,v.fullWidth-px)/H; Y=tan*2*Math.min(py,H-py)/H; }
+  function room(c) {
+    const v=c.view?.enabled&&c.view, tan=Math.tan(c.fov*Math.PI/360)*.93; let X=tan*c.aspect, Y=tan; if (v) { const H=v.fullHeight, px=v.fullWidth/2-v.offsetX, py=H/2-v.offsetY; X=tan*2*Math.min(px,v.fullWidth-px)/H; Y=tan*2*Math.min(py,H-py)/H; } return [X,Y];
+  }
+  function fit(X,Y) {
     BACK.subVectors(eye,cam.look).normalize(); SIDE.set(BACK.z,0,-BACK.x).normalize(); RISE.crossVectors(BACK,SIDE); bat.updateMatrix(); edge.forEach((p,i)=>p.set(i%2?box.max.x:box.min.x,i>1?box.max.y:box.min.y,0).applyMatrix4(bat.matrix));
-    let r=0,l=0,t=0,b=0,first=true; for (const p of X/Y>.55?[...edge,B,...(plan.over>.5?[C,rim.copy(E).setX(E.x-3*ball.scale.x)]:[])]:edge) { const a=tmp.subVectors(eye,p), z=a.dot(BACK), x=-a.dot(SIDE), y=-a.dot(RISE), q=[x-X*z,-x-X*z,y-Y*z,-y-Y*z]; if (first) { [r,l,t,b]=q; first=false; } else { r=Math.max(r,q[0]); l=Math.max(l,q[1]); t=Math.max(t,q[2]); b=Math.max(b,q[3]); } }
+    let r=0,l=0,t=0,b=0,first=true; for (const p of X/Y>.3?[...edge,B,...(plan.over>.5?[C,rim.copy(E).setX(E.x-3*ball.scale.x)]:[])]:edge) { const a=tmp.subVectors(eye,p), z=a.dot(BACK), x=-a.dot(SIDE), y=-a.dot(RISE), q=[x-X*z,-x-X*z,y-Y*z,-y-Y*z]; if (first) { [r,l,t,b]=q; first=false; } else { r=Math.max(r,q[0]); l=Math.max(l,q[1]); t=Math.max(t,q[2]); b=Math.max(b,q[3]); } }
     const slide=(p,m)=>p>0?Math.min(p,Math.max(0,(p-m)/2)):m>0?-Math.min(m,Math.max(0,(m-p)/2)):0, sx=slide(r,l), sy=slide(t,b); eye.addScaledVector(SIDE,sx).addScaledVector(RISE,sy).addScaledVector(BACK,Math.max(0,(Math.max(r-sx,l+sx))/X,(Math.max(t-sy,b+sy))/Y));
   }
   scene.onBeforeRender=(_,__,c)=>{ // eigen camera: hoe harder de bal, hoe verder zij de baan op loopt
-    const far=clamp(c.position.distanceTo(LOOK)/8.9,.85,1.7); eye.copy(cam.eye).sub(cam.look).multiplyScalar(far).add(cam.look); eye.y=Math.max(.24,eye.y); look.copy(cam.look).sub(eye); if (raw&&x<ORBIT-.02&&x>1) fit(c); c.position.copy(eye); c.lookAt(look.add(eye)); c.near=.08; c.far=420; c.updateProjectionMatrix(); c.updateMatrixWorld(true); };
+    const far=clamp(c.position.distanceTo(LOOK)/8.9,.85,1.7); eye.copy(cam.eye).sub(cam.look).multiplyScalar(far).add(cam.look); eye.y=Math.max(.24,eye.y); const [X,Y]=room(c); eye.x+=.62*smooth(.66,.44,X/Y)*smooth(1.75,2.05,x); /* smal beeld: bijna langs de baan van de bal kijken, dan passen racket en bal naast elkaar */ look.copy(cam.look).sub(eye); if (raw&&x<ORBIT-.02&&x>1) fit(X,Y); c.position.copy(eye); c.lookAt(look.add(eye)); c.near=.08; c.far=420; c.updateProjectionMatrix(); c.updateMatrixWorld(true); };
   
 
   return {
