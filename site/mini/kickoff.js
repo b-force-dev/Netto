@@ -50,7 +50,7 @@ function pitch(root,u) {
 function turf(root,u) {
   const pos=[], nor=[], idx=[]; for (let i=0; i<5; i++) { const a=i*2.4+.3, r=.056*Math.sqrt(i), x=Math.cos(a)*r, z=Math.sin(a)*r, h=.075+.05*rnd(i*5+1), w=.0085, b=i*1.9, cx=Math.cos(b)*w, sx=Math.sin(b)*w, l=.022+.02*rnd(i*3), o=pos.length/3; pos.push(x-cx,0,z-sx,x+cx,0,z+sx,x-cx*.8+l*.3*Math.cos(a),h*.55,z-sx*.8+l*.3*Math.sin(a),x+cx*.8+l*.3*Math.cos(a),h*.55,z+sx*.8+l*.3*Math.sin(a),x+l*Math.cos(a),h,z+l*Math.sin(a)); for (let k=0; k<5; k++) nor.push(0,1,0); idx.push(o,o+1,o+2,o+1,o+3,o+2,o+2,o+3,o+4); }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setIndex(idx);
-  const m=new THREE.MeshStandardMaterial({ color:'#fff',roughness:.8,side:2 }), N=2600;
+  const m=new THREE.MeshStandardMaterial({ color:'#fff',roughness:.8,side:2 }), N=2450;
   m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u); s.vertexShader=`uniform float uWild, uTall, uTime; uniform sampler2D uGrit; varying vec3 vTint; ${NOISE}\n`+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       vec3 at=instanceMatrix[3].xyz; float q=position.y/.12, seed=h1(at.xz*7.3), H=1.+uTall*(.5+2.6*seed*seed);
       vec2 off=at.xz-vec2(0.,-13.9); H*=1.-.8*exp(-dot(off,off)*16.); H=mix(H,min(H,1.2),exp(-dot(off,off)*.22)); float line=chalk((instanceMatrix*vec4(position.x,0.,position.z,1.)).xz,.0); H*=1.-.5*line*(1.-uWild);
@@ -198,7 +198,7 @@ export function* kickoff(root,kit,item) {
         const on=1-smooth(2.0,2.8,x); glare.color.setScalar(mix(.32,1,on)); for (const [i,m] of masts.entries()) { m.s.material.opacity=on*.8; m.s.visible=on>.01; m.g.rotation.z=(i?-.16:.30)*u.uRuin.value; m.g.position.y=-2.2*i*u.uRuin.value; } people.dots.visible=u.uNight.value>.01; people.body.visible=u.uFill.value>.01; fog.uniforms.power.value=mix(.5,.9,wild);
         ivy.show(smooth(3.5,6.2,x),.75+.55*smooth(4,8,x)); fern.show(smooth(3.6,5.8,x),.6+.8*smooth(3.8,8.5,x)); jungle.show(x>3.7,smooth(3.7,6.6,x)*.62+.38*smooth(5.5,9,x)); grow.gloom.value=.05;
       }
-      knit.show(n); const fine=deep<4?4:deep<8?3:1; for (const [o,most] of coats) o.count=Math.min(most,fine); people.body.count=Math.round(people.all*mix(.36,1,smooth(2,7,deep)));
+      knit.show(n); const fine=deep<2.5?4:deep<5?2:1; for (const [o,most] of coats) o.count=Math.min(most,fine); people.body.count=Math.round(people.all*mix(.36,.62,smooth(2,7,deep)));
       const reach=mix(3.4,11,smooth(1.4,9,deep)), cam=key.shadow.camera; if (Math.abs(cam.right-reach)>.05) { Object.assign(cam,{ left:-reach,right:reach,top:reach,bottom:-reach,near:1,far:60 }); cam.updateProjectionMatrix(); }
       // Breien: de naalden tikken, zijn kop knikt mee en na lang wachten zakken zijn ogen dicht.
       const tired=smooth(1.7,3.6,x), joy=party>=0&&now-party<5?Math.sin(Math.PI*(now-party)/5):0, beat=t*7, tick=Math.sin(beat)*(1-.6*tired); for (const p of pins) { p.g.position.copy(p.at); p.g.position.y+=.05*Math.sin(beat+p.s*1.4)*(1-.6*tired); p.g.quaternion.copy(p.q); p.g.rotateX(.05*p.s*tick); }
