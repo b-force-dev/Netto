@@ -10,7 +10,7 @@ import { tau } from './kit.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
 import { lens } from './optics.js';
-import { grain } from './macau.js';
+import { graining } from './macau.js';
 import { portions } from './portions.js';
 import { COATS, velo } from './velo.js';
 import { LOOKS, kitSkin, racer, tiny } from './racer.js';
@@ -98,7 +98,7 @@ const sprites=()=>paint(512,512,x=>{ x.lineCap='round'; x.lineJoin='round'; cons
 
 /* ---------- kilometersteen ---------- */
 const stone=()=>bake((g,{ box,plate })=>{ const arch=[[-.20,0],[.20,0],[.20,.52],...Array.from({ length:9 },(_,i)=>{ const a=(i+1)/10*Math.PI; return [Math.cos(a)*.20,.52+Math.sin(a)*.20]; }),[-.20,.52]]; plate(g,'#f4ecdb',arch,.22,.02); const cap=arch.slice(2).map(([x,y])=>[x*1.02,y+.004]); plate(g,'#f0b429',[...cap],.228,.021); box(g,'#cbbfa8',0,.02,0,.56,.07,.38,.02); });
-const stock=portions({ grain:()=>grain(120),near:()=>racer(0,1),mid:function*(){ const L=[]; for (let k=0; k<4; k++) { L.push(yield* racer(k,2)); yield; } return L; },tiny:()=>LOOKS.map((_,k)=>tiny(k)),bike:()=>velo(COATS[1],1),trunk:HEN_PARTS[0],wing:HEN_PARTS[1],leg:HEN_PARTS[2],poplar:poplars,bloom:blooms,art:sprites,spots:places,ground,stone });
+const stock=portions({ grain:()=>graining(120),near:()=>racer(0,1),mid:function*(){ const L=[]; for (let k=0; k<4; k++) { L.push(yield* racer(k,2)); yield; } return L; },tiny:function*(){ const L=[]; for (let k=0; k<4; k++) { L.push(tiny(k)); yield; } return L; },bike:()=>velo(COATS[1],1),trunk:HEN_PARTS[0],wing:HEN_PARTS[1],leg:HEN_PARTS[2],poplar:poplars,bloom:blooms,art:sprites,spots:places,ground,stone });
 
 export function* peloton(root,kit,item) {
   const { group,mesh }=kit, scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null; for (const p of stock.pieces) while (!p.step()) yield; const S=stock(), spots=S.spots;

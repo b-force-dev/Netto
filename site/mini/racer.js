@@ -47,11 +47,11 @@ function striped(g,k,wide=.105) {
 const shirts={}; function* shirt(cell) {
   if (shirts[cell]) return shirts[cell].clone(); const c=new Body('#ffffff',.05); c.bin=Math.max(.06,cell*4);
   c.ball(PELVIS.toArray(),[.155,.115,.135]).ball([0,1.22,-.14],[.150,.155,.122],{ k:.08 }).ball(CHEST.toArray(),[.176,.150,.125],{ k:.08 }).limb([-SH[0]*.72,SH[1],SH[2]-.01],[SH[0]*.72,SH[1],SH[2]-.01],.078,.078,{ k:.07 }).limb([0,1.47,.025],NECK.toArray(),.088,.072,{ k:.04 })
-    .limb(SH,EL,.070,.056,{ both:true,k:.045 }).limb(EL,WR,.056,.041,{ both:true,k:.03 }); if (cell<.025) c.rough((x,y,z)=>.007*(noise(x*17,y*17,z*17)-.5)); return (shirts[cell]=yield* c.sculpt({ cell,box:[-.42,.92,-.42,.42,1.64,.46],shade:.75 })).clone();
+    .limb(SH,EL,.070,.056,{ both:true,k:.045 }).limb(EL,WR,.056,.041,{ both:true,k:.03 }); if (cell<.035) c.rough((x,y,z)=>.007*(noise(x*17,y*17,z*17)-.5)); return (shirts[cell]=yield* c.sculpt({ cell,box:[-.42,.92,-.42,.42,1.64,.46],shade:.75 })).clone();
 }
 /* Hoofd met het midden van de hals op (0,0,0): dikke neus, rode wangen, pet, stofbril en snor. */
 function* head(look,cell) {
-  const { skin,hair,cap,style }=look, f=new Body(skin,.022), red='#d9745a', B={ both:true }, fine=cell<.012; f.bin=Math.max(.05,cell*4);
+  const { skin,hair,cap,style }=look, f=new Body(skin,.022), red='#d9745a', B={ both:true }, fine=cell<.02; f.bin=Math.max(.05,cell*4);
   f.ball([0,.165,.03],[.112,.132,.122]).ball([0,.072,.068],[.078,.058,.072],{ k:.03 }).limb([0,-.06,-.02],[0,.08,.01],.066,.060,{ k:.03 }).ball([.064,.128,.112],[.044,.036,.036],{ ...B,k:.02,c:'#e2896d',edge:.02 }).limb([.020,.208,.136],[.082,.200,.108],.018,.014,{ ...B,k:.016 }).limb([0,.190,.142],[0,.146,.182],.018,.029,{ k:.014 }).ball([0,.137,.192],[.036,.032,.032],{ k:.012,c:red,edge:.018 }).ball([.116,.140,.018],[.020,.042,.028],{ ...B,k:.008,c:'#d98a70',edge:.01 });
   f.ball([0,.215,-.035],[.117,.095,.098],{ k:.01,c:hair,edge:.004 }); if (style===2) f.ball([0,.045,.072],[.088,.075,.082],{ k:.02,c:hair,edge:.006 }).ball([.085,.100,.045],[.034,.062,.055],{ ...B,k:.015,c:hair,edge:.006 }).ball([0,.085,.128],[.030,.012,.030],{ k:.006,c:skin,edge:.004 });
   const L=[[yield* f.sculpt({ cell,box:[-.16,-.14,-.16,.16,.32,.245],shade:.7 })]]; yield;
@@ -76,7 +76,7 @@ const plain=list=>{ for (const [g] of list) { g.deleteAttribute('skinIndex'); g.
 // Een vorm zonder skinWeight krijgt van join (1,0,0,0): geen trui, dus geen strepen.
 /* q = 1 van dichtbij, 2 halverwege. */
 export function* racer(k,q=1) {
-  const look=LOOKS[k], wheels=velo({ ...COATS[k],bare:true },q); yield; const top=striped(yield* shirt(q>1?.058:.025),k), face=yield* head(look,q>1?.038:.0132), L=[];
+  const look=LOOKS[k], wheels=yield* velo({ ...COATS[k],bare:true },q); yield; const top=striped(yield* shirt(q>1?.058:.030),k), face=yield* head(look,q>1?.038:.0158), L=[];
   for (const s of sides) L.push([orb(s*.196,.990,.398,.040,.034,.046,[.4,0,0],q>1?6:14),look.skin,NONE]);
   // Reserveband schuin over de borst.
   const tyre=Array.from({ length:(q>1?10:26)+1 },(_,i)=>{ const a=i/(q>1?10:26)*tau, c=Math.cos(a), s=Math.sin(a); return [c*.165,1.315+c*.170,-.065+c*.075+s*(.158+.01*c)]; }); L.push([wire(tyre,.021,q>1?4:9,q>1?12:44),'#8d8270',NONE]);
