@@ -128,11 +128,17 @@ export function longWord(root,kit) {
     track=[]; for (let i=0;i<count;i+=Math.max(1,Math.floor(count/26))) track.push(R.spots[i]); if (count) { const p=R.spots[count-1]; track.push([p[0]+.5,p[1]+.3,p[2]],p); }
     const big=smooth(150,2200,v); hemi.intensity=mix(.8,1.1,big); up.intensity=170*big; pools.material.opacity=mix(.32,.20,big); key.shadow.needsUpdate=true;
   }
-  const lead=closein(scene,wide=>{
+  /* Hoe ver de camera van de tafel af staat als hij onder deze hoek alles in beeld heeft. Voorbij de kast kan hij niet:
+     dan draait hij liever mee met de strook dan dat het eind buiten beeld valt. */
+  const aside=({ points,turn,up,pad },wide,h)=>{ const C=Math.cos(up), b=[Math.sin(turn)*C,Math.sin(up),Math.cos(turn)*C], r=[Math.cos(turn),0,-Math.sin(turn)], u=[-Math.sin(turn)*Math.sin(up),C,-Math.cos(turn)*Math.sin(up)], W=wide*h*pad, H=h*pad, dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2]; let l=-1e9,m=-1e9,t=-1e9,o=-1e9;
+    for (const p of points) { const x=dot(p,r), y=dot(p,u), z=dot(p,b); l=Math.max(l,x+W*z); m=Math.max(m,-x+W*z); t=Math.max(t,y+H*z); o=Math.max(o,-y+H*z); } return (l-m)/2*r[2]+(t-o)/2*u[2]+Math.max((l+m)/2/W,(t+o)/2/H)*b[2]; };
+  const lead=closein(scene,(wide,h)=>{
     const far=smooth(20,220,n), hallway=smooth(150,330,n), lone=n&&n<7?1-smooth(1,7,n):0, narrow=smooth(.95,.45,wide), strip=smooth(.45,.25,wide);
     if (!n) return { points:[[-3.4,-.2,2.5],[3.2,0,2.2],[-2.2,.3,-2.3],[6.6,3.9,-3.4]],turn:mix(-1.20,-1.34,narrow),up:mix(.24,.27,narrow),pad:.96,rise:mix(.12,.30,strip) };
     const points=hallway>.5?[[-3.3,0,2.6],[-3.3,0,-2.6],[HALL-8,2,-13],[HALL-8,2,13],[HALL-10,mix(28,40,smooth(1500,6000,n)),0]]:n<7?[[-.3,.2,1.2],[3.2,.2,1.2],[.2,.3,-2.2],[3.2,.3,-2.2]]:[...track,[-2.9,.1,2.2],[2.6,.2,2.1],[0,.3,-2.3],...(n>14?[[6.2,3.9,-3.4]]:[])];
-    return { points,turn:mix(mix(mix(-.42,-.60,far),-1.32,narrow*(1-lone)*.75),-1.42,Math.max(hallway,strip*far*.9+strip*.4*(1-lone)*(1-far))),up:mix(mix(mix(.62,.50,far),.34,far*.8),.10,hallway),pad:.93,min:3.2,rise:.35*strip*(1-hallway) };
+    const goal={ points,turn:mix(mix(mix(-.42,-.60,far),-1.32,narrow*(1-lone)*.75),-1.42,Math.max(hallway,strip*far*.9+strip*.4*(1-lone)*(1-far))),up:mix(mix(mix(.62,.50,far),.34,far*.8),.10,hallway),pad:.93,min:3.2,rise:.35*strip*(1-hallway) };
+    while (hallway<=.5&&goal.turn>-1.44&&aside(goal,wide,h)>19.5) goal.turn-=.01;
+    return goal;
   },(P)=>{ P.x=Math.max(P.x,-56); P.y=clamp(P.y,.8,46); P.z=clamp(P.z,-20,20); });
   return {
     width:4,height:4,dir:[0,.4,1],look:[0,0,0],halo:'#ffb765',

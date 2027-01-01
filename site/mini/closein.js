@@ -1,7 +1,7 @@
 // Camera die een verzameling punten precies in het vrije stuk beeld zet, breed, op de telefoon en in de smalle strook.
 import { V } from '../worlds.js';
 
-/* plan(wide) geeft { points,turn,up,pad,min,far }: punten [x,y,z] die in beeld moeten blijven en de kijkrichting; wide = breedte gedeeld door hoogte.
+/* plan(wide,h) geeft { points,turn,up,pad,min,far }: punten [x,y,z] die in beeld moeten blijven en de kijkrichting; wide = breedte gedeeld door hoogte, h = halve hoogte op afstand 1.
    step(k) schuift de camera een stukje naar dat doel (1 = meteen). */
 export function closein(scene, plan, after, near=.6) {
   let was=.1;
@@ -9,7 +9,7 @@ export function closein(scene, plan, after, near=.6) {
   scene.onBeforeRender=(r,_,cam)=>{
     const view=cam.view?.enabled&&cam.view, tan=Math.tan(cam.fov*Math.PI/360); let w=tan*cam.aspect, h=tan;
     if (view) { const H=view.fullHeight, cx=view.fullWidth/2-view.offsetX, cy=H/2-view.offsetY; w=tan*2*Math.min(cx,view.fullWidth-cx)/H; h=tan*2*Math.min(cy,H-cy)/H; }
-    const wide=w/h, goal=plan(wide), q=fresh||Math.abs(wide-seen)>.01?1:k; seen=wide; fresh=false; k=0;
+    const wide=w/h, goal=plan(wide,h), q=fresh||Math.abs(wide-seen)>.01?1:k; seen=wide; fresh=false; k=0;
     now.turn+=(goal.turn-now.turn)*q; now.up+=(goal.up-now.up)*q;
     B.set(Math.sin(now.turn)*Math.cos(now.up),Math.sin(now.up),Math.cos(now.turn)*Math.cos(now.up)); R.set(Math.cos(now.turn),0,-Math.sin(now.turn)); U.crossVectors(B,R);
     // De dichtste plek waar elk punt nog binnen de rand valt, is precies uit te rekenen.
