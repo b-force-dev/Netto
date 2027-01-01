@@ -8,6 +8,7 @@ import { rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { HEX, dome, grit, shadows } from './optics.js';
 import { paint } from './viewpoint.js';
+import { herds, slicesOf } from './sectors.js';
 
 export const MIST='#b9b2da', BED=-3.6, SUN=[.13,.085,-1];
 const EDGE=6.2, WALL=-9.4, POSTS=[-7,-15.5,-24,-32.5,-41,-49.5], PANES=[[28.5,0],[22,1],[15.5,0],[9,0],[2.5,0],[-4,0],[-10.5,0],[-17,1],[-23.5,0],[-30,0],[-36.5,1],[-43,0],[-50,0]], IRON='#2f4a55', CREAM='#cfc3b0';
@@ -78,7 +79,7 @@ export function station(root,kit,uT) {
   const gravel=mesh(all,new THREE.PlaneGeometry(22,420).rotateX(-Math.PI/2).translate(EDGE+11,BED+.25,-60),(()=>{ const t=paint(256,256,(c,w)=>{ c.fillStyle='#6f6880'; c.fillRect(0,0,w,w); for (let i=0; i<900; i++) { c.fillStyle=`hsl(${255+30*rnd(i)} 9% ${36+30*rnd(i*3)}%)`; c.beginPath(); c.arc(rnd(i*5)*w,rnd(i*7)*w,2+3.4*rnd(i*9),0,7); c.fill(); } },{ repeat:[4,76] }); return new THREE.MeshStandardMaterial({ map:t,roughness:.95 }); })()); gravel.receiveShadow=true;
   const sleepers=batch(all,new THREE.BoxGeometry(8.2,.34,.9),skinless('#5f505a'),220); sleepers.update(220,(o,i)=>{ o.position.set(i%2?9.6:18.4,BED+.32,148-(i>>1)*2.3); });
   const T=[]; for (let i=0; i<150&&T.length<92; i++) { const s=rnd(i*3+1)<.42?-1:1, z=-24-rnd(i*7+2)*190, x=s>0?31+rnd(i*5)*(30-z*.42):-38-rnd(i*5)*(20-z*.42); T.push([x,z,.8+.7*rnd(i+9),i]); } for (let i=0; i<9; i++) T.push([34+i*5.6,-70-i*3,1.05+.2*rnd(i),-1]); for (let i=0; i<34; i++) T.push([(rnd(i*3)-.5)*230+10,-150-rnd(i)*60,1.0+.6*rnd(i+4),i*3]);
-  for (const [g,own] of [[made.tall,t=>t[3]<0||t[3]%4===0],[made.round,t=>!(t[3]<0||t[3]%4===0)]]) { const list=T.filter(own), b=batch(all,g,skin,list.length); b.update(list.length,(o,i)=>{ const [x,z,s,k]=list[i]; o.position.set(x,level(x,z)-.3,z); o.rotation.y=k*1.7; o.scale.set(s,s*(.9+.25*rnd(k+30)),s); }); }
+  for (const [g,own] of [[made.tall,t=>t[3]<0||t[3]%4===0],[made.round,t=>!(t[3]<0||t[3]%4===0)]]) { const list=T.filter(own), b=batch(all,g,skin,list.length); b.update(list.length,(o,i)=>{ const [x,z,s,k]=list[i]; o.position.set(x,level(x,z)-.3,z); o.rotation.y=k*1.7; o.scale.set(s,s*(.9+.25*rnd(k+30)),s); }); herds(b.mesh,slicesOf(20)); }
   const line=batch(all,made.pole,skin,7), wires=[]; line.update(7,(o,i)=>{ o.position.set(25.5,0,20-i*24); }); for (let i=0; i<6; i++) for (const x of [-1.6,.8]) for (const y of [20.1,18.7]) wires.push([new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(25.5+x,BED+y,20-i*24),new THREE.Vector3(25.5+x,BED+y-1.7,8-i*24),new THREE.Vector3(25.5+x,BED+y,-4-i*24)),8,.035,3),'#4c4560']); mesh(all,join(wires),skin);
   // Mist: brede zachte flarden die langzaam langs schuiven, en een gloed om elke lantaarn.
   const veil=new THREE.InstancedMesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({ map:blotTexture(),color:'#dccfe6',transparent:true,opacity:.30,depthWrite:false,fog:false }),26); veil.frustumCulled=false; veil.renderOrder=3; all.add(veil); const O=new THREE.Object3D();
