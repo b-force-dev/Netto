@@ -28,7 +28,7 @@ export function showSubmit() {
     <label><span>${t('Je vraag', 'Your question')} <b aria-hidden="true">*</b></span>
       <textarea name="question" rows="2" maxlength="200" required placeholder="${practice.items[0].q}"></textarea></label>
     <div class="pair"><label>${t('Antwoord', 'Answer')}
-      <input name="answer" inputmode="numeric" autocomplete="off" maxlength="20"></label>
+      <input name="answer" inputmode="numeric" autocomplete="off" maxlength="7"></label>
     <label>${t('Waar vond je dit?', 'Where did you find it?')}
       <input name="source" autocomplete="off" maxlength="300"></label></div>
     <p role="status"></p>
@@ -48,6 +48,8 @@ export function showSubmit() {
     const asked = question.value.trim().replace(/\s+/g, ' '), digits = answer.value.trim().replace(/[\s,.](?=\d{3}(\D|$))/g, '');
     if (asked.length < 8) return wrong(t('Schrijf je vraag voluit.', 'Please write your question in full.'), question);
     if (digits && !/^\d{1,15}$/.test(digits)) return wrong(t('Het antwoord moet een heel getal zijn.', 'The answer must be a whole number.'), answer);
+    // Meer past in het spel ook niet in een vakje.
+    if (Number(digits) > 999999) return wrong(t('Het antwoord mag hooguit 999.999 zijn.', 'The answer can be up to 999,999.'), answer);
     button.disabled = true;
     let result = null;
     try {
