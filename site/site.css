@@ -745,6 +745,24 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .ranking .lead { padding-top:min(44vw,270px) }
 }
 
+/* Statistieken: een schietschijf in het veld, met bijna alle pijlen ernaast. Het beeld loopt onderaan over in de kleur van de pagina. */
+[data-page=stats] { --blue:#12413a; --tile:#21574dc4; --line:#ffffff2e; isolation:isolate }
+[data-page=stats][data-world=field] { --bg:#12413a; --soft:#d6ebdc }
+[data-page=stats] :is(.panel,.figures) { backdrop-filter:blur(7px) }
+[data-page=stats] .day { position:fixed; z-index:-1 }
+[data-page=stats] .day img { object-position:72% 0 }
+[data-page=stats] .day::after {
+  /* Alleen achter de titel en de knoppen bovenin wordt het donkerder; de schijf blijft vrij. */
+  --top:color-mix(in srgb,var(--bg) 88%,transparent);
+  background:radial-gradient(32% 25% at 100% 0,var(--top),color-mix(in srgb,var(--bg) 76%,transparent) 42%,color-mix(in srgb,var(--bg) 26%,transparent) 74%,transparent),linear-gradient(90deg,color-mix(in srgb,var(--bg) 84%,transparent),color-mix(in srgb,var(--bg) 66%,transparent) 28%,transparent 50%),
+    linear-gradient(color-mix(in srgb,var(--bg) 46%,transparent),transparent 12%);
+}
+@media(max-width:859px) {
+  [data-page=stats] .day { position:absolute }
+  [data-page=stats] .day::after { background:radial-gradient(58% 19% at 100% 0,var(--top),color-mix(in srgb,var(--bg) 76%,transparent) 42%,color-mix(in srgb,var(--bg) 26%,transparent) 74%,transparent),linear-gradient(90deg,var(--top) 46%,transparent 66%) }
+  [data-page=stats]:has(.none) .day::after { background:radial-gradient(58% 19% at 100% 0,var(--top),color-mix(in srgb,var(--bg) 76%,transparent) 42%,color-mix(in srgb,var(--bg) 26%,transparent) 74%,transparent),radial-gradient(92% 23% at 0 0,var(--top) 62%,color-mix(in srgb,var(--bg) 34%,transparent) 84%,transparent) }
+}
+
 /* Een berichtje op het startscherm: goedgekeurde vraag of een bericht van B‑Force. */
 .news {
   position:fixed; z-index:2; top:calc(84px + env(safe-area-inset-top)); right:24px; display:flex; align-items:flex-start; gap:8px;

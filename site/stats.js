@@ -3,7 +3,7 @@ import { fmt, t } from './taal.js';
 import { dateKey, asDate, firstDay, isDate, near, shiftDay, valid } from './rules.js';
 import { read, results, settings, dailyStreak, dailyDays } from './store.js';
 import { gameLink, graph } from './game.js';
-import { backdrop, glow, setColour } from './home.js';
+import { glow, poster, setColour } from './home.js';
 import { amount } from './invite.js';
 import { covers, loadScenes, photoOf, picture, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
@@ -172,11 +172,12 @@ async function showGuess(box, { item, i, puzzle, guess }) {
     box.classList.remove('ready');
     if (canvas.isConnected) canvas.replaceWith(Object.assign(new Image(), { src:photoOf(puzzle.id, i), alt:'' }));
   };
-  setColour(item.palette || worldColours[item.world]);
+  const colour = world => { box.dataset.world = world; }; // alleen het vlak; de pagina houdt de kleur van het veld
+  colour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return photo();
   canvas.addEventListener('webglcontextlost', photo, { once:true });
   try {
-    const scene = (await loadScenes(puzzle))(canvas, setColour);
+    const scene = (await loadScenes(puzzle))(canvas, colour);
     await scene.look(item, guess);
     // Uit beeld gescrold staat het beeld stil.
     new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) delete canvas.dataset.away; else canvas.dataset.away = 1; }).observe(canvas);
@@ -216,10 +217,8 @@ function statistics(page) {
          <span>${esc(close.item.q)}<small>${said(close).join(' ')}</small></span></a></section>` : ''}
      </div>`;
   if (wild) showGuess($('.view'), wild);
-  if (!count) { // het beeld van vandaag, net als op het startscherm
-    const puzzle = puzzleOf(dateKey());
-    backdrop(puzzle, covers[puzzle.id]);
-  }
+  poster('stats'); // de schietschijf: bijna alles net ernaast
+  setColour('field');
   if ($('#all-results')) $('#all-results').onclick = e => {
     const list = $('.history');
     list.classList.add('all');
