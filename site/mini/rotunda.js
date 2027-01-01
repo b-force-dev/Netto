@@ -2,11 +2,12 @@
    Van buiten kijk je door de voorste wand naar binnen tot het gebouw dichtgaat (shut). Waar het beeld door het dak groeit, is een gat (hole). */
 import * as THREE from 'three';
 import { wire } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { baking, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { noise } from './anatomy.js';
+import { portions } from './portions.js';
 
 export const HALL=10, WALL=12, APEX=22, EYE=2.1;
 export const KEY=V(-.34,1,.40).normalize();
@@ -49,7 +50,7 @@ function shell() {
 /* Versiering van één vak, recht achter het beeld gemaakt en daarna rondgedraaid. */
 const GOLD='#cfa24e', CREAM='#f3ead8';
 function bay(plain) {
-  return bake((g,{ box,rod,lathe,curve,ball,group,mesh })=>{ const arc=(r,out,y0=SPRING)=>[...Array(25).keys()].map(i=>{ const a=i/24*Math.PI, u=Math.cos(a)*r, p=on(u/HALL,HALL-out,y0+Math.sin(a)*r); return p; });
+  return baking((g,{ box,rod,lathe,curve,ball,group,mesh })=>{ const arc=(r,out,y0=SPRING)=>[...Array(25).keys()].map(i=>{ const a=i/24*Math.PI, u=Math.cos(a)*r, p=on(u/HALL,HALL-out,y0+Math.sin(a)*r); return p; });
     if (!plain) { for (const [r,out,t,c] of [[HALF+.02,.02,.075,GOLD],[HALF+.22,.05,.13,CREAM],[HALF+.40,.03,.05,CREAM]]) { curve(g,c,arc(r,out),t); for (const s of [-1,1]) rod(g,c,on(s*r/HALL,HALL-out,FOOT),on(s*r/HALL,HALL-out,SPRING),t); }
     // Schelp boven in de nis, sluitsteen en vensterbank.
     for (let i=-4; i<=4; i++) { const a=i/4.5*1.35; curve(g,'#b9c5c4',[.12,.4,.68,.94].map(q=>{ const u=Math.sin(a)*q, v=Math.cos(a)*q; return on(u*HALF/HALL,HALL+DEEP*Math.sqrt(Math.max(0,1-u*u-v*v))+.09,SPRING+v*HALF); }),.045); }
@@ -83,7 +84,7 @@ export function hall(root,u,key) {
   // Lijsten lopen niet door aan de kant van de kijker.
   const cut=`{ if (torn(vM,grain)<0.) discard; }`, half='if (vM.z>3.4) discard;'+cut;
 
-  add(shell(),stone(u,{ roughness:.62,...back,ambient:1.02,key:'wand',veins:.35,kind:cut+`{ float a=atan(at.x,-at.z)/.7853982, b=fract(a+.5)-.5; if (at.y<9.5) { float pier=smoothstep(.30,.31,abs(b)); vec3 rose=mix(vec3(1.),vec3(.86,.66,.58),pier*step(.65,at.y)*step(at.y,8.1)); diffuseColor.rgb*=rose; } float line=min(min(abs(at.y-.62),abs(at.y-6.95)),abs(at.y-8.1)); diffuseColor.rgb*=1.-.30*smoothstep(.035,.0,line); }` }));
+  const S=rotunda(); add(S.shell,stone(u,{ roughness:.62,...back,ambient:1.02,key:'wand',veins:.35,kind:cut+`{ float a=atan(at.x,-at.z)/.7853982, b=fract(a+.5)-.5; if (at.y<9.5) { float pier=smoothstep(.30,.31,abs(b)); vec3 rose=mix(vec3(1.),vec3(.86,.66,.58),pier*step(.65,at.y)*step(at.y,8.1)); diffuseColor.rgb*=rose; } float line=min(min(abs(at.y-.62),abs(at.y-6.95)),abs(at.y-8.1)); diffuseColor.rgb*=1.-.30*smoothstep(.035,.0,line); }` }));
   const dome=[]; for (let i=0; i<=26; i++) { const t=i/26*(Math.PI/2-.2116); dome.push([Math.cos(t)*HALL,WALL+Math.sin(t)*HALL]); }
   add(ring(dome,'#ffffff',112),stone(u,{ roughness:.8,...back,key:'koepel',veins:.12,ambient:1.05,kind:cut+DOME }));
   add(ring([[HALL+.1,8.14],[HALL-1.52,8.14],[HALL-1.52,8.42],[HALL-1.46,8.46],[HALL-1.46,8.98],[HALL-1.54,9.04],[HALL-1.66,9.12],[HALL-1.72,9.30],[HALL-1.86,9.40],[HALL-1.88,9.56],[HALL-1.2,9.62],[HALL,9.64]],y=>y>9.02&&y<9.14||y<8.3?GOLD:CREAM),stone(u,{ roughness:.55,...back,key:'lijst',veins:.2,kind:half,ambient:1.05 }));
@@ -92,7 +93,7 @@ export function hall(root,u,key) {
   const eye=add(ring([[EYE+.12,APEX-.42],[EYE-.06,APEX-.36],[EYE-.06,APEX+.1]],GOLD,64),stone(u,{ roughness:.4,side:THREE.DoubleSide,key:'oog',kind:cut })); const light=add(new THREE.CircleGeometry(EYE,48).rotateX(Math.PI/2).translate(0,APEX-.12,0),new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 vM; void main(){ vM=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',fragmentShader:`varying vec3 vM; uniform sampler2D grain; ${BODY} void main(){ if (torn(vM,grain)<0.) discard; float r=length(vM.xz)/${f(EYE)}, a=abs(fract(atan(vM.x,vM.z)/6.28318*8.)-.5); float bar=smoothstep(.0,.05,a*r-.012)*smoothstep(.02,.05,abs(r-.5)); gl_FragColor=vec4(mix(vec3(.50,.42,.30),vec3(1.,1.,.98)*1.1,bar),1.);
     #include <colorspace_fragment>
     }` }));
-  const trim=stone({ ...u },{ roughness:.5,key:'vak',veins:.9,kind:cut+'if (vGloss>.5) diffuseColor.rgb=vec3(.72,.86,1.)*1.5;',ambient:1.06 }), o=new THREE.Object3D(); for (const [plain,list] of [[false,[-1,0,1]],[true,[-2,2]]]) { const parts=new THREE.InstancedMesh(bay(plain),trim,list.length); list.forEach((b,i)=>{ o.rotation.y=-b*Math.PI/4; o.updateMatrix(); parts.setMatrixAt(i,o.matrix); }); parts.receiveShadow=true; parts.frustumCulled=false; g.add(parts); }
+  const trim=stone({ ...u },{ roughness:.5,key:'vak',veins:.9,kind:cut+'if (vGloss>.5) diffuseColor.rgb=vec3(.72,.86,1.)*1.5;',ambient:1.06 }), o=new THREE.Object3D(); for (const [plain,list] of [[false,[-1,0,1]],[true,[-2,2]]]) { const parts=new THREE.InstancedMesh(plain?S.plain:S.bay,trim,list.length); list.forEach((b,i)=>{ o.rotation.y=-b*Math.PI/4; o.updateMatrix(); parts.setMatrixAt(i,o.matrix); }); parts.receiveShadow=true; parts.frustumCulled=false; g.add(parts); }
   const wide={ value:1 }, floor=add(new THREE.CircleGeometry(HALL+1.6,96).rotateX(-Math.PI/2),stone({ ...u,plinthR:wide },{ roughness:.24,key:'vloer',veins:.6,ambient:1.0,kind:FLOOR })); color(floor.geometry,()=>'#ffffff'); { const was=floor.material.onBeforeCompile; floor.material.onBeforeCompile=s=>{ was(s); s.fragmentShader='uniform float plinthR;\n'+s.fragmentShader; }; }
   return { group:g,wide,floor };
 }
@@ -107,9 +108,10 @@ export function shaft(root,u) {
 }
 
 /* ---------- buitenkant ---------- : zandkleurige trommel met pilasters, zuilenportaal en een rode koepel met witte ribben. */
-export function outside(root,u,glsl) {
-  const O=HALL+.95, W='#e9dcc0', T='#d8c8a8', Q='#b9603f', L=[];
-  const body=bake((g,{ box,lathe,rod,curve,group,ball,plate })=>{
+const O=HALL+.95, TILE='#b9603f';
+function facade() {
+  const W='#e9dcc0', T='#d8c8a8', Q=TILE;
+  return baking((g,{ box,lathe,rod,curve,group,ball,plate })=>{
     lathe(g,T,[[O+.5,0],[O+.5,.5],[O+.25,.7],[O+.25,1.1]],96); lathe(g,W,[[O,1.0],[O,9.4],[O+.18,9.5],[O+.22,10.1],[O+.62,10.4],[O+.66,10.8],[O+.05,10.9],[O-.1,12.3],[O+.22,12.45],[O+.26,12.75],[O-.1,12.9]],96);
     for (let i=0; i<24; i++) { const a=(i+.5)/24*tau, p=group(g,Math.sin(a)*O,0,Math.cos(a)*O); p.rotation.y=a; box(p,T,0,5.2,.05,.62,8.5,.22,.02); box(p,T,0,9.3,.10,.86,.34,.34,.02); }
     for (let i=0; i<24; i++) { const a=i/24*tau, p=group(g,Math.sin(a)*O,0,Math.cos(a)*O); p.rotation.y=a; if (Math.cos(a)>.75) continue; box(p,'#8fa3b4',0,5.0,.02,1.2,3.0,.06); box(p,T,0,3.35,.14,1.7,.22,.36,.03); box(p,T,0,6.72,.14,1.7,.26,.40,.03); for (const s of [-1,1]) box(p,T,s*.72,5.0,.09,.20,3.2,.20,.02); }
@@ -120,10 +122,15 @@ export function outside(root,u,glsl) {
     const p=group(g,0,0,O-.4); for (let i=0; i<4; i++) box(p,T,0,.12+i*.2,3.2-i*.35+.6,11.6-i*.7,.22,6.2-i*.7,.02); for (let i=0; i<6; i++) { const x=-4.4+i*1.76; lathe(group(p,x,.86,4.6),W,[[.52,0],[.52,.16],[.44,.24],[.42,.34],[.36,6.0],[.40,6.1],[.50,6.4],[.54,6.5]],20); if (i===0||i===5) lathe(group(p,x,.86,1.9),W,[[.52,0],[.42,.34],[.36,6.0],[.54,6.5]],20); }
     box(p,W,0,7.85,2.4,10.3,.95,5.6,.04); box(p,T,0,8.42,2.4,10.8,.22,6.1,.03); plate(p,W,[[-5.3,0],[5.3,0],[0,2.0]],5.5,.02).position.set(0,8.5,2.3); for (const s of [-1,1]) { const r=box(p,Q,s*2.75,9.62,2.35,5.95,.16,6.2,.02); r.rotation.z=-s*.362; } box(p,'#6b4a34',0,3.6,.55,2.4,5.2,.2,.03); box(p,T,0,6.4,.6,3.1,.4,.4,.03);
   });
+}
+export function outside(root,u,glsl) {
+  const Q=TILE, body=rotunda().facade;
   const cap=[]; for (let i=0; i<=24; i++) { const t=i/24*(Math.PI/2-.235); cap.push([Math.cos(t)*O,12.7+Math.sin(t)*O]); }
   const wear='diffuseColor.rgb*=.86+.24*cloud.r; diffuseColor.rgb*=mix(.72,1.,smoothstep(0.,1.6,at.y));', gate='{ float k=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.99,78.23)))*43758.5); if (k>=shut||torn(vM,grain)<0.) discard; }', rim='{ float e=torn(vM,grain); diffuseColor.rgb=mix(vec3(.30,.17,.11),diffuseColor.rgb,smoothstep(.0,.55,e)); }';
   const g=new THREE.Group(); root.add(g); const walls=new THREE.Mesh(body,stone(u,{ roughness:.8,inside:false,key:'gevel',veins:.15,kind:gate+wear })), roof=new THREE.Mesh(color(new THREE.LatheGeometry(cap.map(p=>new THREE.Vector2(...p)),96),()=>Q),stone(u,{ roughness:.82,inside:false,key:'dak',veins:0,side:THREE.DoubleSide,kind:gate+'if (!gl_FrontFacing) diffuseColor.rgb*=.4; else { float a=atan(at.x,at.z)*34., y=(at.y-12.7)*2.6; float row=floor(y); float t=abs(fract(a+row*.5)-.5); diffuseColor.rgb*=(.80+.45*t)*(.80+.24*fract(y))*(.86+.30*fract(sin(dot(vec2(floor(a+row*.5),row),vec2(12.9,78.2)))*437.)); }'+wear+rim }));
   for (const o of [walls,roof]) { o.castShadow=o.receiveShadow=true; o.frustumCulled=false; g.add(o); } return g;
 }
 // Ronde sokkel in plaats van een blok: voet, dam, lijst. Hoogte en straal zijn 1.
-export const plinth=()=>bake((g,{ box })=>{ box(g,'#e4ddd0',0,.05,0,2.0,.10,2.0,.012); box(g,'#efe9de',0,.135,0,1.86,.07,1.86,.02); box(g,'#f1ece2',0,.50,0,1.70,.68,1.70,.006); for (const s of [0,1,2,3]) { const a=s*Math.PI/2, x=Math.sin(a), z=Math.cos(a); for (const [w,h,dy,dx] of [[1.36,.018,.27,0],[1.36,.018,-.27,0]]) box(g,'#d9d1c2',x*.853,.50+dy,z*.853,s%2?.02:w,h,s%2?w:.02,.004); for (const q of [-.68,.68]) box(g,'#d9d1c2',x*.853+z*q,.50,z*.853+x*q,.022,.55,.022,.004); } box(g,'#efe9de',0,.865,0,1.84,.05,1.84,.012); box(g,'#f5f1e8',0,.945,0,2.0,.11,2.0,.012); });
+const plinth=()=>baking((g,{ box })=>{ box(g,'#e4ddd0',0,.05,0,2.0,.10,2.0,.012); box(g,'#efe9de',0,.135,0,1.86,.07,1.86,.02); box(g,'#f1ece2',0,.50,0,1.70,.68,1.70,.006); for (const s of [0,1,2,3]) { const a=s*Math.PI/2, x=Math.sin(a), z=Math.cos(a); for (const [w,h,dy,dx] of [[1.36,.018,.27,0],[1.36,.018,-.27,0]]) box(g,'#d9d1c2',x*.853,.50+dy,z*.853,s%2?.02:w,h,s%2?w:.02,.004); for (const q of [-.68,.68]) box(g,'#d9d1c2',x*.853+z*q,.50,z*.853+x*q,.022,.55,.022,.004); } box(g,'#efe9de',0,.865,0,1.84,.05,1.84,.012); box(g,'#f5f1e8',0,.945,0,2.0,.11,2.0,.012); });
+// Alle zware vormen van het gebouw, los te maken.
+export const rotunda=portions({ shell,bay:()=>bay(false),plain:()=>bay(true),facade,plinth });
