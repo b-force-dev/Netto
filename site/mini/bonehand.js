@@ -67,7 +67,7 @@ const stand=()=>bake((g,{ lathe,disc,ball,rod,ring,box })=>{
   s(lathe(g,BRASS,[[0,.45],[.42,.45],[.42,.50],[.34,.54],[.20,.58],[.12,.68],[.085,.80],[.075,1.0],[0,1.0]],40));
   s(rod(g,BRASS,[0,.9,0],[0,2.08,0],.066));
   // Beugel om de twee onderarmbeenderen.
-  for (const y of [1.26]) { const q=s(ring(g,DEEP,-.0,y,.0,.40,.042)); q.rotation.x=Math.PI/2; q.scale.y=.62; s(ball(g,BRASS,0,y,.25,.075,.075,.06)); }
+  for (const y of [1.26]) { const q=s(ring(g,DEEP,-.0,y,.0,.50,.046)); q.rotation.x=Math.PI/2; q.scale.y=.62; s(ball(g,BRASS,0,y,.31,.075,.075,.06)); }
 });
 
 /* De want: rechte steken in rijtjes, een geribde boord en een lichte band met ruitjes. */
@@ -101,7 +101,7 @@ function wool() {
   m.customProgramCacheKey=()=>'want'; return m;
 }
 
-const MESH=48, PALM=96, FRONT=V(0,0,1), mix=(a,b,k)=>a+(b-a)*k;
+const BIG=1.26, MESH=48, PALM=96, FRONT=V(0,0,1), mix=(a,b,k)=>a+(b-a)*k;
 // De acht echte handwortelbeentjes in twee rijen: plek en halve maat.
 const WRIST=[[-.30,.12,.04,.17,.14,.17],[-.03,.10,.02,.165,.15,.18],[.22,.13,.03,.145,.13,.15],[.34,.22,.17,.095,.1,.09],[-.47,.29,.13,.135,.12,.14],[-.27,.42,.05,.115,.135,.14],[-.05,.41,.03,.135,.19,.17],[.21,.38,.03,.155,.155,.16]];
 /* De handpalm in k stukken: in kolommen onder de vingers, elke kolom in steeds meer stukjes. Per stuk: midden, halve maat, stand. */
@@ -122,13 +122,13 @@ function share(n) {
   const k=n-14; deal(14,FULL); if (k>PALM) deal(k-PALM,[MESH,MESH,MESH,MESH,MESH]); return { f,k:Math.min(PALM,k),lone:false };
 }
 
-let made; const part=(k,f)=>()=>{ made??={}; return made[k]??=f(); }, PARTS=[...DOCTOR_PARTS,part('arm',forearm),part('stand',stand),part('mid',()=>phalanx(false)),part('tip',()=>phalanx(true)),part('midLow',()=>phalanx(false,.078)),part('tipLow',()=>phalanx(true,.078)),part('palm',metacarpal),part('stone',pebble),part('stoneLow',()=>pebble(.23)),part('glove',mitten)];
+let made; const part=(k,f)=>()=>{ made??={}; return made[k]??=f(); }, PARTS=[...DOCTOR_PARTS,part('arm',forearm),part('stand',stand),part('mid',()=>phalanx(false)),part('tip',()=>phalanx(true)),part('midLow',()=>phalanx(false,.088)),part('tipLow',()=>phalanx(true,.088)),part('palm',metacarpal),part('stone',pebble),part('stoneLow',()=>pebble(.23)),part('glove',mitten)];
 export function boneHand(root,kit,item) {
   PARTS.forEach(f=>f()); const scene=root.parent, { group,mesh,batch }=kit, [hemi,sun,rim]=scene.children.filter(o=>o.isLight), uT={ value:0 }, metal=matte({ metalness:.25 }), skin=matte({ roughness:.62 }), bone=bony(); [metal,skin,bone].forEach(shadows);
   // De lamp van linksvoor is het licht; van rechts achter komt het blauw van de sneeuw.
   hemi.color.set('#a9c8cf'); hemi.groundColor.set('#5a3a28'); hemi.intensity=.85; sun.intensity=0; rim.color.set('#8fb4ff'); rim.position.set(9,8,-9); rim.intensity=2.2;
   const key=new THREE.SpotLight('#ffdfae',900,0,.42,.75,1.7); key.position.set(-9.5,13,12); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.bias=-.0006; key.shadow.normalBias=.03; key.shadow.camera.near=6; key.shadow.camera.far=46; key.shadow.radius=5; key.target.position.set(0,3,0); const pool=new THREE.PointLight('#ffca80',34,16,1.5); pool.position.set(-6.3,4.9,-1.6); root.add(key,key.target,pool);
-  doctorsRoom(root,kit,uT,metal); const cast=m=>{ m.castShadow=m.receiveShadow=true; return m; }; cast(mesh(root,made.stand,metal)); const hand=group(root,0,2.42,0); cast(mesh(hand,made.arm,metal));
+  doctorsRoom(root,kit,uT,metal); const cast=m=>{ m.castShadow=m.receiveShadow=true; return m; }; cast(mesh(root,made.stand,metal)); const hand=group(root,0,2.42,0); hand.scale.setScalar(BIG); cast(mesh(hand,made.arm,metal));
   const palms=batch(hand,made.palm,bone,16), stones=batch(hand,made.stone,skin,PALM), mids=batch(hand,made.mid,bone,5*MESH), tips=batch(hand,made.tip,bone,5); [palms,stones,mids,tips].forEach(b=>cast(b.mesh));
   const knit=wool(); shadows(knit); const glove=cast(mesh(root,made.glove,knit)), gloveTurn=new THREE.Quaternion(), flat=new THREE.Quaternion(), up=new THREE.Quaternion(), E=new THREE.Euler();
   const see=lens(scene,item,{ near:.4,far:260,room:.95 }), s={ l:0,bare:0,lone:0,slab:0 }, now=[0,0,0,0,0], pile=Array.from({ length:PALM },()=>[0,.3,.05,0,0,0,0]); let n=0, truth=false, wave=0, first=true, aim=()=>{}, box=[-1.6,1.6,4.2]; refit(scene,see,()=>aim());
@@ -157,11 +157,11 @@ export function boneHand(root,kit,item) {
       const near=(key,to)=>{ s[key]+=(to-s[key])*go; if (Math.abs(to-s[key])<.004) s[key]=to; }; near('lone',g.lone?1:0); near('slab',g.k&&g.k<5&&!truth?1:0);
       now.forEach((v,i)=>{ now[i]+=(g.f[i]-v)*go; if (Math.abs(g.f[i]-now[i])<.01) now[i]=g.f[i]; });
       const to=truth?TRUE():palm(g.k); pile.forEach((v,i)=>v.forEach((x,j)=>{ const q=to[i]?to[i][j]:j<3||j>5?x:0; v[j]+=(q-x)*go; }));
-      if (dt) wave*=Math.exp(-dt*.35); hand.rotation.y=.12+.05*Math.sin(t*.4); box=build(t);
+      if (dt) wave*=Math.exp(-dt*.35); hand.rotation.y=.12+.05*Math.sin(t*.4); box=build(t); key.angle=mix(.44,.74,smooth(2.2,5,s.l)); key.intensity=900;
       aim=()=>{ see.used=0; const slim=smooth(1.05,.55,see.wide), off=s.bare; see.turn=mix(.10,.05,slim)+.02*Math.sin(t*.13); see.tilt=mix(.15,.20,slim);
         // De want glijdt naar boven van de hand af en komt ervoor op tafel te liggen.
-        const lift=Math.sin(Math.min(1,off*1.7)*Math.PI/2), lay=smooth(.42,1,off); glove.position.set(mix(0,mix(3.9,1.6,slim),lay),mix(2.42+lift*4.6,.40,lay),mix(0,mix(2.9,3.3,slim),lay)); up.setFromEuler(E.set(0,.12+.05*Math.sin(t*.4),0)); flat.setFromEuler(E.set(-Math.PI/2+.02,0,mix(.95,.42,slim),'XYZ')); gloveTurn.slerpQuaternions(up,flat,lay); glove.quaternion.copy(gloveTurn); glove.scale.setScalar(mix(1,.86,lay));
-        const wide=mix(2.7,1.8,slim), L=Math.min(-wide,box[0]*1.03), R=Math.max(wide,box[1]*1.03), top=2.42+Math.max(4.35,box[2]); see.put(L,3,0); see.put(R,3,0); see.put(-1.4,0,1.2); see.put(1.4,0,1.2); see.put(0,top+.15,0); see.put(0,0,mix(2.4,3.6,Math.max(slim,off))); }; aim();
+        const lift=Math.sin(Math.min(1,off*1.7)*Math.PI/2), lay=smooth(.42,1,off); glove.position.set(mix(0,mix(3.9,1.6,slim),lay),mix(2.42+lift*4.6,.40,lay),mix(0,mix(2.9,3.3,slim),lay)); up.setFromEuler(E.set(0,.12+.05*Math.sin(t*.4),0)); flat.setFromEuler(E.set(-Math.PI/2+.02,0,mix(.95,.42,slim),'XYZ')); gloveTurn.slerpQuaternions(up,flat,lay); glove.quaternion.copy(gloveTurn); glove.scale.setScalar(mix(BIG,.90,lay));
+        const wide=mix(3.0,2.15,slim), most=mix(99,4.0,slim), L=-Math.min(most,Math.max(wide,-box[0]*1.03*BIG)), R=Math.min(most,Math.max(wide,box[1]*1.03*BIG)), top=2.42+Math.max(4.35,box[2])*BIG; see.put(L,3,0); see.put(R,3,0); see.put(-1.4,0,1.2); see.put(1.4,0,1.2); see.put(0,top+.15,0); see.put(0,0,mix(2.4,3.6,Math.max(slim,off))); }; aim();
     } };
 }
 boneHand.pieces=PARTS;
