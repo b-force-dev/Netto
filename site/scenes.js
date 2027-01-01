@@ -1,6 +1,7 @@
 // Alleen laden voor de drie puzzels met een eigen wereld.
-import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
+import { Stage, EarthWorld, JetWorld } from './worlds.js';
 import { LaunchWorld, launchPieces } from './launchpad.js';
+import { LifeboatWorld, boatPieces } from './lifeboats.js';
 import { LitterWorld } from './litter.js';
 import { HopWorld } from './firsthop.js';
 import { reveals } from './reveal.js';
@@ -45,7 +46,7 @@ const signs = {
 };
 
 // Zware onderdelen die tijdens het typen in hapjes klaargemaakt worden.
-const pieces = { tower:launchPieces, 'time-elephant':zooPieces, 'time-flyer':kittyPieces, 'time-paper':[shell] };
+const pieces = { dogs:boatPieces, tower:launchPieces, 'time-elephant':zooPieces, 'time-flyer':kittyPieces, 'time-paper':[shell] };
 
 export function scenes(puzzle, canvas, setColour) {
   const stage = new Stage(canvas, 30);
@@ -53,7 +54,7 @@ export function scenes(puzzle, canvas, setColour) {
     rate: () => new EarthWorld(stage),
     litter: () => new LitterWorld(stage),
     fleet: () => new JetWorld(stage),
-    dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
+    dogs: () => new LifeboatWorld(stage),
     flight: () => new HopWorld(stage),
     tower: () => new LaunchWorld(stage),
     'time-elephant': () => new ZooWorld(stage),

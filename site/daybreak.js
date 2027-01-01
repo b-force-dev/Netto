@@ -114,24 +114,25 @@ function track() {
 /* ---------- water ----------
    De spiegeling is het echte beeld, van onder het water gezien, met een zachte rimpel erover. */
 export class Water {
-  constructor(scene) {
+  // grid: maat van de rimpels; glsl: eigen kleur, met c, v, far en edge; head en uniforms horen daarbij.
+  constructor(scene, { uniforms = {}, head = '', grid = 'w.xz * vec2(1.1, 2.6)', glsl = '' } = {}) {
     this.scene = scene; this.hide = []; this.turn = 0; // hide: te klein om in het water te zien
     this.target = new THREE.WebGLRenderTarget(512, 512, { type:THREE.HalfFloatType, samples:0 });
     this.eye = new THREE.PerspectiveCamera();
-    this.uniforms = { map:{ value:this.target.texture }, place:{ value:new THREE.Matrix4() }, time:{ value:0 }, ruis };
+    this.uniforms = { map:{ value:this.target.texture }, place:{ value:new THREE.Matrix4() }, time:{ value:0 }, ruis, ...uniforms };
     const mesh = this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(420, 420).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms:this.uniforms,
       vertexShader:'uniform mat4 place; varying vec4 at; varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; at = place * p; gl_Position = projectionMatrix * viewMatrix * p; }',
-      fragmentShader:`uniform sampler2D map; uniform float time; varying vec4 at; varying vec3 w; ${RUIS}
+      fragmentShader:`uniform sampler2D map; uniform float time; varying vec4 at; varying vec3 w; ${RUIS} ${head}
         void main(){
           vec3 v = cameraPosition - w; float far = length(v), k = 1. / (1. + far * .035);
-          vec2 p = w.xz * vec2(1.1, 2.6);
+          vec2 p = ${grid};
           vec2 r = vec2(fbm(p + vec2(time * .10, time * .16)), fbm(p * 1.7 + vec2(9. - time * .13, time * .09))) - .5;
           vec2 uv = at.xy / at.w + r * vec2(.016, .05) * k;
           // Een lange, zachte veeg: licht rekt uit op stil water.
           vec3 c = vec3(0.); float sum = 0.;
           for (int i = -2; i <= 2; i++) { float f = float(i), a = 1. - abs(f) * .3; c += texture2D(map, clamp(uv + vec2(0., f * .008 * (.5 + k)), .002, .998)).rgb * a; sum += a; }
           c /= sum; float edge = pow(1. - clamp(normalize(v).y, 0., 1.), 3.);
-          c = mix(vec3(.006, .012, .045), c, .5 + .42 * edge) + vec3(.02, .03, .07) * smoothstep(.56, .8, r.x + .5) * k;
+          c = mix(vec3(.006, .012, .045), c, .5 + .42 * edge) + vec3(.02, .03, .07) * smoothstep(.56, .8, r.x + .5) * k;${glsl}
           gl_FragColor = vec4(c, 1.);
           #include <colorspace_fragment>
           ${GRAIN}
