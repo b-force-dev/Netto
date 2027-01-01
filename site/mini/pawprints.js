@@ -47,11 +47,11 @@ function ground(parent,u) {
         if (i>=0) { vec4 P=uPaw[i]; vec2 q=at-P.xy; float u=P.z/uForm[i].y, c=cos(P.w), s=sin(P.w); mat2 M=mat2(c,-s,-s,-c)/u;
           q=M*q; vec3 v=vec3(M*vec2(look.x,dot(look,S)),dot(look,N)/u); vec2 go=v.xy/max(.16,-v.z); vec3 l=vec3(M*vec2(sun.x,dot(sun,S)),dot(sun,N)/u); vec2 up=l.xy/l.z; fine/=u; float h=.08, h0=h, y=0.;
           // Langs de blik naar beneden tot we de sneeuw raken: zo krijgt de afdruk echte diepte.
-          for (int k=0; k<16; k++) { y=press(i,q-go*h); if (y>h) break; h0=h; h-=.042; } for (int k=0; k<4; k++) { float e=(h+h0)*.5; if (press(i,q-go*e)>e) h=e; else h0=e; }
-          vec2 p=q-go*h; float e=.035+fine*.5; y=press(i,p); vec2 n=vec2(press(i,p-vec2(e,0.))-press(i,p+vec2(e,0.)),press(i,p-vec2(0.,e))-press(i,p+vec2(0.,e)))/(2.*e)*smoothstep(.9,.25,fine);
+          for (int k=0; k<11; k++) { y=press(i,q-go*h); if (y>h) break; h0=h; h-=.060; } for (int k=0; k<4; k++) { float e=(h+h0)*.5; if (press(i,q-go*e)>e) h=e; else h0=e; }
+          vec2 p=q-go*h; float e=.035+fine*.5; y=press(i,p); vec2 n=(y-vec2(press(i,p+vec2(e,0.)),press(i,p+vec2(0.,e))))/e*smoothstep(.9,.25,fine);
           // Terug naar de wereld: q.x is opzij, q.y is van ons af.
           vec3 X=vec3(c,0.,0.)-S*s, Y=vec3(-s,0.,0.)-S*c; snowN=normalize(N-vec3(d.x,0.,d.y)+X*n.x+Y*n.y);
-          float shade=0.; for (int k=1; k<15; k++) { float t=.028*float(k); shade=max(shade,(press(i,p+up*t)-y-t)/(.05+.26*t)); } lit=1.-smoothstep(0.,1.,shade); sunk=clamp(-y/.42,0.,1.);
+          float shade=0.; for (int k=1; k<10; k++) { float t=.042*float(k); shade=max(shade,(press(i,p+up*t)-y-t)/(.05+.26*t)); } lit=1.-smoothstep(0.,1.,shade); sunk=clamp(-y/.42,0.,1.);
           // Te klein om los te zien: dan één egale, donkere waaier in plaats van geflikker.
           float j=floor(length(q)-uForm[i].x-.12), blur=smoothstep(.34,.80,fine); if (j>=0.&&j<uForm[i].z) { vec2 w=uRow[i*${ROWS}+int(j)]; blur*=.8*step(abs(atan(q.x,q.y)),w.x*w.y*.5); lit=mix(lit,.55,blur); sunk=mix(sunk,.45,blur); }
         }
@@ -97,7 +97,7 @@ export function pawPrints(root,kit,item) {
   const scene=root.parent, { group,mesh }=kit, u={ uGrit:{ value:grit() },uTime:{ value:0 },uWide:{ value:1 },uPaw:{ value:Array.from({ length:4 },()=>new THREE.Vector4()) },uForm:{ value:Array.from({ length:4 },()=>new THREE.Vector4(1,2,1,1)) },uRow:{ value:Array.from({ length:4*ROWS },()=>new THREE.Vector2(1,1)) } };
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight); hemi.color.set('#a8beff'); hemi.groundColor.set('#a9a6cc'); hemi.intensity=1.55; sun.color.set('#ffd3a6'); sun.intensity=4.8; rim.intensity=0;
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=5; sun.shadow.bias=-.0006; sun.shadow.normalBias=.022; sun.target.position.set(1.6,.5,-.2); sun.position.copy(sun.target.position).addScaledVector(SUN,8); Object.assign(sun.shadow.camera,{ left:-2.6,right:2.6,top:3.4,bottom:-2.2,near:.1,far:16 }); scene.add(sun.target);
-  dome(root,SKY,u); ground(root,u); flakes(root,u); const skin=matte({ roughness:.86 }); shadows(skin);
+  dome(root,SKY,u); ground(root,u); flakes(root,u); const skin=matte({ roughness:.82,side:THREE.DoubleSide }); shadows(skin);
   mesh(root,fence(),skin); const wood=mesh(root,tree(),skin,3.9,0,-5.6); wood.scale.setScalar(1.15); const home=group(root,-8.6,.1,-20); home.rotation.y=-.38; mesh(home,house(),skin); mesh(home,panes(),new THREE.MeshBasicMaterial({ vertexColors:true }));
   if (item.signs) for (const [m,x,y] of [['+',-1.12,1.00],['×',1.12,1.00],['=',1.78,1.00]]) kit.sign(root,'#4a3335',m,x,y,FENCE+.026,.24,.012);
 

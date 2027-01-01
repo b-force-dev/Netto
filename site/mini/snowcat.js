@@ -3,7 +3,6 @@
 import * as THREE from 'three';
 import { Clay, join, noise, orb, wire } from '../clay.js';
 import { slow } from '../slow.js';
-import { matte } from '../studio.js';
 import { frame } from './anatomy.js';
 import { smooth } from './diorama.js';
 import { coat, pelt } from './fur.js';
@@ -67,13 +66,13 @@ export function snowCat(parent,skin) {
   const all=new THREE.Group(), neck=new THREE.Group(), head=new THREE.Group(); parent.add(all); all.add(neck); neck.position.set(0,1.435,.120); neck.add(head); head.scale.set(1.20,1.13,1.13);
   // Laag licht gaat door de haarpunten heen.
   const furry=(p,g,o)=>{ const m=pelt(o), old=m.onBeforeCompile, key=m.customProgramCacheKey()+'sneeuw'; m.onBeforeCompile=(s,r)=>{ old.call(m,s,r); s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','{ float k=pow(1.-clamp(abs(dot(normalize(vViewPosition),normal)),0.,1.),2.6); outgoingLight+=(diffuseColor.rgb+.02)*vec3(1.,.80,.62)*k*.55; }\n#include <opaque_fragment>'); }; m.customProgramCacheKey=()=>key; shadows(m); const c=coat(p,g,m); c.receiveShadow=true; const ghost=new THREE.Mesh(g,bare); ghost.castShadow=true; p.add(ghost); return c; };
-  const bare=new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false }), solid=matte({ roughness:.72,side:THREE.DoubleSide }); shadows(solid);
-  const put=(p,g)=>{ const m=new THREE.Mesh(g,solid); m.castShadow=m.receiveShadow=true; p.add(m); return m; };
-  const fur=furry(all,body(),{ fluff:.042,grain:[190,46,190],comb:[0,-.95,-.20],layers:8,tint:COAT });
-  const hair=furry(head,skull(),{ fluff:.024,grain:[190,150,80],comb:[0,-.15,-.75],layers:6,tint:HEAD,bare:`smoothstep(.028,.052,length(vec3((abs(position.x)-${EYE[0]})*.85,position.y-${EYE[1]},(position.z-.21)*.6)))*smoothstep(.33,.24,position.z+max(0.,-position.y)*.1)` });
-  const flap=pelt({ fluff:.017,grain:[190,70,190],comb:[0,.9,-.3],layers:5 }), blink=pelt({ fluff:.010,grain:[230,230,120],comb:[0,-.4,.3],layers:4 }); shadows(flap); shadows(blink); coat(head,ears(),flap).receiveShadow=true; const tips=new THREE.Mesh(ears(),bare); tips.castShadow=true; head.add(tips);
+  const bare=new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false });
+  const put=(p,g)=>{ const m=new THREE.Mesh(g,skin); m.castShadow=m.receiveShadow=true; p.add(m); return m; };
+  const fur=furry(all,body(),{ fluff:.042,grain:[190,46,190],comb:[0,-.95,-.20],layers:6,tint:COAT });
+  const hair=furry(head,skull(),{ fluff:.024,grain:[190,150,80],comb:[0,-.15,-.75],layers:5,tint:HEAD,bare:`smoothstep(.028,.052,length(vec3((abs(position.x)-${EYE[0]})*.85,position.y-${EYE[1]},(position.z-.21)*.6)))*smoothstep(.33,.24,position.z+max(0.,-position.y)*.1)` });
+  const flap=pelt({ fluff:.013,grain:[210,110,170],comb:[0,.5,-.1],layers:4 }); shadows(flap); coat(head,ears(),flap).receiveShadow=true; const tips=new THREE.Mesh(ears(),bare); tips.castShadow=true; head.add(tips);
   put(head,face()); const balls=put(head,eyes());
-  const lids=both.flatMap(k=>{ const g=new THREE.Group(); g.position.set(k*EYE[0],EYE[1],EYE[2]); g.rotation.set(0,k*.36,k*.09); head.add(g); const half=edge=>{ const q=new THREE.Group(); g.add(q); coat(q,lid().cap,blink); if (edge) put(q,lid().rim); return q; }, up=half(1), low=half(0), black=put(g,lid().pupil); black.castShadow=false; low.rotation.z=Math.PI; return [[up,low,black]]; });
+  const lids=both.flatMap(k=>{ const g=new THREE.Group(); g.position.set(k*EYE[0],EYE[1],EYE[2]); g.rotation.set(0,k*.36,k*.09); head.add(g); const half=edge=>{ const q=new THREE.Group(); g.add(q); coat(q,lid().cap,flap); if (edge) put(q,lid().rim); return q; }, up=half(1), low=half(0), black=put(g,lid().pupil); black.castShadow=false; low.rotation.z=Math.PI; return [[up,low,black]]; });
   return { all,neck,coats:[fur,hair],
     // shut: 0 is grote ogen, 1 is dicht. wide: pupillen van spleet naar rond.
     pose({ turn=0,nod=0,roll=0,shut=.5,wide=0,breath=0 }) { neck.rotation.set(nod,turn,roll,'YXZ'); fur.scale.set(1+.008*breath,1+.003*breath,1+.010*breath);
