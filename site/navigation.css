@@ -146,6 +146,7 @@ html:has(#sidebar[open],#float[open]) { overflow:hidden }
 #float .who b { min-width:0; overflow-wrap:anywhere }
 #float .who .face { width:72px; height:72px; font-size:30px }
 #float .figures { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:10px; margin:2px 0 4px }
+#float .figures div { justify-content:flex-end }
 #float .figures dt { font-size:14px }
 #float .figures dd { font-size:30px }
 #float .tabs { margin:0 -8px 16px; background:var(--field) }
