@@ -5,13 +5,13 @@ import { baking } from './craft.js';
 import { makeTusker, tuskerPieces } from './elephant.js';
 import { matte } from './studio.js';
 import { paddock } from './mini/paddock.js';
-import { camcorder, thumbPiece } from './mini/camcorder.js';
 import { giraffe } from './mini/herd.js';
 import { V, clamp, rnd, calm } from './worlds.js';
 import { slow } from './slow.js';
 
 const O = new THREE.Object3D(), C = new THREE.Color(), mix = (a, b, k) => a + (b - a) * k;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color:c, ...o });
 
 const IDLE = 2.2, YAW = -.8, SPOT = V(1.05, 0, -.9);
 // Elke seconde een vast stukje slurf. Een gewone slurf is maar een paar seconden, dus het lege beeld lijkt niet op het antwoord.
@@ -51,7 +51,33 @@ const heap = slow(function* () {
   return join([[yield* c.sculpt({ cell:.055, box:[-.8, -.05, -.7, .8, .55, .7], floor:0, shade:.8 })]]);
 });
 const longNeck = slow(function* () { return giraffe(); });
-export const zooPieces = [...tuskerPieces, fence, rocks, heap, thumbPiece, longNeck];
+export const zooPieces = [...tuskerPieces, fence, rocks, heap, longNeck];
+
+// Het kader van een zoeker met een rood opnamelampje, zoals een camera uit 2005 (4 bij 3).
+function viewfinder(scene) {
+  const g = new THREE.Group(), white = flat('#ffffff', { transparent:true, opacity:.82, fog:false, depthTest:false }), red = flat('#ff3b30', { transparent:true, depthTest:false }), unit = new THREE.PlaneGeometry(1, 1);
+  const bars = Array.from({ length:8 }, () => { const m = new THREE.Mesh(unit, white); m.renderOrder = 5; g.add(m); return m; });
+  const lamp = new THREE.Mesh(new THREE.CircleGeometry(1, 28), red);
+  lamp.renderOrder = 5;
+  g.add(lamp);
+  scene.add(g);
+  return (stage, cam, look, on) => {
+    const { rect:r, H } = stage, d = cam.position.distanceTo(look), px = 2 * d * Math.tan(cam.fov * Math.PI / 360) / H;
+    let w = r.w * .97, h = Math.min(r.h * .97, w * 1.12);
+    w = Math.min(w, h * 4 / 3);
+    const x = w / 2 * px, y = h / 2 * px, l = clamp(Math.min(w, h) * .085, 20, 46) * px, t = clamp(w * .0045, 2, 3.4) * px;
+    let i = 0;
+    for (const a of [-1, 1]) for (const b of [-1, 1]) {
+      bars[i].position.set(a * (x - l / 2), b * y, 0); bars[i++].scale.set(l, t, 1);
+      bars[i].position.set(a * x, b * (y - l / 2 + t / 2), 0); bars[i++].scale.set(t, l, 1);
+    }
+    lamp.position.set(-x + l * .72, y - l * .72, 0);
+    lamp.scale.setScalar(t * 2.5);
+    lamp.visible = on;
+    g.position.copy(look);
+    g.quaternion.copy(cam.quaternion);
+  };
+}
 
 export class ZooWorld {
   constructor(stage) {
@@ -77,12 +103,12 @@ export class ZooWorld {
     s.add(new THREE.Mesh(rocks(), solid));
     this.hay();
     const e = this.beast = makeTusker(); e.g.position.copy(SPOT); e.g.rotation.y = YAW; s.add(e.g);
-    s.traverse(m => { if (m.isMesh && m.geometry.type !== 'PlaneGeometry') { m.castShadow = m !== this.floor; m.receiveShadow = true; } });
-    // Achter het hek de rest van de dierentuin: gras, bomen, struiken en twee giraffen.
+    s.traverse(m => { if (m.isMesh && m.geometry.type !== 'PlaneGeometry') { m.castShadow = m !== this.floor && !m.material.isShaderMaterial; m.receiveShadow = true; } });
+    // Achter het hek de rest van de dierentuin: gras, bomen, struiken en ver weg een giraffe.
     const trees = [[-8.2, 0, -11.5, 1, .95], [9.4, 0, -12.5, 2.3, 1.05], [-14, 0, -14, 4, 1.4], [15, 0, -13, .6, 1.3], ...Array.from({ length:22 }, (_, i) => [-52 + i * 5 + 2 * rnd(i), 0, -48 - 14 * rnd(i + 5), i * 1.7, .6 + .4 * rnd(i + 2)])];
     air.trees(s, trees, { seed:6 }); air.trees(s, Array.from({ length:17 }, (_, i) => [-19 + i * 2.4, -.1, -6.6 - 1.4 * rnd(i + 1), i * 2.1, .6 + .22 * rnd(i + 4), .5 + .3 * rnd(i + 8)]), { shrub:true, tone:1.1 });
-    this.herd = [[-4.1, -13.5, .9, 1.3], [5.9, -12.5, -1.0, 1.25]].map(([x, z, a, k]) => { const g = new THREE.Group(); g.add(new THREE.Mesh(longNeck(), solid)); g.position.set(x, 0, z); g.rotation.y = a; g.scale.setScalar(k); s.add(g); return g; });
-    this.film = camcorder(s);
+    this.herd = [[-6.6, -17, .9, 1.25]].map(([x, z, a, k]) => { const g = new THREE.Group(); g.add(new THREE.Mesh(longNeck(), solid)); g.position.set(x, 0, z); g.rotation.y = a; g.scale.setScalar(k); s.add(g); return g; });
+    this.film = viewfinder(s);
     this.look = V();
     this.reset();
   }
@@ -113,6 +139,6 @@ export class ZooWorld {
   }
   view() {
     const long = reach(this.n), j = smooth(2.2, 3.3, long), k = smooth(3, 5, long), tall = this.high ? 1 : 0;
-    return { look:this.look.set(mix(mix(.72, .36, j), .12, k), mix(1.6, 1.25, k), mix(0, .5, k)), dir:V(.02, mix(.17, .25, k), 1), fitH:mix(5.1, 6.3, k), fitW:mix(mix(6.1, 6.7, j), 8, k) - tall * mix(.7, 1, k), snap:3.4 };
+    return { look:this.look.set(mix(mix(.72, .36, j), .12, k), mix(1.6, 1.25, k), mix(0, .5, k)), dir:V(.02, mix(.2, .36, k), 1), fitH:mix(4.5, 5.6, k), fitW:mix(mix(5.5, 6, j), 7.2, k) - tall * mix(.7, 1, k), snap:3.4 };
   }
 }
