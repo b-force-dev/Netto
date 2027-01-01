@@ -1,6 +1,6 @@
-// Suiker uit een blikje, een sterke tong en een doel vol ballen.
-import { brick } from './brick.js';
+// Suiker uit een geschud blikje, een gespierde tong en een kangoeroe op een berg doelpunten.
 import { sugarCan } from './sugarcan.js';
 import { strongTongue } from './strongtongue.js';
+import { ballMountain } from './ballmountain.js';
 
-export default [sugarCan,strongTongue,brick];
+export default [sugarCan,strongTongue,ballMountain];
