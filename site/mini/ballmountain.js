@@ -38,7 +38,7 @@ export function ballMountain(root,kit,item) {
   const fill=new THREE.DirectionalLight('#8ff0ff',1.0); scene.add(fill,fill.target);
   const world=nightStadium(root,u), hill=new THREE.Group(); root.add(hill); const balls=footballs(hill,EXACT,sun), side=flank(root,u), skin=matte({ roughness:.6 }); shadows(skin); const star=roo(root,skin,u.uTime);
   // Startscherm: rekentekens op de reclameborden en in de beker, en een klein stapeltje onder haar poten.
-  if (item.signs) { for (const [m,x] of [['−',-4.6],['×',3.0],['÷',5.0]]) kit.sign(world.place,'#1d5560',m,x,.60,-12.84,.74,.06); kit.sign(star.prize,'#a8761c','+',0,.150,.0735,.050,.008).rotation.x=.28; }
+  if (item.signs) { for (const [m,x] of [['−',-4.6],['×',3.0]]) kit.sign(world.place,'#1d5560',m,x,.60,-12.84,.74,.06); kit.sign(star.prize,'#a8761c','+',0,.150,.0735,.050,.008).rotation.x=.28; }
   const st={ l:-.4,h:0,hop:0,shown:-1,land:0,side:0,x:0 }, eye=V(), look=V(); let n=0, first=true, top=0;
   // Legt het aantal neer en geeft terug hoe hoog haar poten staan.
   function lay(v) {
