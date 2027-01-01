@@ -1,5 +1,5 @@
-/* Een gouden microfoon in een donkere studio. De woorden waaien er in het getypte tempo omheen en duiken de microfoon in: elk woord komt in dertig
-   seconden één keer voorbij. Eén woord doet er zo lang over dat er een spin intrekt; bij duizenden waait de bladmuziek weg, daarna het schuim van de
+/* Een gouden microfoon in een donkere studio. De woorden lopen er als een lint omheen, regel onder regel, zodat je ze kunt lezen: hoe meer woorden,
+   hoe meer regels en hoe sneller. Bij één woord is het zo stil dat er een spin intrekt; bij duizenden raakt het lint los en waait de bladmuziek weg, daarna het schuim van de
    wand en de hele studio, tot de woorden een sterrenstelsel zijn. Eén eenheid is ongeveer vier centimeter. */
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
@@ -89,22 +89,26 @@ function letters() {
   SAY.forEach((w,i)=>{ const X=(i%4+.5)*W, Y=((i>>2)+.5)*H; x.font='italic 800 52px Archivo, "Segoe UI", system-ui, sans-serif'; const m=Math.min(1,224/x.measureText(w).width); wide.push(x.measureText(w).width*m/W); x.save(); x.translate(X,Y); x.scale(m,1); x.fillStyle='#fff'; x.shadowColor='rgba(255,255,255,.5)'; x.shadowBlur=9; x.fillText(w,0,0); x.restore(); });
   const t=new THREE.CanvasTexture(c); t.anisotropy=4; return glyphs={ map:t,wide };
 }
-const PATH=`uniform float uFlow, uBase, uShow, uTurns, uSize, uTime, uStar, uOpen, uReach; attribute vec3 aRnd; varying vec2 vQ; varying vec3 vC; varying float vA, vCell;
-  // Van rechts vooraan, om de microfoon heen, steeds dichterbij en dan het rooster in. De schijf helt naar ons toe.
+const WIDE=2.65, LINE=1.42; // plaats voor één woord, in letterhoogtes
+const PATH=`uniform float uFlow, uBase, uShow, uTurns, uSize, uTime, uStar, uOpen, uReach, uLoose, uRow, uMid, uRound; attribute vec3 aRnd; varying vec2 vQ; varying vec3 vC; varying float vA, vCell;
+  // Het lint: regels die naar rechts aflopen, met het middelste woord recht voor de kijker.
+  vec3 ribbon(float i){ float at=i-(uShow+1.)*.5, a=at*uRow/uRound; return vec3(sin(a)*uRound,uMid-a/6.2831853*uRow*${(LINE/WIDE).toFixed(4)},cos(a)*uRound); }
+  // Los van het lint: van rechts vooraan, om de microfoon heen, steeds dichterbij en dan het rooster in. De schijf helt naar ons toe.
   vec3 along(float q, vec3 r){ float a=.55+uTurns*6.2831853*(1.-q); float out1=pow(1.-q,.86); float rad=.70+(uReach-.70)*out1; float wide=uOpen*rad; rad+=(r.y-.5)*wide*.55; a+=uStar*.9*sin(a*2.-rad*1.35+.6)*.42; float y=(r.x-.5)*wide*.30+.16*sin(a*2.+uTime*.7)*out1; return vec3(sin(a)*rad,y,cos(a)*rad); }\n`;
 function stream(u,parent) {
   const { map,wide }=letters(), g=new THREE.InstancedBufferGeometry(), q=new THREE.PlaneGeometry(1,1,8,1), r=new Float32Array(MOST*3); g.index=q.index; g.attributes.position=q.attributes.position; g.attributes.uv=q.attributes.uv; g.attributes.normal=q.attributes.normal; for (let i=0; i<r.length; i++) r[i]=rnd(i*1.7+3); g.setAttribute('aRnd',new THREE.InstancedBufferAttribute(r,3)); g.instanceCount=0;
-  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({ uniforms:{ ...u,uMap:{ value:map },uWide:{ value:wide } },transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({ uniforms:{ ...u,uMap:{ value:map },uWide:{ value:wide } },transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,side:THREE.DoubleSide,
     vertexShader:`${HEX} ${PATH} uniform float uWide[32], uStreak, uGlow; float h(float n){ return fract(sin(n*12.9898+4.1)*43758.5453); }
       void main(){ float i=float(gl_InstanceID), q=(i+uFlow)/uShow, id=mod(i-uBase,1024.); vCell=id<.5?0.:floor(h(id)*31.99); float w=uWide[int(vCell)]; vec3 r=vec3(h(id+.3),h(id+.6),h(id+.9));
-        float len=.0; vec3 a=along(q,r), b=along(q+.002,r); vec3 way=normalize(b-a); float size=uSize*(.86+.28*r.z), grow=smoothstep(0.,.045,q)*smoothstep(1.,.955,q); 
+        float x=i+uFlow; vec3 a=mix(ribbon(x),along(q,r),uLoose); float size=uSize*mix(clamp(.56/max(w,.1),.68,1.35),.86+.28*r.z,uLoose), grow=mix(clamp(x,0.,1.)*clamp(uShow+1.-x,0.,1.),smoothstep(0.,.045,q)*smoothstep(1.,.955,q),uLoose); 
         // Het woord buigt mee met de baan.
         float along1=position.x*size*4.*max(w+.06,.2)*uStreak; vec3 o=normalize(vec3(a.x,0.,a.z)); float R=max(length(a.xz),.4), t=-along1/R; mat2 rot=mat2(cos(t),-sin(t),sin(t),cos(t)); vec3 p=vec3(rot*a.xz,a.y).xzy; p.y+=position.y*size*1.25*grow*mix(1.,.55,clamp(uStreak-1.,0.,1.));
         p.xz=mix(a.xz,p.xz,grow); vec4 v=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*v; float side=(modelViewMatrix*vec4(o,0.)).z; vQ=vec2((side>0.?-position.x:position.x)*(w+.06)+.5,position.y+.5); 
-        float k=r.x; vC=k<.50?hex(255.,226.,170.):k<.72?hex(255.,150.,96.):k<.88?hex(255.,112.,168.):hex(176.,150.,255.); vA=grow*uGlow*mix(1.,.62,step(side,0.)); }`,
-    fragmentShader:`uniform sampler2D uMap; uniform float uStreak; varying vec2 vQ; varying vec3 vC; varying float vA, vCell; void main(){ vec2 c=vec2(mod(vCell,4.),floor(vCell/4.)); vec2 at=vec2((c.x+clamp(vQ.x,.0,1.))/4.,1.-(c.y+1.-vQ.y)/8.); float s=clamp((uStreak-1.)*.8,0.,1.), a=texture2D(uMap,at).a; vec2 e=(vQ-.5)*2.; float beam=exp(-e.y*e.y*9.)*max(0.,1.-e.x*e.x*1.4); a=mix(a,beam*.9,s); gl_FragColor=vec4(mix(vC,vec3(1.),a*a*.22)*a*vA*1.05,1.);
+        float k=r.x; vC=k<.50?hex(255.,226.,170.):k<.72?hex(255.,150.,96.):k<.88?hex(255.,112.,168.):hex(176.,150.,255.); vA=grow*uGlow*mix(smoothstep(.22,.55,side),mix(1.,.62,step(side,0.)),uLoose); }`,
+    fragmentShader:`uniform sampler2D uMap; uniform float uStreak, uLoose; varying vec2 vQ; varying vec3 vC; varying float vA, vCell; void main(){ vec2 c=vec2(mod(vCell,4.),floor(vCell/4.)); vec2 at=vec2((c.x+clamp(vQ.x,.0,1.))/4.,1.-(c.y+1.-vQ.y)/8.); float s=clamp((uStreak-1.)*.8,0.,1.), a=texture2D(uMap,at).a; vec2 e=(vQ-.5)*2.; float beam=exp(-e.y*e.y*9.)*max(0.,1.-e.x*e.x*1.4); a=mix(a,beam*.9,s); // Op het lint zijn het scherpe letters met een donkere rand, zodat ze ook voor het goud leesbaar blijven.
+      float ink=smoothstep(.52,.72,a), rim=smoothstep(.02,.34,a); vec3 neon=mix(vC,vec3(1.),a*a*.22)*a*1.05, sharp=mix(vC*.10*rim,mix(vC,vec3(1.),.25),ink); gl_FragColor=vec4(mix(sharp,neon,uLoose),1.);
       #include <colorspace_fragment>
-    }` })); m.frustumCulled=false; m.renderOrder=6; parent.add(m); return m;
+      gl_FragColor=vec4(gl_FragColor.rgb*vA,mix(max(ink,rim*.82),0.,uLoose)*vA); }` })); m.frustumCulled=false; m.renderOrder=6; parent.add(m); return m;
 }
 const HEAVEN=`${HEX} uniform float uTime, uStar; uniform sampler2D uGrit; vec3 heaven(vec3 d){ vec3 sp=d*30., id=floor(sp); float b=fract(sin(dot(id,vec3(12.9898,78.233,37.719)))*43758.5453), e=fract(b*91.7), star=smoothstep(.09,.0,length(fract(sp)-.3-.4*vec3(e,fract(e*37.),fract(e*71.)))/(.5+b*b))*step(.5,b);
   vec2 q=vec2(atan(d.x,-d.z)*.3,d.y*.9); float n=texture2D(uGrit,q).r*.6+texture2D(uGrit,q*2.3+.3).g*.4, m=smoothstep(.45,.72,n); vec3 c=mix(hex(14.,6.,34.),hex(40.,12.,62.),smoothstep(-.6,.6,d.y)); c+=hex(190.,40.,120.)*m*.34+hex(90.,60.,220.)*smoothstep(.5,.75,texture2D(uGrit,q*1.4+.6).g)*.25; return c+vec3(1.,.92,.9)*star*.95; }`;
@@ -112,7 +116,7 @@ const HEAVEN=`${HEX} uniform float uTime, uStar; uniform sampler2D uGrit; vec3 h
 let made;
 export function recording(root,kit,item) {
   made??={ cage:cage(),bands:bands(),hanger:hanger(),foam:foam(),frame:window_(),stand:stand(),page:new THREE.PlaneGeometry(.92,1.22,6,8) };
-  const scene=root.parent, { group }=kit, u={ uTime:{ value:0 },uHeat:{ value:0 },uGrit:{ value:grit() },uFlow:{ value:.4 },uBase:{ value:0 },uShow:{ value:1 },uTurns:{ value:1.2 },uSize:{ value:1 },uStar:{ value:0 },uOpen:{ value:0 },uReach:{ value:5 },uStreak:{ value:1 },uGlow:{ value:1 },uDim:{ value:1 },uRad:{ value:40 } };
+  const scene=root.parent, { group }=kit, u={ uTime:{ value:0 },uHeat:{ value:0 },uGrit:{ value:grit() },uFlow:{ value:.4 },uBase:{ value:0 },uShow:{ value:1 },uTurns:{ value:1.2 },uSize:{ value:1 },uStar:{ value:0 },uOpen:{ value:0 },uReach:{ value:5 },uStreak:{ value:1 },uGlow:{ value:1 },uDim:{ value:1 },uRad:{ value:40 },uLoose:{ value:0 },uRow:{ value:1 },uMid:{ value:0 },uRound:{ value:1.5 } };
   dome(root,HEAVEN,u); scene.fog=null;
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight); sun.visible=false; sun.intensity=0;
   hemi.color.set('#8a5bd0'); hemi.groundColor.set('#6b1f4c'); hemi.intensity=.30; rim.color.set('#ff5a9a'); rim.intensity=2.6; rim.position.set(7,2.5,-5);
@@ -141,18 +145,21 @@ export function recording(root,kit,item) {
   const spider=group(web,.30,-.62,.05), dark='#2b1a2c'; kit.ball(spider,dark,0,-.05,0,.085,.105,.075); kit.ball(spider,'#4a2b45',0,.075,.01,.05); for (const s of [-1,1]) { kit.ball(spider,'#fff2dc',s*.02,.095,.05,.012); for (let i=0; i<4; i++) kit.curve(spider,dark,[[0,.03,0],[s*(.10+.01*i),.12-.05*i,.05],[s*(.19-.012*i*i),.13-.085*i,0]],.0085); } kit.solid(spider);
 
   const see=lens(scene,item,{ near:.2,far:400,room:.95 }), T=V();
-  let n=0, first=true, was=0; const s={ l:0,on:0,flow:.42 };
+  let n=0, first=true, was=0; const s={ l:0,on:0,flow:0 };
   return { width:9,height:6,dir:[.2,.1,1],look:[0,0,0],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
-      const lg=n?Math.log10(Math.max(1,n)):0, k=glide(dt,4.2); if (n&&!was) { s.l=lg; s.flow=.42; } was=n; s.l+=(lg-s.l)*k; if (Math.abs(lg-s.l)<.0008) s.l=lg; s.on+=((n?1:0)-s.on)*glide(dt,5); if (s.on<.004) s.on=0; if (s.on>.996) s.on=1;
+      const lg=n?Math.log10(Math.max(1,n)):0, k=glide(dt,4.2); if (n&&!was) { s.l=lg; s.flow=0; } was=n; s.l+=(lg-s.l)*k; if (Math.abs(lg-s.l)<.0008) s.l=lg; s.on+=((n?1:0)-s.on)*glide(dt,5); if (s.on<.004) s.on=0; if (s.on>.996) s.on=1;
       const l=s.l, on=s.on, c=10**l, storm=on*smooth(2.85,5.2,l), star=smooth(6.2,8.6,l)*on, tau30=30;
       /* de stroom: zoveel woorden tegelijk in beeld (show), en elk seconde c/30 nieuwe */
-      const show=Math.min(MOST-2,c**.65), turns=1.18+.95*smooth(1.3,3.2,l)+3.2*smooth(2.8,5.6,l), reach=mix(4.6,5.6,smooth(1,3,l))+1.9*star, room1=turns*tau*(reach+.7)*.5/show;
-      const tempo=Math.min(c/tau30,show/.95); s.flow+=dt*tempo*on; if (s.flow>1024*64) s.flow-=1024*64; const base=Math.floor(s.flow);
-      u.uTime.value=t; u.uFlow.value=s.flow-base; u.uBase.value=base%1024; u.uShow.value=show; u.uTurns.value=turns; u.uReach.value=reach; u.uSize.value=Math.min(.98,Math.max(.10,room1*.46)); u.uOpen.value=mix(.10,.62,smooth(1.4,4.2,l)); u.uStreak.value=1+2.6*smooth(4.0,5.6,l); u.uGlow.value=on*mix(1.05,.62,smooth(3,5.5,l)); u.uStar.value=star; words.geometry.instanceCount=on?Math.ceil(show)+1:0; words.visible=on>0;
-      ringed.rotation.set(.30+.10*star,0,-.10,'XYZ'); haze.scale.setScalar(reach*1.25); haze.material.uniforms.uOn.value=on*(.30*smooth(3.6,5.2,l)+.42*star); haze.visible=haze.material.uniforms.uOn.value>.003;
+      const loose=smooth(3.6,5.0,l), show=Math.min(MOST-2,c<8?c:8*(c/8)**.72), turns=1.18+.95*smooth(1.3,3.2,l)+3.2*smooth(2.8,5.6,l), reach=mix(4.6,5.6,smooth(1,3,l))+1.9*star, room1=turns*tau*(reach+.7)*.5/show;
+      // Het lint: genoeg regels voor alle woorden. Een paar woorden blijven voor de microfoon hangen, meer woorden lopen steeds sneller rond.
+      const round=mix(1.5,2.3,clamp((clamp(see.wide,.25,1.7)-.55)/.8)), high=mix(.9,5.0,clamp((l-.5)/2.8)), size=Math.min(mix(.66,.50,smooth(2,8,show)),Math.sqrt(high*tau*round/(WIDE*LINE*show))), row=WIDE*size, along=smooth(3,9,show);
+      u.uLoose.value=loose; u.uRound.value=round; u.uRow.value=row; u.uMid.value=mix(-1.25,-2.55,clamp((l-.5)/2.8))+high/2-1.1;
+      const tempo=mix((.10+.16*l)*round/row*along,Math.min(c/tau30,show/.95),loose); s.flow+=dt*tempo*on; if (!along) s.flow+=(Math.round(s.flow)-s.flow)*k; if (s.flow>1024*64) s.flow-=1024*64; const base=Math.floor(s.flow);
+      u.uTime.value=t; u.uFlow.value=s.flow-base; u.uBase.value=base%1024; u.uShow.value=show; u.uTurns.value=turns; u.uReach.value=reach; u.uSize.value=mix(size,Math.min(.98,Math.max(.10,room1*.46)),loose); u.uOpen.value=mix(.10,.62,smooth(1.4,4.2,l)); u.uStreak.value=1+2.6*smooth(4.0,5.6,l); u.uGlow.value=on*mix(1.05,.62,smooth(3,5.5,l)); u.uStar.value=star; words.geometry.instanceCount=on?Math.ceil(show)+1:0; words.visible=on>0;
+      ringed.rotation.set(.30*loose+.10*star,.10*(1-loose)+(1-along)*.22*Math.sin(t*.5),mix(.03,-.10,loose),'XYZ'); haze.scale.setScalar(reach*1.25); haze.material.uniforms.uOn.value=on*(.30*smooth(3.6,5.2,l)+.42*star); haze.visible=haze.material.uniforms.uOn.value>.003;
       u.uHeat.value=on*(.05*smooth(1,3,l)+.80*smooth(3.6,8.2,l)); core.intensity=on*(6*smooth(1,3,l)+60*smooth(3.8,7.5,l)); core.position.set(0,1.3,1.3); core.color.set(l>6?'#ffcf9a':'#ff8a3c');
       // De microfoon hangt achterover in de wind en trilt in zijn elastiek.
       tilt.position.y=.03*Math.sin(t*1.1)*(1-storm); tilt.rotation.set(-.05-.16*storm+.02*storm*Math.sin(t*31),.10*Math.sin(t*.35),-.06-.12*storm+.016*storm*Math.sin(t*37)); mic.rotation.set(0,-.12,0);

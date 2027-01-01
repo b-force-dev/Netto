@@ -32,8 +32,9 @@ export function turned(rows,sides,at,down=false) {
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('aGloss',new THREE.Float32BufferAttribute(G,1)); g.setIndex(I); g.computeVertexNormals(); return g;
 }
 const CREAM=rgb('#fff0d4'), IVORY=rgb('#fff8e8'), SHADE=rgb('#ecc391'), CHOC=rgb('#3a170b'), MILK=rgb('#6b3216'), ROSE=rgb('#f3b9b4');
-export function tier(i) {
-  const R=radius(i), far=clamp(i/6), list=[], rough=i>4, fine=rough?.26:Math.max(.4,1-.09*Math.max(0,i-1)), n=(x,y,z)=>noise(x+i*7,y,z);
+// De achterkant ziet niemand: die driehoeken gaan eruit. far is de eenvoudige vorm voor een taart zo hoog als een berg.
+export function tier(i,far=false) {
+  const R=radius(i), list=[], rough=far||i>4, fine=far?.17:rough?.26:i<2?1:.60-.06*i, n=(x,y,z)=>noise(x+i*7,y,z);
   // De zijkant: met een paletmes gladgestreken crème, iets donkerder waar er iets boven of onder hangt.
   list.push([turned(rough?4:9,Math.round(110*Math.sqrt(R/2)*(rough?.6:1)),(j,a)=>{ const k=j/(rough?3:8), y=-TALL+.02+k*(TALL-.10), w=n(Math.sin(a)*3,y*7,Math.cos(a)*3)-.5; return [R-.015+.016*Math.sin(y*30)+.03*w,y,blend(CREAM,SHADE,clamp(.34*smooth(-.86,-TALL,y)+.16*smooth(-.45,-.05,y)+.25*w)),.10]; })]);
   // De slingers: twee gespoten draden crème die in bogen hangen, met een toef waar ze samenkomen.
@@ -46,9 +47,9 @@ export function tier(i) {
   // De chocolade: één huid van het midden over de rand, met druipers van ongelijke lengte.
   const D=Math.round(R*14), drips=Array.from({ length:D },(_,k)=>[(k+.55*(rnd(k*3+i*17)-.5))/D*tau,.12+.40*rnd(k*7+i*5+2)**1.5,.060+.030*rnd(k*5+i)]), inner=i?radius(i-1)-.06:0, bead=[], N=Math.round(R*tau/(.028/fine));
   for (let k=0; k<N; k++) { const a=k/N*tau; let L=.085+.02*Math.sin(a*9+i), w=0; for (const [b,l,s] of drips) { let d=Math.abs(a-b); d=Math.min(d,tau-d)*R; if (d<s*1.7) { const q=1-(d/(s*1.7))**2, v=l*Math.min(1,q*1.9)**.55; if (v>L) L=v; w=Math.max(w,q); } } bead.push([L,w]); }
-  const top=.055, turns=[0,.5,.8,.94,1], RD=rough?5:9, rows=turns.length+RD; list.push([turned(rows,N,(j,a)=>{ const [L,w]=bead[Math.round(a/tau*N)%N]; if (j<turns.length) { const r=inner+(R-.07-inner)*turns[j], q=n(Math.sin(a)*r*1.4,2,Math.cos(a)*r*1.4)-.5; return [r,top+.018*q,blend(CHOC,MILK,.35+q),.92]; }
+  const top=.055, turns=[0,.5,.8,.94,1], RD=far?3:rough?4:9, rows=turns.length+RD; list.push([turned(rows,N,(j,a)=>{ const [L,w]=bead[Math.round(a/tau*N)%N]; if (j<turns.length) { const r=inner+(R-.07-inner)*turns[j], q=n(Math.sin(a)*r*1.4,2,Math.cos(a)*r*1.4)-.5; return [r,top+.018*q,blend(CHOC,MILK,.35+q),.92]; }
     const v=(j-turns.length+1)/RD, bend=Math.min(1,v/.28)*Math.PI/2, down=Math.max(0,(v-.28)/.72), t=.055+.030*w*Math.sin(Math.min(1,down*1.12)*Math.PI*.62), r=R-.07+Math.sin(bend)*(.07+t), y=top-.07*(1-Math.cos(bend))-down*L; return [down>=1?R-.02:r-(down>.86?t*((down-.86)/.14)**2*.8:0),y,blend(CHOC,MILK,.25+.35*w),.92]; },true)]);
-  void far; return join(list);
+  const g=join(list), P=g.attributes.position, I=g.index.array, keep=[]; for (let q=0; q<I.length; q+=3) { const a=I[q], b=I[q+1], c=I[q+2]; if (P.getY(a)>-.06||P.getZ(a)+P.getZ(b)+P.getZ(c)>-.9*R) keep.push(a,b,c); } g.setIndex(keep); return g;
 }
 // Het podium van room waar de vleugel op staat, met een parelrandje van goud.
 export const stage=()=>join([[turned(9,120,(j,a)=>{ const k=[[0,.20],[.7,.20],[STAGE-.13,.20],[STAGE-.06,.19],[STAGE,.15],[STAGE+.015,.10],[STAGE,.05],[STAGE,0],[STAGE,-.02]][j]; return [k[0]*(1+.006*Math.sin(a*40)*(j>3?1:0)),k[1],blend(IVORY,SHADE,j>5?.4:.02),.14]; },true)],...Array.from({ length:52 },(_,i)=>[orb(Math.sin(i/52*tau)*(STAGE+.05),.095,Math.cos(i/52*tau)*(STAGE+.05),.052,.052,.052,undefined,9),i%2?'#e6ad42':'#fff3da',{ gloss:i%2?.95:.35 }])]);
@@ -56,10 +57,10 @@ export const stage=()=>join([[turned(9,120,(j,a)=>{ const k=[[0,.20],[.7,.20],[S
 /* ---------- de vleugel ---------- : 1,5 breed en 2,05 diep, klavier naar voren */
 const PLAN=(()=>{ const c=new THREE.CatmullRomCurve3([[1,0],[1,.10],[1,.20],[.965,.32],[.83,.44],[.66,.57],[.55,.72],[.485,.86],[.38,.965],[.22,1],[.08,.965],[.005,.86],[0,.70],[0,.35],[0,0]].map(([x,y])=>new THREE.Vector3(x,y,0)),false,'centripetal'); return c.getSpacedPoints(64); })();
 const outline=(W,D,z,o=0)=>{ const s=new THREE.Shape(), cx=.40, cy=.42; PLAN.forEach((p,i)=>{ const x=(p.x-.5)*W, y=z+(D-z)*p.y, k=1+o; s[i?'lineTo':'moveTo']((x-(cx-.5)*W)*k+(cx-.5)*W,(y-(z+(D-z)*cy))*k+z+(D-z)*cy); }); return s; };
-export function piano() {
+export function piano(far=false) {
   const W=1.50, D=2.02, F=.40, black='#0c090b', gold='#e2ab4a', slab=(shape,y,h,b=.012)=>new THREE.ExtrudeGeometry(shape,{ depth:h-2*b,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:2 }).rotateX(-Math.PI/2).translate(0,y+b,0), list=[];
   list.push([slab(outline(W,D,F-.02),.60,.31),black,{ gloss:1 }],[slab(outline(W,D,F+.02,-.055),.905,.014,0),'#8a5526',{ gloss:.4 }],[slab(outline(W,D,F-.02,.012),.625,.018,.003),gold,{ gloss:.95 }]);
-  list.push([bake((g,{ box,rod,disc,lathe,ball })=>{ const S=shine;
+  if (!far) list.push([bake((g,{ box,rod,disc,lathe,ball })=>{ const S=shine;
     // Gouden frame met snaren.
     for (let i=0; i<30; i++) { const x=-.68+i*.046, u=clamp((x/W+.5)), far=D-.16-(u<.2?.02:1.32*Math.max(0,u-.24)**.9); S(rod(g,'#f7dc9a',[x,.926,-F-.10],[x*.93-.03,.926,-Math.max(F+.22,far)],.0045),.9); } S(box(g,gold,0,.928,-F-.09,W-.14,.018,.10,.006),.95); for (const [x,l] of [[-.36,1.36],[.02,1.05],[.36,.68]]) S(box(g,gold,x,.936,-F-.05-l/2,.036,.016,l,.005),.95); for (let i=0; i<24; i++) S(ball(g,'#fff0c4',-.62+i*.054,.945,-F-.07-.02*(i%2),.010),1);
     // Klavier, wangen en lessenaar.
@@ -86,10 +87,10 @@ export function berries() {
   const lump=(seg,rings,f)=>{ const g=new THREE.SphereGeometry(1,seg,rings), P=g.attributes.position, C=[], O=[]; for (let i=0; i<P.count; i++) { const [k,c,s]=f(P.getX(i),P.getY(i),P.getZ(i)); P.setXYZ(i,P.getX(i)*k[0],P.getY(i)*k[1],P.getZ(i)*k[0]); C.push(...c); O.push(s); } g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('aGloss',new THREE.Float32BufferAttribute(O,1)); g.computeVertexNormals(); return g; };
   const cells=(x,y,z,n)=>{ const j=Math.floor((Math.asin(clamp(y,-1,1))/Math.PI+.5)*n), v=((Math.asin(clamp(y,-1,1))/Math.PI+.5)*n)%1-.5, m=Math.max(3,Math.round(n*2*Math.cos((j+.5)/n*Math.PI-Math.PI/2))), u=((Math.atan2(x,z)/tau+.5+j*.37)*m)%1-.5; return Math.max(0,1-(u*u+v*v)*3.4); };
   const red=rgb('#c3122f'), deep=rgb('#6e0820'), straw=rgb('#d81f26'), pale=rgb('#ffd0a0'), blue=rgb('#33406f'), bloom=rgb('#8a9ac8');
-  const rasp=lump(34,22,(x,y,z)=>{ const q=cells(x,y,z,7), s=y>.86?.72:1; return [[(.80+.20*q)*s*(1-.12*y),(.86+.18*q)*(y>.8?.86:1)],blend(deep,red,q),.75]; });
-  const berry=lump(30,24,(x,y,z)=>{ const q=cells(x,y,z,9), w=(1-.42*Math.max(0,-y))*(y<-.6?1-(-.6-y)*.9:1), seed=q>.82; return [[w*(seed?.985:1),1.22],seed?rgb('#f2cf7a'):blend(straw,pale,.7*smooth(.72,1,y)),seed?.3:.85]; });
+  const rasp=lump(20,13,(x,y,z)=>{ const q=cells(x,y,z,7), s=y>.86?.72:1; return [[(.80+.20*q)*s*(1-.12*y),(.86+.18*q)*(y>.8?.86:1)],blend(deep,red,q),.75]; });
+  const berry=lump(22,16,(x,y,z)=>{ const q=cells(x,y,z,9), w=(1-.42*Math.max(0,-y))*(y<-.6?1-(-.6-y)*.9:1), seed=q>.82; return [[w*(seed?.985:1),1.22],seed?rgb('#f2cf7a'):blend(straw,pale,.7*smooth(.72,1,y)),seed?.3:.85]; });
   const sepal=[]; for (let k=0; k<6; k++) { const a=k/6*tau, g=new THREE.ConeGeometry(.20,.75,4).scale(1,1,.3).translate(0,.34,0).rotateX(1.32).translate(0,1.17,.10).rotateY(a); sepal.push([g,k%2?'#5f9a34':'#79b445',{ gloss:.2 }]); }
-  const round=lump(20,14,(x,y,z)=>{ const crown=smooth(.86,.93,y); return [[1,.92-.16*smooth(.88,1,y)],blend(blend(blue,bloom,.4*noise(x*3,y*3,z*3)),rgb('#1c2444'),crown*(y<.97?1:.5)),.45]; });
+  const round=lump(14,9,(x,y,z)=>{ const crown=smooth(.86,.93,y); return [[1,.92-.16*smooth(.88,1,y)],blend(blend(blue,bloom,.4*noise(x*3,y*3,z*3)),rgb('#1c2444'),crown*(y<.97?1:.5)),.45]; });
   const leaf=new THREE.PlaneGeometry(1,1,6,8).rotateX(-Math.PI/2), P=leaf.attributes.position, C=[]; for (let i=0; i<P.count; i++) { const v=P.getZ(i)+.5, u=P.getX(i)*2, w=.46*Math.sin(Math.PI*Math.min(1,v**.8))**.7; P.setXYZ(i,u*w,.16*Math.abs(u)*w+.30*Math.sin(v*2.4)-.02*Math.cos(v*30-Math.abs(u)*5),v*1.5); C.push(...blend(rgb('#3f8f45'),rgb('#a6d873'),Math.exp(-Math.abs(u)*6)*.7)); } leaf.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); leaf.computeVertexNormals();
   return { rasp:join([[rasp]]),straw:join([[berry],...sepal]),blue:join([[round]]),leaf:join([[leaf,null,{ gloss:.3 }]]) };
 }
@@ -100,8 +101,8 @@ export const foot=()=>join([[turned(12,56,(j)=>{ const p=[[1.5,0],[1.52,.05],[1.
 /* ---------- kaarsjes ---------- : gedraaid, met een lont; de vlam is een plaatje dat naar de kijker draait */
 export const CANDLE=.98;
 export function sticks(U,cap,fine=true) {
-  const g=new THREE.CylinderGeometry(.050,.054,.90,fine?12:6,fine?10:2).translate(0,.45,0), P=g.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), z=P.getZ(i), y=P.getY(i), a=Math.atan2(x,z), k=fine?1+.13*Math.cos(a*3-y*16):1; P.setX(i,x*k); P.setZ(i,z*k); } g.computeVertexNormals();
-  const wick=new THREE.CylinderGeometry(.007,.009,.09,fine?5:3).translate(0,.94,0), geo=join([[g,'#ffffff'],[wick,'#2a1a18']]), m=new THREE.MeshStandardMaterial({ roughness:.42 }); m.onBeforeCompile=s=>{ Object.assign(s.uniforms,U); s.vertexShader='varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
+  const g=new THREE.CylinderGeometry(.050,.054,.90,fine?12:6,fine?10:1,!fine).translate(0,.45,0), P=g.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), z=P.getZ(i), y=P.getY(i), a=Math.atan2(x,z), k=fine?1+.13*Math.cos(a*3-y*16):1; P.setX(i,x*k); P.setZ(i,z*k); } g.computeVertexNormals();
+  const wick=new THREE.CylinderGeometry(.007,.009,.09,fine?5:3,1,!fine).translate(0,.94,0), geo=join(fine?[[g,'#ffffff'],[wick,'#2a1a18']]:[[g,'#ffffff']]), m=new THREE.MeshStandardMaterial({ roughness:.42 }); m.onBeforeCompile=s=>{ Object.assign(s.uniforms,U); s.vertexShader='varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
     s.fragmentShader='varying vec3 vP; uniform float uFire;\n'+s.fragmentShader.replace('#include <color_fragment>','vec3 dye=vColor; float a=atan(vP.x,vP.z), w=cos(a*3.-vP.y*16.); diffuseColor.rgb=vP.y>.905?vec3(.03):mix(vec3(1.,.93,.80),dye,smoothstep(-.25,.25,w))*(.80+.2*w);').replace('#include <emissivemap_fragment>','if (vP.y<.905) totalEmissiveRadiance+=mix(vec3(1.,.72,.42),dye,.45)*vec3(1.,.62,.30)*(.06+.62*exp((vP.y-.90)*6.));'); }; m.customProgramCacheKey=()=>'kaarsje';
   const mesh=new THREE.InstancedMesh(geo,m,cap); mesh.setColorAt(0,new THREE.Color()); mesh.count=0; mesh.frustumCulled=false; mesh.castShadow=fine; return mesh;
 }
