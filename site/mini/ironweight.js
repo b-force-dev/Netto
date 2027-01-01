@@ -11,7 +11,7 @@ import { tower } from './irontower.js';
 const mix=(a,b,k)=>a+(b-a)*k, SUN=V(-.70,.10,-.70).normalize(), WAVE=300;
 const curve=list=>x=>{ let i=1; while (i<list.length-1&&list[i][0]<x) i++; const [a,p]=list[i-1], [b,q]=list[i], s=k=>k<=0||k>=list.length-1?0:(list[k+1][1]-list[k-1][1])/(list[k+1][0]-list[k-1][0]), h=b-a, t=clamp((x-a)/h), u=t*t, w=u*t; return (2*w-3*u+1)*p+(w-2*u+t)*h*s(i-1)+(3*u-2*w)*q+(w-u)*h*s(i); };
 // Hoeveel meter toren er onder de grond zit, en hoe breed hij is waar hij de grond in gaat (zelfde maten als in irontower.js).
-const SUNK=curve([[2,0],[2.5,18],[3,42],[3.5,70],[4,100],[4.5,132],[5,164],[5.5,190],[6,205],[9,240]]), SIDE=curve([[0,50],[20,39],[57,27.5],[80,21],[115,14.5],[150,9],[190,5],[276,2.5]]), THICK=curve([[0,15.5],[57,10.5],[115,8],[190,6.5],[276,4]]), BEND=l=>smooth(5.1,6.02,l)**1.5/mix(330,300,smooth(6,9,l));
+const SUNK=curve([[2,0],[2.5,18],[3,42],[3.5,70],[4,100],[4.5,132],[5,164],[5.5,190],[6,200],[9,208]]), SIDE=curve([[0,50],[20,39],[57,27.5],[80,21],[115,14.5],[150,9],[190,5],[276,2.5]]), THICK=curve([[0,15.5],[57,10.5],[115,8],[190,6.5],[276,4]]), BEND=l=>smooth(5.1,6.02,l)**1.5/mix(330,300,smooth(6,9,l));
 
 const SKY=`${HEX} uniform sampler2D grain; uniform float uFar, time; const vec3 SUN=vec3(${SUN.toArray().map(q=>q.toFixed(4))});
   vec3 dusk(vec3 d){ float e=max(d.y,0.), s=dot(normalize(d.xz+1e-5),normalize(SUN.xz))*.5+.5; vec3 low=mix(hex(196.,172.,204.),hex(250.,196.,164.),pow(s,3.)), mid=mix(hex(118.,136.,198.),hex(198.,158.,190.),s*s*.75); vec3 c=mix(low,mid,smoothstep(.0,.20,e)); c=mix(c,hex(64.,88.,160.),smoothstep(.10,.52,e)); c+=hex(255.,190.,130.)*.20*pow(s,14.)*exp(-e*9.); return mix(c,mix(hex(158.,112.,146.),hex(20.,25.,68.),smoothstep(-.55,.42,d.y)),uFar*.93); }
