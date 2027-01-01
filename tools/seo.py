@@ -289,7 +289,7 @@ def head_block(route: str) -> str:
     lines += [
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{SITE_NAME}">',
-        '<meta property="og:locale" content="en_US">',
+        '<meta property="og:locale" content="en_GB">',
         f'<meta property="og:title" content="{_attr(title_en)}"{_data_nl(title_nl, title_en)}>',
         f'<meta property="og:description" content="{_attr(desc_en)}"{_data_nl(desc_nl, desc_en)}>',
         f'<meta property="og:url" content="{_attr(url)}">',

@@ -147,7 +147,7 @@ function guesses(data) {
     return puzzle?.id === r.id ? puzzle.items.map((item, i) => ({ item, i, day:r.key, puzzle, guess:r.guesses[i], ratio:near(r.guesses[i], item.truth) })) : [];
   }).sort((a, b) => b.ratio - a.ratio || b.item.truth - a.item.truth); // bij gelijk spel telt het grootste getal: dat was knapper
 }
-const said = ({ item, guess, ratio }) => ratio === 1 ? [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t('Precies goed.', 'Spot on.')]
+const said = ({ item, guess, ratio }) => ratio === 1 ? [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t('Precies goed.', 'Exactly right.')]
   : [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t(`Het antwoord is ${esc(amount(item, item.truth))}.`, `The answer is ${esc(amount(item, item.truth))}.`)];
 
 // Gok je te laag of te hoog? Negen balken, van ver te laag naar ver te hoog. In het midden zat je er hooguit een zevende naast.
@@ -159,7 +159,7 @@ function aim(all) {
   }
   const most = Math.max(...bars);
   const exact = all.length - low - high;
-  const says = [t(`${low} te laag`, `${low} too low`), exact && t(`${exact} precies goed`, `${exact} spot on`), t(`${high} te hoog`, `${high} too high`)].filter(Boolean).join(', ');
+  const says = [t(`${low} te laag`, `${low} too low`), exact && t(`${exact} precies goed`, `${exact} exactly right`), t(`${high} te hoog`, `${high} too high`)].filter(Boolean).join(', ');
   return `<section class="panel distribution aim"><h2>${t('Te laag of te hoog?', 'Too low or too high?')}</h2><p>${says}</p>
     <span class="graph" aria-hidden="true">${bars.map((n, i) => `<i ${i === 4 ? 'class="me"' : ''} style="--n:${n / most}"></i>`).join('')}</span>
     <span class="scale" aria-hidden="true"><span>${t('Te laag', 'Too low')}</span><span>${t('Dichtbij', 'Close')}</span><span>${t('Te hoog', 'Too high')}</span></span></section>`;
@@ -191,7 +191,7 @@ function statistics(page) {
     [t('Gespeeld','Played'),count],
     count > 1 && [t('Gemiddeld','Average'),count ? Math.round(data.reduce((sum,r) => sum+r.score,0)/count) : 0],
     count > 1 && [t('Beste score','Best score'),Math.max(...data.map(r => r.score))],
-    [t('Precies goed','Spot on'),all.filter(g => g.ratio === 1).length],
+    [t('Precies goed','Exactly right'),all.filter(g => g.ratio === 1).length],
   ].filter(Boolean);
   // Dezelfde grafiek als na een Daily, maar dan met al je eigen scores.
   const bands = Array(10).fill(0);
