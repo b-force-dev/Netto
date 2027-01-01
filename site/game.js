@@ -185,14 +185,13 @@ export async function play(key, puzzle) {
   const newcomer = !results('daily').length;
   let at = [0, 1, 2].includes(active?.at) ? active.at : friend?.at ?? 0;
   let fresh = true; // het volgende cijfer begint een nieuw getal
-  let phase, when, tiles = [], current, auto, chosen = -1, others, typed = 0, working = false;
+  let phase, when, tiles = [], current, auto, chosen = -1, others, since = 0, typed = 0, working = false;
   let scene = stage?.scene, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
   if (practice) $('#ask').insertAdjacentHTML('beforebegin', '<p id="hint" aria-live="polite"></p>');
   const updatePhase = p => { phase = body.dataset.phase = p; when = performance.now(); };
   const save = () => {
-    typed = performance.now();
     if (phase === 'play') round.keep({ guesses:values, at });
   };
   function say(text, extra = '') {
@@ -210,15 +209,19 @@ export async function play(key, puzzle) {
     if (scene) return scene.look(items[at], values[at])?.then(ahead);
     illustrate(items[at]);
   }
-  // De volgende beelden worden een voor een gebouwd terwijl je deze vraag leest. Dan staan ze er straks meteen. Zolang je typt, wacht het bouwen.
+  // De volgende beelden worden een voor een gebouwd terwijl je deze vraag bekijkt. Dan staan ze er straks meteen.
+  // Bouwen houdt de pagina even op. Dus alleen als er net een nieuw beeld staat, of als je klaar bent met typen.
+  const quiet = (now = performance.now()) => typed ? now - typed > 900 : now - since < 700;
   async function ahead() {
+    since = performance.now();
     if (working) return;
     working = true;
-    for (const item of [items[(at + 1) % 3], items[(at + 2) % 3]]) {
-      for (let rest; (rest = typed + 900 - performance.now()) > 0;) await new Promise(done => setTimeout(done, rest));
+    for (const i of [at + 1, at + 2]) {
       await calmly();
+      while (phase === 'play' && !quiet()) await new Promise(done => setTimeout(done, 120));
       if (phase !== 'play' || !scene) break;
-      await scene.prepare(item);
+      new Image().src = picture(puzzle.id, i % 3);
+      await scene.prepare(items[i % 3]);
     }
     working = false;
   }
@@ -228,6 +231,7 @@ export async function play(key, puzzle) {
   }
   function pick(i, focus = false) {
     const changed = i !== at;
+    if (changed) typed = 0;
     highlight(i);
     const question = items[i].q;
     $('#ask p').textContent = question;
@@ -255,6 +259,7 @@ export async function play(key, puzzle) {
     const s = all.slice(0, String(max).length);
     if (keep && input(i).value !== s) input(i).value = s;
     values[i] = Number(s) || 0;
+    typed = performance.now();
     number(i, values[i], keep);
     paint();
     if (s !== all) warn(i, tr('Up to #', fmt(max)));
@@ -368,6 +373,7 @@ export async function play(key, puzzle) {
       }
       if (x === old) return false;
       values[i] = x;
+      typed = performance.now();
       number(i, x);
       renew();
       paint();
@@ -609,10 +615,15 @@ export async function play(key, puzzle) {
       if (stage) stage.colour = setColour;
       if (!scene) canvas.className = 'wait';
       $('#labels').hidden = canvas.hidden = false;
-      // Het toneel verbergt een beeld dat nog niet klaar is. Dan houdt de foto de plek warm, en het beeld komt er zacht overheen.
-      new MutationObserver(() => {
-        if (scene && canvas.className === 'wait') phase === 'done' ? $('#picture').hidden = true : illustrate(items[at]);
-      }).observe(canvas, { attributeFilter:['class'] });
+      // Het toneel verbergt een beeld dat nog niet klaar is. Duurt dat even, dan houdt de foto de plek warm en komt het beeld er zacht overheen.
+      let soon;
+      new MutationObserver(changes => {
+        clearTimeout(soon);
+        if (!scene || !canvas.isConnected || canvas.className !== 'wait') return;
+        if (phase !== 'done' && changes.at(-1).oldValue === 'wait') return illustrate(items[at]);
+        $('#picture').hidden = true;
+        if (phase !== 'done') soon = setTimeout(() => illustrate(items[at]), 120);
+      }).observe(canvas, { attributeFilter:['class'], attributeOldValue:true });
       if (scene) return;
       const open = stage ? (await stage.opening, () => stage.scene) : await loadScenes(puzzle);
       // Wie al antwoordt terwijl het beeld nog laadt, krijgt de scène zodra de onthulling klaar is.

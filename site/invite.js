@@ -137,7 +137,8 @@ export function tomorrow(today, hold) {
     else box.dataset.world = 'marine';
   });
   paint();
-  if (wide.matches) live();
+  // Eerst telt je score op; daarna pas wordt het beeld van morgen gebouwd.
+  setTimeout(() => { if (wide.matches && box.isConnected) live(); }, 1100);
   nextDaily(box.querySelector('[role=timer]'), () => {
     box.className = 'new';
     box.innerHTML = `<a href="${href('', { daily:dateKey() })}">${t('Speel de nieuwe Daily', 'Play the new Daily')}${icon('arrow')}</a>`;
