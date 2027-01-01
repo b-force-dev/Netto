@@ -43,7 +43,7 @@ function sculpt() {
     b.limb([p[0], .13, p[2]], [r[0], .05, r[2]], .009, .009, { cut:true, k:.02 });
   } };
   toe(.168, 1.1, 0); toe(-.168, 1.1, 0); toe(.66, -1.47, Math.PI - .5); toe(.8, -1.09, Math.PI - .68);
-  const body = b.build({ cell:.045, box:[-.62, -.06, -1.76, 1.02, 1.1, 1.32], floor:0, shade:.85 });
+  const body = b.build({ cell:.067, box:[-.62, -.06, -1.76, 1.02, 1.1, 1.32], floor:0, shade:.85 }), bodyCast = b.build({ cell:.11, box:[-.62, -.06, -1.76, 1.02, 1.1, 1.32], floor:0, shade:0 });
 
   // De kop: nek in de oorsprong, neus naar +z. Bolle neusrug, brede wangen, gespleten lip.
   const h = new Clay(COAT, .07);
@@ -62,7 +62,7 @@ function sculpt() {
     .paint([.17, .085, .208], [.06, .082, .092], PALE, { both:true, soft:.4, power:.8 })
     .paint([0, .27, .1], [.09, .1, .26], DEEP, { soft:.9, power:.45 })
     .paint([0, .02, .53], [.06, .06, .05], '#8d5a3c', { soft:.8, power:.35 });
-  const head = h.build({ cell:.021, box:[-.3, -.31, -.33, .3, .37, .56], shade:.75 });
+  const head = h.build({ cell:.025, box:[-.3, -.31, -.33, .3, .37, .56], shade:.75 }), headCast = h.build({ cell:.05, box:[-.3, -.31, -.33, .3, .37, .56], shade:0 });
   const line = '#5e3329', parts = [
     [orb(0, .026, .519, .034, .021, .02, [-.35, 0, 0], 18), '#c47a6e', { gloss:.55 }],
     [orb(.017, .019, .531, .0085, .0045, .006, [-.3, .3, -.5], 10), '#4c211d'], [orb(-.017, .019, .531, .0085, .0045, .006, [-.3, -.3, .5], 10), '#4c211d'],
@@ -95,7 +95,7 @@ function sculpt() {
   const flap = join([[ear]]), n = ear.attributes.normal, inner = new Float32Array(n.count); // de binnenkant krijgt geen vacht
   for (let i = 0; i < inner.length; i++) inner[i] = smooth(-.05, .3, n.getZ(i));
   flap.setAttribute('inner', new THREE.BufferAttribute(inner, 1));
-  return { body:join([[body]]), head:join([[head]]), face:join(parts), ear:flap };
+  return { body:join([[body]]), bodyCast, headCast, head:join([[head]]), face:join(parts), ear:flap };
 }
 
 let made = 0;
@@ -134,8 +134,8 @@ function fur(hazy, light, { length, fine, comb, where = '1.', warp = '', layers 
 }
 // De schaduw komt van een onzichtbare kopie zonder haren.
 const ghost = new THREE.MeshBasicMaterial({ colorWrite:false, depthWrite:false });
-function dress(parent, geo, material) {
-  const n = material.userData.layers, hair = new THREE.InstancedMesh(geo, material, n), shade = new THREE.Mesh(geo, ghost), one = new THREE.Matrix4();
+function dress(parent, geo, material, cast = geo) {
+  const n = material.userData.layers, hair = new THREE.InstancedMesh(geo, material, n), shade = new THREE.Mesh(cast, ghost), one = new THREE.Matrix4();
   for (let i = 0; i < n; i++) hair.setMatrixAt(i, one);
   hair.frustumCulled = false;
   shade.castShadow = hair.receiveShadow = true;
@@ -162,14 +162,14 @@ export function flemish(parent, kit, hazy, light) {
   // De neus en de lip trillen als één stukje; dezelfde regel geldt voor de vacht en voor de losse deeltjes.
   const wiggle = 'transformed.y+=twitch*smoothstep(.40,.50,position.z)*smoothstep(.13,.06,abs(position.x))*smoothstep(-.09,-.02,position.y); transformed.z-=abs(twitch)*.4*smoothstep(.46,.52,position.z);';
   const coat = fur(hazy, light, { length:.1, fine:[76, 76, 40], comb:[0, -.42, -1.05], where:'smoothstep(.0,.1,position.y)*.85+.15', layers:7 });
-  const down = fur(hazy, light, { length:.05, fine:[96, 96, 62], comb:[0, -.25, -1.05], layers:6, warp:wiggle,
+  const down = fur(hazy, light, { length:.05, fine:[96, 96, 62], comb:[0, -.25, -1.05], layers:5, warp:wiggle,
     where:'smoothstep(.535,.42,position.z)*smoothstep(.052,.072,length((position-vec3(sign(position.x)*.156,.087,.21))*vec3(.8,1.,1.)))' });
   const nap = fur(hazy, light, { length:.026, fine:[95, 60, 95], comb:[0, .9, 0], layers:3, ear:true });
   const face = hazy(matte({ roughness:.7 }, { key:'snuit', uniforms:light, head:'uniform float twitch;\n', body:wiggle }), true);
 
   const all = kit.group(parent), trunk = kit.group(all), head = kit.group(all), skull = kit.group(head);
-  dress(trunk, model.body, coat);
-  dress(skull, model.head, down);
+  dress(trunk, model.body, coat, model.bodyCast);
+  dress(skull, model.head, down, model.headCast);
   kit.mesh(skull, model.face, face);
   const ears = [-1, 1].map(s => { const g = kit.group(skull, s * .072, .285, -.05); dress(g, model.ear, nap); return g; });
   const glass = wet(light), ball = new THREE.SphereGeometry(1, 32, 24), lidGeo = new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2), lidMat = hazy(matte({ roughness:.9 }));

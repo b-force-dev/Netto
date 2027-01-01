@@ -1,5 +1,6 @@
 /* Uranus op zijn kant, met precies zoveel losse ringen als de gok. Alle ringen staan op één vlak en worden per pixel uitgerekend,
-   zodat ze scherp en telbaar blijven zolang het beeld het toelaat. Eén ring danst als een hoepel, duizenden vullen de hemel. */
+   zodat ze scherp en telbaar blijven zolang het beeld het toelaat. Elke ring heeft zijn eigen breedte en kleur, en bij veel ringen komt de camera dichterbij.
+   Eén ring danst als een hoepel, duizenden vullen de hemel. */
 import * as THREE from 'three';
 import { matte } from '../studio.js';
 import { V, clamp, rnd } from '../worlds.js';
@@ -20,8 +21,8 @@ const SKY=HEX+`uniform float uT,uFade; uniform sampler2D uGrit; float h2(vec2 p)
     c+=hex(40.,62.,140.)*way*(.30+1.1*n)+hex(150.,74.,150.)*pow(way,2.)*smoothstep(.42,.75,n)*.85+hex(236.,170.,128.)*pow(way,5.)*smoothstep(.40,.8,m)*.55+hex(20.,110.,130.)*smoothstep(.52,.80,texture2D(uGrit,p*.33+.6).r)*.55; c*=1.-.62*lane*way;
     float dust=.45+1.4*way*(1.-.6*lane); return c*uFade+(stars(p,26.,.42,.075)+stars(p+3.7,58.,.42,.10)*.8+(stars(p+9.1,120.,.55,.16)*.5+stars(p+5.3,210.,.6,.22)*.35)*dust)*mix(.6,1.,uFade); }\n`;
 /* Dekking van de ringen op straal r: het gemiddelde van de strepen over de breedte van één pixel. */
-const RINGS=`uniform float uN,uIn,uStep,uDuty,uShow; float F(float x){ return floor(x)*uDuty+clamp(fract(x)-.5+uDuty*.5,0.,uDuty); }
-  float cover(float r,float fw){ float u=(r-uIn)/uStep, w=max(fw/uStep,1e-4); if (uN>20000.) return uDuty*smoothstep(-w,w,u)*smoothstep(uN+w,uN-w,u); float a=clamp(u-w*.5,0.,uN), b=clamp(u+w*.5,0.,uN); return clamp((F(b)-F(a))/w,0.,1.); }\n`;
+const RINGS=`uniform float uN,uIn,uStep,uDuty,uShow; float hr(float x){ return fract(sin(x*127.1+3.7)*43758.5); } float F(float x){ return floor(x)*uDuty+clamp(fract(x)-.5+uDuty*.5,0.,uDuty); }
+  float cover(float r,float fw){ float u=(r-uIn)/uStep, w=max(fw/uStep,1e-4); if (uN>20000.) return uDuty*smoothstep(-w,w,u)*smoothstep(uN+w,uN-w,u); float a=clamp(u-w*.5,0.,uN), b=clamp(u+w*.5,0.,uN), even=clamp((F(b)-F(a))/w,0.,1.); if (w>1.||u<0.||u>uN) return even; float h=uDuty*.5*(.35+1.3*pow(hr(floor(u)+41.),1.5)), own=clamp((h-abs(fract(u)-.5))/w+.5,0.,1.)*min(1.,2.*h/w); return mix(own,even,smoothstep(.45,1.,w)); }\n`;
 const WORLD='varying vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
 const END=`
   #include <colorspace_fragment>
@@ -36,13 +37,14 @@ const PLANET=HEX+RINGS+`varying vec3 vP; uniform vec3 uA,uS,uOff; uniform sample
 const AIR=HEX+`varying vec3 vP; uniform vec3 uS; void main(){ vec3 d=normalize(vP-cameraPosition), c=cameraPosition-d*dot(cameraPosition,d); float b=length(c), day=smoothstep(-.35,.8,dot(c/b,uS)); gl_FragColor=vec4(hex(120.,220.,250.)*(exp(-max(0.,b-1.)*30.)*.40+exp(-max(0.,b-1.)*8.)*.07)*(day+.04)*smoothstep(1.42,1.2,b),1.);${END} }`;
 const DISC=HEX+RINGS+`varying vec3 vP; uniform vec3 uA,uS,uOff; uniform sampler2D uGrit; uniform float uT,uOut,uDense,uGal,uFew;
   float h1(float x){ return fract(sin(x*127.1+3.7)*43758.5); }
+  vec3 hue(float q){ q*=6.; vec3 c=hex(120.,196.,255.); c=mix(c,hex(255.,232.,196.),step(1.,q)); c=mix(c,hex(255.,150.,140.),step(2.,q)); c=mix(c,hex(132.,232.,204.),step(3.,q)); c=mix(c,hex(196.,158.,255.),step(4.,q)); return mix(c,hex(255.,198.,104.),step(5.,q)); }
   void main(){ vec3 P=vP-uOff; float r=length(P), fw=max(fwidth(r),1e-5), a=cover(r,fw); if (a<.002) discard; float i=floor((r-uIn)/uStep), w=fw/uStep;
     vec3 T=normalize(cross(uA,P)), E=normalize(cameraPosition-vP), H=normalize(E+uS), s=normalize(cross(uA,vec3(0.,0.,1.))), q=cross(uA,s); vec2 at=vec2(dot(P,s),dot(P,q)); float an=uT*.010; at=mat2(cos(an),-sin(an),sin(an),cos(an))*at;
     // Elke ring heeft zijn eigen tint en helderheid; zijn ze te fijn, dan blijven de banden over.
-    float own=smoothstep(1.2,.35,w), v=mix(.5,h1(i),own), k=mix(.5,h1(i+91.),own); vec3 c=mix(hex(150.,196.,236.),hex(255.,236.,206.),smoothstep(.25,.9,k)); c=mix(c,hex(226.,190.,240.),smoothstep(.80,1.,v)*.6); float bright=.72+.42*v;
-    float lr=log(r), band=texture2D(uGrit,vec2(lr*.55,.31)).r*.45+texture2D(uGrit,vec2(lr*2.1,.67)).g*.30+texture2D(uGrit,vec2(lr*7.,.13)).r*.25, fine=texture2D(uGrit,vec2(lr*6.,.83)).a; bright*=mix(1.,.42+1.25*smoothstep(.30,.70,band),uDense); bright*=mix(1.,.55+.9*smoothstep(.3,.7,fine),smoothstep(.6,2.,w)*uDense); c=mix(c,mix(hex(120.,150.,214.),hex(250.,214.,180.),smoothstep(.35,.65,band)),uDense*.55);
+    float own=smoothstep(1.2,.35,w), v=mix(.5,h1(i),own), k=mix(.5,h1(i+91.),own); float lb=log(r)*9.+1.3*texture2D(uGrit,vec2(log(r)*.9,.5)).r, e0=h1(floor(lb)+5.), e1=h1(floor(lb)+6.); vec3 wide=mix(hue(e0),hue(e1),smoothstep(.72,.98,fract(lb))), c=mix(wide*(.62+.55*h1(floor(lb*3.)+2.)),hue(fract(i*.618+.07)),own); float bright=.74+.42*v;
+    float lr=log(r), band=texture2D(uGrit,vec2(lr*.55,.31)).r*.45+texture2D(uGrit,vec2(lr*2.1,.67)).g*.30+texture2D(uGrit,vec2(lr*7.,.13)).r*.25, fine=texture2D(uGrit,vec2(lr*6.,.83)).a; bright*=mix(1.,.42+1.25*smoothstep(.30,.70,band),uDense); bright*=mix(1.,.55+.9*smoothstep(.3,.7,fine),smoothstep(.6,2.,w)*uDense); 
     // Glans dwars op de groeven, zoals bij een grammofoonplaat.
-    float th=dot(T,H), groove=pow(max(0.,1.-th*th),70.)+.35*pow(max(0.,1.-th*th),12.); c=c*bright*(.62+.20*texture2D(uGrit,at*.07).r)+vec3(.95,.97,1.)*groove*mix(.25,.75,uDense)*(1.-.75*uGal)*bright;
+    float th=dot(T,H), groove=pow(max(0.,1.-th*th),70.)+.35*pow(max(0.,1.-th*th),12.); c=c*bright*(.62+.20*texture2D(uGrit,at*.07).r)+vec3(.95,.97,1.)*groove*mix(.20,.34,uDense)*(1.-.75*uGal)*bright;
     // Het melkwegstelsel van ringen: warme kern, blauwe armen, roze wolkjes en losse sterren.
     float ang=atan(at.y,at.x), rr=r/uOut, arm=.5+.5*cos(2.*ang+3.4*lr+1.6*(texture2D(uGrit,at*.018).r-.5)*3.); arm=mix(arm,.6,smoothstep(.16,.03,rr)); float puff=texture2D(uGrit,at*.030).r*.62+texture2D(uGrit,at*.11).g*.38, core=exp(-r*.105); vec3 gal=hex(120.,150.,255.)*(.07+1.7*pow(arm,2.6)*(.35+1.2*puff))*exp(-rr*1.5)+hex(255.,124.,176.)*smoothstep(.50,.78,puff)*pow(arm,1.5)*.80*smoothstep(.12,.3,rr)+hex(255.,206.,138.)*core*1.9; gal*=(.45+.85*smoothstep(.28,.72,band))*(.72+.56*smoothstep(.35,.65,fine));
     vec2 cell=floor(at*2.6), f=fract(at*2.6)-.5; float st=fract(sin(dot(cell,vec2(41.3,289.1)))*43758.5); gal+=step(.80,st)*smoothstep(.20,.02,length(f))*vec3(1.,.95,.88)*(.4+arm)*(1.-core); c=mix(c,gal,uGal);
@@ -65,15 +67,15 @@ export function tiltedRings(root,kit,item) {
   const disc=mesh(root,new THREE.CircleGeometry(1,96),paint(DISC,{ side:THREE.DoubleSide,transparent:true,depthWrite:false })); disc.renderOrder=2; disc.frustumCulled=false; const skin=matte({ roughness:.95 }); shadows(skin); const luna=mesh(root,made,skin); luna.frustumCulled=false;
   // Het maantje hangt altijd vóór het ringvlak, op een vaste plek in het kader.
   const R=V(), U=V(), F=V(), see=lens(scene,item,{ near:.05,far:2000,room:.95,after:c=>{ const tan=Math.tan(c.fov*Math.PI/360), z=see.dist*.42, wide=see.wide; F.set(0,0,-1).applyQuaternion(c.quaternion); R.set(1,0,0).applyQuaternion(c.quaternion); U.set(0,1,0).applyQuaternion(c.quaternion); const size=tan*z*.105*Math.min(1,.35+.65*wide); luna.position.copy(c.position).addScaledVector(F,z).addScaledVector(R,tan*z*Math.min(.50*wide,.52)).addScaledVector(U,-tan*z*(wide<1?.54:.50)); luna.scale.setScalar(size); luna.updateMatrixWorld(true); } });
-  let aim=()=>{}, n=0, first=true; refit(scene,see,()=>aim()); const s={ l:0,on:0 }, A=V(), X=V(), Y=V(), Z=V(0,0,1), Q=V(); X.crossVectors(V(0,1,0),POLE).normalize(); Y.crossVectors(POLE,X);
+  let aim=()=>{}, n=0, first=true; refit(scene,see,()=>aim()); const s={ l:0,on:0 }, A=V(), X=V(), Y=V(), Z=V(0,0,1), Q=V(); X.crossVectors(V(0,1,0),POLE).normalize(); Y.crossVectors(POLE,X); const side=Y.y>0?1:-1; // de lange kant van het ringvlak die omhoog wijst
   return { width:4,height:4,dir:[0,.2,1],look:[0,0,0],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const lg=Math.log10(Math.max(1,n)), k=glide(dt,5); if (n) { s.l+=(lg-s.l)*(s.on<.02?1:k); if (Math.abs(lg-s.l)<.0015) s.l=lg; } s.on+=((n?1:0)-s.on)*glide(dt,4.5); if (Math.abs((n?1:0)-s.on)<.004) s.on=n?1:0; const l=s.l, on=s.on;
-      const N=l===lg&&n?n:Math.max(1,Math.round(10**l)), e=l<3?-.30+.45*l:1.05+.60*(1-Math.exp(-(l-3)*.55)), inner=mix(1.5,1.36,smooth(.3,2,l)), out=inner+10**e, step=(out-inner)/N, hoop=smooth(.34,0,l)*on; u.uT.value=t; u.uN.value=N; u.uIn.value=inner; u.uStep.value=step; u.uOut.value=out; u.uShow.value=on; u.uDuty.value=clamp(mix(.034,.060,hoop)/step,.05,mix(.56,.74,smooth(2.3,3.2,l))); u.uDense.value=smooth(1.5,2.5,l); u.uGal.value=smooth(3.5,6.6,l); u.uFew.value=mix(1.25,1,smooth(1,2.2,l)); u.uFade.value=mix(1,.55,smooth(3.5,6.6,l));
+      const N=l===lg&&n?n:Math.max(1,Math.round(10**l)), e=mix(Math.min(.30,-.30+.45*l)+.10*smooth(1.2,2.2,l),1.65,smooth(3.6,6.4,l)), inner=mix(1.5,1.36,smooth(.3,2,l)), out=inner+10**e, step=(out-inner)/N, hoop=smooth(.34,0,l)*on; u.uT.value=t; u.uN.value=N; u.uIn.value=inner; u.uStep.value=step; u.uOut.value=out; u.uShow.value=on; u.uDuty.value=clamp(mix(.050,.070,hoop)/step,.05,mix(.56,.74,smooth(2.3,3.2,l))); u.uDense.value=smooth(1.5,2.5,l); u.uGal.value=smooth(3.5,6.6,l); u.uFew.value=mix(1.25,1,smooth(1,2.2,l)); u.uFade.value=mix(1,.55,smooth(3.5,6.6,l));
       // Eén ring heupwiegt om de planeet heen, net als een hoepel.
       const a=t*1.5; u.uOff.value.set(0,0,0).addScaledVector(X,.40*hoop*Math.cos(a)).addScaledVector(Y,.40*hoop*Math.sin(a)); A.copy(POLE).addScaledVector(X,-.17*hoop*Math.sin(a)).addScaledVector(Y,.17*hoop*Math.cos(a)).normalize(); u.uA.value.copy(A); disc.visible=on>0; disc.position.copy(u.uOff.value); disc.quaternion.setFromUnitVectors(Z,A); disc.scale.setScalar(out*1.02);
-      aim=()=>{ see.used=0; see.turn=.05*Math.sin(t*.09); see.tilt=.02+.02*Math.sin(t*.07+1); const f=mix(1.10,.66,smooth(2.8,4.0,l))*out, r=mix(1.62,f,on); for (const [x,y] of [[-1.62,0],[1.62,0],[0,1.62],[0,-1.62]]) see.put(x,y,0); if (on>0) for (let i=0; i<16; i++) { const b=i/16*tau; Q.set(0,0,0).addScaledVector(X,Math.cos(b)*r).addScaledVector(Y,Math.sin(b)*r); see.put(Q.x,Q.y,Q.z); } }; aim();
+      aim=()=>{ see.used=0; see.turn=.05*Math.sin(t*.09); see.tilt=.02+.02*Math.sin(t*.07+1); const near=clamp((l-1.25)/2.4)*(1-smooth(3.7,5.6,l)), f=mix(1.10,.66,smooth(4.4,6,l))*out*.20**near, r=mix(1.62,f,on), cx=on*Math.min(1+.62*f,Math.max(0,out-f*.90))*smooth(0,.12,near); if (near<.02||on<.5) for (const [x,y] of [[-1.62,0],[1.62,0],[0,1.62],[0,-1.62]]) see.put(x,y,0); if (on>0) for (let i=0; i<16; i++) { const b=i/16*tau; Q.set(0,0,0).addScaledVector(X,Math.cos(b)*r).addScaledVector(Y,side*cx+Math.sin(b)*r); see.put(Q.x,Q.y,Q.z); } }; aim();
     }};
 }

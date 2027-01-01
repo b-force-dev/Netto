@@ -16,13 +16,13 @@ const mix=(a,b,k)=>a+(b-a)*k, smooth=(a,b,x)=>{ const k=clamp((x-a)/(b-a)); retu
 // Een melkkies: afgeronde kroon met vier knobbeltjes en twee korte wortels. N punten rond, M ringen hoog.
 const cream=(y,k=1)=>new THREE.Color('#eedbb9').lerp(new THREE.Color('#fff8e9'),smooth(-.20,.16,y)).multiplyScalar(k).toArray();
 function molar(N,M,n) {
-  const sq=x=>Math.sign(x)*Math.abs(x)**.64, rows=[]; for (let i=0; i<=M; i++) { const v=i/M, a=mix(-.42,.5,v)*Math.PI, r=Math.max(.03,Math.cos(a)**.46)*(1-.16*smooth(0,-.42,a/Math.PI)), y=.12+.31*Math.sin(a); rows.push(Array.from({ length:N },(_,j)=>{ const q=j/N*tau, top=smooth(.55,1,v), cusp=.12*top*(1-smooth(.90,1,v)*1.5)*(.5-.5*Math.cos(q*4)); return [.44*r*sq(Math.sin(q)),y+cusp,.37*r*sq(Math.cos(q))]; })); }
+  const sq=x=>Math.sign(x)*Math.abs(x)**.64, rows=[]; for (let i=0; i<=M; i++) { const v=i/M, a=mix(-.42,.5,v)*Math.PI, r=Math.max(.03,Math.cos(a)**.46)*(1-.16*smooth(0,-.42,a/Math.PI)), y=.13+.28*Math.sin(a); rows.push(Array.from({ length:N },(_,j)=>{ const q=j/N*tau, top=smooth(.55,1,v), cusp=.12*top*(1-smooth(.90,1,v)*1.5)*(.5-.5*Math.cos(q*4)); return [.44*r*sq(Math.sin(q)),y+cusp,.37*r*sq(Math.cos(q))]; })); }
   const L=[[loft(rows,{ color:(x,y)=>cream(y) }),null,{ gloss:.5 }]];
-  for (const s of [-1,1]) L.push([loft([0,.45,.8,1].slice(n<5?1:0).map(v=>{ const r=mix(.20,.07,v**1.4); return Array.from({ length:n },(_,j)=>{ const q=j/n*tau; return [s*(.205+.05*Math.sin(v*2.4))+Math.sin(q)*r,-.02-.58*v,-Math.cos(q)*r*1.25]; }); }),{ color:(x,y)=>cream(y) }),null,{ gloss:.4 }]);
+  for (const s of [-1,1]) L.push([loft([0,.45,.8,1].slice(n<5?1:0).map(v=>{ const r=mix(.19,.055,v**1.3); return Array.from({ length:n },(_,j)=>{ const q=j/n*tau; return [s*(.215+.10*Math.sin(v*2.1))+Math.sin(q)*r,-.02-.80*v,-Math.cos(q)*r*1.25]; }); }),{ color:(x,y)=>cream(y) }),null,{ gloss:.4 }]);
   return join(L);
 }
 // Een snijtandje: een schepje met één wortel.
-const incisor=(N,at)=>join([[loft(at.map(v=>{ const w=v<.45?mix(.07,.22,smooth(0,.45,v)):mix(.22,.35,smooth(.45,.85,v))*(1-.16*smooth(.93,1,v)), d=v<.45?mix(.07,.19,smooth(0,.45,v)):mix(.20,.055,smooth(.5,1,v)), y=mix(-.5,.44,v); return Array.from({ length:N },(_,j)=>{ const q=j/N*tau; return [Math.sin(q)*w,y,Math.cos(q)*d+.05*smooth(.4,1,v)]; }); }),{ color:(x,y)=>cream(y+.02) }),null,{ gloss:.5 }]]);
+const incisor=(N,at)=>join([[loft(at.map(v=>{ const w=v<.45?mix(.07,.22,smooth(0,.45,v)):mix(.22,.35,smooth(.45,.85,v))*(1-.16*smooth(.93,1,v)), d=v<.45?mix(.07,.19,smooth(0,.45,v)):mix(.20,.055,smooth(.5,1,v)), y=mix(-.72,.42,v); return Array.from({ length:N },(_,j)=>{ const q=j/N*tau; return [Math.sin(q)*w,y,Math.cos(q)*d+.05*smooth(.4,1,v)]; }); }),{ color:(x,y)=>cream(y+.02) }),null,{ gloss:.5 }]]);
 export const milkTeeth=()=>[[molar(20,11,10),incisor(14,[0,.12,.3,.45,.55,.68,.8,.9,.96,1])],[molar(12,6,5),incisor(8,[0,.25,.45,.62,.82,.95,1])],[molar(8,4,3),incisor(6,[0,.45,.7,.93,1])],[molar(6,3,3),incisor(5,[0,.45,.8,1])]];
 
 /* ---------- de schaal ---------- */
@@ -32,12 +32,12 @@ export function kidney() {
   return loft(P.map(([r,h])=>Array.from({ length:96 },(_,j)=>{ const q=j/96*tau, x=Math.sin(q)*r; return [3.18*x,h,-1.68*r*Math.cos(q)*(1+.39*x*x)+1.08*x*x-.37]; })));
 }
 // Waar tandje i ligt: telkens de laagste plek van een paar gooien. Van het begin af liggen er ook losse naast, steeds iets meer, zodat de schaal nooit bij een bepaald aantal vol is.
-export const MOST=1700, heap=slow(function* () {
-  const most=MOST, C=.14, W=112, H=72, hf=new Float32Array(W*H), out=[], cell=(x,z)=>[Math.round(x/C+W/2),Math.round(z/C+H/2)]; let s=7; const R=()=>rnd(s++*1.37);
+export const MOST=1100, heap=slow(function* () {
+  const most=MOST, C=.215, W=112, H=72, hf=new Float32Array(W*H), out=[], cell=(x,z)=>[Math.round(x/C+W/2),Math.round(z/C+H/2)]; let s=7; const R=()=>rnd(s++*1.37);
   const top=(x,z)=>{ const [a,b]=cell(x,z); let m=0; for (let j=-1; j<=1; j++) for (let i=-1; i<=1; i++) m=Math.max(m,hf[(b+j)*W+a+i]); return m; };
-  let loose=0; for (let k=0; k<most; k++) { const lk=Math.log10(k+1), beside=k>5&&loose<k*(.10+.44*smooth(.4,3.3,lk)), ring=1.45+.95*smooth(.8,3.2,lk); if (beside) loose++; let best=null, low=1e9; const spread=.25+.75*smooth(0,45,k);
-    for (let q=0; q<44; q++) { const wide=beside, x=(R()-.5)*(wide?11.6:5.6)*(wide?1:spread), z=(R()-.5)*(wide?7.4:4.2)*(wide?1:spread)-(wide?0:.1), r=inDish(x,z), y=top(x,z), inside=r<.73+.15*smooth(.15,.72,y); if (beside?r<1.17||r>ring||Math.hypot(x/5.8,z/3.7)>1:!inside) continue; const cost=y+(inside?1.75*r*r:.35*r+.35*R())+(k<60?.12*R():.05*R()); if (cost<low) { low=cost; best=[x,z,y]; } }
-    if (!best) continue; const [x,z,y]=best, inside=inDish(x,z)<1, h=(inside?Math.max(y,.08):y)+.125, [a,b]=cell(x,z); out.push([x,h,z]); for (let j=-1; j<=1; j++) for (let i=-1; i<=1; i++) { const e=(b+j)*W+a+i; hf[e]=Math.max(hf[e],h+(i||j?i&&j?-.02:.05:.10)); } if (k%200===0) yield; }
+  let loose=0; for (let k=0; k<most; k++) { const lk=Math.log10(k+1), beside=k>5&&loose<k*(.10+.44*smooth(.4,3.3,lk)), ring=1.5+1.25*smooth(.8,3.2,lk); if (beside) loose++; let best=null, low=1e9; const spread=.25+.75*smooth(0,45,k), grown=smooth(45,420,k);
+    for (let q=0; q<44; q++) { const wide=beside, x=(R()-.5)*(wide?15:5.4+9*grown)*(wide?1:spread), z=(R()-.5)*(wide?9.2:4.0+5*grown)*(wide?1:spread)-(wide?0:.1), r=inDish(x,z), y=top(x,z), on=Math.hypot(x/7.2,z/4.4)<1, inside=r<.73+.15*smooth(.15,.72,y)||y>.95&&on||grown>0&&r>1.17&&on; if (beside?r<1.17||r>ring||Math.hypot(x/7.2,z/4.4)>1:!inside) continue; const cost=y+(beside?.35*r+.35*R():.62*Math.hypot(x/1.35,z+.1)+(r<1?.45*r*r:0))+(k<60?.12*R():.05*R()); if (cost<low) { low=cost; best=[x,z,y]; } }
+    if (!best) continue; const [x,z,y]=best, inside=inDish(x,z)<1, h=(inside?Math.max(y,.10):y)+.19, [a,b]=cell(x,z); out.push([x,h,z]); for (let j=-1; j<=1; j++) for (let i=-1; i<=1; i++) { const e=(b+j)*W+a+i; hf[e]=Math.max(hf[e],h+(i||j?i&&j?-.03:.075:.15)); } if (k%200===0) yield; }
   return out;
 });
 
