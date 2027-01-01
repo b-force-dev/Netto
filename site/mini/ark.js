@@ -25,7 +25,7 @@ const side=(s,t,long)=>{ // t = 0 kiel tot 1 reling
 };
 
 /* De hele romp is één vorm die bij elke lengte opnieuw wordt uitgerekend. Vellen van rijen punten: [x, y, z, plek langs, plek dwars]. */
-const NOSE=22, MID=14, TAIL=20, ROWS=NOSE+MID+TAIL;
+const NOSE=22, MID=10, TAIL=20, ROWS=NOSE+MID+TAIL;
 function station(i,long) {
   if (i<=NOSE) return 2.9*(i/NOSE)**1.5;
   if (i<=NOSE+MID) return 2.9+(long-2.1-2.9)*(i-NOSE)/MID;
@@ -134,7 +134,7 @@ export function ark(root,kit,item) {
     logs.update(Math.floor((long-.7)/1.9)+1,(o,i)=>{ o.position.set(.8+i*1.9,-.17,0); return i%2?'#8a5c36':'#9c6b41'; });
     shade.scale.set(long/2+.9,1,3.0); shade.position.x=long/2;
   }
-  const see=lens(scene,item,{ near:.1,far:2600,room:.95 }); let aims=()=>{}; refit(scene,see,()=>aims());
+  const see=lens(scene,item,{ near:.1,far:4200,room:.95,after:()=>{ w.u.thick.value=.0034*Math.min(1,26/see.dist); } }); let aims=()=>{}; refit(scene,see,()=>aims());
   return {
     height:8.7,width:10.2,dir:[0,3.05,10],look:[.05,.3,0],
     set(n) { bare=!n; goal=n?length(n):BARE; },
@@ -143,7 +143,7 @@ export function ark(root,kit,item) {
       const q=first||calm()?1:glide(dt,4.5), to=bare?FRONT:TURN; first=false; len*=(goal/len)**q; if (Math.abs(goal/len-1)<.002) len=goal; turn+=(to-turn)*q; if (Math.abs(to-turn)<.002) turn=to;
       const key=len.toFixed(3)+turn.toFixed(3); if (key!==shown) { shown=key; lay(); } w.u.time.value=t;
       // Het beeld volgt dieren en schip samen; het verre eind telt maar voor een deel mee, zodat een langer schip ook echt langer wordt.
-      aims=()=>{ see.used=0; w.u.thick.value=.0034*Math.min(1,26/see.dist); see.turn=.02*Math.sin(t*.1); see.tilt=bare?.15:.19; const top=3.9*k, thin=Math.min(1,Math.max(0,(.62-see.wide)/.3)), far=Math.min(1,85/len), slim=see.wide<.95; see.put((slim?4.9:6.0)-1.6*thin,0,1.9); see.put(5.4-2.0*thin,2.3,-2.6); see.tilt+=.16*thin*(bare?.3:1); if (thin<1) see.put(-.9,0,4.3); see.put(-1.6,0,1.5); see.put(bow.x-.9*k,0,bow.z+1.0*k); see.put(bow.x,top+.3,bow.z); if (!bare) see.put(end.x+1.5*k,top*.8,end.z); else see.put(bow.x,5.6*k,bow.z-3); };
+      aims=()=>{ see.used=0; see.turn=.02*Math.sin(t*.1); see.tilt=bare?.15:.19; const top=3.9*k, thin=Math.min(1,Math.max(0,(.62-see.wide)/.3)), far=Math.min(1,85/len), slim=see.wide<.95; see.put((slim?4.9:6.0)-1.6*thin,0,1.9); see.put(5.4-2.0*thin,2.3,-2.6); see.tilt+=.16*thin*(bare?.3:1); if (thin<1) see.put(-.9,0,4.3); see.put(-1.6,0,1.5); see.put(bow.x-.9*k,0,bow.z+1.0*k); see.put(bow.x,top+.3,bow.z); if (!bare) see.put(end.x+1.5*k,top*.8,end.z); else see.put(bow.x,5.6*k,bow.z-3); };
       aims(); const S=Math.min(70,11+.55*len); aim(bare?0:.10*len,0,bare?-2:-.26*len,bare?13:S);
       el.forEach((e,i)=>e.pose(0,0,.05+.05*Math.sin(t*.6+i*2),t+i*3));
       necks.forEach((g,i)=>{ g.children[0].rotation.z=.012*Math.sin(t*.7+i*2); g.children[0].rotation.x=.014*Math.sin(t*.5+i); });

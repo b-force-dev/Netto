@@ -84,7 +84,7 @@ export function overhead(root,kit) {
   const at=V(), look=V(), B=V(), R=V(), U=V();
   scene.onBeforeRender=(r,_,c)=>{
     const tan=Math.tan(c.fov*Math.PI/360), v=c.view?.enabled&&c.view; let wide=tan*c.aspect, high=tan; if (v) { const H=v.fullHeight, x=v.fullWidth/2-v.offsetX, y=H/2-v.offsetY; wide=tan*2*Math.min(x,v.fullWidth-x)/H; high=tan*2*Math.min(y,H-y)/H; }
-    const s=size, W=Math.max(6.6,broad), near=Math.max(W/2/wide,14.5,12.5+s), D=near+off*(Math.max(54,17/wide)-near); at.set(-.20*D,1.7,D*.98); look.set(0,LOW+1.55+.035*(D-15),0);
+    const s=size, W=Math.max(6.6,broad), near=Math.max(W/2/wide,14.5,12.5+s), D=near+off*(Math.max(54,17/wide)-near); at.set(-Math.min(12,.20*D),1.7,D*.98); look.set(0,LOW+1.55+.035*(D-15),0);
     B.copy(at).sub(look).normalize(); R.set(B.z,0,-B.x).normalize(); U.crossVectors(B,R); c.matrixWorld.makeBasis(R,U,B).setPosition(at); c.matrixWorldInverse.copy(c.matrixWorld).invert(); if (c.far<5000||c.near<.3) { c.near=.4; c.far=6000; c.updateProjectionMatrix(); }
   };
   return { width:8,height:8,dir:[0,0,1],look:[0,5,0],

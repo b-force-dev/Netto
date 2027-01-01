@@ -61,7 +61,7 @@ const SKY=`const vec3 SUN=vec3(${SUN.toArray().map(v=>v.toFixed(4))});
     c+=hex(255.,170.,80.)*(.55*pow(s,26.)+.16*pow(s,6.)); return mix(c,vec3(1.45,1.18,.72),smoothstep(.99885,.99915,s)); }`;
 
 /* ---------- goud ---------- */
-const COIN=.105, THICK=.030, MOST=900, LOOSE=12, C=2.15; // C: zo hoog komt het goud hooguit tussen de stenen
+const COIN=.105, THICK=.030, MOST=850, LOOSE=12, C=2.15; // C: zo hoog komt het goud hooguit tussen de stenen
 // Straal van de hoop: eerst losse munten, dan de echte inhoud van zoveel munten, en voorbij een paar ton steeds trager de vlakte op.
 const spread=n=>{ const r=.122*Math.cbrt(n); return r<8?r:8*(r/8)**1.15; };
 const middle=R=>{ const k=smooth(1.2,8,R); return [.35*(1-k),3.0-3.6*k]; };
@@ -89,7 +89,7 @@ export function stonehenge(root,kit,item) {
     vec3 g=mix(hex(72.,104.,44.),hex(150.,158.,74.),a*.4+b*.35+c*.25)*(.62+.6*c+.45*d); float worn=smoothstep(.56,.70,b*.55+c*.45+.16*smoothstep(4.6,1.,length(p-vec2(0.,-1.))))*smoothstep(9.,4.,length(p)); g=mix(g,hex(150.,122.,84.)*(.7+.6*d),worn*.7);
     vec2 f=floor(p*vec2(.011,.016)+.13*sin(p.yx*.017)); float k=fract(sin(dot(f,vec2(12.9,78.2)))*437.5); vec3 far=k<.4?hex(112.,118.,58.):k<.7?hex(168.,140.,76.):hex(84.,96.,52.); g=mix(g,far*(.8+.4*b),smoothstep(60.,130.,length(p))); diffuseColor.rgb=g; }` });
   // Gras in de strijklichtzon; waar mensen lopen en vlak voor de kijker minder.
-  const spots=[]; for (let i=0; spots.length<1700&&i<9000; i++) { const z=8.6-17*rnd(i*3+1)**1.1, x=(rnd(i*5+2)-.5)*(7+(9-z)*1.25), bare=noise(x*.5+2,3,z*.5); if (bare<.30||Math.hypot(x,z-7.5)<.9) continue; spots.push([x,hill(x,z),z,.5+.55*rnd(i*7)*bare*1.5,['#8fae4a','#a9b456','#749a40','#c0b862'][i%4]]); } tufts(root,w,spots,{ h:.24,wide:.0085,spread:.17,blades:8 });
+  const spots=[]; for (let i=0; spots.length<1550&&i<9000; i++) { const z=8.6-17*rnd(i*3+1)**1.1, x=(rnd(i*5+2)-.5)*(7+(9-z)*1.25), bare=noise(x*.5+2,3,z*.5); if (bare<.30||Math.hypot(x,z-7.5)<.9) continue; spots.push([x,hill(x,z),z,.5+.55*rnd(i*7)*bare*1.5,['#8fae4a','#a9b456','#749a40','#c0b862'][i%4]]); } tufts(root,w,spots,{ h:.24,wide:.0085,spread:.17,blades:8 });
   const stones=mesh(root,shapes.stones,outdoors(sarsen(),w,{ key:'zandsteen' })); stones.castShadow=stones.receiveShadow=true;
   // Alleen op het startscherm: tekens die in de stenen zijn uitgehakt.
   if (item.signs) for (const [m,i,y,size] of [['+',-2.02,.86,.27],['×',-1,.92,.27],['÷',.02,.8,.27]]) { const a=i/20*tau, g=group(root,Math.sin(a)*RING,y,Math.cos(a)*RING+MIDDLE); g.rotation.y=a; sign(g,'#54443f',m,0,0,.175,size,.03); }
