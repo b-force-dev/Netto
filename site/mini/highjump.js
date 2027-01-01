@@ -57,7 +57,7 @@ export function highJump(root,kit) {
     for (let i=0;i<70;i++) { const x=rnd(i*3)*w, y=h*(.12+.76*rnd(i*7)), r=1.5+9*rnd(i*5)**4; c.fillStyle='rgba(255,250,235,.20)'; c.beginPath(); c.arc(x,y,r*1.6,0,7); c.fill(); c.fillStyle='rgba(120,112,112,.32)'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.fillStyle='rgba(255,250,235,.35)'; c.beginPath(); c.arc(x+r*.25,y+r*.25,r*.75,0,7); c.fill(); } });
   mesh(moon,new THREE.SphereGeometry(1,40,28),new THREE.MeshBasicMaterial({ map:face,fog:false })); moon.scale.setScalar(14); { const q=TURN-.10; moon.position.set(-Math.sin(q)*92,CEIL+5,-Math.cos(q)*92); }
 
-  const shot=lens(scene,{ look:V(0,1.2,-.6),turn:TURN,up:.08,w:5,h:4 }), goal={ look:V(),turn:TURN,up:.08,w:5,h:4 }, walk=follow(6); let want=0, seen=-1, H=0, first=true;
+  const shot=lens(scene,{ look:V(0,1.2,-.6),turn:TURN,up:.08,w:5,h:4 }), goal={ look:V(),turn:TURN,up:.08,w:5,h:4 }, walk=follow(6); let want=0, seen=-1, H=0, rode=0, first=true;
   function lay(n) {
     H=n?rise(n):0; const tall=n?Math.max(1.35,H+.16):1.35, near=H<=14;
     for (const { pole:p,rest:r } of posts) { p.scale.y=near?tall-.1:4; p.position.y=near?.1:tall-4; r.position.y=n?H:.42; r.visible=true; }
@@ -78,7 +78,8 @@ export function highJump(root,kit) {
     update(t,dt) {
       if (first) for (const c of scene.children) if (c.isSprite) c.visible=false;
       const n=walk.step(dt); if (n!==seen) { seen=n; lay(n); }
-      aim(); pan(shot,goal,first||!dt?1:1-Math.exp(-dt*5)); first=false;
+      // De camera stijgt met de lat mee; alleen het kader zelf schuift rustig na. Zo is de springer ook onderweg heel in beeld.
+      aim(); const lift=smooth(4,16,H)*H; shot.look.y+=lift-rode; rode=lift; pan(shot,goal,first||!dt?1:1-Math.exp(-dt*5)); first=false;
       // Slow motion: hij kantelt een klein beetje om de lat heen.
       flyer.position.y=Math.max(H+.33,1.21)+.012*Math.sin(t*.9); flyer.rotation.set(.05*Math.sin(t*.7),.03*Math.sin(t*.45),0); flyer.position.z=.02*Math.sin(t*.6);
       const high=clamp((H-60)/(CEIL-60)), eye=shot.look.y+Math.sin(shot.up)*8; place.step(t,high,eye); clouds.uniforms.time.value=t; clouds.uniforms.power.value=smooth(40,90,H); clouds.mesh.visible=H>40; clouds.mesh.position.y=Math.max(0,H-152); moon.visible=H>60;
