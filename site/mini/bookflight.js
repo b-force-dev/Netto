@@ -97,7 +97,7 @@ let shapes; const part=(k,f)=>()=>{ shapes??={}; return shapes[k]??=f(); }, PART
 export function bookFlight(root,kit,item) {
   PARTS.forEach(f=>f()); const scene=root.parent, { group,mesh }=kit, uT={ value:0 }, place=station(root,kit,uT), [hemi,sun,rim]=scene.children.filter(o=>o.isLight);
   hemi.color.set('#c3ccff'); hemi.groundColor.set('#8d7f9c'); hemi.intensity=1.25; sun.color.set('#ffc59a'); sun.intensity=2.7; sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=5; sun.shadow.bias=-.0008; sun.shadow.normalBias=.05; scene.add(sun.target); sun.position.set(6,9.5,-22); Object.assign(sun.shadow.camera,{ left:-16,right:16,top:16,bottom:-14,near:1,far:70 }); rim.color.set('#dfe2ff'); rim.intensity=1.15; rim.position.set(-6,7,14);
-  scene.fog=new THREE.FogExp2(MIST,.0125); retreat(scene,17);
+  scene.fog=new THREE.FogExp2(MIST,.0125);
   const skin=hideOf(); shadows(skin); const put=(p,g,...at)=>{ const m=mesh(p,g,skin,...at); m.castShadow=m.receiveShadow=true; return m; };
   const trunk=group(root); trunk.rotation.y=.24; put(trunk,shapes.chest); const flap=group(trunk,0,T,-D); put(flap,shapes.lid,0,.04,D);
   // Warm licht in de koffer.
@@ -106,12 +106,13 @@ export function bookFlight(root,kit,item) {
   const beam=new THREE.Sprite(new THREE.SpriteMaterial({ map:blotTexture(),color:'#ff9f3c',transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,fog:false })); beam.position.set(0,T+.35,0); beam.renderOrder=4; trunk.add(beam);
   const wind=group(root,0,T-.1,0), u={ amount:{ value:0 },time:uT,high:{ value:1 },wide:{ value:1 },size:{ value:1 },few:{ value:1 },flock:{ value:0 } }, swarm=[flight(wind,shapes.fine,0,FINE,u),flight(wind,shapes.mid,FINE,MID,u),flight(wind,shapes.far,MID,MOST,u)];
   const see=lens(scene,item,{ near:.3,far:1600,room:.96 }); let n=0, aim=()=>{}, first=true; refit(scene,see,()=>aim()); const s={ now:0,l:0,open:0 };
+  retreat(scene,17); // na de lens: die zet zijn eigen stap voor het tekenen, en anders blijft de mist bij grote gokken veel te dik
   return { width:8,height:7,dir:[0,.2,1],look:[0,2,0],
     set(v) { n=v||0; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const want=tamed(n,EXACT,MOST), k=glide(dt,4.5); s.now+=(want-s.now)*k; if (Math.abs(want-s.now)<.02) s.now=want; s.l+=(Math.log10(Math.max(1,n))-s.l)*k; s.open+=((n?1:0)-s.open)*glide(dt,5); if (Math.abs((n?1:0)-s.open)<.003) s.open=n?1:0;
-      const c=s.now, l=s.l, g=clamp((l-3.65)/5.35), far=smooth(0,1,g), high=mix(mix(2.1,6.4,smooth(0,3.7,l)),54,far*(.35+.65*g)), wide=mix(mix(1.0,3.0,smooth(.3,3.7,l)),46,far*(.35+.65*g)); uT.value=t; place.update(t);
+      const c=s.now, l=s.l, g=clamp((l-3.65)/5.35), far=smooth(0,1,g), grow=Math.exp(.52*(Math.min(l,4)-2)), high=mix(Math.max(2.1,4.2*grow),54,far*(.35+.65*g)), wide=mix(Math.max(1,1.75*grow),46,far*(.35+.65*g)); uT.value=t; place.update(t);
       swarm.forEach(f=>f(c)); u.amount.value=c; u.high.value=high; u.wide.value=wide; u.few.value=1-smooth(4,24,c); u.flock.value=smooth(0,.28,g); u.size.value=Math.min(.92,1.62*Math.sqrt(mix(high,6.4,far)*mix(wide,3,far)*1.15/(Math.min(c,1600)+1.5)))*mix(1,6.5,far);
       flap.rotation.x=-mix(.30+.015*Math.sin(t*1.4),1.78,s.open); beam.material.opacity=(.26+.30*s.open)+.05*Math.sin(t*1.3); beam.scale.set(4.4,mix(1.5,3.0,s.open),1); lamp.intensity=mix(5,13,s.open);
       aim=()=>{ see.used=0; const slim=smooth(1.05,.55,see.wide), q=mix(smooth(.0,2.1,l)*s.open,1,far), w=mix(mix(3.6,2.35,slim),wide*mix(.95,.60,slim*.9),Math.max(far,q*.55)), top=T+mix(mix(3.0,3.6,s.open),high*1.10,q); see.turn=mix(.10,.0,far)+.02*Math.sin(t*.11); see.tilt=mix(.13,.055,Math.max(q*.5,far)); see.far=1600; scene.fog.thick=mix(.0118,.0006,far); const thin=smooth(.62,.36,see.wide);
