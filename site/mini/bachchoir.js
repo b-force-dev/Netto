@@ -125,7 +125,8 @@ export function bachChoir(root,kit) {
     const count=Math.min(n,EXACT), old=kids, outdoors=n>INDOORS; sea0=0; seaMesh.visible=n>EXACT;
     // Af en toe klimt er een kind op het orgel; daarna is het huis vol.
     const loft=clamp(Math.floor((count-58)/8),0,10), home=Math.min(count,INDOORS)-loft, s=stand(home), at=i=>{
-      if (i<home) return [...s.spots[i],LOOKS[i].size]; if (i<home+loft) { const j=i-home, [x,y]=LOFT[[0,1,3,2][j%4]], m=[-.15,.16,.0][Math.floor(j/4)]; return [x+m*(j%4<2?1.4:1),y,-3.98,Math.min(.90,LOOKS[i].size)]; }
+      if (i<home) return [...s.spots[i],LOOKS[i].size]; if (i<home+loft) { const j=i-home, [x,y]=LOFT[[0,1,3,2][j%4]], m=[-.15,.16,.0][Math.floor(j/4)]; // Op de hoge torens staat een kind achter de kroonlijst, anders raakt het hoofd het plafond.
+        const tower=y>3.6; return [x+m*(j%4<2?1.4:1),tower?y-.44:y,tower?-4.12:-3.98,Math.min(.90,LOOKS[i].size)]; }
       const p=OUT[i-INDOORS]; return [p[0],p[1],p[2],p[2]===FRONT+.84||p[1]>6?Math.max(1,LOOKS[i].size):LOOKS[i].size]; };
     frame(n,s);
     const near=[]; kids=Array.from({length:count},(_,i)=>{ const [x,y,z,size]=at(i), ry=Math.atan2(aimBach.x-x,aimBach.z-z)*(outdoors?.5:.72)+.16*(LOOKS[i].seed-.5), k=old[i]||{ x,y,z,ry,s:0 }; Object.assign(k,{ gx:x,gy:y,gz:z,gr:ry,gs:size,wait:old[i]?0:.25*rnd(i*9+1)*Math.min(1,count/12) }); near.push([i,outdoors?-z+(z<FRONT?40:0)+.15*Math.abs(x):-z]); return k; });
