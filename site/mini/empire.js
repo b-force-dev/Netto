@@ -99,7 +99,7 @@ export function storm(root, kit, item) {
       count += (want - count) * glide(dt, 6); if (Math.abs(want - count) < .5) count = want;
       big += (bigWant - big) * slow; idle += ((want ? 0 : 1) - idle) * slow; u.t.value = t;
       // Alles ademt traag. Nergens flitst iets.
-      const calmly = 1 + .07 * Math.sin(t * .55) + .04 * Math.sin(t * .93 + 2), surge = clamp((big - 2.5) / 6.5), many = clamp((big - 1.7) / 1.5);
+      const calmly = 1 + .07 * Math.sin(t * .55) + .04 * Math.sin(t * .93 + 2), surge = clamp((big - 2.5) / 6.5), many = clamp((big - 2.05) / 1.3);
       drawn = Math.max(want, drawn);
       near.look.core.value = .021 * (1 + count / 30) ** -.30; near.look.wide.value = .66 * (1 + count / 18) ** -.56;
       let last = 0;
