@@ -27,5 +27,6 @@ export function herds(mesh,where,room=0) {
   return swap(mesh,[...bins.values()].map(L=>{ let g=mesh.geometry; if (own) { g=new THREE.BufferGeometry(); g.setIndex(mesh.geometry.index); for (const [k,a] of Object.entries(mesh.geometry.attributes)) g.setAttribute(k,a.isInstancedBufferAttribute?some(a,L):a); }
     const m=new THREE.InstancedMesh(g,mesh.material,L.length); m.instanceMatrix=some(mesh.instanceMatrix,L); if (mesh.instanceColor) m.instanceColor=some(mesh.instanceColor,L); m.computeBoundingSphere(); m.boundingSphere.radius+=room; return m; }));
 }
-/* Voor vormen in echte meters, die hun shader zelf op schaal zet (positie*unit+origin): de groep doet dezelfde maten na, alleen om te kunnen knippen. */
-export function real(group,u) { group.updateMatrixWorld=function(force) { this.scale.setScalar(u.unit.value); this.position.copy(u.origin.value); THREE.Group.prototype.updateMatrixWorld.call(this,force); }; return group; }
+/* Voor vormen in echte meters, die hun shader zelf op schaal zet (positie*unit+origin): de groep doet dezelfde maten na, alleen om te kunnen knippen.
+   only: welke assen van origin meetellen, bijvoorbeeld (0,1,0). */
+export function real(group,u,only=null) { group.updateMatrixWorld=function(force) { this.scale.setScalar(u.unit.value); this.position.copy(u.origin.value); if (only) this.position.multiply(only); THREE.Group.prototype.updateMatrixWorld.call(this,force); }; return group; }

@@ -11,6 +11,7 @@ import { portions } from './portions.js';
 import { whole } from '../slow.js';
 import { grit } from './optics.js';
 import { air } from './earthview.js';
+import { real, sectors, slicesOf } from './sectors.js';
 import { house } from './tuscany.js';
 
 export const SUN=V(-.66,.52,.54).normalize(), SPAN=2560, AIR=air(SUN,{ low:[190,212,228],warm:[250,230,196],mid:[104,166,216],top:[34,92,172] });
@@ -116,5 +117,5 @@ export function mountains(root,u,hold,A=248,B=104) {
       float over=smoothstep(2700.,4200.,cam.y); if (over>0.) { vec4 s2=sea(vM.xz); c=mix(c,vec3(.80,.87,.95),smoothstep(s2.x+170.,s2.x-60.,vM.y)*s2.y*over*smoothstep(5.6e4,3.4e4,length(vM.xz))); }
       gl_FragColor=vec4(misty(c,v*.50,max(cam.y,0.)),smoothstep(6.0e4,4.2e4,length(vM.xz)));
       #include <colorspace_fragment>
-    }` })); m.frustumCulled=false; m.renderOrder=-1; root.add(m); return m;
+    }` })); m.renderOrder=-1; root.add(m); return real(sectors(m,slicesOf(36,1.6),400),u,V(0,1,0));
 }
