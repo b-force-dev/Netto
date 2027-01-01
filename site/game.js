@@ -9,10 +9,10 @@ import { dailyRound, practiceRound } from './round.js';
 import { against, amount, asked, dare, tomorrow } from './invite.js';
 import { calculator } from './calculator.js';
 import { digits } from './keys.js';
+import { calmly, gameScreen, take } from './ahead.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
-const gameScreen = $('#game-screen').content;
 
 export const gameLink = (day, extra) => href('', { daily:day, ...extra });
 
@@ -52,12 +52,14 @@ function hold(button, getStep) {
   button.addEventListener('contextmenu', e => e.preventDefault());
 }
 
-function setup(label, backLink) {
+function setup(label, backLink, stage) {
   document.body.className = 'playing';
   document.body.dataset.phase = 'play';
   const content = gameScreen.cloneNode(true);
   delete document.body.dataset.page;
   document.body.replaceChildren(content);
+  document.documentElement.style.background = '';
+  if (stage) adopt(stage);
   $('#brand').href = href();
   $('#round-link').textContent = label;
   document.title = label + ' · Netto';
@@ -66,14 +68,27 @@ function setup(label, backLink) {
   $('#ask button:first-child').innerHTML = minus;
   $('#ask button:last-child').innerHTML = plus;
 }
-// Zonder 3D: een foto van het onderwerp.
+// Het toneel van het startscherm verhuist mee. Het haalt zijn maten uit dezelfde twee vakken, dus die krijgen hier hun nieuwe plek.
+function adopt({ box, side }) {
+  const board = $('#board'), canvas = box.querySelector('canvas');
+  side.id = 'board';
+  side.className = '';
+  side.setAttribute('role', 'main');
+  side.replaceChildren(...board.childNodes);
+  board.replaceWith(side);
+  box.querySelector('picture').replaceWith($('#picture'));
+  box.id = 'stage';
+  box.className = canvas.className = '';
+  canvas.id = 'c';
+  delete canvas.dataset.away;
+  $('#stage').replaceWith(box);
+}
+// Een foto van het onderwerp: zonder 3D, en zolang het 3D-beeld nog niet klaar is.
 function makeArt(puzzle) {
   let shown;
   const container = $('#picture');
-  container.hidden = false;
-  $('#c').hidden = true;
-  $('#labels').hidden = true;
   return item => {
+    container.hidden = false;
     const next = picture(puzzle.id, puzzle.items.indexOf(item));
     if (shown === next) return;
     shown = next;
@@ -161,8 +176,8 @@ export async function play(key, puzzle) {
   const label = practice ? t('Oefenpuzzel', 'Practice puzzle') : 'Daily · ' + dateText(key);
   const max = limit(puzzle);
   const body = document.body;
-  const from = params.get('from');
-  setup(label, practice ? href('how', { vs }) : ['stats', 'leaderboard'].includes(from) ? href(from) : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href());
+  const from = params.get('from'), stage = take(puzzle);
+  setup(label, practice ? href('how', { vs }) : ['stats', 'leaderboard'].includes(from) ? href(from) : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href(), stage);
   let options = settings(), tapping = options.keys && coarse, noDigits; // dan komt er nooit een toetsenbord in beeld
   const active = saved || round.draft;
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
@@ -170,13 +185,14 @@ export async function play(key, puzzle) {
   const newcomer = !results('daily').length;
   let at = [0, 1, 2].includes(active?.at) ? active.at : friend?.at ?? 0;
   let fresh = true; // het volgende cijfer begint een nieuw getal
-  let phase, when, tiles = [], current, auto, chosen = -1, others;
-  let scene, illustrate = makeArt(puzzle);
+  let phase, when, tiles = [], current, auto, chosen = -1, others, typed = 0, working = false;
+  let scene = stage?.scene, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
   if (practice) $('#ask').insertAdjacentHTML('beforebegin', '<p id="hint" aria-live="polite"></p>');
   const updatePhase = p => { phase = body.dataset.phase = p; when = performance.now(); };
   const save = () => {
+    typed = performance.now();
     if (phase === 'play') round.keep({ guesses:values, at });
   };
   function say(text, extra = '') {
@@ -194,9 +210,17 @@ export async function play(key, puzzle) {
     if (scene) return scene.look(items[at], values[at])?.then(ahead);
     illustrate(items[at]);
   }
-  // Het volgende beeld wordt gebouwd terwijl je deze vraag leest. Dan staat het er straks meteen.
-  function ahead() {
-    if (phase === 'play') (window.requestIdleCallback || setTimeout)(() => { if (phase === 'play') scene?.prepare(items[(at + 1) % 3]); });
+  // De volgende beelden worden een voor een gebouwd terwijl je deze vraag leest. Dan staan ze er straks meteen. Zolang je typt, wacht het bouwen.
+  async function ahead() {
+    if (working) return;
+    working = true;
+    for (const item of [items[(at + 1) % 3], items[(at + 2) % 3]]) {
+      for (let rest; (rest = typed + 900 - performance.now()) > 0;) await new Promise(done => setTimeout(done, rest));
+      await calmly();
+      if (phase !== 'play' || !scene) break;
+      await scene.prepare(item);
+    }
+    working = false;
   }
   function highlight(i) {
     at = i;
@@ -512,7 +536,7 @@ export async function play(key, puzzle) {
       if (button?.dataset.i) choose(+button.dataset.i);
       else if (button) ask(button);
     };
-    if (scene) scene.together?.(current, -1);
+    if (scene) { $('#picture').hidden = true; scene.together?.(current, -1); }
     else look();
     if (friend) choose(friend.at);
     current.others.then(data => {
@@ -531,8 +555,10 @@ export async function play(key, puzzle) {
   };
   $('#go').onkeydown = e => { if (e.repeat) e.preventDefault(); };
   for (const b of document.querySelectorAll('#ask button')) hold(b, () => getStep(+b.dataset.d));
+  const view = $('#view');
   updatePhase('play');
   build();
+  const loading = options.worlds ? live(stage) : flat();
   if (saved) reveal(saved, true);
   else {
     if (options.calculator) calculator();
@@ -557,7 +583,6 @@ export async function play(key, puzzle) {
     }
     if (what === 'worlds') options.worlds ? live() : still();
   });
-  const view = $('#view');
   view.onclick = e => {
     if (phase === 'done' && scene?.partAt) choose(scene.partAt(e.clientX));
   };
@@ -565,42 +590,46 @@ export async function play(key, puzzle) {
     const old = $('#c');
     old.replaceWith(old.cloneNode()); // het 3D-toneel stopt zodra zijn canvas weg is
     $('#labels').replaceChildren();
-    view.classList.remove('loading');
     flat();
   }
   function flat() {
     scene = null;
+    working = false;
+    $('#c').hidden = $('#labels').hidden = true;
     $('#signs')?.remove();
     illustrate = makeArt(puzzle);
     if (phase === 'reveal') finish();
     else look();
   }
-  // De vraag is meteen speelbaar. Alleen het beeld wacht op de 3D-modellen.
-  async function live() {
+  // De vraag is meteen speelbaar. Alleen het beeld wacht op de 3D-modellen; tot die tijd staat er een foto van.
+  async function live(stage) {
     const canvas = $('#c'), fallback = () => { if (canvas.isConnected) flat(); };
-    view.classList.add('loading');
     try {
-      const open = await loadScenes(puzzle);
+      canvas.addEventListener('webglcontextlost', fallback, { once:true });
+      if (stage) stage.colour = setColour;
+      if (!scene) canvas.className = 'wait';
+      $('#labels').hidden = canvas.hidden = false;
+      // Het toneel verbergt een beeld dat nog niet klaar is. Dan houdt de foto de plek warm, en het beeld komt er zacht overheen.
+      new MutationObserver(() => {
+        if (scene && canvas.className === 'wait') phase === 'done' ? $('#picture').hidden = true : illustrate(items[at]);
+      }).observe(canvas, { attributeFilter:['class'] });
+      if (scene) return;
+      const open = stage ? (await stage.opening, () => stage.scene) : await loadScenes(puzzle);
       // Wie al antwoordt terwijl het beeld nog laadt, krijgt de scène zodra de onthulling klaar is.
       while (canvas.isConnected && phase === 'reveal') await new Promise(done => setTimeout(done, 150));
       if (!canvas.isConnected) return;
       scene = open(canvas, setColour);
-      canvas.addEventListener('webglcontextlost', fallback, { once:true });
-      canvas.hidden = false;
-      $('#labels').hidden = false;
       if (phase === 'done') {
         const ready = scene.skip(current);
         // Er kan al een getal gekozen zijn voordat het beeld klaar was.
         if (chosen >= 0) scene.together?.(current, chosen);
         await ready;
+        $('#picture').hidden = true;
       }
       else await look();
-      requestAnimationFrame(() => { if (canvas.isConnected && scene) $('#picture').hidden = true; });
     } catch {
       fallback();
-    } finally {
-      if (canvas.isConnected) view.classList.remove('loading');
     }
   }
-  if (options.worlds) await live();
+  await loading;
 }

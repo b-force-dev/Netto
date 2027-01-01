@@ -6,6 +6,8 @@ import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
 import { resend } from './others.js';
 import { news } from './news.js';
+import { openGame } from './round.js';
+import { calmly, keep } from './ahead.js';
 import { $, afterFloat, href, icon, names, dateText, params, seeResult, setupPage } from './ui.js';
 
 // Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
@@ -41,22 +43,23 @@ export { words as renewHome };
 let watching = false;
 export function home() {
   setupPage('').innerHTML = '<section class="intro-day"></section>';
-  const today = dateKey(), puzzle = puzzleOf(words());
+  const today = dateKey(), day = words(), puzzle = puzzleOf(day);
   resend();
   news();
-  backdrop(puzzle, covers[puzzle.id], { signs:true });
+  // Na het beeld van vandaag staat de vraag klaar waar je straks begint.
+  backdrop(puzzle, covers[puzzle.id], { signs:true, next:read('result.daily.' + day) ? -1 : openGame(day, puzzle.id)?.at ?? 0 });
   if (watching) return;
   watching = true;
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
-  const checkDate = () => { if (!document.hidden && dateKey() !== today) afterFloat(() => location.reload()); };
+  const checkDate = () => { if (!document.hidden && dateKey() !== today && document.body.dataset.page === 'home') afterFloat(() => location.reload()); };
   document.addEventListener('visibilitychange', checkDate);
   setInterval(checkDate, 15000);
 }
 
 // Eén vraag van een puzzel vult de pagina, achter de tekst in .intro-day. Alleen het startscherm verstopt er rekentekens in.
-export function backdrop(puzzle, at, { photo = 'cover-' + puzzle.id, signs = false } = {}) {
+export function backdrop(puzzle, at, { photo = 'cover-' + puzzle.id, signs = false, next } = {}) {
   poster(photo).insertAdjacentHTML('beforeend', '<canvas></canvas><div id="labels" hidden></div>');
-  showDay(document.querySelector('.day'), puzzle, puzzle.items[at], signs);
+  showDay(document.querySelector('.day'), puzzle, at, signs, next);
 }
 // Alleen een foto op die plek, zonder 3D.
 export function poster(photo) {
@@ -80,20 +83,35 @@ export function glow(puzzle) {
   setColour(item.palette || worldColours[item.world]);
 }
 
-// Eerst een foto van het beeld, daarna hetzelfde beeld in 3D.
-async function showDay(box, puzzle, item, signs) {
+// Eerst een foto van het beeld, daarna hetzelfde beeld in 3D. Met next gaat het toneel straks mee het spel in.
+async function showDay(box, puzzle, at, signs, next) {
   const photo = box.querySelector('img'), canvas = box.querySelector('canvas');
+  const item = puzzle.items[at], ours = () => canvas.isConnected && canvas.id !== 'c';
   setColour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return;
+  // Het startscherm heeft zijn eigen lijst: daarin krijgt één vraag rekentekens, het spel krijgt hem zonder.
+  const own = { ...puzzle, items:[...puzzle.items] };
+  const stage = { puzzle, box, side:document.querySelector('.intro-day'), colour:setColour };
+  stage.opening = photo.decode().catch(() => {}).then(() => loadScenes(puzzle))
+    .then(open => stage.scene = open(canvas, colour => stage.colour(colour), own));
+  if (next != null) keep(stage);
   try {
-    await photo.decode().catch(() => {});
-    const open = await loadScenes(puzzle);
-    const scene = open(canvas, setColour);
+    const scene = await stage.opening;
+    if (!ours()) return;
     canvas.addEventListener('webglcontextlost', () => box.classList.remove('ready'), { once:true });
-    item.signs = signs;
-    await scene.look(item, 0);
+    const cover = own.items[at] = { ...item, signs }, look = scene.look(cover, 0);
+    own.items[at] = item;
+    await look;
+    if (!ours()) return;
     // Uit beeld gescrold staat het beeld stil.
     new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) delete canvas.dataset.away; else canvas.dataset.away = 1; }).observe(canvas);
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
+    // Wie data spaart, laat zijn toestel ook niet vooruit werken.
+    if (!(next >= 0) || navigator.connection?.saveData) return;
+    for (const i of [next, next + 1, next + 2]) {
+      await calmly();
+      if (!ours()) return;
+      await scene.prepare(puzzle.items[i % 3]);
+    }
   } catch { /* De foto blijft staan. */ }
 }

@@ -94,7 +94,7 @@ export async function loadScenes(puzzle) {
   const [{ scenes }, models] = puzzle.loadModels
     ? await Promise.all([import('./mini/scenes.js'), puzzle.loadModels()])
     : [await import('./scenes.js')];
-  return (canvas, setColour) => scenes(puzzle, canvas, setColour, models?.default);
+  return (canvas, setColour, own = puzzle) => scenes(own, canvas, setColour, models?.default);
 }
 const byNumber = number => library.find(p => p.id === number);
 // Wie een dag al speelde, houdt de puzzel die er toen stond, ook als de volgorde daarna verandert.
