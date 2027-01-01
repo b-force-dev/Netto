@@ -60,7 +60,6 @@ function* billows() { // de wolkenzee als bollend net, van dichtbij tot de kim; 
 /* ---------- licht van de dag ---------- */
 const DAY=[ // log van de minuten, zon (richting, hoogte), kleur en kracht, lucht (zonkant, overkant, midden, boven), wolk (licht, schaduw), sterren, hemellicht
   [0,-1.22,.17,'#ffb47a',5.4,'#ffc68a','#e8a8b4','#8ea2dc','#2b4c9e','#ffd2a6','#7480bc',.10,1.12],
-  [1.25,-1.18,.21,'#ffbf86',4.8,'#ffcf92','#dcb4c8','#86a8e4','#2a58ac','#ffdcb6','#7c8ac6',0,1.2],
   [2,-1.15,.36,'#ffe0b6',4.7,'#ffeccb','#cddcf2','#78b0ec','#2461b6','#fff3e0','#8ea8da',0,1.25],
   [2.5,-1.0,.62,'#fff5e2',4.7,'#eaf4ff','#cfe4fa','#60a4ea','#17509f','#ffffff','#96b2e0',0,1.3],
   [2.78,.52,.085,'#ff8f52',4.4,'#ffa35a','#d57f9e','#8a64b4','#2b2f82','#ffab84','#6d609f',.08,1.5],
@@ -125,8 +124,8 @@ function sprites(parent,u,count,body,own={},at) { // zachte plukken die door de 
 }
 
 /* ---------- wat er op de top komt te staan ----------
-   [vanaf (log van minuten), vorm, x, z, draai, schaal]; vlak bij het antwoord komt er niets bij. */
-const THINGS=[[0,'mug',.42,1.55,2.5,1.32],[.50,'axe',-.62,.62,.5,1],[.58,'axe',-.36,.40,-.4,1],[.64,'pack',-1.05,.42,.35,1],[.88,'flask',.60,1.34,0,1.15],[1.50,'stove',-.10,1.75,.4,1.25],[1.68,'chairA',-1.95,1.35,.62,1],[1.80,'chairB',-2.75,.62,.80,1],[1.98,'snowman',2.05,.25,-.25,1],[2.22,'parasol',-2.65,1.25,0,1],
+   [vanaf (log van minuten), vorm, x, z, draai, schaal]; vlak bij het antwoord komt er niets bij. De sneeuwpop staat er vanaf het begin en groeit met elke minuut. */
+const THINGS=[[0,'mug',.42,1.55,2.5,1.32],[.50,'axe',-.62,.62,.5,1],[.58,'axe',-.36,.40,-.4,1],[.64,'pack',-1.05,.42,.35,1],[.88,'flask',.60,1.34,0,1.15],[1.50,'stove',-.10,1.75,.4,1.25],[1.68,'chairA',-1.95,1.35,.62,1],[1.80,'chairB',-2.75,.62,.80,1],[.02,'snowman',1.50,.24,-.25,1],[2.22,'parasol',-2.65,1.25,0,1],
   [2.55,'tent',.55,-2.35,.32,1.12],[2.83,'line',3.55,-.95,-.42,1.05],[3.06,'parlour',-4.35,.35,.62,1],[3.30,'gnome',1.15,1.10,-.28,1.15],[3.48,'mailbox',3.10,1.35,-.35,1]];
 // Huizen in kransen om de top, op de helling die je ziet. Eerst de hut vlakbij, dan steeds lager.
 const HOUSES=(()=>{ const out=[]; for (let ring=0; ring<8; ring++) { const r=21+ring*13.5, n=Math.round(3.6*r/17); for (let i=0; i<n; i++) { const a=mix(-2.0,2.05,(i+.5+.30*(ring%2))/n)+.10*(rnd(ring*31+i)-.5), q=r+4*(rnd(ring*17+i*3)-.5), x=Math.sin(a)*q, z=Math.cos(a)*q; if (Math.hypot(x-Math.sin(-.55)*34,z-Math.cos(-.55)*34)<14||out.some(h=>Math.hypot(h[0]-x,h[2]-z)<12.6)) continue; out.push([x,top(x,z,1)-.9,z,a+.35*(rnd(i*7+ring)-.5),Math.floor(2*rnd(i*5+ring*3)),.92+.22*rnd(i*11+ring)]); } } return out; })();
@@ -196,7 +195,7 @@ export function everest(root,kit,item) {
       const az=mix(-1.98,at(1),smooth(0,1,on)), el=mix(.27,at(2),on); u.uSun.value.set(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)); u.uStar.value=at(11); u.uDisc.value=Math.abs(P[1]-Q[1])>.5?Math.abs(q*2-1)**4:1; u.uTime.value=t; sun.color.set(P[3]).lerp(c2.set(Q[3]),q); sun.intensity=.86*at(4)*(Math.abs(P[1]-Q[1])>.5?.35+.65*Math.abs(q*2-1):1); hemi.color.copy(u.uMid.value).lerp(c1.set('#ffffff'),.45); hemi.groundColor.copy(u.uLit.value).lerp(u.uShade.value,.5); hemi.intensity=at(12); front.color.copy(u.uAway.value); front.intensity=mix(.55,.45,at(11));
       const tall=wide=mix(42,read(TALL,x),on), unit=u.uUnit.value=SIZE/tall, night=at(11); land.scale.setScalar(unit);
       const inn=smooth(6.15,5.75,x), busy=smooth(3.95,3.70,x); // het kamp maakt plaats voor de hut, en later voor het hotel
-      for (const o of stuff) { const b=on*smooth(o.from-(o.from?.05:.05),o.from+.05,x+(o.from?0:.05))*(o.name==='tent'?1:1)*mix(busy,1,o.name==='mug'?0:0); o.g.scale.setScalar(Math.max(1e-4,o.size*b)); o.g.visible=b>.002; }
+      for (const o of stuff) { const b=on*smooth(o.from-(o.from?.05:.05),o.from+.05,x+(o.from?0:.05))*(o.name==='tent'?1:1)*mix(busy,1,o.name==='mug'?0:0); o.g.scale.setScalar(Math.max(1e-4,(o.name==='snowman'?.22+.58*Math.min(x,2.6):o.size)*b)); o.g.visible=b>.002; }
       tracks.count=on<.02?0:Math.round(mix(0,mix(60,STEP,smooth(.3,3.0,x)),on)); tracks.visible=x<4.4; tracks.material.uniforms.uSole.value=S.sole;
       const cloth=spot('line'); if (cloth.sway) cloth.sway.rotation.x=.22+.13*Math.sin(t*1.7)+.05*Math.sin(t*3.1); { const q=smooth(3.2,3.42,x); spot('tent').snow.scale.set(1,mix(.9,1,q),1); spot('tent').snow.visible=q>0; }
       const T=spot('tent'), P2=spot('parlour'), dim=smooth(.12,.9,night); lone.emissiveIntensity=.05+.42*dim; tentAura.material.opacity=.55*dim*busy; lampAura.material.opacity=(.35+.5*dim); glowA.position.set(T.position.x+.4,T.position.y+.55,T.position.z+1.7).multiplyScalar(unit); glowA.intensity=T.visible?(1.4+2.4*dim)*busy*unit*unit:0; glowA.distance=9*unit; const lx=Math.cos(.55)*.62+Math.sin(.55)*-.2, lz=-Math.sin(.55)*.62+Math.cos(.55)*-.2; glowB.position.set(P2.position.x+lx,P2.position.y+1.5,P2.position.z+lz+.15).multiplyScalar(unit); glowB.intensity=P2.visible?(3+7*dim)*busy*unit*unit:0; glowB.distance=8*unit;
