@@ -13,7 +13,7 @@ import { mood } from './growth.js';
 import { Body, noise } from './anatomy.js';
 
 const DIR=[-.62,.3,1], LONG=48, AXLE=1.14, TRACK=.92, WHEEL=.41, IDLE=5, GRAVITY=1.9;
-const SPEED=[[1,.25],[6,1.2],[20,2.9],[60,5],[300,7.5],[1e4,9],[1e9,10]], HOP=[[5,.03],[20,.33],[60,1.05],[300,1.9],[1e4,2.7],[1e9,3.3]];
+const SPEED=[[1,.25],[7,1.4],[70,5.2],[300,7.5],[1e4,9],[1e9,10]], HOP=[[3,.03],[7,.10],[70,1.15],[300,1.9],[1e4,2.7],[1e9,3.3]];
 function read(list,n) { let i=1; while (i<list.length-1&&list[i][0]<n) i++; const [a,p]=list[i-1],[b,q]=list[i], t=Math.min(1,Math.max(0,Math.log(n/a)/Math.log(b/a))); return p+(q-p)*t; }
 
 /* ---------- maangrond die elke LONG meter terugkomt ---------- */
