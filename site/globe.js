@@ -48,6 +48,47 @@ function dots(R, amount) {
   return geo;
 }
 
+// Wolken om de bol. storm (0 tot 1) is hoeveel ervan door onweer oplichten.
+export function stormClouds(R) {
+  const uniforms = { time:{ value:0 }, storm:{ value:0 } };
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(R * 1.012, 96, 64), new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false, uniforms,
+    vertexShader:`
+      varying vec3 p, n, v;
+      void main(){
+        vec4 q = modelViewMatrix * vec4(position,1.);
+        p = normalize(position);
+        n = normalize(normalMatrix * normal);
+        v = -q.xyz;
+        gl_Position = projectionMatrix * q;
+      }`,
+    fragmentShader:`
+      varying vec3 p, n, v;
+      uniform float time, storm;
+      float h(vec3 a){ a = fract(a * .3183 + .1); a *= 17.; return fract(a.x * a.y * a.z * (a.x + a.y + a.z)); }
+      float soft(vec3 a){
+        vec3 i = floor(a), f = fract(a); f = f * f * (3. - 2. * f);
+        return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y),
+                   mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z);
+      }
+      void main(){
+        vec3 a = p * vec3(2.3,3.6,2.3) + 7.;
+        a += 1.1 * vec3(soft(a * 1.3 + time * .02), soft(a * 1.3 + 9.), soft(a * 1.3 + 21.));
+        float c = soft(a) * .5 + soft(a * 2.3) * .28 + soft(a * 5.1) * .15 + soft(a * 11.) * .07;
+        float cloud = smoothstep(.50, .74, c), face = clamp(dot(normalize(n), normalize(v)), 0., 1.);
+        float day = smoothstep(-.3, .9, dot(normalize(n), vec3(-.62,.5,.6)));
+        vec3 colour = mix(vec3(.02,.04,.15), vec3(.24,.34,.72), day);
+        float beat = floor(time * 7.), lit = smoothstep(1. - storm * .86, 1.06 - storm * .60, soft(p * 6. + beat * 3.7) * .6 + soft(p * 13. + beat * 5.1) * .4 + .08 * c);
+        float glow = lit * storm * (.35 + .65 * smoothstep(.36, .62, c));
+        float alpha = cloud * .50 * smoothstep(.0, .35, face);
+        gl_FragColor = vec4(colour * alpha + vec3(.52,.46,1.) * glow + vec3(.5,.5,.3) * glow * glow, alpha);
+        #include <colorspace_fragment>
+      }`,
+    blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneMinusSrcAlphaFactor,
+  }));
+  return { mesh, uniforms };
+}
+
 // Geeft { group, turn }. `group` is de hele bol; draai `turn` om de aarde te laten draaien, het licht blijft staan.
 export function makeGlobe(R, { amount = 26000, sun = [-.62, .5, .6] } = {}) {
   const light = { value:new THREE.Vector3(...sun).normalize() };

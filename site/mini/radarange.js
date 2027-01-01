@@ -104,7 +104,7 @@ export function oven(root,kit,item) {
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const lg=Math.log10(Math.max(1,n)), k=glide(dt,5); if (!s.on&&n) s.l=dt?Math.max(1.2,Math.min(lg,1.6)):lg; if (n||s.on>.02) s.l+=(lg-s.l)*k; if (Math.abs(lg-s.l)<.0015) s.l=lg; const want=n?1:0; s.on+=(want-s.on)*glide(dt,6); if (Math.abs(want-s.on)<.004) s.on=want;
-      const l=mix(1.2,s.l,s.on), w=10**Math.min(l,4), hole=l>OUT, kg=smooth(1.25,2.0,l), D=kg*.56*(w/4000)**.55, snap=smooth(2.0,3.5,l), U=place.u;
+      const l=mix(1.2,s.l,s.on), hole=l>OUT, D=clamp((l-1.42)/2.2), snap=smooth(2.0,3.5,l), U=place.u;
       U.uSag.value=D; U.uSnap.value=snap; U.uHole.value=hole?1:0; U.uTear.value=clamp((l-1.75)/1.75); place.rubble.visible=hole&&l<4.15; place.shaft.visible=l>4.02;
       // Omhoog als een ballon, omlaag door vloer en kelder.
       const light=(1-smooth(0,1.02,l))*s.on, up=.62*light+(light?.030*Math.sin(t*1.1)*light:0), deep=hole?read(DEEP,l,1):-D; s.y+=(deep-s.y)*(dt?glide(dt,hole?7:12):1); if (Math.abs(deep-s.y)<.001) s.y=deep; const y=hole?Math.min(s.y,-D):-D, sc=halfWidth(y); U.uDeep.value=l>4.02?Math.min(CELLAR-.06,y+.01):CELLAR+.02;

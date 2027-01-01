@@ -18,7 +18,7 @@ const SHIP=V(-4.4,0,-46);
 
 /* ---------- munten ----------
    Elke munt heeft een vaste plek; de volgorde bepaalt welke kist wanneer volloopt. */
-const HOLD=[[-1.22,-1.28,.16,150],[1.86,-1.42,-.22,420],[-3.05,-1.75,.34,900],[3.35,-1.75,-.40,1600]], EXACT=2900;
+const HOLD=[[-1.22,-1.28,.16,200],[1.86,-1.42,-.22,420],[-3.05,-1.75,.34,900],[3.35,-1.75,-.40,1600]], EXACT=2900;
 function layout() {
   const q=new THREE.Quaternion(), e=new THREE.Euler(), up=V(1,1,1), p=V(), m=()=>new THREE.Matrix4().compose(p,q.setFromEuler(e),up), sites=[], c=Math.cos(TURN), s=Math.sin(TURN), top=ground(AT[0],AT[2])+CHEST.h;
   // Op het deksel: stapeltjes, in het midden het hoogst.
@@ -91,7 +91,8 @@ export function manhattan(root,kit,item) {
   scene.onBeforeRender=(r,q,c)=>{
     if (c===lake.eye) { r.shadowMap.autoUpdate=false; return; } if (!warm) { warm=1; if (!calm()) { lake.turn=1; lake.busy=true; lake.warm(r,c).then(()=>{ lake.busy=false; }); } } if (lake.busy) lake.turn=1;
     const tan=Math.tan(c.fov*Math.PI/360), v=c.view?.enabled&&c.view; let w=c.aspect, tall=1; if (v) { const H=v.fullHeight, x=v.fullWidth/2-v.offsetX, y=H/2-v.offsetY; w=2*Math.min(x,v.fullWidth-x)/H; tall=2*Math.min(y,H-y)/H; }
-    const wide=w/tall, narrow=smooth(1.0,.55,wide), half=mix(.345,.42,narrow); zoom=c.zoom; c.zoom=tan*tall/half; const x=mix(.02,-.75,smooth(.9,1.6,wide)); c.position.set(x,2.42,5.9); L.set(x,2.42-.035,4.9); c.near=.3; c.far=1500; c.lookAt(L); c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+    const wide=w/tall, narrow=smooth(1.0,.55,wide), half=mix(.345,.42,narrow); zoom=c.zoom; c.zoom=tan*tall/half; const x=mix(.02,-.75,smooth(.9,1.6,wide)); // Bij weinig zilver sta je vlak bij de kist; pas als er kisten bij komen, doe je een paar passen terug.
+    const back=n?smooth(2.25,3.5,s.l):1; c.position.set(mix(.06,x,back),mix(1.74,2.42,back),mix(2.5,5.9,back)); L.copy(c.position); L.z-=1; L.y-=mix(.20,.035,back); c.near=.3; c.far=1500; c.lookAt(L); c.updateProjectionMatrix(); c.updateMatrixWorld(true);
   };
   scene.onAfterRender=(r,q,c)=>{ if (c===lake.eye) r.shadowMap.autoUpdate=true; else c.zoom=zoom; }; // de spiegeling mist spullen en mag de schaduwen dus niet hertekenen
   const lay=(want,wide_)=>{ // munten vallen van een klein stukje hoogte op hun plek

@@ -1,4 +1,4 @@
-// Een sidderaal in donker rivierwater. Hoe meer volt, hoe meer en hoe grotere vonken langs zijn lijf.
+// Een sidderaal in donker rivierwater. Van een paar vonkjes op zijn huid tot bliksem door het hele beeld.
 import * as THREE from 'three';
 import { bake } from '../craft.js';
 import { join, orb, noise } from '../clay.js';
@@ -8,8 +8,9 @@ import { rnd, V } from '../worlds.js';
 import { ground, mood } from './growth.js';
 import { glide } from './flow.js';
 import { tau } from './kit.js';
+import { discharge } from './rivershock.js';
 
-const RINGS=150, SIDES=30, MAX=420;
+const RINGS=150, SIDES=30;
 // De houding: van de staart achteraan met een ruime bocht naar de kop vooraan.
 const POSE=new THREE.CatmullRomCurve3([[2.75,1.95,-2.5],[1.5,2.1,-2.2],[-.35,1.75,-1.6],[-1.85,.95,-.75],[-2.05,-.05,.15],[-.95,-.72,.8],[.7,-.8,1.15],[1.65,-.55,1.6],[1.98,-.2,2.5]].map(p=>V(...p)));
 const LONG=POSE.getLength();
@@ -43,10 +44,6 @@ function ribbon() {
   g.setAttribute('color',new THREE.Float32BufferAttribute(clr,3)); g.setAttribute('aGloss',new THREE.Float32BufferAttribute(new Float32Array(n).fill(.3),1)); g.setIndex(idx);
   return g;
 }
-const bolt=k=>bake((g,{ rod })=>{
-  let from=[0,0,0];
-  for (let i=1;i<=7;i++) { const w=.15*Math.sin(i/7*Math.PI*.9)+.02, to=[(rnd(k*41+i)-.5)*2*w,i/7,(rnd(k*17+i*3)-.5)*2*w]; rod(g,'#ffffff',from,to,.027*(1-i/9)); if (i===2+k%2||i===4) rod(g,'#ffffff',to,[to[0]+(rnd(k+i)>.5?1:-1)*.2,to[1]+.14,to[2]+.05],.012); from=to; }
-});
 const plant=()=>bake((g,{ mesh })=>{
   for (let i=0;i<9;i++) {
     const a=i*2.4, h=1.2+1.1*rnd(i*3), lean=.35+.4*rnd(i), pos=[], idx=[], n=9;
@@ -63,9 +60,9 @@ function rays(parent) {
 }
 
 export function eel(root,kit,item) {
-  mood(root,{ sky:1.15,key:2.5,rim:3.2,skyColor:'#bfe3ff',groundColor:'#2b4f86',keyColor:'#eaf6ff',rimColor:'#58c7ff',from:[-3,9,5] });
+  mood(root,{ sky:.62,key:2.0,rim:3.4,skyColor:'#bfe3ff',groundColor:'#2b4f86',keyColor:'#eaf6ff',rimColor:'#58c7ff',from:[-3,9,5] });
   const all=kit.group(root,0,-.25,0), wet=matte({ roughness:.62 });
-  const sand=new THREE.Color('#2f6f93'), dim=new THREE.Color('#17487d'), tone=new THREE.Color();
+  const sand=new THREE.Color('#27586f'), dim=new THREE.Color('#123557'), tone=new THREE.Color();
   ground(all,{ rx:8.5,rz:6,fade:.8,height:(x,z)=>.32*noise(x*.6+3,1,z*.6),color:(x,z)=>tone.copy(dim).lerp(sand,noise(x*1.4,5,z*1.4)) }).position.y=-2.75;
   const rocks=kit.group(all,0,-2.55,0);
   [[-3.1,.1,-1.2,.72],[-2.35,-.02,-.55,.4],[3.0,.05,-.9,.6],[3.6,.0,-.2,.36],[-.5,-.1,-2.6,.5]].forEach(([x,y,z,s],i)=>{ const m=kit.ball(rocks,['#3b6690','#4a7aa3','#355e88'][i%3],x,y,z,s*1.25,s*.72,s); m.rotation.y=i*1.3; });
@@ -84,9 +81,8 @@ export function eel(root,kit,item) {
   const mouth=new THREE.CatmullRomCurve3([[-.41,.01,.02],[-.405,-.06,.2],[-.36,-.07,.42],[-.2,-.052,.58],[0,-.045,.625],[.2,-.052,.58],[.36,-.07,.42],[.405,-.06,.2],[.41,.01,.02]].map(p=>V(...p)));
   kit.mesh(face,join([[new THREE.TubeGeometry(mouth,48,.017,6),'#3c2320']]),wet);
   const marks=item.signs?[['+',.8,.85],['−',.24,1.0],['×',.36,1.0]].map(([m,u,a])=>{ const g=kit.sign(fish,new THREE.MeshStandardMaterial({ color:'#ffd27a',roughness:.4,emissive:'#ffb347',emissiveIntensity:.45 }),m,0,0,0,.32,.035); return { g,u,a }; }):[];
-  const spark=new THREE.MeshBasicMaterial({ color:'#ffffff' }), fans=[0,1,2,3].map(k=>kit.batch(fish,bolt(k),spark,MAX/4));
   const flare=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({ map:glowTexture(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending }),64); flare.frustumCulled=false; flare.renderOrder=2; fish.add(flare);
-  const lamp=new THREE.PointLight('#bfe6ff',0,9,1.4); lamp.position.set(-.4,.6,1.6); fish.add(lamp);
+  const lamp=new THREE.PointLight('#a8d4ff',0,16,1.3); lamp.position.set(-.4,.6,1.6); fish.add(lamp);
 
   // Middellijn met assen op plek u; de golf loopt van kop naar staart.
   const P=V(), T=V(), S=V(), U=V(), A=V(), B=V(), Y=V(0,1,0), at=(u,t,out)=>{ POSE.getPointAt(Math.min(1,Math.max(0,u)),out); const w=(1-u)**1.2*.2+.018; POSE.getTangentAt(Math.min(1,Math.max(0,u)),A); B.crossVectors(Y,A).normalize(); return out.addScaledVector(B,Math.sin(u*11+t*1.5)*w).addScaledVector(Y,.05*Math.sin(u*5+t*.9)); };
@@ -115,28 +111,24 @@ export function eel(root,kit,item) {
     const f=frames[Math.round(.93*RINGS)]; face.position.copy(f.p); face.matrix.identity(); face.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.s,f.u,f.t)); face.scale.setScalar(1);
     for (const { g,u,a } of marks) { const f=frames[Math.round(u*RINGS)], w=line(WIDE,u), h=line(HIGH,u); const side=f.s.z<0?-1:1; U.copy(f.s).multiplyScalar(side*Math.sin(a)/w).addScaledVector(f.u,Math.cos(a)/h).normalize(); g.position.copy(f.p).addScaledVector(f.s,side*Math.sin(a)*w).addScaledVector(f.u,Math.cos(a)*h).addScaledVector(U,.004); A.copy(f.t); if (A.x<0) A.negate(); B.crossVectors(U,A).normalize(); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(A,B,U)); }
   }
-  let want=0, power=0, first=true; const o=new THREE.Object3D(), c=new THREE.Color();
-  function shock(t) {
-    const n=power<.02?0:Math.min(MAX,Math.round(2+8*power**2)), size=.36+.3*power**.95;
-    fans.forEach((fan,k)=>fan.update(Math.max(0,Math.ceil((n-k)/4)),(o,j)=>{
-      const i=j*4+k, beat=t?Math.floor(t*5.5+rnd(i)*9):0, life=t?(t*5.5+rnd(i)*9)%1:.2, u=.06+.88*((i*.61803+beat*.317+.2)%1), f=frames[Math.round(u*RINGS)], a=((i*.7548777+beat*.219)%1)*tau;
-      const w=line(WIDE,u), h=line(HIGH,u); U.copy(f.s).multiplyScalar(Math.sin(a)).addScaledVector(f.u,Math.cos(a)).normalize(); if (U.z<-.35) U.z*=-1; T.copy(U).addScaledVector(f.t,(rnd(i+beat*3)-.5)*1.1).normalize();
-      o.position.copy(f.p).addScaledVector(f.s,U.dot(f.s)*w*.94).addScaledVector(f.u,U.dot(f.u)*h*.94); o.quaternion.setFromUnitVectors(Y,T); o.rotateY(i*2.1);
-      const s=size*(.55+.75*rnd(i*3+beat))*(t?Math.min(1,life*7)*(1-.35*life):1); o.scale.set(s*1.05,s,s*1.05); return i%3===0?'#fff3a8':i%3===1?'#ffffff':'#a8e6ff';
-    }));
-    const m=power<.02?0:Math.min(64,8+Math.round(power*10)); flare.count=m;
-    for (let i=0;i<m;i++) { const f=frames[Math.round((.04+.92*(i+.5)/m)*RINGS)]; o.position.copy(f.p).addScaledVector(away,.75); o.quaternion.copy(look); o.scale.setScalar((.95+.2*power)*(1+.16*Math.sin(t*9+i*2.1))); o.updateMatrix(); flare.setMatrixAt(i,o.matrix); flare.setColorAt(i,c.set(i%2?'#4fb4ff':'#7fd8ff').multiplyScalar(Math.min(.34,.1+.055*power))); }
+  const dir=[-.5,2.6,10], away=V(...dir).normalize().negate(), o=new THREE.Object3D(), c=new THREE.Color(), look=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(V(...dir),V(),Y)), idle=item.signs?2.5:0;
+  // Een punt op de huid met de richting naar buiten; wat naar achteren wijst, komt naar voren.
+  const spot=(u,a,place,out)=>{ const f=frames[Math.round(u*RINGS)], w=line(WIDE,u), h=line(HIGH,u); out.copy(f.s).multiplyScalar(Math.sin(a)).addScaledVector(f.u,Math.cos(a)).normalize(); if (out.z<-.2) out.z*=-1; place.copy(f.p).addScaledVector(f.s,out.dot(f.s)*w*.94).addScaledVector(f.u,out.dot(f.u)*h*.94); out.addScaledVector(f.t,(rnd(u*997)-.5)*.9).normalize(); };
+  const storm=discharge(fish,root,spot,away); let lg=0, on=0, want=0, some=0, first=true;
+  // Om het lijf heen gloeit het water mee.
+  function glow(t) {
+    const m=on<.02?0:Math.min(64,Math.round(10+5*lg)); flare.count=m;
+    for (let i=0;i<m;i++) { const f=frames[Math.round((.04+.92*(i+.5)/m)*RINGS)]; o.position.copy(f.p).addScaledVector(away,.75); o.quaternion.copy(look); o.scale.setScalar((.9+.30*lg)*(1+.16*Math.sin(t*9+i*2.1))); o.updateMatrix(); flare.setMatrixAt(i,o.matrix); flare.setColorAt(i,c.set(i%2?'#2f8cff':'#5fc4ff').multiplyScalar(on*Math.min(.13,.02+.022*lg))); }
     if (m) { flare.instanceMatrix.needsUpdate=true; flare.instanceColor.needsUpdate=true; }
-    lamp.intensity=Math.min(60,power*7)*(1+.25*Math.sin(t*11)*Math.sin(t*7.3));
+    lamp.intensity=on*(1+1.1*lg**1.7)*(1+.25*Math.sin(t*11)*Math.sin(t*7.3));
   }
-  const dir=[-.5,2.6,10], away=V(...dir).normalize().negate(), look=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(V(...dir),V(),Y)), idle=item.signs?2.1:0;
   return {
     height:6.9,width:6.3,dir,look:[0,.05,0],halo:'#5ec2ff',
-    // Volt loopt over veel ordes van grootte: elke tien keer meer geeft een duidelijk grotere ontlading.
-    set(n) { want=n?Math.min(6.2,.45+Math.log10(1+n)*.86):idle; },
+    set(n) { want=n?Math.log10(n):idle; some=n||idle?1:0; },
     update(t,dt) {
-      const k=first?1:glide(dt,6); first=false; power+=(want-power)*k; if (Math.abs(want-power)<.01) power=want;
-      swim(t); shock(t); light.value=t;
+      if (first) for (const q of root.parent.children) if (q.isSprite) q.visible=false;
+      const k=first||!dt?1:glide(dt,6); first=false; if (some||!idle) { if (on<.02) lg=want; lg+=(want-lg)*(some?k:0); } on+=(some-on)*k; if (Math.abs(want-lg)<.002) lg=want; if (Math.abs(some-on)<.01) on=some;
+      swim(t); storm.strike(t,10**lg,on); glow(t); light.value=t;
       plants.forEach((m,i)=>{ m.rotation.z=.05*Math.sin(t*.7+i*2); });
       motes.update(70,(o,i)=>{ o.position.set((rnd(i*3)-.5)*11,((rnd(i*7)*6+t*.05*(.5+rnd(i)))%6)-2.6,(rnd(i*5)-.6)*6); o.scale.setScalar(.012+.02*rnd(i*11)); });
     },

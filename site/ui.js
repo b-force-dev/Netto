@@ -15,7 +15,7 @@ export function href(page = '', args = {}) {
   const url = new URLSearchParams();
   if (page) url.set('page', page);
   for (const [k, v] of Object.entries(args)) if (v != null && v !== '') url.set(k, v);
-  return url.size ? './?' + url : './';
+  return String(url) ? './?' + url : './';
 }
 export const dateText = (key = dateKey(), options = { day: 'numeric', month: 'long' }) =>
   asDate(key).toLocaleDateString(LOCALE, options);

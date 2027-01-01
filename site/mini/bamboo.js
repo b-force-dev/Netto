@@ -4,13 +4,14 @@ import { Clay, join, orb, wire, noise } from '../clay.js';
 import { bake } from '../craft.js';
 import { matte, blot } from '../studio.js';
 import { follow, framing, smooth } from './diorama.js';
-import { HEX, dome, weave } from './optics.js';
 import { tamed } from './flow.js';
 import { mood } from './growth.js';
-import { rnd } from '../worlds.js';
+import { paddock, sunlit } from './paddock.js';
+import { V, rnd } from '../worlds.js';
 
 const WHITE='#f7f1e4', BLACK='#26222b', PAD='#4a4048';
 let shapes;
+const mixed=(a,b,k)=>a+(b-a)*k;
 const tuft=(x,y,z,a=1)=>((noise(x*9,y*9,z*9)-.5)*.03+(noise(x*21+3,y*21,z*21)-.5)*.014)*a;
 
 /* Zittend, van opzij en van voren herkenbaar: ronde buik, zwarte schouderband, armen en benen. Hoogte ongeveer 2, voorkant naar +z. */
@@ -76,84 +77,42 @@ function sheath() {
 // Volwassen stengels op de achtergrond.
 const culm=()=>bake((g,{ disc })=>{ for (let i=0; i<9; i++) { disc(g,['#5f9a45','#6aa64b'][i%2],0,(i+.5)/9,0,.5,1/9-.002,.48,14); disc(g,'#c4dc8e',0,(i+1)/9-.002,0,.55,.006,.55,14); } });
 
-/* Vroege ochtend: lichte lucht, nevel en rijen groene heuvels. De lucht hangt om de camera en blijft dus staan als we achteruit gaan. */
-const MORNING=`uniform sampler2D uGrit; ${HEX}
-  vec3 heaven(vec3 d){ float h=d.y, az=atan(d.x,-d.z), sun=exp(-2.6*length(vec2(az+.42,h-.10))); vec3 c=mix(hex(226.,240.,214.),hex(132.,196.,206.),smoothstep(.0,.20,h)); c=mix(c,hex(58.,138.,176.),smoothstep(.16,.55,h)); c=mix(c,hex(255.,240.,196.),sun*.75);
-    float w=texture2D(uGrit,vec2(az*.30,h*1.5+.2)).r*.6+texture2D(uGrit,vec2(az*.85,h*4.)).g*.4; c=mix(c,hex(250.,250.,238.),smoothstep(.52,.72,w)*smoothstep(.06,.16,h)*.6);
-    float A=.060+.085*texture2D(uGrit,vec2(az*.16+.33,.3)).r, B=.030+.075*texture2D(uGrit,vec2(az*.27+.1,.7)).g+.004*texture2D(uGrit,vec2(az*6.,.2)).r, C=.008+.052*texture2D(uGrit,vec2(az*.45+.6,.45)).r+.008*texture2D(uGrit,vec2(az*9.,.9)).a;
-    vec3 mist=hex(214.,232.,206.); c=mix(c,mix(mist,hex(112.,168.,168.),clamp(h/A,0.,1.)),smoothstep(.002,-.002,h-A)); c=mix(c,mix(mist,hex(84.,148.,118.),clamp(h/B,0.,1.)),smoothstep(.002,-.002,h-B)); return mix(c,mix(mist,hex(70.,132.,82.),clamp(h/C,0.,1.)),smoothstep(.002,-.002,h-C)); }\n`;
-// Klein vlekkenplaatje voor lucht, heuvels en gras.
-function mottle() {
-  const N=128, sheets=[weave(N,[4,8,16,32],3),weave(N,[8,16,32,64],9)], data=new Uint8Array(N*N*4);
-  for (let i=0; i<N*N; i++) { for (let k=0; k<2; k++) data[i*4+k]=sheets[k][i]*255; data[i*4+3]=data[i*4+1]; }
-  const t=new THREE.DataTexture(data,N,N); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter; t.generateMipmaps=true; t.anisotropy=4; t.needsUpdate=true; return t;
-}
-// De grasgrond loopt door tot in de nevel aan de horizon. Het patroon zit vast aan het bos en schaalt dus mee; van veraf neemt een grover patroon het over.
-function meadow(root,uGrit) {
-  const at={ value:new THREE.Vector3() }, scale={ value:1 }, m=new THREE.MeshStandardMaterial({ roughness:1 });
-  m.onBeforeCompile=s=>{ Object.assign(s.uniforms,{ uGrit:{ value:uGrit },uAt:at,uScale:scale }); s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
-    s.fragmentShader=`varying vec3 vW; uniform sampler2D uGrit; uniform vec3 uAt; uniform float uScale; ${HEX}
-      float moss(vec2 p){ float l=log2(1./uScale)*.5, k=floor(l), f=smoothstep(0.,1.,l-k); vec2 q=p*.0035*exp2(-2.*(k-2.)); return mix(texture2D(uGrit,q).r*.6+texture2D(uGrit,q*3.7).g*.4,texture2D(uGrit,q*.25).r*.6+texture2D(uGrit,q*.925).g*.4,f); }\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      vec2 p=(vW.xz-uAt.xz)/uScale; float a=moss(p), b=texture2D(uGrit,p*.021).g; diffuseColor.rgb=mix(hex(52.,112.,58.),hex(150.,190.,88.),smoothstep(.34,.68,a))*(.86+.28*b);`).replace('#include <opaque_fragment>',`float far=length(vW-cameraPosition); outgoingLight=mix(outgoingLight,hex(214.,232.,206.),1.-exp(-max(0.,far-13.)*.034));
-      #include <opaque_fragment>`); }; m.customProgramCacheKey=()=>'ochtendgras';
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(600,600).rotateX(-Math.PI/2),m); mesh.frustumCulled=false; mesh.renderOrder=-3; root.add(mesh);
-  return to=>{ mesh.position.y=to.position.y; at.value.copy(to.position); scale.value=to.scale.x; };
-}
-/* Het bos: stengels van vier tot zeven meter, ieder een andere hoogte. Het heeft altijd dezelfde maat, dus je ziet de scheut er echt bovenuit groeien.
-   Links en rechts en ver naar achteren, met ruimte voor de scheut. */
-const STEMS=Array.from({ length:64 },(_,i)=>{ const row=i/63, z=-95-1250*row**1.5-40*rnd(i+4), x=(i<9?-170+i*42:(rnd(i*3+1)-.5)*(620+2300*row))+18*(rnd(i)-.5); return { x,z,w:(5+3*rnd(i+8))*(1+.5*row),q:(rnd(i+2)-.5)*.09,h:410+290*rnd(i*7+1) }; });
-
-/* Verder naar achteren en opzij gaat het bos door tot in de nevel: rijen platte stroken met stengels erop, ver weg steeds verder uit elkaar.
-   Ze komen pas in beeld als we zo ver achteruit gaan dat je anders voorbij de bosrand kijkt. */
-const REACH=900, TALL=760;
-function thicket() {
-  const w=512, h=432, c=document.createElement('canvas'), x=c.getContext('2d'); c.width=w; c.height=h; x.fillStyle='#000'; x.fillRect(0,0,w,h); // rood = dekking, groen = licht
-  const twice=(px,draw)=>{ for (const o of [-w,0,w]) { x.save(); x.translate(px+o,0); draw(); x.restore(); } };
-  for (let i=0; i<30; i++) { const px=(i+.8*rnd(i*3+5))*w/30, top=h*(.06+.40*rnd(i*7+2)), lean=(rnd(i+2)-.5)*26, g=70+110*rnd(i*5+1), r=2+1.5*rnd(i+9);
-    twice(px,()=>{ for (let k=0; k<9; k++) { const a=k/9, b=(k+1)/9; x.strokeStyle=`rgb(255,${g+(k%2)*16|0},0)`; x.lineWidth=r*2*(1-.35*a); x.beginPath(); x.moveTo(lean*a*a,h-(h-top)*a); x.lineTo(lean*b*b,h-(h-top)*b); x.stroke(); }
-      for (let k=0; k<22; k++) { const a=.38+.64*rnd(i*31+k), cx=lean*a*a, cy=h-(h-top)*a, q=(rnd(i*17+k*3)-.5)*3.4, L=16+20*rnd(i*13+k); x.save(); x.translate(cx,cy); x.rotate(q); x.fillStyle=`rgb(255,${40+170*rnd(i*11+k*7)|0},0)`; x.beginPath(); x.moveTo(0,0); x.quadraticCurveTo(3.6,L*.4,0,L); x.quadraticCurveTo(-3.6,L*.4,0,0); x.fill(); x.restore(); } }); }
-  const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.anisotropy=4; return t;
-}
-function woods(root) {
-  const pos=[], uv=[], index=[], strip=(a,b,z,i)=>{ const q=pos.length/3, o=rnd(i*3+1), t=TALL*(.9+.25*rnd(i+6)); pos.push(a,-2,z, b,-2,z, a,t,z, b,t,z); uv.push(a/REACH+o,0, b/REACH+o,0, a/REACH+o,1, b/REACH+o,1); index.push(q,q+1,q+2,q+1,q+3,q+2); };
-  const rows=[]; for (let z=300; z<110000; z*=1.16) rows.push(z); rows.reverse().forEach((z,i)=>strip(-2600-1.5*z,2600+1.5*z,-z,i)); // van ver naar dichtbij
-  [60,420,820,1300].forEach((z,i)=>{ strip(-7000,-1050-.1*z,z,i+60); strip(1050+.25*z,7000,z,i+70); });
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(index);
-  const shown={ value:0 }, m=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{ map:{ value:shapes.thicket },shown },
-    vertexShader:'varying vec2 vU; varying vec3 vW; void main(){ vU=uv; vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }',
-    fragmentShader:`uniform sampler2D map; uniform float shown; varying vec2 vU; varying vec3 vW; ${HEX} void main(){ vec3 t=texture2D(map,vU).rgb; float clear=exp(-max(0.,length(vW-cameraPosition)-13.)*.034), a=smoothstep(.12,.6,t.r)*shown*smoothstep(.0,.35,clear); if(a<.01) discard; vec3 c=mix(hex(40.,92.,54.),hex(136.,182.,92.),t.g/max(t.r,.2))*(.62+.45*vU.y); gl_FragColor=vec4(mix(hex(214.,232.,206.),c,clear),a);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }` });
-  const mesh=new THREE.Mesh(g,m); mesh.frustumCulled=false; mesh.renderOrder=-1; root.add(mesh); return v=>{ shown.value=v; mesh.visible=v>.01; };
-}
-
 export function bamboo(root,kit) {
-  shapes??={panda:panda(),twig:twig(),shoot:shoot(),sheath:sheath(),culm:culm(),leaf:join([[leaf(1,.085),'#ffffff']]),mottle:mottle(),thicket:thicket()};
-  const { group,mesh,batch }=kit, view={width:7.4,height:7.2,dir:[1.1,1.5,10],look:[0,0,0],halo:'#e8ffd8'};
-  const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), skin=matte(), two=matte({side:THREE.DoubleSide}), uGrit=shapes.mottle;
-  mood(root,{ sky:1.5,key:2.9,rim:1.3,skyColor:'#eafaf2',groundColor:'#7fa05e',keyColor:'#fff0cf',rimColor:'#fff2c0' });
-  dome(root,MORNING,{ uGrit:{ value:uGrit } }); const lawn=meadow(root,uGrit);
+  shapes??={panda:panda(),twig:twig(),shoot:shoot(),sheath:sheath(),culm:culm(),leaf:join([[leaf(1,.085),'#ffffff']])};
+  const { group,mesh,batch }=kit, view={width:7.4,height:7.2,dir:[1.1,1.5,10],look:[0,0,0],halo:'#7fe3b8'};
+  const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), skin=matte(), two=matte({side:THREE.DoubleSide});
+  // Zacht groen licht tussen de stengels: een bosbodem met blad en mos, en bamboe die in de nevel verdwijnt.
+  const SUN=V(5,9,4); mood(root,{ sky:1.25,skyColor:'#e6f4cf',groundColor:'#5d6a3a',key:3.0,keyColor:'#fff3c8',rim:1.6,rimColor:'#d8f0b0' }); sunlit(root,SUN,6);
+  const air=paddock({ sun:SUN,top:'#4f8a4a',mid:'#8fbe6c',low:'#dcebae',hills:['#d3e6a6','#c6dd98'],cover:3 }); air.sky(root);
+  air.land(all,{ key:'bosbodem',size:9000,bare:`vec2 k=vL.xz; float s=length(fwidth(k)); vec4 A=texture2D(uGrit,k*.0021), B=texture2D(uGrit,k*.0092), E=texture2D(uGrit,k*vec2(.034,.027)), G=texture2D(uGrit,k*vec2(.019,.046)+.3);
+    vec3 mos=mix(hex(62.,104.,44.),hex(132.,166.,74.),B.g*.7+E.a*.3), blad=mix(hex(120.,88.,50.),hex(206.,176.,112.),clamp(E.a*.45*smoothstep(3.,.3,s)+G.g*.75-.05,0.,1.)); c=mix(mos,blad,smoothstep(.40,.62,A.r*.6+B.r*.4)); c*=.82+.3*G.r;` });
+  const ver=air.dress({ key:'bamboe',options:{ vertexColors:false },glsl:`float v=fract(vL.y*26.+.5), ring=smoothstep(.06,.0,abs(v-.5)); vec3 c=mix(hex(74.,122.,52.),hex(128.,170.,78.),texture2D(uGrit,vec2(vW.x*.7,vL.y*.5)).r); diffuseColor.rgb*=mix(c,hex(196.,214.,140.),ring*.7);` });
+  const far=batch(all,new THREE.CylinderGeometry(.9,1,1,7,1,true).translate(0,.5,0),ver,150); far.update(150,(o,i)=>{ const q=i/150, r=230+3600*q**1.7, a=(rnd(i*3+1)-.5)*mixed(2.9,1.5,q); let x=Math.sin(a)*r*1.15; if (Math.abs(x-34)<50+.10*r) x=34+(x<34?-1:1)*(50+.10*r+60*rnd(i+6)); o.position.set(x,-2,-Math.cos(a)*r+(q<.2?40:0)); /* achter de scheut blijft het licht */ o.rotation.set((rnd(i+7)-.5)*.05,i,(rnd(i+2)-.5)*.09); o.scale.set(6.5+4*rnd(i+8),1900+900*rnd(i+4),6.5+4*rnd(i+8)); return ['#ffffff','#e3f0d4','#f4ffd8'][i%3]; });
   // Panda links. Hij groeit een beetje mee met de scheut, zodat hij niet verraadt hoe hoog die is.
   const bear=group(all,-58,0,0); bear.scale.setScalar(48); bear.rotation.y=.42;
-  mesh(bear,shapes.panda.body,skin); blot(bear,1.0,.95,'#0c2f26',.5,.012);
+  mesh(bear,shapes.panda.body,skin); blot(bear,1.0,.95,'#0c2f26',.62,.012);
   const head=group(bear,0,1.38,.12); mesh(head,shapes.panda.head,skin);
   const snack=mesh(bear,shapes.twig,two,.4,.98,.84); snack.rotation.set(.15,-.2,-.75); snack.scale.setScalar(.92);
-  const further=woods(all), wood=batch(all,shapes.culm,skin,STEMS.length), leaves=batch(all,shapes.leaf,two,STEMS.length*13), fade=new THREE.Color('#cfe3c4'), C=new THREE.Color(), tint=(c,z)=>C.set(c).lerp(fade,Math.min(.72,Math.max(0,-z-110)/1500));
-  wood.update(STEMS.length,(o,i)=>{ const s=STEMS[i]; o.position.set(s.x,-1,s.z); o.rotation.z=s.q; o.scale.set(s.w,s.h,s.w); return tint(i%2?'#c9dcc4':'#aecbb4',s.z); });
-  leaves.update(STEMS.length*13,(o,i)=>{ const s=STEMS[i%STEMS.length], h=s.h*(.40+.62*rnd(i*3)); o.position.set(s.x-s.q*h,h,s.z); o.rotation.set(1.1+.9*rnd(i+5),rnd(i*7)*6.28,0,'YXZ'); o.scale.setScalar((26+20*rnd(i+2))*(1+.35*Math.min(1,-s.z/900))); return tint(['#3f8a4a','#57a350','#2f7446','#76b757'][i%4],s.z); });
+  // Bosje bamboe achter de panda.
+  const stems=[]; for (let i=0; i<9; i++) stems.push([(i<6?-165:-52)+i*27+16*(rnd(i)-.5),-85-45*rnd(i+4),5.2+2.6*rnd(i+8),(rnd(i+2)-.5)*.1]);
+  const wood=batch(all,shapes.culm,skin,9), leaves=batch(all,shapes.leaf,two,150);
   const plant=group(all,34,0,14), stalk=mesh(plant,shapes.shoot,skin), wraps=batch(plant,shapes.sheath,two,26);
-  const soil=mesh(plant,new THREE.SphereGeometry(1,20,8,0,Math.PI*2,0,Math.PI/2),'#5b3a24'), shade=blot(plant,1,1,'#0c2f26',.45,.3);
-  let first=true;
+  const soil=mesh(plant,new THREE.SphereGeometry(1,20,8,0,Math.PI*2,0,Math.PI/2),'#5b3a24'), shade=blot(plant,1,1,'#0c2f26',.55,.3);
+  root.traverse(m=>{ if (m.isMesh&&!m.material.transparent&&m.material!==ver&&m.material.customProgramCacheKey?.().slice(0,3)!=='wei'&&m.material.type!=='ShaderMaterial') m.castShadow=m.receiveShadow=true; });
+  let tall=0;
+  function grove(high) {
+    if (Math.abs(high-tall)<1) return;
+    tall=high;
+    wood.update(9,(o,i)=>{ const [x,z,w,q]=stems[i]; o.position.set(x,-1,z); o.rotation.z=q; o.scale.set(w,2100*(.9+.25*rnd(i+1)),w); return i%2?'#e6f0d2':'#cfe2bd'; });
+    leaves.update(150,(o,i)=>{ const [x,z,,q]=stems[i%9], h=high*(.42+.62*rnd(i*3)); o.position.set(x-q*h,h,z); o.rotation.set(1.1+.9*rnd(i+5),rnd(i*7)*6.28,0,'YXZ'); o.scale.setScalar(26+20*rnd(i+2)); return ['#3f8a4a','#57a350','#2f7446','#76b757'][i%4]; });
+  }
   return {
     ...view,
-    set(n) { walk.set(tamed(n,3000,9000)); plant.visible=Boolean(n); },
+    set(n) { walk.set(tamed(n,700,1500)); plant.visible=Boolean(n); },
     update(t,dt) {
-      if (first) { first=false; const pool=root.parent.children.find(o=>o.isSprite); if (pool) pool.visible=false; }
-      // Een hoge scheut is ook dikker; zo blijft hij van ver goed te zien.
-      const n=walk.step(dt), show=n||60, wide=Math.max(.6,show<91?1.35*show**.42:8.98*(show/91)**.72), k=.1*show**.42;
-      further(smooth(110,620,show));
-      bear.position.x=34-Math.max(6,wide)-82*k;
+      air.u.uTime.value=t;
+      const n=walk.step(dt), show=n||60, wide=Math.min(9.5,Math.max(.6,1.35*show**.42)), k=.1*show**.42, top=Math.max(118,n*1.04);
+      bear.position.x=30-88*k; grove(Math.max(190,Math.min(420,top*1.2)));
       stalk.scale.set(wide,show,wide);
       const many=Math.min(26,Math.max(4,Math.round(5+show/42)));
       wraps.update(many,(o,i)=>{ const v=i/many, w=wide*(1-.24*v)*(v>.7?Math.sqrt(Math.max(.05,1-((v-.7)/.3)**2)):1), H=Math.min(show*.42,Math.max(show/many*1.35,wide*3.1)); o.position.set(0,v*(show-H*.86),0); o.rotation.y=i*2.62+.4; o.scale.set(w,H,w); return ['#ffffff','#f2e3cc','#e6efcf'][i%3]; });
@@ -162,9 +121,9 @@ export function bamboo(root,kit) {
       const look=n?Math.atan2(n-66*k,95*k):.05;
       head.rotation.set(-Math.max(-.32,Math.min(.62,look*.62))+.03*Math.sin(t*.7),(n?.42:0)+.08*Math.sin(t*.5),.06*Math.sin(t*.43),'YXZ');
       bear.scale.set(48*k,48*k*(1+.008*Math.sin(t*1.7)),48*k); snack.rotation.z=-.75+.05*Math.sin(t*2.6);
-      const X=bear.position.x, box=[X-50*k,X+46*k,0,98*k,-20*k,45*k], R=34+wide*1.5+14*Math.min(1,k);
-      frame(n?[box,[30-6*k,R,-4*k,n+4*k,0,24],[X-54*k,30+48*k,-6*k,60*k,-30*k,60*k]]:[[X-54*k,X+58*k,-4*k,102*k,-20*k,50*k]],n&&[[X-12*k,60*k,-6*k,96*k,0,30*k],.0,1]);
-      lawn(all);
+      const X=bear.position.x, box=[X-50*k,X+46*k,0,98*k,-20*k,45*k];
+      const size=frame(n?[box,[30-6*k,34+32*Math.min(1,k),-4*k,n+4*k,0,24],[X-54*k,30+48*k,-6*k,60*k,-30*k,60*k]]:[[X-54*k,X+58*k,-4*k,102*k,-20*k,50*k]],n&&[[X-12*k,60*k,-6*k,96*k,0,30*k],.0,1]);
+      air.u.uNear.value=(root.parent.userData.dist??13)+80*size; air.u.uHaze.value=1100*size;
     },
   };
 }
