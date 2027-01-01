@@ -4,6 +4,7 @@ import { bake } from '../craft.js';
 import { join, orb } from '../clay.js';
 import { clamp, rnd } from '../worlds.js';
 import { merge } from '../models.js';
+import { matte } from '../studio.js';
 
 const FRONT=72; // zo ver loopt de zolder naar voren: ook op een smal scherm blijft de kijker binnen
 export function belfry({ WIDE,TALL,BACK,T }) {
@@ -29,7 +30,7 @@ export function belfry({ WIDE,TALL,BACK,T }) {
     vertexShader:'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader:'varying vec2 q; void main(){ float a=smoothstep(0.,.28,q.x)*smoothstep(1.,.72,q.x)*smoothstep(0.,.25,q.y)*q.y; gl_FragColor=vec4(vec3(1.,.62,.30)*a*.20,1.); }' });
   const ray=new THREE.BufferGeometry(); { const p=[], uv=[], ix=[]; for (const [i,x] of [-5.5,-2.75,0,2.75,5.5].entries()) for (const k of [-.45,.45]) { const n=p.length/3; p.push(x+k-.55,4.7,BACK+.05, x+k+.55,4.7,BACK+.05, x+k-2.5,.05,BACK+4.6, x+k-.9,.05,BACK+4.6); uv.push(0,1,1,1,0,0,1,0); ix.push(n,n+2,n+1,n+1,n+2,n+3); } ray.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); ray.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); ray.setIndex(ix); }
-  return { stone,wood,beams(all) { all.add(new THREE.Mesh(timber,all.userData.paint??=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.9 }))); const r=new THREE.Mesh(ray,glow); r.renderOrder=3; all.add(r); } };
+  return { stone,wood,beams(all) { all.add(new THREE.Mesh(timber,all.userData.paint??=matte({ roughness:.9 }))); const r=new THREE.Mesh(ray,glow); r.renderOrder=3; all.add(r); } };
 }
 
 /* Een vlucht duiven, om de klok heen. Elke duif heeft één vaste baan; meer duiven verandert niets aan de eerste. */
