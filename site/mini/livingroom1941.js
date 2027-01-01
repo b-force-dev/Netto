@@ -19,23 +19,26 @@ const WIN={ x0:7.2,x1:15.6,y0:9.4,y1:20.6 }, CHAIR=[12.6,3.4];
 
 /* ---------- biljetten ----------
    Een algemeen dollarbiljet: krullen, een ovaal met een dollarteken en geen portret. */
-const face=()=>paint(512,220,(x)=>{ const g=x.createLinearGradient(0,0,512,220); g.addColorStop(0,'#d3dfba'); g.addColorStop(.5,'#ecf0d4'); g.addColorStop(1,'#c8d9b2'); x.fillStyle=g; x.fillRect(0,0,512,220); x.strokeStyle='#3f7a50'; x.lineWidth=7; x.strokeRect(14,14,484,192); x.lineWidth=2; x.strokeRect(25,25,462,170);
+const face=()=>paint(512,220,(x)=>{ const g=x.createLinearGradient(0,0,512,220); g.addColorStop(0,'#7fb870'); g.addColorStop(.5,'#b2d896'); g.addColorStop(1,'#78b06a'); x.fillStyle=g; x.fillRect(0,0,512,220); x.strokeStyle='#3f7a50'; x.lineWidth=7; x.strokeRect(14,14,484,192); x.lineWidth=2; x.strokeRect(25,25,462,170);
   x.globalAlpha=.5; x.lineWidth=1.6; for (let k=0;k<9;k++) { x.beginPath(); for (let i=0;i<=220;i++) { const a=i/220, px=30+a*452, py=110+Math.sin(a*tau*5+k*.7)*(26+k*5)*(1-.5*Math.cos(a*tau)); i?x.lineTo(px,py):x.moveTo(px,py); } x.stroke(); } x.globalAlpha=1;
   x.fillStyle='#e9f0d2'; x.beginPath(); x.ellipse(256,110,66,78,0,0,tau); x.fill(); x.lineWidth=6; x.stroke(); x.lineWidth=2; x.beginPath(); x.ellipse(256,110,56,68,0,0,tau); x.stroke(); x.fillStyle='#2f6b43'; x.textAlign='center'; x.textBaseline='middle'; x.font='bold 112px Georgia, serif'; x.fillText('$',256,116);
   for (const [px,py] of [[62,60],[450,60],[62,162],[450,162]]) { x.fillStyle='#2f6b43'; x.beginPath(); x.arc(px,py,27,0,tau); x.fill(); x.fillStyle='#eef2d8'; x.font='bold 36px Georgia, serif'; x.fillText('1',px,py+2); } });
-function noteGeo() { const g=new THREE.PlaneGeometry(NW,ND,14,3).rotateX(-Math.PI/2), p=g.attributes.position; for (let i=0;i<p.count;i++) { const q=p.getX(i)/NW*2; p.setY(i,.045*q*q+.018*Math.sin(q*3+1)); } g.computeVertexNormals(); return g; }
+// Een los biljet is iets dikker dan echt: dan zie je aan de rand van een stapel hoeveel er liggen.
+const THICK=.115;
+function noteGeo() { const g=new THREE.BoxGeometry(NW,THICK*.70,ND,14,1,1), p=g.attributes.position, n=g.attributes.normal, uv=g.attributes.uv; for (let i=0;i<p.count;i++) { const q=p.getX(i)/NW*2; if (Math.abs(n.getY(i))<.5) uv.setXY(i,.16,.91); p.setY(i,p.getY(i)+THICK*.35+.030*q*q); } g.computeVertexNormals(); return g; }
 // Een stapel bundels is één doos; de shader tekent per bundel de rand van het papier en de papieren wikkel.
 function stackSkin(map) {
   const m=new THREE.MeshStandardMaterial({ map,roughness:.86 }); m.onBeforeCompile=s=>{ s.vertexShader='varying vec3 vB, vF; varying float vK;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       vF=abs(normal); vK=length(instanceMatrix[1].xyz)/${NH}; vB=vec3(position.x*${NW},position.y*vK,position.z*${ND});`);
     s.fragmentShader='varying vec3 vB, vF; varying float vK; float hs(float n){ return fract(sin(n*91.7)*4375.85); }\n'+s.fragmentShader.replace('#include <map_fragment>',`float strap=1.-smoothstep(.135,.15,abs(vB.x)); vec3 band=mix(vec3(.80,.70,.50),vec3(.10,.24,.44),step(.10,abs(vB.x))*step(abs(vB.x),.13));
       if (vF.y>.5) { diffuseColor.rgb*=mix(texture2D(map,vMapUv).rgb,band,strap); } else { float y=vB.y, id=floor(y+.0001), f=fract(y), w=fwidth(y), gap=(smoothstep(.0,.10+w,f)*smoothstep(1.,.90-w,f)); gap=mix(gap,.80,smoothstep(.35,1.1,w));
-        float line=.90+.10*sin(f*62.)*(1.-smoothstep(.01,.05,w)); vec3 edge=vec3(.62,.70,.50)*(.84+.26*hs(id+floor(vB.x*0.)))*line; diffuseColor.rgb*=mix(edge,band*.92,vF.z>.5?strap:0.)*mix(.34,1.,gap); }`); };
+        float line=.90+.10*sin(f*62.)*(1.-smoothstep(.01,.05,w)); vec3 edge=vec3(.46,.62,.38)*(.84+.26*hs(id+floor(vB.x*0.)))*line; diffuseColor.rgb*=mix(edge,band*.92,vF.z>.5?strap:0.)*mix(.34,1.,gap); }`); };
   m.customProgramCacheKey=()=>'geldstapel'; return m;
 }
 
-// Vaste plek voor elk los biljet: hoe later, hoe verder van het midden; op wat er al ligt komt het een laagje hoger.
-const STREW=[]; for (let i=0;i<99;i++) { const r=Math.sqrt(i+.15), a=i*2.4+.5, x=clamp(-.55+Math.sin(a)*r*.60+.25*(rnd(i*3)-.5),-6.1,6.1), z=2.36+Math.cos(a)*Math.min(.92,.30+r*.13)+.10*(rnd(i*5)-.5); let up=0; for (const q of STREW) if (Math.abs(q[0]-x)<1.35&&Math.abs(q[1]-z)<.66) up=Math.max(up,q[2]+.024); STREW.push([x,z,up,(rnd(i*7+2)-.5)*.9]); }
+// Vaste plek voor elk los biljet: nette stapels voor het toestel. Er komt steeds een stapel bij, en elk biljet gaat op de stapel die het nodig heeft.
+const PLOTS=[[-.25,3.05],[1.60,2.95],[-2.10,2.98],[.65,2.10],[3.42,3.04],[-1.22,2.08],[-3.92,3.06],[2.52,2.12],[-3.06,2.10],[4.36,2.16]], STREW=[];
+{ const tall=PLOTS.map(()=>0), START=[0,1,3,6,10,15,21,28,36,45]; for (let i=0;i<99;i++) { let k=START.indexOf(i); if (k<0) { k=0; PLOTS.forEach((_,j)=>{ if (START[j]<=i&&tall[j]/(1.25-.05*j)<tall[k]/(1.25-.05*k)) k=j; }); } const [x,z]=PLOTS[k]; STREW.push([x+.12*(rnd(i*3)-.5),z+.08*(rnd(i*5)-.5),tall[k]++*THICK,(rnd(i*7+2)-.5)*.20+(rnd(k*9+4)-.5)*.24]); } }
 
 /* ---------- plekken voor de bundels ----------
    Elke stapel heeft een begin (key), een bodem en een hoogste stand. Zo zit er bij elk bedrag precies het goede aantal bundels in de kamer. */
@@ -115,9 +118,9 @@ export function firstAd(root,kit,item) {
 
   const walk=follow(6); let want=0, seen=-1, n=0, first=true, reach=0;
   function lay(v) {
-    n=v; const d=v?Math.max(1,Math.round(v)):0, b=Math.floor(d/100), few=d%100, room=P.room, rest=Math.max(0,b-room);
-    // Losse biljetten liggen los uitgestrooid. Het hoopje wordt langzaam breder en is bij geen enkel getal precies vol.
-    notes.count=few; for (let i=0;i<few;i++) { const [x,z,y,a]=STREW[i]; O.position.set(x,TOP+.015+y,z); O.rotation.set(0,a,0); O.scale.setScalar(1); O.updateMatrix(); notes.setMatrixAt(i,O.matrix); notes.setColorAt(i,tone.setScalar(.88+.12*rnd(i*3+1))); }
+    n=v; const d=v?Math.max(1,Math.round(v)):0, few=Math.min(d,99), b=Math.ceil((d-few)/100), room=P.room, rest=Math.max(0,b-room);
+    // Losse biljetten liggen op stapels (hooguit 99, de rest komt erbij als bundels van honderd, zodat meer geld er nooit als minder uitziet); er komt er steeds een bij, en de rij is bij geen enkel getal precies vol.
+    notes.count=few; for (let i=0;i<few;i++) { const [x,z,y,a]=STREW[i]; O.position.set(x,TOP+.005+y,z); O.rotation.set(0,a,0); O.scale.setScalar(1); O.updateMatrix(); notes.setMatrixAt(i,O.matrix); notes.setColorAt(i,tone.setScalar(.88+.12*rnd(i*3+1))); }
     P.fill(b,high); let c=0; reach=0; P.list.forEach((q,i)=>{ const h=high[i]; if (!h) return; O.position.set(q.x+(rnd(i+4)-.5)*.05,q.y+(q.y===0?.06:0),q.z+(rnd(i+9)-.5)*.04); O.rotation.set(0,(rnd(i+14)-.5)*.10,0); O.scale.set(NW,h*NH,ND); O.updateMatrix(); stacks.setMatrixAt(c,O.matrix); stacks.setColorAt(c++,tone.setScalar(.84+.16*rnd(i*3+1))); if (q.y===0||q.y>4.3&&q.y<4.5) reach=1; }); stacks.count=c;
     for (const m of [notes,stacks]) { m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; }
     hill.visible=rest>0; if (rest) { const r=Math.cbrt(rest*100*PER/.49); hill.scale.setScalar(r); hill.position.set(62+.25*r,-12,-190-1.0*r); }
@@ -126,7 +129,7 @@ export function firstAd(root,kit,item) {
   const lead=closein(scene,wide=>{
     const tall=smooth(1.05,.6,wide), strip=smooth(.45,.25,wide), full=smooth(3e4,6e5,n), near=n?1-smooth(9,90,n):0, b=n?0:1;
     if (!n) return { points:tall>.5?[[-mix(4.4,3.1,strip),3.1,3.4],[mix(4.4,3.1,strip),3.1,3.4],[0,13.0,-1.2]]:[[-10.4,4,-1.6],[7.4,4,3],[0,2.5,4],[-9.4,15.6,-1.6]],turn:-.20,up:.09,pad:.98 };
-    const points=[[-3.4,TOP-.7,3.7],[3.4,TOP-.7,3.7],[-2.4,TOP+7.9,-1],[2.4,TOP+7.9,-1]]; const wideRow=n>=5?Math.min(6.4,1.6+.50*Math.sqrt(n)):0; if (wideRow) for (const s of [-1,1]) points.push([s*wideRow,TOP,2.5]);
+    const points=[[-3.4,TOP-.7,3.7],[3.4,TOP-.7,3.7],[-2.4,TOP+7.9,-1],[2.4,TOP+7.9,-1]]; const wideRow=n>=5?Math.min(mix(5.3,6.4,smooth(100,900,n)),2.0+.50*Math.sqrt(n)):0; if (wideRow) for (const s of [-1,1]) points.push([s*wideRow,TOP,2.5]);
     if (full) { const X=mix(6.4,strip>.5?4.6:tall>.5?10.5:18.2,full); points.push([-X,mix(TOP,1.0,full),mix(3,7,full)],[X,mix(TOP,1.0,full),mix(3,7,full)],[0,mix(TOP+8,strip>.5?14:23,full),-1]); if (tall>.5&&strip<.5) points.push([13.5*full,16*full+8*(1-full),mix(0,BACK,full)]); }
     return { points,turn:mix(mix(-.16,-.10,1-near),.02,full),up:mix(mix(.16,.20,1-near),.13,full),pad:.95 };
   },P2=>{ P2.y=clamp(P2.y,1,HIGH-.8); P2.x=clamp(P2.x,-SIDE+1,SIDE-1); });
