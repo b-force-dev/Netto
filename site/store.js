@@ -8,6 +8,8 @@ function offline() {
   available = false;
   document.documentElement.dataset.storage = 'off';
 }
+// Is de opslag uit of vol? Dan staat dat al op het startscherm, vóór iemand een Daily speelt.
+try { localStorage.setItem(prefix + 'test', ' '.repeat(500)); localStorage.removeItem(prefix + 'test'); } catch { if (globalThis.document) offline(); }
 export const canSave = () => available;
 // Een uitslag zonder score of tijdstip is kapot. Die dag telt dan als nog niet gespeeld.
 const broken = (key, value) => key.startsWith('result.') && !(Number.isFinite(value?.when) && Number.isFinite(value.score));
