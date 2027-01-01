@@ -165,7 +165,7 @@ export function savanna(root,kit,item) {
       go('sad',n?1-smooth(.4,1.45,l):0); go('joy',n?smooth(1.5,4.2,l):0); go('fat',n?mix(-.5,1.5,smooth(0,5,l)):0); go('eat',n>5&&!on?1:0); go('up',on); go('sea',n?smooth(5,8,l):0);
       r=s.r; h=s.h;
       // De hoop ligt voor de slurf en groeit van hem af naar links achter. Wordt het een berg, dan staat hij op de top.
-      const turn=smooth(.8,4,r), dx=mix(WAY.x,-.93,turn), dz=mix(WAY.z,-.37,turn), dl=Math.hypot(dx,dz), far=Math.max(r,.5);
+      const turn=smooth(.8,4,r), dx=mix(WAY.x,mix(-.93,-.82,smooth(2.5,6,r)),turn), dz=mix(WAY.z,mix(-.37,-.57,smooth(2.5,6,r)),turn), dl=Math.hypot(dx,dz), far=Math.max(r*(1+.07*smooth(2.5,6,r)),.5);
       cx=mix(SPOT.x+WAY.x*2.42+dx/dl*far,SPOT.x-.2,s.on); cz=mix(SPOT.z+WAY.z*2.42+dz/dl*far+.62*(1-smooth(.4,.9,r)),SPOT.z-.1,s.on);
       const few=n>0&&n<=FEW?n:0, key=[r.toFixed(3),h.toFixed(3),cx.toFixed(3),cz.toFixed(3),few].join();
       sticks.visible=n>0;
@@ -179,7 +179,7 @@ export function savanna(root,kit,item) {
       swell(s.fat);
       beast.pose(0,0,s.up*.8,dt?t:.9,{ length:2.2,nod:s.sad*.27+s.eat*(.1-.12*tuck),look:mix(.17,-.06,s.sad),wide:mix(.32+s.joy*.5,-.6,s.sad),sway:1-.75*Math.max(s.sad,s.eat),tuck:tuck*.86 });
       // Wat er in beeld moet: kop, oor, rug, staart, slurf, poten en de maaltijd.
-      let i=0; const put=(x,y,z)=>pts[i++].set(x,y,z), along=(f,y,side=0)=>put(SPOT.x+WAY.x*f+WAY.z*side,ground+y,SPOT.z+WAY.z*f-WAY.x*side), m=mix(.85,.42,smooth(2.5,6.5,r))*(1-s.on);
+      let i=0; const put=(x,y,z)=>pts[i++].set(x,y,z), along=(f,y,side=0)=>put(SPOT.x+WAY.x*f+WAY.z*side,ground+y,SPOT.z+WAY.z*f-WAY.x*side), m=1.10*(1-s.on);
       along(1.7,3.45); along(2.95,1.7,.4); along(3.05,mix(.25,1.4,s.on),.2); along(-2.1,2.3); along(1.2,mix(0,.5,s.on),.6); along(-1.2,mix(0,.5,s.on),.6);
       put(mix(Math.min(-2.2,cx-r*m),-3.4-r*.13,s.on),ground*(1-s.on)+s.on*(ground-.5-h*.13),mix(cz+r*.3,0,s.on));
       put(mix(Math.min(-1.9,cx),SPOT.x,s.on),mix(h*1.06+.1,ground+4.3,s.on),mix(cz,0,s.on));

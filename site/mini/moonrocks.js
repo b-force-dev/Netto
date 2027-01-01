@@ -140,14 +140,14 @@ export function moonrocks(root,kit,item) {
     const big=R/Math.sqrt(EXACT)*1.62;
     piles.forEach((b,k)=>b.update(Math.max(0,Math.ceil((c-k)/4)),(o,j)=>{ const i=j*4+k, [x,y,z,s]=shapes.spots[i], pop=Math.min(1,n-i); let px=x, py=y, pz=z, q=s; if (mix>0) { const a=i*2.399963, r=R*Math.sqrt((i+.5)/EXACT)*1.03, X=Math.sin(a)*r, Z=Math.cos(a)*r, S=big*(.65+.75*rnd(i*7)**2); px+=(X-x)*mix; pz+=(Z-z)*mix; py+=(rise(X,Z,R)+S*.2-y)*mix; q+=(S-s)*mix; } o.position.set(px,py+(1-pop)*.35,pz); o.rotation.set(rnd(i)*6,rnd(i*3)*6,rnd(i*5)*6); o.scale.setScalar(q*Math.max(.05,pop)); const g=.8+.32*rnd(i*9); return tone.setRGB(g*1.0,g*.985,g*(1+.05*rnd(i))).getHex(); }));
   }
-  const ship=[-3.5,3.5,0,6.7,-2.6,3.6], near=[-2.75,1.1,0,2.5,3.3,5.2], boxes=[ship,ship];
+  const ship=[-3.5,3.5,0,6.7,-2.6,3.6], boxes=[ship,ship]; // de hele lander staat altijd in beeld
   return {
     height:6.9,width:7.4,dir,look:[0,.05,0],halo:'#8d7bff',
     set(n) { want=n; if (!n) now=0; },
     update(t,dt) {
       glow(); const k=first?1:glide(dt,5); first=false; if (want>40&&now>20) now*=(want/now)**k; else now+=(want-now)*k; if (Math.abs(want-now)<.02*Math.max(1,want*.01)) now=want;
       zoom+=((want?1:0)-zoom)*(dt?glide(dt,3.2):1); if (now!==drawn) { drawn=now; draw(now); }
-      const l=Math.log10(1+now), F=1+1.25*smooth(1.2,3,l)*(1-smooth(3.4,4.8,l)), k2=zoom*(.34+.6*(1-smooth(.2,2.9,l)))*(1-smooth(1.9,4.3,l)), x=HEAP[0], z=HEAP[1], q=R*F*1.05, tiny=.6*(1-smooth(.5,2.1,l)); near[0]=-2.75+1.0*tiny; near[1]=x+Math.max(1.05-.5*tiny,q); near[2]=0; near[3]=1.9-1.1*tiny; near[4]=3.5+.7*tiny; near[5]=z+Math.max(.35,q); boxes[0]=ship.map((v,i)=>v+(near[i]-v)*k2); boxes[1]=[x-q*.8,x+q*.8,0,R*F*.42,z-q,z+q*.7]; heap.scale.setScalar(F); frame(want||zoom>.01?boxes:[ship]); globe.material.uniforms.time.value=t; globe.rotation.y=t*.02;
+      const l=Math.log10(1+now), F=1+(3.9-.82*Math.min(l,3)+2.6*(1-smooth(0,1.1,l)))*(1-smooth(3.4,4.8,l)), x=HEAP[0], q=R*F*1.05, z=HEAP[1]+.5*Math.max(0,q-1)*(1-smooth(3.4,4.8,l)); boxes[1]=[x-q*.8,x+q*.8,0,R*F*.42,z-q,z+q*.7]; heap.scale.setScalar(F); heap.position.z=z; frame(want||zoom>.01?boxes:[ship]); globe.material.uniforms.time.value=t; globe.rotation.y=t*.02;
     },
   };
 }
