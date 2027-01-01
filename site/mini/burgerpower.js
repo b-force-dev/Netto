@@ -8,8 +8,8 @@ import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { HEX, dome, grit, lens, shadows } from './optics.js';
 import { tau } from './kit.js';
-import { GLOW, SKY, bay } from './nightbay.js';
-import { fullBurger, paper } from './fullburger.js';
+import { GLOW, SKY, bay, bayPieces } from './nightbay.js';
+import { burgerPieces, fullBurger, paper } from './fullburger.js';
 import { earthBall } from './planets.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, SUNLIKE=7.15;
@@ -58,12 +58,12 @@ function heavens(parent,u,mid) {
   return { step(t) { for (const p of all) { spot(p.R,p.a+t*p.w,p.m.position); p.m.rotation.y=t*.2+p.a; } spot(2.70,1.05+t*.18,home.all.position); sun.copy(mid).sub(home.all.position).normalize(); home.sync(); belt.rotation.set(tip,t*.045,0); } };
 }
 
-export function burgerPower(root,kit,item) {
+export function* burgerPower(root,kit,item) {
   const scene=root.parent, u={ uTime:{ value:0 },uGrit:{ value:grit() },uReach:{ value:-50 },uPower:{ value:0 },uTown:{ value:0 },uWide:{ value:0 },uHot:{ value:0 },uSpace:{ value:0 } }; scene.fog=null;
   dome(root,SKY.replace('vec3 heaven(vec3 d){','uniform float uSpace; vec3 heaven(vec3 d){ if (uSpace>.5) { vec3 sp=d*40., id=floor(sp); float b=fract(sin(dot(id,vec3(12.9898,78.233,37.719)))*43758.5453), e=fract(b*91.7); return hex(8.,8.,22.)+hex(96.,48.,82.)*.35*smoothstep(.42,.8,texture2D(uGrit,vec2(atan(d.x,-d.z)*.3+.2,d.y*.8)).r)+hex(40.,60.,120.)*.3*smoothstep(.45,.8,texture2D(uGrit,vec2(atan(d.x,-d.z)*.4,d.y*.9+.4)).g)+vec3(1.,.95,.88)*smoothstep(.085,.0,length(fract(sp)-.3-.4*vec3(e,fract(e*37.),fract(e*71.)))/(.25+.6*b*b*b))*step(.35,b); }'),u);
   const [hemi,key,rim]=scene.children.filter(o=>o.isLight), here=kit.group(root), space=kit.group(root); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.bias=-.0006; key.shadow.normalBias=.012; key.shadow.radius=4; Object.assign(key.shadow.camera,{ left:-3.4,right:3.4,top:3.4,bottom:-3.4,near:1,far:24 }); key.shadow.camera.updateProjectionMatrix(); scene.add(key.target);
   rim.castShadow=true; rim.shadow.mapSize.set(1024,1024); rim.shadow.bias=-.0006; rim.shadow.normalBias=.012; rim.shadow.radius=4; Object.assign(rim.shadow.camera,{ left:-3.4,right:3.4,top:3.4,bottom:-3.4,near:1,far:24 }); rim.shadow.camera.updateProjectionMatrix();
-  const world=bay(here,u); counter(here,u); bulbs(here,world); const wrap=paper(here,u), plug=lead(here), string=twine(here), burger=fullBurger(root,u), sky=heavens(space,u,V(0,.62,0));
+  yield; const world=yield* bay(here,u); counter(here,u); yield; bulbs(here,world); yield; const wrap=paper(here,u); yield; const plug=lead(here), string=twine(here); yield; const burger=yield* fullBurger(root,u); yield; const sky=heavens(space,u,V(0,.62,0)); yield;
   const lamp=new THREE.PointLight('#ffa14a',0,9,1.6); here.add(lamp);
   const see=lens(scene,item,{ near:.1,far:9000,room:.94 }), put=(x,y,z)=>see.put(x,y,z); let n=0, first=true, out=null; const s={ l:0,c:0,open:0 };
   return { width:6,height:4,dir:[.15,.05,1],look:[.6,.9,0],
@@ -86,3 +86,4 @@ export function burgerPower(root,kit,item) {
       }
     }};
 }
+burgerPower.pieces=[grit,...bayPieces,...burgerPieces];

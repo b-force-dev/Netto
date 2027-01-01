@@ -7,6 +7,7 @@ import { tau } from './kit.js';
 import { mood } from './growth.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
+import { herds, sectors, slicesOf } from './sectors.js';
 import { air, heaven, plain, grasses, trees, earth, leafy, sprig, branch, tuft, hills, veldPieces } from './bushveld.js';
 
 const SPOT=V(.35,0,-.35), YAW=-.92, WAY=V(Math.sin(YAW),0,Math.cos(YAW));
@@ -68,7 +69,7 @@ function mud(skin,mark,y,z,size,turn) {
   return new THREE.Mesh(g,new THREE.MeshStandardMaterial({ color:'#c9a681',roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4 }));
 }
 
-export function savanna(root,kit,item) {
+export function* savanna(root,kit,item) {
   const scene=root.parent;
   heaven(root);
   mood(root,{ sky:1.35,skyColor:'#d9c9e6',groundColor:'#b98352',key:9.5,keyColor:'#ffb968',rim:1.25,rimColor:'#ffd9c2' });
@@ -76,11 +77,11 @@ export function savanna(root,kit,item) {
   fill.position.set(-3.5,5,9);
   sun.castShadow=true; sun.shadow.mapSize.set(1536,1536); sun.shadow.bias=-.0008; sun.shadow.normalBias=.03; sun.shadow.radius=4; scene.add(sun.target);
 
-  plain(root);
-  trees(root,[[-15,-27,1.1,.4],[12.5,-27,1.1,2],[-24,-40,1.05,1],[3,-52,1,3.1],[25,-46,1.2,.2],[-46,-66,1.1,2.4],[-13,-70,1,1.9],[44,-74,1.2,.9],[17,-88,1,2.7]]);
-  const grass=grasses(root,7800,(x,z)=>{ const d=Math.hypot(x-SPOT.x,z-SPOT.z); return clamp(smooth(6.5,2.2,d)*.95+smooth(1.5,3.5,z)*smooth(9,4,Math.abs(x))*.55); });
+  yield; sectors(plain(root),slicesOf(12));
+  yield; trees(root,[[-15,-27,1.1,.4],[12.5,-27,1.1,2],[-24,-40,1.05,1],[3,-52,1,3.1],[25,-46,1.2,.2],[-46,-66,1.1,2.4],[-13,-70,1,1.9],[44,-74,1.2,.9],[17,-88,1,2.7]]);
+  yield; herds(grasses(root,7800,(x,z)=>{ const d=Math.hypot(x-SPOT.x,z-SPOT.z); return clamp(smooth(6.5,2.2,d)*.95+smooth(1.5,3.5,z)*smooth(9,4,Math.abs(x))*.55); }),slicesOf(14),.5);
 
-  const range=hills(root);
+  yield; const range=hills(root); yield;
   const beast=makeTusker(), body=beast.g, skins=body.children.filter(m=>m.isSkinnedMesh), swell=belly(skins[0]);
   body.position.copy(SPOT); body.rotation.y=YAW; root.add(body);
   body.traverse(m=>{ if (m.isMesh) m.castShadow=m.receiveShadow=true; });
@@ -88,6 +89,7 @@ export function savanna(root,kit,item) {
   const green=leafy({ glow:.42,misty:.12 }), bite=new THREE.Mesh(tuft(),green); bite.castShadow=true; beast.trunk.tip.add(bite);
   bite.rotation.x=Math.PI/2; bite.position.set(0,-.02,.03);
 
+  yield;
   /* De hoop: een vaste huid van blad met losse plukken en takken erop. */
   const RINGS=34, SPAN=72, geo=new THREE.BufferGeometry(), skin=new THREE.Mesh(geo,earth(true,.12)), idx=[];
   geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RINGS+1)*SPAN*3),3));

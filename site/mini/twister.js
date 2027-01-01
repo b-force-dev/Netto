@@ -6,6 +6,7 @@ import { bake } from '../craft.js';
 import { wire } from '../clay.js';
 import { matte } from '../studio.js';
 import { tau } from './kit.js';
+import { portions } from './portions.js';
 import { mood } from './growth.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
@@ -65,49 +66,54 @@ function shards(root,u,own,count) {
   m.frustumCulled=false; root.add(m); return m;
 }
 // Een esdoornblad met nerven en een steel, dat vlak voor de camera ronddraait.
-const leafShape=()=>{ const half=[[0,-.42],[.05,-.30],[.17,-.33],[.30,-.42],[.29,-.31],[.40,-.27],[.35,-.19],[.47,-.10],[.62,-.10],[.55,-.01],[.64,.10],[.51,.10],[.47,.20],[.36,.12],[.24,.08],[.27,.24],[.34,.36],[.23,.35],[.20,.46],[.12,.42],[.06,.55],[0,.72]], pts=[...half,...half.slice(1,-1).reverse().map(([x,y])=>[-x,y])];
+function* leafShape() { const half=[[0,-.42],[.05,-.30],[.17,-.33],[.30,-.42],[.29,-.31],[.40,-.27],[.35,-.19],[.47,-.10],[.62,-.10],[.55,-.01],[.64,.10],[.51,.10],[.47,.20],[.36,.12],[.24,.08],[.27,.24],[.34,.36],[.23,.35],[.20,.46],[.12,.42],[.06,.55],[0,.72]], pts=[...half,...half.slice(1,-1).reverse().map(([x,y])=>[-x,y])];
   const N=30, p=[], c=[], k=new THREE.Color(), hub=[0,-.34], rib=[[0,.72],[.62,.03],[-.62,.03],[.38,-.38],[-.38,-.38]], n=pts.length;
   const vein=(x,y)=>Math.min(...rib.map(([X,Y])=>{ const dx=X-hub[0], dy=Y-hub[1], q=clamp(((x-hub[0])*dx+(y-hub[1])*dy)/(dx*dx+dy*dy)); return Math.hypot(x-hub[0]-dx*q,y-hub[1]-dy*q)+.02*q; }));
-  const put=(x,y)=>{ const v=vein(x,y); p.push(x,y,.5*x*x+.30*y*y-.05*Math.min(1,v*9)); k.set('#c8481f').lerp(new THREE.Color('#e88f2e'),clamp(1.3-Math.hypot(x,y+.3)*1.25)).lerp(new THREE.Color('#f7cf7a'),v<.02?.8:0); c.push(k.r,k.g,k.b); };
-  for (let i=0; i<n; i++) { const a=pts[i], b=pts[(i+1)%n]; for (let j=0; j<N; j++) for (const [e,f] of [[0,0],[1,1],[1,0],[0,0],[0,1],[1,1]]) { const w=(j+e)/N, q=f; const X=a[0]+(b[0]-a[0])*q, Y=a[1]+(b[1]-a[1])*q; put(hub[0]+(X-hub[0])*w,hub[1]+(Y-hub[1])*w); } }
+  const RED=new THREE.Color('#c8481f'), GOLD=new THREE.Color('#e88f2e'), PALE=new THREE.Color('#f7cf7a');
+  const put=(x,y)=>{ const v=vein(x,y); p.push(x,y,.5*x*x+.30*y*y-.05*Math.min(1,v*9)); k.copy(RED).lerp(GOLD,clamp(1.3-Math.hypot(x,y+.3)*1.25)).lerp(PALE,v<.02?.8:0); c.push(k.r,k.g,k.b); };
+  for (let i=0; i<n; i++) { if (i%4===3) yield; const a=pts[i], b=pts[(i+1)%n]; for (let j=0; j<N; j++) for (const [e,f] of [[0,0],[1,1],[1,0],[0,0],[0,1],[1,1]]) { const w=(j+e)/N, q=f; const X=a[0]+(b[0]-a[0])*q, Y=a[1]+(b[1]-a[1])*q; put(hub[0]+(X-hub[0])*w,hub[1]+(Y-hub[1])*w); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); g.computeVertexNormals();
-  const stem=wire([[0,-.36,0],[.03,-.58,.04],[.10,-.80,.13]],.013,5,8).toNonIndexed(), S=stem.attributes.position.count; stem.setAttribute('color',new THREE.Float32BufferAttribute(Array.from({ length:S },()=>new THREE.Color('#a8432a').toArray()).flat(),3)); return merge([g,stem]); };
+  yield; const stem=wire([[0,-.36,0],[.03,-.58,.04],[.10,-.80,.13]],.013,5,8).toNonIndexed(), S=stem.attributes.position.count; stem.setAttribute('color',new THREE.Float32BufferAttribute(Array.from({ length:S },()=>new THREE.Color('#a8432a').toArray()).flat(),3)); return merge([g,stem]);
+}
 const merge=list=>{ const g=new THREE.BufferGeometry(); for (const [k,n] of [['position',3],['normal',3],['color',3]]) g.setAttribute(k,new THREE.Float32BufferAttribute(list.flatMap(q=>[...q.attributes[k].array]),n)); return g; };
 
-export function twister(root) {
+const stock=portions({ leaf:leafShape });
+export function* twister(root) {
+  const on=P.farm();
   const scene=root.parent, u=P.weather(), clod=new THREE.Group();
   P.heaven(root,u); root.add(clod);
   mood(root,{ sky:1.55,skyColor:'#a9bbdc',groundColor:'#8a6a48',key:5.2,keyColor:'#ffd196',rim:.9,rimColor:'#9fb6e6' });
   const [,sun]=scene.children.filter(o=>o.isLight), S=sun.shadow.camera;
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.normalBias=.06; sun.shadow.radius=3; Object.assign(S,{ left:-29,right:29,top:29,bottom:-29,near:20,far:150 }); S.updateProjectionMatrix(); scene.add(sun.target);
 
-  const earth=P.land(root,clod,u), skin=P.dusty(matte({ side:THREE.DoubleSide }),u);
-  const put=(parent,g,x=0,y=0,z=0,mat=skin)=>{ const m=new THREE.Mesh(g,mat); m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; parent.add(m); return m; };
+  const earth=yield* P.land(root,clod,u), skin=P.dusty(matte({ side:THREE.DoubleSide }),u);
+  yield; const put=(parent,g,x=0,y=0,z=0,mat=skin)=>{ const m=new THREE.Mesh(g,mat); m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; parent.add(m); return m; };
   const [hx,hz]=P.HOUSE, [bx,bz]=P.BARN;
-  put(clod,P.house(),hx,0,hz); put(clod,P.barn(),bx,0,bz); put(clod,P.tower(),P.MILL[0],0,P.MILL[1]); put(clod,P.fences()); put(clod,P.trunk(),P.TREE[0],0,P.TREE[1]);
-  const wheel=put(clod,P.wheel(),P.MILL[0],P.HUB,P.MILL[1]+.6), foliage=P.leaves(clod,u);
+  put(clod,on.house,hx,0,hz); put(clod,on.barn,bx,0,bz); put(clod,on.tower,P.MILL[0],0,P.MILL[1]); put(clod,on.fences); put(clod,on.trunk,P.TREE[0],0,P.TREE[1]);
+  const wheel=put(clod,on.wheel,P.MILL[0],P.HUB,P.MILL[1]+.6), foliage=yield* P.leaves(clod,u);
   const inside=(x,z)=>Math.hypot(x,z)<P.rim(Math.atan2(x,z))-.3, free=(x,z)=>P.bare(x,z)>.35&&Math.hypot(x-7.4,z-15.5)>1.7;
-  P.wheat(clod,u,2300,(a,b)=>{ const x=(a-.5)*50, z=-13+38*b; return z<-13||!inside(x,z)||!free(x,z)?null:[x,z]; });
-  P.wheat(root,u,1500,(a,b)=>{ const z=11+30*b, x=(a-.5)*(74-z*.7); return inside(x,z)||!free(x,z)||z<14&&Math.abs(x)<26?null:[x,z,1.08]; });
-  P.shaft(root,u);
+  yield* P.wheat(clod,u,2300,(a,b)=>{ const x=(a-.5)*50, z=-13+38*b; return z<-13||!inside(x,z)||!free(x,z)?null:[x,z]; });
+  yield* P.wheat(root,u,1500,(a,b)=>{ const z=11+30*b, x=(a-.5)*(74-z*.7); return inside(x,z)||!free(x,z)||z<14&&Math.abs(x)<26?null:[x,z,1.08]; });
+  yield; P.shaft(root,u);
 
   // Waslijn schuin voor het huis.
   const line=new THREE.Group(); line.position.set(-9.8,0,8.2); line.rotation.y=.38; clod.add(line);
   put(line,bake((g,k)=>{ for (const s of [-1,1]) { k.box(g,'#d9cfba',s*4.7,1.35,0,.16,2.7,.16); k.box(g,'#d9cfba',s*4.7,2.55,0,.14,.14,1.2); } k.curve(g,'#efe8da',[[-4.7,2.6,0],[0,2.42,0],[4.7,2.6,0]],.02); }));
-  const flap={ value:0 }, cloths=[['#f7f1e4',-3.2,0],['#c23a2b',-.95,1],['#dfe8f2',1.1,0],['#f2dca4',3.6,0]].map(([c,x,kind],i)=>{ const m=P.loose(u,c), b=m.onBeforeCompile; m.onBeforeCompile=(s,r)=>{ b(s,r); s.uniforms.flap=flap; }; const q=put(line,P.cloth(kind),x,2.45,0,m); q.frustumCulled=false; return q; });
+  yield; const flap={ value:0 }, cloths=[['#f7f1e4',-3.2,0],['#c23a2b',-.95,1],['#dfe8f2',1.1,0],['#f2dca4',3.6,0]].map(([c,x,kind],i)=>{ const m=P.loose(u,c), b=m.onBeforeCompile; m.onBeforeCompile=(s,r)=>{ b(s,r); s.uniforms.flap=flap; }; const q=put(line,P.cloth(kind),x,2.45,0,m); q.frustumCulled=false; return q; });
 
   /* Wat losraakt: rustplek, vanaf welke wind, en de baan om de slurf. */
-  const flying=[
+  yield; const flying=[
     ...cloths.map((m,i)=>({ m,home:m,from:1.78+.07*i,r:12+i*2,y:12+i*3,a:.95+i*tau/4,s:1.5 })),
-    { m:put(root,P.cow()),rest:[7.4,0,15.5],turn:-1.05,from:2.02,r:17,y:16.5,a:.95-tau/8,s:1.9 },
-    { m:put(root,P.tractor()),rest:[-1.6,0,1.2],turn:-.45,from:2.14,r:20,y:10.5,a:.95+tau*3/8,s:1.7 },
-    { m:put(root,P.houseRoof()),rest:[hx,P.WALL+.15,hz],turn:0,from:2.98,r:20,y:19,a:.95-tau*3/8,s:1 },
-    { m:put(root,P.barnRoof()),rest:[bx,5.35,bz],turn:0,from:2.46,r:21,y:22,a:.95+tau/8,s:.95 },
+    { m:put(root,on.cow),rest:[7.4,0,15.5],turn:-1.05,from:2.02,r:17,y:16.5,a:.95-tau/8,s:1.9 },
+    { m:put(root,on.tractor),rest:[-1.6,0,1.2],turn:-.45,from:2.14,r:20,y:10.5,a:.95+tau*3/8,s:1.7 },
+    { m:put(root,on.houseRoof),rest:[hx,P.WALL+.15,hz],turn:0,from:2.98,r:20,y:19,a:.95-tau*3/8,s:1 },
+    { m:put(root,on.barnRoof),rest:[bx,5.35,bz],turn:0,from:2.46,r:21,y:22,a:.95+tau/8,s:.95 },
     // Hoe harder het waait, hoe meer koeien.
-    ...[[-4.5,14.5,2.30,15,8,.30],[13.2,10.5,2.64,23,14,.57],[-14.5,11,2.82,17,25,.80],[3.2,8.6,3.16,24,20,.02]].map(([x,z,from,r,y,a],i)=>({ m:put(root,P.cow()),rest:[x,0,z],turn:i*1.9,from,r,y,a:.95+a*tau,s:1.7 })),
+    ...[[-4.5,14.5,2.30,15,8,.30],[13.2,10.5,2.64,23,14,.57],[-14.5,11,2.82,17,25,.80],[3.2,8.6,3.16,24,20,.02]].map(([x,z,from,r,y,a],i)=>({ m:put(root,on.cow),rest:[x,0,z],turn:i*1.9,from,r,y,a:.95+a*tau,s:1.7 })),
   ];
   for (const f of flying.slice(0,4)) { const at=line.localToWorld(V(f.m.position.x,2.45,0)); line.updateMatrixWorld(true); at.copy(V(f.m.position.x,2.45,0)).applyMatrix4(line.matrixWorld); f.rest=at.toArray(); f.turn=.38; root.add(f.m); }
 
+  yield;
   // Kleinere kluiten land die ver boven de duizenden ook meegaan.
   const chunks=new THREE.InstancedMesh(earth.chunk,earth.earth.material,6), lids=new THREE.InstancedMesh(earth.top.geometry,earth.top.material,6); for (const m of [chunks,lids]) { m.count=0; m.frustumCulled=false; root.add(m); }
 
@@ -115,10 +121,10 @@ export function twister(root) {
   const tube=[funnel(root,u,own,0),funnel(root,u,own,1)], cloud={ ring:{ value:V(8,10,5) },power:{ value:0 },tint:{ value:new THREE.Color('#c79b6b') } }, skirt=dust(root,u,cloud,90), bits={ field:{ value:V(10,20,1) } }, wood=shards(root,u,bits,420);
   for (const m of [...tube,skirt,wood]) m.position.set(AXIS[0],0,AXIS[1]);
   // De stofhoos op het erf.
-  const small={ sand:{ value:.92 },size:{ value:V(.3,1.6,6) },reach:{ value:1 },power:{ value:0 },sway:{ value:1.1 },tint:{ value:new THREE.Color('#e2b27a') } }, devil=funnel(root,u,small,0), puffs={ ring:{ value:V(1,1,.6) },power:{ value:0 },tint:{ value:new THREE.Color('#eec08a') } }, feet=dust(root,u,puffs,26), straw={ field:{ value:V(1,2,.4) } }, whirl=shards(root,u,straw,60);
+  yield; const small={ sand:{ value:.92 },size:{ value:V(.3,1.6,6) },reach:{ value:1 },power:{ value:0 },sway:{ value:1.1 },tint:{ value:new THREE.Color('#e2b27a') } }, devil=funnel(root,u,small,0), puffs={ ring:{ value:V(1,1,.6) },power:{ value:0 },tint:{ value:new THREE.Color('#eec08a') } }, feet=dust(root,u,puffs,26), straw={ field:{ value:V(1,2,.4) } }, whirl=shards(root,u,straw,60);
   for (const m of [devil,feet,whirl]) m.position.set(2.2,0,10.5);
 
-  const leaf=new THREE.Mesh(leafShape(),new THREE.MeshLambertMaterial({ vertexColors:true,side:THREE.DoubleSide,emissive:'#6a2a10',emissiveIntensity:.35 })); leaf.visible=false; root.add(leaf);
+  const leaf=new THREE.Mesh(stock().leaf,new THREE.MeshLambertMaterial({ vertexColors:true,side:THREE.DoubleSide,emissive:'#6a2a10',emissiveIntensity:.35 })); leaf.visible=false; root.add(leaf);
 
   const s={ l:0,on:0,leaf:0 }; let n=0, first=true, turn=0, near=0;
   const LOW=[[-17,0,3],[18.5,0,3],[-15,11.5,-2],[14,12.5,-5],[1,15.2,-10],[0,.4,21]], TALL=[[-13.6,0,3],[14.6,0,3],[1,15.4,-10],[8,.2,18],[-9,10,-3]];
@@ -170,3 +176,4 @@ export function twister(root) {
       sun.target.position.set(0,clod.position.y,clod.position.z); sun.position.copy(sun.target.position).addScaledVector(SUN,80);
     } };
 }
+twister.pieces=[...P.farmPieces,...stock.pieces];

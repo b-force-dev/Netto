@@ -9,26 +9,28 @@ import { Body, noise } from './anatomy.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
 import { lens } from './optics.js';
-import { clouds, planet, shared } from './earthview.js';
-import { airliner } from './airliner.js';
-import { AIR, SOIL, SUN, cloudsea, mountains, valley } from './valley.js';
+import { clouds, earthPieces, planet, shared } from './earthview.js';
+import { airlining } from './airliner.js';
+import { AIR, SOIL, SUN, cloudsea, mountains, valley, valleyStock } from './valley.js';
 import { HEAD, PERCH, coat, griffon, plumage } from './griffon.js';
+import { portions } from './portions.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, R=6.371e6, CRAG=140, YAW=-Math.PI/4;
 /* Rotspunt waar hij op zit: top op y=0, van boven bijna vlak, met korstmos en breukvlakken. */
-function crag() {
+function* crag() {
   const c=new Body('#8f8a80',.05); c.slab([.02,-.20,.02],[.74,.40,.60],.05,{ rot:[.05,.3,-.03] }).slab([-.16,-.62,-.05],[.98,.74,.86],.05,{ rot:[-.10,.7,.10] }).slab([.24,-1.10,.0],[1.25,.90,1.10],.05,{ rot:[.12,-.3,-.08] }).slab([-.12,-2.1,-.1],[1.9,1.5,1.6],.06,{ rot:[.0,.4,.06] }).slab([.45,-.70,.36],[.46,.50,.42],.04,{ rot:[.3,.5,.2] });
-  const plane=(x,y,z,s,q)=>{ const u=x/s+.5*noise(x*3,y*3,z*3+q), v=y/s*1.3+.5*noise(x*3+9,y*3,z*3+q), w=z/s, i=Math.floor(u), j=Math.floor(v), k=Math.floor(w), r=n=>noise(i*1.37+n+q,j*1.71+n,k*1.93+q)-.5; return s*((u-i-.5)*r(3)+(v-j-.5)*r(11)+(w-k-.5)*r(19)+r(27)*.35); };
-  c.rough((x,y,z)=>smooth(.02,-.10,y)*(plane(x*.9+y*.3,y*.95-x*.3,z,.34,1)*.55+plane(z,x,y,.13,7)*.40)+(noise(x*9,y*9,z*9)-.5)*.020);
-  const g=c.build({ cell:.040,box:[-1.15,-2.5,-1.0,1.25,.10,1.0],shade:.7,reach:7 }), P=g.attributes.position, N=g.attributes.normal, C=g.attributes.color;
-  for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), n=noise(x*5,y*5,z*5)*.6+noise(x*17,y*17,z*17)*.4, m=smooth(.52,.60,noise(x*3.1+4,y*3.1,z*3.1))*smooth(.1,.7,N.getY(i)), l=smooth(.60,.64,noise(x*11,y*11+3,z*11)); const k=.68+.55*n; let c3=[C.getX(i)*k*1.03,C.getY(i)*k,C.getZ(i)*k*.96]; c3=c3.map((v,j)=>v+([.13,.17,.045][j]*(.6+.8*n)-v)*m*.75); c3=c3.map((v,j)=>v+([.62,.42,.12][j]*k-v)*l*.42); C.setXYZ(i,...c3); }
+  const chips=new Map(), chip=(i,j,k,q)=>{ const key=((i+64)*128+j+64)*128+k+64+q*4e6; let r=chips.get(key); if (!r) chips.set(key,r=[3,11,19,27].map(n=>noise(i*1.37+n+q,j*1.71+n,k*1.93+q)-.5)); return r; };
+  const plane=(x,y,z,s,q)=>{ const u=x/s+.5*noise(x*3,y*3,z*3+q), v=y/s*1.3+.5*noise(x*3+9,y*3,z*3+q), w=z/s, i=Math.floor(u), j=Math.floor(v), k=Math.floor(w), r=chip(i,j,k,q); return s*((u-i-.5)*r[0]+(v-j-.5)*r[1]+(w-k-.5)*r[2]+r[3]*.35); };
+  c.rough((x,y,z)=>{ const deep=smooth(.02,-.10,y); return (deep&&deep*(plane(x*.9+y*.3,y*.95-x*.3,z,.34,1)*.55+plane(z,x,y,.13,7)*.40))+(noise(x*9,y*9,z*9)-.5)*.020; });
+  const g=yield* c.sculpt({ cell:.040,box:[-1.15,-2.5,-1.0,1.25,.10,1.0],shade:.7,reach:7 }), P=g.attributes.position, N=g.attributes.normal, C=g.attributes.color;
+  for (let i=0; i<P.count; i++) { if (i%2500===2499) yield; const x=P.getX(i), y=P.getY(i), z=P.getZ(i), n=noise(x*5,y*5,z*5)*.6+noise(x*17,y*17,z*17)*.4, m=smooth(.52,.60,noise(x*3.1+4,y*3.1,z*3.1))*smooth(.1,.7,N.getY(i)), l=smooth(.60,.64,noise(x*11,y*11+3,z*11)); const k=.68+.55*n; let c3=[C.getX(i)*k*1.03,C.getY(i)*k,C.getZ(i)*k*.96]; c3=c3.map((v,j)=>v+([.13,.17,.045][j]*(.6+.8*n)-v)*m*.75); c3=c3.map((v,j)=>v+([.62,.42,.12][j]*k-v)*l*.42); C.setXYZ(i,...c3); }
   return g;
 }
 
-let shapes;
+const stock=portions({ griffon,crag,jet:airlining });
 export function highFlyer(root,kit,item) {
   const scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null;
-  shapes??={ ...griffon(),crag:crag(),jet:airliner() };
+  const all=stock(), shapes={ ...all,...all.griffon };
   const u=shared(), hold={ value:V() }, hemi=new THREE.HemisphereLight('#dcebff','#8c8a5c',1.25), sun=new THREE.DirectionalLight('#fff0d2',3.0), rim=new THREE.DirectionalLight('#cfe4ff',.9); rim.position.set(4,3,-6); scene.add(hemi,sun,sun.target,rim);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0008; sun.shadow.normalBias=.010; sun.shadow.radius=3; Object.assign(sun.shadow.camera,{ left:-1.75,right:1.75,top:1.75,bottom:-1.75,near:1,far:34 }); sun.position.copy(SUN).multiplyScalar(12);
   const sky=planet(root,u,{ glsl:AIR,soil:SOIL,at:[43,2] }), peaks=mountains(root,u,hold), land=valley(root,u,hold);
@@ -96,3 +98,4 @@ function stony(u) {
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{ float e=.011, h=relief(sP); vec3 g=vec3(relief(sP+vec3(e,0.,0.)),relief(sP+vec3(0.,e,0.)),relief(sP+vec3(0.,0.,e)))-h, N=normalize(sN); g-=N*dot(g,N); normal=normalize(normal-turn*g/e*.115); }'); };
   return m;
 }
+highFlyer.pieces=[...valleyStock.pieces,...earthPieces,...stock.pieces];

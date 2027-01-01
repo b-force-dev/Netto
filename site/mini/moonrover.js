@@ -2,15 +2,17 @@
    achter de wielen opspat en hoe hoger en trager hij over de hobbels zweeft. Alles in meters. */
 import * as THREE from 'three';
 import { join } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { baking, shine } from '../craft.js';
 import { matte, blotGeo, blotMaterial } from '../studio.js';
 import { makeEarth } from '../models.js';
+import { herds, sectors, squares } from './sectors.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { glide } from './flow.js';
 import { framing, smooth } from './diorama.js';
 import { mood } from './growth.js';
 import { Body, noise } from './anatomy.js';
+import { portions } from './portions.js';
 
 const DIR=[-.62,.3,1], LONG=48, AXLE=1.14, TRACK=.92, WHEEL=.41, IDLE=.5, GRAVITY=1.9;
 // Pluim: hoogte en lengte van het stof; WHEELIE: hoe ver het voorwiel aan onze kant loskomt (in radialen).
@@ -26,12 +28,12 @@ function moon(x,z) {
   for (const [cx,cz,r,d] of craters) { let dx=((x-cx)%LONG+LONG)%LONG; if (dx>LONG/2) dx-=LONG; const q=Math.hypot(dx,z-cz)/r; if (q<2) h+=q<1?-d*(1-q*q)+.3*d*q**6:.3*d*Math.exp(-(((q-1)/.32)**2)); }
   return h-1.6*smooth(-12.5,-15.5,z);
 }
-function surface() {
+function* surface() {
   const A=216, B=84, pos=[], nor=[], col=[], idx=[], c=new THREE.Color(), lo=new THREE.Color('#77748f'), hi=new THREE.Color('#c9c6d8'), n=V(), H=[], Z=Array.from({ length:B+1 },(_,i)=>{ const v=i/B; return 9-14*v-11.5*v*v; });
-  for (let i=0;i<=B;i++) for (let j=0;j<A;j++) H.push(moon(j/A*LONG,Z[i]));
-  for (let i=0;i<=B;i++) for (let j=0;j<=A;j++) { const g=(a,b)=>H[Math.max(0,Math.min(B,a))*A+(b+A)%A], x=j/A*LONG, h=g(i,j), a=Math.max(0,i-1), b=Math.min(B,i+1); n.set((g(i,j-1)-g(i,j+1))/(2*LONG/A),1,-(g(a,j)-g(b,j))/(Z[a]-Z[b])).normalize(); pos.push(x,i?h:h-2.5,Z[i]); /* de voorrand sluit aan op de grond ervoor */ nor.push(n.x,n.y,n.z);
+  for (let i=0;i<=B;i++) { if (i%3===2) yield; for (let j=0;j<A;j++) H.push(moon(j/A*LONG,Z[i])); }
+  for (let i=0;i<=B;i++) for (let j=0;j<=A;j++) { if (!j&&i%6===5) yield; const g=(a,b)=>H[Math.max(0,Math.min(B,a))*A+(b+A)%A], x=j/A*LONG, h=g(i,j), a=Math.max(0,i-1), b=Math.min(B,i+1); n.set((g(i,j-1)-g(i,j+1))/(2*LONG/A),1,-(g(a,j)-g(b,j))/(Z[a]-Z[b])).normalize(); pos.push(x,i?h:h-2.5,Z[i]); /* de voorrand sluit aan op de grond ervoor */ nor.push(n.x,n.y,n.z);
     c.copy(lo).lerp(hi,smooth(.2,.8,wavy(x,Z[i],.7,21)*.6+.4*wavy(x,Z[i],2.6,31))*.75+.25*smooth(.7,1,n.y)); col.push(c.r,c.g,c.b); if (i<B&&j<A) { const p=i*(A+1)+j, q=p+A+1; idx.push(p,p+1,q,p+1,q+1,q); } }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx); return g;
+  yield; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx); return g;
 }
 function mountains() {
   const A=130, B=34, pos=[], idx=[]; for (let i=0;i<=B;i++) for (let j=0;j<=A;j++) { const v=i/B, u=j/A*2-1, z=-13-30*v, x=u*(26+44*v), k=noise(x*.07+3,1,z*.08), m=Math.sin(Math.PI*Math.min(1,v*1.25))**1.3; pos.push(x,-1.3+m*(.7+5.2*k*k+.9*noise(x*.3,4,z*.3)),z); if (i<B&&j<A) { const p=i*(A+1)+j, q=p+A+1; idx.push(p,p+1,q,p+1,q+1,q); } }
@@ -40,7 +42,7 @@ function mountains() {
 
 /* ---------- het wagentje, met de voorkant naar +z ---------- */
 const TUBE='#d5d3da', FOIL='#d8a848', DARK='#3b3a48';
-const car=()=>bake((g,{ box,rod,ball,disc,ring,curve,group,lathe })=>{
+const car=()=>baking((g,{ box,rod,ball,disc,ring,curve,group,lathe })=>{
   const s=(m,k=.6)=>shine(m,k), pipe=(a,b,r=.028,c=TUBE)=>s(rod(g,c,a,b,r),.7);
   for (const x of [-.52,.52]) { pipe([x,.6,-1.42],[x,.6,1.42],.034); pipe([x*.55,.6,-1.42],[x*.55,.6,1.42],.026); } for (const z of [-1.42,-.72,.05,.72,1.42]) pipe([-.52,.6,z],[.52,.6,z],.03);
   s(box(g,'#b9b6c2',0,.585,-.2,.98,.025,1.5,.008),.4); for (let i=0;i<9;i++) box(g,'#9b98a8',0,.602,-.82+i*.155,.96,.01,.03);
@@ -62,36 +64,35 @@ const car=()=>bake((g,{ box,rod,ball,disc,ring,curve,group,lathe })=>{
   // Spatborden boven de wielen.
   for (const x of [-1,1]) for (const z of [-1,1]) { const N=9, f=group(g,x*TRACK,WHEEL,z*AXLE); for (let i=0;i<N;i++) { const a=-.95+1.9*i/(N-1)+(z>0?.12:-.12), m=s(box(f,'#bd8c52',0,Math.cos(a)*.51,Math.sin(a)*.51,.3,.014,.128,.004),.35); m.rotation.x=a; } }
 });
-const wheel=()=>bake((g,{ lathe,box,rod,disc })=>{
+const wheel=()=>baking((g,{ lathe,box,rod,disc })=>{
   const t=shine(lathe(g,'#8c8a9a',[[.3,-.115],[.37,-.12],[.402,-.08],[.41,0],[.402,.08],[.37,.12],[.3,.115],[.29,0],[.3,-.115]],44),.35); t.rotation.z=Math.PI/2;
   for (let i=0;i<30;i++) { const a=i/30*tau; for (const s of [-1,1]) { const m=box(g,'#e3e0ea',s*.045,Math.cos(a)*.412,Math.sin(a)*.412,.1,.012,.028,.003); m.rotation.set(a,0,0); m.rotateY(s*.6); } }
   for (const s of [-1,1]) { const m=shine(lathe(g,'#c2bfcc',[[.0,.03],[.08,.045],[.14,.0],[.25,.05],[.3,.07],[.305,.06],[.25,.03],[.14,-.02],[0,.0]],36),.75); m.rotation.z=-s*Math.PI/2; m.position.x=s*.04; for (let i=0;i<8;i++) { const a=i/8*tau; shine(disc(g,DARK,s*.078,Math.cos(a)*.2,Math.sin(a)*.2,.026,.02,.026,12),.3).rotation.z=Math.PI/2; } }
 });
 // Astronaut in een dik wit pak, met een gouden vizier. Hij zit op de linkerstoel, met één hand aan de knuppel.
-function astronaut() {
+function* astronaut() {
   const W='#f1eff4', c=new Body(W,.05), hip=[.44,.99,-.24], o={ k:.05 };
   c.ball([.44,1.0,-.24],[.215,.17,.2]).limb([.44,1.04,-.27],[.44,1.36,-.31],.2,.21,o).ball([.44,1.42,-.29],[.235,.15,.18],o);
   for (const s of [-1,1]) { const k=[.44+s*.135,1.09,.2], a=[.44+s*.15,.78,.42]; c.limb([.44+s*.1,1.0,-.2],k,.125,.112,o).ball(k,.112,{ k:.03 }).limb(k,a,.108,.092,o); c.ball([a[0],a[1]-.06,a[2]+.02],[.085,.07,.1],{ c:'#c9c6d2',k:.03 }).slab([a[0],.665,a[2]+.09],[.17,.13,.32],.055,{ c:'#c9c6d2',k:.03 }); }
   const arm=(sh,el,wr)=>{ c.ball(sh,.115,{ k:.05 }).limb(sh,el,.1,.09,o).limb(el,wr,.088,.07,{ k:.035 }); };
   arm([.215,1.44,-.27],[.12,1.2,-.1],[.045,1.15,.04]); arm([.665,1.44,-.27],[.76,1.21,-.08],[.66,1.2,.14]);
   c.rough((x,y,z)=>.0075*Math.sin((y*1.1+z*.8)*40+Math.sin(x*14)*1.6)*(.4+.6*noise(x*5,y*5,z*5))+.006*(noise(x*18,y*18,z*18)-.5));
-  const L=[[c.build({ cell:.0205,box:[-.12,.56,-.56,.95,1.62,.68],shade:.8 }),null,{ gloss:.08 }]];
-  const h=new Body('#4a4958',.02); for (const [x,y,z,s] of [[.04,1.12,.06,1],[.655,1.19,.2,-1]]) { h.ball([x,y,z],[.055,.045,.062]); for (let i=0;i<4;i++) h.limb([x-.036+i*.024,y+.012,z+.04],[x-.036+i*.024,y-.032,z+.07],.0165,.0145,{ k:.006 }); h.limb([x-s*.045,y,z],[x-s*.05,y-.02,z+.05],.019,.016,{ k:.01 }); } L.push([h.build({ cell:.0125,box:[-.08,1.02,-.03,.76,1.27,.31],shade:.6 }),null,{ gloss:.1 }]);
-  const pack=bake((g,{ box,disc,curve,ring,ball,rod })=>{
+  const L=[[yield* c.sculpt({ cell:.0205,box:[-.12,.56,-.56,.95,1.62,.68],shade:.8 }),null,{ gloss:.08 }]];
+  const h=new Body('#4a4958',.02); for (const [x,y,z,s] of [[.04,1.12,.06,1],[.655,1.19,.2,-1]]) { h.ball([x,y,z],[.055,.045,.062]); for (let i=0;i<4;i++) h.limb([x-.036+i*.024,y+.012,z+.04],[x-.036+i*.024,y-.032,z+.07],.0165,.0145,{ k:.006 }); h.limb([x-s*.045,y,z],[x-s*.05,y-.02,z+.05],.019,.016,{ k:.01 }); } L.push([yield* h.sculpt({ cell:.0125,box:[-.08,1.02,-.03,.76,1.27,.31],shade:.6 }),null,{ gloss:.1 }]);
+  const pack=yield* baking((g,{ box,disc,curve,ring,ball,rod })=>{
     for (const [x,y,z,a,b,r] of [[.045,1.15,.02,.8,.55,.075],[.665,1.2,.115,.9,-.2,.075]]) { const m=shine(ring(g,'#d3463f',x,y,z,r,.013),.5); m.rotation.set(0,b,0); const n=shine(ring(g,'#b9b6c6',x,y,z+.012,r-.004,.014),.8); n.rotation.set(0,b,0); }
     box(g,'#e6e3ea',.44,1.34,-.585,.46,.62,.2,.055); box(g,'#d5d2dc',.44,1.68,-.585,.42,.1,.19,.035); box(g,'#c9c6d2',.44,1.3,-.692,.34,.3,.02,.008); box(g,'#d3463f',.44,1.55,-.692,.34,.03,.02,.006);
     shine(box(g,'#dcd9e2',.44,1.27,-.045,.27,.17,.1,.03),.3); box(g,'#4a4958',.44,1.3,.008,.19,.05,.012,.004); for (const [x,c] of [[.37,'#5f8fe0'],[.51,'#d3463f']]) { const m=shine(disc(g,c,x,1.42,-.095,.028,.05,.028,16),.7); m.rotation.x=Math.PI/2; } for (const s of [-1,1]) curve(g,s>0?'#8fa9d8':'#c9c6d2',[[.44+s*.07,1.42,-.07],[.44+s*.17,1.33,-.02],[.44+s*.2,1.36,-.16],[.44+s*.17,1.4,-.3]],.02);
     const n=shine(ring(g,'#b9b6c6',.44,1.545,-.285,.135,.024),.85); n.rotation.x=Math.PI/2-.1;
     // Helm: witte kap met een goudkleurig vizier.
     const H=[.44,1.715,-.265]; shine(ball(g,'#f4f2f7',...H,.187,.19,.19),.35); const v=shine(ball(g,'#e09a2c',H[0],H[1],H[2]+.062,.17),1); shine(ring(g,'#dedbe5',H[0],H[1],H[2]+.088,.169,.013),.4); for (const s of [-1,1]) shine(ball(g,'#dedbe5',H[0]+s*.183,H[1],H[2],.024,.045,.045),.4); });
-  L.push([pack,null]); return join(L.map(([g,...a])=>[g,...a]));
+  yield; L.push([pack,null]); return join(L.map(([g,...a])=>[g,...a]));
 }
 
-let shapes;
-export function moonRover(root,kit) {
+const stock=portions({ car,wheel,pilot:astronaut,ground:surface,hills:mountains });
+export function* moonRover(root,kit) {
   mood(root,{ sky:.5,key:3.9,rim:1.5,skyColor:'#b9c0ff',groundColor:'#4b4a72',keyColor:'#fff3e0',rimColor:'#9db2ff',from:[-8,3.9,4.2] });
-  shapes??={ car:car(),wheel:wheel(),pilot:astronaut(),ground:surface(),hills:mountains() };
-  const { group,mesh,batch }=kit, S=shapes, skin=matte({ roughness:.62 }), world=group(root), scene=root.parent;
+  const { group,mesh,batch }=kit, S=stock(), skin=matte({ roughness:.62 }), world=group(root), scene=root.parent;
   const fog=scene.fog=new THREE.Fog(scene.background,20,90); let tall=900; scene.onBeforeRender=(r,s,cam)=>{ tall=r.domElement.height*cam.projectionMatrix.elements[5]/2; spray.uniforms.big.value=tall*world.scale.x; if (cam.far<150) { cam.far=150; cam.updateProjectionMatrix(); } };
 
   /* ---------- lucht ---------- */
@@ -99,22 +100,27 @@ export function moonRover(root,kit) {
   const dots=new THREE.BufferGeometry(); dots.setAttribute('position',new THREE.BufferAttribute(stars,3)); const star=new THREE.Points(dots,new THREE.PointsMaterial({ color:'#dfe4ff',size:1.7,sizeAttenuation:false,transparent:true,opacity:.75,fog:false,depthWrite:false })); star.renderOrder=-4; sky.add(star);
   const earth=makeEarth(.8,{ sea:'#1f5fc4',coast:'#4b93dd',land:'#5fa56c',clouds:0 }); earth.traverse(o=>{ if (o.material) o.material.fog=false; }); earth.position.set(6.6,3.35,-6.4); earth.rotation.set(.35,-1.1,.2); sky.add(earth);
 
+  yield;
   /* ---------- grond ---------- */
   const shift={ value:0 }, track={ value:1 }, dirt=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.97 }); dirt.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,{ shift,track }); sh.vertexShader='varying vec3 vGround;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGround=position;');
     sh.fragmentShader='varying vec3 vGround; uniform float shift,track; float hg(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float along=mod(vGround.x-shift+${(LONG/2).toFixed(1)},${LONG.toFixed(1)})-${(LONG/2).toFixed(1)}, side=abs(abs(vGround.z)-${TRACK}); float rut=(1.-smoothstep(.085,.125,side))*smoothstep(-${AXLE.toFixed(2)},-${(AXLE-.2).toFixed(2)},along)*track; float tread=smoothstep(.25,.6,abs(fract(vGround.x*7.+side*9.)-.5)*2.);
       diffuseColor.rgb*=1.-rut*(.3+.25*tread); diffuseColor.rgb*=.94+.12*hg(floor(vGround.xz*26.));`); };
-  const tiles=[-1,0,1].map(()=>{ const m=mesh(world,S.ground,dirt); m.frustumCulled=false; return m; }); mesh(world,S.hills,new THREE.MeshStandardMaterial({ color:'#a5a2bd',roughness:1 }));
+  const tiles=[-1,0,1].map(()=>sectors(mesh(world,S.ground,dirt),squares(4))); mesh(world,S.hills,new THREE.MeshStandardMaterial({ color:'#a5a2bd',roughness:1 }));
+  yield;
   // Voor een hoge smalle strook loopt de maangrond naar voren door.
   { const g=new THREE.PlaneGeometry(220,64,110,32).rotateX(-Math.PI/2).translate(0,-.4,40.6), p=g.attributes.position, col=[], lo=new THREE.Color('#77748f'), hi=new THREE.Color('#c9c6d8'), c=new THREE.Color(); for (let i=0;i<p.count;i++) { c.copy(lo).lerp(hi,.25+.75*smooth(.2,.8,noise(p.getX(i)*.3,7,p.getZ(i)*.3))); col.push(c.r,c.g,c.b); } g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); mesh(world,g,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.97 })); }
+  yield;
   const stones=[]; for (let i=0;i<150;i++) { const z=6-17*rnd(i*3+7), s=.04+.17*rnd(i*5)**3; if (Math.abs(z)<1.25+s) continue; stones.push([LONG*rnd(i*7),z,s,i]); }
   const pebble=(()=>{ const g=new THREE.IcosahedronGeometry(1,2), p=g.attributes.position; for (let i=0;i<p.count;i++) { const v=V().fromBufferAttribute(p,i); v.multiplyScalar(.75+.5*noise(v.x*1.2+4,v.y*1.2,v.z*1.2)); p.setXYZ(i,v.x,v.y*.7,v.z); } g.computeVertexNormals(); return g; })();
-  tiles.forEach(tile=>batch(tile,pebble,new THREE.MeshStandardMaterial({ color:'#a09db6',roughness:.95 }),stones.length).update(stones.length,(o,j)=>{ const [x,z,s,i]=stones[j]; o.position.set(x,moon(x,z)+s*.25,z); o.rotation.y=i*1.3; o.scale.set(s,s*(.7+.5*rnd(i)),s); }));
+  for (const tile of tiles) { yield; batch(tile,pebble,new THREE.MeshStandardMaterial({ color:'#a09db6',roughness:.95 }),stones.length).update(stones.length,(o,j)=>{ const [x,z,s,i]=stones[j]; o.position.set(x,moon(x,z)+s*.25,z); o.rotation.y=i*1.3; o.scale.set(s,s*(.7+.5*rnd(i)),s); }); herds(tile.children.at(-1),squares(5)); }
 
+  yield;
   /* ---------- rijden ---------- */
   const shade=mesh(world,blotGeo(),blotMaterial('#12112e',.7)), rover=group(world); rover.rotation.order='YXZ'; const lean=group(rover); lean.rotation.y=-Math.PI/2; mesh(lean,S.car,skin); const pilot=mesh(lean,S.pilot,skin); const wheels=[[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,z])=>({ m:mesh(lean,S.wheel,skin,x*TRACK,WHEEL,z*AXLE),x,z }));
   // Stof beschrijft op de maan een zuivere boog: er is geen lucht die het tegenhoudt.
   const N=11000, seed=new Float32Array(N*4), lane=new Float32Array(N*3); for (let i=0;i<N;i++) { seed.set([rnd(i*3+1),rnd(i*5+2),rnd(i*7+3),rnd(i*11+4)],i*4); lane.set([i%5?AXLE+.1:-AXLE+.1,0,(i%2?1:-1)*TRACK],i*3); }
+  yield;
   const grains=new THREE.BufferGeometry(); grains.setAttribute('position',new THREE.BufferAttribute(lane,3)); grains.setAttribute('seed',new THREE.BufferAttribute(seed,4));
   const spray=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ clock:{ value:0 },high:{ value:0 },far:{ value:0 },big:{ value:500 },k:{ value:1 } },vertexShader:`attribute vec4 seed; varying float a; uniform float clock,high,far,big; void main(){
       float up=sqrt(2.*${GRAVITY.toFixed(1)}*high)*(.3+.7*seed.x)+.05, top=sqrt(2.*${GRAVITY.toFixed(1)}*high)+.05, T=2.*up/${GRAVITY.toFixed(1)}, s=fract(clock/T*.999+seed.w)*T; vec3 p=position; p.x+=far*(.35+.65*seed.y)*s/(2.*top/${GRAVITY.toFixed(1)}); p.y=.06+up*s-.5*${GRAVITY.toFixed(1)}*s*s; p.z+=(seed.z-.5)*(.2+.32*s);
@@ -142,3 +148,4 @@ export function moonRover(root,kit) {
     },
   };
 }
+moonRover.pieces=stock.pieces;

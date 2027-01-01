@@ -9,6 +9,8 @@ import { HEX, dome, grit } from './optics.js';
 const vec=a=>`vec3(${a.map(v=>v.toFixed(5))})`;
 const world=()=>{ const W=2048, H=1024, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,W,H); x.fillStyle='#fff'; x.beginPath(); for (const ring of LAND.split('|')) { const v=ring.split(' ').map(Number); let a=0, b=0; for (let i=0; i<v.length; i+=2) { a+=v[i]; b+=v[i+1]; x[i?'lineTo':'moveTo']((a/4+180)/360*W,(90-b/4)/180*H); } x.closePath(); } x.fill(); const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=true; t.minFilter=THREE.LinearMipmapLinearFilter; return t; };
 let map;
+/* De wereldkaart en de wolken, vooraf te maken: zie slow.js. */
+export const earthPieces=[()=>{ map??=world(); },()=>{ cumulus(); }];
 export const shared=()=>({ unit:{ value:1 },origin:{ value:V() },grain:{ value:grit() },time:{ value:0 },world:{ value:map??=world() },cloudy:{ value:0 } });
 /* Gedeelde kleuren. sun = richting van de zon, low/warm = nevel van en naar de zon, soil = GLSL-functie vec3 soil(vec2 p,float px) in meters. */
 export const air=(sun,{ low=[186,208,222],warm=[246,232,204],mid=[112,170,216],top=[38,98,176] }={})=>`uniform float unit, time, cloudy; uniform vec3 origin; uniform sampler2D grain; const vec3 SUN=${vec(sun.toArray())}; const float R=6371000.; ${HEX}

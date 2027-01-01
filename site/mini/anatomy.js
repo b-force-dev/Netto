@@ -3,16 +3,18 @@ import * as THREE from 'three';
 import { Clay, orb, wire } from '../clay.js';
 
 // Zachte ruis van 0 tot 1, zonder sinussen en daardoor snel.
-const chip=(i,j,k)=>{ let h=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,2147483647-1000003)|0; h=Math.imul(h^h>>>13,1274126177); return ((h^h>>>16)>>>0)/4294967296; };
+const mixed=h=>{ h=Math.imul(h^h>>>13,1274126177); return ((h^h>>>16)>>>0)/4294967296; };
 export function noise(x,y,z) {
   const i=Math.floor(x), j=Math.floor(y), k=Math.floor(z); let u=x-i, v=y-j, w=z-k; u*=u*(3-2*u); v*=v*(3-2*v); w*=w*(3-2*w);
-  const row=(b,c)=>{ const a=chip(i,b,c); return a+(chip(i+1,b,c)-a)*u; }, a=row(j,k), b=row(j,k+1), p=a+(row(j+1,k)-a)*v, q=b+(row(j+1,k+1)-b)*v;
-  return p+(q-p)*w;
+  // De acht hoeken van het vakje; één stap opzij telt steeds hetzelfde getal erbij.
+  const h=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,2146483644)|0, X=374761393, Y=668265263, Z=2146483644;
+  const a=mixed(h), b=mixed(h+Y|0), c=mixed(h+Z|0), d=mixed(h+Y+Z|0), A=a+(mixed(h+X|0)-a)*u, B=b+(mixed(h+X+Y|0)-b)*u, C=c+(mixed(h+X+Z|0)-c)*u, D=d+(mixed(h+X+Y+Z|0)-d)*u;
+  const p=A+(B-A)*v, q=C+(D-C)*v; return p+(q-p)*w;
 }
 // Klei voor grote figuren, met vaste blokjes ruimte (zie near in clay.js) en zonder gewrichten.
 export class Body extends Clay {
   bin=.06;
-  bonesAt() { return [[0,1]]; }
+  bonesAt() { this.joint[0]=0; this.share[0]=1; return 1; }
 }
 const vec=a=>new THREE.Vector3(...a), E=new THREE.Euler();
 /* Een assenstelsel op een bot: Y loopt langs het bot omhoog, Z is de voorkant. */
@@ -136,7 +138,8 @@ export function skull(c,{ jaw=1,nose=1,lips,brow=1,cheek=1 }={}) {
   return c.limb([0,-.03,-.024],[0,-.09,-.03],.052,.036,{ k:.02 });
 }
 // Het gezicht krijgt fijnere mazen dan de achterkant van het hoofd.
-export const headShape=(c,{ fine=.0042,rough=.0085,shade=.85 }={})=>[c.build({ cell:rough,box:[-.105,-.16,-.13,.105,.14,.045],shade }),c.build({ cell:fine,box:[-.074,-.118,.034,.074,.075,.12],shade })];
+export function* headParts(c,{ fine=.0042,rough=.0085,shade=.85 }={}) { return [yield* c.sculpt({ cell:rough,box:[-.105,-.16,-.13,.105,.14,.045],shade }),yield* c.sculpt({ cell:fine,box:[-.074,-.118,.034,.074,.075,.12],shade })]; }
+export const headShape=(...a)=>{ const job=headParts(...a); for (;;) { const bit=job.next(); if (bit.done) return bit.value; } };
 /* Oogbol met een boven- en onderlid; look = [opzij, omhoog]. */
 export function eyes({ lid,white='#fbf6ec',iris='#2a1b18',ball=.0132,look=[0,0],open=1 }) {
   const L=[];

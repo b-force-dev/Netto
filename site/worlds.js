@@ -30,6 +30,7 @@ export class Stage {
   constructor(canvas, fps = 60) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.r.debug.checkShaderErrors = false; // het foutenlogboek van elke shader opvragen houdt de pagina honderden milliseconden op
+    this.r.capabilities.getMaxAnisotropy(); // wie dit pas tijdens het compileren vraagt, wacht op alle shaders
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
     this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.shown = 0; this.speed = 1; this.timers = []; this.chores = [];
     this.side = canvas.closest('#tomorrow') ? null : document.querySelector('#board, .intro-day'); // hier staat de tekst; het beeld krijgt de rest
@@ -189,8 +190,8 @@ export class Stage {
     const old = r.getRenderTarget(), other = new THREE.WebGLRenderTarget(1, 1);
     r.setRenderTarget(other);
     const done = r.compileAsync(kit, this.cam, world.scene);
-    r.setRenderTarget(old); other.dispose();
-    return done;
+    r.setRenderTarget(old);
+    return done.finally(() => other.dispose());
   }
   // Wacht tot de videokaart klaar is, zonder de pagina op te houden.
   settled() {
