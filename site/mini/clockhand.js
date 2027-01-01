@@ -86,7 +86,7 @@ export function clockHand(root,kit,item) {
   let world=null, spike=null, n=0, first=true; const st={ l:-1,hung:0,flown:0,broken:0,y:.95,far:0 }, eye=V(), look=V(), A=V(), D=V(), Q=V(), at=V(0,.95,0), turn=new THREE.Euler();
   viewfinder(scene,wide=>{ const narrow=smooth(1.15,.62,wide);
     if (space.visible) { const half=mix(.285,.235,world?.slide.value??0)/Math.min(1,wide*1.08); return { eye:eye.set(0,0,8.6),look:look.set(0,.10,0),half,near:.5,far:60 }; }
-    const deep=smooth(.2,-3,st.y), far=st.far, half=Math.max(mix(.318,.43,deep)+.02*far,.218/wide*(1+.25*deep)), y=mix(1.98-(item.signs?.16+.42*narrow:0),st.y+1.55-.2*far,deep); eye.set(mix(mix(-1.55,-.55,narrow),-1.2,deep),y+mix(.55,1.0,deep)+1.4*far,9.2+2.5*far); return { eye,look:look.set(mix(.14,0,narrow),y-.1*far,0),half,near:.4,far:4200 }; });
+    const deep=smooth(.2,-3,st.y), far=st.far, half=Math.max(mix(.318,.43,deep)+.02*far,.218/wide*(1+.25*deep)), y=mix(1.98-(item.signs?.16+.27*narrow:0),st.y+1.55-.2*far,deep); eye.set(mix(mix(-1.55,-.55,narrow),-1.2,deep),y+mix(.55,1.0,deep)+1.4*far,9.2+2.5*far); return { eye,look:look.set(mix(.14,0,narrow),y-.1*far,0),half,near:.4,far:4200 }; });
 
   function floors(y,l) { // de planken; waar de wijzer langs kwam hangen ze gebroken naar beneden
     planks.start(); for (let f=0; f<FLOORS; f++) { const fy=-f*STEP, gone=smooth(fy+.2,fy-1,y), stuck=!gone&&y-1.95<fy&&st.broken; for (let k=0; k<8; k++) { const z=ZA+.19+k*.40, i=f*8+k, tint=TONES[Math.floor(rnd(i*3.1)*6)], e=.04*(rnd(i*7)-.5), L=-PX-.32+.2*rnd(i), R=PX+.32-.2*rnd(i*5), open=gone*(k>2&&k<7?1:0), mid=k===4||k===5;

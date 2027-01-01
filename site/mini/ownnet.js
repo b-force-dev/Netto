@@ -37,7 +37,7 @@ export function ownNet(root,kit) {
   const hill=(x,z,l)=>table(l,[[3.55,.6],[3.65,1.7],[4,2.35],[5,3.0],[6,4.7],[6.7,6.2]])-table(l,[[3.55,.50],[4,.36],[5,.17],[6,.035],[6.7,.01]])*Math.hypot(x*.9,z+.6);
   const bed=new THREE.Mesh(new THREE.PlaneGeometry(44,25,22,20).rotateX(-Math.PI/2).translate(0,0,-7),new THREE.MeshStandardMaterial({ color:'#55585c',roughness:1 })); bed.frustumCulled=false; bed.visible=false; ground.add(bed);
   const st={ l:-1,now:0,shy:0,blow:0,tear:0,sea:-1 }, eye=V(), look=V(), spot=[2.36,.34]; let n=0, first=true, drawn=-1, earth=null, big=null;
-  viewfinder(scene,wide=>{ const narrow=smooth(1.2,.62,wide); spot[0]=narrow>.5?1.06:2.36; spot[1]=narrow>.5?1.72:.34; if (space.visible) return { eye:eye.set(0,0,8),look:look.set(.35,0,0),half:.225/Math.min(1,wide*1.0),near:.5,far:60 };
+  viewfinder(scene,wide=>{ const narrow=smooth(1.2,.62,wide); spot[0]=narrow>.02?1.06:2.36; spot[1]=narrow>.02?1.72:.34; if (space.visible) return { eye:eye.set(0,0,8),look:look.set(.35,0,0),half:.225/Math.min(1,wide*1.0),near:.5,far:60 };
     const up=smooth(3.55,6.6,st.l), lift=Math.max(0,hill(0,3.6,Math.max(3.55,st.l)))*(st.l>3.5?1:0); eye.set(mix(-1.55,-.55,narrow),1.50+lift*1.0+1.1*up,6.7); return { eye,look:look.set(mix(.27,.08,narrow),1.16+lift*.75+.9*up,-.4),half:Math.max(.272+.05*smooth(1.8,3.4,st.l)+.03*up,(.300+.04*smooth(1.8,3.4,st.l))/wide),near:.2,far:700 }; });
   return { width:4,height:4,dir:[0,.1,1],look:[0,1,0],halo:'#bfe3ff',
     set(v) { n=v; },
