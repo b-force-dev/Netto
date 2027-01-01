@@ -8,7 +8,7 @@ import { tau } from './kit.js';
 const BACK='#a3806a', PALE='#fbe9cf', BELLY='#c9ab92', DARK='#4d4148';
 
 /* Zes meter wordt 6 eenheden: neus naar +z, rug naar +y. Klein stompe snavel, lichte kop, kleine rugvin ver naar achteren. */
-export function whale() {
+export function* whale() {
   const c=new Clay(BACK,.25), S=[]; let eye;
   // Middellijn met halve hoogte en breedte: sigaarvormig, het dikst net voor het midden.
   const line=[[2.62,-.05,.2,.2],[2.35,0,.36,.33],[2.0,.03,.49,.45],[1.5,.03,.6,.56],[.9,.01,.7,.66],[.2,0,.74,.7],[-.5,.01,.68,.63],[-1.15,.03,.55,.48],[-1.75,.06,.4,.32],[-2.25,.09,.27,.19],[-2.65,.11,.17,.105],[-2.95,.12,.115,.07]];
@@ -21,12 +21,13 @@ export function whale() {
   c.rough((x,y,z)=>(noise(x*2.2,y*2.2,z*1.4)-.5)*.018);
   const color=c.colorAt.bind(c);
   c.colorAt=(x,y,z,out)=>{ color(x,y,z,out); const m=.88+.24*noise(x*3+2,y*3,z*2); out[0]*=m; out[1]*=m; out[2]*=m; };
-  S.push([c.build({cell:.075,box:[-.95,-1.0,-3.3,.95,1.0,3.25],shade:.45})]);
+  S.push([yield* c.sculpt({cell:.075,box:[-.95,-1.0,-3.3,.95,1.0,3.25],shade:.45})]);
+  yield;
   // Lange bleke krassen van andere dolfijnen en ovale littekens van koekjeshaaien.
   const onSkin=(z,a,lift=.004,mid=0)=>{ let r=1; const dx=Math.sin(a), dy=Math.cos(a); for (let i=0; i<24; i++) { const d=c.distance(dx*r,mid+dy*r,z); r-=d*.9; if (Math.abs(d)<.002) break; } return [dx*(r+lift),mid+dy*(r+lift),z]; };
   const mark='#d9c9b6';
-  for (const [z,a,l,t,r] of [[1.0,.75,.95,.35,.009],[.72,1.05,.8,-.3,.007],[.2,.6,1.1,.22,.008],[-.35,1.15,.8,.32,.007],[-.9,.8,.7,-.28,.006],[.5,1.45,.7,.18,.006],[1.45,1.2,.6,-.42,.007]]) for (const s of [-1,1])
-    S.push([wire(Array.from({length:7},(_,i)=>{ const k=i/6-.5; return onSkin(z*(s>0?1:.9)+k*l,s*(a+k*t+.05*Math.sin(k*5)),.0); }),r,5,16),mark]);
+  for (const [z,a,l,t,r] of [[1.0,.75,.95,.35,.009],[.72,1.05,.8,-.3,.007],[.2,.6,1.1,.22,.008],[-.35,1.15,.8,.32,.007],[-.9,.8,.7,-.28,.006],[.5,1.45,.7,.18,.006],[1.45,1.2,.6,-.42,.007]]) for (const s of [-1,1]) { yield;
+    S.push([wire(Array.from({length:7},(_,i)=>{ const k=i/6-.5; return onSkin(z*(s>0?1:.9)+k*l,s*(a+k*t+.05*Math.sin(k*5)),.0); }),r,5,16),mark]); } yield;
   for (let i=0; i<16; i++) { const p=onSkin(1.3-rnd(i)*3.1,(i%2?1:-1)*(.5+1.5*rnd(i+4))), o=.022+.018*rnd(i+9); S.push([orb(p[0]*.968,p[1]*.968,p[2],o,o,o*1.5,[0,0,0],9),mark]); }
   for (const s of [-1,1]) {
     const e=onSkin(2.24,s*1.38);
@@ -36,9 +37,10 @@ export function whale() {
     // Kleine borstvin, laag en vooraan.
     S.push([blade([[0,0],[.26,-.03],[.5,-.17],[.66,-.36],[.62,-.41],[.38,-.33],[.12,-.22]],.05,s).rotateZ(-s*.62).rotateY(-s*.12).translate(s*.46,-.36,1.33),DARK]);
   }
+  yield;
   // Rugvin op twee derde van het lijf, laag en naar achteren gebogen.
   S.push([fin().translate(0,.52,-1.02),'#63545a']);
-  const fluke=join([1,-1].map(s=>[blade([[0,.24],[.3,.13],[.72,-.1],[1.03,-.38],[1.07,-.47],[.78,-.41],[.4,-.36],[0,-.33]],.06,s),DARK]));
+  yield; const fluke=join([1,-1].map(s=>[blade([[0,.24],[.3,.13],[.72,-.1],[1.03,-.38],[1.07,-.47],[.78,-.41],[.4,-.36],[0,-.33]],.06,s),DARK]));
   // Drie plekken op de flank voor de rekentekens van het startscherm: punt en richting.
   const marks=[[.98,1.02],[.12,.98],[-.72,.95]].map(([z,a])=>{ const p=onSkin(z,a), e=.05, f=(x,y,q)=>c.distance(p[0]+x,p[1]+y,p[2]+q); return [p,[f(e,0,0)-f(-e,0,0),f(0,e,0)-f(0,-e,0),f(0,0,e)-f(0,0,-e)]]; });
   return { body:join(S),fluke,marks,eye };
