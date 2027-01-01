@@ -42,7 +42,7 @@ export function flash(root,kit) {
       if (first) { first=false; for (const o of scene.children) if (o.isSprite) o.visible=false; }
       const lg=n?Math.log10(n):-1.4, k=glide(dt,2.6), go=(key,to,q=k)=>{ s[key]+=(to-s[key])*q; if (Math.abs(to-s[key])<.0006) s[key]=to; };
       go('l',lg); go('idle',n?0:1); const l=s.l, E=smooth(-.4,3.5,l);
-      go('read',n?smooth(1.35,2.5,lg):0,glide(dt,1.8)); go('sun',n?smooth(.7,2.6,lg):0,glide(dt,1.8)); go('tempt',n?smooth(1.5,2.8,lg):0,glide(dt,1.5));
+      go('read',n?smooth(1.75,2.7,lg):0,glide(dt,1.8)); go('sun',n?smooth(.7,2.6,lg):0,glide(dt,1.8)); go('tempt',n?smooth(2.0,3.0,lg):0,glide(dt,1.5));
       // Van land naar ruimte gaat via donkerblauw.
       const out=lg>=SPACE&&n>0; if (out!==space.visible) { if (!dt) { space.visible=out; s.fade=0; } else { s.fade=Math.min(1,s.fade+dt*3.2); if (s.fade===1) space.visible=out; } } else if (s.fade) s.fade=Math.max(0,s.fade-dt*2.4); if (!dt) s.fade=0;
       ground.visible=!space.visible; veil.visible=s.fade>0; veil.material.uniforms.k.value=smooth(0,1,s.fade);
