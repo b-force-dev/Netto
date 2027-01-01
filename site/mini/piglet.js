@@ -42,7 +42,7 @@ export function* pig(name,rough=0) {
   for (const [r,k,f] of P.legs) { const d=V(...f).sub(V(...k)).normalize().multiplyScalar(.030); c.limb(r,k,.066,rough?.05:.040,{ k:.045 }).limb(k,f,rough?.05:.038,rough?.045:.029,{ k:.018 }).limb(f,[f[0]+d.x,f[1]+d.y,f[2]+d.z],rough?.045:.031,rough?.04:.026,{ k:.006,c:HOOF,edge:.012 }); }
   c.paint(M.clone().add(V(0,-.12,0)).toArray(),[.13,.09,.24],PALE,{ soft:.8,power:.7 });
   const pts=[P.a,P.b,H.p(0,0,.2),...P.legs.flat()], lo=[0,1,2].map(i=>Math.min(...pts.map(p=>p[i]))-.21), hi=[0,1,2].map(i=>Math.max(...pts.map(p=>p[i]))+.21); lo[1]=Math.max(-.04,lo[1]);
-  const L=[[yield* c.sculpt({ cell:[.034,.068,.100][rough],box:[...lo,...hi],shade:.7,floor:-.01 })]];
+  const L=[[yield* c.sculpt({ cell:[.036,.068,.100,.050][rough],box:[...lo,...hi],shade:.7,floor:-.01 })]];
   const seg=rough?5:12;
   for (const s of both) {
     if (P.nap) { if (!rough) L.push([wire([H.p(s*.074,.036,.108),H.p(s*.103,.020,.084),H.p(s*.122,.027,.045)],.0055,5,8),'#7a3f38']); }
@@ -80,7 +80,7 @@ export function* sow(rough=false) {
   const inv=F.matrix().invert(), q=V();
   c.rough((x,y,z)=>{ q.set(x,y,z).applyMatrix4(inv); const snout=smooth(.24,.36,q.z)*smooth(.50,.44,q.z)*smooth(-.15,-.02,q.y), neck=smooth(-1.02,-.90,x)*smooth(-.52,-.70,x), fold=smooth(.35,.6,z);
     return .0075*snout*Math.sin(q.z*88+q.x*q.x*60)+(neck&&.010*neck*Math.sin(x*30+z*5+3*noise(x*2,y*3,z*3)))+.008*fold*Math.sin(z*34+y*9)*smooth(.35,.5,Math.abs(x-.2))+(noise(x*7,y*7,z*7)-.5)*.016+(noise(x*21,y*21,z*21)-.5)*.006; });
-  const L=[[yield* c.sculpt({ cell:rough?.053:.0275,box:[-2.05,-.08,-.70,1.56,1.12,1.28],shade:.85,floor:-.02,reach:7 })]];
+  const L=[[yield* c.sculpt({ cell:rough?.056:.036,box:[-2.05,-.08,-.70,1.56,1.12,1.28],shade:.85,floor:-.02,reach:7 })]];
   for (const s of both) L.push([pin(ear(.46,.36,{ cup:.55,droop:1.15,n:rough?6:12,m:rough?7:14 }),F,[s*.150,.190,-.055],[s*.72,.80,-.10],[s*.30,.0,1]),null,{ bone:1 }]);
   const curl=[]; for (let i=0; i<=22; i++) { const k=i/22, a=k*8.4; curl.push([1.33+.10*k,.58+.062*(1-Math.cos(a))-.05*k,-.06+.062*Math.sin(a)+.13*k]); } L.push([wire(curl,.021,7,44),'#e59a89']);
   for (const [i,s] of both.entries()) { L.push([orb(...EYES[i],.046,.036,.038,F.rot([0,s*.5,0]),18),'#2a1511',{ gloss:.35 }]); const rim=(y,r,w)=>wire([-1,-.6,0,.6,1].map(k=>{ const a=k*1.15+s*.5; return F.p(s*.158+Math.sin(a)*.047*w,.062+y*(1-k*k)-.006*Math.abs(k),.194+Math.cos(a)*.040*w); }),r,6,14); L.push([rim(-.030,.0070,.98),'#dc9488'],[orb(...F.p(s*.158+Math.sin(s*.5-.3)*.0475,.054,.194+Math.cos(s*.5-.3)*.0395),.0042,.0042,.003,[0,0,0],8),[2.2,2.1,1.9]]); }
@@ -95,7 +95,7 @@ export function lid() {
 
 /* ---------- huid ----------
    Zacht dons dat aan de rand oplicht, vlekjes, warme oren. bristles: 1 is haar vel, 2 de lagen borstels erbovenop (FUZZ stuks, op een grove vorm). count: gok, voor biggen die erbij komen. */
-export const FUZZ=5;
+export const FUZZ=3;
 export function hide({ bristles=false,time,count,wiggle='' }) {
   const m=matte({ roughness:.62,side:THREE.DoubleSide }), base=m.onBeforeCompile, key='varken'+bristles+wiggle;
   m.onBeforeCompile=s=>{ base(s); Object.assign(s.uniforms,{ grain:{ value:grit() },time,...(count?{ count }:{}) });
