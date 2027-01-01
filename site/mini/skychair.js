@@ -9,7 +9,7 @@ import { glide, tamed } from './flow.js';
 import { lens } from './optics.js';
 import { earthBall } from './planets.js';
 import { airliner } from './airliner.js';
-import { SUN, suburbia, world } from './suburbia.js';
+import { SUN, firm, suburbia, world } from './suburbia.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, EXACT=4000, MOST=7000, FINE=150, ORBIT=3.35, SEAT=.3925, HUB=V(0,1.62,-.02);
 // Hoogte in meters bij het aantal ballonnen (als macht van tien).
@@ -55,8 +55,8 @@ export function skyChair(root,kit,item) {
   shapes??={ skin:skin(26,26),low:skin(12,14),slots:slots() }; const spots=shapes.slots;
   const scene=root.parent, W=world(), u=W.u, [hemi,sun,rim]=scene.children.filter(o=>o.isLight), { group }=kit; W.sky(root);
   hemi.color.set('#cfe4f8'); hemi.groundColor.set('#a49a78'); hemi.intensity=1.25; sun.color.set('#fff0d4'); sun.intensity=3.7; rim.color.set('#bfe0ff'); rim.intensity=.7; scene.add(sun.target);
-  sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0005; sun.shadow.normalBias=.03; sun.shadow.radius=3; sun.shadow.autoUpdate=false;
-  const land=group(root), place=suburbia(land,W), air=group(root), space=group(root), metal=W.paint({ key:'stoel',mirror:.42,options:{ roughness:.62 } });
+  scene.userData.shadows=THREE.PCFSoftShadowMap; sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0005; sun.shadow.normalBias=.03; sun.shadow.radius=3; sun.shadow.autoUpdate=false;
+  const land=group(root), place=suburbia(land,W), air=group(root), space=group(root), metal=firm(W,2,.42,{ roughness:.62 });
   const put=(p,g,m)=>{ const o=new THREE.Mesh(g,m); o.castShadow=o.receiveShadow=true; p.add(o); return o; }; put(air,chair(item.signs),metal); put(place.near,helium(item.signs),metal);
 
   const fine=new THREE.InstancedMesh(shapes.skin,new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 n,p,c; varying float y; void main(){ mat4 m=modelMatrix*instanceMatrix; vec4 q=m*vec4(position,1.); p=q.xyz; n=mat3(m)*normal; y=position.y; c=instanceColor; gl_Position=projectionMatrix*viewMatrix*q; }'.replace('c=instanceColor','\n#ifdef USE_INSTANCING_COLOR\nc=instanceColor;\n#else\nc=vec3(1.);\n#endif\n'),
@@ -81,12 +81,16 @@ export function skyChair(root,kit,item) {
     if (close) { fine.instanceMatrix.needsUpdate=true; if (fine.instanceColor) fine.instanceColor.needsUpdate=true; } else at.needsUpdate=true;
     const n=Math.min(N,cords); [[-.31,SEAT+.24,.18],[.31,SEAT+.24,.18],[-.31,SEAT+.51,-.39],[.31,SEAT+.51,-.39]].forEach((q,i)=>string(n+i,A.set(...q),HUB,.0065)); cord.count=N?n+4:0; cord.instanceMatrix.needsUpdate=true;
   }
-  const globe=earthBall(space,60,SUN,u.uTime), moon=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),W.paint({ key:'maan',options:{ vertexColors:false,roughness:1 },color:'vec3 n=normalize(vL); float a=texture2D(uGrit,n.xy*.35+n.z*.2).r, b=texture2D(uGrit,n.yz*1.1+n.x*.5).g, k=texture2D(uGrit,n.xy*1.3).b; diffuseColor.rgb=mix(hex(150.,148.,150.),hex(232.,228.,220.),smoothstep(.35,.62,a*.7+b*.3))*(.80+.25*smoothstep(.0,.2,k));' })); space.add(moon);
+  // De aarde, de maan en het vliegtuig komen pas bij honderden ballonnen in beeld.
+  let globe, moon, jet;
+  function* heights() {
+  globe=earthBall(space,60,SUN,u.uTime); yield; moon=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),W.paint({ key:'maan',options:{ vertexColors:false,roughness:1 },color:'vec3 n=normalize(vL); float a=texture2D(uGrit,n.xy*.35+n.z*.2).r, b=texture2D(uGrit,n.yz*1.1+n.x*.5).g, k=texture2D(uGrit,n.xy*1.3).b; diffuseColor.rgb=mix(hex(150.,148.,150.),hex(232.,228.,220.),smoothstep(.35,.62,a*.7+b*.3))*(.80+.25*smoothstep(.0,.2,k));' })); space.add(moon);
   // Een lijntoestel dat even komt kijken.
-  const jet=new THREE.Mesh(airliner(),W.paint({ key:'toestel',mirror:.12,options:{ roughness:.5 } })); jet.frustumCulled=false; root.add(jet);
+  yield; jet=new THREE.Mesh(airliner(),firm(W,2,.12,{ roughness:.5 })); jet.visible=false; jet.frustumCulled=false; root.add(jet);
+  }
 
   const see=lens(scene,item,{ near:.2,far:900,room:.95 }), P=V(), F=V(), U=V(), R3=V(); let n=0, first=true, seen='', lit=''; const s={ l:0,on:0,c:0 };
-  return { width:5,height:4,dir:[.3,.2,1],look:[0,1,0],
+  return { width:5,height:4,dir:[.3,.2,1],look:[0,1,0],later:[[FINE,null],[Infinity,heights]],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
@@ -102,7 +106,7 @@ export function skyChair(root,kit,item) {
       // Wat ver weg staat, hangt vast aan de kijkrichting: zo staat het breed en smal op de goede plek. x en y in halve beelden.
       const C=Math.cos(see.tilt), T=.325; F.set(Math.sin(see.turn)*C,Math.sin(see.tilt),Math.cos(see.turn)*C); R3.set(Math.cos(see.turn),0,-Math.sin(see.turn)); U.crossVectors(F,R3); const away=(o,x,y,d)=>o.copy(F).multiplyScalar(-d).addScaledVector(R3,x*T*Math.min(1.35,see.wide)*d).addScaledVector(U,y*T*d);
       if (orbit) { const o=smooth(ORBIT,9,l), d=60*mix(1.0,5.6,o**.8); away(P,mix(0,.62,o),mix(-3.1,-.72,o),d); globe.all.position.copy(P); globe.all.rotation.set(.3,t*.004+1,.2); globe.sync(); away(moon.position,mix(-1.5,-.80,o),mix(1.5,.62,o),190); moon.scale.setScalar(mix(6,10,o)*Math.min(1,see.wide+.15)); }
-      const fly=smooth(2.35,2.55,l)*smooth(3.34,3.2,l); jet.visible=fly>.01&&!orbit; if (jet.visible) { jet.scale.setScalar(6*fly); away(jet.position,-.72+.05*Math.sin(t*.12),-.30+.02*Math.sin(t*.4),150); jet.rotation.set(.10,see.turn-.42,.03,'YXZ'); }
+      const fly=smooth(2.35,2.55,l)*smooth(3.34,3.2,l); if (jet) jet.visible=fly>.01&&!orbit; if (jet?.visible) { jet.scale.setScalar(6*fly); away(jet.position,-.72+.05*Math.sin(t*.12),-.30+.02*Math.sin(t*.4),150); jet.rotation.set(.10,see.turn-.42,.03,'YXZ'); }
       const R=orbit?4:high<9?mix(9,6,smooth(0,9,high)):6, key=[R.toFixed(2),id,tug.toFixed(2),high<40?high.toFixed(2):''].join(); if (key!==lit) { lit=key; const c=sun.shadow.camera; Object.assign(c,{ left:-R,right:R,top:R,bottom:-R,near:1,far:60 }); c.updateProjectionMatrix(); sun.target.position.set(0,high<9?0:2,high<9?-2.4*(1-smooth(0,9,high)):0); sun.position.copy(sun.target.position).addScaledVector(SUN,30); sun.shadow.needsUpdate=true; }
     } };
 }
