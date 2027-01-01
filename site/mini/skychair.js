@@ -90,7 +90,7 @@ export function skyChair(root,kit,item) {
   }
 
   const see=lens(scene,item,{ near:.2,far:900,room:.95 }), P=V(), F=V(), U=V(), R3=V(); let n=0, first=true, seen='', lit=''; const s={ l:0,on:0,c:0 };
-  return { width:5,height:4,dir:[.3,.2,1],look:[0,1,0],later:[[FINE,null],[Infinity,heights]],
+  return { width:5,height:4,dir:[.3,.2,1],look:[0,1,0],*more() { yield FINE; yield* heights(); },
     set(v) { n=v; },
     update(t,dt) {
       if (first) { const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }

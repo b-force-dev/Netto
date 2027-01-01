@@ -90,7 +90,7 @@ export function kittenFlood(root,kit,item) {
   }
   const view=lens(scene,item,{ near:.2,far:400,room:.95,after:c=>U.uEye.value.copy(c.position) });
   let want=0, now=0, idle=true, begin=true, solo=0, seen='', frame=null, level0='';
-  return { width:7,height:5,dir:[.1,.3,1],look:[0,.5,0],later:[[Infinity,litter]],
+  return { width:7,height:5,dir:[.1,.3,1],look:[0,.5,0],more:litter,
     set(n) { idle=!n; want=n?Math.log10(n):0; if (begin) now=want; },
     update(t,dt) {
       if (begin) { const halo=scene.children.find(q=>q.isSprite); if (halo) halo.visible=false; } time.value=t;

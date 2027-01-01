@@ -341,7 +341,7 @@ export function* hiccups(root,kit,item) {
   }
   return { width:4,height:4,dir:[0,.2,1],look:[0,1,0],
     // Tot en met 630 jaar blijf je binnen. Het dorp en de planeet worden pas daarna gemaakt.
-    later:[[10**OUT,null],[Infinity,function*(){ yield* bits(townPieces); town=yield* hickville(root,kit); }]],
+    *more() { yield 10**OUT; yield* bits(townPieces); town=yield* hickville(root,kit); },
     set(v,real) { if (v!==n&&(since>1.1||!n)||real) born=1; n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }

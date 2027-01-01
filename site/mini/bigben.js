@@ -208,7 +208,7 @@ export function bigben(root,kit) {
 
   let want=0, wild=0, beat=0, since=9;
   return {
-    width:10.9,height:8.6,dir:[1.1,1.15,10],look:[-.12,-.05,0],halo:'#ffb77a',later:[[Infinity,crowd]],
+    width:10.9,height:8.6,dir:[1.1,1.15,10],look:[-.12,-.05,0],halo:'#ffb77a',more:crowd,
     set(n) { want=n?Math.log10(n)+.35:0; if (!n) since=9; },
     update(t,dt) {
       wild+=(want-wild)*glide(dt,4);

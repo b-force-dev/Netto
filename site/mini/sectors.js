@@ -18,7 +18,7 @@ const swap=(mesh,parts)=>{ const all=new THREE.Group(); all.position.copy(mesh.p
   for (const m of parts) { m.castShadow=mesh.castShadow; m.receiveShadow=mesh.receiveShadow; m.renderOrder=mesh.renderOrder; m.customDepthMaterial=mesh.customDepthMaterial; m.frustumCulled=true; all.add(m); } mesh.parent?.add(all); mesh.removeFromParent(); return all; };
 
 // Een stil vlak: geeft een groep terug die op de plek van mesh komt.
-export const sectors=(mesh,where,room=0)=>swap(mesh,cut(mesh.geometry,where,room).map(g=>new THREE.Mesh(g,mesh.material)));
+export const sectors=(mesh,where,room=0,make=(g,m)=>new THREE.Mesh(g,m))=>swap(mesh,cut(mesh.geometry,where,room).map(g=>make(g,mesh.material)));
 // Een zwerm die niet meer verandert. Eigen gegevens per exemplaar gaan mee.
 export function herds(mesh,where,room=0) {
   const M=mesh.instanceMatrix.array, bins=new Map(); for (let i=0; i<mesh.count; i++) { const key=where(M[i*16+12],M[i*16+14]); let L=bins.get(key); if (!L) bins.set(key,L=[]); L.push(i); }
