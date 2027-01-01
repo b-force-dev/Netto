@@ -17,11 +17,12 @@ const mix=(a,b,k)=>a+(b-a)*k, FENCE=-3.3, ROWS=16, FULL=420, MOST=560;
 // De sneeuw is vlak bij de kat en loopt naar ons toe zacht af, zodat je in de afdrukken kijkt. Op de helling telt s als maat.
 const SLOPE=.27, T=Math.tan(SLOPE), SIN=Math.sin(SLOPE), COS=Math.cos(SLOPE), BEND=.80, SUN=V(-.84,.40,.30).normalize();
 
-/* ---------- een afdruk ---------- : kussen met halve breedte a (1 = één teen), daarboven rijen tenen in een waaier. */
+/* ---------- een afdruk ---------- : kussen met halve breedte a (1 = één teen), daarboven rijen tenen in een waaier.
+   De eerste rij wordt steeds breder, met het kussen mee. Daarna komt er teen voor teen een rij bovenop. Zo springt er bij geen enkel aantal iets. */
 export function sole(m) {
-  const S=m<=12?mix(2.75,3.7,clamp((m-4)/6)):3.2, k=m<=12?1:Math.min(ROWS,Math.max(2,Math.round((Math.sqrt(.25+5*m/S)-.5)/2.5))), a=Math.max(.85,m/(k*S)-.62-(k-1)/2), r=Array.from({ length:k },(_,i)=>a+.62+i), sum=r.reduce((p,q)=>p+q,0);
-  const part=r.map(q=>m*q/sum), count=part.map(Math.floor); let left=m-count.reduce((p,q)=>p+q,0); for (const i of part.map((_,i)=>i).sort((p,q)=>part[q]%1-part[p]%1)) if (left-->0) count[i]++;
-  return { a,k,outer:a+k+.14,rows:count.map((c,i)=>[c,Math.min(.72,S/Math.max(1,c),1.06/r[i]*1.1)]) };
+  const S=mix(2.75,3.6,clamp((m-4)/8)), a=m<=12?Math.max(.85,m/S-.62):12/3.6-.62+.9*(Math.sqrt(m/12)-1), rows=[]; let left=m, part=1;
+  for (let i=0; left>0&&i<ROWS; i++) { const r=a+.62+i, room=m<=12?m:Math.round(S*r), c=Math.min(left,room); rows.push([c,Math.min(.72,m<=12?S/m:S/room)]); left-=c; part=c/room; }
+  return { a,k:rows.length,outer:a+rows.length-.86+Math.sqrt(part),rows };
 }
 const SNOW=`uniform vec4 uPaw[4], uForm[4]; uniform vec2 uRow[${4*ROWS}]; uniform sampler2D uGrit; varying vec3 vAt; vec3 snowN; float sunk, lit;
   float blob(vec2 p, vec2 c, float r){ return length(p-c)-r; } float melt(float a, float b){ float h=clamp(.5+.5*(b-a)/.34,0.,1.); return mix(b,a,h)-.34*h*(1.-h); }
@@ -42,14 +43,17 @@ function ground(parent,u) {
         // Zachte bulten en fijne korrel.
         vec2 d=vec2(texture2D(uGrit,g0*.19+vec2(.012,0.)).r-a.r,texture2D(uGrit,g0*.19+vec2(0.,.012)).r-a.r)*.75+vec2(texture2D(uGrit,g0*1.3+vec2(.02,0.)).g-b.g,texture2D(uGrit,g0*1.3+vec2(0.,.02)).g-b.g)*.16*soft; snowN=normalize(vUp-vec3(d.x,0.,d.y)); lit=1.; sunk=0.;
         vec3 S=vec3(0.,${(-SIN).toFixed(4)},${COS.toFixed(4)}), N=vec3(0.,${COS.toFixed(4)},${SIN.toFixed(4)}), look=normalize(vAt-cameraPosition), sun=vec3(${SUN.toArray().map(v=>v.toFixed(4))}); vec2 at=vec2(vAt.x,(vAt.z-${BEND.toFixed(2)})/${COS.toFixed(4)});
-        for (int i=0; i<4; i++) { vec4 P=uPaw[i]; if (P.z<.001) continue; vec2 q=at-P.xy; if (dot(q,q)>P.z*P.z*1.35) continue; float u=P.z/uForm[i].y, c=cos(P.w), s=sin(P.w); mat2 M=mat2(c,-s,-s,-c)/u;
-          q=M*q; vec3 v=vec3(M*vec2(look.x,dot(look,S)),dot(look,N)/u); vec2 go=v.xy/max(.16,-v.z); vec3 l=vec3(M*vec2(sun.x,dot(sun,S)),dot(sun,N)/u); vec2 up=l.xy/l.z; float fine=fwidth(q.x)+fwidth(q.y), h=.08, h0=h, y=0.;
+        int i=-1; for (int k=0; k<4; k++) { vec2 e=at-uPaw[k].xy; if (dot(e,e)<uPaw[k].z*uPaw[k].z*1.6) i=k; } float fine=length(fwidth(at));
+        if (i>=0) { vec4 P=uPaw[i]; vec2 q=at-P.xy; float u=P.z/uForm[i].y, c=cos(P.w), s=sin(P.w); mat2 M=mat2(c,-s,-s,-c)/u;
+          q=M*q; vec3 v=vec3(M*vec2(look.x,dot(look,S)),dot(look,N)/u); vec2 go=v.xy/max(.16,-v.z); vec3 l=vec3(M*vec2(sun.x,dot(sun,S)),dot(sun,N)/u); vec2 up=l.xy/l.z; fine/=u; float h=.08, h0=h, y=0.;
           // Langs de blik naar beneden tot we de sneeuw raken: zo krijgt de afdruk echte diepte.
           for (int k=0; k<16; k++) { y=press(i,q-go*h); if (y>h) break; h0=h; h-=.042; } for (int k=0; k<4; k++) { float e=(h+h0)*.5; if (press(i,q-go*e)>e) h=e; else h0=e; }
           vec2 p=q-go*h; float e=.035+fine*.5; y=press(i,p); vec2 n=vec2(press(i,p-vec2(e,0.))-press(i,p+vec2(e,0.)),press(i,p-vec2(0.,e))-press(i,p+vec2(0.,e)))/(2.*e)*smoothstep(.9,.25,fine);
           // Terug naar de wereld: q.x is opzij, q.y is van ons af.
           vec3 X=vec3(c,0.,0.)-S*s, Y=vec3(-s,0.,0.)-S*c; snowN=normalize(N-vec3(d.x,0.,d.y)+X*n.x+Y*n.y);
           float shade=0.; for (int k=1; k<15; k++) { float t=.028*float(k); shade=max(shade,(press(i,p+up*t)-y-t)/(.05+.26*t)); } lit=1.-smoothstep(0.,1.,shade); sunk=clamp(-y/.42,0.,1.);
+          // Te klein om los te zien: dan één egale, donkere waaier in plaats van geflikker.
+          float j=floor(length(q)-uForm[i].x-.12), blur=smoothstep(.34,.80,fine); if (j>=0.&&j<uForm[i].z) { vec2 w=uRow[i*${ROWS}+int(j)]; blur*=.8*step(abs(atan(q.x,q.y)),w.x*w.y*.5); lit=mix(lit,.55,blur); sunk=mix(sunk,.45,blur); }
         }
         vec3 white=mix(hex(226.,229.,246.),hex(250.,248.,252.),a.r); white*=mix(vec3(1.),vec3(.50,.60,.86),sunk*.62);
         // Onder de kat is de sneeuw wat donkerder.
@@ -95,12 +99,12 @@ export function pawPrints(root,kit,item) {
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=5; sun.shadow.bias=-.0006; sun.shadow.normalBias=.022; sun.target.position.set(1.6,.5,-.2); sun.position.copy(sun.target.position).addScaledVector(SUN,8); Object.assign(sun.shadow.camera,{ left:-2.6,right:2.6,top:3.4,bottom:-2.2,near:.1,far:16 }); scene.add(sun.target);
   dome(root,SKY,u); ground(root,u); flakes(root,u); const skin=matte({ roughness:.86 }); shadows(skin);
   mesh(root,fence(),skin); const wood=mesh(root,tree(),skin,3.9,0,-5.6); wood.scale.setScalar(1.15); const home=group(root,-8.6,.1,-20); home.rotation.y=-.38; mesh(home,house(),skin); mesh(home,panes(),new THREE.MeshBasicMaterial({ vertexColors:true }));
-  if (item.signs) for (const [m,x,y] of [['+',-1.62,1.00],['×',1.50,1.02],['=',2.35,.98]]) kit.sign(root,'#4a3335',m,x,y,FENCE+.026,.24,.012);
+  if (item.signs) for (const [m,x,y] of [['+',-1.12,1.00],['×',1.12,1.00],['=',1.78,1.00]]) kit.sign(root,'#4a3335',m,x,y,FENCE+.026,.24,.012);
 
   const cat=snowCat(root,skin), full=cat.coats.map(c=>c.count); cat.all.position.y=-.022; cat.all.rotation.y=-.42;
   const see=lens(scene,item,{ near:.1,far:200,room:.95 }); let aim=()=>{}, n=0, was=-1, first=true; refit(scene,see,()=>aim()); const s={ on:0,l:0,R:.5,awe:0 }, P=V();
   // Grootte van een afdruk: eerst mee met het aantal tenen, later steeds langzamer, nooit stil.
-  const size=c=>{ const x=.69*Math.log10(Math.max(4,c)/4); return .55*Math.exp(x/(1+(x/1.62)**2.5)**.4)*(c<4?.94:1); }, spots=(g,slim,full)=>{ const w=mix(mix(1.42,1.12,slim),1.06,full), b=mix(1.92,1.70,full)*(1+.40*smooth(.85,.45,see.wide)); return g<2?[[0,0]]:g<3?[[-w,0],[w,.14]]:g<4?[[-w,0],[w,.14],[0,b]]:[[-w,0],[w,.16],[-w*1.02,b],[w*.98,b+.16]]; };
+  const size=c=>{ const x=.69*Math.log10(Math.max(4,c)/4); return .55*Math.exp(x/(1+(x/1.62)**2.5)**.4)*(c<4?.94:1); }, spots=(g,slim,full)=>{ const w=mix(mix(1.42,1.12,slim),1.06,full), b=mix(1.92,1.70,full)*(1+.50*smooth(1.0,.45,see.wide)); return g<2?[[0,0]]:g<3?[[-w,0],[w,.14]]:g<4?[[-w,0],[w,.14],[0,b]]:[[-w,0],[w,.16],[-w*1.02,b],[w*.98,b+.16]]; };
   return { width:4,height:4,dir:[0,.2,1],look:[0,1,0],halo:'#000000',
     set(v) { n=v; },
     update(t,dt) {
@@ -112,7 +116,7 @@ export function pawPrints(root,kit,item) {
       cat.pose({ turn:mix(.24,.30,s.on)+.02*Math.sin(t*.31)-.06*s.awe,nod:mix(.05,.20,s.on)+.07*s.awe+.010*Math.sin(t*.6),roll:mix(.03,-.02,s.on)+.012*Math.sin(t*.43),wide:.35*s.on+.75*s.awe,shut:mix(1,mix(.16,-.12,s.awe),smooth(.1,.9,s.on)),breath:Math.sin(t*1.5) });
       cat.coats.forEach((c,i)=>{ c.count=s.R>1.5?4:full[i]; }); cat.all.scale.setScalar(1+.35*smooth(1,2.3,s.R)*s.on);
       aim=()=>{ const slim=smooth(1.25,.80,see.wide), g=Math.min(4,n||was), at=n||s.on>.02?spots(g,slim,smooth(.9,2.3,s.R)):[], R=s.R; u.uPaw.value.forEach((p,i)=>{ if (at[i]&&s.on>.01) p.set(at[i][0]*R,.40+R*(1.02+at[i][1]),R,[.07,-.06,-.05,.08][i]*(i?1:1)); else p.z=0; });
-        const e=s.on; see.used=0; see.turn=.015*Math.sin(t*.13); see.tilt=mix(.13,mix(.30,.54,smooth(.6,2.2,R)),e); u.uWide.value=mix(1,Math.max(1,R*1.15),e);
+        const e=s.on; see.used=0; see.turn=.015*Math.sin(t*.13); see.tilt=mix(.13,mix(.30,.52,smooth(.6,2.2,R))+.10*smooth(1.1,.6,see.wide),e); u.uWide.value=mix(1,Math.max(1,R*1.15),e);
         see.put(-.80,-.06,.3); see.put(.80,-.06,.3); const tall=2.12*cat.all.scale.y; see.put(-.55,tall+.05*(1-e),.1); see.put(.55,tall,.1); see.put(0,-.30,.95);
         at.forEach(([x,y],i)=>{ const f=u.uForm.value[i]; for (const a of [-1.06,1.06]) for (const b of [-1.04,f.x/f.y+.10]) { const z=.40+R*(1.02+y+b); P.set((x+a)*R,-SIN*z,BEND+COS*z); see.put(mix(0,P.x,e),mix(-.1,P.y,e),mix(.5,P.z,e)); } }); };
       aim();
