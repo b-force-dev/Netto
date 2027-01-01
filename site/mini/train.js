@@ -10,6 +10,7 @@ import { framing, smooth } from './diorama.js';
 import { mood } from './growth.js';
 import { noise } from './anatomy.js';
 import { slow } from '../slow.js';
+import { herds, sectors, slicesOf } from './sectors.js';
 
 // Alles in rijtuiglengtes. PITCH is een rijtuig met zijn koppeling.
 const DIR=[-.66,.36,1], PITCH=1.05, HEAD=5.2, IDLE=9, FINE=14, RISE=.075, FLOOR=-4.3, EXACT=420, DEEP=760;
@@ -140,7 +141,7 @@ const shapes=slow(function*() {
   return { stone:fuse(stone),bed:join(bed),land:ground,cars,tree:conifer(),fir:fir(),chalet:chalet(),portal:portal(),ties,woods,far };
 });
 
-export function train(root,kit,item={}) {
+export function* train(root,kit,item={}) {
   const S=shapes(), { group,mesh,batch }=kit, home=!!item.signs, first=way.span[0], most=(way.L-HEAD-6)/PITCH;
   mood(root,{ sky:1.5,key:3.1,rim:1.9,skyColor:'#e6f1ff',groundColor:'#7c8f86',keyColor:'#fff0d2',rimColor:'#a9ccff',from:[-6,9,6] });
   const skin=matte({ roughness:.72 }), world=group(root), scene=root.parent, o3=new THREE.Object3D(), p0=V(), p1=V();
@@ -149,21 +150,24 @@ export function train(root,kit,item={}) {
   scene.onBeforeRender=(r,s,cam)=>{ if (cam.far<260) { cam.far=260; cam.updateProjectionMatrix(); } fog.near=cam.position.distanceTo(tip)+.5;
     const tall=smooth(1.15,.75,cam.aspect); if (tall) { cam.rotateX(.065*tall); cam.updateMatrixWorld(true); } // in een hoog beeld minder gras en meer lucht
     fog.far=fog.near+haze; };
-  const grass=meadow(); mesh(world,S.land,grass); mesh(world,S.bed,skin); const wall=masonry(); mesh(world,S.stone,wall);
+  const grass=meadow(); yield; sectors(mesh(world,S.land,grass),slicesOf(24)); yield; sectors(mesh(world,S.bed,skin),slicesOf(12)); const wall=masonry(); mesh(world,S.stone,wall);
   const face=(o,s,back)=>{ way.at(s,p0); way.at(s+(back?-.1:.1),p1); o.position.copy(p0); o.rotation.set(0,Math.atan2(p1.x-p0.x,p1.z-p0.z),0); };
-  const tie=batch(world,new THREE.BoxGeometry(.3,.02,.05),'#6b5145',S.ties.length); tie.update(S.ties.length,(o,i)=>{ face(o,S.ties[i]); });
+  yield; const tie=batch(world,new THREE.BoxGeometry(.3,.02,.05),'#6b5145',S.ties.length); tie.update(S.ties.length,(o,i)=>{ face(o,S.ties[i]); });
   face(mesh(world,S.portal,skin),2.35,false); // de tunnel links in de rots
 
+  yield;
   /* ---------- omgeving ---------- */
   const wood=matte({ roughness:.9 }), tint=['#ffffff','#d9ecc9','#c6dfd6'];
-  batch(world,S.tree,wood,S.woods.length).update(S.woods.length,(o,i)=>{ const [x,y,z]=S.woods[i], s=.75+.75*rnd(i*5); o.position.set(x,y-.03,z); o.rotation.y=i*2.1; o.scale.set(s,s*(1+.25*rnd(i*9)),s); return tint[i%3]; });
-  batch(world,S.fir,wood,S.far.length).update(S.far.length,(o,i)=>{ const [x,y,z]=S.far[i], s=(.8+.8*rnd(i*5))*big(z)**.8; o.position.set(x,y-.05*s,z); o.rotation.y=i*2.1; o.scale.set(s,s*(1+.25*rnd(i*9)),s); return tint[i%3]; });
+  const woods=batch(world,S.tree,wood,S.woods.length), firs=batch(world,S.fir,wood,S.far.length); woods.update(S.woods.length,(o,i)=>{ const [x,y,z]=S.woods[i], s=.75+.75*rnd(i*5); o.position.set(x,y-.03,z); o.rotation.y=i*2.1; o.scale.set(s,s*(1+.25*rnd(i*9)),s); return tint[i%3]; });
+  firs.update(S.far.length,(o,i)=>{ const [x,y,z]=S.far[i], s=(.8+.8*rnd(i*5))*big(z)**.8; o.position.set(x,y-.05*s,z); o.rotation.y=i*2.1; o.scale.set(s,s*(1+.25*rnd(i*9)),s); return tint[i%3]; });
+  yield; herds(woods.mesh,slicesOf(10)); herds(firs.mesh,slicesOf(20));
   for (const [x,z,r,s] of [[-4.6,5.6,.5,1.25],[-3.1,6.7,.2,1.1],[5.9,4.6,-.4,1.2],[9.9,-7.6,-.3,1.15],[-10.9,-8.6,.6,1.15]]) { const h=mesh(world,S.chalet,skin,x,land(x,z)-.03,z); h.rotation.y=r; h.scale.setScalar(s); }
-  const flow={ value:0 }, river=(()=>{ const pos=[], uv=[], idx=[]; let m=0; for (let z=-420;z<13;z+=.3*big(z)) { const g=big(z), out=Math.max(0,z), x=gully(Math.min(z,2))+.25*out, w=z<-3?.2*g:.34+.05*out, y=Math.max(land(x,z),land(x-w*.6,z),land(x+w*.6,z))+.07*g; for (const s of [-1,1]) { pos.push(x+s*w,y,z); uv.push(s,z/g); } if (m) { const p=m*2; idx.push(p-2,p,p-1,p-1,p,p+1); } m++; } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
+  yield; const flow={ value:0 }, river=(()=>{ const pos=[], uv=[], idx=[]; let m=0; for (let z=-420;z<13;z+=.3*big(z)) { const g=big(z), out=Math.max(0,z), x=gully(Math.min(z,2))+.25*out, w=z<-3?.2*g:.34+.05*out, y=Math.max(land(x,z),land(x-w*.6,z),land(x+w*.6,z))+.07*g; for (const s of [-1,1]) { pos.push(x+s*w,y,z); uv.push(s,z/g); } if (m) { const p=m*2; idx.push(p-2,p,p-1,p-1,p,p+1); } m++; } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
   const wet=new THREE.MeshStandardMaterial({ color:'#3fa3b8',roughness:.75,side:THREE.DoubleSide }); wet.onBeforeCompile=sh=>{ sh.uniforms.flow=flow; sh.vertexShader='varying vec2 vR; varying float vN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvR=uv; vN=normal.y;'); sh.fragmentShader='varying vec2 vR; varying float vN; uniform float flow; float hw(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float nw(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hw(i),hw(i+vec2(1,0)),f.x),mix(hw(i+vec2(0,1)),hw(i+vec2(1,1)),f.x),f.y); }\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat w=nw(vec2(vR.x*2.5,vR.y*2.2-flow*1.6))*.6+nw(vec2(vR.x*6.,vR.y*5.-flow*2.6))*.4; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.98,1.),max(smoothstep(.62,.74,w)*.7,(1.-smoothstep(.7,.93,abs(vN)))*(.45+.55*w)));'); };
   mesh(world,river,wet);
   if (home) { const g=group(world), w=(first[1]-first[0]+.7)/7; for (const [m,k,y] of [['+',2,-.7],['×',3,-.7],['÷',4,-.7],['=',5,-.7]]) { const s=first[0]-.35+w*k, q=group(g); face(q,s); q.rotation.y-=Math.PI/2; const out=way.side[Math.round(s/way.step)]; const f=Math.sign(out.z)*.285; q.position.x+=out.x*f; q.position.z+=out.z*f; kit.sign(q,'#7a6c5a',m,0,y,0,.4,.06); } }
 
+  yield;
   /* ---------- de trein ---------- */
   /* Elke wagen is er één, tot een paar honderd. Daarna staat een rood stuk hogerop voor steeds meer wagens, want ze zijn dan te klein om te tellen.
      Vanaf 1500 loopt de lengte iets langzamer op, zodat ook de gekste gok nog op de berg past. */
