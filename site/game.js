@@ -110,7 +110,7 @@ const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
 function difference(guess, truth) {
   const delta = guess - truth;
-  if (!delta) return t('Precies goed', 'Spot on');
+  if (!delta) return t('Precies goed', 'Exactly right');
   return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
 }
 
@@ -194,6 +194,8 @@ export async function play(key, puzzle) {
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
   if (practice) $('#ask').insertAdjacentHTML('beforebegin', '<p id="hint" aria-live="polite"></p>');
+  // Met eigen cijfers springt de cursor niet naar het vakje. Een schermlezer leest de nieuwe vraag dan hierdoor voor.
+  if (!saved && tapping) $('#ask p').setAttribute('aria-live', 'polite');
   const updatePhase = p => { phase = body.dataset.phase = p; when = performance.now(); };
   const save = () => {
     if (phase === 'play') round.keep({ guesses:values, at });
@@ -357,7 +359,8 @@ export async function play(key, puzzle) {
     const filled = values.every(Boolean), ok = filled && fits(puzzle, values);
     const rest = values.some((x, i) => i !== at && !x);
     $('#sum').className = ok ? 'fit' : filled ? 'bad' : '';
-    say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum doesn’t fit'));
+    // Met eigen cijfers blijft de cursor op de knop staan: een schermlezer hoort het getal dan alleen zo.
+    say((tapping && values[at] ? fmt(values[at]) + '. ' : '') + (!filled ? '' : tr(ok ? 'The sum fits' : 'The sum doesn’t fit')));
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
       else go(tr('Enter a number'), false);
@@ -483,6 +486,12 @@ export async function play(key, puzzle) {
     else look();
     detail();
   }
+  // Een tablet met een los toetsenbord: geen vakje heeft de cursor, dus de cijfers komen hier binnen.
+  addEventListener('keydown', e => {
+    if (!tapping || phase !== 'play' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, #calculator, dialog')) return;
+    if (/^\d$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace') press('');
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && chosen >= 0 && !document.querySelector('dialog[open]')) choose(chosen); });
   // De bron staat er al als link achter.
   const story = item => (item.src ? item.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : item.fact) || '';
@@ -515,6 +524,7 @@ export async function play(key, puzzle) {
     if (phase !== 'reveal') return;
     clearTimeout(auto);
     updatePhase('done');
+    $('#ask p').removeAttribute('aria-live');
     setColour(body.dataset.world);
     $('#sum').className = '';
     const { result, guesses } = current, rival = practice ? null : challenge(key);
@@ -535,7 +545,7 @@ export async function play(key, puzzle) {
       fix(i, truth[i]);
       tile.classList.remove('on');
       tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items[i].name)}</b>`);
-      tile.querySelector('.lab').textContent = guesses[i] === truth[i] ? t('Precies goed', 'Spot on') : tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
+      tile.querySelector('.lab').textContent = guesses[i] === truth[i] ? t('Precies goed', 'Correct') : tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
       tile.tabIndex = 0;
       tile.setAttribute('role','button');
       tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), guesses[i] ? difference(guesses[i], truth[i]) : ''].filter(Boolean).join(' · '));

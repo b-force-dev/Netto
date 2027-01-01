@@ -13,7 +13,7 @@ function how(page) {
     t('Schat voor elke vraag een heel getal.', 'Guess a whole number for each question.'),
     t('Verander je antwoorden tot de som klopt: +, −, × of ÷. Tip bij ÷: begin met vraag 2 en 3 en vermenigvuldig ze.', 'Change your answers until the sum is right: +,\u00a0−,\u00a0×\u00a0or\u00a0÷. Tip for\u00a0÷: start with questions 2 and 3, then multiply them.'),
     t('Lever één keer in. Hoe dichter je bij elk antwoord zit, hoe hoger je score.',
-      'Submit once. The closer each guess, the higher your score.'),
+      'You get one try. The closer each guess, the higher your score.'),
   ];
   page.innerHTML = `<div class="learn"><div>${title(names.how)}<ol class="steps">${steps.map(text => `<li>${text}</li>`).join('')}</ol></div>
     ${tryout()}
@@ -62,17 +62,17 @@ function privacy(page) {
   const link = (id, text) => `<a href="${href(id)}">${text}</a>`;
   page.innerHTML = title(names.privacy) + `<section class="about privacy">
     ${part(t('Als je speelt', 'When you play'),
-      t('We bewaren je drie antwoorden, je score en de dag onder een willekeurig nummer, zonder naam. Zo kun je je vergelijken met andere spelers.',
-        'We save your three answers, your score and the day under a random number, without a name. That is how you can compare your result with other players.'),
+      t('We bewaren je drie antwoorden, je score, de dag en het tijdstip onder een willekeurig nummer, zonder naam. Zo kun je je vergelijken met andere spelers.',
+        'We save your three answers, your score, the day and the time under a random number, without a name. That is how you can compare your result with other players.'),
       t('We tellen ook hoe vaak Netto per dag wordt geopend, gespeeld, gedeeld en geïnstalleerd, op een telefoon of een computer, en vanaf welke site mensen komen. Dat zijn alleen totalen, zonder nummer of naam.',
         'We also count how often Netto is opened, played, shared and installed each day, on phones and on computers, and which sites people come from. These are only totals, with no number or name.'),
       t('Vraagt je browser om je niet te volgen? Dan bewaren we dit allebei niet, tenzij je een account maakt. Dan bewaren we wel je uitslagen.',
-        'Does your browser ask sites not to track you? Then we save neither, unless you create an account. In that case we do save your results.'),
-      t('Een vraag die je instuurt, bewaren we met het antwoord en de bron die je invult. Je browser onthoudt een code, zodat je hoort of we hem goedkeuren.',
-        'If you submit a question, we save it with the answer and source you enter. Your browser keeps a code, so we can tell you if we approve it.'))}
+        'Does your browser ask sites not to track you? Then we save none of this. If you create an account, we do save your results.'),
+      t('Een vraag die je instuurt, bewaren we met het tijdstip en het antwoord en de bron die je invult. Je browser onthoudt een code, zodat je hoort of we hem goedkeuren.',
+        'If you submit a question, we save it with the time and the answer and source you enter. Your browser keeps a code, so we can tell you if we approve it.'))}
     ${part(t('Met een account', 'With an account'),
-      t('Dan bewaren we ook je naam, het beeld dat je kiest, je wachtwoord in onleesbare vorm en een code voor elke browser waarin je bent ingelogd. Iedereen kan je naam, beeld, score en reeks op de ranglijst zien.',
-        'We also save your name, the picture you choose, a scrambled form of your password and a code for each browser you are logged in on. Everyone can see your name, picture, score and streak on the leaderboard.'))}
+      t('Dan bewaren we ook je naam, wanneer je het account maakte, het beeld dat je kiest, je wachtwoord in onleesbare vorm en een code voor elke browser waarin je bent ingelogd. Iedereen kan je naam, beeld, score en reeks op de ranglijst zien.',
+        'We also save your name, when you created the account, the picture you choose, a scrambled form of your password and a code for each browser you are logged in on. Everyone can see your name, picture, score and streak on the leaderboard.'))}
     ${part(t('Alleen in je browser', 'Only in your browser'),
       t('Je instellingen en spellen die nog niet af zijn. Zonder account staan ook je reeks en je statistieken alleen hier. We gebruiken geen cookies.',
         'Your settings and unfinished games. Without an account, your streak and statistics are only kept here too. We don’t use cookies.'))}
@@ -80,7 +80,7 @@ function privacy(page) {
       t('Een account blijft tot je het verwijdert. Een browser die je 180 dagen niet gebruikt, wordt uitgelogd. Uitslagen zonder account, totalen en ingestuurde vragen hebben geen vaste einddatum.',
         'An account stays until you delete it. A browser you haven’t used for 180 days is logged out. Results without an account, totals and submitted questions have no fixed end date.'),
       t('Tegen misbruik bewaren we een onleesbare code van je internetadres, en bij het inloggen ook van de naam die je invult. Die is hooguit een uur in gebruik. Daarna wordt hij gewist zodra een speler weer zoiets verstuurt.',
-        'To stop abuse, we save a scrambled form of your IP address and, when you log in, of the name you enter. It is used for an hour at most. After that, it is deleted the next time any player sends the same kind of request.'))}
+        'To stop abuse, we save a scrambled form of your IP address and, when you log in, of the name you enter. We use it for an hour at most. It is then deleted as soon as any player sends the same kind of request.'))}
     ${part(t('Wie dit verwerkt', 'Who handles it'),
       t('De site staat op GitHub Pages en de gegevens staan bij Supabase. Beide krijgen je internetadres als je Netto opent. Er zijn geen advertenties en geen trackers van anderen.',
         'The site runs on GitHub Pages and the data is stored with Supabase. Both receive your IP address when you use Netto. There are no ads and no trackers from other companies.'))}
