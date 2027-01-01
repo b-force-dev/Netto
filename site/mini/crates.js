@@ -14,7 +14,7 @@ import { copper, torch, crown, tablet, straw, TORCH } from './ladyparts.js';
 
 const EXACT=5000, FINE=420, BACK=EDGE+2.4, SMALL=.1;
 // Ribbe van een kist in meters.
-const edgeOf=n=>1.9+11.5*Math.max(1,Math.min(n,EXACT))**-.42;
+const edgeOf=n=>2.7+10.7*Math.max(1,Math.min(n,EXACT))**-.6;
 
 /* ---------- de kist, ribbe 1 ----------
    grain: plaats langs de plank, plaats dwars erop, en 0 voor de wand of een eigen nummer voor een lat. */
@@ -24,13 +24,13 @@ function crateGeo() {
   const box=(x,y,z,w,h,d,axis,seed)=>put(new THREE.BoxGeometry(w,h,d).translate(x,y,z),axis,seed);
   put(new THREE.BoxGeometry(.90,.93,.90).translate(0,.50,0),-1,0);
   let k=1; const T=.024, F=.45+T/2;
-  for (const s of [-1,1]) {
+  for (const s of [1]) { // alleen de kanten die je ziet
     for (const q of [-1,1]) { box(q*.418,.5,s*F,.085,.93,T,1,k++); box(s*F,.5,q*.430,T,.93,.088,1,k++); }
     for (const y of [.083,.917]) { box(0,y,s*(F-.001),.752,.085,T,0,k++); box(s*(F-.001),y,0,T,.085,.772,2,k++); }
     // Schuine lat op de zijkanten, met de hoeken tegen de lijst.
     const g=new THREE.BoxGeometry(T*.9,1.0,.078), a=Math.atan2(.70,.75)*s, P0=pos.length/3; put(g,1,k++); const m=new THREE.Matrix4().makeRotationX(a).setPosition(s*(F-.002),.5,0), v=V(); for (let i=P0; i<pos.length/3; i++) { v.set(pos[i*3],pos[i*3+1],pos[i*3+2]).applyMatrix4(m); pos.splice(i*3,3,v.x,v.y,v.z); v.set(nor[i*3],nor[i*3+1],nor[i*3+2]).transformDirection(m); nor.splice(i*3,3,v.x,v.y,v.z); }
-    box(0,.9825,s*.33,.94,.035,.10,0,k++); box(s*.33,.0175,0,.10,.035,.90,2,k++);
   }
+  for (const s of [-1,1]) { box(0,.9825,s*.33,.94,.035,.10,0,k++); box(s*.33,.0175,0,.10,.035,.90,2,k++); }
   const g=new THREE.BufferGeometry(); for (const [name,list] of [['position',pos],['normal',nor],['grain',grain]]) g.setAttribute(name,new THREE.Float32BufferAttribute(list,3)); g.setIndex(idx); return g;
 }
 // Twee touwen om de kist, tussen de latten door.
@@ -116,7 +116,7 @@ export function crates(root,kit) {
 
   const air=sky(all), skin=misty(matte({ roughness:.68,side:THREE.DoubleSide }),'los'), wood={ side:{ value:1 },letters:{ value:stencil() } };
   const ground=quay(all,glass), sea=water(all,glass), far=town(all), still=m=>{ m.frustumCulled=false; return m; };
-  const wall=still(mesh(all,ground.wall,skin)); wall.receiveShadow=true;
+  const wall=still(mesh(all,ground.wall,skin)), rim_=still(mesh(all,ground.wall,skin)); wall.receiveShadow=rim_.receiveShadow=true; rim_.rotation.y=Math.PI;
   const ship=group(all,-19,WATER,EDGE-8.6), hull=mesh(ship,shapes.ship,skin); hull.castShadow=hull.receiveShadow=true;
   const wave={ value:0 }, cloth=misty(new THREE.MeshStandardMaterial({ vertexColors:true,side:THREE.DoubleSide,roughness:.9 }),'vlag'), before=cloth.onBeforeCompile;
   cloth.onBeforeCompile=(s,r)=>{ before(s,r); s.uniforms.wave=wave; s.vertexShader='uniform float wave;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat out_=-position.x/4.2; transformed.z+=.38*out_*sin(position.x*1.9+wave*2.6)+.1*out_*sin(position.y*2.+wave*1.7); transformed.y-=.7*out_*out_;'); };
@@ -137,7 +137,7 @@ export function crates(root,kit) {
   const fine=grid(shapes.crate,timber(false,wood),FINE), cords=grid(shapes.ropes,skin,FINE), stacks=grid(shapes.low,timber(true,wood),1200), city=grid(shapes.low,stacks.material,blocks.length*2); cords.castShadow=false; city.castShadow=city.receiveShadow=false;
   const fumes=mist(ship,Array.from({ length:26 },(_,i)=>({ from:[-3.0,11.6+.5*rnd(i),0],go:[17+7*rnd(i+3),12+6*rnd(i+5),-6-5*rnd(i+1)],size:[.8,6.5],pace:.028,soft:.5 })),{ color:'#fff0dc',shade:'#8f8fae',rise:.4 });
   const low=mist(all,Array.from({ length:26 },(_,i)=>({ from:[40-190*rnd(i*1.3),WATER+1.2+2.2*rnd(i+4),EDGE-22-60*rnd(i+9)],go:[6,0,0],size:[9,20],pace:.012+.008*rnd(i),soft:.42 })),{ color:'#ffe6cc',shade:'#c3b4cb',rise:.03 });
-  glass.hide=[ground.floor,sea.mesh,wall,cords,low.mesh,...beds,loose];
+  glass.hide=[ground.floor,sea.mesh,wall,rim_,cords,low.mesh,...beds,loose];
 
   const walk=follow(6), o=new THREE.Object3D(); let want=0, rest=1, seen='', drawn=0, redraw=true, lit='', heights=new Map(), box=[-6,12,0,11,-6,7], shown=box.slice(), cam_={ turn:.66,up:.12 }, tick=0, some=false, even=false, dim=true;
   const key=(i,j)=>i*100+j;
@@ -155,7 +155,7 @@ export function crates(root,kit) {
     if (near) {
       fine.count=count; stacks.count=0; let cord=0, put=0;
       for (const q of front) { if (q>=count) continue; const { i,j,k }=slots[q];
-        const fall=calmAt(i,j)?0:(1-smooth(0,1,(n-q)/(.05*n+1)))*(1-settled)*s*.8; o.position.set(X(i),k*s+fall,Z(j)); o.rotation.set(0,wob(i,j,k)+(rnd(i*3+j*7+k*11)>.5?Math.PI:0),0); o.scale.setScalar(s); o.updateMatrix(); fine.setMatrixAt(put++,o.matrix);
+        const fall=calmAt(i,j)?0:(1-smooth(0,1,(n-q)/(.05*n+1)))*(1-settled)*s*.8; o.position.set(X(i),k*s+fall,Z(j)); o.rotation.set(0,wob(i,j,k),0); o.scale.setScalar(s); o.updateMatrix(); fine.setMatrixAt(put++,o.matrix);
         if (rnd(i*9+j*5+k*3+2)>.72) cords.setMatrixAt(cord++,o.matrix); }
       cords.geometry=count>40?shapes.string:shapes.ropes; cords.count=cord; // van ver zijn touwen maar twee beeldpunten dik
       cords.instanceMatrix.needsUpdate=fine.instanceMatrix.needsUpdate=true;
@@ -169,8 +169,8 @@ export function crates(root,kit) {
     [A,C].forEach((c,q)=>{ beds[q].visible=!(q&&lone); beds[q].position.set(X(c[0]),c[2]*s-.012*s,Z(c[1])); beds[q].rotation.y=wob(c[0],c[1],c[2]-1); beds[q].scale.set(s*.9,s,s*.9); });
     const t=clamp(Math.log10(Math.max(1,n)/EXACT)/5.3); // 0 bij vijfduizend, 1 bij een miljard
     city.count=0; if (t>0) { const reach=130+3000*t**1.7, high=5+9*t; let c=0; for (const b of blocks) { const k=smooth(reach,reach*.62,b.far); if (k<=0) continue; const h=Math.max(1,Math.round(high*b.tall*k)), w=Math.round(b.w/s); o.rotation.set(0,b.turn,0); o.position.set(b.x,0,b.z); o.scale.set(w*s,h*s,w*s); o.updateMatrix(); city.setMatrixAt(c++,o.matrix); if (b.seed>.45&&h>3) { const v=Math.max(2,Math.round(w*.55)), u=Math.max(1,Math.round(h*.35)); o.position.set(b.x+(rnd(b.seed*99)-.5)*(w-v)*s*.8,h*s,b.z+(rnd(b.seed*77)-.5)*(w-v)*s*.8); o.scale.set(v*s,u*s,v*s); o.updateMatrix(); city.setMatrixAt(c++,o.matrix); } } city.count=c; city.instanceMatrix.needsUpdate=true; }
-    box=[x0,x1,0,top*s+part*TORCH*.96,BACK,z1];
-    if (t>0) { const g=smooth(0,.6,t); box=[x0-34*g,x1,0,box[3]+6*g,BACK-10*g,z1+58*g]; }
+    const edge=z1+4.6+s*.5; box=[x0,x1,-1.2,top*s+part*TORCH*.96,BACK,edge];
+    if (t>0) { const g=smooth(0,.6,t); box=[x0-34*g,x1,-1.2+1.2*g,box[3]+6*g,BACK-10*g,edge+54*g]; }
   }
   const P=V(), B=V(), R=V(), U=V(), L=V();
   // Kijkt vanuit een vaste hoek en gaat zo ver achteruit dat alles in het vrije stuk beeld past, breed en smal.
@@ -203,9 +203,12 @@ export function crates(root,kit) {
       for (const c of scene.children) if (c.isSprite) c.visible=false;
       const n=walk.step(dt), moving=some&&n!==want; rest=!dt?1:moving?0:Math.min(1,rest+dt*4); loose.visible=!some; for (const b of beds) b.visible=some&&b.visible;
       if (some) { const k=n.toFixed(3)+'/'+rest.toFixed(2); if (k!==seen) { seen=k; lay(n,rest); redraw=true; lit=''; } }
-      else { box=[-5.2,11.2,0,12.6,-4,7.5]; hand.position.set(0,.42,0); hand.scale.setScalar(2.45); hand.rotation.set(.02,.50,-.05); diadem.position.set(7.0,.02,3.4); diadem.scale.setScalar(2.0); diadem.rotation.set(.10,.50,-.05); for (const b of beds) b.visible=false; }
+      else { box=[-5.2,11.2,-1.2,12.6,-4,12.5]; hand.position.set(0,.42,0); hand.scale.setScalar(2.45); hand.rotation.set(.02,.50,-.05); diadem.position.set(7.0,.02,3.4); diadem.scale.setScalar(2.0); diadem.rotation.set(.10,.50,-.05); for (const b of beds) b.visible=false; }
       const ease=glide(dt,drawn?6:0); shown=shown.map((v,i)=>v+(box[i]-v)*(drawn?ease:1)); drawn=1;
-      const lg=some?Math.log10(Math.max(1,n)):0, up=some?.075+.055*clamp(lg)+.05*clamp(lg-1)+.05*clamp(lg-2)+.06*clamp((lg-4)/3):.10; cam_.up+=(up-cam_.up)*ease; cam_.turn+=(.66+.66*smooth(3.7,5.6,lg)-cam_.turn)*ease; 
+      const lg=some?Math.log10(Math.max(1,n)):0;
+      // De kade houdt net voor de stapel op; voor een stad van kisten loopt hij eerst door tot aan de horizon.
+      ground.front.value=shown[5]+4200*smooth(3.25,3.69,lg)**2; rim_.position.z=ground.front.value+EDGE; rim_.visible=ground.front.value<900;
+      const up=some?.075+.055*clamp(lg)+.05*clamp(lg-1)+.05*clamp(lg-2)+.06*clamp((lg-4)/3):.10; cam_.up+=(up-cam_.up)*ease; cam_.turn+=(.66+.66*smooth(3.7,5.6,lg)-cam_.turn)*ease; 
       lift.position.set(shown[0]-REACH-3.6,0,BACK+3.2); lift.rotation.y=-.10; hoist.rotation.set(.02*Math.sin(t*.7),lift.rotation.y+.5+.10*Math.sin(t*.4),.022*Math.sin(t*.9+1));
       const place_=shown.map(v=>v.toFixed(1)).join()+some; if (place_!==lit) { lit=place_; dim=redraw=true; } even=!even; if (dim&&(!even||!dt)) { dim=false; light(); }
       ship.position.y=WATER+.10*Math.sin(t*.5); ship.rotation.x=.006*Math.sin(t*.6);
