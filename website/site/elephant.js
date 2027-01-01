@@ -238,7 +238,7 @@ const coil = () => once('coil', () => {
   const raw = [], lead = new THREE.CubicBezierCurve3(V(1.4, 0, RIM + .42), V(1.05, 0, RIM + .1), V(.62, 0, RIM), V(0, 0, RIM));
   for (let i = 0; i < 100; i++) { const p = lead.getPointAt(i / 100), h = Math.hypot(p.x - 1.4, p.z - RIM - .42); p.y = .5 * Math.max(0, 1 - h / .55) ** 2; raw.push(p); }
   let a = 0, r = RIM, way = -1, layer = 0, y = 0, sum = 0;
-  while (sum < 50) {
+  while (sum < 64) {
     const d = STEP / r, wob = 1 + .03 * Math.sin(2 * a + .6) + .022 * Math.sin(3 * a);
     raw.push(V(Math.sin(a) * r * wob, y, Math.cos(a) * r * wob));
     a -= d; r += way * THICK / TAU * d; sum += STEP; y += Math.min(Math.max(0, layer * THICK - y), STEP * .62);

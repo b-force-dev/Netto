@@ -2,9 +2,13 @@
 // daarna staan de drie dingen naast elkaar, elk in hun eigen kleur, met de som ertussen.
 import * as THREE from 'three';
 import { calm, ease } from './worlds.js';
+import { portions } from './slow.js';
 
 // show(item, getal, echt) zet een beeld op het toneel en geeft de wereld terug; made(item) is een wereld die er al is.
 export function reveals(stage, canvas, show, made) {
+  // Alle beelden gebruiken deze schaduw. Wisselt de soort halverwege, dan maakt three elke shader opnieuw en staat de pagina ruim een seconde stil.
+  stage.r.shadowMap.type = THREE.PCFSoftShadowMap;
+  portions(stage);
   const sum = {
     still:true, labels:[], parts:[], chosen:-1,
     draw(stage, dt) {
@@ -96,5 +100,7 @@ export function reveals(stage, canvas, show, made) {
     stage.clearTimers();
     return together(game);
   }
-  return { together, partAt, reveal, skip };
+  // Dit beeld komt niet meer terug: wat er nog voor klaarstond, hoeft niet meer.
+  const forget = item => { const world = made(item); if (world) world.scene.userData.gone = true; };
+  return { together, partAt, reveal, skip, forget };
 }

@@ -36,7 +36,7 @@ function design() {
     for (let k=0; k<n; k++) { if (q.i===0&&q.f===2&&k===9) first=at.length; at.push([q.b.x+(k-(n-1)/2)*STEP,y,q.b.z+D/2+.06,0]); }
     for (let k=0; k<m; k++) at.push([q.b.x+L/2+.06,y,q.b.z+(k-(m-1)/2)*STEP,1]); q.to=at.length; used.push(q); }
   // Volgorde waarin de lampen aangaan: willekeurig, maar altijd in een raam dat er bij die gok al is.
-  const start=used.filter(q=>q.f<q.b.base).reduce((n,q)=>Math.max(n,q.to),0), room=n=>Math.min(at.length,Math.ceil(Math.cbrt(start**3+(1.02*n)**3))), rank=new Float32Array(at.length).fill(1e9), pool=[]; let have=0;
+  const start=used.filter(q=>q.f<q.b.base).reduce((n,q)=>Math.max(n,q.to),0), room=n=>Math.min(at.length,Math.ceil(Math.cbrt(start**3+(1.4*n)**3))), rank=new Float32Array(at.length).fill(1e9), pool=[]; let have=0;
   for (let n=0; n<at.length; n++) { while (have<room(n)) pool.push(have++); if (!pool.length) { if (have>=at.length) break; pool.push(have++); } const p=n?Math.floor(rnd(n*1.618+.5)*pool.length):pool.indexOf(first), s=pool[p]; pool[p]=pool.at(-1); pool.pop(); rank[s]=n; }
   return plan={ floors:used,at,rank,room,first:at[first] };
 }

@@ -1,5 +1,5 @@
 /* Idaho, 1948: bevers in open houten kistjes zweven aan parachutes een stil bergdal in. Precies zoveel als de gok. Eén daalt er vlak voor je neer; bij tientallen hangt het dal vol,
-   bij honderden bouwen de eersten al een dam, bij duizenden is het dal een meer en ziet de lucht zwart van de bevers, en daarna is de hele aarde aan de beurt.
+   hoe meer er zijn, hoe meer er ook al met een tak op de oever staan, bij duizenden is het dal een meer en ziet de lucht zwart van de bevers, en daarna is de hele aarde aan de beurt.
    De kijker blijft bijna staan: hoe meer er zijn, hoe verder ze hangen. Zonder gok is de wei leeg en vliegt er ver weg een klein vliegtuig. */
 import * as THREE from 'three';
 import { V, clamp, rnd } from '../worlds.js';
@@ -9,10 +9,11 @@ import { lens } from './optics.js';
 import { clouds, planet, shared } from './earthview.js';
 import { AIR, SUN, bloom, mountains, planted, spruce, tuft } from './valley.js';
 import { seats, smallPlanet } from './smallplanet.js';
-import { CLOTH, DAM, LAYERS, MIDDLE, builder, crest, drop, hair, plane, stamp, stick, sticks, stuff } from './beaver.js';
+import { CLOTH, LAYERS, MIDDLE, builder, drop, hair, plane, stamp, stuff } from './beaver.js';
+import { glowTexture } from '../models.js';
 import { mason } from './spires.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, ZD=-36, TURN=2.399963, MOST=12000, mid=z=>.4+8*Math.sin((z-ZD)*.03)-26*smooth(-32,0,z);
+const mix=(a,b,k)=>a+(b-a)*k, ZD=-36, TURN=2.399963, MOST=12000, TEAM=30, mid=z=>.4+8*Math.sin((z-ZD)*.03)-26*smooth(-32,0,z);
 const SOIL=`uniform float flood, gloom; float bed(float z){ return .4+8.*sin((z+${-ZD}.)*.03)-26.*smoothstep(-32.,0.,z); }
   vec3 soil(vec2 p,float px){ vec4 a=texture2D(grain,p/860.), b=texture2D(grain,p/64.), c=mix(vec4(.5),texture2D(grain,p/5.3),smoothstep(1.2,.1,px)), d=mix(vec4(.5),texture2D(grain,p/.9),smoothstep(.16,.02,px)); float back=${ZD}.-p.y, x=abs(p.x-bed(p.y)), w=4.6+3.2*(b.r-.5)+min(back,900.)*step(0.,back)*.02;
     w+=flood*smoothstep(0.,10.,back)*(7.+max(back,0.)*.75+30.*(a.g-.5)*smoothstep(0.,60.,back)); w*=smoothstep(2600.,1500.,back);
@@ -33,7 +34,7 @@ const reach=i=>i>0?Math.sqrt(i)+.42*Math.min(1,i):0;
 let geo;
 export function beaverdrop(root,kit,item) {
   const scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null;
-  geo??={ drop:[0,1,2,3,4,5].map(drop),build:builder(.095),stick:stick(),plane:plane(),spruce:spruce(),tuft:tuft(9,.30,.17,.0085),bloom:bloom() };
+  geo??={ drop:[0,1,2,3,4,5].map(drop),build:builder(.06),plane:plane(),spruce:spruce(),tuft:tuft(9,.30,.17,.0085),bloom:bloom() };
   const u=shared(), hold={ value:V() }; u.flood={ value:0 }; u.gloom={ value:0 };
   const hemi=new THREE.HemisphereLight('#cfe2fb','#a89c80',1.5), sun=new THREE.DirectionalLight('#fff0d6',3.5), rim=new THREE.DirectionalLight('#bcd8ff',.8); rim.position.set(5,3,-6); scene.add(hemi,sun,sun.target,rim); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.normalBias=.035; sun.shadow.radius=4; Object.assign(sun.shadow.camera,{ left:-2.7,right:2.7,top:2.7,bottom:-2.7,near:1,far:16 }); 
   planet(root,u,{ glsl:AIR,soil:SOIL,at:[44.8,-115] }); const peaks=mountains(root,u,hold,150,66);
@@ -52,9 +53,8 @@ export function beaverdrop(root,kit,item) {
   const fleet=geo.drop.map(({ whole,fur },r)=>{ const n=UPTO[r], g=whole.clone(), tone=new Float32Array(n*3); for (let i=0; i<n; i++) tone.set(c.set(CLOTH[i%8]).toArray(),i*3); g.setAttribute('tone',new THREE.InstancedBufferAttribute(tone,3)); const m=new THREE.InstancedMesh(g,stuffed,n); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; m.visible=false; root.add(m); let f=null; if (fur) { f=new THREE.InstancedMesh(fur,hair(u,AIR,sway,LAYERS[r],[.034,.034,.030][r]),n*LAYERS[r]); f.receiveShadow=true; f.frustumCulled=false; f.visible=false; root.add(f); } return { m,f,lay:LAYERS[r],n }; });
   const far=crowd(root,u,MOST), swarm=crowd(root,u,900); swarm.mesh.material.uniforms.tile.value=1; swarm.g.instanceCount=0; swarm.mesh.visible=false; swarm.mesh.renderOrder=-0.5;
 
-  // De dam met zijn bouwers.
-  const damsite=kit.group(root,mid(ZD),0,ZD), wood=mason(u,AIR,'vec3 b=texture2D(grain,vec2(vL.x+vL.z,vM.y+vM.x)*.9).rgb; diffuseColor.rgb*=.55+.6*b.r+.35*b.g;',{ key:'tak' }), dam=new THREE.InstancedMesh(geo.stick,wood,DAM); dam.frustumCulled=false; sticks(one,(k,tone)=>{ dam.setMatrixAt(k,one.matrix); dam.setColorAt(k,c.set(tone)); }); damsite.add(dam);
-  const POST=[[-10.6,6,.9],[10.4,5,-.8],[-13.2,9,.6],[13.2,8.4,-.5],[-5.6,0,.5],[3.2,0,-.35],[-1.4,0,.15],[7.0,0,-.7],[-8.6,10.5,1.2],[9.2,10.8,-1.1],[-16.4,5.2,.8],[16.2,4.6,-.9],[-12.0,13.4,.3],[12.4,13.2,-.2],[-17.6,11.4,.7],[17.2,10.6,-.6]], crew=new THREE.InstancedMesh(geo.build,stuff(u,AIR,still),POST.length); crew.frustumCulled=false; damsite.add(crew);
+  // Wie geland is, staat met een tak op de oever. Hun aantal loopt vanaf de eerste bevers rustig op en telt gewoon mee.
+  const POST=Array.from({ length:TEAM },(_,i)=>{ const z=-11.5-1.35*i-.8*rnd(i*5), s=i%3===1?-1:1; return [mid(z)+s*(8.6+[0,2.4,5.2,1.2,3.8][i%5]),z,s*-.9+(rnd(i*3)-.5)*1.1+.35]; }), crew=new THREE.InstancedMesh(geo.build,stuff(u,AIR,still),TEAM), feet=new THREE.InstancedMesh(new THREE.PlaneGeometry(2.3,1.5).rotateX(-Math.PI/2).translate(-.35,.04,-.1),new THREE.MeshBasicMaterial({ map:glowTexture(),color:'#16301a',transparent:true,opacity:.75,depthWrite:false }),TEAM); crew.frustumCulled=feet.frustumCulled=false; feet.renderOrder=1; root.add(feet,crew);
   const flyer=kit.group(root), craft=new THREE.Mesh(geo.plane,mason(u,AIR,'',{ key:'toestel',rough:.5 })); craft.frustumCulled=false; flyer.add(craft);
   const globe=smallPlanet(root,u,SUN,{ land:'mix(hex(74.,116.,62.),hex(176.,160.,104.),smoothstep(.42,.60,n1))' }), veil=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ transparent:true,depthTest:false,depthWrite:false,uniforms:{ k:{ value:0 } },vertexShader:'void main(){ gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:'uniform float k; void main(){ gl_FragColor=vec4(.95,.98,1.,k); }' })); veil.frustumCulled=false; veil.renderOrder=20; root.add(veil);
   const marks=[]; if (item.signs) for (const m of ['×','=','+']) { const g=kit.group(root), q=kit.sign(g,'#54321a',m,0,.21,.375,.30,.035); g.matrixAutoUpdate=false; marks.push(g); }
@@ -63,14 +63,14 @@ export function beaverdrop(root,kit,item) {
   const swing=new THREE.Matrix4(), facing=new THREE.Quaternion(), UP=V(0,1,0);
   /* Alles hangt op een vaste plek in het beeld; verder weg betekent kleiner. i = hoeveelste, plek op een ellips. */
   const lay=()=>{ const x=now, n=now===want?(idle?0:Math.round(10**now)):10**now*(idle?1-calm:1), stage=x<6.3?0:1, key=[n.toFixed(3),stage,calm.toFixed(3),rise.toFixed(3),E.x.toFixed(2),E.y.toFixed(2),E.z.toFixed(2),wide.toFixed(2)].join(); if (key===drawn) return; drawn=key;
-    const all=Math.min(MOST,n), team=clamp(Math.floor((n-260)/75),0,16), m=Math.max(0,Math.ceil(all-1e-6)-team), root1=reach(Math.max(0,all-team-1)), s=smooth(0,1.1,x), Hh=Math.max(1.85,1.95/wide), Wr=Math.max(1.95,1.85*wide)*(.97+1.0*smooth(2.9,3.8,x)), cy=rise+1.5, top=cy+Hh*(.97+.35*smooth(2.9,3.8,x)), low=mix(rise+.35,E.y+.08,s), H2=(top-low)/2, Y0=mix(rise+.35+MIDDLE,(top+low)/2,s), q=clamp(Wr/H2,.7,2.5), cx=Math.sqrt(2.05*q), cz=Math.sqrt(2.05/q), k=Math.max(1,(cx*root1+1.1)/Wr,(cz*root1+1.3)/H2);
+    const all=Math.min(MOST,n), team=clamp(Math.floor(.62*Math.max(0,n-2)**.5),0,TEAM), m=Math.max(0,Math.ceil(all-1e-6)-team), root1=reach(Math.max(0,all-team-1)), s=smooth(0,1.1,x), Hh=Math.max(1.85,1.95/wide), Wr=Math.max(1.95,1.85*wide)*(.97+.28*smooth(2.1,2.9,x)+.75*smooth(2.8,3.8,x)), cy=rise+1.5, top=cy+Hh*(.97+.12*smooth(2.1,2.9,x)+.25*smooth(2.8,3.8,x)), low=mix(rise+.35,E.y+.08,s), H2=(top-low)/2, Y0=mix(rise+.35+MIDDLE,(top+low)/2,s), q=clamp(Wr/H2,.7,2.5), cx=Math.sqrt(2.05*q), cz=Math.sqrt(2.05/q), k=Math.max(1,(cx*root1+1.1)/Wr,(cz*root1+1.3)/H2);
     const fat=1+1.5*smooth(2.85,3.9,x), rang=stage?4:UPTO.findIndex(v=>m<=v), P=V(); fleet.forEach((f,r)=>{ f.m.visible=!stage&&r===rang&&m>0; if (f.f) f.f.visible=f.m.visible; }); far.mesh.visible=!stage&&rang<0; far.g.instanceCount=0;
     if (!stage) for (let i=0; i<m; i++) { const a=i*TURN-2.65, r=reach(i), grow=clamp(all-team-i,0,1)*(1-calm), f=1+Math.min(1,i)*(.04+.5*rnd(i*13+5))*s, d=k*f, C=Math.cos(a), S=Math.sin(a), box=(1/Math.max(Math.abs(C),Math.abs(S)))**(.7*s)*(1-.10*s), J=i?.65*smooth(8,60,m)+7*smooth(2.45,3.3,x):0; P.set(cx*(r*C*box+J*(rnd(i*17+3)-.5))/k,Y0+cz*(r*S*box+J*(rnd(i*19+4)-.5))/k,0).sub(E).multiplyScalar(d).add(E); const y=Math.max(.22,P.y-MIDDLE);
         if (rang<0) { far.at.array.set([P.x,y+1.5,P.z,3.05*grow*fat],i*4); continue; } one.position.set(P.x,y+(1-grow)*1.5,P.z); one.rotation.set(0,Math.atan2(E.x-P.x,E.z-P.z)+(i?.9*(rnd(i*7+2)-.5):-.30),0); one.scale.setScalar(Math.max(.0001,grow)); one.updateMatrix(); const { m:M,f:F,lay:l }=fleet[rang]; M.setMatrixAt(i,one.matrix); if (F) for (let j=0; j<l; j++) F.setMatrixAt(i*l+j,one.matrix); }
     if (!stage&&rang>=0) { const { m:M,f:F,lay:l }=fleet[rang]; M.count=m; M.instanceMatrix.needsUpdate=true; if (F) { F.count=m*l; F.instanceMatrix.needsUpdate=true; } } else if (!stage) { far.g.instanceCount=m; far.at.needsUpdate=true; }
     // Zwermen achter de zwerm, als de lucht echt vol raakt.
     const thick=smooth(3.5,5.4,x); swarm.mesh.visible=!stage&&thick>.01; if (swarm.mesh.visible) { const N=Math.round(620*thick); for (let i=0; i<N; i++) { const D=1500+900*rnd(i*3), px=(rnd(i*5)*2-1)*Wr*1.5, py=mix(low,top+.4,rnd(i*7)); P.set(px,py,0).sub(E).multiplyScalar(D/9).add(E); swarm.at.array.set([P.x,P.y,P.z,D*.055],i*4); } swarm.g.instanceCount=N; swarm.at.needsUpdate=true; }
-    crew.count=stage?0:team; dam.count=stage?0:Math.round(DAM*Math.sqrt(smooth(270,900,n))); for (let i=0; i<team; i++) { const [px,pz,r]=POST[i], on=pz===0; one.position.set(px,on?crest(px)*Math.min(1,.5+.5*dam.count/DAM)-.22:0,on?1.3*(1-(px/9.4)**2)-.1:pz); one.rotation.set(0,r,0); one.scale.setScalar(1.7); one.updateMatrix(); crew.setMatrixAt(i,one.matrix); } crew.instanceMatrix.needsUpdate=true; damsite.visible=!stage&&dam.count>0;
+    crew.count=feet.count=stage?0:team; for (let i=0; i<team; i++) { const [px,pz,r]=POST[i]; one.position.set(px,0,pz); one.rotation.set(0,0,0); one.scale.setScalar(1.45); one.updateMatrix(); feet.setMatrixAt(i,one.matrix); one.rotation.set(0,r,0); one.updateMatrix(); crew.setMatrixAt(i,one.matrix); } crew.instanceMatrix.needsUpdate=feet.instanceMatrix.needsUpdate=true;
   };
   const view=lens(scene,item,{ near:.3,far:90000,room:.93,after:()=>{ if (view.eye.distanceTo(E)>.02||Math.abs(view.wide-wide)>.01) { E.copy(view.eye); wide=view.wide; if (now<6.3) lay(); } } });
   return { width:5,height:5,dir:[0,0,1],look:[0,0,0],halo:'#d8ecff',

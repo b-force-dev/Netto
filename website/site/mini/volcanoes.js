@@ -8,7 +8,7 @@ import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { HEX, dome, grit, lens, ripples } from './optics.js';
 
-const EXACT=4000, FEW=70, MID=420, STEP=1.72, BALL=71, SUN=V(-.62,.10,-1).normalize(); // STEP: ruimte per vulkaan
+const EXACT=4100, FEW=70, MID=420, STEP=1.72, BALL=71, SUN=V(-.62,.10,-1).normalize(); // STEP: ruimte per vulkaan
 const RIM=.115, BASE=1.3;
 const mix=(a,b,k)=>a+(b-a)*k;
 
@@ -240,18 +240,18 @@ export function volcanoes(root,kit,item) {
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const k=glide(dt,4), lg=Math.log10(Math.max(1,n)), go=(key,to,q=k)=>{ s[key]+=(to-s[key])*q; if (Math.abs(to-s[key])<.0008) s[key]=to; };
-      go('l',lg); go('on',n?1:0); go('melt',n?.98*smooth(3.62,8.2,lg)**.8:0); go('high',n?smooth(3.29,3.6,lg):0);
+      go('l',lg); go('on',n?1:0); go('melt',n?.98*smooth(3.9,8.2,lg)**.8:0); go('high',n?smooth(3.64,4.2,lg):0);
       const now=Math.min(EXACT,Math.max(1,Math.abs(s.l-lg)<.0009?n||1:10**s.l)), count=Math.min(EXACT,Math.max(1,n));
       if (count!==was||(n>0)!==near0) { was=count; near0=n>0; deal(n?count:0); }
       const some=Math.ceil(now-1e-6);
       u.uCount.value=now; u.uAwake.value=s.on; u.uMelt.value=s.melt; u.uHigh.value=s.high; u.uTime.value=t;
-      const grow=u.uGrow.value=mix(1,1.22,smooth(0,.6,s.l))+.5*smooth(1,2.8,s.l), R=u.uR.value=u.uBall.value=BALL*Math.max(1,(EXACT/now)**.62), wide=STEP*Math.sqrt(now);
+      const grow=u.uGrow.value=mix(1,1.22,smooth(0,.6,s.l))+.5*smooth(1,2.8,s.l), R=u.uR.value=u.uBall.value=BALL*mix(Math.max(2.2,(EXACT/now)**.62),1,smooth(3.64,4.2,s.l)), wide=STEP*Math.sqrt(now);
       hero.visible=glass.visible=some<=MID; glass.visible&&=some<=FEW; near.geometry.instanceCount=flip.geometry.instanceCount=some<=FEW?some-1:0; low.geometry.instanceCount=some>FEW&&some<=MID?some:0; tiny.visible=plumes.m.visible=glows.m.visible=s.melt<.97; tiny.geometry.instanceCount=some>MID?some:0;
       hero.visible=some<=FEW; near.visible=flip.visible=some>1&&some<=FEW; u.uClear.value=smooth(FEW,20,now);
       lamps.visible=now<30; lamps.material.uniforms.uDim.value=smooth(30,8,now);
       // Kijkhoek: vlak over het water bij één berg, en steeds meer van boven.
-      const l=s.l; view.tilt=mix(.085,.15,smooth(0,.7,l))+.25*smooth(.7,2,l)+.10*smooth(1.8,3.1,l)+.86*smooth(3.29,3.6,l); view.turn=0; view.tilt+=.20*smooth(1.1,.7,view.wide)*smooth(.7,1.6,l)*(1-smooth(3.29,3.6,l)); // smal: meer van boven, dan vult het veld de hoogte
-      view.used=0; const put=(x,y,z)=>{ const p=round(x,y,z); view.put(p.x,p.y,p.z); }, globe=smooth(3.29,3.56,l);
+      const l=s.l; view.tilt=mix(.085,.15,smooth(0,.7,l))+.25*smooth(.7,2,l)+.10*smooth(1.8,3.1,l)+.86*smooth(3.64,4.2,l); view.turn=0; view.tilt+=.20*smooth(1.1,.7,view.wide)*smooth(.7,1.6,l)*(1-smooth(3.64,4.2,l)); // smal: meer van boven, dan vult het veld de hoogte
+      view.used=0; const put=(x,y,z)=>{ const p=round(x,y,z); view.put(p.x,p.y,p.z); }, globe=smooth(3.64,4.15,l);
       if (some<=FEW) { const more=smooth(0,.4,l); put(-1.8-.2*(1-more),0,1.2); put(1.8+.2*(1-more),0,1.2); put(0,-.18,1.75+.3*more); put(0,mix(1.95,2.7,s.on),0); for (let i=1; i<some; i++) { const p=list[i], b=clamp(now-i), w=BASE*p.s*grow; put(p.x*b-w,0,p.z*b+w*.5); put(p.x*b+w,0,p.z*b+w*.5); put(p.x*b,p.s*grow*1.7,p.z*b); } }
       else for (let i=0; i<16; i++) { const a=i/16*tau, x=Math.sin(a)*wide*.96, z=Math.cos(a)*wide; put(x,0,z*1.02); put(x,z<0?1.6+wide*.17*(1-globe):1,z); }
       if (globe>0) { // langzaam de hele bol in beeld

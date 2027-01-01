@@ -221,7 +221,7 @@ export function grand(root,kit,item) {
   scene.onBeforeRender=(r,s,c)=>{ if (u.uBusy.value) return; if (shot!==place&&fields.all.visible===(place==='heuvels')) { shot=place; const hook=scene.onBeforeRender, away=[p.all,keys,end,world.all,...fields.shiny].filter(o=>o.visible), auto=r.shadowMap.autoUpdate, was=r.getRenderTarget(); u.uBusy.value=1; for (const o of away) o.visible=false; room.rear.visible=place==='zaal'; probe.position.copy(place==='zaal'?u.uEye.value:place==='heuvels'?V(-.4,1.4,0):V(0,3,0)); probe.updateMatrixWorld(true); scene.onBeforeRender=()=>{}; probe.update(r,scene); scene.onBeforeRender=hook; r.setRenderTarget(was); r.shadowMap.autoUpdate=auto; for (const o of away) o.visible=true; room.rear.visible=false; u.uBusy.value=0; } aim(r,s,c); };
 
   let n=0, first=true, was=''; const s={ l:0,idle:1 }, REST=34; // zonder gok een gewone gesloten vleugel
-  const size=w=>({ L:K*(w+12*Math.exp(-w/25)),C:.07+.16*Math.exp(-w/40),deep:DEEP*(1+.34*Math.exp(-w/9)) }), depth=w=>4*(1-Math.exp(-(.55+1.1*w**.75)/4));
+  const size=w=>({ L:K*(w+12*Math.exp(-w/25)),C:.07+.16*Math.exp(-w/40),deep:DEEP*(1+.34*Math.exp(-w/9)) }), depth=wide=>5.5*(1-Math.exp(-.87*wide));
   return { width:4,height:3,dir:[0,.2,1],look:[0,1,0],halo:'#ffb98a',party:2.2,
     set(v,real=false) { if (real&&v) gliss.t=0; n=v; },
     update(t,dt) {

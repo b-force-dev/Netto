@@ -3,12 +3,13 @@ import * as THREE from 'three';
 import { V } from '../worlds.js';
 import { mood } from './growth.js';
 import { smooth } from './diorama.js';
+import { gently } from './flow.js';
 import { flemish } from './flemish.js';
 import { LEAN, AX, AZ, weather, dawn, lawn, garden } from './garden.js';
 
 const IDLE = 46; // zonder gok: een gewoon konijn
-// Tot dertig meter precies op maat. Daarna steeds iets langer, tot hij bij een miljard zo lang is als het hele landschap.
-const reach = n => n <= 0 ? IDLE : n <= 3000 ? n : 3000 * (n / 3000) ** .2;
+// Rond een gewoon konijn groeit de moestuin een beetje mee, zodat een wortel de maat niet verklapt. Van vijf tot dertig meter precies op maat. Daarna steeds iets langer, tot hij bij een miljard zo lang is als het hele landschap.
+const reach = n => n <= 0 ? IDLE : n <= 3000 ? gently(n, 60) : 3000 * (n / 3000) ** .2;
 
 // Schaduwen staan standaard uit. Dit onzichtbare stipje wordt als eerste klaargezet en zet ze aan voor de rest.
 function shades(root) {

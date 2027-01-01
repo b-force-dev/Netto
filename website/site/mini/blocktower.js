@@ -159,11 +159,12 @@ export function blockTower(root,kit,item) {
 
   const o=new THREE.Object3D(), a=new THREE.Quaternion(), e=new THREE.Euler(), p=V(); let laid='';
   // Blok i: laag voor laag drie naast elkaar, om en om gedraaid, met kleine slordigheden.
-  function slot(i,base) { const j=Math.floor(i/3), k=[0,-1,1][i%3], turn=j%2, s=rnd(i%9973+1)-.5, q=rnd(i%7919+5)-.5; o.position.set(turn?k*W:s*.035,(j-base)*H+H/2,turn?s*.035:k*W); o.rotation.set(0,(turn?Math.PI/2:0)+q*.035,0); }
+  function slot(i,base,loose) { if (loose) { o.position.set(.035,((i+1)/3-base)*H+H/2,-.03); o.rotation.set(0,.42,0); return; } // het laatste blok ligt er los op, dus de bovenkant is nooit af
+     const j=Math.floor(i/3), k=[0,-1,1][i%3], turn=j%2, s=rnd(i%9973+1)-.5, q=rnd(i%7919+5)-.5; o.position.set(turn?k*W:s*.035,(j-base)*H+H/2,turn?s*.035:k*W); o.rotation.set(0,(turn?Math.PI/2:0)+q*.035,0); }
   function lay(now,idle,base) {
     const n=Math.max(1,Math.ceil(now-1e-6)), from=Math.max(0,n-SHOWN), first=from-from%3, count=Math.min(SHOWN,n-first), most=idle>.001?Math.max(count,IDLE.length):count, key=[now.toFixed(3),idle.toFixed(3),base].join(); if (key===laid) return; laid=key;
     for (let i=0; i<most; i++) {
-      slot(first+i,base); const k=n<4000?clamp(now-first-i):1; o.position.y+=(1-k)**2*.55; o.scale.setScalar(1); o.updateMatrix();
+      slot(first+i,base,first+i===n-1&&n>3&&!(n%3)); const k=n<4000?clamp(now-first-i):1; o.position.y+=(1-k)**2*.55; o.scale.setScalar(1); o.updateMatrix();
       if (idle>.001&&i<IDLE.length) { const [x,y,z,rx,ry,rz]=IDLE[i], w=smooth(0,1,idle); a.setFromEuler(e.set(rx,ry,rz,'YXZ')); o.position.lerp(p.set(x,y,z),w); o.position.y+=Math.sin(w*Math.PI)*.35; o.quaternion.slerp(a,w); if (i>=n) o.scale.setScalar(Math.max(1e-3,w)); o.updateMatrix(); }
       blocks.setMatrixAt(i,o.matrix);
     }

@@ -36,7 +36,7 @@ export function many(parent,geo,mat,spots,cast=true) {
 }
 // Een grondvlak tot aan de horizon: fijn onder je voeten, grof in de verte.
 export function plain(R,power=4,rings=64,sides=64) {
-  const g=new THREE.RingGeometry(.05,R,sides,rings), P=g.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), r=Math.hypot(x,y), k=(.05+R*(r/R)**power)/r; P.setXY(i,x*k,y*k); }
+  const g=new THREE.RingGeometry(.05,R,sides,rings), P=g.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), r=Math.hypot(x,y), k=R*(r/R)**power/r; P.setXY(i,x*k,y*k); }
   g.rotateX(-Math.PI/2); g.deleteAttribute('uv'); return g;
 }
 // Een vorm uit losse driehoeken en vierkanten, elk met een eigen kleur. Hoeken tegen de klok in.

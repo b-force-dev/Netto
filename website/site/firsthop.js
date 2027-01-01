@@ -96,7 +96,8 @@ export class HopWorld {
     decal(ribbon(.1, END + 9, .5, .72, .018), groove).receiveShadow = true; decal(ribbon(NEWLAND - 9, 450, .5, .72, .018), groove).receiveShadow = true;
 
     const skin = airy(matte(), u, 'ding'), leaf = airy(matte({ side:THREE.DoubleSide, roughness:.9 }), u, 'blad'), put = (g, x, z, turn, k = K, y = -.012) => { const m = new THREE.Mesh(g, skin); m.scale.setScalar(k); m.position.set(x, high(x, z) + y, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; s.add(m); return m; };
-    const E = Math.PI / 2; put(rail(), 0, 0, E); this.truck = put(truck(), -1.15, 0, E); put(shed(7, 11, true), -8.6, -3.1, .75); put(shed(5.4, 8, false), -11.6, -1.0, .6);
+    const E = Math.PI / 2; put(rail(), 0, 0, E); this.truck = put(truck(), -1.15, 0, E); put(shed(7, 11, true), -5.5, -3.5, .75); put(shed(5.4, 8, false), -8.6, -2.3, .6); // naast de startrail, zodat ze samen laten zien waar hij vandaan komt
+    this.stakes(s, skin);
     this.light = put(lighthouse(), 47, -5.4, .9, K * .55);
     const crowd = (g, list, mat = leaf) => { const m = new THREE.InstancedMesh(g, mat, list.length); list.forEach(([x, z, k, y = 0], i) => { O.position.set(x, high(x, z) - .03 + y, z); O.rotation.set(0, i * 2.4, 0); O.scale.setScalar(k); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.frustumCulled = false; s.add(m); return m; };
     const spots = []; for (let i = 0; i < 9000 && spots.length < 700; i++) { const x = -32 + 122 * rnd(i * 1.7), z = 4.5 + 20 * rnd(i * 2.3 + 4) ** 1.4; if (high(x, z) > .62 && noise(x * .4 + 8, 2, z * .35 + 3) > .42) spots.push([x, z, .16 + .18 * rnd(i + 6)]); } crowd(tuft(), spots, skin);
@@ -130,6 +131,21 @@ export class HopWorld {
           #include <colorspace_fragment>
         }` })); m.frustumCulled = false; s.add(m);
   }
+  /* Paaltjes langs het spoor: de eerste tien meter elke meter een stokje, daarna elke tien meter een vlag, en voorbij de honderd elke honderd. */
+  stakes(s, skin) {
+    const stick = join([[new THREE.CylinderGeometry(.026, .032, .42, 6).translate(0, .19, 0), '#f6ecd8'], [new THREE.CylinderGeometry(.036, .036, .13, 6).translate(0, .36, 0), '#d5352c']]);
+    const flag = new THREE.BufferGeometry(); flag.setAttribute('position', new THREE.Float32BufferAttribute([0, .96, 0, 0, .66, 0, -.24, .84, .03, 0, .96, 0, -.24, .84, .03, -.24, .80, .03, 0, .66, 0, -.46, .80, -.01, -.24, .84, .03], 3)); flag.setIndex([0, 1, 7, 7, 1, 0]); flag.computeVertexNormals();
+    const post = join([[new THREE.CylinderGeometry(.026, .034, 1.0, 6).translate(0, .47, 0), '#f6ecd8'], [flag, '#dd3227']]);
+    const row = (g, list) => { const m = new THREE.InstancedMesh(g, skin, list.length); list.forEach((v, i) => { const x = way(v), z = 1.72; O.position.set(x, high(x, z) - .02, z); O.rotation.set(0, .5 + .2 * (rnd(v) - .5), (rnd(v + 3) - .5) * .08); O.scale.setScalar(1); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; s.add(m); return { m, list }; };
+    this.pegs = [row(stick, [1, 2, 3, 4, 5, 6, 7, 8, 9]), row(post, [...Array.from({ length:10 }, (_, i) => 10 + 10 * i), ...Array.from({ length:15 }, (_, i) => 200 + 100 * i)])];
+  }
+  // Camerastand waarin al deze punten net in beeld passen, met perspectief.
+  fit(dir, points) {
+    const g = this.stage.rect, H = this.stage.H, T = Math.tan(18 * Math.PI / 180), X = T * g.w / H * .95, Y = T * g.h / H * .92, R = V(dir.z, 0, -dir.x).normalize(), U = dir.clone().cross(R); let a = -1e9, b = -1e9, c = -1e9, d = -1e9;
+    for (const p of points) { const f = p.dot(dir), x = p.dot(R), y = p.dot(U); a = Math.max(a, x + X * f); b = Math.max(b, -x + X * f); c = Math.max(c, y + Y * f); d = Math.max(d, -y + Y * f); }
+    const far = Math.max((a + b) / (2 * X), (c + d) / (2 * Y)), mid = (axis, q) => { let step = far; for (let i = 0; i < 16; i++) { let hi = -1e9, lo = 1e9; for (const p of points) { const e = (p.dot(axis) - q) / Math.max(.01, far - p.dot(dir)); hi = Math.max(hi, e); lo = Math.min(lo, e); } q += hi + lo > 0 ? step : -step; step *= .5; } return q; };
+    const look = V().addScaledVector(R, mid(R, (a - b) / 2)).addScaledVector(U, mid(U, (c - d) / 2)), eye = look.clone().addScaledVector(dir, far), q = V(0, 0, 0).addScaledVector(dir, far * .5); return { look:eye.sub(q), d:far * .5 };
+  }
   reset() { this.n = 0; this.x = 0; this.go = 0; }
   set(n) { this.n = n; }
   update(now, dt) {
@@ -144,13 +160,19 @@ export class HopWorld {
     this.sun.target.position.set(x, base + .2, .6); this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 15);
     const far = x > 200; this.palms.visible = x > 230; for (const p of this.old) p.visible = x > 200; this.light.visible = !far;
     /* Camera: van opzij zolang de hele vlucht in beeld past; daarna schuin van voren, zodat het spoor achter het toestel naar de verte loopt. */
-    const g = this.stage.rect, wide = g.w / g.h, X = this.x * go, slim = smooth(1.45, .62, wide), turn = smooth(mix(1.6, .5, slim), mix(12, 3.4, slim), X), away = smooth(60, 420, X), T = Math.tan(18 * Math.PI / 180);
+    const g = this.stage.rect, wide = g.w / g.h, X = this.x * go, slim = smooth(1.45, .62, wide), turn = smooth(mix(1.6, .5, slim), mix(28, 3.4, slim), X), away = smooth(60, 420, X), T = Math.tan(18 * Math.PI / 180);
     const phi = mix(mix(.62, .5, go), mix(1.0, 1.2, slim), turn), rise = mix(mix(.17, mix(.2, .27, smooth(1, 14, X)), go), mix(.25, .2, away) + .05 * slim, turn), dir = V(Math.sin(phi), rise, Math.cos(phi)).normalize();
     // Van opzij: rail en toestel passen er samen in. Schuin: het toestel vult een vast deel van de breedte, hoe smal het beeld ook is.
     const span = mix(3.5, X * .9 * Math.cos(phi) / .878 + mix(4.1, 3.3, slim), go), fit = Math.max(span / (2 * T * .92 * wide), mix(2.5, 3.4, go) / (2 * T * .9)) + mix(0, .4, go);
     const thin = smooth(.85, .55, wide), tall = smooth(24, 50, X) * (1 - .7 * slim * slim), part = mix(mix(.36, .58, slim), .7, thin) * (1 - .16 * tall), by = Math.max(1.35 / part / (T * wide), 7.2), half = by * T, off = mix(.25, .03, thin) * half * wide / Math.cos(phi), d = mix(fit, by + off * dir.x, turn);
     const look = V(mix(x + .1, mix(X / 2 + .1, X - off, turn), go), mix(high(0, 0) + .42, mix(.75, .45 + mix(mix(.2, .06, slim), .34, thin) * half + 1.8 * tall * (1 - thin) - off * dir.y, turn), go), 0);
     this.pose = { look, dir, d, snap:calm() ? 5 : 9 };
+    // Zolang het strand duurt: schuurtje, startrail en toestel samen in beeld. Eerst van opzij, dan steeds meer van voren en van boven, met het hele spoor erachter.
+    const beach = 1 - smooth(46, 72, X); this.light.traverse(o => { if (o.isMesh) o.castShadow = beach <= 0; }); if (beach > 0) {
+      const m = Math.max(x, 0), swing = smooth(0, 11, m), p = mix(mix(.42, .92, slim), mix(1.0, 1.33, slim), swing), e = mix(mix(.27, .46, slim), mix(.36, .44, slim), swing), at = V(Math.sin(p) * Math.cos(e), Math.sin(e), Math.cos(p) * Math.cos(e)), L = 1.5, y = high(x, 0);
+      const pts = [V(x + .95, y, L), V(x + .95, y, -L), V(x + .7, y + .95 + up, L), V(x - .7, y + .95 + up, -L), V(x - .4, y, 1.6), V(-4.4, .1, 0), V(0, .5, 1.72), V(-4.6, 1.1, -3), V(mix(-5.6, -6.2, swing), .3, -3.6)];
+      const f = this.fit(at, pts); this.pose.look = look.lerp(f.look, beach); this.pose.dir = dir.lerp(at, beach).normalize(); this.pose.d = mix(d, f.d, beach); }
+    for (const { m, list } of this.pegs) { let c = 0; while (c < list.length && way(list[c]) <= this.x * go + .03) c++; m.count = c; m.visible = c > 0; }
   }
   view() { return this.pose; }
 }

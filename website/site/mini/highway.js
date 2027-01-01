@@ -2,14 +2,16 @@
    Het land wordt één keer uitgerekend: akkers, heggen, bossen en de lange schaduwen staan daarna op één plaatje. */
 import * as THREE from 'three';
 import { join, noise } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { shine } from '../craft.js';
 import { V, clamp, rnd } from '../worlds.js';
 import { smooth } from './diorama.js';
 import { HEX, grit } from './optics.js';
 import { tree, poplar } from './farmstead.js';
+import { grove } from './treecards.js';
+import { lean } from './leanparts.js';
 
 export const EYE=13, MED=2.2, LANES=[4.4,8.0], REST=11.1, EDGE=12.4, SUN=V(-.86,.24,-.40).normalize();
-const D0=20, D1=5600, U0=.86, OFF=14, mix=(a,b,k)=>a+(b-a)*k;
+const D0=20, D1=5600, U0=.86, OFF=14, mix=(a,b,k)=>a+(b-a)*k, bake=lean({ round:.5 });
 
 /* ---------- het verloop van de weg ---------- */
 const LEVEL=[[20,0],[35,0],[55,-.7],[100,-6.5],[200,-17],[400,-29],[800,-30],[1400,14],[2000,74],[2500,96],[3300,70],[4300,120],[5600,190]].map(([d,y])=>[Math.log(d),y]);
@@ -40,8 +42,16 @@ function height(x,d) {
 const V1=Math.log(D1/D0), toD=v=>D0*Math.exp(v*V1), COLS=196, ROWS=236;
 function land() {
   const pos=[], uv=[], idx=[], H=new Float32Array((COLS+1)*(ROWS+1));
-  for (let j=0; j<=ROWS; j++) { const v=j/ROWS, d=toD(v); for (let i=0; i<=COLS; i++) { const t=i/COLS*2-1, u=U0*(.62*t+.38*t*t*t), x=u*(d+OFF), y=height(x,d); H[j*(COLS+1)+i]=y; pos.push(x,y,-d); uv.push(i/COLS,v); if (i<COLS&&j<ROWS) { const a=j*(COLS+1)+i, b=a+COLS+1; idx.push(a,a+1,b,a+1,b+1,b); } } }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
+  for (let j=0; j<=ROWS; j++) { const v=j/ROWS, d=toD(v); for (let i=0; i<=COLS; i++) { const t=i/COLS*2-1, u=U0*(.62*t+.38*t*t*t), x=u*(d+OFF), y=height(x,d); H[j*(COLS+1)+i]=y; pos.push(x,y,-d); uv.push(i/COLS,v); } }
+  // Vlak bij de weg elk vakje, verderop per vier; op de grens sluiten ze op elkaar aan.
+  const W=COLS+1, at=(i,j)=>j*W+i, fine=(i,j)=>{ if (i<0||j<0||i>=COLS||j>=ROWS) return false; for (const a of [0,1,2]) for (const b of [0,2]) { const k=at(i+a,j+b)*3, d=-pos[k+2]; if (Math.abs(pos[k]-bend(d))<17+.012*d) return true; } return false; };
+  for (let j=0; j<ROWS; j+=2) for (let i=0; i<COLS; i+=2) {
+    if (fine(i,j)) { for (const a of [0,1]) for (const b of [0,1]) { const p=at(i+a,j+b), q=p+W; idx.push(p,p+1,q,p+1,q+1,q); } continue; }
+    const loop=[at(i,j)]; if (fine(i,j-2)) loop.push(at(i+1,j)); loop.push(at(i+2,j)); if (fine(i+2,j)) loop.push(at(i+2,j+1)); loop.push(at(i+2,j+2)); if (fine(i,j+2)) loop.push(at(i+1,j+2)); loop.push(at(i,j+2)); if (fine(i-2,j)) loop.push(at(i,j+1));
+    if (loop.length===4) idx.push(loop[0],loop[1],loop[3],loop[1],loop[2],loop[3]); else loop.forEach((p,k)=>idx.push(at(i+1,j+1),p,loop[(k+1)%loop.length])); }
+  // De stand van het land komt van het hele raster, dus het licht blijft even fijn.
+  const nor=[], up=V(); for (let j=0; j<=ROWS; j++) for (let i=0; i<=COLS; i++) { const l=at(Math.max(0,i-1),j)*3, r=at(Math.min(COLS,i+1),j)*3, n=at(i,Math.max(0,j-1))*3, f=at(i,Math.min(ROWS,j+1))*3, ax=pos[r]-pos[l], ay=pos[r+1]-pos[l+1], az=pos[r+2]-pos[l+2], bx=pos[f]-pos[n], by=pos[f+1]-pos[n+1], bz=pos[f+2]-pos[n+2]; up.set(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx).normalize(); nor.push(up.x,up.y,up.z); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setIndex(idx);
   const h=new THREE.DataTexture(H,COLS+1,ROWS+1,THREE.RedFormat,THREE.FloatType); h.needsUpdate=true; return { g,h };
 }
 
@@ -106,12 +116,14 @@ export function highway(parent,lit) {
 
   // Blad: vlekken licht en donker over de kroon, zodat het geen gladde bollen zijn.
   const flora=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.95 }); flora.onBeforeCompile=s=>{ s.uniforms.uGrit={ value:grit() }; s.vertexShader='varying vec3 vL; varying float vFar;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvL=(instanceMatrix*vec4(position,1.)).xyz; vFar=-vL.z;'); s.fragmentShader='uniform sampler2D uGrit; varying vec3 vL; varying float vFar;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec4 a=texture2D(uGrit,vL.xy*.21+vL.z*.07), b=texture2D(uGrit,vL.zy*.33+vL.x*.11); float leaf=a.g*.5+b.r*.5; diffuseColor.rgb*=mix(1.,.42+1.25*smoothstep(.34,.70,leaf)+.35*(a.a-.5),smoothstep(700.,120.,vFar));'); }; const many=(geo,list,mat=flora,shadow=false)=>{ const m=new THREE.InstancedMesh(geo,mat,list.length); list.forEach(([x,y,z,s,r=0,,tint],i)=>{ o.position.set(x,y-.25*s*.2,z); o.rotation.set(0,r*6.283,0); o.scale.set(s,s*(.85+.3*((r*7.7)%1)),s); o.updateMatrix(); m.setMatrixAt(i,o.matrix); const k=.8+.45*((r*13.3)%1); m.setColorAt(i,tint?c.set(tint):c.setRGB(k*(1+.5*((r*5.1)%1)),k,k*.9)); }); m.frustumCulled=false; m.castShadow=m.receiveShadow=shadow; all.add(m); return m; };
-  const spots=scatter(); many(tree(2,1,14),spots.near); many(tree(5,1,8),spots.half); many(clump(),spots.far); many(poplar(),spots.tall);
-  const bush=(()=>{ const list=[], leaf=new THREE.SphereGeometry(1,7,5), petal=new THREE.OctahedronGeometry(1,0); for (let k=0; k<6; k++) { const a=k*2.4, r=k?.45:0; const q=leaf.clone(), P=q.attributes.position; for (let i=0; i<P.count; i++) { const b=1+.5*(noise(P.getX(i)*3+k,P.getY(i)*3,P.getZ(i)*3)-.5); P.setXYZ(i,Math.sin(a)*r+P.getX(i)*b*.48,.55+.16*(k%3)+P.getY(i)*b*.5,Math.cos(a)*r*1.25+P.getZ(i)*b*.5); } q.computeVertexNormals(); list.push([q,k%2?'#5c7440':'#4b6636']); } for (let k=0; k<30; k++) { const a=k*2.399, h=rnd(k*3)*.95-.1, r=(.62+.12*rnd(k))*Math.sqrt(Math.max(.1,1-h*h*.8)); list.push([petal.clone().scale(.065,.05,.065).translate(Math.sin(a)*r*.95,.72+h*.55,Math.cos(a)*r*1.12),k%4?'#ec86a8':'#fff0ee']); } return join(list); })();
-  const beds=[]; for (let s=0,i=0; s<420; s+=2.2+s*.010+2.4*rnd(i),i++) { if (s>6&&s<21) continue; if (rnd(i*3.3)<.16) continue; along(s,(rnd(i*2)-.5)*1.3,t); beds.push([t.x,t.y+.12,t.z,.95+.5*rnd(i*5),rnd(i*7)]); } const bushes=many(bush,beds,flora,true);
+  const spots=scatter(), leafy={ uniforms:{ uGrit:{ value:grit() } },head:'uniform sampler2D uGrit;',colour:'vec4 a=texture2D(uGrit,leafAt.xy*.21+leafAt.z*.07), b=texture2D(uGrit,leafAt.zy*.33+leafAt.x*.11); diffuseColor.rgb*=mix(1.,.42+1.25*smoothstep(.34,.70,a.g*.5+b.r*.5)+.35*(a.a-.5),smoothstep(700.,120.,-leafAt.z));' };
+  const woods=(geo,list,wide,high,turns)=>grove(all,[geo],list.map(([x,y,z,s,r])=>{ const k=.8+.45*((r*13.3)%1); return [x,y-.05*s,z,s,s*(.85+.3*((r*7.7)%1)),r,[k*(1+.5*((r*5.1)%1)),k,k*.9]]; }),{ ...leafy,wide,high,turns });
+  woods(tree(2,1,14),spots.near,256,320,4); woods(tree(5,1,8),spots.half,128,160,4); woods(clump(),spots.far,64,64,4); woods(poplar(),spots.tall,64,192,2);
+  const bush=(rich=true)=>{ const list=[], leaf=new THREE.SphereGeometry(1,rich?7:5,rich?5:4), petal=new THREE.OctahedronGeometry(1,0); for (let k=0; k<(rich?6:4); k++) { const a=k*2.4, r=k?.45:0; const q=leaf.clone(), P=q.attributes.position; for (let i=0; i<P.count; i++) { const b=1+.5*(noise(P.getX(i)*3+k,P.getY(i)*3,P.getZ(i)*3)-.5); P.setXYZ(i,Math.sin(a)*r+P.getX(i)*b*.48,.55+.16*(k%3)+P.getY(i)*b*.5,Math.cos(a)*r*1.25+P.getZ(i)*b*.5); } q.computeVertexNormals(); list.push([q,k%2?'#5c7440':'#4b6636']); } for (let k=0; k<(rich?30:11); k++) { const a=k*2.399, h=rnd(k*3)*.95-.1, r=(.62+.12*rnd(k))*Math.sqrt(Math.max(.1,1-h*h*.8)); list.push([petal.clone().scale(rich?.065:.09,rich?.05:.07,rich?.065:.09).translate(Math.sin(a)*r*.95,.72+h*.55,Math.cos(a)*r*1.12),k%4?'#ec86a8':'#fff0ee']); } return join(list); };
+  const beds=[]; for (let s=0,i=0; s<420; s+=2.2+s*.010+2.4*rnd(i),i++) { if (s>6&&s<21) continue; if (rnd(i*3.3)<.16) continue; along(s,(rnd(i*2)-.5)*1.3,t); beds.push([t.x,t.y+.12,t.z,.95+.5*rnd(i*5),rnd(i*7)]); } many(bush(),beds.slice(0,14),flora,true); many(bush(false),beds.slice(14),flora,true);
   // Graspollen langs de berm.
-  const tuft=(()=>{ const pos=[], tint=[], idx=[]; for (let k=0; k<15; k++) { const a=k*2.4, h=.35+.45*rnd(k+2), q=pos.length/3; for (const [s,v] of [[-1,0],[1,0],[0,1]]) { pos.push(Math.sin(a)*(.10+.35*v*h)+Math.cos(a)*s*.05,h*v,Math.cos(a)*(.10+.35*v*h)-Math.sin(a)*s*.05); const l=.55+.75*v; tint.push((.20+.10*(k%3))*l,.27*l,.085*l); } idx.push(q,q+1,q+2); } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(tint,3)); g.setIndex(idx); g.computeVertexNormals(); return join([[g,null]]); })();
-  const grass=[]; for (let i=0; i<9000&&grass.length<3200; i++) { const s=rnd(i*1.9)**1.5*150, k=rnd(i*3.1), a=(rnd(i*7.7)<.5?-1:1)*(12.7+k*k*24); along(s,a,t); const y=k<.05?t.y:height(t.x,-t.z); if (rnd(i*2.7)<.2) { along(s,(rnd(i)-.5)*3.6,t); grass.push([t.x,t.y+.1,t.z,.35+.3*rnd(i*9),rnd(i*4)]); } else grass.push([t.x,y,t.z,.55+.7*rnd(i*9),rnd(i*4)]); } const blades=many(tuft,grass); blades.material=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:1,side:THREE.DoubleSide }); blades.receiveShadow=true;
+  const tuft=(n,w)=>{ const pos=[], tint=[], idx=[]; for (let k=0; k<n; k++) { const a=k*2.4, h=.35+.45*rnd(k+2), q=pos.length/3; for (const [s,v] of [[-1,0],[1,0],[0,1]]) { pos.push(Math.sin(a)*(.10+.35*v*h)+Math.cos(a)*s*w,h*v,Math.cos(a)*(.10+.35*v*h)-Math.sin(a)*s*w); const l=.55+.75*v; tint.push((.20+.10*(k%3))*l,.27*l,.085*l); } idx.push(q,q+1,q+2); } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(tint,3)); g.setIndex(idx); g.computeVertexNormals(); return join([[g,null]]); };
+  const grass=[]; for (let i=0; i<9000&&grass.length<3200; i++) { const s=rnd(i*1.9)**1.5*150, k=rnd(i*3.1), a=(rnd(i*7.7)<.5?-1:1)*(12.7+k*k*24); along(s,a,t); const y=k<.05?t.y:height(t.x,-t.z); if (rnd(i*2.7)<.2) { along(s,(rnd(i)-.5)*3.6,t); grass.push([t.x,t.y+.1,t.z,.35+.3*rnd(i*9),rnd(i*4)]); } else grass.push([t.x,y,t.z,.55+.7*rnd(i*9),rnd(i*4)]); } const straw=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:1,side:THREE.DoubleSide }); for (const [n,w,a,b] of [[13,.055,0,44],[6,.10,44,1e4]]) many(tuft(n,w),grass.filter(q=>-q[2]>=a&&-q[2]<b),straw).receiveShadow=true;
   // Dorpen met licht achter de ramen.
   const homes=[[house(9,13,5,'#e6d5ba','#8e5a48'),[]],[house(11,10,6.5,'#d9c0a0','#7f4e44'),[]]], spires=[]; for (const [d,off,n] of VILLAGES) { const cx=bend(d)+off; for (let k=0; k<n; k++) { const a=k*2.4+d, r=(13+13*Math.sqrt(k))*(1+d/2600), x=cx+Math.sin(a)*r, e=d+Math.cos(a)*r*1.25; if (Math.abs(x-bend(e))<26||height(x,e)+9>roof(x,e)) continue; homes[k%2][1].push([x,height(x,e),-e,1+d/2400,(Math.round(rnd(k+d)*4)*.25+.04*rnd(k)),0,'#ffffff']); } spires.push([cx,height(cx,d),-d,1.15+d/2200,.06,0,'#ffffff']); }
   for (const [geo,list] of homes) many(geo,list,lit); many(church(),spires,lit);

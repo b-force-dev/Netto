@@ -59,15 +59,15 @@ export function easel(newCanvas=()=>Object.assign(document.createElement('canvas
     // Een haastige kring: begint dik, eindigt droog en sluit net niet.
     const turn=tau*mix(.955,1.06,smooth(0,.55,L)), drift=.10*(1-smooth(.1,1.1,L)), from=.42, loop=Array.from({ length:90 },(_,i)=>{ const q=i/89, a=from+q*turn; return at(a,rim(a)*(1+drift*(q-.35))-20); });
     const fill=phase(L,.24,1.5), LINES=25;
-    c.save(); h.save(); if (L>1.1) { const k=1+.10*(1-smooth(1.1,1.7,L)); for (const x of [c,h]) { x.beginPath(); for (let i=0; i<=90; i++) { const a=i/90*tau; x[i?'lineTo':'moveTo'](...at(a,rim(a)*k)); } x.clip(); } }
+    c.save(); h.save(); if (L>1.55) { const k=1+.14*(1-smooth(1.55,2.1,L)); for (const x of [c,h]) { x.beginPath(); for (let i=0; i<=90; i++) { const a=i/90*tau; x[i?'lineTo':'moveTo'](...at(a,rim(a)*k)); } x.clip(); } }
     for (let m=0; m<Math.ceil(fill*LINES); m++) { // schuine halen, kriskras door elkaar en eerst slordig over de rand
       const i=(m*11+3)%LINES, o=-R+(i+.5)/LINES*2*R, half=Math.sqrt(Math.max(0,R*R-o*o))*(.97+.30*sloppy*(rnd(i+3)-.35)), done=clamp(fill*LINES-m), s=i%2?1:-1, C=Math.cos(-.42), S=Math.sin(-.42), pts=Array.from({ length:12 },(_,j)=>{ const q=(j/11*done*2-1)*s*half, v=o+9*sloppy*Math.sin(j*.7+i); return [X+q*C-v*S,Y+q*S+v*C]; });
       stroke(c,h,pts,37+9*rnd(i),i%3?YELLOW:SUNNY,{ seed:i+40,hairs:13,dry:.22*sloppy,vary:.05+.05*sloppy }); }
-    const coat=phase(L,1.25,2.1); for (let i=0; i<Math.ceil(coat*30); i++) { const o=-R+(i+.5)/30*2*R, half=Math.sqrt(R*R-o*o)+12, bend=.32*Math.sqrt(R*R-o*o)*(o/R); stroke(c,h,Array.from({ length:14 },(_,j)=>{ const q=j/13*2-1; return [X+q*half,Y+o+bend*(1-q*q)]; }),30,blend(YELLOW,SUNNY,.4+.4*rnd(i)),{ seed:i+90,hairs:11,vary:.035,alpha:.85*clamp(coat*30-i),lift:.7 }); }
+    const coat=phase(L,1.55,2.3); for (let i=0; i<Math.ceil(coat*30); i++) { const o=-R+(i+.5)/30*2*R, half=Math.sqrt(R*R-o*o)+12, bend=.32*Math.sqrt(R*R-o*o)*(o/R); stroke(c,h,Array.from({ length:14 },(_,j)=>{ const q=j/13*2-1; return [X+q*half,Y+o+bend*(1-q*q)]; }),30,blend(YELLOW,SUNNY,.4+.4*rnd(i)),{ seed:i+90,hairs:11,vary:.035,alpha:.85*clamp(coat*30-i),lift:.7 }); }
     const deep=phase(L,1.75,3.2); dabs(face,deep*FACE,dabFace); if (deep) { c.drawImage(face.a,0,0); h.drawImage(face.b,0,0); } c.restore(); h.restore();
     stroke(c,h,loop,q=>mix(50,30,smooth(0,.9,L))*(1-.25*sloppy*q),blend(YELLOW,[204,122,20],.85*phase(L,1.75,3)),{ seed:3,hairs:13,dry:.10*sloppy,vary:.09,alpha:1-phase(L,2.4,3.1) });
     // De omtrek in oker, steeds strakker, en later weer zacht zoals een oude meester dat doet.
-    const line2=smooth(.75,1.75,L)*(1-.55*smooth(2.4,3.4,L)); if (line2>.02) stroke(c,h,Array.from({ length:91 },(_,i)=>at(i/90*tau,rim(i/90*tau)+1)),3+9*line2,blend(OCHRE,[70,34,10],phase(L,2,3.4)),{ seed:8,hairs:4,vary:.1,alpha:line2,lift:.8 });
+    const line2=smooth(.45,1.9,L)*(1-.55*smooth(2.4,3.4,L)); if (line2>.02) stroke(c,h,Array.from({ length:91 },(_,i)=>at(i/90*tau,rim(i/90*tau)+1)),3+9*line2,blend(OCHRE,[70,34,10],phase(L,2,3.4)),{ seed:8,hairs:4,vary:.1,alpha:line2,lift:.8 });
     const blush=phase(L,1.5,2.5); if (blush) for (const s of [-1,1]) { const g=c.createRadialGradient(X+s*196,Y+52,4,X+s*196,Y+52,74); g.addColorStop(0,`rgba(238,98,52,${.46*blush})`); g.addColorStop(1,'rgba(238,98,52,0)'); c.fillStyle=g; c.fillRect(X-R,Y-R,R*2,R*2); }
 
     /* Het gezicht: eerst twee kladden en een kromme streep. */
@@ -75,8 +75,8 @@ export function easel(newCanvas=()=>Object.assign(document.createElement('canvas
       blob(c,h,x,y,mix(s<0?25:35,27,neat)*e,mix(s<0?38:29,49,neat)*e,mix(s*.3,s*.07,neat),.26*(1-neat)+.01,seed,INK);
       const lid=phase(L,1.9,2.9); if (lid) { stroke(c,h,Array.from({ length:14 },(_,i)=>{ const q=i/13*2-1; return [x+q*52,y-74+22*q*q+s*q*6]; }),q=>13*Math.sin(Math.PI*clamp(q,.06,.94)),blend([150,78,16],[86,42,12],lid),{ seed:seed+2,hairs:4,alpha:.75*lid }); }
       const glint=phase(L,1.35,2.2); if (glint) { blob(c,h,x-9,y-20,8*glint,13*glint,.25,0,1,[255,250,232],.95); if (L>2.4) blob(c,h,x+8,y+22,8,6,-.3,0,1,[150,92,40],.6*phase(L,2.4,3)); } };
-    eye(-1,.10,1); eye(1,.32,4);
-    const grin=phase(L,.38,.70); if (grin) { const N=36, pts=Array.from({ length:N },(_,i)=>{ const q=(i/(N-1)*grin)*2-1, a=q*1.13; return [X+Math.sin(a)*(208+4*neat)+(1-neat)*(9*Math.sin(q*7)+14*q*q),Y+14+Math.cos(a)*206-(1-neat)*(22*q+10*Math.sin(q*5))]; });
+    eye(-1,.03,1); eye(1,.14,4);
+    const grin=phase(L,.20,.46); if (grin) { const N=36, pts=Array.from({ length:N },(_,i)=>{ const q=(i/(N-1)*grin)*2-1, a=q*1.13; return [X+Math.sin(a)*(208+4*neat)+(1-neat)*(9*Math.sin(q*7)+14*q*q),Y+14+Math.cos(a)*206-(1-neat)*(22*q+10*Math.sin(q*5))]; });
       stroke(c,h,pts,q=>mix(25-7*q,8+27*Math.sin(Math.PI*clamp(q,.03,.97))**.8,neat),INK,{ seed:21,hairs:8,dry:.2*(1-neat),vary:.25 });
       const under=phase(L,2.1,3.1); if (under) { stroke(c,h,Array.from({ length:20 },(_,i)=>{ const a=(i/19*2-1)*.72; return [X+Math.sin(a)*238,Y+14+Math.cos(a)*236]; }),q=>16*Math.sin(Math.PI*clamp(q,.05,.95)),[255,216,96],{ seed:31,hairs:5,alpha:.5*under }); for (const s of [-1,1]) blob(c,h,X+s*204,Y+98,11,17,s*.5,.05,2,[140,72,14],.5*under); } }
     const old=phase(L,3.0,4.3); if (old) { c.globalCompositeOperation='multiply'; c.fillStyle=`rgba(222,172,100,${.48*old})`; c.fillRect(0,0,W,H); c.globalCompositeOperation='source-over'; h.fillStyle=`rgba(128,46,0,${.30*old})`; h.fillRect(0,0,W,H); }

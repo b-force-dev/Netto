@@ -676,6 +676,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 [data-page=submit] .send { width:100%; gap:clamp(12px,2.2svh,20px) }
 .send .pair { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:14px; align-items:end }
 [data-page=submit] .send textarea { min-height:82px }
+@media(max-width:350px) { [data-page=submit] .send textarea { min-height:106px } }
 .send label b { color:#ff8074 }
 /* Een ingestuurde vraag laat een knikker in de pot vallen. */
 .marble img { visibility:hidden }

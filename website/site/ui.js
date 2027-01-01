@@ -5,6 +5,8 @@ import { face } from './catalog.js';
 
 export const $ = selector => document.querySelector(selector);
 import { params } from './address.js';
+// Wie een touchpad hard indrukt, schuift vaak een paar pixels. Zonder dit verplaatst de browser dan de link en gaat de klik verloren.
+globalThis.document?.addEventListener('dragstart', event => event.preventDefault());
 export { params };
 export const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',

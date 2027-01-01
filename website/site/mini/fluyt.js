@@ -2,11 +2,12 @@
    Boeg naar +x, waterlijn (leeg) op y = 0. En een meeuw, want die hoort erbij. */
 import * as THREE from 'three';
 import { Clay, join, orb } from '../clay.js';
-import { bake, loft, shine } from '../craft.js';
+import { loft, shine } from '../craft.js';
 import { V, clamp, rnd } from '../worlds.js';
 import { smooth } from './diorama.js';
+import { lean } from './leanparts.js';
 
-const tau=Math.PI*2, LEN=23, mix=(a,b,k)=>a+(b-a)*k;
+const bake=lean({ round:1.1,ball:[12,8,10,7],rod:5 }), tau=Math.PI*2, LEN=23, mix=(a,b,k)=>a+(b-a)*k;
 const bar=(a,b,r,color,sides=6,top=r)=>{ const p=V(...a), d=V(...b).sub(p), l=d.length(); return [new THREE.CylinderGeometry(top,r,l,sides).applyMatrix4(new THREE.Matrix4().compose(p.addScaledVector(d,.5),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1))),color]; };
 const beam=u=>u<.16?1.35+1.75*Math.sin(u/.16*Math.PI/2):u<.66?3.1:3.1*Math.sqrt(Math.max(0,1-((u-.66)/.34)**2.3));
 export const sheer=u=>2.15+(u<.42?2.75*((.42-u)/.42)**1.9:1.45*((u-.42)/.58)**2);
@@ -15,9 +16,9 @@ const longOf=(u,y)=>-LEN/2+LEN*u+(u>.72?((u-.72)/.28)**2*Math.max(-.6,y)*.42:0)-
 export const place=(u,f)=>{ const top=sheer(u), y=KEEL+(top-KEEL)*f; return [longOf(u,y),y,beam(u)*wide(f)]; };
 
 function hull() {
-  const N=64, M=34, pos=[], tint=[], idx=[], c=new THREE.Color(), d=new THREE.Color();
+  const N=40, M=34, pos=[], tint=[], idx=[], c=new THREE.Color(), d=new THREE.Color();
   for (const s of [1,-1]) { const base=pos.length/3; for (let i=0; i<=N; i++) for (let j=0; j<=M; j++) { const u=Math.min(.9994,i/N), f=j/M, [x,y,z]=place(u,f), under=sheer(u)-y; pos.push(x,y,z*s);
-      const plank=j%2, grain=.86+.22*rnd(j*7.1+Math.floor(i/9+j*.37)*3.3); c.set(plank?'#8a5a34':'#7c4f2d').multiplyScalar(grain); if (y<.12) c.set('#d8cdb0').multiplyScalar(.82+.2*rnd(j+i*.1|0)); for (const [at,w] of [[.16,.09],[.95,.11],[1.55,.11]]) if (Math.abs(under-at)<w) c.set('#3b2519'); if (under>.27&&under<.82) c.set(u<.40?'#2f6358':'#a9793f').lerp(d.set('#c99a55'),u>=.40&&plank?.35:0); if (under<.08) c.set('#c99a55'); tint.push(c.r,c.g,c.b);
+      const plank=j%2, grain=.86+.22*rnd(j*7.1+Math.floor(i/5.6+j*.37)*3.3); c.set(plank?'#8a5a34':'#7c4f2d').multiplyScalar(grain); if (y<.12) c.set('#d8cdb0').multiplyScalar(.82+.2*rnd(j+i*.1|0)); for (const [at,w] of [[.16,.09],[.95,.11],[1.55,.11]]) if (Math.abs(under-at)<w) c.set('#3b2519'); if (under>.27&&under<.82) c.set(u<.40?'#2f6358':'#a9793f').lerp(d.set('#c99a55'),u>=.40&&plank?.35:0); if (under<.08) c.set('#c99a55'); tint.push(c.r,c.g,c.b);
       if (i<N&&j<M) { const a=base+i*(M+1)+j, b=a+M+1; s>0?idx.push(a,b,a+1,a+1,b,b+1):idx.push(a,a+1,b,a+1,b+1,b); } } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(tint,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
@@ -46,12 +47,12 @@ export function fluyt() {
   // Masten, raas met opgerolde zeilen, want en stagen.
   const mast=(x,high,yards,rake)=>{ const at=y=>x-rake*y, f=1.2, mid=high*.60; L.push(bar([at(f),f,0],[at(mid+.8),mid+.8,0],.23,WOOD,12,.17),bar([at(mid-.4),mid-.4,0],[at(high),high,0],.13,'#b98650',10,.05)); L.push([new THREE.CylinderGeometry(.92,.62,.34,16).translate(at(mid),mid,0),'#7c5232'],[new THREE.TorusGeometry(.90,.05,6,20).rotateX(Math.PI/2).translate(at(mid),mid+.42,0),'#c99a55']); for (let i=0; i<8; i++) { const a=i/8*tau; L.push(bar([at(mid)+Math.cos(a)*.9,mid+.15,Math.sin(a)*.9],[at(mid)+Math.cos(a)*.9,mid+.42,Math.sin(a)*.9],.03,'#c99a55',4)); }
     for (const [y,w,fat] of yards) { const X=at(y)+.34; L.push(bar([X,y,-w/2],[X,y,0],.05,DARK,7,.11),bar([X,y,w/2],[X,y,0],.05,DARK,7,.11));
-      const n=26, R=Array.from({ length:n+1 },(_,i)=>{ const q=i/n*2-1, r=fat*(.42+.58*(1-Math.abs(q)**1.6))*(1+.13*Math.sin(i*2.6)+.06*Math.sin(i*5.1)); return Array.from({ length:10 },(_,j)=>{ const a=j/10*tau; return [X+.10+Math.cos(a)*r*.9,y-.10-r*.35+Math.sin(a)*r-.10*fat*(1-q*q),q*w*.45]; }); }); L.push([loft(R),SAIL]);
-      for (let i=1; i<9; i++) { const q=i/9*2-1, r=fat*(.42+.58*(1-Math.abs(q)**1.6))*1.12; L.push([new THREE.TorusGeometry(r,.025,4,12).translate(X+.10,y-.10-r*.35-.10*fat*(1-q*q),q*w*.45),'#8d7a5e']); }
+      const n=18, R=Array.from({ length:n+1 },(_,i)=>{ const q=i/n*2-1, r=fat*(.42+.58*(1-Math.abs(q)**1.6))*(1+.13*Math.sin(i*2.6)+.06*Math.sin(i*5.1)); return Array.from({ length:7 },(_,j)=>{ const a=j/7*tau; return [X+.10+Math.cos(a)*r*.9,y-.10-r*.35+Math.sin(a)*r-.10*fat*(1-q*q),q*w*.45]; }); }); L.push([loft(R),SAIL]);
+      for (let i=1; i<9; i++) { const q=i/9*2-1, r=fat*(.42+.58*(1-Math.abs(q)**1.6))*1.12; L.push([new THREE.TorusGeometry(r,.025,3,9).translate(X+.10,y-.10-r*.35-.10*fat*(1-q*q),q*w*.45),'#8d7a5e']); }
       for (const s of [-1,1]) L.push(bar([at(y+1.9),y+1.9,0],[X,y+.05,s*w*.46],.018,ROPE,3)); }
     const u=clamp((x+LEN/2)/LEN), t=mid+.05; for (const s of [-1,1]) { const P=q=>{ const [a,b,z]=place(clamp(u-.045+q*.022),.93); return [a,b,s*(z+.12)]; }, T=[at(t),t,s*.35], lines=[]; for (let q=0; q<5; q++) { const p=P(q); L.push(bar(p,T,.026,ROPE,3)); lines.push(p); } for (let i=1; i<17; i++) { const k=i/18, m=p=>p.map((v,e)=>v+(T[e]-v)*k); L.push(bar(m(lines[0]),m(lines[4]),.013,ROPE,3)); } for (const q of [-.3,.3]) L.push(bar([at(mid)+q,mid+.3,s*.85],[at(high*.93),high*.93,0],.018,ROPE,3)); } };
   // Twee marszeilen hangen los te drogen.
-  const cloth=(x,y,top,low,h,rake)=>{ for (const side of [0,1]) { const N=16, M=12, pos=[], tint=[], idx=[]; for (let i=0; i<=N; i++) for (let j=0; j<=M; j++) { const v=i/N, q=j/M*2-1, w=mix(top,low,v), puff=Math.sin(Math.PI*Math.min(1,v*1.08))*(1-q*q*.75); pos.push(x-rake*(y-h*v)+.42+.85*puff+.10*Math.sin(q*7+v*3)*v,y-h*v+.55*v*v*(1-q*q),q*w/2); const l=(j%3===0?.90:1)*(.93+.07*rnd(j*3+i)); tint.push(.84*l,.74*l,.55*l); if (i<N&&j<M) { const a=i*(M+1)+j, b=a+M+1; side?idx.push(a,b,a+1,a+1,b,b+1):idx.push(a,a+1,b,a+1,b+1,b); } } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(tint,3)); g.setIndex(idx); g.computeVertexNormals(); SAILS.push([g,null]); } };
+  const cloth=(x,y,top,low,h,rake)=>{ for (const side of [0,1]) { const N=12, M=12, pos=[], tint=[], idx=[]; for (let i=0; i<=N; i++) for (let j=0; j<=M; j++) { const v=i/N, q=j/M*2-1, w=mix(top,low,v), puff=Math.sin(Math.PI*Math.min(1,v*1.08))*(1-q*q*.75); pos.push(x-rake*(y-h*v)+.42+.85*puff+.10*Math.sin(q*7+v*3)*v,y-h*v+.55*v*v*(1-q*q),q*w/2); const l=(j%3===0?.90:1)*(.93+.07*rnd(j*3+i)); tint.push(.84*l,.74*l,.55*l); if (i<N&&j<M) { const a=i*(M+1)+j, b=a+M+1; side?idx.push(a,b,a+1,a+1,b,b+1):idx.push(a,a+1,b,a+1,b+1,b); } } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(tint,3)); g.setIndex(idx); g.computeVertexNormals(); SAILS.push([g,null]); } };
   cloth(5.6,12.25,5.2,7.6,4.5,.015); cloth(-1.2,13.65,6.0,8.8,5.3,.03);
   mast(5.6,16.4,[[7.0,8.2,.42],[12.4,5.6,.12]],.015); mast(-1.2,18.6,[[7.6,9.4,.46],[13.8,6.4,.13]],.03); mast(-7.4,13.2,[],.05);
   // Bezaanroede, boegspriet met een blinde.

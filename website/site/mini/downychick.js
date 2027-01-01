@@ -12,7 +12,7 @@ import { earthBall } from './planets.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, SPACE=7.35;
 // Hoe lang het kuiken is bij log10 van het gewicht. Tussen ruwweg vijftig gram en vijf kilo loopt het rustig op: overal een geloofwaardig kuiken.
-const TALL=[[0,.20],[.7,.42],[1.3,.75],[1.78,1.05],[2.5,1.60],[3.2,2.35],[3.65,3.2],[4.0,6.2],[4.3,10.5],[4.6,17],[5,32],[5.5,60],[6.2,190],[7,600],[7.4,1000]];
+const TALL=[[0,.20],[.7,.42],[1.3,.63],[1.78,1.02],[2.5,2.15],[3.2,3.60],[3.65,4.7],[4.0,6.6],[4.3,10.5],[4.6,17],[5,32],[5.5,60],[6.2,190],[7,600],[7.4,1000]];
 const tall=(()=>{ const X=TALL.map(p=>p[0]), Y=TALL.map(p=>Math.log(p[1])), d=X.slice(1).map((x,i)=>(Y[i+1]-Y[i])/(x-X[i])), m=X.map((_,i)=>i?i<d.length?2/(1/d[i-1]+1/d[i]):d.at(-1):d[0]); return l=>{ l=clamp(l,0,X.at(-1)); let i=0; while (i<d.length-1&&l>X[i+1]) i++; const h=X[i+1]-X[i], t=(l-X[i])/h, a=t*t*t, b=t*t; return Math.exp((2*a-3*b+1)*Y[i]+(a-2*b+t)*h*m[i]+(3*b-2*a)*Y[i+1]+(a-b)*h*m[i+1]); }; })();
 
 export function downyChick(root,kit,item) {
@@ -35,11 +35,11 @@ export function downyChick(root,kit,item) {
         D.set(0,.053*L*climb,0); if (climb>0) K.set(mix(sp*room,-.098*L*smooth(5.0,5.5,l),behind),0,cp*mix(room,.30*L+2.0,behind)); kid.foot.value=1+smooth(4.33,4.46,l)*mix(1.0,.15,smooth(5,5.6,l));
         dad.all.position.copy(D); kid.all.position.copy(K); kid.all.scale.setScalar(L); const face=smooth(3.8,4.2,l)*(1-behind); kid.all.rotation.set(0,mix(.10*Math.sin(t*.6),-.22,face),0); kid.all.rotation.x=.02*Math.sin(t*1.3)*(1-climb);
         // Pa: diep gebogen naar een pluisje, tevreden bij een kuiken, verbaasd naast een reus, en dan omhoog kijkend.
-        const awe=smooth(4.36,4.75,l), puzzled=beside*(1-awe), low=1-smooth(.4,2.0,l), bow=mix(mix(mix(1.66,2.12,low),.30,beside),-.62,awe); v.uBow.value=mix(.72,bow,o)+.025*sway; v.uYaw.value=mix(.12*Math.sin(t*.33),mix(.10*Math.sin(t*.5)*(1-low),.75,puzzled),o); v.uRoll.value=mix(.03*sway,mix(.06*Math.sin(t*.7)*(1-low),.46+.05*Math.sin(t*.9),puzzled),o);
+        const awe=smooth(4.36,4.75,l), puzzled=beside*(1-awe), low=1-smooth(.4,3.3,l), bow=mix(mix(mix(1.66,2.12,low),.30,beside),-.62,awe); v.uBow.value=mix(.72,bow,o)+.025*sway; v.uYaw.value=mix(.12*Math.sin(t*.33),mix(.10*Math.sin(t*.5)*(1-low),.75,puzzled),o); v.uRoll.value=mix(.03*sway,mix(.06*Math.sin(t*.7)*(1-low),.46+.05*Math.sin(t*.9),puzzled),o);
         v.uBrood.value=1-smooth(0,.55,s.open); const nest=(1-smooth(3.74,3.82,l))*smooth(.12,.3,s.open); v.uNest.value.set(K.x,K.y+.50*L,K.z+.02*L); v.uGirth.value.set(.345*L*nest,.57*L*nest,.335*L*nest);
         puff.position.set(.03,.52+.02*Math.sin(t*1.1),2.36); puff.scale.set(1.25,.85,.8);
-        const huge=smooth(4.2,4.7,l), slim=smooth(1.0,.7,see.wide), tiny=(1-smooth(.5,1.75,l))*o; see.turn=mix(mix(.62,.50,slim),.36,huge)+.015*Math.sin(t*.15); see.tilt=mix(.075,.045,huge)+.10*tiny; see.near=.2; see.far=90000;
-        put(-2.5,3,-.6); put(2.6,3,-.6); put(0,mix(mix(11.2,9.35,o*(1-beside)),7.3,tiny),0); put(0,-.35,2.7); put(0,2,3.6); { const a=v.uBow.value, k=a/5.6, w=1-behind; if (a>.2) for (const q of [0,1.9]) for (const x of [-.8,.8]) put(x*w,mix(3,3.6+Math.sin(a)/k+Math.cos(a)*(q?.2:1.75)-Math.sin(a)*q,w),((1-Math.cos(a))/k+Math.sin(a)*(q?.2:1.75)+Math.cos(a)*q)*w); }
+        const huge=smooth(4.2,4.7,l), slim=smooth(1.0,.7,see.wide), tiny=(1-smooth(.9,3.3,l))*o; see.turn=mix(mix(.62,.50,slim),.36,huge)+.015*Math.sin(t*.15); see.tilt=mix(.075,.045,huge)+.10*tiny; see.near=.2; see.far=90000;
+        put(mix(-2.5,-1.7,tiny),3,-.6); put(mix(2.6,1.8,tiny),3,-.6); put(0,mix(mix(11.2,9.35,o*(1-beside)),4.6,tiny),0); put(0,-.35,2.7); put(0,2,3.6); { const a=v.uBow.value, k=a/5.6, w=1-behind; if (a>.2) for (const q of [0,1.9]) for (const x of [-.8,.8]) put(x*w*mix(1,.6,tiny),mix(1,.52,tiny)*mix(3,3.6+Math.sin(a)/k+Math.cos(a)*(q?.2:1.75)-Math.sin(a)*q,w),((1-Math.cos(a))/k+Math.sin(a)*(q?.2:1.75)+Math.cos(a)*q)*w); }
         if (l>3.6&&o>.5) { const q=smooth(3.6,3.9,l); put(K.x+.34*L*q,.5*L*q,K.z*q); put(K.x*q,1.04*L*q,K.z*q); put(K.x-.34*L*q,.4*L*q,K.z*q); put(K.x*q,-.02*L*q,(K.z+.4*L)*q); }
         snow.v.uMid.value.set(0,0,0); snow.v.uBox.value.set(12+L*.8,9+L*.8,9+L*.8); const r=Math.max(7.5,.85*L), c=sun.shadow.camera; sun.target.position.set(K.x*.5,.4*Math.max(8,L),K.z*.5); sun.position.copy(sun.target.position).addScaledVector(SUN,r*6); if (Math.abs(range-r)>r*.01) { range=r; Object.assign(c,{ left:-r,right:r,top:r,bottom:-r,near:r*2,far:r*14 }); c.updateProjectionMatrix(); sun.shadow.normalBias=.01+r*.0016; }
       } else {

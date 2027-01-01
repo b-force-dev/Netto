@@ -40,7 +40,7 @@ const sets = {
   23: { palettes:['marine','summit','teal'], load:() => import('./mini/blooms.js') },
   24: { palettes:['sunset','lagoon','indigo'], load:() => import('./mini/bargains.js') },
   25: { palettes:['marine','sunset','teal'], load:() => import('./mini/stretch.js') },
-  26: { palettes:['nebula','altitude','summit'], load:() => import('./mini/titans.js') },
+  26: { palettes:['nebula','altitude','dune'], load:() => import('./mini/titans.js') },
   27: { palettes:['sunset','indigo','teal'], load:() => import('./mini/aloft.js') },
   28: { palettes:['sunset','orchid','marine'], load:() => import('./mini/sparks.js') },
   29: { palettes:['indigo','lagoon','sunset'], load:() => import('./mini/days.js') },
@@ -62,9 +62,11 @@ const sets = {
   45: { palettes:['sunset','summit','marine'], load:() => import('./mini/entrances.js') },
   46: { palettes:['nebula','marine','orchid'], load:() => import('./mini/keystairsgiraffe.js') },
   47: { palettes:['teal','orchid','indigo'], load:() => import('./mini/oddities.js') },
+  48: { palettes:['summit','teal','indigo'], load:() => import('./mini/tallies.js') },
   49: { palettes:['altitude','nebula','lagoon'], load:() => import('./mini/heavies.js') },
   50: { palettes:['sunset','orchid','altitude'], load:() => import('./mini/pileup.js') },
   51: { palettes:['sunset','lagoon','summit'], load:() => import('./mini/mirrorhall.js') },
+  52: { palettes:['lagoon','nebula','marine'], load:() => import('./mini/skyward.js') },
   53: { palettes:['sunset','lagoon','nebula'], load:() => import('./mini/caravels.js') },
   54: { palettes:['sunset','indigo','orchid'], load:() => import('./mini/leapday.js') },
 };
@@ -80,7 +82,7 @@ export const library = bank.map(entry => {
 // Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
 export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
   19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0,
-  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2, 43:0, 44:1, 45:0, 47:0, 46:1, 51:0, 49:0, 53:0, 54:0, 50:2 };
+  31:2, 32:2, 33:2, 34:2, 35:0, 36:0, 37:1, 38:0, 39:0, 40:0, 41:1, 42:2, 43:0, 44:1, 45:0, 47:0, 46:1, 51:0, 52:0, 49:0, 53:0, 54:0, 50:2, 48:0 };
 
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
@@ -93,7 +95,7 @@ export async function loadScenes(puzzle) {
   const [{ scenes }, models] = puzzle.loadModels
     ? await Promise.all([import('./mini/scenes.js'), puzzle.loadModels()])
     : [await import('./scenes.js')];
-  return (canvas, setColour) => scenes(puzzle, canvas, setColour, models?.default);
+  return (canvas, setColour, own = puzzle) => scenes(own, canvas, setColour, models?.default);
 }
 const byNumber = number => library.find(p => p.id === number);
 // Wie een dag al speelde, houdt de puzzel die er toen stond, ook als de volgorde daarna verandert.

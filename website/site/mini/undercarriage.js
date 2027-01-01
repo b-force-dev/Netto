@@ -1,78 +1,98 @@
-// Het grootste passagiersvliegtuig komt laag over, met de wielen uit. Er hangen er precies zoveel onder als de gok, op ware verhouding met de romp.
+/* Een groot passagiersvliegtuig komt vlak boven de landingsbaan over je heen, met de wielen uit. Er hangen er precies zoveel onder als de gok.
+   Voor elk aantal geldt dezelfde regel: paren naast elkaar in rechte rijen. Geen enkel aantal staat er dus mooier bij dan een ander. */
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
 import { matte } from '../studio.js';
-import { tau } from './kit.js';
-import { mood } from './growth.js';
+import { V, calm } from '../worlds.js';
+import { smooth } from './diorama.js';
 import { glide } from './flow.js';
+import { tau } from './kit.js';
+import { firmament, land, outdoors, sunlight, weather } from './openfield.js';
 import { jumbo } from './superjumbo.js';
 
-const M=1/6.4, R=.74, MOST=560, DOWN=-6.9; // straal van een wiel en laagste punt, in meters
-const wheel=()=>bake((g,{ lathe,disc,ball })=>{
-  const tyre=lathe(g,'#23252e',[[.4,-.26],[.6,-.27],[.7,-.22],[R,-.11],[R,.11],[.7,.22],[.6,.27],[.4,.26]],26); tyre.rotation.x=Math.PI/2;
-  for (const z of [-.09,.09]) { const m=lathe(g,'#14151b',[[R+.002,z-.012],[R+.006,z],[R+.002,z+.012]],26); m.rotation.x=Math.PI/2; }
-  for (const s of [-1,1]) { const hub=shine(disc(g,'#c3cad6',0,0,s*.17,.41,.06,.36,22),.6); hub.rotation.x=s*Math.PI/2; ball(g,'#8f98a8',0,0,s*.22,.12,.12,.06); for (let i=0; i<7; i++) { const a=i/7*tau; ball(g,'#4a5060',Math.sin(a)*.24,Math.cos(a)*.24,s*.205,.05,.05,.02); } }
+const SUN=V(-.62,.66,.42).normalize(), LOW=4.7, MID=35, EXACT=700, MOST=1400; // LOW: zo ver hangen de wielen boven de baan, in meters
+const SKY=`const vec3 SUN=vec3(${SUN.toArray().map(v=>v.toFixed(4))});
+  vec3 air(vec3 d){ return mix(hex(168.,204.,228.),hex(232.,238.,236.),pow(max(0.,dot(normalize(d),SUN)),2.)); }
+  vec3 heaven(vec3 d){ float h=max(d.y,0.); vec3 c=mix(air(d),hex(88.,158.,218.),smoothstep(0.,.22,h)); c=mix(c,hex(28.,92.,178.),smoothstep(.15,.8,h));
+    vec2 q=d.xz/(h+.16); float n=textureLod(grain,q*.10+time*.0006,1.).r*.6+textureLod(grain,q*.31+.3,1.).g*.4, k=smoothstep(.50,.66,n)*smoothstep(.02,.16,h); return mix(c,mix(hex(198.,214.,230.),hex(255.,253.,246.),smoothstep(.72,.54,n)*.6+.4),k*.9); }`;
+
+/* ---------- wielen en poten ---------- : straal 1, as langs z. fine: 2 van dichtbij, 0 als het er honderden zijn. */
+const wheel=fine=>bake((g,{ lathe,disc })=>{
+  const side=[26,14,7][2-fine]; const tyre=lathe(g,'#25272f',fine===2?[[.56,-.34],[.82,-.37],[.94,-.31],[1,-.18],[1,-.13],[.975,-.125],[.975,-.095],[1,-.09],[1,.09],[.975,.095],[.975,.125],[1,.13],[1,.18],[.94,.31],[.82,.37],[.56,.34]]:fine?[[.56,-.34],[.88,-.35],[1,-.16],[1,.16],[.88,.35],[.56,.34]]:[[.5,-.34],[.93,-.33],[1,0],[.93,.33],[.5,.34]],side); tyre.rotation.x=Math.PI/2;
+  for (const s of [-1,1]) { const rim=shine(disc(g,'#eef1f5',0,0,s*.25,.60,.10,.52,fine===2?28:side),.6); rim.rotation.x=s*Math.PI/2; if (!fine) continue; const hub=shine(disc(g,'#9aa5b5',0,0,s*.31,.22,.08,.16,fine===2?16:8),.6); hub.rotation.x=s*Math.PI/2;
+    if (fine===2) for (let i=0; i<8; i++) { const a=i/8*tau; disc(g,'#3a404d',Math.sin(a)*.39,Math.cos(a)*.39,s*.302,.062,.01,.062,7).rotation.x=s*Math.PI/2; } }
 });
-const strut=()=>bake((g,{ rod,box,ball })=>{ // van y = 0 (as) tot y = 1
-  shine(rod(g,'#d5dbe6',[0,0,0],[0,.55,0],.13),.7); shine(rod(g,'#eef1f6',[0,.45,0],[0,1,0],.2),.4); shine(rod(g,'#aab3c2',[.12,.2,0],[.75,.96,0],.075),.4); ball(g,'#8f98a8',0,0,0,.2,.05,.2);
+const leg=fine=>bake((g,{ rod,box })=>{ // van y = 0 (as) tot y = 1 (buik); breedte en diepte in wielstralen
+  if (!fine) { box(g,'#8b94a3',0,.5,0,.30,1,.30); return; }
+  shine(rod(g,'#c2cad6',[0,0,-.95],[0,0,.95],.13),.5); shine(rod(g,'#eef1f6',[0,0,0],[0,.62,0],.17),.7); shine(rod(g,'#dfe5ee',[0,.5,0],[0,1.05,0],.27),.4); shine(rod(g,'#aab3c2',[.12,.2,0],[1.15,1,0],.10),.4); box(g,'#f3eee2',.35,.80,.98,2.0,.44,.07);
 });
-/* Verdeelt n wielen: twee aan de neus, de rest in blokken onder romp en vleugels. Bij 22 staat het echte landingsgestel er: 2 + 4 + 4 + 6 + 6. */
+/* Plek van elk wiel, vanaf de neus gemeten. Er passen er altijd meer bij: eerst onder de romp, dan ook onder de vleugels. */
+const between=(list,x)=>{ let i=1; while (i<list.length-1&&list[i][0]<x) i++; const a=list[i-1], b=list[i], k=Math.min(1,Math.max(0,(x-a[0])/(b[0]-a[0]))); return a.map((v,q)=>v+(b[q]-v)*k); };
+const WING=[[3,22,43.6,-3.1],[6,25,43.9,-2.9],[12.5,31.4,45.2,-2.0],[20,36.9,48.2,-.95],[28,42.6,51.2,.4],[35,47.6,53.6,1.8]], KEEL=[[5,-4.0],[9.5,-4.2],[44,-4.2],[48,-3.95],[53,-3.1],[58,-1.9],[64,-.2]];
+function belly(x,z) { // onderkant van het vliegtuig op deze plek, of niets
+  const q=Math.abs(z); if (q<3.2) { const deep=-4.2*Math.sqrt(1-(Math.min(q,3.1)/3.57)**2)+(between(KEEL,x)[1]+4.2), e=1-((x-33)/14.5)**2-(z/3.75)**2; return x<5||x>62||q>2.45&&(x<23||x>43)?null:Math.min(deep,e>0?-3.3-1.75*Math.sqrt(e):0); }
+  if (q>34) return null; const [,from,to,y]=between(WING,q); return x>from+1&&x<to-1.5?y:null;
+}
 function layout(n) {
-  if (!n) return { wheels:[],legs:[] };
-  const wheels=[], legs=[], put=(x,z,count,top)=>{ if (!count) return; const axles=Math.ceil(count/2), gap=1.72; legs.push([x,z,top,axles]); for (let i=0; i<count; i++) { const a=Math.floor(i/2), pair=i===count-1&&count%2?0:(i%2?1:-1)*.62; wheels.push([x+(a-(axles-1)/2)*gap,z+pair]); } };
-  if (n===1) { put(34,0,1,-4.4); return { wheels,legs }; }
-  if (n===2) { put(6.6,0,1,-4.05); put(36,0,1,-4.4); return { wheels,legs }; }
-  const nose=n>4?2:1; put(6.6,0,nose,-4.05); let left=n-nose;
-  if (left<=8) { const a=Math.ceil(left/2); put(34.5,-4.2,a,-3.1); put(34.5,4.2,left-a,-3.1); return { wheels,legs }; }
-  // Vakken in volgorde van gebruik: [x, z, bovenkant van de poot].
-  const bays=[[36.8,-2.5,-4.3],[36.8,2.5,-4.3],[32.9,-6.3,-2.7],[32.9,6.3,-2.7]], more=[]; for (const x of [28,43.6,20.5,13.5]) for (const z of [-1.9,1.9]) more.push([x,z,-4.1]);
-  for (const z of [10.6,14.9,19.3,23.6,28,32.4]) for (const s of [-1,1]) more.push([30.6+z*.5,s*z,-2.2+z*.075]);
-  const count=left<=56?4:Math.min(bays.length+more.length,Math.ceil(left/12)), use=[...bays,...more].slice(0,Math.ceil(count/2)*2), share=use.map(()=>0);
-  if (count===4) { let q=0; while (left>0) { const i=[0,1,2,3,0,1,2,3,0,1,2,3][q++%12], take=Math.min(2,left); share[i]+=take; left-=take; } }
-  else { let q=0; while (left>0) { const take=Math.min(2,left); share[q++%use.length]+=take; left-=take; } }
-  use.forEach(([x,z,top],i)=>put(x,z,share[i],top));
-  return { wheels,legs };
+  const wheels=[], legs=[]; if (!n) return { wheels,legs,r:1,span:6,deep:0 };
+  const P=Math.ceil(n/2), r=1.30*(1+n/10)**-.29, along=3.0*r, across=3.15*r; let cols=Math.max(1,Math.round(Math.sqrt(P*.85)));
+  for (;; cols++) {
+    const rows=[]; let room=0; for (let j=0; j<140&&room<P; j++) { const x=MID+(j%2?1:-1)*Math.ceil(j/2)*along, row=[]; for (let i=0; i<cols; i++) { const z=(i-(cols-1)/2)*across, top=belly(x,z); if (top!==null) row.push([x,z,top]); } if (row.length) { rows.push(row); room+=row.length; } }
+    if (room<P&&cols<60) continue;
+    rows.sort((a,b)=>a[0][0]-b[0][0]); let left=P; for (const row of rows) { const take=Math.min(left,row.length), skip=Math.floor((row.length-take)/2); legs.push(...row.slice(skip,skip+take)); left-=take; if (!left) break; }
+    break;
+  }
+  legs.forEach(([x,z],i)=>{ if (i===legs.length-1&&n%2) wheels.push([x,z]); else wheels.push([x,z-.72*r],[x,z+.72*r]); }); return { wheels,legs,r,span:Math.min(24,2*Math.max(...legs.map(l=>Math.abs(l[1])))+4*r),deep:Math.max(...legs.map(l=>MID-l[0])) };
 }
-const count=n=>n<=140?n:140+Math.round((MOST-140)*(n-140)/(n-140+900));
+// Tot EXACT klopt het aantal; daarna komt er bij elke verdubbeling nog een flinke rij bij.
+const count=n=>n<=EXACT?n:Math.min(MOST,Math.round(EXACT*(n/EXACT)**.16/2)*2);
 
+/* Kleurstelling: roomwit van voren, een koraalrode zwaai die naar de staart toe alles bedekt, met een gele bies. Plaatnaden van dichtbij. */
+const PAINT=`{ vec3 coral=vec3(.80,.115,.07), sun=vec3(1.,.55,.08), cream=vec3(.95,.92,.85), c=diffuseColor.rgb; float side=abs(vAt.z), light=step(.3,min(c.r,min(c.g,c.b)));
+  float line=vAt.y-(-5.6+11.*smoothstep(6.,60.,vAt.x)), e=max(fwidth(line),.02), tip=side-33.5-.35*(vAt.x-50.), ew=max(fwidth(tip),.02);
+  vec3 body=mix(coral,mix(sun,cream,smoothstep(.62-e,.62+e,line)),smoothstep(-e,e,line)), wing=mix(cream*.93,mix(sun,coral,smoothstep(.9-ew,.9+ew,tip)),smoothstep(-ew,ew,tip));
+  bool pod=(length(vec2(side-14.9,vAt.y+3.55))<2.06&&vAt.x<31.7)||(length(vec2(side-25.7,vAt.y+2.05))<2.06&&vAt.x<40.);
+  vec3 paint=side<3.95?body:pod?mix(coral,cream,smoothstep(30.2,30.3,side>20.?vAt.x-8.3:vAt.x)):wing;
+  if (c.b>c.r*1.8&&vAt.x>45.) { light=1.; paint=side>38.8?coral:mix(coral,sun,smoothstep(.0,.1,.5-abs(vAt.y-1.2*(vAt.x-60.)-2.))); }
+  vec2 s=vec2(vAt.x/4.2,side<3.95?atan(vAt.z,-vAt.y)*3.8/1.9:side/2.6); s.x+=.5*mod(floor(s.y),2.); vec2 f=.5-abs(fract(s)-.5), w=fwidth(s); float seam=max((1.-smoothstep(.002,.003+w.x,f.x))*smoothstep(.12,.01,w.x),(1.-smoothstep(.004,.006+w.y,f.y))*smoothstep(.12,.01,w.y));
+  paint*=(1.-.13*seam)*(.86+.24*texture2D(grain,vAt.xz*.05).r); diffuseColor.rgb=mix(c,paint,light); }`;
+// De baan: beton in platen, strepen, rubbersporen; daarnaast gras.
+const STRIP=`{ vec2 p=vAt.xz; float t=length(vSee), side=abs(p.x), a=texture2D(grain,p*.021).r, b=texture2D(grain,p*.13).g, c=mix(.5,texture2D(grain,p*.9).a,smoothstep(40.,8.,t)), m=fwidth(p.x)+.02, v=fwidth(p.y)+.02;
+  vec3 road=mix(hex(92.,96.,104.),hex(132.,134.,138.),a*.5+b*.3+c*.4)*(.86+.3*c); vec2 slab=abs(fract(p/vec2(7.5,7.5))-.5)*7.5; road*=1.-.4*max(smoothstep(3.69-m,3.75,slab.x)*smoothstep(.5,.05,m),smoothstep(3.69-v,3.75,slab.y)*smoothstep(.9,.05,v));
+  float rubber=(.5+.5*texture2D(grain,vec2(p.x*.35,p.y*.006)).r)*(exp(-pow((side-5.2)/2.6,2.))+.5*exp(-pow(side/2.,2.))); road*=1.-.55*rubber*smoothstep(.3,.7,texture2D(grain,vec2(p.x*.11,p.y*.012)+.3).g);
+  float dash=step(abs(fract((p.y-4.)/50.)-.5)*50.,15.)*smoothstep(.45+m,.45,side), edge=smoothstep(.5+m,.5,abs(side-27.5)), bar=smoothstep(3.+m,3.,abs(side-13.))*step(abs(p.y+62.),22.)*step(.28,abs(fract(side/2.)-.5)+.02);
+  road=mix(road,hex(236.,236.,228.)*(.78+.3*c),max(max(dash,edge),bar)*(.72+.28*b)); vec3 grass=mix(hex(74.,104.,48.),hex(142.,156.,82.),a*.45+b*.35+c*.25)*(.75+.5*c); grass=mix(grass,hex(70.,96.,66.)*(.7+.5*b),smoothstep(420.,520.,length(p)+80.*(a-.5)));
+  diffuseColor.rgb=mix(road,grass,smoothstep(31.-m,31.+m+b*.4,side)); }`;
 
-/* Kleurstelling: roomwit van voren, een koraalrode zwaai die naar de staart toe alles bedekt, met een gele bies. */
-function livery() {
-  const m=matte({ roughness:.6 }), base=m.onBeforeCompile;
-  m.onBeforeCompile=sh=>{ base(sh); sh.vertexShader='varying vec3 vAt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;');
-    sh.fragmentShader='varying vec3 vAt;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      { vec3 coral=vec3(.86,.13,.075), sun=vec3(1.,.55,.08), cream=vec3(.97,.93,.84), c=diffuseColor.rgb; float side=abs(vAt.z), light=step(.3,min(c.r,min(c.g,c.b)));
-        float line=vAt.y-(-5.6+11.*smoothstep(6.,60.,vAt.x)), e=max(fwidth(line),.02), tip=side-33.5-.35*(vAt.x-50.), ew=max(fwidth(tip),.02);
-        vec3 body=mix(coral,mix(sun,cream,smoothstep(.62-e,.62+e,line)),smoothstep(-e,e,line)), wing=mix(cream*.93,mix(sun,coral,smoothstep(.9-ew,.9+ew,tip)),smoothstep(-ew,ew,tip));
-        bool pod=(length(vec2(side-14.9,vAt.y+3.55))<2.06&&vAt.x<31.7)||(length(vec2(side-25.7,vAt.y+2.05))<2.06&&vAt.x<40.); 
-        vec3 paint=side<3.95?body:pod?mix(coral,cream,smoothstep(30.2,30.3,side>20.?vAt.x-8.3:vAt.x)):wing;
-        if (c.b>c.r*1.8&&vAt.x>45.) { light=1.; paint=side>38.8?coral:mix(coral,sun,smoothstep(.0,.1,.5-abs(vAt.y-1.2*(vAt.x-60.)-2.))); }
-        diffuseColor.rgb=mix(c,paint,light); }`); };
-  m.customProgramCacheKey=()=>'koraalvliegtuig'; return m;
-}
 let shapes;
 export function overhead(root,kit) {
-  shapes??={ wheel:wheel(),strut:strut() };
-  const { group,mesh,batch,clouds }=kit, plane=jumbo(), paint=matte(), tall=innerWidth<860;
-  // Je staat eronder: het licht komt van opzij en kaatst terug van de grond.
-  mood(root,{ sky:2.0,key:2.7,rim:2.2,skyColor:'#e9f2ff',groundColor:'#e6e4ea',keyColor:'#fff1d8',rimColor:'#cfe6ff',from:[-9,1.5,6] });
-  const drift=clouds(root,'#dfeeff',[[4.6,5.6,-8,1.5],[-4.8,1.0,-9,1.7]]);
-  const craft=group(group(root),0,0,0), body=group(craft,-25*M,0,0); body.scale.setScalar(M); craft.rotation.y=.86; for (const g of [plane.shell,plane.lid]) mesh(body,g,livery());
-  const wheels=batch(body,shapes.wheel,paint,MOST), poles=batch(body,shapes.strut,paint,80), beams=batch(body,new THREE.BoxGeometry(1,.2,.22),'#aab3c2',80), doors=batch(body,new THREE.BoxGeometry(1,1,.07),'#8fa0bb',160);
-  let plan=layout(0), n=0, out=0, spin=0;
+  shapes??={ wheels:[2,1,0].map(wheel),legs:[1,0].map(leg) };
+  const scene=root.parent, { group,mesh,batch }=kit, plane=jumbo(), w=weather(SKY,.00042); scene.background=new THREE.Color('#a8cce4');
+  const aim=sunlight(scene,{ from:SUN.toArray(),color:'#fff0d4',power:3.6,size:44,sky:'#bcd8f4',ground:'#d9d2c2',fill:2.1,rim:1.0,rimColor:'#ffe9cf',map:2048,soft:3,far:160 }); aim(0,0,-6,44); scene.children.filter(o=>o.isLight)[2].position.set(-6,-3,9); // licht dat van het beton terugkaatst
+  firmament(root,w); land(root,w,{ key:'baan',reach:3600,colour:STRIP,height:(x,z)=>{ const r=Math.hypot(x,z); return smooth(40,120,Math.abs(x))*smooth(450,520,r)*(10+5*Math.sin(x*.05)+4*Math.sin(z*.037+x*.09))+smooth(900,3000,r)*(90+60*Math.sin(Math.atan2(x,z)*9+1)+35*Math.sin(Math.atan2(x,z)*21)); } });
+  const lamps=batch(root,new THREE.SphereGeometry(.17,8,6),new THREE.MeshBasicMaterial({ color:'#fff3cf' }),84); lamps.update(84,(o,i)=>{ o.position.set(i%2?29.4:-29.4,.22,40-15*Math.floor(i/2)); });
+  const craft=group(root,0,LOW,0), body=group(craft,-MID,6.9,0), coat=outdoors(matte({ roughness:.5 }),w,{ colour:PAINT,key:'lak' }), metal=outdoors(matte({ roughness:.6 }),w,{ key:'wiel' }); craft.rotation.set(0,Math.PI/2,0,'YXZ');
+  for (const g of [plane.shell,plane.lid]) { const o=mesh(body,g,coat); o.castShadow=o.receiveShadow=true; }
+  const sets=shapes.wheels.map((g,i)=>batch(body,g,metal,[90,420,MOST][i])), poles=shapes.legs.map((g,i)=>batch(body,g,metal,i?MOST/2:210)); for (const q of [...sets,...poles]) q.mesh.receiveShadow=true;
+  let plan=layout(0), want=0, far=1, out=0, spin=0, size=0, broad=6, off=1, first=true;
   function lay() {
-    const low=DOWN+R+(1-out)*2.6, k=Math.max(.001,out);
-    wheels.update(plan.wheels.length,(o,i)=>{ const [x,z]=plan.wheels[i]; o.position.set(x,low,z); o.rotation.z=spin; o.scale.setScalar(k); });
-    poles.update(plan.legs.length,(o,i)=>{ const [x,z,top]=plan.legs[i]; o.position.set(x,low,z); o.scale.set(1.1,Math.max(.01,top-low+.3),1.1); o.rotation.y=x<10?Math.PI:0; });
-    beams.update(plan.legs.length,(o,i)=>{ const [x,z,,axles]=plan.legs[i]; o.position.set(x,low,z); o.scale.set(Math.max(.5,(axles-1)*1.72+.5)*k,k,k); });
-    doors.update(plan.legs.length*2,(o,i)=>{ const [x,z,top,axles]=plan.legs[i>>1], s=i%2?1:-1, wide=x<10?.62:1.45; o.position.set(x,top-.45*k,z+s*wide); o.rotation.x=s*-.16; o.scale.set((x<10?2.4:Math.min(4.6,axles*1.3+1.2)),1.5*k,1); });
+    const { r,wheels,legs }=plan, k=Math.max(.001,out), drop=-6.9+r+(1-out)*2.4, kind=wheels.length<=90?0:wheels.length<=420?1:2;
+    sets.forEach((q,i)=>q.update(i===kind?wheels.length:0,(o,j)=>{ o.position.set(wheels[j][0],drop,wheels[j][1]); o.rotation.z=spin+j; o.scale.setScalar(r*k); }));
+    poles.forEach((q,e)=>q.update(e===(kind<2?0:1)?legs.length:0,(o,i)=>{ const [x,z,top]=legs[i]; o.position.set(x,drop,z); o.scale.set(r*k,Math.max(.05,top-drop+.25),r*k*(i===legs.length-1&&wheels.length%2?.55:1)); }));
   }
-  return {
-    height:6.6,width:tall?7.0:7.6,dir:[-.8,-4.7,8.8],look:[.1,.1,0],halo:'#a9d6ff',
-    set(v) { if (v===n) return; if (!n||!v) out=0; else out=Math.min(out,.72); n=v; plan=layout(count(v)); lay(); },
+  // Je staat op de baan, oog op manshoogte. Hoe meer wielen, hoe verder je achteruit loopt.
+  const at=V(), look=V(), B=V(), R=V(), U=V();
+  scene.onBeforeRender=(r,_,c)=>{
+    const tan=Math.tan(c.fov*Math.PI/360), v=c.view?.enabled&&c.view; let wide=tan*c.aspect, high=tan; if (v) { const H=v.fullHeight, x=v.fullWidth/2-v.offsetX, y=H/2-v.offsetY; wide=tan*2*Math.min(x,v.fullWidth-x)/H; high=tan*2*Math.min(y,H-y)/H; }
+    const s=size, W=Math.max(6.6,broad), near=Math.max(W/2/wide,14.5,12.5+s), D=near+off*(Math.max(54,17/wide)-near); at.set(-Math.min(12,.20*D),1.7,D*.98); look.set(0,LOW+1.55+.035*(D-15),0);
+    B.copy(at).sub(look).normalize(); R.set(B.z,0,-B.x).normalize(); U.crossVectors(B,R); c.matrixWorld.makeBasis(R,U,B).setPosition(at); c.matrixWorldInverse.copy(c.matrixWorld).invert(); if (c.far<5000||c.near<.3) { c.near=.4; c.far=6000; c.updateProjectionMatrix(); }
+  };
+  return { width:8,height:8,dir:[0,0,1],look:[0,5,0],
+    set(v) { if (v===want) return; out=!want||!v?0:Math.min(out,.8); want=v; far=v?.55*Math.max(0,Math.log10(v/EXACT))/6.2:1; plan=layout(count(v)); lay(); },
     update(t,dt) {
-      const k=glide(dt,5); out=n?out+(1-out)*k:0; spin=(spin+dt*3)%tau; if (n&&(dt||out===1)) lay();
-      craft.position.set(.05*Math.sin(t*.5),.06*Math.sin(t*.8),0); craft.rotation.x=.022*Math.sin(t*.6); craft.rotation.z=-.05+.01*Math.sin(t*.7); drift(t);
+      if (first) { const pool=scene.children.find(o=>o.isSprite); if (pool) pool.visible=false; }
+      const k=first||calm()?1:glide(dt,5); w.u.time.value=t; out=want?out+(1-out)*k:0; if (out>.999) out=1; size+=(Math.min(22,plan.deep)-size)*k; broad+=(plan.span-broad)*k; off+=(far-off)*(first||calm()?1:glide(dt,3.2)); spin=(spin+dt*3)%tau; if (want) lay(); first=false;
+      craft.position.y=LOW+.10*Math.sin(t*.7); craft.rotation.z=-.035+.004*Math.sin(t*.5); craft.rotation.x=.010*Math.sin(t*.43);
     },
   };
 }

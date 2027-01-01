@@ -1,4 +1,4 @@
-// Een gravelbaan in de lage avondzon. De bal vliegt zo hard als de gok; wie hem sloeg zie je niet.
+// Een gravelbaan in de lage avondzon. De bal vliegt zo hard als de gok, van het racket dat hem net sloeg; wie het vasthield zie je niet.
 // Heel zacht: plof, en hij rolt een eindje. Harder: het net bolt, het hek deukt, de tribune valt om. Absurd hard: een baan om de aarde.
 import * as THREE from 'three';
 import { V, rnd, clamp } from '../worlds.js';
@@ -36,6 +36,10 @@ function ballGeo() { // vilt met een doorlopende naad
 }
 function lines() { const L=[], q=(x,z,w,d)=>L.push([new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(x,.006,z),'#f3ece2']); for (const s of [-1,1]) { q(0,s*HALF,WIDE*2+.05,.10); q(0,s*6.4,SINGLE*2,.055); q(0,s*(HALF-.12),.055,.24); q(s*WIDE,0,.055,HALF*2); q(s*SINGLE,0,.055,HALF*2); } q(0,0,.055,12.8); return join(L); }
 const chair=()=>bake((g,{ box,rod })=>{ const W='#3f6b52'; for (const [x,z] of [[-.42,-.42],[.42,-.42],[-.42,.42],[.42,.42]]) rod(g,W,[x*1.35,0,z*1.35],[x*.72,1.9,z*.72],.035); for (let i=1; i<6; i++) rod(g,W,[.42*(1.35-.105*i)-.01,i*.32,-.42*(1.35-.105*i)],[.42*(1.35-.105*i)-.01,i*.32,.42*(1.35-.105*i)],.024); box(g,'#d9b27a',0,1.93,0,.72,.06,.72,.02); box(g,'#d9b27a',-.33,2.32,0,.06,.72,.70,.02); for (const s of [-1,1]) box(g,'#d9b27a',0,2.2,s*.36,.62,.05,.07,.015); box(g,W,.44,1.35,0,.32,.04,.6,.01); shine(rod(g,'#e8e4da',[-.34,2.6,0],[-.34,3.3,0],.02),.6); });
+// Het racket van de service, ruim groter dan echt zodat je het ook ver weg herkent: het blad om de oorsprong, de steel naar beneden.
+const racket=()=>bake((g,{ curve,rod,disc })=>{ const a=.150, b=.195, R='#d8452c', C='#f6ecd6', oval=(k,z)=>Array.from({ length:44 },(_,i)=>{ const t=i/44*tau; return [Math.sin(t)*a*k*(1-.05*Math.cos(t)),Math.cos(t)*b*k,z]; });
+  shine(curve(g,R,oval(1,0),.0125,true),.8); shine(curve(g,C,oval(1.012,.0),.0070,true),.5); for (let i=-7;i<=7;i++) { const x=i*.0195, l=b*.97*Math.sqrt(Math.max(0,1-(x/(a*.97))**2)); rod(g,'#fffdf2',[x,-l,.001],[x,l,.001],.0016); } for (let i=-9;i<=9;i++) { const y=i*.0200, l=a*.97*Math.sqrt(Math.max(0,1-(y/(b*.97))**2)); rod(g,'#fffdf2',[-l,y,-.001],[l,y,-.001],.0016); }
+  for (const s of [-1,1]) shine(rod(g,R,[s*.082,-b*.84,0],[s*.010,-b-.155,0],.0115),.8); shine(rod(g,C,[-.046,-b-.062,0],[.046,-b-.062,0],.0095),.5); shine(disc(g,R,0,-b-.18,0,.0165,.09),.8); disc(g,'#26304a',0,-b-.325,0,.0205,.215,.0190,8); for (let i=0;i<9;i++) disc(g,i%2?'#38456a':'#2b3553',0,-b-.235-i*.0225,0,.0212,.018,.0206,8); shine(disc(g,C,0,-b-.438,0,.0250,.016),.4); });
 // Bomen achter de baan: cipressen en parasoldennen.
 function grove() {
   const L=[], shade=(a,b,s)=>(c,x,y,z,nx,ny)=>c.set(a).lerp(col(b),clamp(.25+.5*ny+.5*(noise(x*1.7+s,y*1.7,z*1.7)-.4)));
@@ -47,7 +51,7 @@ function grove() {
 let shapes;
 export function serve(root,kit) {
   const { group,mesh,batch }=kit, scene=root.parent, tex=textures();
-  shapes??={ ball:ballGeo(),lines:lines(),chair:chair(),grove:grove() };
+  shapes??={ ball:ballGeo(),lines:lines(),chair:chair(),grove:grove(),racket:racket() };
   mood(root,{ sky:1.05,key:3.7,rim:1.15,skyColor:'#ffd9c8',groundColor:'#a8583a',keyColor:'#ffc98a',rimColor:'#cfdcff',from:[-9,6.2,-7] });
   const [hemi,sun,fill]=scene.children.filter(o=>o.isLight); fill.position.set(4,5,9); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0007; sun.shadow.normalBias=.03; sun.shadow.radius=3; root.add(sun.target);
   const FOG=col('#d98a72'); scene.fog=new THREE.Fog(FOG,26,120);
@@ -90,7 +94,8 @@ export function serve(root,kit) {
   const legs=batch(place,tinted(new THREE.BoxGeometry(.09,1,.09).translate(0,.5,0),c=>c.set('#ffffff')),matte({ roughness:.7 }),ROWS*9); legs.mesh.castShadow=true;
   const seat=mesh(place,shapes.chair,matte({ roughness:.7 }),7.35,0,-.1); seat.rotation.y=Math.PI; seat.castShadow=true;
 
-  /* ---------- bal en spoor ---------- */
+  /* ---------- racket, bal en spoor ---------- */
+  const bat=mesh(place,shapes.racket,matte({ roughness:.55 })); bat.scale.setScalar(1.55); bat.rotation.order='YXZ'; bat.castShadow=true;
   const ball=group(root), skin=matte({ roughness:.95 }), w2=skin.onBeforeCompile, glowing={ value:0 }; skin.onBeforeCompile=sh=>{ w2(sh); sh.uniforms.hot=glowing; sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float hot;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat fz=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2); totalEmissiveRadiance+=diffuseColor.rgb*fz*.75*vec3(1.,.95,.7)+mix(vec3(1.,.25,.02),vec3(1.,.8,.35),hot)*hot*1.6;'); }; skin.customProgramCacheKey=()=>'vilt';
   const felt=mesh(ball,shapes.ball,skin); felt.castShadow=true; const flare=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),color:'#ff9a3c',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0 })); flare.renderOrder=6; root.add(flare);
   const T={ p0:{ value:V() },p1:{ value:V() },p2:{ value:V() },arc:{ value:new THREE.Vector2() },cut:{ value:.5 },head:{ value:1 },fat:{ value:.05 },heat:{ value:0 },power:{ value:1 },time:U.time,grit:{ value:tex.grit } };
@@ -115,18 +120,18 @@ export function serve(root,kit) {
 
   /* ---------- wat er bij een snelheid hoort ---------- */
   const A=V(1.7,2.75,HALF-.15), B=V(), C=V(), E=V(), tmp=V(), look=V(), eye=V(), S=V(); let x=0, raw=0, built=-1, pool, begun=null, first=true, plan={};
-  const SHOTS=[[0,[.40,.36,12.98],[.05,.17,11.4]],[.30,[.62,.80,13.9],[.35,.10,10.9]],[1.0,[.95,1.35,14.6],[.45,.25,8.4]],[1.5,[-.9,1.9,14.4],[.3,.45,3.6]],[1.85,[-2.3,2.35,11.6],[0,.7,-2.2]],[2.3,[-2.7,2.55,6.4],[-1.15,1.05,-9]],[2.8,[-3.2,2.8,-.6],[-.8,1.45,-15]],[3.3,[-3.9,3.3,-1.6],[-.6,2.0,-17]],[3.9,[-4.6,4.4,1.5],[-.2,3.2,-20]],[ORBIT,[-4.6,3.2,3.5],[0,7.5,-24]]];
+  const SHOTS=[[0,[.40,.36,12.98],[.05,.17,11.4]],[.30,[.62,.80,13.9],[.35,.10,10.9]],[1.0,[-.45,2.3,15.4],[.42,1.35,9.6]],[1.5,[-.2,2.7,15.4],[.55,1.75,9.0]],[1.9,[.35,3.1,15.2],[1.25,2.35,9.0]],[2.2,[.48,3.3,15.0],[1.35,2.68,9.0]],[2.8,[.55,3.5,14.9],[1.35,2.88,9.0]],[3.3,[.5,3.7,15.2],[1.2,3.1,9.0]],[3.9,[.3,3.9,15.8],[.8,3.6,9.0]],[ORBIT,[.1,3.9,16.2],[.2,4.6,9.0]]];
   function shot(k,a,b) { let i=1; while (i<SHOTS.length-1&&SHOTS[i][0]<k) i++; const p=SHOTS[i-1], q=SHOTS[i], f=smooth(0,1,clamp((k-p[0])/(q[0]-p[0]))); a.set(...p[1]).lerp(tmp.set(...q[1]),f); b.set(...p[2]).lerp(tmp.set(...q[2]),f); }
   function build() {
     const n=Math.max(0,10**x-1), v=n/3.6, over=smooth(56,74,n), fall=v*.735; // zo ver komt een bal die recht vooruit gaat vóór hij de grond raakt
-    A.x=mix(.38,1.7,smooth(1.35,1.9,x)); const z1=mix(Math.max(HALF-.15-fall,.42),-5.2,over), near=smooth(74,150,n), wallY=mix(.1,1.45,smooth(95,230,n));
+    A.x=mix(.38,1.7,smooth(1.35,1.9,x)); const z1=mix(Math.max(HALF-.15-fall,.42),-5.2,over), near=smooth(74,112,n), wallY=mix(.1,1.45,smooth(1.9,3.0,x));
     B.set(mix(mix(A.x,.30,clamp((HALF-z1)/12)),-.1,over),0,z1); const end=over<.5?Math.max(.30,z1-.25-fall*.55):mix(-9,FENCE+.12,near); C.set(mix(B.x-.10*(z1-end),-1.15,over),over<.5?0:wallY*near,end);
-    const deep=2.3*smooth(1.95,3.15,x), hole=1.25*smooth(2.95,3.5,x), wreck=smooth(3.1,4.15,x), lean=smooth(2.6,3.8,x); hit.at.value.set(C.x,Math.max(.8,C.y),0); hit.deep.value=over>.5?deep:0; hit.wide.value=.75+1.1*smooth(2.0,3.5,x); hit.hole.value=hole; hit.sag.value=.5*lean;
+    const deep=2.3*smooth(1.95,3.15,x), hole=1.25*smooth(2.95,3.5,x), wreck=smooth(3.1,4.15,x), lean=smooth(1.95,3.8,x); hit.at.value.set(C.x,Math.max(.8,C.y),0); hit.deep.value=over>.5?deep:0; hit.wide.value=.75+1.1*smooth(2.0,3.5,x); hit.hole.value=hole; hit.sag.value=.5*lean;
     const inNet=smooth(38,48,n)*(1-smooth(62,72,n)); nh.at.value.set(B.x,.55,0); nh.deep.value=.55*inNet; nh.wide.value=.75; nh.sag.value=.12*inNet;
     const go=hole>.01?1+5*smooth(2.95,3.6,x):1; E.copy(C); if (go>1) { E.subVectors(C,B).multiplyScalar(go).add(B); E.y+=26*smooth(3.7,ORBIT,x); }
-    const rest=C.clone(); if (over>.5&&near>.98) { const stuck=smooth(2.5,2.8,x); rest.z=FENCE+.1+(.35-deep*.9*stuck)+.0; rest.y=mix(0,C.y,stuck); if (stuck<.5) { rest.z=FENCE+1.0-.4*x*.3; rest.y=0; } }
+    const rest=C.clone(); if (over>.5&&near>.98) { const stuck=smooth(2.88,3.06,x); rest.z=FENCE+.1+(.35-deep*.9*stuck)+.0; rest.y=mix(0,C.y,stuck); if (stuck<.5) { rest.z=FENCE+1.0-.4*x*.3; rest.y=0; } }
     burn.from.value.set(B.x,B.z); burn.to.value.set(C.x,C.z); burn.hot.value=smooth(2.85,3.5,x);
-    T.p0.value.copy(A); T.p1.value.copy(B); T.p2.value.copy(E); T.arc.value.set(mix(A.y/4,.55*(1-smooth(74,400,n)),smooth(20,74,n)),over<.5?Math.min(.35,.03*fall)*(1-inNet):.9*(1-smooth(80,500,n))); T.heat.value=smooth(2.55,3.35,x); T.fat.value=mix(.035,.30,smooth(1.7,3.6,x)); T.power.value=smooth(1.25,2.0,x);
+    T.p0.value.copy(A); T.p1.value.copy(B); T.p2.value.copy(E); T.arc.value.set(mix(A.y/4,.55*(1-smooth(1.87,3.1,x)),smooth(20,74,n)),over<.5?Math.min(.35,.03*fall)*(1-inNet):.9*(1-smooth(1.9,3.2,x))); T.heat.value=smooth(1.95,3.45,x); T.fat.value=mix(.035,.30,smooth(1.7,3.6,x)); T.power.value=smooth(1.25,2.0,x);
     const d1=A.distanceTo(B), d2=B.distanceTo(E); T.cut.value=d1/(d1+d2);
     plan={ n,v,over,rest,go,t1:Math.max(.05,Math.min(.75,d1/Math.max(.1,v))),t2:Math.max(.05,d2/Math.max(.55,v*(over<.5?.45:.75))),gone:hole>.35,inNet };
     posts.update(POSTS,(o,i)=>{ const X=(i-7)*2.85+.55, k=Math.exp(-(((X-C.x)/3.2)**2)); o.position.set(X,0,FENCE-.05); o.rotation.set(-lean*k*1.05,0,(X-C.x)*lean*k*-.10); });
@@ -148,18 +153,20 @@ export function serve(root,kit) {
       if (first) { first=false; pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       U.time.value=t; const goal=raw?Math.log10(1+raw):0; x+=(goal-x)*glide(dt&&built>=0?dt:0,6); if (Math.abs(goal-x)<.0008) x=goal; if (x!==built) { built=x; build(); }
       const space=smooth(ORBIT-.02,ORBIT,x); U.space.value=space; place.visible=space<.5; orbit.visible=!place.visible; scene.fog.near=26; scene.fog.far=120; shot(x,cam.eye,cam.look);
+      // Het racket heeft de bal net geraakt; vlak voor de slag haalt het uit.
+      { const q=!dt||begun===null?0:(t-begun)%(plan.t1+plan.t2+4.5), w=q<0?-1.25*smooth(-.25,-.12,q)*smooth(0,-.02,q):.55*smooth(0,.22,q); bat.visible=raw>0; bat.position.set(A.x,A.y,A.z+.10); bat.rotation.set(-.16-w*.9,.10,-.50); }
       if (orbit.visible) { globe.material.uniforms.map.value??=earthMap(); // rondjes om de aarde: hoe harder, hoe meer banen
         const q=(x-ORBIT)/(9-ORBIT), many=1+8*clamp(q), spin=t*(.10+.16*clamp(q))+.62; cam.eye.set(0,2.0,14.2); cam.look.set(0,.1,0); globe.rotation.set(.25,t*.02+3.6,.15); rings.forEach(({ m,u },i)=>{ const k=clamp(many-i); m.visible=k>.01; u.shown.value=k*(i>=Math.floor(many-1e-6)?1:.62); u.lead.value=spin-(many-1-i)*.004; });
         const i=clamp(Math.ceil(many)-1,0,LOOPS-1), { m,r }=rings[i], a=spin*tau; m.updateMatrix(); ball.position.set(Math.cos(a)*r,0,-Math.sin(a)*r).applyMatrix4(m.matrix); ball.scale.setScalar(.16); felt.rotation.set(t*3,t*2,0); glowing.value=.45; flare.position.copy(ball.position); flare.scale.setScalar(1.7); flare.material.opacity=.9; hemi.intensity=1.2; ball.visible=true; shade.visible=false; return; }
       const { t1,t2,rest,gone,over,inNet }=plan, time=t1+t2, cut=T.cut.value, r0=.115, moving=raw&&dt; let u=1, p=S;
       if (moving) begun??=t+.25; const ROLL=over>.5?1.1:1.0, LOOP=time+ROLL+3.4, c=moving?(t-begun)%LOOP:1e3; if (moving&&c<0) u=0; else u=c<t1?cut*Math.max(0,c/t1):cut+(1-cut)*(over<.5?1-(1-clamp((c-t1)/t2))**1.8:clamp((c-t1)/t2));
-      const size=mix(r0,.26,smooth(1.4,2.6,x));
+      const size=mix(r0,.26,smooth(1.4,3.3,x));
       if (!raw&&x<.02) { p.set(.03,r0,11.62); ball.scale.setScalar(r0); felt.rotation.set(.5,.35+.0*t,.3); }
       else { at(u,p); p.y=Math.max(p.y,size); if (u>=1) { const k=smooth(0,1,clamp((c-time)/ROLL)), drop=over>.5?Math.max(0,1-(k*1.6)**2):1-k; p.x=mix(p.x,rest.x,k); p.z=mix(p.z,rest.z,k); p.y=Math.max(size,mix(rest.y,p.y,drop)); if (rest.y<=0&&over>.5) p.y=Math.max(size,p.y); }
         const s=moving&&u<1?1+Math.min(2.2,plan.v*.012):1; ball.scale.set(size/Math.sqrt(s),size/Math.sqrt(s),size*s); if (u<1&&u>0) { ball.lookAt(at(Math.min(1,u+.01),tmp)); } else ball.rotation.set(0,0,0); const turn=(p.z-HALF)/size; felt.rotation.set(turn%tau,.35,.3); }
       ball.visible=!(gone&&u>=1)&&!(moving&&c<0); { const r=ball.scale.x, h=Math.max(0,p.y-r); shade.visible=ball.visible&&h<r*5; shade.position.set(p.x+.12*r,.012,p.z+.10*r); shade.scale.setScalar(r*(1.05+h/r*.5)); shade.material.opacity=.85*Math.exp(-h/r*1.1); } ball.position.copy(p); const heat=T.heat.value; glowing.value=heat*(u<1?.9:.5); flare.position.copy(p); flare.scale.setScalar(size*(6+16*heat)); flare.material.opacity=ball.visible?heat*(u<1?.95:.45):0;
       T.head.value=u; ribbon.visible=raw>0&&T.power.value>.01&&u>0; T.power.value=smooth(1.25,2.0,x)*(moving?mix(1,.55,smooth(0,2.5,c-time)):.8);
-      const bounced=c-t1, dustOn=raw&&moving&&bounced>0?Math.exp(-bounced*1.1)*(.10+.9*smooth(1.2,2.9,x)):0; puff.mesh.visible=dustOn>.01; puff.mesh.position.copy(B); puff.mesh.scale.setScalar(.35+1.1*smooth(1.3,3.2,x)); puff.uniforms.power.value=dustOn; puff.uniforms.time.value=t; mark.visible=raw>0&&bounced>0; mark.position.set(B.x,.007,B.z); mark.scale.set(size*.75,1,size*mix(1.1,3.6,smooth(1.5,2.8,x))); mark.rotation.y=.14;
+      const bounced=c-t1, dustOn=raw&&moving&&bounced>0?Math.exp(-bounced*1.1)*(.10+.9*smooth(1.2,2.9,x)):0; puff.mesh.visible=dustOn>.01; puff.mesh.position.copy(B); puff.mesh.scale.setScalar(.35+1.1*smooth(1.3,3.2,x)); puff.uniforms.power.value=dustOn; puff.uniforms.time.value=t; mark.visible=raw>0&&bounced>0; mark.position.set(B.x,.007,B.z); mark.scale.set(size*.75,1,size*mix(1.1,3.6,smooth(1.5,3.3,x))); mark.rotation.y=.14;
       const s2=smooth(2.95,3.7,x); smoke.mesh.visible=s2>.01; smoke.mesh.position.set(C.x,0,FENCE-1); smoke.uniforms.power.value=s2; smoke.uniforms.time.value=t||6; if (inNet>.1&&moving) nh.deep.value=.55*inNet*(c<t1?0:1)*(1+.5*Math.exp(-bounced*3)*Math.cos(bounced*16)); if (over>.5&&moving) hit.deep.value=2.3*smooth(1.95,3.15,x)*(1+.35*Math.exp(-Math.max(0,c-time)*3.5)*Math.cos(Math.max(0,c-time)*22)*(c>time?1:0));
       // De schaduw volgt het stuk baan dat in beeld is.
       const reach=mix(1.2,17,smooth(.0,2.1,x)), Q=sun.shadow.camera; sun.target.position.set(cam.look.x,0,mix(cam.look.z,cam.look.z+2,smooth(0,2,x))); sun.position.copy(sun.target.position).add(tmp.set(-9,6.2,-7).multiplyScalar(2.6)); if (Math.abs(Q.right-reach)>.02) { Object.assign(Q,{ left:-reach,right:reach,top:reach,bottom:-reach,near:2,far:70 }); Q.updateProjectionMatrix(); }

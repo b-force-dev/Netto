@@ -3,8 +3,9 @@ import * as THREE from 'three';
 import { Clay, join, noise } from './clay.js';
 import { baking } from './craft.js';
 import { makeTusker, tuskerPieces } from './elephant.js';
-import { matte, halo } from './studio.js';
-import { ground } from './mini/growth.js';
+import { matte } from './studio.js';
+import { paddock } from './mini/paddock.js';
+import { giraffe } from './mini/herd.js';
 import { V, clamp, rnd, calm } from './worlds.js';
 import { slow } from './slow.js';
 
@@ -13,9 +14,9 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 const flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color:c, ...o });
 
 const IDLE = 2.2, YAW = -.8, SPOT = V(1.05, 0, -.9);
-// Elke seconde een vast stukje slurf. Een gewone slurf is acht seconden, dus het lege beeld lijkt niet op het antwoord.
-// Vanaf twaalf ligt hij op de grond, en heel grote gokken passen altijd in de hoop.
-const reach = n => n <= 0 ? IDLE : n <= 12 ? .36 + .23 * n : 3.12 + 43 * (n - 12) / (n + 175);
+// Elke seconde een vast stukje slurf. Een gewone slurf is maar een paar seconden, dus het lege beeld lijkt niet op het antwoord.
+// Al na een paar tellen ligt hij op de grond, en heel grote gokken passen altijd in de hoop.
+const reach = n => n <= 0 ? IDLE : .2 + 58 * n / (n + 145);
 
 // Een hek van ruwe palen en planken, met een paar rotsblokken ervoor. face = de plek op een paal waar een teken past.
 const line = x => -4.15 + .045 * (x - 1) ** 2, POSTS = [-7.1, -5.2, -3.3, -1.4, .5, 2.4, 4.3, 6.2, 8.1];
@@ -49,7 +50,8 @@ const heap = slow(function* () {
   c.ball([0, .02, 0], [.52, .27, .4]).ball([.2, .05, .1], [.36, .3, .3]).rough((x, y, z) => (noise(x * 9, y * 9, z * 9) - .5) * .12);
   return join([[yield* c.sculpt({ cell:.055, box:[-.8, -.05, -.7, .8, .55, .7], floor:0, shade:.8 })]]);
 });
-export const zooPieces = [...tuskerPieces, fence, rocks, heap];
+const longNeck = slow(function* () { return giraffe(); });
+export const zooPieces = [...tuskerPieces, fence, rocks, heap, longNeck];
 
 // Het kader van een zoeker met een rood opnamelampje, zoals een camera uit 2005 (4 bij 3).
 function viewfinder(scene) {
@@ -81,25 +83,31 @@ export class ZooWorld {
   constructor(stage) {
     this.stage = stage; this.shake = 0; this.labels = []; this.walks = true; // de onthulling telt vanaf de gok naar het antwoord
     const s = this.scene = new THREE.Scene();
-    halo(stage, s, '#5b35c8', '#ffab6b', .4);
+    s.background = new THREE.Color('#9fd0ee');
     stage.r.shadowMap.enabled = true;
     stage.r.shadowMap.type = THREE.PCFSoftShadowMap;
-    // Laat in de middag: laag, warm licht van links en een koele rand van achteren.
-    s.add(new THREE.HemisphereLight('#efe2ff', '#b07a4e', 1.25));
-    const sun = new THREE.DirectionalLight('#ffd9a6', 3.5), rim = new THREE.DirectionalLight('#c3a5ff', 2.3);
+    // Midden op een heldere dag: wit zonlicht van links en blauwe lucht erboven.
+    s.add(new THREE.HemisphereLight('#d9ebff', '#b08a5e', 1.35));
+    const sun = new THREE.DirectionalLight('#fff1d6', 3.6), rim = new THREE.DirectionalLight('#cfe4ff', 1.5);
     sun.position.set(-3.8, 7, 7.6); rim.position.set(6, 4.5, -7);
     sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0006; sun.shadow.normalBias = .025; sun.shadow.radius = 5;
     Object.assign(sun.shadow.camera, { left:-6, right:6, top:5, bottom:-5, near:1, far:22 });
     s.add(sun, rim);
 
-    const sand = new THREE.Color('#dcb888'), dark = new THREE.Color('#b98f66'), far = new THREE.Color('#a9745f');
-    this.floor = ground(s, { rx:10.5, rz:8, fade:.55, rings:46, height:(x, z) => (noise(x * .7 + 5, 1, z * .7) - .5) * .07 * smooth(2.4, 5, Math.hypot(x + .3, z)), color:(x, z) => C.copy(dark).lerp(sand, clamp(.25 + noise(x * 1.1, 2, z * 1.5) * .7 + (noise(x * 5, 4, z * 7) - .5) * .5)).lerp(far, smooth(-1.5, -6, z) * .7) });
+    const air = this.air = paddock({ sun:V(-3.8, 7, 7.6), top:'#3f8fd8', mid:'#86c3ee', low:'#e2eef0', hills:['#a5c6cf', '#86ab80'], cover:.53 });
+    air.sky(s);
+    // Zand in het perk, gras erachter.
+    this.floor = air.land(s, { key:'olifantenperk', grass:['#5f9440', '#9dc05c'], bare:`float ver=smoothstep(.5,-.5,p.y+4.5-.045*(p.x-1.)*(p.x-1.)+.5*(b.r-.5)); c=mix(mix(hex(176.,136.,92.),hex(226.,190.,140.),clamp(a.r*.5+b.g*.5+(e.a-.5)*.6*fine,0.,1.)),c,ver);` });
     const solid = matte();
     this.fence = new THREE.Group(); this.fence.add(new THREE.Mesh(fence(), solid)); s.add(this.fence);
     s.add(new THREE.Mesh(rocks(), solid));
     this.hay();
     const e = this.beast = makeTusker(); e.g.position.copy(SPOT); e.g.rotation.y = YAW; s.add(e.g);
-    s.traverse(m => { if (m.isMesh && m.geometry.type !== 'PlaneGeometry') { m.castShadow = m !== this.floor; m.receiveShadow = true; } });
+    s.traverse(m => { if (m.isMesh && m.geometry.type !== 'PlaneGeometry') { m.castShadow = m !== this.floor && !m.material.isShaderMaterial; m.receiveShadow = true; } });
+    // Achter het hek de rest van de dierentuin: gras, bomen, struiken en ver weg een giraffe.
+    const trees = [[-8.2, 0, -11.5, 1, .95], [9.4, 0, -12.5, 2.3, 1.05], [-14, 0, -14, 4, 1.4], [15, 0, -13, .6, 1.3], ...Array.from({ length:22 }, (_, i) => [-52 + i * 5 + 2 * rnd(i), 0, -48 - 14 * rnd(i + 5), i * 1.7, .6 + .4 * rnd(i + 2)])];
+    air.trees(s, trees, { seed:6 }); air.trees(s, Array.from({ length:17 }, (_, i) => [-19 + i * 2.4, -.1, -6.6 - 1.4 * rnd(i + 1), i * 2.1, .6 + .22 * rnd(i + 4), .5 + .3 * rnd(i + 8)]), { shrub:true, tone:1.1 });
+    this.herd = [[-6.6, -17, .9, 1.25]].map(([x, z, a, k]) => { const g = new THREE.Group(); g.add(new THREE.Mesh(longNeck(), solid)); g.position.set(x, 0, z); g.rotation.y = a; g.scale.setScalar(k); s.add(g); return g; });
     this.film = viewfinder(s);
     this.look = V();
     this.reset();
@@ -126,6 +134,7 @@ export class ZooWorld {
     const stub = n ? smooth(9, 2, n) : 0, heap = smooth(5, 40, this.length);
     this.nod += (stub * .24 + heap * .05 - this.nod) * k(3); this.wide += (heap * .9 - stub * .35 - this.wide) * k(3);
     this.beast.pose(0, 0, 0, calm() ? .9 : now, { length:this.length, nod:this.nod, look:-.05 * heap, wide:this.wide });
+    this.air.u.uTime.value = calm() ? 1 : now;
     this.film(this.stage, cam, this.view().look, calm() || now % 1.3 < .8);
   }
   view() {

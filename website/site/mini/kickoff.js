@@ -200,7 +200,7 @@ export function kickoff(root,kit,item) {
 
   const see=lens(scene,item,{ near:.2,far:400,room:.97 }), v=V(), way=V(), from=V(), spin=new THREE.Quaternion(), turn=new THREE.Quaternion(), rest=new THREE.Quaternion().setFromEuler(new THREE.Euler(.35,.5,.2)), c0=new THREE.Color();
   let n=0, x=0, want=0, idle=1, first=true, clock=1e9, now=0, last=-9, real=false, glow, was=-1, lit=-1;
-  const span=T=>T<=12?Math.max(.5,T):12+5*Math.log10(T/12), HOLD=3.4;
+  const span=T=>T<=40?Math.max(.5,T):40+5*Math.log10(T/40), HOLD=3.4;
   const light=x=>{ let i=1; while (i<LIGHT.length-1&&LIGHT[i][0]<x) i++; const a=LIGHT[i-1], b=LIGHT[i], k=smooth(a[0],b[0],x), C=(c,j)=>c.copy(a[j]).lerp(b[j],k); u.uAge.value=mix(a[1],b[1],k); C(hemi.color,2); C(hemi.groundColor,3); hemi.intensity=mix(a[4],b[4],k)*1.15; C(key.color,5); key.intensity=mix(a[6],b[6],k); u.uSun.value.lerpVectors(a[7],b[7],k).normalize(); C(front.color,8); front.intensity=mix(a[9],b[9],k); C(scene.fog.color,10); scene.fog.near=mix(a[11],b[11],k); scene.fog.far=mix(a[12],b[12],k); key.position.copy(key.target.position).addScaledVector(u.uSun.value,26); u.uLit.value.copy(hemi.color).multiplyScalar(hemi.intensity*.42).add(c0.copy(front.color).multiplyScalar(front.intensity*.42)); };
   return {
     height:6,width:7,dir:[0,.12,1],look:[0,1.6,0],halo:'#6bd5b5',party:2,
@@ -220,7 +220,7 @@ export function kickoff(root,kit,item) {
       }
       cob.move(t);
       /* De bal: van de middenstip naar het net, in zoveel seconden als de gok (heel lange tijden samengedrukt). */
-      const T=n||1, D=span(T), fast=1-smooth(.25,.95,x); if (dt) { clock+=dt; if (clock<1e7&&!real&&n&&clock>D+HOLD) clock=-.9; } else clock=n?(x<2.2?1e9:D*.86):0;
+      const T=n||1, D=span(T), fast=1-smooth(.25,1.6,x); if (dt) { clock+=dt; if (clock<1e7&&!real&&n&&clock>D+HOLD) clock=-.9; } else clock=n?(x<2.2?1e9:D*.86):0;
       const q=n?clamp(clock/D):0, in_=n&&clock>D?clock-D:0, pull=in_>0?1-Math.exp(-in_*7)*Math.cos(in_*12):0, ease=q; const roll2=mix(SPOT,END,ease);
       way.set(path(roll2),R*.96,roll2); from.set(mix(0,HIT.x,ease),mix(R,HIT.y-.0,ease**1.1)+.55*Math.sin(Math.PI*ease)*.6,mix(SPOT,HIT.z-R*.9,ease)); v.copy(way).lerp(from,fast);
       if (idle>0) v.lerp(way.set(0,R,SPOT),idle);

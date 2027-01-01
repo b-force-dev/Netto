@@ -1,5 +1,6 @@
 /* De kleine helikopter op Mars, bij een blauwe zonsondergang, op een platte rots naast de sporen van een karretje.
-   De gok is zijn gewicht. Een veertje: de ijle wind neemt hem mee. Licht: hij hangt in de lucht. Zwaar: hij zakt weg en de rots breekt.
+   De gok is zijn gewicht. Een veertje: de ijle wind neemt hem mee. Elke stap zwaarder hangt hij lager, met bollere rotorbladen en meer stof.
+   Veel te zwaar: hij staat op de rots, de poten zakken door en de rots breekt.
    Belachelijk zwaar: de planeet krijgt een deuk. */
 import * as THREE from 'three';
 import { join } from '../clay.js';
@@ -109,7 +110,10 @@ export function blueSunset(root,kit) {
   const list=[]; for (let i=0;i<900&&list.length<130;i++) { const a=rnd(i)*tau, r=3.1+34*rnd(i*3+1)**1.7, x=Math.sin(a)*r, z=Math.cos(a)*r, s=.06+.42*rnd(i*5)**4*(r>8?1.7:1); if (r<SLAB+.6+s||z>3.4) continue; if ([[8.5,9],[7,6],[6,3.6],[5.2,1],[4.5,-1.5],[3.6,-4],[2.4,-6.2],[0,-8.8],[-2.6,-11],[-5,-14.5],[-7,-18],[-8,-24]].some(([p,q])=>Math.hypot(p-x,q-z)<1.9+s)) continue; list.push([x,z,s,i]); }
   const o=new THREE.Object3D(), deep=depth('steendiepte'), rocky=local(matte({ roughness:.95 }),u,'steen',{ solid:true,head:'uniform sampler2D uGrain;',color:'diffuseColor.rgb*=1.+(texture2D(uGrain,vW.xy*.4+vW.zz*.3).r-.5)*.7;' });
   S.rocks.forEach((g,k)=>{ const mine=list.filter((_,i)=>i%3===k), m=new THREE.InstancedMesh(g,rocky,mine.length); mine.forEach(([x,z,s,i],j)=>{ o.position.set(x,high(x,z)+s*.14,z); o.rotation.set((rnd(i*2)-.5)*.3,i*1.7,(rnd(i)-.5)*.3); o.scale.set(s,s*(.7+.5*rnd(i*9)),s*(.8+.5*rnd(i*4))); o.updateMatrix(); m.setMatrixAt(j,o.matrix); m.setColorAt(j,C.set(['#a05a40','#80463a','#b5714f','#6b3a34'][i%4])); }); m.customDepthMaterial=deep; m.frustumCulled=false; m.receiveShadow=true; m.castShadow=true; world.add(m); });
-  const puff=glowTexture(), dust=Array.from({ length:24 },(_,i)=>{ const m=new THREE.Sprite(new THREE.SpriteMaterial({ map:puff,color:i%3?'#c98a64':'#a9b4c4',transparent:true,opacity:0,depthWrite:false })); m.renderOrder=3; world.add(m); return m; });
+  const puff=glowTexture(), dust=Array.from({ length:24 },(_,i)=>{ const m=new THREE.Sprite(new THREE.SpriteMaterial({ map:puff,color:i%3?'#d99a72':'#b9b2b4',transparent:true,opacity:0,depthWrite:false })); m.renderOrder=3; world.add(m); return m; });
+
+  // Zachte schaduw recht onder hem: hoe lager, hoe donkerder.
+  const spot=mesh(world,new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({ map:puff,color:'#1c0d10',transparent:true,opacity:0,depthWrite:false }),0,.06,0); spot.renderOrder=2;
 
   /* ---------- helikopter ---------- */
   const skin=matte({ roughness:.6 }), pose=group(world), ship=group(pose), body=mesh(ship,S.hull,skin), legs=[0,1,2,3].map(i=>{ const turn=group(ship,(i<2?1:-1)*.27,.2,(i%3?1:-1)*.27); turn.rotation.y=Math.atan2(i<2?1:-1,i%3?1:-1); return mesh(turn,S.leg,skin); });
@@ -119,8 +123,9 @@ export function blueSunset(root,kit) {
   const haze=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{ k:{ value:1 } },vertexShader:'varying vec2 q; void main(){ q=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',fragmentShader:'varying vec2 q; uniform float k; void main(){ float r=length(q), a=.13*smoothstep(.2,.7,r)*(1.-smoothstep(1.98,2.04,r))+.18*smoothstep(1.9,1.99,r)*(1.-smoothstep(2.,2.05,r)); gl_FragColor=vec4(.78,.88,1.,a*k); }' }); for (const y of [.67,1.17]) mesh(ship,new THREE.CircleGeometry(2.1,56).rotateX(-Math.PI/2),haze,0,y,0).renderOrder=4+y;
 
   // De camera draait om hetzelfde punt; bij een deuk stijgt hij en kijkt in de put.
-  const view={ y:LOOK[1],zoom:1,rise:0,x:0,up:0 }, L=V(), F=V(), D0=V(...DIR).normalize(), L0=V(...LOOK);
-  scene.onBeforeRender=(_,s,c)=>{ const d=c.position.distanceTo(L0); if (!(d>.5)) return; F.copy(D0); F.y+=view.rise; F.normalize(); L.set(view.x,view.y,0); c.position.copy(L).addScaledVector(F,d*view.zoom); L.y+=view.up; c.lookAt(L); c.far=520; c.near=.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true); };
+  const view={ y:LOOK[1],zoom:1,tallY:LOOK[1],tallZoom:1,rise:0,x:0,up:0 }, L=V(), F=V(), D0=V(...DIR).normalize(), L0=V(...LOOK);
+  scene.onBeforeRender=(_,s,c)=>{ const d=c.position.distanceTo(L0); if (!(d>.5)) return; F.copy(D0); F.y+=view.rise; F.normalize(); const tall=smooth(1.25,.9,c.aspect); L.set(view.x,mix(view.y,view.tallY,tall),0); c.position.copy(L).addScaledVector(F,d*mix(view.zoom,view.tallZoom,tall)); // in een hoog beeld staat de camera stil en gaat alleen hij op en neer
+    L.y+=view.up; c.lookAt(L); c.far=520; c.near=.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true); };
 
   let n=0, now=3, first=true, spin=.6, last=0, idle=1, power=0; const kph={ yaw:-.45 };
   return { width:5.7,height:4.3,dir:DIR,look:LOOK,halo:'#000000',
@@ -128,17 +133,18 @@ export function blueSunset(root,kit) {
     update(t,dt) {
       if (first) { const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const k=first||!dt?1:glide(dt,3), goal=n?Math.log10(Math.max(1,n)):now; if (n&&idle>.98&&!first&&dt) now=goal; now+=(goal-now)*k; idle+=((n?0:1)-idle)*k; first=false; const l=now, on=1-idle;
-      const light=on*(1-smooth(.4,2.1,l)), up=on*(2.15*(1-smooth(1.9,4.75,l))+.06*(1-smooth(4.6,4.85,l))), crack=on*smooth(4.75,6.1,l), well=on*smooth(6.2,9,l), air=smooth(.02,.35,up);
+      // De hoogte loopt gelijk op met de gok; ver voorbij het antwoord raakt hij pas de rots.
+      const light=on*(1-smooth(.3,2.2,l)), dance=on*(1-smooth(1,4,l)), load=on*Math.min(1,l/4.4), up=on*(4.1*Math.max(0,1-Math.max(0,l-1.35)/3.05)+.25*Math.max(0,1-l/1.35)), flat=on*smooth(4.4,5.3,l), crack=on*smooth(4.75,6.2,l), well=on*smooth(6.1,9,l), air=smooth(.02,.35,up);
       u.uCrack.value=crack; u.uWell.value=9.5*well; u.uWide.value=5.5+5.5*well; u.uRing.value=well*well; u.uFar.value=.0105-.0062*well;
-      const lean=mix(LEAN,1.42,smooth(.05,1,crack)), hip=LEG*Math.cos(lean)-.2, sunk=crack*.86, base=-u.uWell.value+.045-sunk;
+      const lean=mix(LEAN,1.42,Math.max(.72*flat,smooth(.05,1,crack))), hip=LEG*Math.cos(lean)-.2, sunk=crack*.86, base=-u.uWell.value+.045-sunk;
       // Een veertje: hij wiegt schuin op de wind, met zijn poten omhoog.
-      const sway=t*.9, drift=light*(.55+.5*Math.sin(sway*.7)), bob=air*(.05*Math.sin(t*1.5)+.025*Math.sin(t*2.7))+light*.28*Math.sin(sway*1.3);
-      pose.position.set(drift,base+hip+up+bob+light*.25,light*.4*Math.sin(sway*.5)+air*.05*Math.sin(t*.5)); ship.rotation.set(air*.03*Math.sin(t*.9)+light*(.55+.35*Math.sin(sway)),kph.yaw+air*.06*Math.sin(t*.31)+light*.8*Math.sin(sway*.37),air*.03*Math.sin(t*.7)+light*(-.85+.4*Math.sin(sway*.8+1))+.12*smooth(.3,1,crack));
+      const sway=t*.9, drift=light*(.55+.5*Math.sin(sway*.7)), bob=air*(.03+.16*dance)*(Math.sin(t*1.5)+.5*Math.sin(t*2.7))+light*.28*Math.sin(sway*1.3);
+      pose.position.set(drift,base+hip+up+bob+light*.05,light*.4*Math.sin(sway*.5)+air*.05*Math.sin(t*.5)); ship.rotation.set(air*(.02+.17*dance)*Math.sin(t*.9+.8)+light*(.55+.35*Math.sin(sway)),kph.yaw+air*.06*Math.sin(t*.31)+light*.8*Math.sin(sway*.37),air*(.02+.2*dance)*Math.sin(t*.7+2.2)+light*(-.85+.4*Math.sin(sway*.8+1))+.12*smooth(.3,1,crack));
       for (const q of legs) q.rotation.x=-lean+.12*air-light*.25;
-      const work=air*(1-light)+on*(1-air)*(1-smooth(.02,.4,crack))*(1-light); power+=(work-power)*(dt?glide(dt,2.5):1); spin+=Math.min(.05,Math.max(0,t-last))*(17*power+1.4*light); last=t; if (crack>.02) spin+=(.6+Math.PI*Math.round((spin-.6)/Math.PI)-spin)*k; rotors[0].rotation.y=spin; rotors[1].rotation.y=1.25-spin; droop.value=.03-.07*power+.26*smooth(.1,.8,crack); haze.uniforms.k.value=power;
+      const work=on*(1-light)*(1-smooth(.02,.4,crack)); power+=(work-power)*(dt?glide(dt,2.5):1); spin+=Math.min(.05,Math.max(0,t-last))*(17*power+1.4*light); last=t; if (crack>.02) spin+=(.6+Math.PI*Math.round((spin-.6)/Math.PI)-spin)*k; rotors[0].rotation.y=spin; rotors[1].rotation.y=1.25-spin; droop.value=.03-power*(.02+.34*load*load)*(1-flat)+.26*smooth(.1,.8,Math.max(crack,flat*.5)); haze.uniforms.k.value=power;
       // Stof: opgeblazen door de rotors, of meegenomen door de wind.
-      const blow=power*(1-smooth(.6,2.3,up)); dust.forEach((m,i)=>{ const p=((t*(light>.5?.5:.26)+i*.381)%1+1)%1, a=i*2.4; if (light>.3) { m.position.set(-4+8.5*p,.3+2.9*rnd(i),-2.6+3.4*rnd(i+7)); m.scale.set(2.2,.09+.12*rnd(i+3),1); m.material.opacity=.32*light*Math.sin(Math.PI*p); } else { const r=1.0+3.2*p; m.position.set(Math.cos(a)*r,.12+.5*p*p,Math.sin(a)*r*.85); m.scale.set(.5+1.6*p,.3+.8*p,1); m.material.opacity=.26*blow*Math.sin(Math.PI*p); } m.visible=m.material.opacity>.004; });
-      view.x=drift*.35; view.y=mix(mix(LOOK[1],1.22+up*.74+light*.35,on),mix(.75,.4-u.uWell.value,smooth(0,.15,well)),smooth(0,.6,crack)*on); view.zoom=mix(mix(1,1.14+.16*light,on),1.08+3.1*well,smooth(0,.5,crack)); view.rise=.17*crack+.36*well; view.up=6.2*well;
+      const blow=power*(1-Math.min(1,up/3.4))**1.3; dust.forEach((m,i)=>{ const p=((t*(light>.5?.5:.26)+i*.381)%1+1)%1, a=i*2.4; if (light>.3) { m.position.set(-4+8.5*p,.3+2.9*rnd(i),-2.6+3.4*rnd(i+7)); m.scale.set(2.2,.09+.12*rnd(i+3),1); m.material.opacity=.32*light*Math.sin(Math.PI*p); } else { const r=1.1+(1.6+2.4*blow)*p; m.position.set(Math.cos(a)*r,.12+(.3+.9*blow)*p*p,Math.sin(a)*r*.85); m.scale.set((.6+2*p)*(.7+.6*blow),(.3+.9*p)*(.6+.9*blow),1); m.material.opacity=.8*blow*Math.sin(Math.PI*p); } m.visible=m.material.opacity>.004; });
+      view.x=drift*.35; spot.material.opacity=on*(1-well)*(.16+.5*(1-Math.min(1,up/4.2))**2)*(1-.6*crack); spot.scale.setScalar(2.6+.5*up); spot.position.x=drift*.6; const sit=q=>mix(mix(LOOK[1],q,on),mix(.75,.4-u.uWell.value,smooth(0,.15,well)),smooth(0,.6,crack)*on), far=q=>mix(mix(1,q,on),1.08+3.1*well,smooth(0,.5,crack)); view.y=sit(1.05+up*.57); view.zoom=far(1.05+.2*up); view.tallY=sit(1.95+.1*up); view.tallZoom=far(1.06+.042*up); view.rise=.17*crack+.36*well; view.up=6.2*well;
       const target=sun.target.position.set(drift*.5,base+.6,0); sun.position.copy(target).addScaledVector(RAY,18);
     },
   };

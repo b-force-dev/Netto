@@ -14,7 +14,7 @@ import { KEY, POST, SKY, SUN, forest, jetty, land, reeds, rim, ringlets, shared,
 import { frog, pad } from './frog.js';
 import { orbit } from './orbit.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, WET=440, CLIMB=2600, LEAVE=3400; // zoveel kringen op het meer, zoveel op de berg; daarna de aarde rond
+const mix=(a,b,k)=>a+(b-a)*k, EXACT=300, WET=440, CLIMB=2600, LEAVE=3400; // zoveel kringen op het meer, zoveel op de berg; daarna de aarde rond
 const START=[.35,-3.6], NEST=[-1.18,-3.55];
 
 /* ---------- de steen ---------- : plat, rond en glad geslepen, met een ader van kwarts. Straal 1. */
@@ -73,8 +73,8 @@ export function skipping(root,kit,item) {
   let spots=[], wetCount=0, laid=-1, thin=0, lean=0; const line=new Float32Array(601*3);
   const climb=q=>{ const x=mix(spots[wetCount-1][0],39,q**.8)+Math.sin(q*tau*4.6+.4)*30*(1-q)**.75*smooth(0,.10,q), z=mix(-97,-231,q**.92); return [x,land(x,z),z]; };
   function lay(n) {
-    if (n===laid&&thin===lean) return; laid=n; lean=thin; spots=[]; const W=n<=230?n:230+(WET-230)*(n-230)/(n-230+520), w=Math.max(1,W), full=1-Math.exp(-230/150), far=5.2+(n>230?91:91*Math.min(1,(1-Math.exp(-w/170))/(1-Math.exp(-230/170)))), bends=.42+.55*w/(w+40)+1.5*smooth(120,WET,w);
-    let sum=0, lx=0, lz=0; for (let i=0; i<=600; i++) { const p=i/600, z=START[1]-(far-5.2+2.2*smooth(1,6,w))*p**1.25-(w-1)*.0, amp=(.4+.44*(far-5)*(1-.50*smooth(60,230,w)))*(.22+.78*Math.sin(Math.PI*Math.min(1,p*.62+.10))), x=START[0]+Math.sin(p*bends*tau+.10)*amp*(1-.52*thin); if (i) sum+=Math.hypot(x-lx,z-lz)/(9-z)**.62; lx=x; lz=z; line.set([x,z,sum],i*3); }
+    if (n===laid&&thin===lean) return; laid=n; lean=thin; spots=[]; const W=n<=EXACT?n:EXACT+(WET-EXACT)*(n-EXACT)/(n-EXACT+520), w=Math.max(1,W), far=5.2+(n>EXACT?91:91*Math.min(1,(1-Math.exp(-w/170))/(1-Math.exp(-EXACT/170)))), bends=.42+.55*w/(w+40)+1.5*smooth(20,WET,w);
+    let sum=0, lx=0, lz=0; for (let i=0; i<=600; i++) { const p=i/600, z=START[1]-(far-5.2+2.2*smooth(1,6,w))*p**1.25-(w-1)*.0, amp=(.4+.44*(far-5)*(1-.50*smooth(15,300,w)))*(.22+.78*Math.sin(Math.PI*Math.min(1,p*.62+.10))), x=START[0]+Math.sin(p*bends*tau+.10)*amp*(1-.52*thin); if (i) sum+=Math.hypot(x-lx,z-lz)/(9-z)**.62; lx=x; lz=z; line.set([x,z,sum],i*3); }
     const count=Math.ceil(W-1e-6); for (let i=0,k=0; i<count; i++) { const v=w>1?Math.min(1,i/(w-1)):0, aim=sum*v*(1.45-.45*v); while (k<599&&line[(k+1)*3+2]<aim) k++; const a=k*3, b=a+3, q=clamp((aim-line[a+2])/Math.max(1e-6,line[b+2]-line[a+2])), x=mix(line[a],line[b],q), z=mix(line[a+1],line[b+1],q), D=9-z, gap=sum/Math.max(1,w-1)*(1.45-.9*v)*D**.62; spots.push([x,0,z,count<2?.78:Math.min(.62+.004*D,Math.max(.10,gap*.40))]); ripple.put(i,x,z,spots[i][3]); }
     wetCount=count; ripple.done(count); lake.size=1024;
     const dry=Math.min(CLIMB,Math.max(0,Math.ceil(n)-count)), end=1-Math.exp(-dry/620), m=new THREE.Matrix4(); for (let i=0; i<dry; i++) { const [x,y,z]=climb(end*(i+.5)/dry), D=Math.hypot(x,z), s=.30+.0019*D; m.makeScale(s,s,s).setPosition(x,y+.3,z); m.elements[4]=count+i; dust.setMatrixAt(i,m); spots.push([x,y,z,s]); } dust.count=dry; dust.visible=dry>0; dust.instanceMatrix.needsUpdate=true;
@@ -84,8 +84,8 @@ export function skipping(root,kit,item) {
   function aim(n) { // welke punten in beeld moeten, en de kijkhoek
     if (!n) { const [x,y,z]=POST; [[x-.38,y-.05,z],[x+.24,y-.05,z],[x-.1,y+.32,z],[x,y-.27,z],[x-.28,y+.10,z],[x+.2,y+.1,z],[-22,34,-232],[x,y+.1,z],[x,y-.2,z]].forEach((p,i)=>goal[i].set(...p)); return [.13,.085]; }
     const L=Math.log10(n), wide=k=>spots[Math.min(wetCount-1,Math.round(k*(wetCount-1)))]; const S=[0,.25,.5,.75,1].map(wide);
-    S.forEach((p,i)=>goal[i].set(p[0],0,p[2])); const near=smooth(.9,.2,L); goal[5].set(mix(-1.9,NEST[0]-.42,smooth(.5,0,L)),0,NEST[1]+.25); goal[6].set(mix(1.9,1.25,near),mix(.3,.05,near),-2.4); goal[7].set(0,mix(mix(30,46,smooth(.6,1.9,L)),92,smooth(2.4,2.9,L)),-232); goal[8].set(S[0][0],0,-2.9);
-    if (n>230) goal[5].set(-16,0,-14); return [mix(.10,.02,smooth(0,1.4,L)),mix(.155,.13,smooth(0,.5,L))+.13*smooth(.8,2.2,L)+.02*smooth(2.4,3.3,L)];
+    S.forEach((p,i)=>goal[i].set(p[0],0,p[2])); const near=smooth(.9,.2,L); goal[5].set(mix(-1.9,NEST[0]-.42,smooth(.5,0,L)),0,NEST[1]+.25); goal[6].set(mix(1.9,1.25,near),mix(.3,.05,near),-2.4); goal[7].set(0,mix(mix(30,46,smooth(.6,2.5,L)),92,smooth(2.5,3.0,L)),-232); goal[8].set(S[0][0],0,-2.9);
+    if (n>EXACT) goal[5].set(-16,0,-14); return [mix(.10,.02,smooth(0,1.4,L)),mix(.155,.13,smooth(0,.5,L))+.13*smooth(.8,2.7,L)+.02*smooth(2.4,3.3,L)];
   }
   const pt=V();
   return { width:6,height:4,dir:[0,.15,1],look:[0,.5,0],
@@ -113,7 +113,7 @@ export function skipping(root,kit,item) {
       else {
         const len=spots.length, whole=len<2?3.6:len/Math.max(1.7,len/7.5)+1.3, rate=len<2?1/.62:Math.max(1.7,len/7.5); run=dt?(run+dt)%whole:len<2?1.18:(len-1.35)/rate; const x=len<2?run/.62-1:run*rate-.55, i=Math.floor(x); ripple.run.value=len<2?Math.max(0,x):x; dust.material.uniforms.run.value=x;
         // De steen: aanvliegen, stuiteren en aan het eind zinken.
-        const A=i<0?[mix(1.4,START[0],.0),1.0,-1.6]:spots[Math.min(len-1,i)], B=spots[Math.min(len-1,i+1)], q=clamp(x-i), D=Math.hypot(A[0],9-A[2]), size=(len<2?.105:.098)*(D/12.6)**.92*(1+1.1*smooth(8,90,len)), last=i>=len-1;
+        const A=i<0?[mix(1.4,START[0],.0),1.0,-1.6]:spots[Math.min(len-1,i)], B=spots[Math.min(len-1,i+1)], q=clamp(x-i), D=Math.hypot(A[0],9-A[2]), size=(len<2?.105:.098)*(D/12.6)**.92*(1+1.1*smooth(.8,2.8,Math.log10(len))), last=i>=len-1;
         if (last) { stone.position.set(A[0],-.05*0+(len>1?.02*size:0)-q*size*2.4,A[2]-.1*q); stone.visible=x<len-.3&&(A[1]>.5||q<.6); if (A[1]>.5) stone.position.y=A[1]+size*.6; } else { const d=Math.hypot(B[0]-A[0],B[2]-A[2],B[1]-A[1]), high=i<0?.12:Math.min(.16*d+.10,2.2+.02*D); stone.position.set(mix(A[0],B[0],q),mix(A[1],B[1],q)+4*q*(1-q)*high+size*.25,mix(A[2],B[2],q)); stone.visible=true; }
         stone.scale.setScalar(size); stone.rotation.set(-.20,x*9,.10);
         // Kronen op de laatste paar plekken, en bij één keer ook de zuil met zijn druppel.

@@ -12,8 +12,10 @@ import { framing, smooth } from './diorama.js';
 import { mood } from './growth.js';
 import { Body, noise } from './anatomy.js';
 
-const DIR=[-.62,.3,1], LONG=48, AXLE=1.14, TRACK=.92, WHEEL=.41, IDLE=5, GRAVITY=1.9;
-const SPEED=[[1,.25],[6,1.2],[20,2.9],[60,5],[300,7.5],[1e4,9],[1e9,10]], HOP=[[5,.03],[20,.33],[60,1.05],[300,1.9],[1e4,2.7],[1e9,3.3]];
+const DIR=[-.62,.3,1], LONG=48, AXLE=1.14, TRACK=.92, WHEEL=.41, IDLE=.5, GRAVITY=1.9;
+// Pluim: hoogte en lengte van het stof; WHEELIE: hoe ver het voorwiel aan onze kant loskomt (in radialen).
+const PLUME=[[.5,0],[1,.16],[7,.85],[70,2.1],[300,2.7],[1e4,3.3],[1e9,3.8]], TRAIL=[[.5,.1],[1,.45],[7,2.3],[70,5.6],[300,7.5],[1e4,9.5],[1e9,11]], WHEELIE=[[.5,0],[1,.014],[7,.1],[70,.17],[1e9,.17]];
+const SPEED=[[.5,.1],[1,.3],[7,1.7],[70,5.2],[300,7.5],[1e4,9],[1e9,10]], HOP=[[3,.03],[7,.10],[70,1.15],[300,1.9],[1e4,2.7],[1e9,3.3]];
 function read(list,n) { let i=1; while (i<list.length-1&&list[i][0]<n) i++; const [a,p]=list[i-1],[b,q]=list[i], t=Math.min(1,Math.max(0,Math.log(n/a)/Math.log(b/a))); return p+(q-p)*t; }
 
 /* ---------- maangrond die elke LONG meter terugkomt ---------- */
@@ -112,11 +114,11 @@ export function moonRover(root,kit) {
   /* ---------- rijden ---------- */
   const shade=mesh(world,blotGeo(),blotMaterial('#12112e',.7)), rover=group(world); rover.rotation.order='YXZ'; const lean=group(rover); lean.rotation.y=-Math.PI/2; mesh(lean,S.car,skin); const pilot=mesh(lean,S.pilot,skin); const wheels=[[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,z])=>({ m:mesh(lean,S.wheel,skin,x*TRACK,WHEEL,z*AXLE),x,z }));
   // Stof beschrijft op de maan een zuivere boog: er is geen lucht die het tegenhoudt.
-  const N=2600, seed=new Float32Array(N*4), lane=new Float32Array(N*3); for (let i=0;i<N;i++) { seed.set([rnd(i*3+1),rnd(i*5+2),rnd(i*7+3),rnd(i*11+4)],i*4); lane.set([i%5?AXLE+.1:-AXLE+.1,0,(i%2?1:-1)*TRACK],i*3); }
+  const N=11000, seed=new Float32Array(N*4), lane=new Float32Array(N*3); for (let i=0;i<N;i++) { seed.set([rnd(i*3+1),rnd(i*5+2),rnd(i*7+3),rnd(i*11+4)],i*4); lane.set([i%5?AXLE+.1:-AXLE+.1,0,(i%2?1:-1)*TRACK],i*3); }
   const grains=new THREE.BufferGeometry(); grains.setAttribute('position',new THREE.BufferAttribute(lane,3)); grains.setAttribute('seed',new THREE.BufferAttribute(seed,4));
-  const spray=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ clock:{ value:0 },v:{ value:0 },big:{ value:500 },k:{ value:1 } },vertexShader:`attribute vec4 seed; varying float a; uniform float clock,v,big; void main(){
-      float up=(.18+.4*v)*(.25+.75*seed.x*seed.x+.1*seed.y), T=2.*up/${GRAVITY.toFixed(1)}, s=fract(clock/T*.999+seed.w)*T; vec3 p=position; p.x+=v*(.5+.42*seed.y)*s; p.y=.06+up*s-.5*${GRAVITY.toFixed(1)}*s*s; p.z+=(seed.z-.5)*(.2+.32*s);
-      a=smoothstep(0.,.06,s)*(1.-smoothstep(.72,1.,s/T)*.8); vec4 m=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=big*(.028+.035*seed.z+.035*s)/-m.z; }`,fragmentShader:'varying float a; uniform float k; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(.86,.85,.95,(1.-smoothstep(.2,1.,d))*a*k*.55); }' });
+  const spray=new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ clock:{ value:0 },high:{ value:0 },far:{ value:0 },big:{ value:500 },k:{ value:1 } },vertexShader:`attribute vec4 seed; varying float a; uniform float clock,high,far,big; void main(){
+      float up=sqrt(2.*${GRAVITY.toFixed(1)}*high)*(.3+.7*seed.x)+.05, top=sqrt(2.*${GRAVITY.toFixed(1)}*high)+.05, T=2.*up/${GRAVITY.toFixed(1)}, s=fract(clock/T*.999+seed.w)*T; vec3 p=position; p.x+=far*(.35+.65*seed.y)*s/(2.*top/${GRAVITY.toFixed(1)}); p.y=.06+up*s-.5*${GRAVITY.toFixed(1)}*s*s; p.z+=(seed.z-.5)*(.2+.32*s);
+      a=smoothstep(0.,.06,s)*(1.-smoothstep(.72,1.,s/T)*.8); vec4 m=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=big*(.014+.02*seed.z*seed.z+.022*min(s,1.6)+.007*high)/-m.z; }`,fragmentShader:'varying float a; uniform float k; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(.93,.92,.99,(1.-smoothstep(.1,1.,d))*a*k*.62); }' });
   const dust=new THREE.Points(grains,spray); dust.frustumCulled=false; dust.renderOrder=3; world.add(dust);
 
   const box=framing(world,DIR,6.2,5.4), ground=x=>.5*(moon(x,TRACK)+moon(x,-TRACK));
@@ -131,10 +133,10 @@ export function moonRover(root,kit) {
       const share=fly/(fly+rest), p=Math.min(1,phase/share), up=4*hop*p*(1-p), s=((went%LONG)+LONG)%LONG; // De grond schuift naar achteren, dus naar +x.
       tiles.forEach((m,i)=>{ m.position.x=went%LONG-LONG*(2-i)+LONG*.5; }); const at=x=>x-(went%LONG)-LONG*.5; shift.value=-((went+LONG*.5)%LONG);
       const front=ground(at(-AXLE)), back=ground(at(AXLE)), low=(front+back)/2, air=smooth(0,.12,up);
-      rover.position.set(0,low+up,0); rover.rotation.z=-(1-air)*Math.atan2(front-back,2*AXLE)-air*.16*Math.sqrt(hop)*(1-2*p); rover.rotation.x=(1-air)*Math.atan2(moon(at(0),-TRACK)-moon(at(0),TRACK),2*TRACK)*.6+air*.03*Math.sin(t*1.7);
+      const tip=read(WHEELIE,now)*(.55+.45*Math.sin(t*(1.6+.35*v)))*(1-air); rover.position.set(0,low+up+tip*(AXLE+.6*TRACK),0); rover.rotation.z=-(1-air)*Math.atan2(front-back,2*AXLE)-air*.16*Math.sqrt(hop)*(1-2*p)-tip; rover.rotation.x=(1-air)*Math.atan2(moon(at(0),-TRACK)-moon(at(0),TRACK),2*TRACK)*.6+air*.03*Math.sin(t*1.7)-.6*tip;
       for (const w of wheels) { w.m.rotation.x=turn; w.m.position.y=WHEEL-.07*air+.012*Math.sin(turn*2+w.x+w.z*2)*(1-air); }
       pilot.position.y=.035*air*Math.min(1,hop*2); shade.position.set(.05+up*.25,low+.07,-up*.18); shade.scale.set(1.95-.12*up,1,1.35-.1*up); shade.material.opacity=.72/(1+.75*up);
-      spray.uniforms.clock.value=t; spray.uniforms.v.value=v; spray.uniforms.k.value=smooth(.15,1.6,v)*(1-.75*air); dust.position.y=low; track.value=1-smooth(.5,1.3,hop);
+      spray.uniforms.clock.value=t; spray.uniforms.high.value=read(PLUME,now); spray.uniforms.far.value=read(TRAIL,now); spray.uniforms.k.value=smooth(.5,1.3,now)*(1-.3*air); dust.position.y=low; track.value=1-smooth(.5,1.3,hop);
       if (now!==was) { was=now; const q=box([[-1.75-.05*v,1.75+.16*v,-.15,2.55+hop*.8,-1.1,1.1]]); fog.near=9.6+q*9; fog.far=9.6+q*75; }
       earth.rotation.y=-1.1+t*.01;
     },

@@ -118,7 +118,7 @@ export function giraffeWeight(root,kit,item) {
       const lg=Math.log10(Math.max(1,Math.min(n,999999))); if (n) s.l+=(lg-s.l)*(first?1:glide(dt,4)); if (Math.abs(lg-s.l)<.001) s.l=lg; s.idle+=((n?0:1)-s.idle)*(first?1:glide(dt,4.5)); if (s.idle<.002) s.idle=0; if (s.idle>.998) s.idle=1; first=false;
       const l=s.l, on=1-s.idle, out=l>SPACE&&on>.5, fly=(1-smooth(-.05,1.15,l))*on, toes=smooth(.75,1.1,l)*(1-smooth(1.75,2.2,l))*on, heavy=smooth(2.1,4.6,l)*on; u.uTime.value=t;
       if (out!==space) { space=out; land.visible=!out; planet.visible=out; u.uStars.value=out?1:0; fog.near=out?1e4:14; fog.far=out?2e4:80; hemi.intensity=out?1.1:1.55; last=''; }
-      const D=out?0:.55*10**(.44*(l-3))*smooth(1.55,2.35,l)*on, R=1.9+1.30*D, press=.10*smooth(1.7,2.5,l)*on; u.uD.value=D; u.uR.value=R; u.uPress.value=press; u.uClay.value=smooth(2.15,3.5,l)*on;
+      const D=out?0:.80*10**(.40*(l-3))*smooth(1.55,2.35,l)*on, R=1.9+1.30*D, press=.10*smooth(1.7,2.5,l)*on; u.uD.value=D; u.uR.value=R; u.uPress.value=press; u.uClay.value=smooth(2.15,3.5,l)*on;
       const d=out?mix(.24,.56,smooth(SPACE,6,l)):0; if (out&&Math.abs(d-dented)>.002) { dented=d; const P=globe.geometry.attributes.position; for (let i=0; i<P.count; i++) { const x=rest[i*3], y=rest[i*3+1], z=rest[i*3+2], r=hollow(Math.acos(Math.max(-1,Math.min(1,y))),d); P.setXYZ(i,x*r,y*r*(1-.05*d),z*r); } P.needsUpdate=true; globe.geometry.computeVertexNormals(); }
 
       // Houding: zwevend, op de tenen, gewoon, of wijdbeens in de kuil.
@@ -141,7 +141,7 @@ export function giraffeWeight(root,kit,item) {
       else { const a=t*.16+2.4; moon.position.copy(at(Math.sin(a)*8.2,2.5+Math.cos(a)*3.5,-1.4+1.4*Math.sin(a))); planet.rotation.y=0; }
 
       // Kader: zwevend boven het gras, staand, diep in de kuil of op de planeet.
-      see.used=0; const deep=smooth(.35,4.2,D); see.turn=TURN+.035*Math.sin(t*.15); see.tilt=out?.20:mix(.055,.40,deep)+.03*fly; fog.near=out?1e4:14+4*D; fog.far=out?2e4:80+6*D;
+      see.used=0; const deep=smooth(.15,4.2,D); see.turn=TURN+.035*Math.sin(t*.15); see.tilt=out?.20:mix(.055,.40,deep)+.03*fly; fog.near=out?1e4:14+4*D; fog.far=out?2e4:80+6*D;
       if (out) { for (let i=0; i<10; i++) { const a=i/10*tau; see.put(RIGHT.x*Math.cos(a)*R0*1.08,-R0+Math.sin(a)*R0*1.06,RIGHT.z*Math.cos(a)*R0*1.08); } see.put(0,floor+5.75,1.3); }
       else { const top=beast.position.y+least*0+5.55*bigger+.1, slim=smooth(.8,.5,see.wide), w=mix(1.75,1.15,slim)+.55*D+.35*fly; for (const x of [-w,w]) { see.put(RIGHT.x*x,-.42-D*.9,RIGHT.z*x); see.put(RIGHT.x*x,Math.max(top,5.2*smooth(.9,2.2,D),.6),RIGHT.z*x); } if (D>.5) for (const z of [-1,1]) see.put(AWAY.x*R*z*.95,.1,AWAY.z*R*z*.95); C.set(0,-.1,.80).applyMatrix4(b[3].matrixWorld).addScaledVector(RIGHT,-.22); see.put(C.x,C.y,C.z); if (away>.01&&slim<.5) see.put(mix(0,nest.x-RIGHT.x*1.16,away),nest.y+.35,mix(0,nest.z-RIGHT.z*1.16,away)); if (fly>.05) see.put(ground.x-.3,-.2,ground.z); }
     } };
