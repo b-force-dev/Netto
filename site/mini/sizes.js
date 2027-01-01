@@ -1,5 +1,5 @@
 import { rabbit } from './rabbit.js';
 import { quayStreet } from './quaystreet.js';
-import { panelHeight } from './gallery.js';
+import { monaEasel } from './monaeasel.js';
 
-export default [panelHeight,rabbit,quayStreet];
+export default [monaEasel,rabbit,quayStreet];
