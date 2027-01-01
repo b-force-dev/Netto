@@ -157,6 +157,8 @@ function sand(distance,landing) { // distance: tot waar het spoor loopt
   return mat;
 }
 
+// Waar het land en het strand ervoor elkaar raken, hebben ze dezelfde effen kleur.
+const EVEN=mix('#963926','#ee9148',.5);
 const mix1=(a,b,k)=>a+(b-a)*k;
 export function opportunity(root,kit) {
   const {group,mesh,batch,ball}=kit;
@@ -164,12 +166,12 @@ export function opportunity(root,kit) {
   root.parent.fog=new THREE.FogExp2('#dc8872',.017); retreat(root.parent,11.5);
   const mars=group(root),car=rover(mars,kit),platform=lander(mars,kit),distance={value:0};
   car.rotation.y=Math.atan2(1,slope(0));
-  mesh(mars,surface(190,200,(u,v)=>{
+  mesh(mars,surface(144,150,(u,v)=>{
     // Vooraan fijn, achteraan grof en breed: samen net zoveel vlakjes als nodig.
     const s=-9+14*(Math.exp(2.5*v)-1)/(Math.exp(2.5)-1)*11.3,w=u*2-1,x=(70+1.1*(s+9))*(.22*w+.78*w**3);
     return [x,terrain(x,s)-.009,-s];
   },(u,v,x,y,z)=>{
-    const tint=mix('#963926','#ee9148',noise(x*1.8,4,z*2.7)*.36+.38*noise(x*.441,2,z*.776)+.26*noise(x*.07,6,z*.09));
+    const tint=mix('#963926','#ee9148',noise(x*1.3,4,z*1.9)*.5+.5*noise(x*.2,2,z*.3)).lerp(EVEN,Math.max(0,Math.min(1,(z-3.5)/4)));
     for(const [cx,cs,r] of craters){
       const d=((x-cx)**2+(z+cs)**2)/(r*r);
       if(d<1.6)tint.multiplyScalar(1-.48*Math.max(0,1-d)+.32*Math.exp(-12*(d-.93)**2));
@@ -177,8 +179,8 @@ export function opportunity(root,kit) {
     return tint;
   }),sand(distance,{value:platform.position}));
   // Voor een hoge smalle strook loopt het zand naar voren door.
-  const dust=(x,z)=>mix('#963926','#ee9148',noise(x*1.8,4,z*2.7)*.36+.38*noise(x*.441,2,z*.776)+.26*noise(x*.07,6,z*.09));
-  mesh(mars,surface(90,60,(u,v)=>{ const w=u*2-1; return [190*(.3*w+.7*w**3),-.209,135-126.3*v**.4]; },(u,v,x,y,z)=>dust(x,z)),paint());
+  const dust=(x,z)=>mix('#963926','#ee9148',noise(x*1.3,4,z*1.9)*.5+.5*noise(x*.2,2,z*.3)).lerp(EVEN,Math.exp((8.6-z)/7));
+  mesh(mars,surface(50,26,(u,v)=>{ const w=u*2-1; return [190*(.3*w+.7*w**3),-.209,135-126.3*v**.4]; },(u,v,x,y,z)=>dust(x,z)),paint());
   const stone=new THREE.MeshStandardMaterial({ roughness:.74 });
   stone.onBeforeCompile=sh=>{ sh.uniforms.edge=edge; sh.vertexShader='uniform float edge;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed*=1.-smoothstep(-.32,-.24,-instanceMatrix[3].z/edge-1.);'); };
   const rocks=batch(mars,new THREE.DodecahedronGeometry(1,0),stone,420);
