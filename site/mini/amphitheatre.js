@@ -22,7 +22,7 @@ const axes=(P,k)=>{ const h=((k-1)/(k+1))**2, B=P/(Math.PI*(k+1)*(1+3*h/(10+Math
 
 /* ---------- de doeken ---------- : linnen banen om de bouwplaats, met plooien en een rode zoom */
 function curtain(parent,u,w) {
-  const NX=720, NY=16, pos=[], idx=[]; for (let j=0; j<=NY; j++) for (let i=0; i<=NX; i++) { pos.push(i/NX-.5,1-j/NY,0); if (i<NX&&j<NY) { const a=j*(NX+1)+i; idx.push(a,a+NX+1,a+1,a+1,a+NX+1,a+NX+2); } }
+  const NX=640, NY=14, pos=[], idx=[]; for (let j=0; j<=NY; j++) for (let i=0; i<=NX; i++) { pos.push(i/NX-.5,1-j/NY,0); if (i<NX&&j<NY) { const a=j*(NX+1)+i; idx.push(a,a+NX+1,a+1,a+1,a+NX+1,a+NX+2); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx);
   const v={ uRing:w.v.uRing,uP:w.v.uP,uTall:{ value:7 },uFall:{ value:0 } }, HANG=`float vFold; uniform sampler2D uRing; uniform float uP, uTall, uFall, uClock;
     float pan(float s){ return s*uP/5.2+.32*sin(s*61.)+.2*sin(s*143.+2.); }
@@ -40,7 +40,7 @@ function curtain(parent,u,w) {
 
 /* ---------- binnen ---------- : zitrijen die aflopen naar het zand */
 function bowl(parent,u,w) {
-  const N=160, R=22, pos=[], idx=[]; for (let j=0; j<=R; j++) for (let i=0; i<=N; i++) { pos.push(i/N-.5,j/R,0); if (i<N&&j<R) { const a=j*(N+1)+i; idx.push(a,a+1,a+N+1,a+1,a+N+2,a+N+1); } }
+  const N=140, R=18, pos=[], idx=[]; for (let j=0; j<=R; j++) for (let i=0; i<=N; i++) { pos.push(i/N-.5,j/R,0); if (i<N&&j<R) { const a=j*(N+1)+i; idx.push(a,a+1,a+N+1,a+1,a+N+2,a+N+1); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); const v={ uRing:w.v.uRing,uDeep:{ value:4 } };
   const BOWL=`uniform sampler2D uRing; uniform vec4 uOval; uniform float uDeep; vec3 sit(vec2 q){ float s=fract(q.x+.5)*512., i=floor(s); vec4 R=mix(texelFetch(uRing,ivec2(int(i),0),0),texelFetch(uRing,ivec2(int(i)+1,0),0),s-i); vec2 p=mix(R.xy-R.zw*.9,uOval.xy,q.y*.995); return vec3(p.x,q.y>.5?.06:.75+uDeep*pow(1.-q.y/.5,1.12),p.y); }\n`;
   const m=dusty(u,{ key:'kom',options:{ vertexColors:false,side:2 },glsl:`vec3 a=texture2D(uGrit,vW.xz*.2).rga; float r=abs(fract(vW.y/.24)-.5), px=fwidth(vW.y)/.24; vec3 seat=mix(vec3(.62,.47,.31),vec3(.80,.66,.47),a.x)*(1.-.42*smoothstep(.22,.40,r)*smoothstep(.8,.2,px)); vec3 sand=mix(vec3(.66,.46,.27),vec3(.80,.62,.40),a.y)*(.86+.28*a.z); diffuseColor.rgb=mix(seat,sand,step(vW.y,.4));` });
@@ -65,7 +65,7 @@ const rubble=signs=>bake((g,{ box,rod,sign })=>{
 export function amphitheatre(root,kit,item) {
   const scene=root.parent, u=shared(); dome(root,SKY,u);
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight), land=kit.group(root), space=kit.group(root), build=kit.group(land);
-  sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0006; sun.shadow.radius=3; scene.add(sun.target);
+  sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.radius=3; scene.add(sun.target);
   // Vrij zicht: het plein voor het gebouw en een brede strook naar de kijker.
   const open=(x,z)=>!(z>-6&&Math.abs(x+2)<26+z*.75)&&!(Math.hypot(x,(z+14)*1.05)<27);
   ground(land,u); const homes=city(land,u,open), wood=[[-31,-21,2.7],[-36,-13,3.0],[-27,-28,2.3],[27,-4,2.7],[32,-10,2.4],[24.5,-15,2.1],[-42,-6,2.8],[38,0,2.9]]; trees(land,u,wood,homes.spots.filter(s=>!wood.some(([x,z])=>Math.hypot(s[0]-x,s[2]-z)<3)),open);

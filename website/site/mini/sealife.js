@@ -24,19 +24,20 @@ export function caustics() {
 }
 
 /* ---------- rif ---------- */
-export function staghorn() {
+// lean = minder zijden, voor beelden met een heel rif tegelijk.
+export function staghorn(lean) {
   const L=[], tint=mixed('#8a5a4a','#ffffff');
   const grow=(p,d,r,len,k)=>{
     const q=[p[0]+d[0]*len,p[1]+d[1]*len,p[2]+d[2]*len], mid=[(p[0]+q[0])/2+(rnd(L.length)-.5)*.06,(p[1]+q[1])/2,(p[2]+q[2])/2+(rnd(L.length+3)-.5)*.06];
-    const g=new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(...p),new THREE.Vector3(...mid),new THREE.Vector3(...q)),3,r,6), P=g.attributes.position; for (let i=0; i<P.count; i++) { const t=Math.floor(i/7)/3, s=1-.34*t, c=new THREE.Vector3(...p).lerp(new THREE.Vector3(...q),t); P.setXYZ(i,c.x+(P.getX(i)-c.x)*s,c.y+(P.getY(i)-c.y)*s,c.z+(P.getZ(i)-c.z)*s); }
-    L.push([g,null]); if (!k) L.push([new THREE.SphereGeometry(r*.68,6,4).translate(...q),null]);
+    const g=new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(...p),new THREE.Vector3(...mid),new THREE.Vector3(...q)),lean?2:3,r,lean?4:6), P=g.attributes.position; for (let i=0; i<P.count; i++) { const t=lean?Math.floor(i/5)/2:Math.floor(i/7)/3, s=1-.34*t, c=new THREE.Vector3(...p).lerp(new THREE.Vector3(...q),t); P.setXYZ(i,c.x+(P.getX(i)-c.x)*s,c.y+(P.getY(i)-c.y)*s,c.z+(P.getZ(i)-c.z)*s); }
+    L.push([g,null]); if (!k) L.push([new THREE.SphereGeometry(r*.68,lean?4:6,lean?3:4).translate(...q),null]);
     if (k) for (let i=0; i<(k>1?3:2); i++) { const a=rnd(L.length*3.1+i)*tau+i*2.4, s=.62+.25*rnd(L.length+i*5), e=[d[0]*.55+Math.cos(a)*s,d[1]*.6+.62,d[2]*.55+Math.sin(a)*s], l=Math.hypot(...e); grow(q,e.map(v=>v/l),r*.7,len*.80,k-1); }
   };
   for (let i=0; i<5; i++) { const a=i/5*tau+.4, s=.45; grow([Math.cos(a)*.08,-.05,Math.sin(a)*.08],[Math.cos(a)*s,.86,Math.sin(a)*s],.062,.32,2); }
   const g=join(L.map(([q])=>[paintBy(q,(c,x,y,z)=>tint(c,.25+.8*y)),null])); return g;
 }
-export function brainCoral() {
-  const g=new THREE.SphereGeometry(1,38,18,0,tau,0,Math.PI*.56), P=g.attributes.position, groove=(x,y,z)=>Math.abs(noise(x*4.2+3,y*4.2+7,z*4.2)-.5)*2;
+export function brainCoral(lean) {
+  const g=new THREE.SphereGeometry(1,lean?26:38,lean?12:18,0,tau,0,Math.PI*.56), P=g.attributes.position, groove=(x,y,z)=>Math.abs(noise(x*4.2+3,y*4.2+7,z*4.2)-.5)*2;
   const w=[]; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), q=smooth(.0,.30,groove(x,y,z)); w.push(q); const r=.94+.06*q+.10*noise(x*1.3,y*1.3,z*1.3+9); P.setXYZ(i,x*r,y*r*.72,z*r); }
   g.computeVertexNormals(); let i=0; const tint=mixed('#6d4438','#ffffff'); return paintBy(g,(c,x,y)=>tint(c,(.30+.70*w[i++])*(.55+.55*clamp(y*1.7))));
 }
@@ -44,12 +45,12 @@ export function tableCoral() {
   const n=40, rings=[[.10,0,0],[.09,.22,0],[.13,.36,0],[.45,.47,.02],[.80,.54,.05],[1.0,.60,.07],[.99,.645,.07],[.76,.60,.05],[.36,.555,.02],[.02,.545,0]];
   const g=loft(rings.map(([r,y,w])=>Array.from({length:n},(_,j)=>{ const a=-j/n*tau, k=r*(1+w*1.6*Math.sin(a*5+1)+w*Math.sin(a*11)); return [Math.cos(a)*k,y+w*.5*Math.sin(a*3),Math.sin(a)*k*.86]; })),{ caps:false }), tint=mixed('#6a4a44','#ffffff'); return paintBy(g,(c,x,y,z,nx,ny)=>tint(c,ny>0?.62+.4*Math.hypot(x,z):.15));
 }
-export function tubeSponge() {
-  const L=[], tint=mixed('#7a4a5a','#ffffff'); for (let i=0; i<7; i++) { const a=i*2.4, d=.05+.20*Math.sqrt(i/7), h=.55+.65*rnd(i+3), r=.085+.04*rnd(i), g=new THREE.LatheGeometry([[r*.7,0],[r,h*.3],[r*1.12,h*.75],[r*1.25,h],[r*1.05,h*1.02],[r*.82,h*.96],[r*.6,h*.7]].map(p=>new THREE.Vector2(...p)),14); g.rotateZ(-Math.cos(a)*.24).rotateX(Math.sin(a)*.24).translate(Math.cos(a)*d,-.03,Math.sin(a)*d); L.push([paintBy(g,(c,x,y)=>tint(c,.25+.7*y/h)),null]); } return join(L);
+export function tubeSponge(lean) {
+  const L=[], tint=mixed('#7a4a5a','#ffffff'); for (let i=0; i<7; i++) { const a=i*2.4, d=.05+.20*Math.sqrt(i/7), h=.55+.65*rnd(i+3), r=.085+.04*rnd(i), g=new THREE.LatheGeometry([[r*.7,0],[r,h*.3],[r*1.12,h*.75],[r*1.25,h],[r*1.05,h*1.02],[r*.82,h*.96],[r*.6,h*.7]].map(p=>new THREE.Vector2(...p)),lean?9:14); g.rotateZ(-Math.cos(a)*.24).rotateX(Math.sin(a)*.24).translate(Math.cos(a)*d,-.03,Math.sin(a)*d); L.push([paintBy(g,(c,x,y)=>tint(c,.25+.7*y/h)),null]); } return join(L);
 }
 // Een waaier van fijne takjes, plat als een blad.
-export function seaFan() {
-  const L=[], go=(x,y,a,r,l,k)=>{ const X=x+Math.sin(a)*l, Y=y+Math.cos(a)*l; L.push([wire([[x,y,0],[(x+X)/2+.02*Math.sin(k*3),(y+Y)/2,.02*Math.cos(k*5+x*9)],[X,Y,.03*Math.sin(x*7+y*5)]],r,4,3),null]); if (k) for (const s of k>3?[-.42,.42]:[-.34,.30]) go(X,Y,a+s*(.8+.5*rnd(L.length)),r*.76,l*.84,k-1); };
+export function seaFan(lean) {
+  const L=[], go=(x,y,a,r,l,k)=>{ const X=x+Math.sin(a)*l, Y=y+Math.cos(a)*l; L.push([wire([[x,y,0],[(x+X)/2+.02*Math.sin(k*3),(y+Y)/2,.02*Math.cos(k*5+x*9)],[X,Y,.03*Math.sin(x*7+y*5)]],r,lean?3:4,lean?2:3),null]); if (k) for (const s of k>3?[-.42,.42]:[-.34,.30]) go(X,Y,a+s*(.8+.5*rnd(L.length)),r*.76,l*.84,k-1); };
   go(0,-.04,0,.034,.24,6); const tint=mixed('#7a3040','#ffffff'); return join(L.map(([g])=>[paintBy(g,(c,x,y)=>tint(c,.3+.7*y)),null]));
 }
 export function rock() {

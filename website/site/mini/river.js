@@ -61,9 +61,11 @@ export function hudson(root,kit,item) {
   const spot=(x,y,z)=>at.set(x,y,z).applyAxisAngle(V(0,1,0),YAW).add(V(0,FLOAT,0)).toArray(), BASE=[spot(-18.6,0,0),spot(19.3,3,0),spot(2.8,-.4,17),spot(-2,-1.2,-9),spot(17.5,7.9,0)], h=map.first;
   function aim(l,tall) {
     const near=n?smooth(.95,.0,l):0, out=smooth(1.7,3.0,l)*(1-.75*smooth(.75,.42,view.wide||1)), far=smooth(3.0,4.3,l), all=smooth(4.2,7,l), cover=item.signs?1:0;
-    const P=[...BASE,[mix(-92,440,tall),mix(mix(168,215,tall)-cover*mix(52,30,tall),150,out),mix(-750,-640,tall)],[mix(-19,-62,out),0,mix(12,20,out)],[mix(19,66,out),0,mix(6,14,out)],[0,-.6-cover*mix(5,12,tall),mix(16,30,out)]];
+    const P=[...BASE,[mix(-92,440,tall),mix(mix(168,215,tall)-cover*mix(52,30,tall),150,out),mix(-750,-640,tall)],[mix(-19,-62,out),0,mix(12,20,out)],[mix(19,66,out),0,mix(6,14,out)],[0,-.6-cover*9,mix(16,30,out)]];
     const N=[[h.x-5.6,1.2,h.z],[h.x+5.4,1.2,h.z],[h.x,5.0,h.z],[h.x,-.3,h.z+1.6],[h.x-3,2,h.z],[h.x,3,h.z],[h.x,1,h.z],[h.x,1,h.z],[h.x,0,h.z+1]];
     const F=[[mix(-118,-92,all),0,-20],[mix(128,98,all),0,-30],[0,0,mix(44,34,all)],[0,0,20],[0,8,0],[mix(-92,140,tall),150,-750],[-70,0,30],[76,0,24],[0,0,mix(40,34,all)]];
+    // Het startscherm op de telefoon: het toestel vult de breedte, met de stad erachter.
+    if (cover) [[0,9,0],[-15,0,10],[15,0,6],[0,-17,8]].forEach((p,i)=>{ P[5+i]=P[5+i].map((v,q)=>mix(v,p[q],tall)); });
     P.forEach((p,i)=>{ goal[i].set(...p).lerp(at.set(...F[i]),far*mix(1,.62,tall)); goal[i].lerp(at.set(...N[i]),near); });
     return [mix(mix(-.02,-.62,tall),mix(-.02,-.20,tall),far),mix(mix(.062+.035*cover,.13,out),.24,far)+.05*all+.03*tall-.01*near];
   }
@@ -74,11 +76,11 @@ export function hudson(root,kit,item) {
       u.uTime.value=folk.u.time.value=t; if (gala>=0) { gala+=dt; if (!dt||gala>2.3) gala=-1; } const k=first?1:glide(dt,4), L=Math.log10(Math.max(1,n)), tall=smooth(1.05,.62,view.wide||1); s.l+=(L-s.l)*(first?1:glide(dt,4.5)); if (Math.abs(L-s.l)<.001) s.l=L;
       // Zoveel mensen als het getal; pas voorbij alle losse plekken loopt de verte vol.
       const real=n?s.l===L?n:10**s.l:0, E=map.exact, c=real<=E?real:E+(folk.total-E)*clamp((Math.log10(real)-Math.log10(E))/(7.3-Math.log10(E))); folk.show(c,s.l===L?.001:Math.max(1,real*.12)); folk.u.party.value=gala; folk.u.joy.value=smooth(3.2,4,s.l);
-      const last=c?map.all[Math.min(map.all.length,Math.ceil(c))-1].most:0, cold=last?last+.075+.1*smooth(6,7.3,s.l):0; s.ice+=(cold-s.ice)*(first?1:glide(dt,cold>s.ice?9:3)); water.ice.value=s.ice;
+      const last=c?map.all[Math.min(map.all.length,Math.ceil(c))-1].most:0, cold=last?last+.075+.1*smooth(6,7.3,s.l):0; s.ice+=(cold-s.ice)*(first?1:glide(dt,cold>s.ice?9:3)); water.ice.value=s.ice; { const i=water.hide.indexOf(folk.people), solid=s.ice>.45; if (solid&&i<0) water.hide.push(folk.people); if (!solid&&i>=0) water.hide.splice(i,1); }
       const [turn,tilt]=aim(s.l,tall); goal.forEach((g,i)=>pts[i].lerp(g,k)); s.turn=mix(s.turn,turn,k); s.tilt=mix(s.tilt,tilt,k); view.turn=s.turn; view.tilt=s.tilt; view.used=0; for (const p of pts) view.put(p.x,p.y,p.z); first=false;
 
       plane.position.y=FLOAT+.05*Math.sin(t*.8); plane.rotation.set(.010*Math.sin(t*.62),YAW,-PITCH+.005*Math.sin(t*.7),'YXZ'); plane.updateMatrix(); hosts[1].copy(plane.matrix);
-      map.rafts.forEach((r,i)=>{ const q=n?clamp((c-r.first)/3+1):0, g=q*(2-q); o.position.set(r.at[0]+.12*Math.sin(t*.5+i),.03*Math.sin(t*1.1+i*2)-.7*(1-g),r.at[1]+.12*Math.cos(t*.4+i)); o.rotation.set(.02*Math.sin(t*.9+i),i*1.3+.05*Math.sin(t*.3+i),.02*Math.cos(t*.8+i),'YXZ'); o.scale.setScalar(Math.max(.001,g)); o.updateMatrix(); floats.setMatrixAt(i,o.matrix); hosts[2+i].copy(o.matrix); }); floats.instanceMatrix.needsUpdate=true; floats.visible=c>=map.rafts[0].first;
+      map.rafts.forEach((r,i)=>{ const q=n?clamp((c-r.first)/3+1):0, g=q*(2-q); o.position.set(r.at[0]+.12*Math.sin(t*.5+i),.03*Math.sin(t*1.1+i*2)-.7*(1-g),r.at[1]+.12*Math.cos(t*.4+i)); o.rotation.set(.02*Math.sin(t*.9+i),i*1.3+.05*Math.sin(t*.3+i),.02*Math.cos(t*.8+i),'YXZ'); o.scale.setScalar(Math.max(.001,g)); o.updateMatrix(); floats.setMatrixAt(i,o.matrix); hosts[2+i].copy(o.matrix); }); floats.instanceMatrix.needsUpdate=true; floats.count=map.rafts.filter(r=>c>=r.first-3).length; floats.visible=c>=map.rafts[0].first;
       // De boten zijn al onderweg voor er iemand aan boord gaat.
       map.boats.forEach((b,i)=>{ const a=Math.log10(b.first+1), q=n?smooth(a-1.0,a+.02,s.l):0, reach=mix(6.2,1,1-(1-q)**1.6), x=b.at[0]*reach, z=b.at[1]*mix(reach,1,.25)-(reach-1)*26, on=n&&s.l>a-1.0; o.position.set(x,.06*Math.sin(t*.9+i)-(on?0:60),z); o.rotation.set(.012*Math.sin(t*.7+i),b.turn+.25*(1-q),.010*Math.sin(t*.8+i*2),'YXZ'); o.scale.setScalar(1); o.updateMatrix(); fleet.setMatrixAt(i,o.matrix); hosts[2+RAFTS+i].copy(o.matrix); wake.put(i,x,z,b.turn+.25*(1-q),on?.45+.55*(1-q):0); }); fleet.instanceMatrix.needsUpdate=true; fleet.count=n?map.boats.filter(b=>s.l>Math.log10(b.first+1)-1).length:0; fleet.visible=fleet.count>0; wake.done(n>0&&s.ice<.5);
     } };

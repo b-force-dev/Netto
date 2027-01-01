@@ -1,5 +1,5 @@
-import { phoneScale } from './phonescale.js';
-import { sunflower } from './sunflower.js';
-import { hummingbird } from './hummingbird.js';
+import { velvetPhone } from './velvetphone.js';
+import { skyFlower } from './skyflower.js';
+import { heartSpring } from './heartspring.js';
 
-export default [phoneScale,sunflower,hummingbird];
+export default [velvetPhone,skyFlower,heartSpring];

@@ -110,7 +110,7 @@ export function henShapes({ coat='#f1e9da', edge=null, hackle=coat, hackleEdge=n
 }
 
 // Kop met draaipunt in de hals (0,0,0): grote rode kam, lellen, witte oorlel, gele snavel.
-function henHead(coat, neck) {
+export function henHead(coat, neck) {
   const red='#dc2a2c', c=new Clay(coat,.05);
   c.limb([0,-.12,-.03],[0,.1,.03],.15,.115).ball([0,.2,.07],[.112,.118,.135],{k:.07})
     .ball([.066,.185,.13],[.055,.075,.075],{both:true,k:.02,c:red,edge:.02})

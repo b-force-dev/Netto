@@ -16,7 +16,7 @@ export const FRONT=2.7, REAR=-3.1, SIDE=5.4, EAVE=3.35, RIDGE=5.5, MID=(FRONT+RE
 export const land=(x,z)=>{ const r=Math.hypot(x*.9,z-4), k=smooth(17,70,r); return k*(1.5+5.5*noise(x*.022+4,1,z*.022+2)+2.2*noise(x*.07,5,z*.07))+9*smooth(80,260,r)*noise(x*.008+1,3,z*.008); };
 // Bergen biggen bij heel gekke gokken; grond en plaatjes gebruiken dezelfde som.
 const HEAP=[[-26,-24,11,8],[30,-30,14,10],[2,-46,16,11],[-62,-62,24,20],[64,-70,26,22],[-8,-105,34,26],[-120,-130,46,38],[118,-140,48,40],[10,-220,70,52],[-30,16,9,4],[33,14,10,5]];
-export const shared=()=>({ grain:{ value:grit() },time:{ value:0 },eye:{ value:V() },heap:{ value:0 },flood:{ value:0 },inside:{ value:1 } });
+export const shared=()=>({ grain:{ value:grit() },time:{ value:0 },eye:{ value:V() },heap:{ value:0 },flood:{ value:0 },cut:{ value:9 } });
 export const GLSL=`uniform sampler2D grain; uniform float heap, time; uniform vec3 eye; const vec3 SUN=${vec(SUN.toArray())}; ${HEX}
   float toward(vec3 d){ return pow(clamp(dot(normalize(d.xz+1e-5),normalize(vec2(-1.,-.55)))*.5+.5,0.,1.),2.6); }
   vec3 haze(vec3 d){ return mix(hex(190.,208.,206.),hex(255.,222.,164.),toward(d)); }
@@ -28,7 +28,7 @@ export const sky=(root,u)=>dome(root,GLSL+`vec3 heaven(vec3 d){ float h=max(d.y,
 
 /* ---------- land ---------- */
 export function terrain(root,u,carpet) {
-  const N=70, S=112, pos=[], idx=[]; for (let i=0; i<=N; i++) for (let j=0; j<S; j++) { const a=j/S*tau, r=.01+7*(i/N)+520*(i/N)**4, x=Math.sin(a)*r, z=Math.cos(a)*r; pos.push(x,land(x,z)-.015,z); if (i<N) { const p=i*S+j, q=i*S+(j+1)%S; idx.push(p,p+S,q,q,p+S,q+S); } }
+  const N=70, S=104, pos=[], idx=[]; for (let i=0; i<=N; i++) for (let j=0; j<S; j++) { const a=j/S*tau, r=.01+7*(i/N)+520*(i/N)**4, x=Math.sin(a)*r, z=Math.cos(a)*r; pos.push(x,land(x,z)-.015,z); if (i<N) { const p=i*S+j, q=i*S+(j+1)%S; idx.push(p,p+S,q,q,p+S,q+S); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
   const m=new THREE.MeshStandardMaterial({ roughness:.95 }); m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u,{ carpet:{ value:carpet } }); s.vertexShader=`varying vec3 vAt; ${GLSL}\n`+s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
       if (heap>0.) { float e=.6+.02*length(position); objectNormal=normalize(objectNormal/max(objectNormal.y,.1)+vec3(piled(position.xz-vec2(e,0.))-piled(position.xz+vec2(e,0.)),0.,piled(position.xz-vec2(0.,e))-piled(position.xz+vec2(0.,e)))/(2.*e)); }`).replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=piled(position.xz); vAt=transformed;');
@@ -59,8 +59,8 @@ export function straw(root,u) {
   const art=strawArt(), A=60, B=36, pos=[], uv=[], idx=[]; for (let j=0; j<=B; j++) for (let i=0; i<=A; i++) { const x=-SIDE+.1+(2*SIDE-.2)*i/A, z=REAR+(FRONT+2.6-REAR)*j/B, e=smooth(FRONT+2.6,FRONT+.6,z+.8*noise(x*1.4,4,z)); pos.push(x,(bed(x,z)+.04)*e-.06*(1-e),z); uv.push(x*.40,z*.40); if (i<A&&j<B) { const p=j*(A+1)+i; idx.push(p,p+A+1,p+1,p+1,p+A+1,p+A+2); } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
   const floor=new THREE.Mesh(g,new THREE.MeshStandardMaterial({ map:art,roughness:.88,bumpMap:art,bumpScale:2.2 })); floor.receiveShadow=true; root.add(floor);
-  // Losse halmen: een gebogen reep van drie stukjes.
-  const h=new THREE.PlaneGeometry(1,.017,2,1).rotateX(-Math.PI/2), P=h.attributes.position; for (let i=0; i<P.count; i++) P.setY(i,.13*(.25-P.getX(i)**2)); h.computeVertexNormals();
+  // Losse halmen: een geknikte, spitse reep van twee driehoeken.
+  const h=new THREE.BufferGeometry(); h.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,0,.0325,.0115,0,.0325,-.0115,.5,0,0],3)); h.setIndex([0,1,2,2,1,3]); h.computeVertexNormals();
   const N=11500, m=new THREE.InstancedMesh(h,new THREE.MeshStandardMaterial({ roughness:.5,side:2 }),N), o=new THREE.Object3D(), c=new THREE.Color(), tint=['#e9b65a','#f7d488','#cf9440','#fbe2a4','#b87d33'];
   for (let i=0; i<N; i++) { const near=i<8200, r=near?rnd(i*3)**.75*3.6:0, a=rnd(i*7)*tau; let x=near?Math.sin(a)*r*1.25-.1:(rnd(i*5)*2-1)*(SIDE-.3), z=near?Math.cos(a)*r*.80+.6:REAR+.3+(FRONT-REAR+1.6)*rnd(i*9);
     // Rond haar lijf ligt het stro opgehoopt.
@@ -73,7 +73,7 @@ export function straw(root,u) {
 const DOOR=[1.75,3.35,2.72], WIN=[-3.55,-2.35,1.45,2.35];
 function planks() {
   return bake((g,{ box })=>{ const tone=i=>['#8d6844','#9d7750','#7d5a3a','#a88259','#86623f'][Math.floor(5*rnd(i*7+3))];
-    const wall=(x,y0,y1,z,w,d,turn,i)=>{ const b=box(g,tone(i),x,(y0+y1)/2,z,turn?d:w,y1-y0,turn?w:d,.008); return b; };
+    const wall=(x,y0,y1,z,w,d,turn,i)=>{ const b=box(g,tone(i),x,(y0+y1)/2,z,turn?d:w,y1-y0,turn?w:d); return b; };
     for (let i=0; i<37; i++) { const w=2*SIDE/37, x=-SIDE+w*(i+.5), top=EAVE+.02, off=.022*(rnd(i*5)-.5); const cuts=x>DOOR[0]&&x<DOOR[1]?[[DOOR[2],top]]:x>WIN[0]&&x<WIN[1]?[[0,WIN[2]],[WIN[3],top]]:[[0,top]]; for (const [a,b] of cuts) wall(x,a,b,REAR+off,w-.004-.05*rnd(i*9)**7,.07,false,i); }
     for (const s of [-1,1]) for (let i=0; i<20; i++) { const w=(FRONT-REAR)/20, z=REAR+w*(i+.5); if (s<0&&i>6) continue; wall(s*SIDE,0,EAVE-.02+(RIDGE-EAVE-.28)*(1-Math.abs(z-MID)/(FRONT-MID)),z,w-.02,.07,true,i+60*s+90); }
   });
@@ -96,7 +96,8 @@ function tiles() {
 }
 // Houtnerf loopt met de plank mee; onder het dak is het schemerig.
 function timber(u,along,dim=1) {
-  const m=matte({ roughness:.82 }), base=m.onBeforeCompile; m.onBeforeCompile=s=>{ base(s); Object.assign(s.uniforms,u); s.vertexShader='varying vec3 vAt, vN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position; vN=normal;'); s.fragmentShader=`varying vec3 vAt, vN; ${GLSL}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  const m=matte({ roughness:.82 }), base=m.onBeforeCompile; m.onBeforeCompile=s=>{ base(s); Object.assign(s.uniforms,u); s.vertexShader='varying vec3 vAt, vN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position; vN=normal;'); s.fragmentShader=`varying vec3 vAt, vN; uniform float cut; ${GLSL}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      ${along==='x'?`if (vAt.z>cut&&vAt.y>${(EAVE-1.2).toFixed(2)}&&(abs(vAt.x)<${(SIDE-.3).toFixed(2)}||vAt.y>${(EAVE-.36).toFixed(2)})) discard;`:''}
       { vec2 p=${along==='y'?'vec2(vAt.x+vAt.z,vAt.y*.09)':'abs(vN.y)>.6?vec2(vAt.z*1.0+vAt.x*.05,vAt.x*.08):vec2(vAt.y+vAt.z*.2,vAt.x*.08)'}; float a=texture2D(grain,p*1.9).r, b=texture2D(grain,p*5.3+.3).g, k=texture2D(grain,vAt.xy*.21).r; diffuseColor.rgb*=(.62+.50*a+.26*b)*mix(.80,1.12,k); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.86,.90,.98)*1.05,smoothstep(.5,.7,k));
         float deep=smoothstep(${(FRONT+.2).toFixed(2)},${(REAR+.6).toFixed(2)},vAt.z), roof=smoothstep(1.4,${(EAVE+.7).toFixed(2)},vAt.y); diffuseColor.rgb*=1.-${dim.toFixed(2)}*(.30*deep+.42*roof*smoothstep(${(FRONT+.35).toFixed(2)},${(FRONT-.2).toFixed(2)},vAt.z)); diffuseColor.rgb*=.72+.28*smoothstep(0.,.5,vAt.y); }`).replace('#include <opaque_fragment>','outgoingLight=misty(outgoingLight,vAt-eye);\n#include <opaque_fragment>'); }; m.customProgramCacheKey=()=>'hout'+along+dim; return m;
 }
@@ -112,7 +113,7 @@ const gear=()=>bake((g,{ box,rod,disc,ring,group,lathe,curve })=>{
 });
 export function barn(root,u,art) {
   const g=new THREE.Group(); root.add(g); const wall=new THREE.Mesh(planks(),timber(u,'y')), frame=new THREE.Mesh(oak(),timber(u,'x',.7)), kit=new THREE.Mesh(gear(),matte({ roughness:.5 }));
-  const clay=matte({ roughness:.8,side:THREE.DoubleSide }), base=clay.onBeforeCompile; clay.onBeforeCompile=s=>{ base(s); Object.assign(s.uniforms,u); s.vertexShader='varying vec3 vAt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;'); s.fragmentShader=`varying vec3 vAt; ${GLSL}\n`+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if (!gl_FrontFacing) diffuseColor.rgb=mix(diffuseColor.rgb,hex(96.,66.,44.),.8)*.34; else diffuseColor.rgb*=.80+.4*texture2D(grain,vAt.xz*.9).g;').replace('#include <opaque_fragment>','outgoingLight=misty(outgoingLight,vAt-eye);\n#include <opaque_fragment>'); }; clay.customProgramCacheKey=()=>'pannen';
+  const clay=matte({ roughness:.8,side:THREE.DoubleSide }), base=clay.onBeforeCompile; clay.onBeforeCompile=s=>{ base(s); Object.assign(s.uniforms,u); s.vertexShader='varying vec3 vAt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;'); s.fragmentShader=`varying vec3 vAt; uniform float cut; ${GLSL}\n`+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if (vAt.z>cut) discard; if (!gl_FrontFacing) diffuseColor.rgb=mix(diffuseColor.rgb,hex(96.,66.,44.),.8)*.34; else diffuseColor.rgb*=.80+.4*texture2D(grain,vAt.xz*.9).g;').replace('#include <opaque_fragment>','outgoingLight=misty(outgoingLight,vAt-eye);\n#include <opaque_fragment>'); }; clay.customProgramCacheKey=()=>'pannen';
   const roof=new THREE.Mesh(tiles(),clay); for (const o of [wall,frame,kit,roof]) { o.castShadow=o.receiveShadow=true; g.add(o); }
   // Strobalen rechtsachter.
   const hay=new THREE.MeshStandardMaterial({ map:art,roughness:.9 }), cube=new THREE.BoxGeometry(1.35,.62,.72,6,3,4), P=cube.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), k=.035*(noise(x*9,y*9,z*9)-.5); P.setXYZ(i,x+k,y*(1-.10*Math.abs(Math.sin(x*4.6)))+k,z*(1-.08*Math.abs(Math.sin(x*4.6)))+k); } const T=cube.attributes.uv; for (let i=0; i<T.count; i++) T.setXY(i,T.getX(i)*.62,T.getY(i)*.30); cube.computeVertexNormals();

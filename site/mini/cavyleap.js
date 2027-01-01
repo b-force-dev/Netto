@@ -6,6 +6,7 @@ import { matte } from '../studio.js';
 import { V, clamp, rnd } from '../worlds.js';
 import { moonGeo } from '../scenery.js';
 import { coat, pelt } from './fur.js';
+import { thin } from './crowns.js';
 import { sittingCat } from './pets.js';
 import { smooth } from './diorama.js';
 import { glide } from './flow.js';
@@ -24,14 +25,14 @@ function sculpt() {
   const b=new Clay(WHITE,.15);
   b.ball([0,-.01,-.44],[.53,.50,.64]).ball([0,.02,.06],[.48,.48,.60]).ball([0,.08,.50],[.39,.40,.42]).ball([0,-.18,.0],[.42,.32,.72])
     .paint([.10,.22,-.62],[.70,.62,.50],GINGER,{ soft:.22 }).paint([-.42,.20,.26],[.46,.52,.36],CHOC,{ soft:.22 }).paint([.46,.10,.34],[.30,.44,.30],GINGER,{ soft:.25 }).paint([0,-.5,.0],[.5,.22,1.2],WHITE,{ soft:.5 });
-  b.rough(lock); const body=b.build({ cell:.052,box:[-.72,-.68,-1.25,.72,.68,1.08],shade:.7 });
+  b.rough(lock); const body=b.build({ cell:.076,box:[-.72,-.68,-1.25,.72,.68,1.08],shade:.7 });
   // De kop draait om de nek.
   const h=new Clay(WHITE,.09);
   h.ball([0,.03,.20],[.355,.340,.42]).ball([0,.10,.40],[.215,.18,.27]).ball([0,-.06,.52],[.220,.200,.215]).ball([.175,-.10,.33],[.175,.175,.23],{ both:true }).ball([.075,-.105,.655],[.085,.078,.075],{ both:true,k:.04 }).ball([0,-.205,.53],[.10,.062,.12],{ k:.05 })
     .ball([.292,.105,.43],[.062,.064,.066],{ both:true,cut:true,k:.05 })
     .paint([-.36,.14,.22],[.28,.42,.44],CHOC,{ soft:.18 }).paint([.36,.14,.22],[.28,.42,.44],GINGER,{ soft:.18 }).paint([0,-.03,.72],[.09,.07,.09],SKIN,{ soft:.6,power:.6 });
   h.rough((x,y,z)=>((noise(x*17+3,y*17,z*8)-.5)*.020+(noise(x*36,y*36,z*18)-.5)*.009)*smooth(.62,.40,z));
-  const head=h.build({ cell:.030,box:[-.52,-.42,-.32,.52,.50,.84],shade:.65 }), face=[], eyes=[];
+  const head=h.build({ cell:.042,box:[-.52,-.42,-.32,.52,.50,.84],shade:.65 }), face=[], eyes=[];
   face.push([orb(0,-.018,.728,.056,.040,.030,[-.3,0,0],16),'#d58d80',{ gloss:.45 }]); for (const k of [-1,1]) face.push([orb(k*.024,-.016,.752,.011,.008,.006,[0,0,k*.5],8),'#6b352f']);
   face.push([wire([[0,-.055,.740],[0,-.098,.728]],.006,5,6),'#8a4a42'],[wire([[-.085,-.150,.690],[-.045,-.150,.722],[0,-.105,.732],[.045,-.150,.722],[.085,-.150,.690]],.0066,5,22),'#7a3f38']);
   for (const k of [-1,1]) face.push([orb(k*.019,-.158,.712,.017,.040,.012,[.15,0,0],8),'#fffaf0',{ gloss:.5 }]); face.push([orb(0,-.176,.690,.052,.034,.03,undefined,10),'#6b2c30']);
@@ -42,31 +43,34 @@ function sculpt() {
   // Pootjes: roze voetjes met tenen.
   const leg=(back,c)=>{ const l=new Clay(c,.05); if (back) { l.limb([0,.02,.02],[.02,-.20,.10],.20,.105).limb([.02,-.30,-.04],[.02,-.34,.20],.055,.052,{ c:SKIN,edge:.03,k:.06 }); for (let i=-1; i<2; i++) l.limb([.02+i*.030,-.350,.20],[.02+i*.042,-.362,.30-.02*Math.abs(i)],.026,.018,{ c:SKIN,edge:.02,k:.014 }); }
     else { l.limb([0,.04,0],[0,-.22,.04],.135,.075).ball([0,-.315,.085],[.066,.042,.085],{ c:SKIN,edge:.03 }); for (let i=0; i<4; i++) { const q=i-1.5; l.limb([q*.030,-.325,.13],[q*.042,-.338,.205-.012*Math.abs(q)],.022,.015,{ c:SKIN,edge:.02,k:.012 }); } }
-    l.rough((x,y,z)=>.022*(noise(x*22+4,y*13,z*22)-.5)*smooth(-.26,-.12,y)); return join([[l.build({ cell:.027,box:[-.26,-.42,-.26,.26,.26,.42],shade:.55 })]]); };
+    l.rough((x,y,z)=>.022*(noise(x*22+4,y*13,z*22)-.5)*smooth(-.26,-.12,y)); return join([[l.build({ cell:.040,box:[-.26,-.42,-.26,.26,.26,.42],shade:.55 })]]); };
   const right=ear(GINGER);
   return { body:join([[body]]),head:join([[head]]),face:join(face),eyes:join(eyes),ears:[join([[right]]),join([[mirror(ear(CHOC))]])],front:leg(false,WHITE),hind:leg(true,GINGER) };
 }
 function cavy(parent) {
   model??=sculpt(); const wind={ uWind:{ value:0 },uT:{ value:0 } };
+  // Plukken: het reliëf van de vacht staat per beeldpunt in de belichting, zodat de huid zelf grof mag zijn.
+  const LOCK=`{ vec3 c=vFur; float w=(fn(vec3(c.x*2.6+5.,c.y*2.6,c.z*2.4)+40.)-.5)*1.8; vec2 a=vec2(c.x+w*.17+c.z*.10,c.y-w*.15); float h=(fn(vec3(a.x*LX+3.,a.y*LX,c.z*LZ+w)+40.)-.5)*LA+(fn(vec3(a*LX*2.2,c.z*LZ*2.2)+40.)-.5)*LA*.42;
+    vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float D=dot(sx,r1); normal=normalize(abs(D)*normal-sign(D)*(dFdx(h)*r1+dFdy(h)*r2)); }`, locks=(m,x,z,a)=>{ const old=m.onBeforeCompile; m.onBeforeCompile=(s,r)=>{ old(s,r); s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+LOCK.replaceAll('LX',x.toFixed(1)).replaceAll('LZ',z.toFixed(1)).replaceAll('LA',a.toFixed(4))); }; return m; };
   // Wind: de haren gaan plat naar achteren en de wangen klapperen.
   const blown=(m,flap,len)=>{ const old=m.onBeforeCompile; m.onBeforeCompile=(s,r)=>{ old(s,r); Object.assign(s.uniforms,wind); s.vertexShader='uniform float uWind, uT;\n'+s.vertexShader.replace('#include <project_vertex>',`{ ${flap} float gust=.7+.3*sin(uT*17.+position.z*7.+position.y*5.); transformed+=vec3(.02*sin(uT*23.+position.z*11.+position.y*6.),.03*sin(uT*19.+position.x*9.),-1.)*uWind*gust*vLayer*${len}; }\n#include <project_vertex>`); }; return m; };
   const all=new THREE.Group(), tilt=new THREE.Group(), body=new THREE.Group(), neck=new THREE.Group(); parent.add(all); all.add(tilt); tilt.add(body,neck);
-  const fur=coat(body,model.body,blown(pelt({ fluff:.105,grain:[54,54,13],comb:[.05,-.35,-1.0],layers:9 }),'',.10));
-  const skull=coat(neck,model.head,blown(pelt({ fluff:.062,grain:[70,70,26],comb:[0,-.12,-1.0],layers:8,bare:'smoothstep(.66,.46,position.z)*smoothstep(.075,.16,length(vec3(abs(position.x)-.292,position.y-.105,position.z-.43)))' }),'float ck=smoothstep(.12,.30,abs(position.x))*smoothstep(.10,-.10,position.y)*smoothstep(.62,.40,position.z); transformed+=ck*uWind*vec3(sign(position.x)*(.045+.050*sin(uT*21.+position.z*9.)),.030*sin(uT*17.+position.z*12.),-.10-.04*sin(uT*15.));',.055));
+  const fur=coat(body,model.body,locks(blown(pelt({ fluff:.105,grain:[54,54,13],comb:[.05,-.35,-1.0],layers:9 }),'',.10),15,3.6,.042));
+  const skull=coat(neck,model.head,locks(blown(pelt({ fluff:.062,grain:[70,70,26],comb:[0,-.12,-1.0],layers:8,bare:'smoothstep(.66,.46,position.z)*smoothstep(.075,.16,length(vec3(abs(position.x)-.292,position.y-.105,position.z-.43)))' }),'float ck=smoothstep(.12,.30,abs(position.x))*smoothstep(.10,-.10,position.y)*smoothstep(.62,.40,position.z); transformed+=ck*uWind*vec3(sign(position.x)*(.045+.050*sin(uT*21.+position.z*9.)),.030*sin(uT*17.+position.z*12.),-.10-.04*sin(uT*15.));',.055),17,8,.013));
   const solid=matte({ roughness:.62 }), face=new THREE.Mesh(model.face,solid), eyes=new THREE.Mesh(model.eyes,matte({ roughness:.5 })); neck.add(face,eyes);
-  const trousers=blown(pelt({ fluff:.062,grain:[64,22,64],comb:[0,-.75,-.45],layers:7,bare:'smoothstep(-.30,-.14,position.y)' }),'',.012), ears=[0,1].map(i=>{ const m=new THREE.Mesh(model.ears[i],solid); neck.add(m); return m; }), legs=[[-.27,.46,0],[.27,.46,0],[-.36,-.60,1],[.36,-.60,1]].map(([x,z,back])=>{ const m=coat(tilt,back?model.hind:model.front,trousers); m.position.set(x,back?-.23:-.25,z); m.scale.setScalar(back?1.12:1.18); if (x<0) m.scale.x*=-1; return m; });
-  const ghost=new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false }); for (const [g,p] of [[model.body,body],[model.head,neck]]) { const m=new THREE.Mesh(g,ghost); m.castShadow=true; p.add(m); } for (const m of [...ears,...legs]) m.castShadow=true; fur.receiveShadow=skull.receiveShadow=face.receiveShadow=true; for (const m of legs) m.receiveShadow=true;
+  const trousers=blown(pelt({ fluff:.062,grain:[64,22,64],comb:[0,-.75,-.45],layers:6,bare:'smoothstep(-.30,-.14,position.y)' }),'',.012), ears=[0,1].map(i=>{ const m=new THREE.Mesh(model.ears[i],solid); neck.add(m); return m; }), legs=[[-.27,.46,0],[.27,.46,0],[-.36,-.60,1],[.36,-.60,1]].map(([x,z,back])=>{ const m=coat(tilt,back?model.hind:model.front,trousers); m.position.set(x,back?-.23:-.25,z); m.scale.setScalar(back?1.12:1.18); if (x<0) m.scale.x*=-1; return m; });
+  const ghost=new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false }); for (const [g,p] of [[model.body,body],[model.head,neck]]) { const m=new THREE.Mesh(g,ghost); m.castShadow=true; p.add(m); } for (const m of ears) m.castShadow=true; for (const m of legs) { const g=new THREE.Mesh(m.geometry,ghost); g.castShadow=true; m.add(g); } fur.receiveShadow=skull.receiveShadow=face.receiveShadow=true; for (const m of legs) m.receiveShadow=true;
   return { all,tilt,body,neck,eyes,ears,legs,wind };
 }
 
 export function cavyLeap(root,kit,item) {
   const scene=root.parent, u=shared(); dome(root,SKY,u); scene.fog=null;
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight), yard=kit.group(root), space=kit.group(root);
-  sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0005; sun.shadow.radius=3; scene.add(sun.target);
+  sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0005; sun.shadow.radius=3; scene.add(sun.target);
   const clear=(x,z)=>!(x>-6&&x<.2&&Math.abs(z)<2.5);
   backgarden(yard,u,clear);
   const wood=airy(u,{ key:'plank',glsl:'vec4 a=texture2D(uGrit,vec2(vL.x*.06,vL.z*1.3)), b=texture2D(uGrit,vec2(vL.x*.35+floor(vL.z*1.612)*.37,vL.z*2.7+vL.y)); diffuseColor.rgb*=.66+.42*a.r+.30*b.a; diffuseColor.rgb*=1.-.3*smoothstep(.62,.74,b.g);' }), decks=[deck(3),deck(17)].map(g=>{ const m=new THREE.Mesh(g,wood); m.castShadow=m.receiveShadow=true; yard.add(m); return m; });
-  const pig=cavy(root), cat=sittingCat(yard,kit); cat.group.position.set(1.5,GROUND,-20.5); cat.group.scale.setScalar(3.1); cat.group.rotation.y=.35; { const pelts=[pelt({ fluff:.050,grain:[34,34,11],comb:[0,-.8,-.4],layers:4 }),pelt({ fluff:.034,grain:[46,46,20],comb:[0,-.3,-.8],layers:5,bare:'smoothstep(.40,.25,position.z)*smoothstep(.62,.5,abs(position.x))' })]; cat.group.children.filter(m=>m.isMesh&&!m.material.transparent).slice(0,2).forEach((m,i)=>{ const c=coat(m,m.geometry,pelts[i]); c.receiveShadow=true; if (i) cat.head=m; }); } cat.group.traverse(m=>{ if (m.isMesh&&!m.material.transparent) m.castShadow=m.receiveShadow=true; });
+  const pig=cavy(root), cat=sittingCat(yard,kit); { const m=cat.group.children.filter(m=>m.isMesh&&!m.material.transparent); m[0].geometry=thin(m[0].geometry,.075); m[1].geometry=thin(m[1].geometry,.052); } cat.group.position.set(1.5,GROUND,-20.5); cat.group.scale.setScalar(3.1); cat.group.rotation.y=.35; { const pelts=[pelt({ fluff:.050,grain:[34,34,11],comb:[0,-.8,-.4],layers:4 }),pelt({ fluff:.034,grain:[46,46,20],comb:[0,-.3,-.8],layers:5,bare:'smoothstep(.40,.25,position.z)*smoothstep(.62,.5,abs(position.x))' })]; cat.group.children.filter(m=>m.isMesh&&!m.material.transparent).slice(0,2).forEach((m,i)=>{ const c=coat(m,m.geometry,pelts[i]); c.receiveShadow=true; if (i) cat.head=m; }); } cat.group.traverse(m=>{ if (m.isMesh&&!m.material.transparent) m.castShadow=m.receiveShadow=true; });
 
   /* Ver weg: de aarde blijft achter, de maan schuift voorbij. */
   const time=u.uTime, earth=earthBall(space,60,SUN,time), moon=new THREE.Mesh(moonGeo(),new THREE.MeshStandardMaterial({ vertexColors:true,roughness:1 })), rock=new THREE.Mesh(new THREE.SphereGeometry(1,64,40),airy(u,{ key:'mars',options:{ vertexColors:false,roughness:1 },glsl:'vec4 a=texture2D(uGrit,vL.xy*.7+vL.z*.3), b=texture2D(uGrit,vL.zy*1.9+vL.x*.6); diffuseColor.rgb=mix(hex(168.,82.,52.),hex(232.,160.,106.),smoothstep(.3,.7,a.r*.6+b.g*.4))*(.8+.4*b.a);' })), far=new THREE.Mesh(deck(17),wood); space.add(moon,rock,far); moon.castShadow=false;

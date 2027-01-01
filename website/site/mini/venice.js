@@ -1,5 +1,5 @@
 // Venetië in gouden licht. Elk eiland van de gok ligt er echt, met huizen, kades en bruggen; de kanalen zijn de ruimte ertussen.
-// Zonder gok is er alleen de lagune: meerpalen, een lege gondel en ochtendnevel. Bij heel grote gokken is de hele planeet Venetië.
+// Zonder gok is er alleen de lagune: meerpalen, een lege gondel en ochtendnevel. Tot ver boven de duizend eilanden groeit de stad vlak door; pas daarna is de hele planeet Venetië.
 import * as THREE from 'three';
 import { matte } from '../studio.js';
 import { V, rnd, clamp } from '../worlds.js';
@@ -41,8 +41,8 @@ const bounds=(()=>{ let a=1e9,b=-1e9,c=1e9,d=-1e9; return Array.from({ length:MA
    Alle eilanden zitten in één vorm. Elk punt weet bij welk eiland het hoort, en wat voor vlak het is; ramen, dakpannen en stenen tekent de kleurkaart.
    Soort: 0 gevel, 1 pannendak, 2 effen, 3 baksteen, 4 lood, 5 balustrade, 6 kade, 7 tempelfront, 8 zuilengang, 9 groen, 10 plaveisel. */
 function city(from,to) {
-  const pos=[], nor=[], rgb=[], order=[], uvs=[], mat=[], index=[], c=new THREE.Color(), starts=[]; let id=0;
-  const face=(points,n,color,kind=2,uv,a=0,b=1,d=1)=>{ const base=pos.length/3; c.set(color); points.forEach((p,i)=>{ const m=n[0].length?n[i]:n, l=Math.hypot(...m); pos.push(...p); nor.push(m[0]/l,m[1]/l,m[2]/l); rgb.push(c.r,c.g,c.b); order.push(id); uvs.push(...(uv?uv[i]:[0,0])); mat.push(kind,a,b,d); }); for (let i=2; i<points.length; i++) index.push(base,base+i-1,base+i); };
+  const pos=[], nor=[], rgb=[], order=[], uvs=[], mat=[], index=[], sort=[], c=new THREE.Color(), starts=[]; let id=0, thin=0; // sort: per driehoek de kant waar hij heen kijkt, en of het fijn werk is
+  const face=(points,n,color,kind=2,uv,a=0,b=1,d=1)=>{ const base=pos.length/3; c.set(color); points.forEach((p,i)=>{ const m=n[0].length?n[i]:n, l=Math.hypot(...m); pos.push(...p); nor.push(m[0]/l,m[1]/l,m[2]/l); rgb.push(c.r,c.g,c.b); order.push(id); uvs.push(...(uv?uv[i]:[0,0])); mat.push(kind,a,b,d); }); { const m=n[0].length?n[0]:n, l=Math.hypot(...m); for (let i=2; i<points.length; i++) { index.push(base,base+i-1,base+i); sort.push(m[0]/l,m[1]/l,m[2]/l,thin); } } };
   // Een blok met een schilddak. a = draaiing, w/d = halve maten, bay = breedte van een raamvak.
   function house(x,z,a,w,d,y,h,wall,roof,{ kind=0,peak=.55,bay=.070,floor=.112,eave=.022,seed=rnd(x*31+z*17),front=false }={}) {
     const s=Math.sin(a), k=Math.cos(a), at=(u,v,q)=>[x+u*k+v*s,q,z-u*s+v*k], dir=(u,v,q=0)=>[u*k+v*s,q,-u*s+v*k], rows=Math.max(1,Math.round(h/floor));
@@ -56,7 +56,7 @@ function city(from,to) {
   function drum(x,z,y,h,r,R,color,n=8,kind=2,cols=n,rows=1) { for (let i=0; i<n; i++) { const a=tau*i/n, b=tau*(i+1)/n, N=q=>[Math.sin(q)*h,r-R,Math.cos(q)*h]; face([[x+Math.sin(a)*r,y,z+Math.cos(a)*r],[x+Math.sin(b)*r,y,z+Math.cos(b)*r],[x+Math.sin(b)*R,y+h,z+Math.cos(b)*R],[x+Math.sin(a)*R,y+h,z+Math.cos(a)*R]],[N(a),N(b),N(b),N(a)],color,kind,[[i*cols/n,0],[(i+1)*cols/n,0],[(i+1)*cols/n,rows],[i*cols/n,rows]],.5,cols,rows); } }
   // Een koepel met gladde normalen, een lantaarn en een gouden bol.
   function cupola(x,z,y,r,n,color='#8fa9a0') {
-    const base=pos.length/3, R=6; c.set(color); for (let k=0; k<=R; k++) for (let j=0; j<=n; j++) { const q=k/R*1.44, a=j/n*tau, s=Math.cos(q)**.9; pos.push(x+Math.sin(a)*s*r,y+Math.sin(q)*r*1.18,z+Math.cos(a)*s*r); nor.push(Math.sin(a)*Math.cos(q),Math.sin(q)*.9,Math.cos(a)*Math.cos(q)); rgb.push(c.r,c.g,c.b); order.push(id); uvs.push(j/n*12,k/R); mat.push(4,.5,1,1); if (k<R&&j<n) { const p=base+k*(n+1)+j, o=p+n+1; index.push(p,p+1,o,o,p+1,o+1); } }
+    const base=pos.length/3, R=6; c.set(color); for (let k=0; k<=R; k++) for (let j=0; j<=n; j++) { const q=k/R*1.44, a=j/n*tau, s=Math.cos(q)**.9; pos.push(x+Math.sin(a)*s*r,y+Math.sin(q)*r*1.18,z+Math.cos(a)*s*r); nor.push(Math.sin(a)*Math.cos(q),Math.sin(q)*.9,Math.cos(a)*Math.cos(q)); rgb.push(c.r,c.g,c.b); order.push(id); uvs.push(j/n*12,k/R); mat.push(4,.5,1,1); if (k<R&&j<n) { const p=base+k*(n+1)+j, o=p+n+1; index.push(p,p+1,o,o,p+1,o+1); const m=[Math.sin(a)*Math.cos(q),Math.sin(q),Math.cos(a)*Math.cos(q),0]; sort.push(...m,...m); } }
     const t=y+r*1.165; drum(x,z,t,r*.34,r*.17,r*.17,STONE,8,8,8); drum(x,z,t+r*.34,r*.24,r*.21,.002,color,8,4); drum(x,z,t+r*.56,r*.16,r*.035,.001,'#e8b850',5);
   }
   function tower(x,z,y,h,w,tall=1) { // een klokkentoren: baksteen, witte klokkenkamer, groene spits
@@ -71,7 +71,7 @@ function city(from,to) {
     for (const u of big?[-.22,.22]:[.20]) { const [px,pz]=at(u*s,-.30*s); drum(px,pz,y,.62*s,.045*s,.042*s,STONE,8,8,4,4); cupola(px,pz,y+.62*s,.052*s,8); }
   }
   const tree=(x,z,y,h,r,shade)=>{ const k=id?6:12; if (!id) drum(x,z,y,h*.12,r*.22,r*.2,'#6b4a34',6); drum(x,z,y+h*.08,h*.22,r*.55,r,shade,k,9); drum(x,z,y+h*.30,h*.36,r,r*.72,shade,k,9); drum(x,z,y+h*.66,h*.34,r*.72,.002,shade,k,9); };
-  const balcony=(x,z,a,w,y,out)=>{ const s=Math.sin(a), k=Math.cos(a), at=(u,v,q)=>[x+u*k+v*s,q,z-u*s+v*k], h=.030, n=Math.round(w*110); face([at(-w,out,y),at(w,out,y),at(w,out,y+h),at(-w,out,y+h)],[s,0,k],STONE,5,[[0,0],[n,0],[n,1],[0,1]]); face([at(-w,out,y),at(-w,0,y),at(w,0,y),at(w,out,y)].reverse(),[0,-1,0],'#c9b89a',2); face([at(-w,0,y+.004),at(w,0,y+.004),at(w,out,y+.004),at(-w,out,y+.004)].reverse(),[0,1,0],STONE,2); };
+  const balcony=(x,z,a,w,y,out)=>{ thin=1; const s=Math.sin(a), k=Math.cos(a), at=(u,v,q)=>[x+u*k+v*s,q,z-u*s+v*k], h=.030, n=Math.round(w*110); face([at(-w,out,y),at(w,out,y),at(w,out,y+h),at(-w,out,y+h)],[s,0,k],STONE,5,[[0,0],[n,0],[n,1],[0,1]]); face([at(-w,out,y),at(-w,0,y),at(w,0,y),at(w,out,y)].reverse(),[0,-1,0],'#c9b89a',2); face([at(-w,0,y+.004),at(w,0,y+.004),at(w,out,y+.004),at(-w,out,y+.004)].reverse(),[0,1,0],STONE,2); thin=0; };
 
   for (const [q0,lot] of lots(from,to).entries()) {
     const i=q0+from, { x,z,shape,near }=lot, quay=.062, mid=i<NEAR, fine=i<150, world=shape.map(([a,b])=>[x+a,z+b]); id=i; starts.push(index.length);
@@ -100,7 +100,7 @@ function city(from,to) {
         if (special==='tower'&&Math.hypot(px,pz)<.17) continue;
         house(x+px,z+pz,a,W,D,quay,h,wall,tint,{ seed:r,floor:.082,bay:.060 }); made++;
         if (fine&&nz>-.3&&r>.42&&r<.75&&W>.08) balcony(x+px,z+pz,a,W*.42,quay+.086,D+.020);
-        if (fine&&rnd(seed+21)>.45) { const cx=x+px+ux*W*.45-nx*D*.35, cz=z+pz+uz*W*.45-nz*D*.35; house(cx,cz,a,.016,.013,quay+h+.02,.070,'#d9a77c',null,{ kind:2 }); house(cx,cz,a,.023,.019,quay+h+.09,.020,'#c07a58',null,{ kind:2 }); }
+        if (fine&&rnd(seed+21)>.45) { const cx=x+px+ux*W*.45-nx*D*.35, cz=z+pz+uz*W*.45-nz*D*.35; thin=1; house(cx,cz,a,.016,.013,quay+h+.02,.070,'#d9a77c',null,{ kind:2 }); house(cx,cz,a,.023,.019,quay+h+.09,.020,'#c07a58',null,{ kind:2 }); thin=0; }
       }
     }
     if (mid&&!special&&radius>.3) house(x,z,rnd(i)*3,.10,.13,quay,.27+.13*rnd(i+6),WALLS[i%9],ROOFS[i%5],{ floor:.082,bay:.060 });
@@ -114,8 +114,17 @@ function city(from,to) {
     }
   }
   starts.push(index.length);
-  const geo=new THREE.BufferGeometry(); for (const [k,l,n] of [['position',pos,3],['normal',nor,3],['color',rgb,3],['aOrder',order,1],['aUv',uvs,2],['aMat',mat,4]]) geo.setAttribute(k,new THREE.Float32BufferAttribute(l,n)); geo.setIndex(index);
-  return { geo,starts,from,to };
+  const geo=new THREE.BufferGeometry(); for (const [k,l,n] of [['position',pos,3],['normal',nor,3],['color',rgb,3],['aOrder',order,1],['aUv',uvs,2],['aMat',mat,4]]) geo.setAttribute(k,new THREE.Float32BufferAttribute(l,n));
+  if (from) return { cells:split(geo,index,starts,from),from,to };
+  // Het binnenste stuk heeft lijsten na elkaar: alles, van verre, wat je van voren ziet, wat het water ziet, en wat de zon raakt.
+  const faces=(T,up)=>[-.45,0,.45].some(x=>[.1,.55].some(y=>T[0]*x+T[1]*y*up+T[2]*.85>-.03)), tests=[()=>1,T=>!T[3],T=>faces(T,1),T=>!T[3]&&T[1]<.95&&faces(T,-1),T=>!T[3]&&T[0]*KEY.x+T[1]*KEY.y+T[2]*KEY.z>-.12], all=[], lists=tests.map(ok=>{ const at=[]; for (let i=0; i<starts.length; i++) { at.push(all.length); if (i<starts.length-1) for (let q=starts[i]; q<starts[i+1]; q+=3) if (ok(sort.slice(q/3*4,q/3*4+4))) all.push(index[q],index[q+1],index[q+2]); } return at; });
+  geo.setIndex(all); return { geo,lists,from,to };
+}
+
+// De buitenwijken gaan in vakken, zodat wat achter de horizon ligt niet getekend wordt.
+function split(geo,index,starts,from) {
+  const cells=new Map(); for (let q=0; q<starts.length-1; q++) { const i=q+from, [x,z]=centre(i), r=Math.sqrt(i/MAX), a=Math.atan2(x,z)/tau+.5, key=Math.floor((r-.32)*5.9)*20+Math.floor(a*(r>.66?16:12)); if (!cells.has(key)) cells.set(key,{ list:[],at:[0],ids:[],spots:[] }); const c=cells.get(key); for (let k=starts[q]; k<starts[q+1]; k++) c.list.push(index[k]); c.at.push(c.list.length); c.ids.push(i); c.spots.push([x,z]); }
+  return [...cells.values()].map(c=>{ const g=new THREE.BufferGeometry(); for (const k in geo.attributes) g.setAttribute(k,geo.attributes[k]); g.setIndex(c.list); return { geo:g,at:c.at,ids:c.ids,spots:c.spots }; });
 }
 
 /* ---------- pleister, pannen en steen ---------- */
@@ -173,7 +182,9 @@ export function venice(root,kit,item) {
   /* Alles wat in het water spiegelt zit in één groep. */
   const solid=group(root), town=group(solid), moor=group(solid), water=sea(U), veil=mist(U,18); root.add(water,veil);
   const paint=plaster(U), ghost=new THREE.MeshDepthMaterial({ depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide }); ghost.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,U); sh.vertexShader=`${TOWN} ${BEND}\n`+sh.vertexShader.replace('#include <begin_vertex>',`${RISE} vec3 transformed=bend(home);`); };
-  const parts=[], build=(from,to)=>{ const part=city(from,to); part.mesh=new THREE.Mesh(part.geo,paint); part.mesh.customDepthMaterial=ghost; part.mesh.castShadow=part.mesh.receiveShadow=true; part.mesh.frustumCulled=false; town.add(part.mesh); parts.push(part); }; build(0,NEAR); // de buitenwijken komen pas als iemand zo hoog gokt
+  const parts=[], range=(part,k,amount)=>{ const at=part.lists[k]; part.geo.setDrawRange(at[0],at[clamp(Math.ceil(amount),0,NEAR)]-at[0]); };
+  const build=(from,to)=>{ const part=city(from,to); parts.push(part); for (const p of part.cells||[part]) { p.mesh=new THREE.Mesh(p.geo,paint); p.mesh.customDepthMaterial=ghost; p.mesh.receiveShadow=true; p.mesh.frustumCulled=false; town.add(p.mesh); }
+    if (!part.cells) { part.look=0; part.mesh.castShadow=true; part.mesh.onBeforeShadow=()=>range(part,4,s.n); part.mesh.onAfterShadow=()=>range(part,part.look,s.n); } }; build(0,NEAR); // de buitenwijken komen pas als iemand zo hoog gokt
 
   const lacquer=matte({ roughness:.42,side:THREE.DoubleSide }), boat=group(moor), hull=new THREE.Mesh(gondola(),lacquer); hull.castShadow=hull.receiveShadow=true; boat.add(hull);
   if (item.signs) for (const [x,mark] of [[-.95,'+'],[-.30,'×'],[.35,'÷'],[1.0,'=']]) { const p=plaque(x), s=kit.sign(boat,'#c99a48',mark,x,p.y,p.z,.155,.012); s.rotation.x=p.lean; } // goud snijwerk, alleen op het startscherm
@@ -187,31 +198,33 @@ export function venice(root,kit,item) {
     U.uEye.value.copy(c.position); const R=U.uR.value, D=U.uDown.value.set(-c.position.x,-R-c.position.y,-c.position.z); U.uLimb.value=Math.asin(Math.min(1,R/D.length())); D.normalize();
     if (U.uFlat.value<.01) return; r.getDrawingBufferSize(size); const w=Math.min(960,size.x>>1), h=Math.round(size.y*w/size.x); if (glass.width!==w||glass.height!==h) glass.setSize(w,h);
     const before=scene.onBeforeRender, auto=r.shadowMap.autoUpdate, alpha=r.getClearAlpha(), paper=scene.background, hide=[sky,water,veil].filter(o=>o.visible), lights=[hemi,sun,back]; scene.onBeforeRender=none; scene.background=null; r.shadowMap.autoUpdate=false; hide.forEach(o=>{ o.visible=false; }); solid.scale.y=-1; lights.forEach(l=>{ l.position.y*=-1; }); sun.target.position.y*=-1; sun.shadow.matrix.multiply(FLIP);
-    r.setClearAlpha(0); r.setRenderTarget(glass); r.clear(); r.render(scene,c); r.setRenderTarget(null); r.setClearAlpha(alpha);
+    range(parts[0],3,s.n); const away=[]; for (const c of parts[1]?.cells||[]) if (c.mesh.visible&&!c.front) away.push(c.mesh); if (s.n>700) away.push(parts[0].mesh); away.forEach(m=>{ m.visible=false; }); r.setClearAlpha(0); r.setRenderTarget(glass); r.clear(); r.render(scene,c); r.setRenderTarget(null); r.setClearAlpha(alpha); away.forEach(m=>{ m.visible=true; }); range(parts[0],parts[0].look,s.n);
     scene.onBeforeRender=before; scene.background=paper; r.shadowMap.autoUpdate=auto; hide.forEach(o=>{ o.visible=true; }); solid.scale.y=1; lights.forEach(l=>{ l.position.y*=-1; }); sun.target.position.y*=-1; scene.updateMatrixWorld(true);
   }
   const view=lens(scene,item,{ near:.2,far:1400,room:.95,after:reflect });
-  let n=0, first=true; const s={ n:0,l:0,on:0,x:bounds[0][0],z:bounds[0][1],r:bounds[0][2],far:0 }, at=V(), round=(x,y,z)=>{ const R=U.uR.value, r=Math.hypot(x,z), a=r/R, q=r>1e-5?(R+y)*Math.sin(a)/r:0; return at.set(x*q,(R+y)*Math.cos(a)-R,z*q); };
+  let n=0, first=true; const s={ n:0,l:0,on:0,x:bounds[0][0],z:bounds[0][1],r:bounds[0][2] }, at=V(), round=(x,y,z)=>{ const R=U.uR.value, r=Math.hypot(x,z), a=r/R, q=r>1e-5?(R+y)*Math.sin(a)/r:0; return at.set(x*q,(R+y)*Math.cos(a)-R,z*q); };
   return { width:6,height:4,dir:[.2,.3,1],look:[0,.4,0],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const lg=Math.log10(Math.max(1,n)), few=clamp(n,0,MAX), k=glide(dt,4), go=(key,to,q=k)=>{ s[key]+=(to-s[key])*q; if (Math.abs(to-s[key])<.0012) s[key]=to; };
-      const [bx,bz,br]=bounds[Math.max(1,Math.ceil(few))-1]; go('on',n?1:0,glide(dt,3)); go('l',lg); go('n',few,glide(dt,5)); go('x',bx); go('z',bz); go('r',br); go('far',n?smooth(3.38,5.3,lg):0); if (Math.abs(s.n-few)<.02) s.n=few;
+      const [bx,bz,br]=bounds[Math.max(1,Math.ceil(few))-1]; go('on',n?1:0,glide(dt,3)); go('l',lg); go('n',few,glide(dt,5)); go('x',bx); go('z',bz); go('r',br); if (Math.abs(s.n-few)<.02) s.n=few;
       if (few>NEAR&&parts.length===1) build(NEAR,MAX);
-      for (const { geo,starts,from,to } of parts) geo.setDrawRange(0,starts[clamp(Math.ceil(s.n),from,to)-from]);
-      const l=s.l, on=s.on, high=s.far, slim=smooth(1.05,.72,view.wide), hot=s.n>.01;
+      const l=s.l, on=s.on, high=smooth(3.62,5.4,s.l), slim=smooth(1.05,.72,view.wide), hot=s.n>.01;
       // Hoe groot de stad in beeld komt, en hoe bol de aarde is.
-      const span=mix(1.75,7.2,smooth(0,1.9,l)**.8)+3.4*smooth(1.9,2.7,l)+9*smooth(2.6,3.38,l), zoom=span/s.r, bow=2.2*smooth(2.15,3.38,l)**1.6, ball=bow>.004?span/bow:9000;
-      U.uTime.value=t; U.uAmount.value=s.n; U.uZoom.value=zoom; U.uR.value=ball; U.uHigh.value=smooth(.02,.42,high); U.uMist.value=1-on; U.uVeil.value=mix(.55,.16*(1-smooth(1.4,2.4,l)),on); veil.visible=U.uVeil.value>.01; U.uFlat.value=1-smooth(2.12,2.42,l); town.visible=hot; const turn=mix(.10,0,smooth(0,.6,l))+.035*Math.sin(t*.09)*smooth(.2,1,l)+.045*t*high; U.uPlace.value.set(s.x,s.z,Math.cos(turn),Math.sin(turn)); U.uWide.value=Math.min(Math.PI*ball*.999,420);
+      const span=mix(1.75,7.2,smooth(0,1.9,l)**.8)+3.4*smooth(1.9,2.7,l)+9*smooth(2.6,3.38,l), zoom=span/s.r, bow=2.2*smooth(3.09,3.42,l)**1.3, ball=bow>.004?span/bow:9000;
+      U.uTime.value=t; U.uAmount.value=s.n; U.uZoom.value=zoom; U.uR.value=ball; U.uHigh.value=smooth(.02,.42,high); U.uMist.value=1-on; U.uVeil.value=mix(.55,.16*(1-smooth(1.4,2.4,l)),on); veil.visible=U.uVeil.value>.01; U.uFlat.value=1-smooth(2.0,3.12,l); town.visible=hot; const turn=mix(.10,0,smooth(0,.6,l))+.035*Math.sin(t*.09)*smooth(.2,1,l)+.045*t*high; U.uPlace.value.set(s.x,s.z,Math.cos(turn),Math.sin(turn)); U.uWide.value=Math.min(Math.PI*ball*.999,420);
+
+      parts[0].look=l<3.12?2:1; range(parts[0],parts[0].look,s.n);
+      if (parts[1]) { const co=Math.cos(turn), si=Math.sin(turn), E=U.uEye.value, eh=Math.hypot(E.x,E.y+ball,E.z)||1, edge=ball/eh; for (const c of parts[1].cells) { let q=0, near=false; c.front=c.spots.some(([x,z],i)=>c.ids[i]<s.n&&co*(z-s.z)-si*(x-s.x)>s.r*.55); while (q<c.ids.length&&c.ids[q]<s.n) { if (!near) { const u=c.spots[q][0]-s.x, v=c.spots[q][1]-s.z, r=Math.hypot(u,v), a=r*zoom/ball; near=(Math.sin(a)*((co*u+si*v)*E.x+(co*v-si*u)*E.z)/r+Math.cos(a)*(E.y+ball))/eh>edge-.06; } q++; } c.mesh.visible=near; c.geo.setDrawRange(0,c.at[q]); } }
 
       // De gondel: eerst groot midden in beeld, daarna kleiner op de voorgrond.
-      const g=mix(1,mix(.33,.30,smooth(.3,1.6,l)),on), front=span*mix(1.06,.98,smooth(0,1.2,l)), px=mix(0,mix(.75,-.12*span,smooth(0,1,l)),on)*(1-.55*slim*on), pz=mix(0,front+.55,on), bob=.018*Math.sin(t*.9)*g;
-      moor.position.copy(round(px,0,pz)); moor.scale.setScalar(Math.max(1e-4,g*(1-smooth(2.40,2.62,l)))); moor.visible=l<2.62||high>.02; boat.position.set(.05*Math.sin(t*.31),bob/g-.01,.03*Math.sin(t*.23)); boat.rotation.set(.018*Math.sin(t*.8),mix(-.24,-.20,on)+.02*Math.sin(t*.27),.010*Math.sin(t*.66)); posts.visible=high<.02; rope.forEach(m=>{ m.visible=high<.02; });
+      const g=mix(1,mix(.33,.30,smooth(.3,1.6,l)),on), front=span*(mix(1.06,.98,smooth(0,1.2,l))+.14*smooth(2.3,3.1,l)), px=mix(0,mix(.75,-.12*span,smooth(0,1,l)),on)*(1-.55*slim*on), pz=mix(0,front+.55,on), bob=.018*Math.sin(t*.9)*g;
+      moor.position.copy(round(px,0,pz)); moor.scale.setScalar(Math.max(1e-4,g*(1-smooth(3.10,3.32,l)))); moor.visible=l<3.32||high>.02; boat.position.set(.05*Math.sin(t*.31),bob/g-.01,.03*Math.sin(t*.23)); boat.rotation.set(.018*Math.sin(t*.8),mix(-.24,-.20,on)+.02*Math.sin(t*.27),.010*Math.sin(t*.66)); posts.visible=high<.02; rope.forEach(m=>{ m.visible=high<.02; });
 
       const tilt=mix(.105,mix(.125,.30,smooth(0,1.9,l))+.05*smooth(1.25,.9,view.wide)*smooth(.6,1.9,l)+.06*smooth(2.4,3.38,l)+.10*high+.16*slim*smooth(.2,1.5,l),on); view.tilt=tilt; view.turn=mix(.05,0,on)*Math.cos(t*.05); view.used=0;
       const put=(x,y,z)=>{ const p=round(x,y,z); view.put(p.x,p.y,p.z); };
-      if (on<.999||l<2.7) { // de voorgrond blijft in beeld
+      if (on<.999||l<3.10) { // de voorgrond blijft in beeld
         const w=mix(mix(3.15,2.55,slim),2.5,on)*g; view.put(px-w,.5*g,pz); view.put(px+w,1.2*g,pz); view.put(px,mix(-.75,-.9,on)*g,pz+.8*g); if (on<.999) view.put(px,mix(2.75,3.7,slim)*g*(1-on)+.5*on,pz-.9*g); }
       if (on>.001) {
         const e=on, wide=Math.min(span*mix(.98,.90,smooth(.8,1.8,l)),ball*.74)*mix(1,.76,smooth(.64,.42,view.wide)*smooth(.6,1.6,l)); if (high<.999) for (let i=0; i<12; i++) { const a=i/12*tau, x=Math.sin(a)*wide, z=Math.cos(a)*wide, y=(z<.2*wide?.80:.45)*zoom*mix(1.05,.9,smooth(0,1,l)); put(x*e,y*e,z*e+pz*(1-e)); }
@@ -222,7 +235,7 @@ export function venice(root,kit,item) {
 
       U.uFog.value=mix(mix(17,60,on),46+span*5,smooth(.6,2,l)); U.uClose.value=view.dist*mix(.9,1.15,on);
       const reach=Math.max(3.4,Math.min(span*1.12,11)); if (sun.shadow.camera.right!==reach) { Object.assign(sun.shadow.camera,{ left:-reach,right:reach,top:reach,bottom:-reach }); sun.shadow.camera.updateProjectionMatrix(); }
-      sun.target.position.set(0,0,mix(0,span*.12,on)); sun.position.copy(sun.target.position).addScaledVector(KEY,32); for (const p of parts) p.mesh.castShadow=l<2.42;
+      sun.target.position.set(0,0,mix(0,span*.12,on)); sun.position.copy(sun.target.position).addScaledVector(KEY,32); sun.shadow.intensity=1-smooth(1.9,2.42,l); parts[0].mesh.castShadow=l<2.42; hull.castShadow=l<2.42;
       hemi.intensity=mix(1.35,1.45,on); sun.intensity=mix(2.7,3.4,on)+.4*high;
     } };
 }

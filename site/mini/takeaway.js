@@ -1,5 +1,5 @@
 // Twee dampende pizza's op een tafel in een pizzeria, laat op de avond. Elke bitcoin van de gok is één zware gouden munt.
-// Eerst stapels op de open klep, dan een berg die de tafel laat doorbuigen en over de vloer rolt, dan een drakenschat, en ten slotte een gouden planeet met de dozen bovenop.
+// Eerst stapels op de open klep, dan een berg die de tafel laat doorbuigen en een tapijt dat gelijkmatig over de vloer groeit, ver daarboven een drakenschat, en ten slotte een gouden planeet met de dozen bovenop.
 import * as THREE from 'three';
 import { matte } from '../studio.js';
 import { V, rnd, clamp } from '../worlds.js';
@@ -32,13 +32,15 @@ const spot=(i,o)=>{ // zet het hulpvoorwerp op zijn plek; geeft terug hoe licht 
 const lean=(x,z,s,wild,i)=>{ const y=Math.max(0,field(x,z,s)), d=v=>Math.max(-1.2,Math.min(1.2,(y-(v<0?y:v))/2)); return N.set(d(field(x+2,z,s))+(rnd(i+5)-.5)*wild,1,d(field(x,z+2,s))+(rnd(i+9)-.5)*wild).normalize(); };
 
 /* ---------- schat en planeet ----------
-   Boven de twaalfduizend tekenen we alleen de buitenste laag. u loopt van 0 bovenop tot 1 aan de rand of de zuidpool. */
+   Boven de twaalfduizend tekenen we alleen de buitenste laag. Tot honderdduizend ligt het goud op en om de tafel; pas daarna rijst er een berg onder. u loopt van 0 bovenop tot 1 aan de rand of de zuidpool. */
 const BALL=230, DESK=3700;
+// Hoeveel lagen munten er op een plek van de vloer liggen; onder het blad kruipt het langzaam naar binnen.
+const carpet=(x,z,l)=>{ const k=clamp((l-4.08)/.92), side=Math.max(0,Math.abs(x)-WIDE), out=Math.max(0,z-46), deep=Math.min(46-z,WIDE-Math.abs(x),z+110), rough=.75+.5*Math.sin(x*.071+1.3*Math.sin(z*.053))*Math.sin(z*.083+x*.021); return mix(1.25,4.6,k)*rough*Math.exp(-(out/95+side/75)*mix(1.25,.55,k))*(deep>0?mix(Math.exp(-deep/16),1,k*k*.8):1); };
 function hoard(n,l) {
-  const R=wide(n-10500)*1.18, H=R*K*1.1, g=smooth(5.7,6.7,l), grow=mix(1,2.7,smooth(5,6.7,l)), RR=Math.max(R,170), floor=(x,z)=>FLOOR+H*hill(Math.hypot(x,z-HEART)/R), box=Math.max(0,floor(0,-10)-1.5), top=Math.max(box,FLOOR+H), out=floor(WIDE,FRONT)>1;
-  const high=(x,z,pad=0)=>{ const f=floor(x,z); if (f<=0&&!out) return f; const d=away(x,z,grow,pad); return Math.min(f,box+(d<=0?-1.2-pad*.3:lift(x,z,d))); };
+  const S=wide(n-10500)*1.18, R=Math.max(1,wide(n-1e5)*1.18*smooth(4.95,5.5,l)), H=R*K*1.1, g=smooth(5.7,6.7,l), grow=mix(1,2.7,smooth(5,6.7,l)), RR=Math.max(R,170), layer=(x,z)=>carpet(x,z,l), floor=(x,z)=>FLOOR+Math.max(H*hill(Math.hypot(x,z-HEART)/R),(layer(x,z)-.9)*2.3), box=Math.max(0,floor(0,-10)-1.5), top=Math.max(box,FLOOR+H), out=floor(WIDE,FRONT)>1;
+  const high=(x,z,pad=0)=>{ const f=pad?floor(x,z):Math.max(FLOOR+.4,floor(x,z)); if (f<=0&&!out) return f; const d=away(x,z,grow,pad); return Math.min(f,box+(d<=0?-1.2-pad*.3:lift(x,z,d))); };
   const at=(u,a,v,pad=0)=>{ const r=RR*Math.sqrt(u), x=Math.sin(a)*r, z=HEART+Math.cos(a)*r, y=high(x,z,pad); if (!g) return v.set(x,y,z); const b=Math.acos(1-2*u), s=Math.sin(b)*BALL; return v.set(mix(x,Math.sin(a)*s,g),mix(y,top-BALL+Math.cos(b)*BALL,g),mix(z,HEART+Math.cos(a)*s,g)); };
-  return { R,H,g,top,at,high,grow,box,out,floor };
+  return { R,H,S,layer,g,top,at,high,grow,box,out,floor };
 }
 
 const SKY=`uniform sampler2D uGrit; uniform float uSpace, uTime; ${HEX} vec3 heaven(vec3 d){
@@ -82,8 +84,8 @@ export function takeaway(root,kit,item) {
   function heap(n,l) {
     const key=l.toFixed(2); if (mode===key) return; mode=key; drawn=-1; const h=hoard(n,l), { g,at }=h, size=mix(1,2.05,smooth(4.3,6.7,l))*(h.out?1:1.07), sink=.9*size, total=h.out?11000:9000;
     for (let i=0; i<=RINGS; i++) for (let j=0; j<=SPAN; j++) { const u=(i/RINGS)**1.7, a=j/SPAN*tau; at(Math.min(1,u),a,A,5+h.R*.03); const q=i*(SPAN+1)+j; P.setXYZ(q,A.x,A.y-sink,A.z); Q.setXY(q,A.x*.016+A.y*.004,A.z*.016+A.y*.009); } P.needsUpdate=Q.needsUpdate=true; core.computeVertexNormals();
-    for (let i=0; i<total; i++) { if (i<DESK&&!h.out) { let x=0, z=0, y=-1; for (let t=0; t<8&&y<0; t++) { x=(((i*.7548776662+t*.317)%1)*2-1)*(WIDE-1); z=BACK+1+((i*.5698402910+t*.531)%1)*(FRONT-BACK-2); y=field(x,z,LAST); } const f=h.high(x,z); if (y>=0&&f<y) { lean(x,z,LAST,.62,i); o.scale.setScalar(1); o.position.set(x,Math.max(.62,y+(rnd(i+3)-.35)*.6),z); o.quaternion.setFromUnitVectors(UP,N).multiply(TURN.setFromAxisAngle(UP,i*1.7)); put(i,.80+.24*rnd(i+13)); continue; } }
-      const u=(i*.7548776662+.01)%1, a=(i*.5698402910)%1*tau, e=.004; at(u,a,A); at(Math.min(1,u+e),a,B).sub(A); at(u,a+.03,C).sub(A); D.crossVectors(B,C); if (D.lengthSq()<1e-9) D.set(0,1,0); D.normalize(); if (h.box<=0&&g<=0&&away(A.x,A.z)<=0) A.y=Math.min(A.y,-9); if (g<.5?D.y<0:D.dot(C.set(A.x,A.y-(h.top-BALL),A.z-HEART))<0) D.negate(); if (D.y*.39+D.z*.92<-.12||!g&&A.z<-98&&A.y<-20) { hue[i]=0; continue; } D.x+=(rnd(i+5)-.5)*.75; D.y+=(rnd(i+7)-.5)*.35; D.z+=(rnd(i+9)-.5)*.75; D.normalize(); o.position.copy(A).addScaledVector(D,(rnd(i+3)-.45)*size); o.quaternion.setFromUnitVectors(UP,D).multiply(TURN.setFromAxisAngle(UP,i*1.7)); o.scale.setScalar(size); put(i,.80+.24*rnd(i+13)); }
+    for (let i=0; i<total; i++) { if (i<DESK&&!h.out) { let x=0, z=0, y=-1; for (let t=0; t<8&&y<0; t++) { x=(((i*.7548776662+t*.317)%1)*2-1)*(WIDE-1); z=BACK+1+((i*.5698402910+t*.531)%1)*(FRONT-BACK-2); y=field(x,z,LAST); } const f=h.high(x,z), rim=Math.hypot(x/1.12,(z-HEART)/.95)/LAST; if (y>=0&&f<y) { if (rnd(i+31)>mix(clamp((1.02-rim)/.22),1,smooth(4.08,5,l))) { hue[i]=0; continue; } lean(x,z,LAST,.62,i); o.scale.setScalar(1); o.position.set(x,Math.max(.62,y+(rnd(i+3)-.35)*.6),z); o.quaternion.setFromUnitVectors(UP,N).multiply(TURN.setFromAxisAngle(UP,i*1.7)); put(i,.80+.24*rnd(i+13)); continue; } }
+      const u=(i*.7548776662+.01)%1, a=(i*.5698402910)%1*tau, e=.004; at(u,a,A); if (!g&&A.y<FLOOR+4&&rnd(i+21)>h.layer(A.x,A.z)&&Math.hypot(A.x,A.z-HEART)>h.R) { hue[i]=0; continue; } at(Math.min(1,u+e),a,B).sub(A); at(u,a+.03,C).sub(A); D.crossVectors(B,C); if (D.lengthSq()<1e-9) D.set(0,1,0); D.normalize(); if (h.box<=0&&g<=0&&away(A.x,A.z)<=0) A.y=Math.min(A.y,-9); if (g<.5?D.y<0:D.dot(C.set(A.x,A.y-(h.top-BALL),A.z-HEART))<0) D.negate(); if (D.y*.39+D.z*.92<-.12||!g&&A.z<-98&&A.y<-20) { hue[i]=0; continue; } D.x+=(rnd(i+5)-.5)*.75; D.y+=(rnd(i+7)-.5)*.35; D.z+=(rnd(i+9)-.5)*.75; D.normalize(); o.position.copy(A).addScaledVector(D,(rnd(i+3)-.45)*size); o.quaternion.setFromUnitVectors(UP,D).multiply(TURN.setFromAxisAngle(UP,i*1.7)); o.scale.setScalar(size); put(i,.80+.24*rnd(i+13)); }
     laid=0; flush(total); return h;
   }
 
@@ -108,7 +110,7 @@ export function takeaway(root,kit,item) {
       // Kader: eerst de twee dozen, dan de tafel, dan de vloer, dan de berg, dan de planeet.
       const slim=smooth(1.05,.72,view.wide), thin=smooth(.82,.48,view.wide), out=smooth(3.05,3.95,l), far=smooth(4.05,4.6,l); view.tilt=mix(mix(.42,.60,slim),mix(.40,.56,thin),out)*(1-.2*g)+.06*far*(1-g); view.turn=.035*Math.sin(t*.16)+(g>.5?0:0); view.used=0;
       if (g<.999) { const w=mix(41+15*smooth(2.24,2.44,l),mix(mix(88,74,slim),47,thin),out), low=mix(0,FLOOR+27,out), y=boxes[0].g.position.y; view.put(-w,mix(4,-2,out),mix(-28,-20,out)); view.put(w,mix(4,-2,out),mix(-28,-20,out)); const v=mix(80,40,thin); view.put(-mix(38,v,out),low,mix(46,70,out)); view.put(mix(38,v,out),low,mix(46,70,out)); view.put(0,Math.max(mix(24,12,slim),y+22),-30);
-        if (big) { const R=Math.min(h.R,300)*mix(.9,.78,far)*mix(1,.55,thin); view.put(-R,FLOOR+10,HEART+R*.25); view.put(R,FLOOR+10,HEART+R*.25); view.put(0,FLOOR,HEART+R*.8); view.put(0,Math.max(4,h.top)+32,-14); } }
+        if (big) { const R=Math.min(h.S,300)*mix(.9,.78,far)*mix(1,.55,thin); view.put(-R,FLOOR+10,HEART+R*.25); view.put(R,FLOOR+10,HEART+R*.25); view.put(0,FLOOR,HEART+R*.8); view.put(0,Math.max(4,h.top)+32,-14); } }
       if (g>0) { const Cc=Math.cos(view.tilt), Ss=Math.sin(view.tilt), r=BALL*mix(.8,1.06,g), y0=h.top-BALL; for (let i=0; i<8; i++) { const a=i/8*tau; view.put(Math.cos(a)*r,y0+Math.sin(a)*r*Cc,HEART-Math.sin(a)*r*Ss); } view.put(0,h.top+30*grow,0); }
       const reach=big?mix(150,330,smooth(4.2,5.8,l)):mix(62,120,out); if (sun.shadow.camera.right!==reach) { Object.assign(sun.shadow.camera,{ left:-reach,right:reach,top:reach,bottom:-reach }); sun.shadow.camera.updateProjectionMatrix(); }
       sun.target.position.set(0,big?-30:-10,8); sun.position.copy(sun.target.position).addScaledVector(KEY,360); hemi.intensity=mix(.75,1.0,g); sun.intensity=mix(2.7,3.0,g);

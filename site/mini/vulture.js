@@ -20,7 +20,7 @@ function crag() {
   const c=new Body('#8f8a80',.05); c.slab([.02,-.20,.02],[.74,.40,.60],.05,{ rot:[.05,.3,-.03] }).slab([-.16,-.62,-.05],[.98,.74,.86],.05,{ rot:[-.10,.7,.10] }).slab([.24,-1.10,.0],[1.25,.90,1.10],.05,{ rot:[.12,-.3,-.08] }).slab([-.12,-2.1,-.1],[1.9,1.5,1.6],.06,{ rot:[.0,.4,.06] }).slab([.45,-.70,.36],[.46,.50,.42],.04,{ rot:[.3,.5,.2] });
   const plane=(x,y,z,s,q)=>{ const u=x/s+.5*noise(x*3,y*3,z*3+q), v=y/s*1.3+.5*noise(x*3+9,y*3,z*3+q), w=z/s, i=Math.floor(u), j=Math.floor(v), k=Math.floor(w), r=n=>noise(i*1.37+n+q,j*1.71+n,k*1.93+q)-.5; return s*((u-i-.5)*r(3)+(v-j-.5)*r(11)+(w-k-.5)*r(19)+r(27)*.35); };
   c.rough((x,y,z)=>smooth(.02,-.10,y)*(plane(x*.9+y*.3,y*.95-x*.3,z,.34,1)*.55+plane(z,x,y,.13,7)*.40)+(noise(x*9,y*9,z*9)-.5)*.020);
-  const g=c.build({ cell:.031,box:[-1.15,-2.5,-1.0,1.25,.10,1.0],shade:.7,reach:7 }), P=g.attributes.position, N=g.attributes.normal, C=g.attributes.color;
+  const g=c.build({ cell:.040,box:[-1.15,-2.5,-1.0,1.25,.10,1.0],shade:.7,reach:7 }), P=g.attributes.position, N=g.attributes.normal, C=g.attributes.color;
   for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), n=noise(x*5,y*5,z*5)*.6+noise(x*17,y*17,z*17)*.4, m=smooth(.52,.60,noise(x*3.1+4,y*3.1,z*3.1))*smooth(.1,.7,N.getY(i)), l=smooth(.60,.64,noise(x*11,y*11+3,z*11)); const k=.68+.55*n; let c3=[C.getX(i)*k*1.03,C.getY(i)*k,C.getZ(i)*k*.96]; c3=c3.map((v,j)=>v+([.13,.17,.045][j]*(.6+.8*n)-v)*m*.75); c3=c3.map((v,j)=>v+([.62,.42,.12][j]*k-v)*l*.42); C.setXYZ(i,...c3); }
   return g;
 }
@@ -44,7 +44,7 @@ export function highFlyer(root,kit,item) {
       #include <colorspace_fragment>
     }` })); moon.visible=false; root.add(moon);
   // De vogel.
-  const w=coat(), { skin,shade }=plumage(w), bird=kit.group(root), body=new THREE.Mesh(shapes.body,skin), head=kit.group(bird), skull=new THREE.Mesh(shapes.head,skin); for (const m of [body,skull]) { m.castShadow=m.receiveShadow=true; m.customDepthMaterial=shade; m.frustumCulled=false; } bird.add(body); head.add(skull); bird.rotation.order='YXZ'; head.rotation.order='YXZ';
+  const w=coat(), { skin,shade }=plumage(w), bird=kit.group(root), body=new THREE.Mesh(shapes.body,skin), head=kit.group(bird), skull=new THREE.Mesh(shapes.head,skin); for (const m of [body,skull]) { m.castShadow=m.receiveShadow=true; m.customDepthMaterial=shade; m.frustumCulled=false; const g=m.geometry; m.onBeforeShadow=()=>g.setDrawRange(g.userData.fluff,Infinity); m.onAfterShadow=()=>g.setDrawRange(0,Infinity); } bird.add(body); head.add(skull); bird.rotation.order='YXZ'; head.rotation.order='YXZ';
   const rock=new THREE.Mesh(shapes.crag,stony(u)); rock.castShadow=rock.receiveShadow=true; rock.rotation.y=-.5; root.add(rock);
   const glass=new THREE.Mesh(new THREE.SphereGeometry(.150,48,32),new THREE.ShaderMaterial({ transparent:true,depthWrite:false,vertexShader:'varying vec3 n, v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',fragmentShader:`varying vec3 n, v; void main(){ vec3 N=normalize(n); float f=pow(1.-max(dot(N,normalize(v)),0.),2.6); vec2 q=N.xy; float w=smoothstep(.03,.0,max(abs(q.x+.42)-.17,abs(q.y-.46)-.19))*smoothstep(.0,.03,min(abs(q.x+.42),abs(q.y-.46))-.012); float c=smoothstep(.07,.0,abs(length(q)-.82))*smoothstep(.1,.7,q.x)*smoothstep(.3,-.4,q.y); gl_FragColor=vec4(vec3(.90,.96,1.),.05+.70*f+w*.50+c*.30);
     #include <colorspace_fragment>

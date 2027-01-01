@@ -1,12 +1,9 @@
-// De levensgrote auto van bouwstenen. Elke kilometer per uur trekt één los steentje mee in de slipstroom.
+// De levensgrote auto van bouwstenen, met de neus naar +x. Het beeld eromheen staat in brickspeed.js.
 import * as THREE from 'three';
-import { rnd, clamp } from '../worlds.js';
+import { rnd } from '../worlds.js';
 import { Clay, join } from '../clay.js';
-import { matte, blot } from '../studio.js';
+import { slow } from '../slow.js';
 import { tau } from './kit.js';
-import { mood, follow } from './growth.js';
-import { smooth } from './diorama.js';
-import { tamed } from './flow.js';
 
 const col=c=>new THREE.Color(c), P=.092, H=.0552; // noppenmaat en hoogte van een platte steen, in de echte verhouding
 const AXLE=[-1.40,1.36], WHEEL=.345;
@@ -34,15 +31,15 @@ function shade(x,y,z) {
   if (x>-1.0&&x<-.30&&w>.82&&y>.30&&y<.58) return DARK;
   return BODY;
 }
-function build() {
+function* build() {
   const f=body(), X=50, Y=22, Z=22, at=(i,j,k)=>[(i-(X-1)/2)*P,.115+j*H+H/2,(k-(Z-1)/2)*P], solid=new Uint8Array(X*Y*Z), id=(i,j,k)=>i+X*(j+Y*k), full=(i,j,k)=>i>=0&&j>=0&&k>=0&&i<X&&j<Y&&k<Z&&solid[id(i,j,k)];
-  for (let k=0; k<Z; k++) for (let j=0; j<Y; j++) for (let i=0; i<X; i++) solid[id(i,j,k)]=f.distance(...at(i,j,k))<.012?1:0;
+  for (let k=0; k<Z; k++) { for (let j=0; j<Y; j++) for (let i=0; i<X; i++) solid[id(i,j,k)]=f.distance(...at(i,j,k))<.012?1:0; if (k%3===2) yield; }
   const bricks=[], studs=[], used=new Uint8Array(solid.length);
   const skin=(i,j,k)=>full(i,j,k)&&!(full(i+1,j,k)&&full(i-1,j,k)&&full(i,j+1,k)&&full(i,j-1,k)&&full(i,j,k+1)&&full(i,j,k-1));
-  for (let j=0; j<Y; j++) for (let k=0; k<Z; k++) for (let i=0; i<X; i++) {
+  for (let j=0; j<Y; j++) { if (j%6===0) yield; for (let k=0; k<Z; k++) for (let i=0; i<X; i++) {
     if (used[id(i,j,k)]||!skin(i,j,k)) continue; const c=shade(...at(i,j,k)), most=1+Math.floor(rnd(i*3+j*17+k*31)*4); let n=1; while (n<most&&i+n<X&&skin(i+n,j,k)&&!used[id(i+n,j,k)]&&shade(...at(i+n,j,k))===c) n++;
     for (let q=0; q<n; q++) { used[id(i+q,j,k)]=1; if (!full(i+q,j+1,k)) { const [x,y,z]=at(i+q,j,k); studs.push([x,y+H/2,z,c]); } } const [x,y,z]=at(i,j,k); bricks.push([x+(n-1)*P/2,y,z,n,c]);
-  }
+  } }
   return { bricks,studs };
 }
 const jitter=(c,i)=>{ const k=.90+.18*rnd(i*7+3); return new THREE.Color(c).multiplyScalar(k); };
@@ -63,42 +60,13 @@ function wheel() {
 const loose=()=>{ const L=[[new THREE.BoxGeometry(P*3,H*2.6,P*2),'#ffffff']]; for (const x of [-1,0,1]) for (const z of [-.5,.5]) L.push([new THREE.CylinderGeometry(.029,.029,.024,8).translate(x*P,H*1.3+.012,z*P),'#ffffff']); return join(L); };
 const LOOSE=[BODY,HOT,'#fff1dc','#262b38',BODY,'#f2b430'];
 
-let shapes;
-export function brickCar(root,kit) {
-  shapes ??= { ...build(),extras:extras(),wheel:wheel(),loose:loose() };
-  mood(root,{sky:1.35,key:2.9,rim:2.6,from:[4,9,7]});
-  const { group,mesh }=kit, all=group(root,0,-1.05,0), car=group(all), O=new THREE.Object3D(), cube=new THREE.BoxGeometry(1,1,1), lac=()=>new THREE.MeshPhongMaterial({shininess:70,specular:'#4a4a4a'});
-  const put=(geo,list,pose)=>{ const m=new THREE.InstancedMesh(geo,lac(),list.length); m.frustumCulled=false; list.forEach((q,i)=>{ O.rotation.set(0,0,0); O.scale.setScalar(1); pose(q); O.updateMatrix(); m.setMatrixAt(i,O.matrix); m.setColorAt(i,jitter(q.at(-1),i)); }); car.add(m); return m; };
-  put(cube,shapes.bricks,([x,y,z,n])=>{ O.position.set(x,y,z); O.scale.set(n*P-.0065,H-.005,P-.0065); });
-  put(new THREE.CylinderGeometry(.0285,.0285,.022,9),shapes.studs,([x,y,z])=>O.position.set(x,y+.010,z));
-  const skin=matte({roughness:.5}); mesh(car,shapes.extras,skin); const wheels=[]; for (const x of AXLE) for (const s of [-1,1]) { const g=group(all,x,WHEEL,s*.80); if (s<0) g.rotation.y=Math.PI; wheels.push([mesh(g,shapes.wheel,skin),s]); }
-  // De weg: een grondplaat met noppen die bij snelheid tot strepen uitvloeien.
-  const RX=15, road=group(all), base=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{run:{value:0},speed:{value:0}},vertexShader:'varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 p;uniform float run,speed;
-      float hh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
-      void main(){ vec2 q=vec2(p.x+run,p.y)/.184; vec2 c=fract(q)-.5; float w=fwidth(q.y)*1.2, far=smoothstep(.25,.7,w);
-        float dot0=1.-smoothstep(.29-w,.31+w,length(c)), rim=dot0*smoothstep(-.35,.35,c.y*.8-c.x*.5), line=1.-smoothstep(.27-w,.33+w,abs(c.y)); float k=speed; float s=mix(dot0,line,k);
-        vec3 col=vec3(.066,.078,.112); col+=s*vec3(.030,.034,.044)*(1.-far)+(1.-k)*(dot0*.055-rim*.045)*(1.-far)+k*line*.035*hh(vec2(floor(q.y),3.))*(1.-far);
-        float lane=smoothstep(.055+w*.1,.045,abs(abs(p.y)-1.42)); float dash=mix(step(fract((p.x+run)/2.2),.52),.55,smoothstep(.2,.9,k)); col=mix(col,vec3(.93,.91,.85),lane*dash);
-        float a=(1.-smoothstep(.55,1.,length(p/vec2(${RX.toFixed(1)},4.2)))); gl_FragColor=vec4(col,a);
-        #include <colorspace_fragment>
-      }`}); mesh(road,new THREE.PlaneGeometry(2*RX,8.4).rotateX(-Math.PI/2),base).renderOrder=-2;
-  const under=blot(all,2.75,1.25,'#05070f',.85,.008);
-  const EXACT=1200, MOST=2600, swarm=new THREE.InstancedMesh(shapes.loose,new THREE.MeshPhongMaterial({vertexColors:true,shininess:70,specular:'#4a4a4a'}),MOST); swarm.count=0; swarm.frustumCulled=false; all.add(swarm); for (let i=0; i<MOST; i++) swarm.setColorAt(i,jitter(LOOSE[i%6],i));
-  const count=follow(5); let run=0, spin=0, fit=0, mid=0;
-  return {
-    height:6.0,width:7.6,look:[0,.05,0],dir:[4.6,3.5,8.2],halo:'#91e7ff',
-    set:n=>count.set(tamed(n,EXACT,MOST)),
-    update(t,dt) {
-      const n=count.step(dt), v=Math.min(n,420)/3.6, k=smooth(.7,2.7,Math.log10(1+n)), first=!fit, g=dt&&!first?1-Math.exp(-dt*6):1;
-      run=(run+v*dt*.55)%1000; spin-=Math.min(v*dt/WHEEL,.9); base.uniforms.run.value=run%2.2*1; base.uniforms.speed.value=smooth(.9,2.6,Math.log10(1+n));
-      for (const [w,s] of wheels) w.rotation.z=spin*s; car.position.y=(n?.006*Math.sin(t*41)*k:0)+.0; car.rotation.z=-.010*k;
-      // De slipstroom: hoe harder, hoe langer en wijder de staart met steentjes.
-      const long=1.1+4.6*smooth(0,2.9,Math.log10(1+n)), broad=.35+.95*smooth(.5,3,Math.log10(1+n)); swarm.count=Math.ceil(n);
-      for (let i=0; i<swarm.count; i++) { const seed=(i*.61803+.13)%1, q=(seed+t*(.10+.16*k)*(.8+.4*rnd(i+3)))%1, a=i*2.4+t*(.5+.6*rnd(i+8)), r=broad*(.22+.78*q)*Math.sqrt(rnd(i+21)), born=smooth(0,.05,q)*smooth(1,.93,q)*clamp(n-i);
-        O.position.set(-2.32-long*q**1.15,Math.max(.10,.62+.55*q*broad+Math.cos(a)*r*.75),Math.sin(a)*r*1.05); O.rotation.set(i+t*(1.2+rnd(i)),i*1.7+t*1.1,i*2.3+t*(.9+rnd(i+5))); O.scale.setScalar(born*(n>300?1-.35*smooth(300,2600,n):1.15)+1e-4); O.updateMatrix(); swarm.setMatrixAt(i,O.matrix); }
-      swarm.instanceMatrix.needsUpdate=true;
-      const back=n?long*.92:0, span=4.9+back*.80, goal=7.5/Math.max(5.9,span+.6), to=(back*.80)/2-.05; fit+=(goal-fit)*g; mid+=(to-mid)*g; all.scale.setScalar(fit); all.position.x=mid*fit*.92; all.position.z=0; all.rotation.y=.05*Math.sin(t*.4); under.visible=true;
-    },
-  };
+// De losse onderdelen voor het beeld: stenen [x,y,z,noppen,kleur], noppen [x,y,z,kleur], vaste delen, wiel en vliegend steentje.
+export const brickModel=slow(function*() { const b=yield* build(); yield; const e=extras(); yield; const w=wheel(); yield; const l=loose(), q=frame(); return { ...b,extras:e,wheel:w,loose:l,frame:q }; });
+export { AXLE, WHEEL, LOOSE, jitter, P, H };
+// Wat er onder de steentjes zit: bodem, motorblok, twee stoelen en een stuur.
+function frame() {
+  const L=[], box=(w,h,d,x,y,z,c,rz=0)=>L.push([new THREE.BoxGeometry(w,h,d).rotateZ(rz).translate(x,y,z),c]), rod=(a,b,r,c)=>L.push([new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(...a),new THREE.Vector3(...b)),1,r,8),c]);
+  box(3.9,.06,1.25,0,.20,0,'#4a5060'); for (const s of [-1,1]) { rod([-2.0,.30,s*.50],[2.0,.30,s*.50],.045,'#8d96a3'); rod([-.95,.30,s*.50],[-.62,.92,s*.38],.032,'#8d96a3'); rod([-.62,.92,s*.38],[.10,.94,s*.38],.032,'#8d96a3'); rod([.10,.94,s*.38],[.80,.36,s*.48],.032,'#8d96a3'); }
+  rod([-.62,.92,-.38],[-.62,.92,.38],.032,'#8d96a3'); box(.72,.34,.62,-1.30,.44,0,'#5d6675'); for (let i=0; i<4; i++) for (const s of [-1,1]) L.push([new THREE.CylinderGeometry(.055,.055,.18,10).rotateX(s*.5).translate(-1.52+i*.15,.66,s*.16),'#f2b430']); for (const s of [-1,1]) { box(.44,.10,.36,-.20,.30,s*.26,'#2b3140'); box(.10,.52,.36,-.44,.54,s*.26,'#2b3140',.22); }
+  L.push([new THREE.TorusGeometry(.13,.022,8,20).rotateY(Math.PI/2).rotateZ(-.4).translate(.32,.62,.26),'#1a1d26']); for (const x of AXLE) rod([x,WHEEL,-.72],[x,WHEEL,.72],.05,'#8d96a3'); return join(L);
 }

@@ -22,7 +22,7 @@ const n3=(x,z,f,s)=>noise(x*f+s,s*1.7,z*f+9);
 const DOUGH=col('#e9ab55'), PALE=col('#f8dda6'), BAKED=col('#b9652a'), CHAR=col('#43200f'), SAUCE=col('#c2280f'), CHEESE=col('#ffd566'), MILK=col('#fff8e6'), TOAST=col('#dd8428');
 export function pie(kind) {
   const s=kind*31+3, pools=kind?[]:Array.from({length:12},(_,i)=>{ const a=i*2.4+.4, r=Math.sqrt((i+.4)/12)*11.2; return [Math.sin(a)*r,Math.cos(a)*r,1.8+1.2*rnd(i+4)]; });
-  const base=round(17,74,150,(r,a,x,z)=>{
+  const base=round(17,60,128,(r,a,x,z)=>{
     const rim=14.9+.6*(noise(Math.sin(a)*2.2+s,1,Math.cos(a)*2.2)-.5), q=(r-rim)/2.05, puff=.75+.75*noise(Math.sin(a)*5+s,4,Math.cos(a)*5), n1=n3(x,z,.35,s), n2=n3(x,z,1.3,s+3), n4=n3(x,z,3.0,s+5);
     if (r>rim-1.5) { // de rand: luchtig, met bruine blaren
       const k=Math.max(0,1-q*q), up=Math.sqrt(k), y=.35+2.25*puff*up+.18*n4*k+(q<0?(1-up)*.75:0); let c=mix(PALE,DOUGH,up*1.3); c=mix(c,BAKED,smooth(.35,.85,up*(.45+.8*n2))); c=mix(c,CHAR,.85*smooth(.64,.78,n2*.7+n4*.35)*smooth(.5,.9,up)); c=mix(c,SAUCE,smooth(-.72,-.98,q+.25*(n2-.5))); return [Math.max(q>.98?0:.1,y),c,q<-.6?.6:.22];
@@ -63,10 +63,15 @@ function face() {
     return new THREE.CanvasTexture(c); };
   const map=draw(['#ffd070','#eda834'],['#ffdf8c','#e39a2a','#b4681a']), bump=draw(['#fff','#555'],['#e8e8e8','#8a8a8a','#e0e0e0']); map.colorSpace=THREE.SRGBColorSpace; for (const t of [map,bump]) t.anisotropy=8; return { map,bump };
 }
+// Voor duizenden munten tegelijk: twee driehoeken met een rond uitgesneden stempel, en een rand van negen vlakken.
+export function coinChip() {
+  const g=coinShape(9,false,false), P=[...g.attributes.position.array], N=[...g.attributes.normal.array], T=[...g.attributes.uv.array], I=[...g.index.array].slice(7*3), at=P.length/3; for (let i=0; i<T.length; i+=2) { T[i]=.5; T[i+1]=.955; } for (const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]) { P.push(u*COIN,THICK/2,v*COIN); N.push(0,1,0); T.push(.5+u*.485,.5-v*.485); } I.push(at,at+2,at+1,at,at+3,at+2);
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2)); g.setIndex(I); return g;
+}
 // Drie finessen van dezelfde munt, van vlakbij tot heel veel tegelijk. De platte kanten krijgen het stempel, de zijkant de kleur van de rand.
 export function coinShape(sides,fine,under=true) {
   const pos=[], nor=[], uv=[], idx=[], R=COIN, t=THICK/2, rows=fine?[[R-.10,t,0,1],[R,t-.10,1,0],[R,-t+.10,1,0],[R-.10,-t,0,-1]]:[[R,t,1,0],[R,-t,1,0]];
-  const disc=(y,s)=>{ const at=pos.length/3; pos.push(0,y,0); nor.push(0,s,0); uv.push(.5,.5); for (let j=0; j<sides; j++) { const a=j/sides*tau, r=rows[0][0]; pos.push(Math.sin(a)*r,y,Math.cos(a)*r); nor.push(0,s,0); uv.push(.5+Math.sin(a)*.485*s,.5-Math.cos(a)*.485); idx.push(at,at+1+(s>0?j:(j+1)%sides),at+1+(s>0?(j+1)%sides:j)); } }; disc(t,1); if (under) disc(-t,-1);
+  const disc=(y,s)=>{ const at=pos.length/3; if (fine) { pos.push(0,y,0); nor.push(0,s,0); uv.push(.5,.5); } for (let j=0; j<sides; j++) { const a=j/sides*tau, r=rows[0][0]; pos.push(Math.sin(a)*r,y,Math.cos(a)*r); nor.push(0,s,0); uv.push(.5+Math.sin(a)*.485*s,.5-Math.cos(a)*.485); if (fine) idx.push(at,at+1+(s>0?j:(j+1)%sides),at+1+(s>0?(j+1)%sides:j)); else if (j>1) idx.push(at,at+(s>0?j-1:j),at+(s>0?j:j-1)); } }; disc(t,1); if (under) disc(-t,-1);
   const at=pos.length/3; rows.forEach(([r,y,n,u],i)=>{ for (let j=0; j<=sides; j++) { const a=j/sides*tau; pos.push(Math.sin(a)*r,y,Math.cos(a)*r); nor.push(Math.sin(a)*(n||.7),u*.7,Math.cos(a)*(n||.7)); uv.push(.02,.02); if (i<rows.length-1&&j<sides) { const p=at+i*(sides+1)+j, q=p+sides+1; idx.push(p,q,p+1,p+1,q,q+1); } } });
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); return g;
 }
@@ -74,12 +79,12 @@ export function coinShape(sides,fine,under=true) {
 export const GLEAM=`vec3 gleam(vec3 r){ vec3 e=mix(vec3(.10,.040,.014),vec3(.34,.17,.065),smoothstep(-.5,.7,r.y)); e+=vec3(1.75,1.34,.80)*smoothstep(.86,.985,dot(r,normalize(vec3(-.22,.90,.36)))); e+=vec3(.62,.40,.18)*pow(max(dot(r,normalize(vec3(.35,.62,.70))),0.),5.);
   e+=vec3(1.05,.40,.09)*smoothstep(.70,.98,dot(r,normalize(vec3(-.32,.16,-1.)))); e+=vec3(.10,.12,.14)*smoothstep(.62,.96,dot(r,normalize(vec3(.92,.22,-.22)))); return e*vec3(1.,.74,.32); }\n`;
 let art;
-export function gold(U) {
+export function gold(U,cut) {
   art??=face(); const m=new THREE.MeshStandardMaterial({ map:art.map,bumpMap:art.bump,bumpScale:2.2,roughness:.45 });
   m.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,U); const place='vec4 spot=vec4(transformed,1.); spot=instanceMatrix*spot; { float k=instanceMatrix[3].x/82.; spot.y-=uSag*max(0.,1.-k*k)*step(-1.,instanceMatrix[3].y); }';
     sh.vertexShader='uniform float uSag;\n'+sh.vertexShader.replace('#include <project_vertex>',`${place} vec4 mvPosition=modelViewMatrix*spot; gl_Position=projectionMatrix*mvPosition;`).replace('#include <worldpos_vertex>','vec4 worldPosition=modelMatrix*spot;');
-    sh.fragmentShader=GLEAM+sh.fragmentShader.replace('#include <emissivemap_fragment>','{ vec3 r=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix); totalEmissiveRadiance+=gleam(r)*(.35+.65*diffuseColor.r)*.92; } diffuseColor.rgb*=.62;'); };
-  shadows(m); return m;
+    sh.fragmentShader=GLEAM+sh.fragmentShader.replace('#include <map_fragment>',(cut?'if (distance(vMapUv,vec2(.5))>.485) discard;\n':'')+'#include <map_fragment>').replace('#include <emissivemap_fragment>','{ vec3 r=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix); totalEmissiveRadiance+=gleam(r)*(.35+.65*diffuseColor.r)*.92; } diffuseColor.rgb*=.62;'); };
+  m.customProgramCacheKey=()=>'munt'+!!cut; shadows(m); return m;
 }
 // De huid van een berg: goud vol munten, voor onder en tussen de losse munten.
 export function hoardSkin(U) {
@@ -101,9 +106,10 @@ const gingham=U=>{ const m=new THREE.MeshStandardMaterial({ roughness:.95 }); m.
     { vec2 q=(vP.xz+vec2(0.,1.5))/6.2, e=fwidth(q)*.6, f=abs(fract(q)-.5)*2.; vec2 k=smoothstep(.5-e*2.,.5+e*2.,f); float s=k.x+k.y; vec3 c=mix(hex(236.,218.,188.),hex(190.,72.,54.),min(s,1.)); c=mix(c,hex(142.,28.,26.),max(0.,s-1.)); c*=.86+.10*sin(vP.x*9.)*sin(vP.z*9.)+.14*texture2D(uGrit,vP.xz*.03).r;
       float hem=min(62.-abs(vP.x),48.5-abs(vP.z-9.5)); c=mix(c,hex(236.,218.,188.),.8*smoothstep(1.6,1.4,hem)); diffuseColor.rgb=c*mix(.5,1.,exp(-dot(vP.xz-vec2(0.,8.),vP.xz-vec2(0.,8.))/7000.)); }`); }; return m; };
 // Links een kaars in een fles vol was, rechts een glas cola en een strooier met kaas.
+const SMALL=new THREE.SphereGeometry(1,9,6), low=m=>{ m.geometry=SMALL; return m; }; // blaadjes en druppels hebben geen gladde bol nodig
 export function props(U) {
   const g=new THREE.Group(), body=new THREE.Mesh(bake((b,{ disc,ball,rod,box,curve })=>{ const S=shine, x=-62, z=-33;
-    S(disc(b,'#1f4a2c',x,6,z,4.4,12,4.4,24),1); S(disc(b,'#23532f',x,14.4,z,4.4,4.8,1.7,24),1); S(disc(b,'#23532f',x,19.4,z,1.7,5.4,1.7,16),1); disc(b,'#efe0bf',x,6,z,4.5,5.2,4.5,24); disc(b,'#b5432c',x,6,z,4.55,1.6,4.55,24); disc(b,'#f3e3bf',x,26,z,1.5,9,1.35,14); for (let i=0; i<11; i++) { const a=i*2.4, h=3+8*rnd(i+3), r=i%3?1.75:2.3; S(rod(b,i%2?'#f6e8c8':'#ead6ac',[x+Math.sin(a)*1.5,22.4,z+Math.cos(a)*1.5],[x+Math.sin(a)*r,22.4-h,z+Math.cos(a)*r],.5),.4); S(ball(b,'#f3e3bf',x+Math.sin(a)*r,22.2-h,z+Math.cos(a)*r,.72,1.1,.72),.4); } S(disc(b,'#f6e8c8',x,22,z,1.9,1.2,2.1,16),.4); rod(b,'#2a1a12',[x,30,z],[x,31.4,z],.14);
+    S(disc(b,'#1f4a2c',x,6,z,4.4,12,4.4,24),1); S(disc(b,'#23532f',x,14.4,z,4.4,4.8,1.7,24),1); S(disc(b,'#23532f',x,19.4,z,1.7,5.4,1.7,16),1); disc(b,'#efe0bf',x,6,z,4.5,5.2,4.5,24); disc(b,'#b5432c',x,6,z,4.55,1.6,4.55,24); disc(b,'#f3e3bf',x,26,z,1.5,9,1.35,14); for (let i=0; i<11; i++) { const a=i*2.4, h=3+8*rnd(i+3), r=i%3?1.75:2.3; S(rod(b,i%2?'#f6e8c8':'#ead6ac',[x+Math.sin(a)*1.5,22.4,z+Math.cos(a)*1.5],[x+Math.sin(a)*r,22.4-h,z+Math.cos(a)*r],.5),.4); S(low(ball(b,'#f3e3bf',x+Math.sin(a)*r,22.2-h,z+Math.cos(a)*r,.72,1.1,.72)),.4); } S(disc(b,'#f6e8c8',x,22,z,1.9,1.2,2.1,16),.4); rod(b,'#2a1a12',[x,30,z],[x,31.4,z],.14);
     S(disc(b,'#3a1510',57,5.4,-33,3.5,10.2,4.4,26),1); S(disc(b,'#a2532c',57,10.7,-33,4.45,.5,4.4,26),.6); for (const [u,v,r] of [[-1.5,.6,.4],[1.6,-.9,1.1],[.4,1.9,.2]]) { const q=S(box(b,'#d9b79a',57+u,11.2,-33+v,2.3,2.1,2.3,.4),1); q.rotation.set(r,r*2,.3); } rod(b,'#d8402c',[56,6,-32],[60.5,19,-35],.42); rod(b,'#f4e8d4',[57.1,9.2,-32.7],[58.2,12.4,-33.5],.44); rod(b,'#f4e8d4',[59.2,15.2,-34.2],[59.9,17.2,-34.6],.44);
     S(disc(b,'#e9d9a8',69,4.4,-35,3.3,8.4,3.3,20),.7); S(disc(b,'#c3c8cc',69,9.7,-35,3.5,2.4,3.2,20),1); S(ball(b,'#c3c8cc',69,10.8,-35,3.2,1.5,3.2),1); }),matte({ roughness:.6 })); body.castShadow=body.receiveShadow=true; g.add(body);
   const rim=new THREE.Mesh(new THREE.CylinderGeometry(4.75,4.45,3.4,30,1,true).translate(57,12.6,-33),new THREE.MeshStandardMaterial({ color:'#ffe9cf',transparent:true,opacity:.24,roughness:.1,side:THREE.DoubleSide,depthWrite:false })); rim.renderOrder=6; g.add(rim);
@@ -137,12 +143,12 @@ export function kitchen(U) {
   const props=bake((b,{ box,ball,disc,rod,curve,group })=>{ const S=shine;
     for (const [x,y,w,h] of [[96,-9,112,5],[96,75,112,5],[43,33,5,86],[149,33,5,86],[96,33,3,84],[96,38,104,2.4]]) box(b,'#3b2016',x,y,Z+3,w,h,5,.6);
     // Werkbank over de volle breedte.
-    S(box(b,'#8f7f70',0,-19,Z+36,620,6,76,1),.5); box(b,'#5b2f22',0,-49,Z+34,610,56,66,1); for (let i=-7; i<8; i++) { box(b,'#6d3a29',i*40,-47,Z+67.5,35,46,2,1); S(ball(b,'#d8a24a',i*40+13,-32,Z+69.5,1.6),1); }
+    S(box(b,'#8f7f70',0,-19,Z+36,620,6,76,1),.5); box(b,'#5b2f22',0,-49,Z+34,610,56,66,1); for (let i=-7; i<8; i++) { box(b,'#6d3a29',i*40,-47,Z+67.5,35,46,2,1); S(low(ball(b,'#d8a24a',i*40+13,-32,Z+69.5,1.6)),1); }
     for (let i=0; i<4; i++) { const l=rod(b,'#4a2a18',[X-22+i*9,-14+(i%2)*3,Z+25+i%2*2],[X+1+i*8,-14+(i>1)*4,Z+28],2.6); l.userData.gloss=.05; }
     // Rechts op de bank: olie, tomatenblikken, basilicum, een kaas en een stapel dozen. Links meel en een pizzaschep.
     S(disc(b,'#93a83a',50,-6,Z+52,4.6,20,4.8,20),1); S(disc(b,'#93a83a',50,7.5,Z+52,4.6,7,1.7,20),1); S(disc(b,'#c8a35a',50,12,Z+52,1.5,3,1.5,12),.4);
     for (const [x,y,z] of [[66,-9.5,50],[80,-9.5,46],[73,3,48]]) { S(disc(b,'#d6d9dc',x,y,Z+z,6.4,12.6,6.4,24),1); disc(b,'#c4321f',x,y,Z+z,6.5,8.4,6.5,24); disc(b,'#f4dfae',x,y,Z+z,6.55,3,6.55,24); }
-    disc(b,'#b5613a',101,-10,Z+50,5,11,6.6,20); for (let i=0; i<34; i++) { const a=i*2.4, r=7.5*Math.sqrt(rnd(i+2)); const l=ball(b,i%3?'#4a9a3a':'#76bd4c',101+Math.sin(a)*r,-1+7*rnd(i)-(r*.25),Z+50+Math.cos(a)*r,2.5,.8,1.7); l.rotation.set(rnd(i)*.8,a,.5*rnd(i+8)); }
+    disc(b,'#b5613a',101,-10,Z+50,5,11,6.6,20); for (let i=0; i<34; i++) { const a=i*2.4, r=7.5*Math.sqrt(rnd(i+2)); const l=low(ball(b,i%3?'#4a9a3a':'#76bd4c',101+Math.sin(a)*r,-1+7*rnd(i)-(r*.25),Z+50+Math.cos(a)*r,2.5,.8,1.7)); l.rotation.set(rnd(i)*.8,a,.5*rnd(i+8)); }
     for (let i=0; i<7; i++) box(b,i%2?'#cf9f63':'#c08f55',140+(rnd(i)-.5)*3,-13.6+i*4.4,Z+44,37,4.1,37,.4).rotation.y=.12*(rnd(i+4)-.5);
     ball(b,'#efe2c8',-122,-4,Z+46,13,14,11); disc(b,'#d9c39c',-122,9,Z+46,4,5,6,16); const peel=group(b,-154,20,Z+14); peel.rotation.z=.10; rod(peel,'#b98350',[0,-38,0],[0,46,0],1.5); disc(peel,'#c9935c',0,62,0,17,1.6,17,30).rotation.x=Math.PI/2;
   }); add(props,matte({ roughness:.8 }),true);

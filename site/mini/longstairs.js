@@ -1,5 +1,5 @@
 /* Een trap met zoveel treden als je gokt, naast het spoor van een kabelbaan tegen een steile Zwitserse berg. Tot MOST is elke trede er echt één.
-   Na de bergkam klimt hij gewoon door, de wolken in, en bij een gekke gok tot aan de maan en eromheen. Boven staat altijd een trotse geit. */
+   Tot een paar honderd treden zie je hem van opzij, daarna sta je onderaan en slingert hij de berg op (climb.js). Bij een gekke gok gaat hij tot aan de maan en eromheen. */
 import * as THREE from 'three';
 import { matte, blot } from '../studio.js';
 import { V, clamp, rnd } from '../worlds.js';
@@ -10,6 +10,7 @@ import { mood } from './growth.js';
 import { grit, lens } from './optics.js';
 import { air, clouds, planet, shared } from './earthview.js';
 import { BIG, coat, cowBody, cowHead, ear, tail } from './cow.js';
+import { climb } from './climb.js';
 import { goat } from './goat.js';
 import { PADS, RISE, RUN, SLOPE, TOP, chalet, height, mountain, spruce, wagon } from './alp.js';
 
@@ -21,8 +22,8 @@ const HERD=[[-7.7,-1.2,.5],[-11.5,3.4,-.7],[-15.5,-.5,2.5],[-21,-3,.9],[-30,9,-2
 
 let shapes; const PADDED=()=>{ if (PADS.length) return; PADS.push([.1,1.75,.6]); for (const [x,z] of HERD) PADS.push([x,z,1.8]); for (const [x,z,,s] of HOMES) PADS.push([x,z,4.6*s]); };
 export function longStairs(root,kit,item) {
-  const { group,mesh }=kit, scene=root.parent; PADDED(); shapes??={ land:mountain(),goat:goat(),cow:cowBody(.052),head:cowHead(.030),ear:ear(true),tail:tail(),house:chalet(),tree:spruce(),wagon:wagon() }; scene.fog=null;
-  const u={ ...shared(),uW:{ value:1.5 },uLen:{ value:0 } }; planet(root,u,{ glsl:AIR,soil:SOIL,at:[46.6,7.6] }); mood(root,{ skyColor:'#d8ebff',groundColor:'#8fa86a',keyColor:'#fff6e2',rimColor:'#dbeaff',rim:.7 });
+  const { group,mesh }=kit, scene=root.parent; PADDED(); shapes??={ land:mountain(),goat:goat(),kid:goat(.05),cow:cowBody(.052),head:cowHead(.030),ear:ear(true),tail:tail(),house:chalet(),tree:spruce(),wagon:wagon() }; scene.fog=null;
+  const u={ ...shared(),uW:{ value:1.5 },uLen:{ value:0 } }; const sky=planet(root,u,{ glsl:AIR,soil:SOIL,at:[46.6,7.6] }); mood(root,{ skyColor:'#d8ebff',groundColor:'#8fa86a',keyColor:'#fff6e2',rimColor:'#dbeaff',rim:.7 });
   const [hemi,sun]=scene.children.filter(o=>o.isLight); sun.position.copy(SUN); hemi.intensity=1.55; sun.intensity=3.5;
   const out=`
     #include <colorspace_fragment>`, LIT='vec3 noon(vec3 c,vec3 n){ return c*(mix(hex(150.,164.,132.),hex(176.,204.,238.),n.y*.5+.5)*.52+vec3(1.12,1.07,.96)*max(dot(n,SUN),0.)*.92); }';
@@ -72,8 +73,14 @@ export function longStairs(root,kit,item) {
   const puffs=clouds(root,u,AIR,Array.from({ length:25 },(_,i)=>{ const h=520*Math.exp(rnd(i*5+1)*2.75), s=i%2?1:-1; return [s*(h*(.16+.75*rnd(i*5+2)))-h*.1,h,-h*1.5*(.75+.6*rnd(i*5+3)),h*(.42+.42*rnd(i*5+4)),i%4]; }));
   const C=V(SIDE,UP*AT+ON*LOOP,-ON*AT+UP*LOOP), moon=mesh(root,new THREE.SphereGeometry(MOON,72,48),new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 o; void main(){ o=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',fragmentShader:`varying vec3 o; ${AIR} void main(){ vec2 e=vec2(atan(o.x,o.z)*.5,o.y); float a=texture2D(grain,e*.31+.1).r, b=texture2D(grain,e*.8+.5).g, c=texture2D(grain,e*2.4).g; vec3 N=normalize(o+(vec3(texture2D(grain,e*1.3).r,texture2D(grain,e*1.3+.4).g,c)-.5)*.55); vec3 k=mix(hex(126.,126.,138.),hex(230.,224.,214.),a*.55+.35*b+.25*c)*mix(.72,1.,smoothstep(.36,.52,a)); k*=.10+1.12*smoothstep(-.15,.9,dot(N,SUN)); gl_FragColor=vec4(k,1.);${out} }` }),C.x,C.y,C.z); moon.frustumCulled=false;
 
+  /* ---------- van dichtbij ---------- : bij het wisselen trekt er even een wolk voorbij */
+  const near=climb(root,kit,{ u,air:AIR,lit:LIT,out,shapes:{ ...shapes,blade,flower },herd:herd.children }), white={ value:0 }, veil=mesh(root,new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ transparent:true,depthTest:false,depthWrite:false,uniforms:{ ...u,white },vertexShader:'varying vec2 q; void main(){ q=position.xy; gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:`varying vec2 q; uniform float white; uniform sampler2D grain; void main(){ float a=texture2D(grain,q*.16+vec2(white*.10,.3)).r*.7+texture2D(grain,q*.45).g*.3; gl_FragColor=vec4(mix(vec3(.80,.87,.95),vec3(1.),a),smoothstep(0.,.5,white*1.5-a));${out} }` })); veil.frustumCulled=false; veil.renderOrder=99;
+  const kind=l=>l<2.7?0:l<5.25?1:2; let mode=0, cloud=0, eye=null;
+
   /* ---------- camera ---------- */
   const view=lens(scene,item,{ near:.05,far:3e4,room:.90 }), s={ l:0,on:0 }; let n=0, first=true;
+  const wideShot=scene.onBeforeRender; scene.onBeforeRender=(r,q,c)=>{ if (mode!==1||!eye) return wideShot(r,q,c); const v=c.view?.enabled&&c.view, old=c.fov; let w=c.aspect, tall=1; if (v) { const H=v.fullHeight, x=v.fullWidth/2-v.offsetX, y=H/2-v.offsetY; w=2*Math.min(x,v.fullWidth-x)/H; tall=2*Math.min(y,H-y)/H; }
+    view.wide=w/tall; c.fov=Math.atan(clamp(Math.max(.53/tall,.27/w),.3,1.25))*360/Math.PI; c.position.set(eye.x,eye.y,eye.z); c.lookAt(eye.x,eye.y+eye.up,eye.z-1); c.near=.3; c.far=eye.far; c.updateProjectionMatrix(); c.updateMatrixWorld(true); c.fov=old; };
   // Hoe lang de trap is: echt, en daarna in grote stappen tot de maan en eromheen.
   const span=l=>{ if (l<=4.9) return LONG*10**l; const a=Math.log10(LONG)+4.9, b=Math.log10(AT); return l<5.62?10**mix(a,b,smooth(4.9,5.62,l)*.45+.55*(l-4.9)/.72):AT+LOOP*tau*(1.9*clamp((l-5.62)/.38)**.9+5.0*smooth(6,9,l)); };
   const place=(q,t)=>{ if (t<=AT) return q.set(0,UP*t,-ON*t); const a=(t-AT)/LOOP, c=Math.cos(a), e=Math.sin(a); return q.set(a*PITCH/tau,UP*AT+(ON*(1-c)+UP*e)*LOOP,-ON*AT+(UP*(1-c)-ON*e)*LOOP); }, end=V(), half=V();
@@ -98,6 +105,9 @@ export function longStairs(root,kit,item) {
       if (space<1&&s.on>.02) { view.put(end.x,mix(end.y,UP*T,1)+1.75*(1-smooth(2.4,3.6,l))+.04*D*grow,end.z-.3); view.put(-1.5-.02*D,.9,.2); view.put(1.2+.02*D,.4,.2); view.put(0,-.30-.055*D,.6+.03*D); }
       if (space>0) for (let i=0; i<10; i++) { const e=i/10*tau, X=V(Math.cos(view.turn),0,-Math.sin(view.turn)); view.put(X.x*Math.cos(e)*R*1.06*space,-R*space+Math.sin(e)*R*1.06*space,X.z*Math.cos(e)*R*1.06*space); const m=smooth(5.40,5.70,l); view.put(mix(end.x,C.x+X.x*Math.cos(e)*LOOP*1.12,m),mix(end.y,C.y+Math.sin(e)*LOOP*1.12,m),mix(end.z,C.z+X.z*Math.cos(e)*LOOP*1.12,m)); }
       const d=view.dist; view.near=clamp(d*.02,.05,1e6); view.far=Math.max(3e4,d*12); const up=view.eye.y; land.visible=l<5.05; wild.visible=l<2.7; herd.visible=l<2.9; moon.visible=l>5.12; puffs.see(l<5.02?smooth(1.5,2.6,l)*.96+.0:0);
-      for (const c of root.children) if (c.isInstancedMesh) c.visible=l<4.7; first=false;
+      for (const c of root.children) if (c.isInstancedMesh) c.visible=l<4.7;
+      const goal=n?kind(L):0; if (first||!dt) { mode=goal; cloud=0; } else if ((goal===1)!==(mode===1)) { cloud=Math.min(1,cloud+dt/.34); if (cloud>=1) mode=goal; } else { mode=goal; cloud=Math.max(0,cloud-dt/.5); }
+      white.value=cloud; veil.visible=cloud>0; near.all.visible=mode===1; if (mode===1) { for (const c of root.children) if (![sky,near.all,billy,herd,veil].includes(c)) c.visible=false; herd.visible=billy.visible=true; const a=clamp(l,2.7,5.25); eye=near.show(a===L?n:10**a,a,t,billy); } else herd.children.forEach((c,i)=>{ const [x,z,a]=HERD[i]; c.position.set(x,height(x,z)-.05,z); c.rotation.y=a; c.visible=true; });
+      first=false;
     } };
 }
