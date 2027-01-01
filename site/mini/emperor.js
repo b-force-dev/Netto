@@ -7,6 +7,7 @@ import { smooth } from './diorama.js';
 import { HEX, shadows } from './optics.js';
 import { coat, pelt } from './fur.js';
 import { portions } from './portions.js';
+import { herds, slicesOf } from './sectors.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, C=c=>new THREE.Color(c);
 const SLATE=C('#39465a'), INK=C('#0e1118'), CREAM=C('#fbf3e4'), LEMON=C('#ffd873'), GOLD=C('#ff9f1c'), WING=C('#28313f');
@@ -83,5 +84,5 @@ function* distant() {
 }
 export function colony(parent,u,spots) {
   const g=stock().far;
-  const O=new THREE.Object3D(), m=new THREE.InstancedMesh(g,u.snowy({ key:'kolonie',options:{ vertexColors:true,roughness:.8 } }),spots.length); spots.forEach(([x,y,z,a,s],i)=>{ O.position.set(x,y,z); O.rotation.set(.10*rnd(i+3),a,.06*(rnd(i+7)-.5)); O.scale.set(s,s*(.88+.14*rnd(i+1)),s); O.updateMatrix(); m.setMatrixAt(i,O.matrix); }); m.frustumCulled=false; parent.add(m); return m;
+  const O=new THREE.Object3D(), m=new THREE.InstancedMesh(g,u.snowy({ key:'kolonie',options:{ vertexColors:true,roughness:.8 } }),spots.length); spots.forEach(([x,y,z,a,s],i)=>{ O.position.set(x,y,z); O.rotation.set(.10*rnd(i+3),a,.06*(rnd(i+7)-.5)); O.scale.set(s,s*(.88+.14*rnd(i+1)),s); O.updateMatrix(); m.setMatrixAt(i,O.matrix); }); parent.add(m); return herds(m,slicesOf(24));
 }
