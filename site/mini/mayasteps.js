@@ -22,36 +22,39 @@ const SOIL=`uniform float uClear; vec3 soil(vec2 p,float px){ vec4 a=texture2D(g
     vec3 lawn=mix(hex(112.,132.,58.),hex(166.,162.,88.),b.g*.4+d.g*.6)*(.74+.52*mix(e.r,f.r,.45)); lawn=mix(lawn,hex(190.,164.,118.)*(.8+.4*f.r),smoothstep(.56,.70,d.r*.55+e.g*.45)*.75);
     float r=max(abs(p.x),abs(p.y))/uClear+(b.r-.5)*.5+(d.g-.5)*.10; return mix(lawn,wood,smoothstep(1.5,1.75,r)*smoothstep(1.,9.,uClear)); }`;
 
-/* ---------- steen ---------- : vlakken in lagen, met voegen die in de verte verdwijnen, en strepen van de regen */
+/* ---------- steen ---------- : vlakken in lagen, met voegen die in de verte verdwijnen, en strepen van de regen.
+   Alle stenen delen één shader: overal een plaatje (meestal wit), kleur per punt en kleur per exemplaar. Dat scheelt ruim een halve seconde wachten. */
+const blank=()=>{ const t=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1); t.colorSpace=THREE.SRGBColorSpace; t.needsUpdate=true; return t; };
+const white=g=>{ if (!g.attributes.color) g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(1),3)); return g; };
 function stone(u,own,extra={}) {
-  const { key='',...look }=extra, m=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.92,...look });
-  m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u,own);
+  const { seams=1,map=blank() }=extra, m=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.92,vertexColors:true,map });
+  m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u,own,{ uSeams:{ value:seams } });
     s.vertexShader='varying vec3 vW, vQ;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
       { vec4 w=vec4(transformed,1.); vec3 q=objectNormal;
       #ifdef USE_INSTANCING
         w=instanceMatrix*w; q=mat3(instanceMatrix)*(q/vec3(dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz),dot(instanceMatrix[1].xyz,instanceMatrix[1].xyz),dot(instanceMatrix[2].xyz,instanceMatrix[2].xyz)));
       #endif
       w=modelMatrix*w; vW=w.xyz; vQ=normalize(mat3(modelMatrix)*q); }`);
-    s.fragmentShader=`varying vec3 vW, vQ; uniform float uCourse, uMoss; ${AIR}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    s.fragmentShader=`varying vec3 vW, vQ; uniform float uCourse, uMoss, uSeams; ${AIR}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       { vec3 a=abs(vQ); vec2 p=a.y>.72?vW.xz:a.x>a.z?vec2(vW.z,vW.y):vec2(vW.x,vW.y); vec4 g1=texture2D(grain,p*.055), g2=texture2D(grain,p*.27+.3), g3=texture2D(grain,p*1.3);
-        vec2 c=vec2(uCourse*1.9,uCourse), q=p/c; float row=floor(q.y); q.x+=row*.5+.37*fract(sin(row*12.98)*437.5); vec2 id=floor(q), f=abs(fract(q)-.5), w=fwidth(p)/c; float seam=max(smoothstep(.5-.045-w.x,.5,f.x),smoothstep(.5-.085-w.y,.5,f.y)), near=${key?'0.':'smoothstep(.55,.16,max(w.x,w.y))'}, tone=fract(sin(dot(id,vec2(12.98,78.23)))*43758.5);
+        vec2 c=vec2(uCourse*1.9,uCourse), q=p/c; float row=floor(q.y); q.x+=row*.5+.37*fract(sin(row*12.98)*437.5); vec2 id=floor(q), f=abs(fract(q)-.5), w=fwidth(p)/c; float seam=max(smoothstep(.5-.045-w.x,.5,f.x),smoothstep(.5-.085-w.y,.5,f.y)), near=uSeams*smoothstep(.55,.16,max(w.x,w.y)), tone=fract(sin(dot(id,vec2(12.98,78.23)))*43758.5);
         vec3 k=mix(hex(188.,172.,142.),hex(236.,224.,198.),g1.r*.45+g2.r*.55); k*=mix(1.,.86+.26*tone,near*step(a.y,.72)); k*=1.-.42*seam*near*step(a.y,.72); k*=.86+.28*g3.r;
         float rain=a.y>.72?0.:smoothstep(.50,.68,texture2D(grain,vec2(p.x*.21,p.y*.018)).r*.6+g2.g*.4); k=mix(k,hex(120.,112.,98.)*(.8+.5*g3.g),rain*.55);
         float green=smoothstep(.54,.72,g1.g*.5+g2.r*.35+.15*(a.y>.72?1.:0.)+uMoss*.2); k=mix(k,hex(104.,118.,62.)*(.7+.6*g3.r),green*.45); diffuseColor.rgb*=k; }`).replace('#include <colorspace_fragment>',`{ float h=max(0.,(cameraPosition.y-origin.y)/unit); gl_FragColor.rgb=mix(gl_FragColor.rgb,misty(gl_FragColor.rgb,(vW-cameraPosition)/unit,h),.36*(1.-smoothstep(3e3,3e4,h))); }
       #include <colorspace_fragment>`); };
-  m.customProgramCacheKey=()=>'maya'+key+!!extra.vertexColors+!!extra.map; return m;
+  m.customProgramCacheKey=()=>'maya-steen'; return m;
 }
 // Groen dat in het licht staat: kleur per punt, gaatjes aan de rand, en dezelfde nevel als de lucht.
 function green(u,holes) {
   const m=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.85,side:THREE.DoubleSide });
-  m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u); s.vertexShader='varying vec3 vW, vO;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+  m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u,{ uHoles:{ value:+holes } }); s.vertexShader='varying vec3 vW, vO;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
       vO=position*3.+vec3(float(gl_InstanceID%17)*.37); vW=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;`);
-    s.fragmentShader=`varying vec3 vW, vO; ${AIR}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      ${holes?`{ vec4 a=texture2D(grain,vO.xy*.60+vO.zy*vec2(.21,.13)), b=texture2D(grain,vO.zy*1.1+vO.xx*vec2(.31,.0)); float m=clamp((a.a*.45+b.r*.55-.5)*3.2+.5,0.,1.), e=abs(dot(normalize(cross(dFdx(vW),dFdy(vW))),normalize(cameraPosition-vW))); if (e<(m-.32)*1.1) discard; diffuseColor.rgb*=.45+1.15*m; }`:''}`)
+    s.fragmentShader=`varying vec3 vW, vO; uniform float uHoles; ${AIR}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      if (uHoles>.5) { vec4 a=texture2D(grain,vO.xy*.60+vO.zy*vec2(.21,.13)), b=texture2D(grain,vO.zy*1.1+vO.xx*vec2(.31,.0)); float m=clamp((a.a*.45+b.r*.55-.5)*3.2+.5,0.,1.), e=abs(dot(normalize(cross(dFdx(vW),dFdy(vW))),normalize(cameraPosition-vW))); if (e<(m-.32)*1.1) discard; diffuseColor.rgb*=.45+1.15*m; }`)
       .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal), nonPerturbedNormal=normal;').replace('#include <opaque_fragment>',`{ float back=pow(max(0.,dot(normalize(vW-cameraPosition),SUN)*.5+.5),2.); outgoingLight+=diffuseColor.rgb*hex(190.,200.,90.)*back*.35; }
       #include <opaque_fragment>`).replace('#include <colorspace_fragment>',`{ float h=max(0.,(cameraPosition.y-origin.y)/unit); gl_FragColor.rgb=misty(gl_FragColor.rgb,(vW-cameraPosition)/unit,h); }
       #include <colorspace_fragment>`); };
-  m.customProgramCacheKey=()=>'maya-groen'+holes; return m;
+  m.customProgramCacheKey=()=>'maya-groen'; return m;
 }
 
 /* ---------- vormen ---------- */
@@ -80,11 +83,11 @@ export function* mayaSteps(root,kit,item) {
 
   yield;
   /* ---------- de piramide ---------- */
-  const all=group(root), rock=stone(u,own), carved=stone(u,own,{ vertexColors:true }); shadows(rock); const o=new THREE.Object3D(), put=(geo,mat,n,parent=all)=>{ const m=n?new THREE.InstancedMesh(geo,mat,n):new THREE.Mesh(geo,mat); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; parent.add(m); return m; };
-  const tiers=put(made.tier,rock,TIERS+1), panels=put(new THREE.BoxGeometry(1,1,1),rock,TIERS*16), chapel=put(made.shrine,carved); chapel.position.y=TOP; chapel.scale.set(1,.88,1);
-  const borders=[], flight=[0,Math.PI/2].map(a=>{ const g=group(all); g.rotation.y=a; borders.push(put(made.rails,carved,0,g)); return g; }), treads=flight.map(g=>put(made.step,carved,MOST,g)); treads[1].instanceMatrix=treads[0].instanceMatrix; treads[1].instanceColor=treads[0].instanceColor; for (const m of treads) m.castShadow=false;
-  const long=Math.hypot(RUN,TOP), map=stripes(), ramp=stone(u,own,{ map,key:'helling' }), ramps=flight.map(g=>{ const m=put(new THREE.PlaneGeometry(WIDE,long),ramp,0,g); m.castShadow=false; m.position.set(0,TOP/2,(FOOT+EDGE)/2); m.rotation.x=-Math.atan2(RUN,TOP); return m; });
-  const heads=[-1,1].map(s=>{ const m=put(made.serpent,carved); m.position.set(s*(WIDE/2+.26),0,FOOT+.55); m.scale.setScalar(.95); return m; });
+  const all=group(root), rock=stone(u,own); shadows(rock); const o=new THREE.Object3D(), put=(geo,mat,n=1,parent=all)=>{ const m=new THREE.InstancedMesh(white(geo),mat,n); m.setMatrixAt(0,o.matrix); m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; parent.add(m); return m; };
+  const tiers=put(made.tier,rock,TIERS+1), panels=put(new THREE.BoxGeometry(1,1,1),rock,TIERS*16), chapel=put(made.shrine,rock); chapel.position.y=TOP; chapel.scale.set(1,.88,1);
+  const borders=[], flight=[0,Math.PI/2].map(a=>{ const g=group(all); g.rotation.y=a; borders.push(put(made.rails,rock,1,g)); return g; }), treads=flight.map(g=>put(made.step,rock,MOST,g)); treads[1].instanceMatrix=treads[0].instanceMatrix; treads[1].instanceColor=treads[0].instanceColor; for (const m of treads) m.castShadow=false;
+  const long=Math.hypot(RUN,TOP), map=stripes(), ramp=stone(u,own,{ map,seams:0 }), ramps=flight.map(g=>{ const m=put(new THREE.PlaneGeometry(WIDE,long),ramp,1,g); m.castShadow=false; m.position.set(0,TOP/2,(FOOT+EDGE)/2); m.rotation.x=-Math.atan2(RUN,TOP); return m; });
+  const heads=[-1,1].map(s=>{ const m=put(made.serpent,rock); m.position.set(s*(WIDE/2+.26),0,FOOT+.55); m.scale.setScalar(.95); return m; });
   const tint=new THREE.Color(); for (let i=0; i<MOST; i++) treads[0].setColorAt(i,tint.setScalar(.90+.16*rnd(i*7))); treads[1].instanceColor=treads[0].instanceColor;
   if (item.signs) [['+',-7.6,3.2],['×',7.4,3.2],['−',-5.6,6.6]].forEach(([m,x,y])=>{ const w=mix(BASE,HEAD,y/TOP), q=kit.sign(all,'#e9dcc0',m,x*w/BASE*1.05,y,w+.25,1.5); q.traverse(k=>{ if (k.isMesh) k.castShadow=true; }); });
 
@@ -105,7 +108,7 @@ export function* mayaSteps(root,kit,item) {
   yield; const puffs=clouds(root,u,AIR,Array.from({ length:70 },(_,i)=>{ const a=rnd(i*3+2)*tau, h=420*Math.exp(rnd(i*5+1)*1.9), r=(i<34?.9+2.0*rnd(i*7+1):3+9*rnd(i*7+1))*h*(i<34?1.25:1.6); return [Math.sin(a)*r,h,Math.cos(a)*r,h*(.75+.7*rnd(i*11)),i%4]; })); puffs.soft.value=.6;
   yield; const flock=birds(root,u,16,'#f4f2e6'); flock.at.value.set(-3,11,-4); flock.span.value.set(13,2.4,13); flock.size.value=.34;
   // De echte aarde verbergt wat eronder zit; zij schrijft alleen diepte.
-  const ball=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.MeshBasicMaterial({ colorWrite:false })); ball.renderOrder=-8; ball.frustumCulled=false; root.add(ball); const cellar=put(new THREE.BoxGeometry(2*BASE,1,2*BASE).translate(0,-.5,0),rock,0,all); cellar.castShadow=false;
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.MeshBasicMaterial({ colorWrite:false })); ball.renderOrder=-8; ball.frustumCulled=false; root.add(ball); const cellar=put(new THREE.BoxGeometry(2*BASE,1,2*BASE).translate(0,-.5,0),rock); cellar.castShadow=false;
 
   const view=lens(scene,item,{ near:.2,far:9000,room:.95 }); let want=0, now=0, idle=true, begin=true, bare=0, glow, was='', wood=0;
   // Hoogte in meters: echt tot een miljoen treden, daarna in grote sprongen tot voorbij de straal van de aarde.
