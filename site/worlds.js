@@ -190,8 +190,8 @@ export class Stage {
     const old = r.getRenderTarget(), other = new THREE.WebGLRenderTarget(1, 1);
     r.setRenderTarget(other);
     const done = r.compileAsync(kit, this.cam, world.scene);
-    r.setRenderTarget(old); other.dispose();
-    return done;
+    r.setRenderTarget(old);
+    return done.finally(() => other.dispose());
   }
   // Wacht tot de videokaart klaar is, zonder de pagina op te houden.
   settled() {
