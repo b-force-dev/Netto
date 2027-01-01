@@ -1,5 +1,5 @@
-/* De kroon in een ronde torenkamer. Elk jaar op de troon bloeit er één roos bij: eerst een enkele uit een spleet in de vloer, dan rond het
-   raam, over de muren en de vloer. Eeuwen later brokkelt de toren af, en na een miljard jaar staat alleen de kroon er nog, onder een rode zon. */
+/* De kroon in een ronde torenkamer. Elk jaar op de troon bloeit er één roos bij: eerst een enkele uit een spleet in de vloer, dan rond de
+   voet van de zuil, over de vloer, en daarna langs de muren en het raam omhoog. Eeuwen later brokkelt de toren af, en na een miljard jaar staat alleen de kroon er nog, onder een rode zon. */
 import * as THREE from 'three';
 import { V, rnd, clamp } from '../worlds.js';
 import { glowTexture } from '../models.js';
@@ -12,7 +12,7 @@ import { crown as regalia, cushion, leaves, pillar, rose } from './regalia.js';
 import { slow } from '../slow.js';
 import { tau } from './kit.js';
 
-const EXACT=1000, R=8, CZ=3, HALF=2.15, SILL=2.3, SPRING=5.5, APEX=SPRING+HALF*Math.sqrt(3), TOP=12.4, mix=(a,b,k)=>a+(b-a)*k;
+const EXACT=1000, LEAVES=180, R=8, CZ=3, HALF=2.15, SILL=2.3, SPRING=5.5, APEX=SPRING+HALF*Math.sqrt(3), TOP=12.4, mix=(a,b,k)=>a+(b-a)*k;
 const onWall=(u,y,off=0)=>[Math.sin(u/R)*(R-off),y,CZ-Math.cos(u/R)*(R-off)];
 // Afstand tot de rand van de raamopening; onder nul is binnen het raam.
 const rim=(u,y)=>y>SPRING?Math.hypot(Math.abs(u)+HALF,y-SPRING)-2*HALF:Math.max(Math.abs(u)-HALF,SILL-y);
@@ -40,13 +40,14 @@ const tracery=slow(function*() {
 
 /* ---------- de rozenranken ---------- : elke roos groeit uit de dichtstbijzijnde roos die er al was */
 const briar=slow(function*() {
-  const all=[[1.92,2.02,.75,V(-.30,.45,1).normalize(),-1,.30]]; // de eerste, naast de zuil
+  const all=[[1.72,2.02,.75,V(-.30,.45,1).normalize(),-1,.30]]; // de eerste, naast de zuil
   const add=(p,n,key,size,u=0,y=0,fall=9)=>all.push([p[0],p[1],p[2],n,key,size,u,y,fall]);
   for (let j=0; j<28; j++) for (let i=-27; i<=27; i++) { const k=i*61+j*7, u=(i+(j%2)*.5)*.36+(rnd(k)-.5)*.20, y=.24+j*.355+(rnd(k+3)-.5)*.2, e=rim(u,y); if (e<.10&&y>SILL-.12) continue; const side=Math.max(0,Math.abs(u)-HALF-.25), path=y>SPRING?SPRING+2*HALF*Math.atan2(y-SPRING,Math.abs(u)+HALF):y, out=y<SILL?Math.abs(Math.abs(u)-HALF-.3):Math.max(0,e-.25);
     add(onWall(u,y,.10+.16*rnd(k+5)+(e<.80&&y>SILL-.6?.68:0)),V(-Math.sin(u/R)+(rnd(k+8)-.5)*.7,(rnd(k+9)-.35)*.7,1).normalize(),path*1.05+out*1.75+2.6*rnd(k+11)+(side>4?2:0),.20+.075*rnd(k+13),u,y,fallsAt(u,y)-.12); }
-  yield; for (let j=0; j<17; j++) for (let i=-14; i<=14; i++) { const k=i*53+j*19+7, x=(i+(j%2)*.5)*.52+(rnd(k)-.5)*.3, z=-4.2+j*.52+(rnd(k+1)-.5)*.3, d=Math.hypot(x,z); if (d<1.75||Math.hypot(x,z-CZ)>R-.45||(Math.abs(x)<1.3&&z>1.2&&rnd(k+4)<.5)) continue; add([x,.16+.22*rnd(k+2),z],V((rnd(k+5)-.5)*.9,1.1,.8).normalize(),27+(z+4.2)*1.3+3*rnd(k+3),.21+.08*rnd(k+6),x,0); }
-  for (let i=0; i<70; i++) { const a=i*2.4, y=.3+i/70*1.7, r=y<.55?1.45:.86; add([Math.sin(a)*r,y,Math.cos(a)*r],V(Math.sin(a),.3,Math.cos(a)).normalize(),33+i*.05,.19,0,0); }
-  yield; all.sort((a,b)=>a[4]-b[4]); const list=all.slice(0,1160), N=list.length, pos=new Float32Array(N*4*3*3), nor=new Float32Array(N*4*3*3), idx=[], P=V(), A=V(), B=V(), M=V(), T=V(), X=V(), Y=V(), D=V();
+  // Vloer en zuil: dicht bij de zuil het eerst, aan de voorkant eerder dan erachter.
+  yield; for (let j=0; j<18; j++) for (let i=-11; i<=11; i++) { const k=i*53+j*19+7, x=(i+(j%2)*.5)*.47+(rnd(k)-.5)*.24, z=-4.2+j*.47+(rnd(k+1)-.5)*.24, r=Math.hypot(x,z); if (r<1.42||Math.hypot(x,z-CZ)>R-.45) continue; add([x,.17+.15*rnd(k+2),z],V((rnd(k+5)-.5)*.9+x*.1,1.0,1.1).normalize(),-1+(r-1.4)*1.9+Math.max(0,-z)*1.1+1.5*rnd(k+3),.25+.06*rnd(k+6)); }
+  for (let i=0; i<62; i++) { const a=(rnd(i*7+3)-.5)*.5+i*2.4, y=.34+i/62*1.72, r=y<.62?1.26:.86; add([Math.sin(a)*r,y,Math.cos(a)*r],V(Math.sin(a),.35,Math.cos(a)).normalize(),-1+y*2.4+1.5*rnd(i+40)+(Math.cos(a)<0?2.5:0),.21+.05*rnd(i+9)); }
+  yield; for (const q of all) if (q[7]||q[6]) q[4]+=3.2; all[0][4]=-9; all.sort((a,b)=>a[4]-b[4]); const list=all.slice(0,1160), N=list.length, pos=new Float32Array(N*4*3*3), nor=new Float32Array(N*4*3*3), idx=[], P=V(), A=V(), B=V(), M=V(), T=V(), X=V(), Y=V(), D=V();
   // Takken: driehoekige buisjes van ouder naar kind, met een bochtje naar voren.
   for (let i=0; i<N; i++) { const q=list[i]; B.set(q[0],q[1],q[2]); let best=1e9, by=null; if (i) { for (let j=1; j<i; j++) { const o=list[j], d=(o[0]-q[0])**2+(o[1]-q[1])**2+(o[2]-q[2])**2; if (d<best) { best=d; by=o; } } } if (!by||best>1.4) A.set(q[0]+(i?.1:.30),i&&q[1]>.8?q[1]-.5:0,q[2]+(i?0:-.25)); else A.set(by[0],by[1],by[2]); if (A.y>B.y&&by) A.y-=.02;
     M.copy(A).add(B).multiplyScalar(.5).addScaledVector(q[3],-.03); M.x+=(rnd(i)-.5)*.16+(i?0:.16); M.y+=(rnd(i+4)-.5)*.10; const w=i?.030:.034;
@@ -78,7 +79,7 @@ export function crownAmongRoses(root,kit,item) {
   const G=metal('#ffbf4a',room,{ roughness:.20,envMapIntensity:1.7 }), S=stone({ vertexColors:true,roughness:.62 },{ gloss:true,bump:.006,scale:1.4,key:'zacht',glsl:'diffuseColor.rgb*=.90+.2*b.r;' }), J=new THREE.MeshStandardMaterial({ vertexColors:true,envMap:room,roughness:.05,metalness:.35,envMapIntensity:2.2 });
   const velvet=stone({ vertexColors:true,roughness:.95 },{ bump:.004,scale:2.2,key:'fluweel',light:'{ float r=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.4); outgoingLight+=diffuseColor.rgb*r*3.2; }' }), marble=stone({ vertexColors:true,roughness:.42 },{ bump:.002,scale:.42,key:'marmer',glsl:'float v=abs(texture2D(uGrit,sp*1.4+a.rg*.35).r-.5); diffuseColor.rgb*=mix(vec3(.62,.58,.60),vec3(1.),smoothstep(.0,.055,v)*.55+.45)*(.95+.1*b.g);' });
   const put=(p,g,m,y=0)=>{ const o=mesh(p,g,m,0,y,0); o.castShadow=o.receiveShadow=true; return o; };
-  const throne=group(root), jewel=group(throne,0,2.98,0); put(throne,post.stone,marble); put(throne,post.gold,G); const lie=group(throne,0,2.69,0); lie.rotation.y=.62; put(lie,pad.cloth,velvet); put(lie,pad.gold,G); jewel.rotation.set(.035,.42,0); put(jewel,gold,G); put(jewel,soft,S); put(jewel,gems,J); put(jewel,cap,velvet);
+  const throne=group(root), jewel=group(throne,0,2.98,0); put(throne,post.stone,marble); put(throne,post.gold,G); const lie=group(throne,0,2.69,0); lie.rotation.y=.62; put(lie,pad.cloth,velvet); put(lie,pad.gold,G); jewel.rotation.set(.035,.42,0); put(jewel,gold,G); put(jewel,soft,S).castShadow=false; put(jewel,gems,J).castShadow=false; put(jewel,cap,velvet);
 
   // De kamer.
   const rock=stone({ roughness:.9 },{ bump:.05,scale:.30,key:'muur',glsl:'diffuseColor.rgb*=(.74+.36*a.r+.22*(b.a-.5))*mix(.80,1.,smoothstep(0.,1.6,vW.y));' }), house=group(root), cut=block(.045), stones=bricks(house,cut,rock,blocks), frame=mesh(house,tracery(),rock,0,0,-4.80); frame.castShadow=frame.receiveShadow=true;
@@ -94,16 +95,16 @@ export function crownAmongRoses(root,kit,item) {
   const rug=mesh(house,new THREE.PlaneGeometry(2.5,9,1,1).rotateX(-Math.PI/2),stone({ roughness:1 },{ bump:.012,scale:1.3,key:'loper',glsl:'float x=abs(vW.x); vec3 c=mix(hex(150.,22.,38.),hex(190.,34.,48.),b.g); c=mix(c,hex(224.,172.,84.),step(1.02,x)*step(x,1.12)); vec2 q=vec2(vW.x/.5,vW.z/.5); float k=abs(fract(q.x+.5)-.5)+abs(fract(q.y)-.5); c=mix(c,hex(120.,14.,30.),smoothstep(.17,.14,abs(k-.30))*step(x,.98)*.7); diffuseColor.rgb=c*(.85+.3*a.r);' }),0,.02,5.75); rug.receiveShadow=true;
 
   /* ---------- rozen ---------- */
-  const petals=stone({ vertexColors:true,side:2,roughness:.62 },{ bump:0,key:'roos',light:'outgoingLight+=diffuseColor.rgb*.10;' }), green=stone({ vertexColors:true,side:2,roughness:.6,color:'#5c8a3a' },{ bump:0,key:'blad',light:'outgoingLight+=diffuseColor.rgb*.08;' }), near=140, N=list.length, O=new THREE.Object3D(), C=new THREE.Color(), Z=V(0,0,1), Q=new THREE.Quaternion();
+  const petals=stone({ vertexColors:true,side:2,roughness:.62 },{ bump:0,key:'roos',light:'outgoingLight+=diffuseColor.rgb*.24;' }), green=stone({ vertexColors:true,side:2,roughness:.6,color:'#5c8a3a' },{ bump:0,key:'blad',light:'outgoingLight+=diffuseColor.rgb*.08;' }), near=48, N=list.length, O=new THREE.Object3D(), C=new THREE.Color(), Z=V(0,0,1), Q=new THREE.Quaternion();
   const uL={ value:0 }, twig=stone({ color:'#4d6630',roughness:.8 },{ bump:0,key:'tak' }), was=twig.onBeforeCompile; twig.onBeforeCompile=(s,r)=>{ was(s,r); s.uniforms.uL=uL; s.vertexShader='attribute float dies; uniform float uL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed*=step(uL,dies);'); };
   const many=(geo,m,cap)=>{ const q=new THREE.InstancedMesh(geo,m,cap); q.frustumCulled=false; q.castShadow=q.receiveShadow=true; root.add(q); return q; }, full=many(rose(true),petals,near), plain=many(rose(false),petals,N-near), leaf=many(leaves(),green,N*2), stems=mesh(root,vines,twig); stems.castShadow=stems.receiveShadow=true; stems.frustumCulled=false; leaf.castShadow=false;
   const red=['#c4122c','#d92a40','#a80c26','#e4546e','#c01830','#c81e36','#fbe6da','#d4213a','#b81430'];
   for (let i=0; i<N; i++) { const q=list[i], c=C.set(i?red[Math.floor(rnd(i*5+2)*9)]:'#cf1430'); i<near?full.setColorAt(i,c):plain.setColorAt(i-near,c); }
   const last=new Float32Array(N).fill(-1);
-  function bloom(n,l) { // n: hoeveel rozen, l: log10 van de gok
-    const count=Math.min(N,Math.ceil(n)); full.count=Math.min(near,count); plain.count=Math.max(0,count-near); leaf.count=count*2; vines.setDrawRange(0,count*54);
+  function bloom(n,l) { // n: hoeveel rozen, l: log10 van de gok. Boven 600 is alles rood en vallen de schaduwtjes niet meer op
+    const count=l>6.5?1:Math.min(N,Math.ceil(n)); full.count=Math.min(near,count); plain.count=Math.max(0,count-near); leaf.count=Math.min(count*2,LEAVES+count); plain.castShadow=stems.castShadow=count<600; vines.setDrawRange(0,count*54);
     for (let i=0; i<count; i++) { const [x,y,z,dir,,size,,,fall]=list[i], lone=i?1:0, k=clamp(n-i)*(fall<9?smooth(fall+.1,fall-.1,l):1)*(lone?smooth(6.4,5.2,l):1); if (Math.abs(k-last[i])<.004) continue; last[i]=k; O.position.set(x,y,z); O.quaternion.setFromUnitVectors(Z,dir).multiply(Q.setFromAxisAngle(Z,rnd(i)*tau)); O.scale.setScalar(size*k+1e-4); O.updateMatrix(); i<near?full.setMatrixAt(i,O.matrix):plain.setMatrixAt(i-near,O.matrix);
-      for (const s of [0,1]) { O.position.set(x,y,z).addScaledVector(dir,-.09); if (!i) O.position.set(x+.17+.10*s,y-.55-.55*s,z-.12); O.quaternion.setFromUnitVectors(Z,dir).multiply(Q.setFromAxisAngle(Z,rnd(i+s*50)*tau)); O.translateY(size*.5); O.scale.setScalar(size*k*(i?1.15:.9)+1e-4); O.updateMatrix(); leaf.setMatrixAt(i*2+s,O.matrix); } }
+      for (const s of i<LEAVES?[0,1]:[0]) { O.position.set(x,y,z).addScaledVector(dir,-.09); if (!i) O.position.set(x+.17+.10*s,y-.55-.55*s,z-.12); O.quaternion.setFromUnitVectors(Z,dir).multiply(Q.setFromAxisAngle(Z,rnd(i+s*50)*tau)); O.translateY(size*.5); O.scale.setScalar(size*k*(i?1.15:.9)+1e-4); O.updateMatrix(); leaf.setMatrixAt(i<LEAVES?i*2+s:LEAVES+i,O.matrix); } }
     for (const m of [full,plain,leaf]) m.instanceMatrix.needsUpdate=true;
   }
   let down=-1; function crumble(l) { // blokken zakken weg; een deel blijft als puin liggen
@@ -120,7 +121,7 @@ export function crownAmongRoses(root,kit,item) {
       const key=n+'|'+lg; if (key!==shown) { shown=key; bloom(n,lg); crumble(Math.round(lg*250)/250);
         uL.value=lg; U.uGreen.value=smooth(2.7,4.6,lg)*1.1; U.uDust.value=smooth(5.2,6.6,lg); U.uEnd.value=smooth(6.8,9,lg); rug.material.color.setScalar(mix(1,.5,smooth(1.2,3,lg))); rug.visible=lg<3.4; park.mesh.visible=lg<6.3; park.mesh.scale.y=1-smooth(5.2,6.3,lg); rug.scale.z=1; const open=smooth(2.95,3.6,lg), end=U.uEnd.value;
         hemi.intensity=mix(mix(.95,1.25,open),.75,end); hemi.color.set('#ffe7cf').lerp(C.set('#ff9a6a'),end); sun.intensity=mix(4.2,2.4,end); sun.color.set('#ffd9a2').lerp(C.set('#ff9058'),end); back.intensity=mix(2.4,5.5,end); back.color.set('#a9c8ff').lerp(C.set('#ff6a34'),end); }
-      see.used=0; const slim=smooth(1.0,.42,see.wide), end=smooth(4.2,8.5,lg), w=mix(mix(4.3,1.62,slim),mix(4.6,2.0,slim),end), hi=mix(mix(8.1,5.6,slim),mix(7.4,6.0,slim),end); see.turn=-.05+.025*Math.sin(t*.11); see.tilt=mix(.085,.035,end); for (const s of [-1,1]) { see.put(s*w,mix(.72,.3,end),0); see.put(s*w*.8,hi,-1.2); }
+      see.used=0; const slim=smooth(1.0,.42,see.wide), end=smooth(4.2,8.5,lg), w=mix(mix(4.3,1.62,slim),mix(4.6,2.0,slim),end), hi=mix(mix(8.1,5.6,slim),mix(7.4,6.0,slim),end); see.turn=-.05+.025*Math.sin(t*.11); see.tilt=mix(.085,.035,end); for (const s of [-1,1]) { see.put(s*w,mix(.72,.3,end),0); see.put(s*w*.8,hi,-1.2); see.put(s*w*.7,mix(.1,.3,end),mix(2.3,0,end)); }
     } };
 }
 crownAmongRoses.pieces=parts;
