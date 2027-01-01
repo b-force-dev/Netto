@@ -18,8 +18,8 @@ const bake=lean({ round:.04,ball:[14,9,8,6],rod:6 });
 const NEAR=18, MOST=5200, GLOBE=3.5, FULL=5000, mix=(a,b,k)=>a+(b-a)*k, table=(x,rows)=>{ let i=1; while (i<rows.length-1&&rows[i][0]<x) i++; const [a,p]=rows[i-1], [b,q]=rows[i], k=clamp((x-a)/(b-a)); return p+(q-p)*k; };
 const TINTS=['#ee4b3a','#2f86e6','#f6b32c','#25b07c','#a05be6','#ff7a2c','#f0609e','#22b9cc'].map(c=>new THREE.Color(c));
 // De volgorde waarin ze komen: de eerste begroet je, daarna wisselt het steeds af.
-const TURN=[0,2,1,4,3,9,6,8,7,11,5,10,12,15,14,13], poseOf=i=>i<16?TURN[i]:Math.floor(rnd(i*3.7+.2)*16), FACE=POSES.map((_,j)=>[.0,.7,-.5,-1.05,.55,-.35,.2,-.6,.0,1.0,1.25,-1.1,.3,-2.5,.2,-.95][j]);
-const spread=i=>1.30*i**.455, spot=(i,o)=>{ const r=spread(i), a=i*2.399963+.35, j=i?.30:0; o.x=Math.cos(a)*r*1.20+(rnd(i*5.1)-.5)*j; o.z=Math.sin(a)*r*1.02+(rnd(i*7.7)-.5)*j; o.y=land(o.x,o.z); return o; };
+const HOME=[], TURN=[0,2,1,4,3,9,6,8,7,11,5,10,12,15,14,13], poseOf=i=>i<16?TURN[i]:Math.floor(rnd(i*3.7+.2)*16), FACE=POSES.map((_,j)=>[.0,.7,-.5,-1.05,.55,-.35,.2,-.6,.0,1.0,1.25,-1.1,.3,-2.5,.2,-.95][j]);
+const spread=i=>1.30*i**.455, spot=(i,o)=>{ const h=HOME[i]; if (h) { o.x=h[0]; o.z=h[1]; o.y=land(o.x,o.z); return o; } const r=spread(i), a=i*2.399963+.35, j=i?.30:0; o.x=Math.cos(a)*r*1.20+(rnd(i*5.1)-.5)*j; o.z=Math.sin(a)*r*1.02+(rnd(i*7.7)-.5)*j; o.y=land(o.x,o.z); return o; };
 
 const things=()=>({
   shovel:bake((g,{ rod,box,ball })=>{ rod(g,'#e0a04a',[0,-.18,0],[0,.72,0],.019); rod(g,'#ee4b3a',[-.075,-.18,0],[.075,-.18,0],.020); const b=shine(box(g,'#b9bccb',0,.86,0,.20,.27,.022,.01),.6); b.rotation.x=.12; ball(g,'#8d8b93',0,.90,.035,.085,.10,.04); }),
@@ -32,6 +32,13 @@ const parasol=()=>{ const g=bake((q,{ rod })=>{ rod(q,'#e9e6ef',[0,0,0],[0,2.34,
   for (const [x,z] of [[-.45,-.95],[.45,.95],[.45,-.95],[-.45,-.95],[-.45,.95],[.45,.95]]) { P.push(x+.55,.035,z+.1); N.push(0,1,0); C.push(...(Math.abs(z)>0?[-1,-1,-1]:[1,1,1])); }
   const out=new THREE.BufferGeometry(), put=(k,a)=>{ const b=g.index?g.toNonIndexed():g; out.setAttribute(k,new THREE.Float32BufferAttribute([...b.attributes[k].array,...a],3)); }; put('position',P); put('normal',N); put('color',C); return out; };
 
+// De eersten zijn nog te tellen: elk schuift een stukje op tot niemand achter een ander verdwijnt, en zeker niet wie op de grond ligt.
+{ const wide=j=>j===3||j===10?.95:j===11?.8:.42, flat=j=>j===3||j===10, seen=[], p=V(), at=(x,z)=>x*9/(9-z);
+  for (let i=0; i<NEAR; i++) { spot(i,p); const j=poseOf(i), w=wide(j), low=flat(j); let best=null, least=1e9;
+    for (let a=-16; a<=16; a++) for (let b=-6; b<=8; b++) { const x=p.x+a*.1, z=p.z+b*.1; let cost=.35*Math.hypot(a*.1,b*.1)+.06*Math.abs(x);
+      for (const q of seen) { const near=Math.hypot(x-q.x,(z-q.z)*1.2), over=Math.max(0,(w+q.w-Math.abs(at(x,z)-at(q.x,q.z)))/(2*Math.min(w,q.w))), back=z<q.z?low:q.low; cost+=Math.min(1,over)*(back?3:z<q.z===low&&low!==q.low?.3:1)+(near<(w+q.w)*.9?4:0); }
+      if (cost<least) { least=cost; best=[x,z]; } }
+    HOME[i]=best; seen.push({ x:best[0],z:best[1],w,low }); if (i===1) seen.push({ x:best[0]-.9,z:best[1]+.8,w:.4,low:true }); } }
 export function moonBeach(root,kit) {
   const scene=root.parent, plain=kit.group(root), space=kit.group(root); space.visible=false; scene.background=null; scene.fog=null;
   const u={ uGrit:{ value:grit() },uTime:{ value:0 },uTrod:{ value:0 } }, [,sun]=scene.children.filter(o=>o.isLight);
