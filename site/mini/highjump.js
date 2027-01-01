@@ -3,13 +3,14 @@
 import * as THREE from 'three';
 import { V, rnd, clamp } from '../worlds.js';
 import { join, noise } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { baking, shine } from '../craft.js';
 import { matte, blot } from '../studio.js';
 import { mist } from '../daybreak.js';
 import { smooth, follow } from './diorama.js';
 import { gently } from './flow.js';
 import { lens, pan, dark, paint } from './viewpoint.js';
-import { arena, rubber } from './arena.js';
+import { portions } from './portions.js';
+import { arena, arenaPieces, rubber } from './arena.js';
 import { jumper } from './flop.js';
 
 const TURN=-.78, CEIL=560, mix=(a,b,k)=>a+(b-a)*k;
@@ -17,25 +18,27 @@ const TURN=-.78, CEIL=560, mix=(a,b,k)=>a+(b-a)*k;
 const rise=n=>{ const m=gently(n/100,1.8); if (m<=60) return m; const k=Math.log10(m/60)/Math.log10(1e4/60); return 60+(CEIL-60)*Math.min(1,k)+12*clamp((k-1)/2); };
 const HALF=2.0;
 
-const mattress=()=>bake((g,{ box })=>{ const s=(m,k=.35)=>shine(m,k);
+const mattress=()=>baking((g,{ box })=>{ const s=(m,k=.35)=>shine(m,k);
   for (let i=0;i<2;i++) for (const x of [-2,0,2]) s(box(g,i?'#2f6fe0':'#2558bd',x*1.0,.17+.32*i,0,1.98,.32,3.6,.07));
   s(box(g,'#3f86f5',0,.70,0,6.1,.12,3.7,.05),.3); s(box(g,'#ffd34a',0,.70,1.72,6.12,.125,.30,.05)); for (const y of [.335,.645]) box(g,'#ffd34a',0,y,0,6.03,.03,3.66,.012);
   for (const x of [-2.4,-1.2,0,1.2,2.4]) { box(g,'#e9f2ff',x,.62,1.86,.05,.18,.02,.005); box(g,'#c9d6f2',x,.53,1.87,.09,.05,.02,.008); }
   for (const x of [-1,1]) for (let i=0;i<5;i++) box(g,'#1c3f8e',x*2.6+(i-2)*.05,.34,1.815,.025,.13,.01);
 });
 // Voet van een staander, met wieltjes en een klem.
-const foot=()=>bake((g,{ box,disc })=>{ const s=(m,k=.6)=>shine(m,k); s(box(g,'#f4f6ff',0,.035,.06,.58,.07,.80,.025)); s(box(g,'#ffcf3a',0,.085,.06,.40,.04,.58,.02)); s(disc(g,'#26315f',0,.17,0,.07,.20,.055,18)); for (const x of [-1,1]) { const w=disc(g,'#1b2142',x*.30,.05,.36,.05,.04,.05,16); w.rotation.z=Math.PI/2; } s(box(g,'#26315f',0,.30,.06,.05,.04,.12,.01)); });
-const rest=()=>bake((g,{ box })=>{ shine(box(g,'#ffcf3a',0,-.045,0,.14,.11,.12,.02),.6); shine(box(g,'#e8edf8',0,-.02,.0,.06,.022,.10,.006),.9); });
-const pole=()=>bake((g,{ disc })=>{ shine(disc(g,'#f4f6ff',0,.5,0,.034,1,.034,18),.8); });
+const foot=()=>baking((g,{ box,disc })=>{ const s=(m,k=.6)=>shine(m,k); s(box(g,'#f4f6ff',0,.035,.06,.58,.07,.80,.025)); s(box(g,'#ffcf3a',0,.085,.06,.40,.04,.58,.02)); s(disc(g,'#26315f',0,.17,0,.07,.20,.055,18)); for (const x of [-1,1]) { const w=disc(g,'#1b2142',x*.30,.05,.36,.05,.04,.05,16); w.rotation.z=Math.PI/2; } s(box(g,'#26315f',0,.30,.06,.05,.04,.12,.01)); });
+const rest=()=>baking((g,{ box })=>{ shine(box(g,'#ffcf3a',0,-.045,0,.14,.11,.12,.02),.6); shine(box(g,'#e8edf8',0,-.02,.0,.06,.022,.10,.006),.9); });
+const pole=()=>baking((g,{ disc })=>{ shine(disc(g,'#f4f6ff',0,.5,0,.034,1,.034,18),.8); });
 // Een stuk vakwerkmast van twee meter, voor als de staanders te lang worden.
-const truss=()=>bake((g,{ rod })=>{ const p=[[-.22,-.13],[.22,-.13],[0,.25]]; for (const [i,[x,z]] of p.entries()) { rod(g,'#eef2ff',[x,0,z],[x,2,z],.028); const [u,w]=p[(i+1)%3]; rod(g,'#c9d3f2',[x,0,z],[u,1,w],.016); rod(g,'#c9d3f2',[u,1,w],[x,2,z],.016); rod(g,'#c9d3f2',[x,0,z],[u,0,w],.016); } });
+const truss=()=>baking((g,{ rod })=>{ const p=[[-.22,-.13],[.22,-.13],[0,.25]]; for (const [i,[x,z]] of p.entries()) { rod(g,'#eef2ff',[x,0,z],[x,2,z],.028); const [u,w]=p[(i+1)%3]; rod(g,'#c9d3f2',[x,0,z],[u,1,w],.016); rod(g,'#c9d3f2',[u,1,w],[x,2,z],.016); rod(g,'#c9d3f2',[x,0,z],[u,0,w],.016); } });
 const crossbar=()=>join(Array.from({ length:9 },(_,i)=>[new THREE.CylinderGeometry(.0165,.0165,(HALF*2+.06)/9,14).rotateZ(Math.PI/2).translate((i-4)*(HALF*2+.06)/9,0,0),i%2?'#ffffff':'#f0432f',{ gloss:.75 }]));
 
-let shapes;
-export function highJump(root,kit) {
-  shapes??={ mat:mattress(),foot:foot(),rest:rest(),pole:pole(),truss:truss(),bar:crossbar(),jumper:jumper() };
+// Zeeën op de maan.
+function* rocks() { const w=512, h=256, data=new Uint8ClampedArray(w*h*4); for (let y=0;y<h;y++) { if (y%8===7) yield; for (let x=0;x<w;x++) { const a=x/w*Math.PI*2, b=y/h*Math.PI, X=Math.sin(b)*Math.cos(a)*2.2+5, Y=Math.cos(b)*2.2+5, Z=Math.sin(b)*Math.sin(a)*2.2+5, sea=smooth(.47,.62,noise(X,Y,Z)*.7+noise(X*2.7,Y*2.7,Z*2.7)*.3), k=.93+.10*noise(X*9,Y*9,Z*9)-.27*sea, i=(y*w+x)*4; data.set([252*k,244*k,222*k+10*sea,255],i); } } return data; }
+const stock=portions({ mat:mattress,foot,rest,pole,truss,bar:crossbar,jumper,rocks });
+export function* highJump(root,kit) {
+  const shapes=stock();
   const { group,mesh }=kit, scene=root.parent; dark(root); scene.background=new THREE.Color('#141a52'); scene.fog=new THREE.Fog('#2a2a6e',60,420);
-  const place=arena(root); place.group.rotation.y=TURN;
+  const place=yield* arena(root); yield; place.group.rotation.y=TURN;
   // Vier masten: één werpt de echte schaduw, een tweede licht van achteren aan.
   const hemi=new THREE.HemisphereLight('#8d9cf0','#2c4596',.72), key=new THREE.DirectionalLight('#fff3df',2.7), rim=new THREE.DirectionalLight('#9cc0ff',1.7), glow=new THREE.DirectionalLight('#ff8a5c',.7);
   const from=V(-6,9,7); rim.position.set(9,6,-7); glow.position.set(7,1.2,-9); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.bias=-.0006; key.shadow.normalBias=.012; key.shadow.radius=4; key.shadow.autoUpdate=false; Object.assign(key.shadow.camera,{ left:-4.6,right:4.6,top:4.6,bottom:-4.6,near:1,far:26 }); scene.add(hemi,key,key.target,rim,glow);
@@ -43,7 +46,7 @@ export function highJump(root,kit) {
   // Aanloopvlak: een halve waaier van blauw rubber met een witte rand.
   const fan=r=>{ const s=new THREE.Shape(); s.moveTo(-r,3.9); s.lineTo(-r,0); s.absarc(0,0,r,Math.PI,Math.PI*2,false); s.lineTo(r,3.9); s.closePath(); return new THREE.ShapeGeometry(s,40).rotateX(-Math.PI/2); };
   const edge=mesh(root,fan(16.12),new THREE.MeshStandardMaterial({ color:'#e8eeff',roughness:.7 }),0,.006,0); edge.receiveShadow=true;
-  const apron=fan(16), uv=apron.attributes.uv; for (let i=0;i<uv.count;i++) uv.setXY(i,apron.attributes.position.getX(i)/16,apron.attributes.position.getZ(i)/16); mesh(root,apron,new THREE.MeshStandardMaterial({ map:rubber(),roughness:.8 }),0,.014,0).receiveShadow=true;
+  const apron=fan(16), uv=apron.attributes.uv; for (let i=0;i<uv.count;i++) uv.setXY(i,apron.attributes.position.getX(i)/16,apron.attributes.position.getZ(i)/16); yield; mesh(root,apron,new THREE.MeshStandardMaterial({ map:rubber(),roughness:.8 }),0,.014,0).receiveShadow=true;
   solid(mesh(root,shapes.mat,matte({ roughness:.92 }),0,.015,-2.15));
   for (const [x,z,w,d] of [[0,-2.1,3.6,2.3],[-HALF,.05,.42,.55],[HALF,.05,.42,.55]]) blot(root,w,d,'#04082a',.62,.02).position.set(x,.02,z);
   const posts=[-1,1].map(s=>{ const g=group(root,s*(HALF+.12),.014,0); solid(mesh(g,shapes.foot,skin)); return { pole:solid(mesh(g,shapes.pole,skin)),rest:solid(mesh(g,shapes.rest,skin,-s*.09,0,.02)) }; });
@@ -51,13 +54,13 @@ export function highJump(root,kit) {
   const bar=group(root); solid(mesh(bar,shapes.bar,skin));
   const flyer=group(root), body=solid(mesh(flyer,shapes.jumper,matte({ roughness:.58 }))); body.rotation.y=Math.PI/2+.30; const shade=blot(root,.5,.9,'#04082a',.5,.03);
   // Een wolkendek boven de honderd meter, en een volle maan helemaal bovenin.
-  const clouds=mist(root,Array.from({ length:72 },(_,i)=>{ const a=TURN+(rnd(i*3+1)-.5)*3.6, d=24+190*rnd(i*5+2)**.8, s=12+d*.16+10*rnd(i*9); return { from:[-Math.sin(a)*d,104+30*rnd(i*7),-Math.cos(a)*d],go:[0,0,0],size:[s,s],pace:0,soft:.72 }; }),{ color:'#ffe6da',shade:'#7468b4',rise:0 });
-  const moon=group(root), face=paint(512,256,(c,w,h)=>{ // zeeën en kraters
-    const I=c.createImageData(w,h); for (let y=0;y<h;y++) for (let x=0;x<w;x++) { const a=x/w*Math.PI*2, b=y/h*Math.PI, X=Math.sin(b)*Math.cos(a)*2.2+5, Y=Math.cos(b)*2.2+5, Z=Math.sin(b)*Math.sin(a)*2.2+5, sea=smooth(.47,.62,noise(X,Y,Z)*.7+noise(X*2.7,Y*2.7,Z*2.7)*.3), k=.93+.10*noise(X*9,Y*9,Z*9)-.27*sea, i=(y*w+x)*4; I.data.set([252*k,244*k,222*k+10*sea,255],i); } c.putImageData(I,0,0);
+  yield; const clouds=mist(root,Array.from({ length:72 },(_,i)=>{ const a=TURN+(rnd(i*3+1)-.5)*3.6, d=24+190*rnd(i*5+2)**.8, s=12+d*.16+10*rnd(i*9); return { from:[-Math.sin(a)*d,104+30*rnd(i*7),-Math.cos(a)*d],go:[0,0,0],size:[s,s],pace:0,soft:.72 }; }),{ color:'#ffe6da',shade:'#7468b4',rise:0 });
+  yield; const moon=group(root), face=paint(512,256,(c,w,h)=>{
+    const I=c.createImageData(w,h); I.data.set(shapes.rocks); c.putImageData(I,0,0);
     for (let i=0;i<70;i++) { const x=rnd(i*3)*w, y=h*(.12+.76*rnd(i*7)), r=1.5+9*rnd(i*5)**4; c.fillStyle='rgba(255,250,235,.20)'; c.beginPath(); c.arc(x,y,r*1.6,0,7); c.fill(); c.fillStyle='rgba(120,112,112,.32)'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.fillStyle='rgba(255,250,235,.35)'; c.beginPath(); c.arc(x+r*.25,y+r*.25,r*.75,0,7); c.fill(); } });
   mesh(moon,new THREE.SphereGeometry(1,40,28),new THREE.MeshBasicMaterial({ map:face,fog:false })); moon.scale.setScalar(14); { const q=TURN-.10; moon.position.set(-Math.sin(q)*92,CEIL+5,-Math.cos(q)*92); }
 
-  const shot=lens(scene,{ look:V(0,1.2,-.6),turn:TURN,up:.08,w:5,h:4 }), goal={ look:V(),turn:TURN,up:.08,w:5,h:4 }, walk=follow(6); let want=0, seen=-1, H=0, first=true;
+  yield; const shot=lens(scene,{ look:V(0,1.2,-.6),turn:TURN,up:.08,w:5,h:4 }), goal={ look:V(),turn:TURN,up:.08,w:5,h:4 }, walk=follow(6); let want=0, seen=-1, H=0, first=true;
   function lay(n) {
     H=n?rise(n):0; const tall=n?Math.max(1.35,H+.16):1.35, near=H<=14;
     for (const { pole:p,rest:r } of posts) { p.scale.y=near?tall-.1:4; p.position.y=near?.1:tall-4; r.position.y=n?H:.42; r.visible=true; }
@@ -86,3 +89,4 @@ export function highJump(root,kit) {
     },
   };
 }
+highJump.pieces=[...arenaPieces,...stock.pieces];

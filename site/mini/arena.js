@@ -1,5 +1,6 @@
 // Hetzelfde avondstadion als bij de sprint, gezien vanaf het middenterrein en op ware grootte in meters.
 // Licht gehouden: het licht zit in de kleuren en in kleine plaatjes, zodat elke telefoon het aankan.
+import { portions } from './portions.js';
 import * as THREE from 'three';
 import { join } from '../clay.js';
 import { rnd } from '../worlds.js';
@@ -31,9 +32,9 @@ const dusk=()=>paint(512,512,(c,w,h)=>{ // rechthoekige hemelkaart; de zon ging 
   c.filter='blur(3px)'; for (let i=0;i<46;i++) { const y=h*(.30+.17*rnd(i*3)), x=rnd(i)*w, l=40+90*rnd(i*7); c.fillStyle=y>h*.4?`rgba(255,${130+60*rnd(i)|0},120,.20)`:'rgba(150,90,170,.20)'; for (const q of [-w,0,w]) { c.beginPath(); c.ellipse(x+q,y,l,2+4*rnd(i*5),0,0,7); c.fill(); } }
   c.filter='none'; const e=c.createLinearGradient(0,0,w,0); e.addColorStop(0,'rgba(12,16,64,.86)'); e.addColorStop(.30,'rgba(12,16,64,.30)'); e.addColorStop(.5,'rgba(12,16,64,0)'); e.addColorStop(.7,'rgba(12,16,64,.30)'); e.addColorStop(1,'rgba(12,16,64,.86)'); c.fillStyle=e; c.fillRect(0,0,w,h); });
 
-function towers() {
+function* towers() {
   const L=[], steel='#39436b', up=new THREE.Vector3(0,1,0), bar=(a,b,w)=>{ const p=new THREE.Vector3(...a), d=new THREE.Vector3(...b).sub(p), l=d.length(); L.push([new THREE.CylinderGeometry(w,w,l,4,1,true).applyMatrix4(new THREE.Matrix4().compose(p.addScaledVector(d,.5),new THREE.Quaternion().setFromUnitVectors(up,d.normalize()),new THREE.Vector3(1,1,1))),steel]); };
-  for (const [x,z,h] of TOWERS) {
+  for (const [x,z,h] of TOWERS) { yield;
     const half=y=>1.4-.8*y/h, n=9; for (let k=0;k<n;k++) { const y0=k/n*(h-3), y1=(k+1)/n*(h-3), a=half(y0), b=half(y1); for (const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]) { bar([x+i*a,y0,z+j*a],[x+i*b,y1,z+j*b],.16); bar([x+i*a,y0,z+j*a],[x-j*b,y1,z+i*b],.08); } }
     const M=new THREE.Matrix4().makeTranslation(x,h,z).multiply(new THREE.Matrix4().makeRotationY(Math.atan2(-x,-z))).multiply(new THREE.Matrix4().makeRotationX(.24)), put=(g,c)=>L.push([g.applyMatrix4(M),c]);
     put(new THREE.BoxGeometry(9.4,6.4,.3).translate(0,0,-.3),'#1a2147'); for (let r=0;r<4;r++) for (let c=0;c<6;c++) { put(new THREE.CylinderGeometry(.66,.5,.4,10,1,true).rotateX(Math.PI/2).translate((c-2.5)*1.5,(r-1.5)*1.5,0),'#59648f'); put(new THREE.CircleGeometry(.6,12).translate((c-2.5)*1.5,(r-1.5)*1.5,.15),[5,5.4,6]); }
@@ -41,23 +42,24 @@ function towers() {
   return join(L);
 }
 
-let made;
-export function arena(parent) {
-  made??={ towers:towers(),crowd:crowd(),lanes:lanes(),grass:grass(),dusk:dusk() };
+const stock=portions({ towers,crowd,lanes,grass,dusk });
+export const arenaPieces=stock.pieces;
+export function* arena(parent) {
+  const made=stock();
   const g=new THREE.Group(); parent.add(g); const add=(geo,m)=>{ const o=new THREE.Mesh(geo,m); o.matrixAutoUpdate=false; g.add(o); return o; };
   const sky=new THREE.MeshBasicMaterial({ map:made.dusk,side:THREE.BackSide,fog:false,depthWrite:false }), dome=add(new THREE.SphereGeometry(270,40,28).rotateY(Math.PI/2),sky); dome.matrixAutoUpdate=true; dome.renderOrder=-9;
   // Veld, baan en tribunes.
   const field=add(new THREE.PlaneGeometry(130,130).rotateX(-Math.PI/2).translate(MID[0],0,MID[1]),new THREE.MeshStandardMaterial({ map:made.grass,roughness:.9 })); field.receiveShadow=true;
   made.lanes.wrapS=THREE.RepeatWrapping; add(band([[-12,.02,0,1],[-1.6,.02,1,1]],40,'#ffffff',false),new THREE.MeshStandardMaterial({ map:made.lanes,vertexColors:true,roughness:.5 }));
-  const wall=add(band([[-.4,0,0,1.0],[-.4,1.5,0,1.3],[0,1.5,0,1.7],[.2,1.5,0,.5]],1,'#2b3c86'),new THREE.MeshBasicMaterial({ vertexColors:true,side:THREE.DoubleSide }));
+  yield; const wall=add(band([[-.4,0,0,1.0],[-.4,1.5,0,1.3],[0,1.5,0,1.7],[.2,1.5,0,.5]],1,'#2b3c86'),new THREE.MeshBasicMaterial({ vertexColors:true,side:THREE.DoubleSide }));
   made.crowd.wrapS=made.crowd.wrapT=THREE.RepeatWrapping; const seats=new THREE.MeshBasicMaterial({ map:made.crowd,vertexColors:true,side:THREE.DoubleSide });
   add(band([[.2,1.4,0,.95],[14,8.2,1.6,.62]],30,'#c9cfee'),seats); add(band([[15,10.4,0,.72],[31,20,2,.40]],32,'#c9cfee'),seats);
-  add(band([[14,8.2,0,.9],[14,8.4,0,2.1],[14,10.0,0,2.4],[14,10.3,0,1],[15,10.4,0,.7]],1,'#2f6cf0'),wall.material); add(band([[31,20,0,.7],[31.2,21.6,0,1.1],[32,21.6,0,.8],[34,0,0,.3]],1,'#26306a'),wall.material);
+  yield; add(band([[14,8.2,0,.9],[14,8.4,0,2.1],[14,10.0,0,2.4],[14,10.3,0,1],[15,10.4,0,.7]],1,'#2f6cf0'),wall.material); add(band([[31,20,0,.7],[31.2,21.6,0,1.1],[32,21.6,0,.8],[34,0,0,.3]],1,'#26306a'),wall.material);
   add(made.towers,matte({ roughness:.6 }));
   const glows=TOWERS.map(([x,z,h])=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),color:'#9dbdff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9,fog:false })); s.position.set(x*.985,h,z*.985); s.scale.setScalar(34); s.renderOrder=3; g.add(s); return s; });
   // Telefoonlampjes in het publiek, in drie groepen die om de beurt oplichten.
-  const lights=[0,1,2].map(k=>{ const p=[]; for (let i=0;i<620;i++) { const a=rnd(i*1.3+k*50)*tau; if (Math.cos(a)<BEHIND) continue; const up=rnd(i*2.7+k)>.45, q=rnd(i*3.9+k*9), r=up?15.3+15.5*q:.6+13*q; const [x,z]=oval(a,r); p.push(x,(up?10.4+9.4*q:1.5+6.6*q)+.9,z); } const b=new THREE.BufferGeometry(); b.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); const o=new THREE.Points(b,new THREE.PointsMaterial({ map:glowTexture(),color:['#ffd9a0','#cfe0ff','#ffffff'][k],size:1.5,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false })); o.frustumCulled=false; o.renderOrder=2; g.add(o); return o.material; });
-  const s=[]; for (let i=0;i<700;i++) { const q=rnd(i)*tau, y=.03+.95*rnd(i*3+1), r=Math.sqrt(1-y*y); s.push(Math.cos(q)*r*255,y*255,Math.sin(q)*r*255); } const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(s,3)); const stars=new THREE.Points(sg,new THREE.PointsMaterial({ color:'#e6edff',size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false })); stars.frustumCulled=false; g.add(stars);
+  yield; const lights=[0,1,2].map(k=>{ const p=[]; for (let i=0;i<620;i++) { const a=rnd(i*1.3+k*50)*tau; if (Math.cos(a)<BEHIND) continue; const up=rnd(i*2.7+k)>.45, q=rnd(i*3.9+k*9), r=up?15.3+15.5*q:.6+13*q; const [x,z]=oval(a,r); p.push(x,(up?10.4+9.4*q:1.5+6.6*q)+.9,z); } const b=new THREE.BufferGeometry(); b.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); const o=new THREE.Points(b,new THREE.PointsMaterial({ map:glowTexture(),color:['#ffd9a0','#cfe0ff','#ffffff'][k],size:1.5,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false })); o.frustumCulled=false; o.renderOrder=2; g.add(o); return o.material; });
+  yield; const s=[]; for (let i=0;i<700;i++) { const q=rnd(i)*tau, y=.03+.95*rnd(i*3+1), r=Math.sqrt(1-y*y); s.push(Math.cos(q)*r*255,y*255,Math.sin(q)*r*255); } const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(s,3)); const stars=new THREE.Points(sg,new THREE.PointsMaterial({ color:'#e6edff',size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false })); stars.frustumCulled=false; g.add(stars);
   const day=new THREE.Color('#ffffff'), night=new THREE.Color('#3a3a9c');
   return { group:g,
     // high: 0 = in het stadion, 1 = tussen de sterren. eye: hoogte van de camera.
