@@ -9,7 +9,7 @@ import { glide } from './flow.js';
 import { smooth } from './diorama.js';
 import { lens, shadows } from './optics.js';
 import { EYES, FUZZ, HEAD, POSES, TILES, album, carpet, hide, lid, pig, sow } from './piglet.js';
-import { BALES, EAVE, FRONT, PROPS, REAR, RIDGE, SIDE, SUN, barn, beams, bed, cards, land, shared, sky, straw, terrain, trees, yard } from './barnyard.js';
+import { BALES, EAVE, FRONT, MID, PROPS, REAR, RIDGE, SIDE, SUN, barn, beams, bed, cards, land, shared, sky, straw, terrain, trees, yard } from './barnyard.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, SIZE=.46, FINE=70, SOLID=460, MOST=9000, PINK='vec3(1.06,.82,.73)';
 
@@ -46,21 +46,22 @@ const pillow=()=>bake((g,{ mesh,ball,rod })=>{ const q=new THREE.SphereGeometry(
 let shapes;
 export function litter(root,kit,item) {
   const scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null;
-  shapes??=(()=>{ const names=Object.keys(POSES), fine={}, low={}; for (const n of names) { fine[n]=pig(n); low[n]=pig(n,true); } const art=album(fine,SUN); return { fine,low,art,rug:carpet(art),mother:sow(),lid:lid(),pillow:pillow(),spots:places() }; })();
+  shapes??=(()=>{ const names=Object.keys(POSES), fine={}, low={}, tiny={}; for (const n of names) { fine[n]=pig(n); low[n]=pig(n,1); tiny[n]=pig(n,2); } const art=album(fine,SUN); return { fine,low,tiny,art,rug:carpet(art),mother:sow(),fuzz:sow(true),lid:lid(),pillow:pillow(),spots:places() }; })();
   const S=shapes, spots=S.spots; const u=shared(), count={ value:0 };
   const hemi=new THREE.HemisphereLight('#d9dfec','#a9845c',1.35), sun=new THREE.DirectionalLight('#ffe0b2',3.3), back=new THREE.DirectionalLight('#ffe4b4',1.0); back.position.set(3,3.2,-5); scene.add(hemi,sun,sun.target,back);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0007; sun.shadow.normalBias=.022; sun.shadow.radius=3; Object.assign(sun.shadow.camera,{ near:1,far:70 }); sun.shadow.autoUpdate=false;
   sky(root,u); terrain(root,u,S.rug); const bedding=straw(root,u), stable=barn(root,u,bedding.art), light=beams(root,u); trees(root,u); root.add(yard(u));
 
   /* ---------- moeder ---------- */
-  const skin=hide({ bristles:true,time:u.time }); shadows(skin); const mother=new THREE.InstancedMesh(S.mother,skin,FUZZ), one=new THREE.Matrix4(); for (let i=0; i<FUZZ; i++) mother.setMatrixAt(i,one); mother.receiveShadow=true; mother.frustumCulled=false; root.add(mother);
-  const ghost=new THREE.Mesh(S.mother,new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false })); ghost.castShadow=true; root.add(ghost);
+  const one=new THREE.Matrix4(), skin=hide({ bristles:1,time:u.time }); shadows(skin); const mother=new THREE.Mesh(S.mother,skin), fuzz=new THREE.InstancedMesh(S.fuzz,hide({ bristles:2,time:u.time }),FUZZ); for (let i=0; i<FUZZ; i++) fuzz.setMatrixAt(i,one); for (const o of [mother,fuzz]) { o.receiveShadow=true; o.frustumCulled=false; root.add(o); }
+  // Haar schaduw komt van een grove vorm die zelf niet in beeld is.
+  const ghost=new THREE.Mesh(S.fuzz.clone(),new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false })), veil=k=>()=>ghost.geometry.setDrawRange(0,k); ghost.castShadow=true; ghost.onBeforeShadow=veil(Infinity); ghost.onAfterShadow=veil(0); veil(0)(); root.add(ghost);
   const lids=EYES.map(e=>{ const g=kit.group(root,...e), m=new THREE.Mesh(S.lid,matte({ roughness:.7 })); g.quaternion.setFromRotationMatrix(HEAD.matrix()); const turn=kit.group(g); turn.rotation.y=(e===EYES[0]?-1:1)*.5; turn.add(m); return m; });
 
   /* ---------- biggen ---------- : dichtbij fijn, daarna eenvoudiger, op het verre erf een plaatje. */
   const small=hide({ time:u.time,count,wiggle:'transformed+=objectNormal*.006*sin(time*2.4+vSeed*50.)*smoothstep(.0,.3,position.y);' }), o=new THREE.Object3D(), sets=[];
-  for (const [geos,a,b,fine] of [[S.fine,1,FINE,true],[S.low,FINE,SOLID,false],[S.low,0,FINE,null]]) for (const name of Object.keys(POSES)) { const own=[]; for (let i=a; i<b; i++) if (spots[i].p===name) own.push(i); if (!own.length) continue; const g=new THREE.BufferGeometry(); for (const k in geos[name].attributes) g.setAttribute(k,geos[name].attributes[k]); g.setIndex(geos[name].index); g.setAttribute('born',new THREE.InstancedBufferAttribute(new Float32Array(own.flatMap(i=>[i,rnd(i*5+2)])),2));
-    const m=new THREE.InstancedMesh(g,small,own.length); own.forEach((i,j)=>{ const q=spots[i]; o.position.set(q.x,q.y,q.z); o.rotation.set(0,q.a,0); o.scale.setScalar(q.s); o.updateMatrix(); m.setMatrixAt(j,o.matrix); }); m.castShadow=!!fine; m.receiveShadow=true; m.frustumCulled=false; root.add(m); sets.push({ m,own,fine }); }
+  for (const [geos,a,b,fine] of [[S.fine,1,FINE,0],[S.low,FINE,SOLID,1],[S.low,0,FINE,2],[S.tiny,0,SOLID,3]]) for (const name of Object.keys(POSES)) { const own=[]; for (let i=a; i<b; i++) if (spots[i].p===name) own.push(i); if (!own.length) continue; const g=new THREE.BufferGeometry(); for (const k in geos[name].attributes) g.setAttribute(k,geos[name].attributes[k]); g.setIndex(geos[name].index); g.setAttribute('born',new THREE.InstancedBufferAttribute(new Float32Array(own.flatMap(i=>[i,rnd(i*5+2)])),2));
+    const m=new THREE.InstancedMesh(g,small,own.length); own.forEach((i,j)=>{ const q=spots[i]; o.position.set(q.x,q.y,q.z); o.rotation.set(0,q.a,0); o.scale.setScalar(q.s); o.updateMatrix(); m.setMatrixAt(j,o.matrix); }); m.castShadow=!fine; m.receiveShadow=true; m.frustumCulled=false; root.add(m); sets.push({ m,own,fine }); }
   // Nummer één zit los, want alleen hij krijgt een kussen.
   const first=(()=>{ const q=spots[0], g=S.fine[q.p].clone(); g.setAttribute('born',new THREE.InstancedBufferAttribute(new Float32Array([0,.31]),2)); const m=new THREE.InstancedMesh(g,small,1); m.setMatrixAt(0,one); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; m.position.set(q.x,q.y,q.z); m.rotation.y=q.a; m.scale.setScalar(q.s); root.add(m); return m; })(), cushion=new THREE.Mesh(S.pillow,matte({ roughness:.7 })); cushion.position.set(spots[0].x-.02,spots[0].y-.03,spots[0].z-.0); cushion.rotation.y=.35; cushion.castShadow=cushion.receiveShadow=true; root.add(cushion);
   const kin=n=>{ const L=TILES.map(([p],k)=>[p,k]).filter(([p])=>p===n); return L.length?L.map(l=>l[1]):[0,2,5,7]; }, tile=(q,i)=>{ const L=kin(q.p); return L[Math.floor(L.length*rnd(i*19))]; };
@@ -81,14 +82,16 @@ export function litter(root,kit,item) {
       glow??=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; u.time.value=t;
       const k=begin?1:glide(dt,4.2); now+=(want-now)*k; if (Math.abs(want-now)<.0012) now=want; const none=idle?1:0; calmness+=(none-calmness)*(begin?1:glide(dt,3.6)); if (Math.abs(none-calmness)<.003) calmness=none;
       const exact=now===want, n=idle&&now<.02?1-1:exact?Math.round(10**now):10**now, m=Math.min(spots.length,Math.ceil(n-1e-6)); count.value=idle?Math.max(0,(calmness<1?1-calmness:0)*0):n; const alone=!idle&&n<1.6?1:0; solo+=(alone-solo)*(begin?1:glide(dt,6)); if (Math.abs(alone-solo)<.004) solo=alone;
-      const shown=idle?0:m, close=n<=260;
-      for (const { m:q,own,fine } of sets) { const on=fine===false||(fine?close:!close); let c=0; if (on) while (c<own.length&&own[c]<shown) c++; q.count=c; q.visible=c>0; }
+      const shown=idle?0:m, close=n<=260, crowd=n>600; mother.geometry=close?S.mother:S.fuzz; fuzz.count=close?FUZZ:2; fuzz.visible=!crowd;
+      for (const { m:q,own,fine } of sets) { const on=[close,!crowd,!close&&!crowd,crowd][fine]; let c=0; if (on) while (c<own.length&&own[c]<shown) c++; q.count=c; q.visible=c>0; }
       first.visible=shown>0; first.position.y=spots[0].y+solo*.125; cushion.visible=solo>.01; cushion.scale.setScalar(Math.max(.001,solo*.86)); dark.count=Math.min(DARK,shown); if (solo>.5) dark.count=0; dark.visible=dark.count>0; many.show(Math.max(0,shown-SOLID));
       const x=idle?0:now, wild=smooth(3.9,8.6,x); u.flood.value=x>3.75?18+500*smooth(3.75,7.6,x)**1.6:0; u.heap.value=smooth(4.3,8.4,x); hills.show(Math.round(loose.length*smooth(3.95,5.4,x))); roof.show(Math.round(top.length*smooth(3.0,4.6,x)));
       light.show.value=1-smooth(2.9,3.7,x)*.7;
       // Kader: van portret, via de hele stal en het erf, naar de heuvels.
       const e=reach[clamp(shown-1,0,reach.length-1)], out=smooth(2.1,3.0,x), room=smooth(1.45,2.3,x), slim=smooth(1.05,.72,view.wide), goal=[idle?-1.72:n<1.6?-2.28:mix(Math.max(-12.5,Math.min(-1.95,e[0])),-11,smooth(4,6,x)),idle?1.36:n<1.6?-.42:mix(Math.min(12.5,Math.max(1.5,e[1])),11,smooth(4,6,x)),idle?1.0:n<1.6?1.22:mix(Math.min(12,e[2]),13,smooth(4,6,x)),idle?1.42:n<1.6?1.02:Math.max(1.5,mix(1.5,e[3],smooth(1.3,2.1,x))),mix(idle?-.36:-.24,-.02,smooth(.8,2.4,x)),mix(idle?.13:.17,.25,smooth(.6,2.2,x))-.03*smooth(3.4,4.6,x)-.055*wild,smooth(2.45,3.1,x),wild];
       frame??=goal.slice(); goal.forEach((v,i)=>{ frame[i]+=(v-frame[i])*(begin?1:glide(dt,4.4)); }); const [l,r,f,h,turn,tilt,o1,w1]=frame;
+      // Kijkt de camera van buiten naar binnen, dan schuift het voorste dakvlak weg, tot de hele stal in beeld is.
+      u.cut.value=mix(FRONT+.7,MID+.12,idle?0:smooth(.75,1.15,x)*(1-smooth(2.0,2.23,x)));
       view.turn=turn+.012*Math.sin(t*.16); view.tilt=tilt; view.used=0; const y=mix(h,RIDGE+.7,o1), tight=1-.30*slim*Math.min(1,o1+.0);
       for (const a of [l*tight,r*tight]) { view.put(a,0,f); view.put(a,0,-.5); view.put(a*mix(1,.8,o1),Math.min(h,1.1),0); } view.put(-.3,y,mix(0,-.2,o1)); view.put(0,-.06,f+.12);
       // Lucht hoort boven, niet onder: schuif het onderwerp naar beneden als er hoogte over is.

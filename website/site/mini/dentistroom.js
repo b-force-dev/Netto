@@ -14,11 +14,11 @@ const mix=(a,b,k)=>a+(b-a)*k, smooth=(a,b,x)=>{ const k=clamp((x-a)/(b-a)); retu
 
 /* ---------- tandjes ---------- */
 // Een melkkies: afgeronde kroon met vier knobbeltjes en twee korte wortels. N punten rond, M ringen hoog.
-const cream=(y,k=1)=>new THREE.Color('#f7e6c6').lerp(new THREE.Color('#fffcf5'),smooth(-.22,.10,y)).multiplyScalar(k).toArray();
+const cream=(y,k=1)=>new THREE.Color('#eedbb9').lerp(new THREE.Color('#fff8e9'),smooth(-.20,.16,y)).multiplyScalar(k).toArray();
 function molar(N,M,n) {
-  const sq=x=>Math.sign(x)*Math.abs(x)**.64, rows=[]; for (let i=0; i<=M; i++) { const v=i/M, a=mix(-.42,.5,v)*Math.PI, r=Math.max(.03,Math.cos(a)**.46)*(1-.16*smooth(0,-.42,a/Math.PI)), y=.12+.31*Math.sin(a); rows.push(Array.from({ length:N },(_,j)=>{ const q=j/N*tau, top=smooth(.55,1,v), cusp=.10*top*(1-smooth(.90,1,v)*1.5)*(.5-.5*Math.cos(q*4)); return [.44*r*sq(Math.sin(q)),y+cusp,.37*r*sq(Math.cos(q))]; })); }
+  const sq=x=>Math.sign(x)*Math.abs(x)**.64, rows=[]; for (let i=0; i<=M; i++) { const v=i/M, a=mix(-.42,.5,v)*Math.PI, r=Math.max(.03,Math.cos(a)**.46)*(1-.16*smooth(0,-.42,a/Math.PI)), y=.12+.31*Math.sin(a); rows.push(Array.from({ length:N },(_,j)=>{ const q=j/N*tau, top=smooth(.55,1,v), cusp=.12*top*(1-smooth(.90,1,v)*1.5)*(.5-.5*Math.cos(q*4)); return [.44*r*sq(Math.sin(q)),y+cusp,.37*r*sq(Math.cos(q))]; })); }
   const L=[[loft(rows,{ color:(x,y)=>cream(y) }),null,{ gloss:.5 }]];
-  for (const s of [-1,1]) L.push([loft([0,.45,.8,1].slice(n<5?1:0).map(v=>{ const r=mix(.20,.07,v**1.4); return Array.from({ length:n },(_,j)=>{ const q=j/n*tau; return [s*(.205+.05*Math.sin(v*2.4))+Math.sin(q)*r,-.02-.52*v,-Math.cos(q)*r*1.25]; }); }),{ color:(x,y)=>cream(y) }),null,{ gloss:.4 }]);
+  for (const s of [-1,1]) L.push([loft([0,.45,.8,1].slice(n<5?1:0).map(v=>{ const r=mix(.20,.07,v**1.4); return Array.from({ length:n },(_,j)=>{ const q=j/n*tau; return [s*(.205+.05*Math.sin(v*2.4))+Math.sin(q)*r,-.02-.58*v,-Math.cos(q)*r*1.25]; }); }),{ color:(x,y)=>cream(y) }),null,{ gloss:.4 }]);
   return join(L);
 }
 // Een snijtandje: een schepje met één wortel.

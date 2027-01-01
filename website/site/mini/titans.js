@@ -1,4 +1,4 @@
-import { altarpiece } from './altarpiece.js';
+import { stolenAltarpiece } from './nightchurch.js';
 import { burjKhalifa } from './burj.js';
 import { dungBeetle } from './dungbeetle.js';
-export default [altarpiece,burjKhalifa,dungBeetle];
+export default [stolenAltarpiece,burjKhalifa,dungBeetle];

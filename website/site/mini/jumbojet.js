@@ -77,10 +77,10 @@ export const ribbon=()=>{
 
 /* ---------- kaartjes ---------- : één foto van boven, één van opzij en één van de schaduw. Kruiselings gezet lijkt dat van ver op het echte toestel. */
 const SIZE=74;
-export function photograph(r,geo,{ heading,sun,look }) {
+export function photograph(r,geo,{ heading,sun,look,reach=1.44 }) {
   const S=innerWidth<860?256:512, t=new THREE.WebGLRenderTarget(S*3,S,{ type:THREE.HalfFloatType,samples:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,anisotropy:8 }), scene=new THREE.Scene(), m=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.6,side:2 }), cam=new THREE.OrthographicCamera(-SIZE/2,SIZE/2,SIZE/2,-SIZE/2,.1,300), old=r.getRenderTarget(), auto=r.shadowMap.autoUpdate, c=r.getClearColor(new THREE.Color()), a=r.getClearAlpha();
   const local=sun.clone().applyAxisAngle(new THREE.Vector3(0,1,0),-heading), hemi=new THREE.HemisphereLight(look.sky,look.ground,look.fill), key=new THREE.DirectionalLight(look.key,look.power), o=new THREE.Mesh(geo,m); key.position.copy(local).multiplyScalar(50); scene.add(hemi,key,o);
-  r.shadowMap.autoUpdate=false; r.setRenderTarget(t); r.setClearColor(0,0); r.clear(); const shot=(i,x,y,z,up)=>{ cam.zoom=i>1?1/1.44:1; cam.updateProjectionMatrix(); cam.position.set(x,y,z); cam.up.set(...up); cam.lookAt(0,i===1?SIZE/2-1:0,0); cam.updateMatrixWorld(); t.viewport.set(i*S,0,S,S); t.scissor.set(i*S,0,S,S); t.scissorTest=true; r.setRenderTarget(t); r.render(scene,cam); };
+  r.shadowMap.autoUpdate=false; r.setRenderTarget(t); r.setClearColor(0,0); r.clear(); const shot=(i,x,y,z,up)=>{ cam.zoom=i>1?1/reach:1; cam.updateProjectionMatrix(); cam.position.set(x,y,z); cam.up.set(...up); cam.lookAt(0,i===1?SIZE/2-1:0,0); cam.updateMatrixWorld(); t.viewport.set(i*S,0,S,S); t.scissor.set(i*S,0,S,S); t.scissorTest=true; r.setRenderTarget(t); r.render(scene,cam); };
   const clear=r.autoClear; r.autoClear=false; shot(0,0,100,0,[0,0,-1]); shot(1,-100,SIZE/2-1,0,[0,1,0]);
   // Schaduw: het toestel platgeslagen langs de zon.
   o.matrixAutoUpdate=false; o.matrix.set(1,-local.x/local.y,0,0,0,.001,0,0,0,-local.z/local.y,1,0,0,0,0,1); o.material=new THREE.MeshBasicMaterial({ color:'#000',side:2 }); shot(2,0,100,0,[0,0,-1]);
@@ -90,8 +90,8 @@ export function photograph(r,geo,{ heading,sun,look }) {
 export function cards(parent,{ count,attributes,uniforms={},place,haze,layers=[0,1,2] }) {
   const g=new THREE.InstancedBufferGeometry(), P=[], I=[]; for (const k of layers) { const b=P.length/3; for (const [u,v] of [[0,0],[1,0],[1,1],[0,1]]) P.push(u,v,k); I.push(b,b+1,b+2,b,b+2,b+3); }
   g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setIndex(I); for (const [k,a] of Object.entries(attributes)) g.setAttribute(k,a); g.instanceCount=0;
-  const u={ sheet:{ value:null },now:{ value:0 },soft:{ value:.001 },...uniforms }, m=new THREE.Mesh(g,new THREE.ShaderMaterial({ side:2,transparent:layers.includes(2),uniforms:u,
-    vertexShader:`${place} varying vec2 q; varying float kind; varying vec3 v; void main(){ vec3 p, nose, up; float s; place(p,nose,up,s); vec3 side=cross(up,nose); float k=position.z; vec2 c=position.xy-.5; s*=${SIZE.toFixed(1)}; kind=k; q=vec2((position.x*.996+.002+k)/3.,position.y); if (k<.5) p+=(side*c.x+nose*(-c.y))*s+up*s*.066; else if (k<1.5) p+=nose*c.x*s+up*(position.y*s-s/${SIZE.toFixed(1)}*1.); else p+=(side*c.x+nose*(-c.y))*s*1.44+up*s*.002; v=p-cameraPosition; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
+  const u={ sheet:{ value:null },now:{ value:0 },soft:{ value:.001 },reach:{ value:1.44 },...uniforms }, m=new THREE.Mesh(g,new THREE.ShaderMaterial({ side:2,transparent:layers.includes(2),uniforms:u,
+    vertexShader:`${place} uniform float reach; varying vec2 q; varying float kind; varying vec3 v; void main(){ vec3 p, nose, up; float s; place(p,nose,up,s); vec3 side=cross(up,nose); float k=position.z; vec2 c=position.xy-.5; s*=${SIZE.toFixed(1)}; kind=k; q=vec2((position.x*.996+.002+k)/3.,position.y); if (k<.5) p+=(side*c.x+nose*(-c.y))*s+up*s*.066; else if (k<1.5) p+=nose*c.x*s+up*(position.y*s-s/${SIZE.toFixed(1)}*1.); else p+=(side*c.x+nose*(-c.y))*s*reach+up*s*.002; v=p-cameraPosition; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
     fragmentShader:`uniform sampler2D sheet; varying vec2 q; varying float kind; varying vec3 v; ${haze} void main(){ vec4 t=texture2D(sheet,q,-.6); if (kind>1.5) { if (t.a<.03) discard; gl_FragColor=vec4(shadow(),t.a*.62); } else { if (t.a<.35) discard; gl_FragColor=vec4(hazed(t.rgb/t.a,v),1.); }
       #include <colorspace_fragment>
     }` })); m.frustumCulled=false; parent.add(m);

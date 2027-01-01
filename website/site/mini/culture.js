@@ -1,5 +1,5 @@
-import { firstSymphony } from './music.js';
-import { burger } from './food.js';
-import { gallery } from './gallery.js';
+import { symphony } from './symphony.js';
+import { pennyburger } from './pennyburger.js';
+import { painting } from './painting.js';
 
-export default [firstSymphony,burger,gallery];
+export default [symphony,pennyburger,painting];

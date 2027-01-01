@@ -37,7 +37,7 @@ export function figure({
   arms=[[[.168,.62,.0],[.15,.5,.04]],[[-.168,.62,0],[-.15,.5,.04]]],
   legs=[[[.05,.27,.012],[.052,.05,0]],[[-.05,.27,.012],[-.052,.05,0]]], toes=[[0,1],[0,1]],
   coat='#e4574c', sleeve=coat, trousers='#2f3b66', shoe='#5a3326', skin='#d9a07a', belly=1, skirt=null, thick=1,
-  hands=skin, extra, cell=.014, box=[-.4,-.02,-.36,.4,1.02,.4], ...look
+  hands=skin, extra, cell=.014, headCell=.0115, box=[-.4,-.02,-.36,.4,1.02,.4], ...look
 }={}) {
   const c=new Clay(coat,.03), o=x=>({c:x,k:.012,edge:.005}), mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
   const spine=chest.map((v,i)=>v-hip[i]), long=Math.hypot(...spine), T=thick;
@@ -62,7 +62,7 @@ export function figure({
   });
   c.limb(neck,mix(neck,face,.7),.031,.031,o(skin));
   extra?.(c);
-  const top=head({skin,...look});
+  const top=head({skin,cell:headCell,...look});
   top.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...face),new THREE.Quaternion().setFromEuler(new THREE.Euler(...turn,'YXZ')),new THREE.Vector3(big,big,big)));
   return join([[c.build({cell,box,shade:.8})],[top]]);
 }

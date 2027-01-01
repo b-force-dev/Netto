@@ -1,6 +1,6 @@
 // Eerste druk, de kinderen van Bach en de afhaalpizza.
-import { firstPrint } from './firstprint.js';
+import { bookFlight } from './bookflight.js';
 import { bach } from './bach.js';
 import { takeaway } from './takeaway.js';
 
-export default [firstPrint,bach,takeaway];
+export default [bookFlight,bach,takeaway];
