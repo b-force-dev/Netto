@@ -14,7 +14,7 @@ function bust({ coat,collar,skin,hair,style,seed }) {
   if (style==='kort') h.ball([0,1.98,-.66],[.82,.80,.94],H).ball([0,1.42,-.16],[.60,.62,.42],{ ...H,k:.2 });
   if (style==='kaal') h.ball([0,1.42,-.40],[.80,.42,.66],H).ball([.62,1.60,-.42],[.22,.42,.42],{ ...H,both:true });
   if (style==='knot') h.ball([0,1.90,-.66],[.83,.86,.96],H).ball([0,1.42,-.20],[.64,.60,.50],{ ...H,k:.2 }).ball([0,2.36,.18],[.50,.46,.46],{ ...H,k:.05 }).tube([[-.42,2.10,0],[0,1.98,.06],[.42,2.10,0]],[.10,.10,.10],{ c:collar,k:.05,edge:.03 }).rough((x,y,z)=>z>-1&&y>1?strands(7,1.4)(x,y+Math.hypot(x,z)*2,z):0);
-  if (style==='lang') h.ball([0,1.90,-.62],[.86,.88,.98],H).limb([0,1.7,-.12],[0,-.9,.92],.80,.72,{ ...H,k:.35 }).limb([.5,1.3,-.2],[.52,-1.1,.86],.42,.30,{ ...H,both:true,k:.3 }).rough((x,y,z)=>z>-1?strands(6,2.2)(x,y*.25,z):0);
+  if (style==='lang') h.ball([0,1.90,-.62],[.86,.88,.98],H).limb([0,1.7,-.12],[0,-1.3,1.05],.80,.86,{ ...H,k:.35 }).limb([.5,1.3,-.2],[.62,-1.5,1.0],.42,.46,{ ...H,both:true,k:.3 }).rough((x,y,z)=>z>-1?strands(6,2.2)(x,y*.25,z):0);
   if (style==='krul') { h.ball([0,1.92,-.58],[1.02,1.0,1.08],H).rough((x,y,z)=>y>1.0&&z>-1.15?(noise(x*5.2,y*5.2,z*5.2)-.45)*.30:0); }
   if (style==='baret') h.ball([0,1.62,-.42],[.80,.62,.72],H).ball([.12,2.34,-.62],[1.12,.36,1.10],{ c:collar,k:.06,edge:.03,rot:[-.24,0,-.16] }).ball([.10,2.74,-.52],[.08,.12,.08],{ c:collar,k:.04 });
   // Haar en stof krijgen in het materiaal hun eigen draad: 2 is haar, 4 is stof.
@@ -25,8 +25,8 @@ const CAST=[ { coat:'#c9584a',collar:'#f0d9b8',skin:'#d9a07a',hair:'#3a241c',sty
   { coat:'#5f8267',collar:'#b23c34',skin:'#e2ae88',hair:'#7a4a28',style:'baret',seed:12 },{ coat:'#8a6fa8',collar:'#efe4d2',skin:'#e9bd9a',hair:'#c98f45',style:'lang',seed:17 },{ coat:'#4a4f63',collar:'#cfd6df',skin:'#b97f58',hair:'#2a1a14',style:'kort',seed:21 } ];
 export const bend=CAST.map(c=>slow(function*(){ const out=bust(c); yield; return out; }));
 /* Waar ze staan: [soort, x, y, z van de nek in dm, draai om z, om y, schaal]. Het midden blijft vrij. */
-const SPOTS=[[1,-2.55,-1.35,4.0,-.50,-.35,1.0],[4,2.65,-1.55,3.9,.52,.34,1],[0,-1.25,-3.6,4.9,-.16,-.10,.98],[5,1.35,-3.75,4.8,.18,.12,1.02],[2,-4.35,.10,5.3,-.62,-.30,1.0],[3,4.5,.05,5.2,.60,.32,1]];
+const SPOTS=[[1,-2.55,-1.35,4.0,-.50,-.35,1.0],[4,2.9,-1.55,3.9,.52,.34,1],[0,-1.25,-3.6,4.9,-.16,-.10,.98],[5,1.35,-3.75,4.8,.18,.12,1.02],[2,-4.35,.10,5.3,-.62,-.30,1.0],[3,4.5,.05,5.2,.60,.32,1]];
 export function lookers(skin) {
-  const all=new THREE.Group(), list=SPOTS.map(([k,x,y,z,r,w,s])=>{ const g=new THREE.Group(); for (const q of bend[k]()) { const m=new THREE.Mesh(q,skin); m.castShadow=m.receiveShadow=true; g.add(m); } g.scale.setScalar(s); all.add(g); return { g,x,y,z,r,w,k }; });
-  return { all,move(t,away,tight=0) { list.forEach(({ g,x,y,z,r,w,k })=>{ const f=(1+away*1.6)*(1-.24*tight); g.position.set(x*f+Math.sign(x)*away*2.4,y*(1-.16*tight)+.05*Math.sin(t*.9+k*1.7)-away*1.2,z+away*1.5); g.rotation.set(.05*Math.sin(t*.43+k),w,r+.035*Math.sin(t*.55+k*2.1)); }); } };
+  const all=new THREE.Group(), list=SPOTS.map(([k,x,y,z,r,w,s])=>{ const g=new THREE.Group(); for (const q of bend[k]()) { const m=new THREE.Mesh(q,skin); m.receiveShadow=true; m.castShadow=k!==2&&k!==3; g.add(m); } g.scale.setScalar(s); all.add(g); return { g,x,y,z,r,w,k }; });
+  return { all,move(t,away,tight=0) { list.forEach(({ g,x,y,z,r,w,k })=>{ const f=(1+away*1.6)*(1-.14*tight); g.position.set(x*f+Math.sign(x)*away*2.4,y*(1-.16*tight)+.05*Math.sin(t*.9+k*1.7)-away*1.2,z*(1-.40*tight)+away*1.5); g.rotation.set(.05*Math.sin(t*.43+k),w,r+.035*Math.sin(t*.55+k*2.1)); }); } };
 }
