@@ -528,7 +528,7 @@ export async function play(key, puzzle) {
       fix(i, truth[i]);
       tile.classList.remove('on');
       tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items[i].name)}</b>`);
-      tile.querySelector('.lab').textContent = tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
+      tile.querySelector('.lab').textContent = guesses[i] === truth[i] ? t('Precies goed', 'Spot on') : tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
       tile.tabIndex = 0;
       tile.setAttribute('role','button');
       tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), guesses[i] ? difference(guesses[i], truth[i]) : ''].filter(Boolean).join(' · '));
