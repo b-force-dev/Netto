@@ -41,9 +41,9 @@ export function layer(i) {
   return join(list);
 }
 // Slagroomtoef: een gedraaide kegel met zes ribbels.
-export const puff=()=>{ const g=turned(7,18,(j,a)=>{ const v=j/6, r=.20*Math.sqrt(Math.max(0,1-v**1.5))*(1+.17*Math.cos(a*6+v*7))*(j?1:.92); return [r+.0005,v*.31,blend(CREAM,SHADE,.40*(1-Math.min(1,v*3))+.18*(.5-.5*Math.cos(a*6+v*7))),.34]; }); return join([[g]]); };
-export function strawberry() {
-  const g=new THREE.SphereGeometry(1,13,9), P=g.attributes.position, C=[], G=[], red=rgb('#d3141f'), deep=rgb('#8d0914'), pale=rgb('#ffcf9a'); for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), w=(y>0?1-.10*y*y:1-.52*y*y*.9), row=Math.round((y+1)*6), dot=(Math.round(Math.atan2(x,z)/tau*18)+row)%2===0&&y<.8; P.setXYZ(i,x*w*.92,y*1.16,z*w*.92); C.push(...(dot?blend(red,rgb('#f7c469'),.42):blend(blend(red,deep,.35*(1-y)*.5),pale,.75*smooth(.80,1,y)))); G.push(.9); } g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('aGloss',new THREE.Float32BufferAttribute(G,1)); g.computeVertexNormals();
+export const puff=(rows=7,sides=18)=>{ const g=turned(rows,sides,(j,a)=>{ const v=j/(rows-1), r=.20*Math.sqrt(Math.max(0,1-v**1.5))*(1+.17*Math.cos(a*6+v*7))*(j?1:.92); return [r+.0005,v*.31,blend(CREAM,SHADE,.40*(1-Math.min(1,v*3))+.18*(.5-.5*Math.cos(a*6+v*7))),.34]; }); return join([[g]]); };
+export function strawberry(far) {
+  const g=new THREE.SphereGeometry(1,far?8:13,far?6:9), P=g.attributes.position, C=[], G=[], red=rgb('#d3141f'), deep=rgb('#8d0914'), pale=rgb('#ffcf9a'); for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), w=(y>0?1-.10*y*y:1-.52*y*y*.9), row=Math.round((y+1)*6), dot=(Math.round(Math.atan2(x,z)/tau*18)+row)%2===0&&y<.8; P.setXYZ(i,x*w*.92,y*1.16,z*w*.92); C.push(...(dot?blend(red,rgb('#f7c469'),.42):blend(blend(red,deep,.35*(1-y)*.5),pale,.75*smooth(.80,1,y)))); G.push(.9); } g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('aGloss',new THREE.Float32BufferAttribute(G,1)); g.computeVertexNormals();
   const L=[[g]]; for (let k=0; k<6; k++) L.push([new THREE.ConeGeometry(.20,.72,3).scale(1,1,.25).translate(0,.32,0).rotateX(1.25).translate(0,1.10,.06).rotateY(k/6*tau),k%2?'#4f8a2c':'#6fae3e',{ gloss:.3 }]); return join(L);
 }
 // Taartplateau van wit porselein met een blauw randje, op een voet.
