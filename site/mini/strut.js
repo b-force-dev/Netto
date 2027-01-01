@@ -94,6 +94,8 @@ export function headlessHen(root,kit) {
       else { o.position.set(x,y,-.45); o.rotation.z=-1.12+j*.5; o.scale.set(thick,cell*.4,.02); }
     });
   }
+  // Een hoog beeld krijgt minder gras en meer bomen.
+  const scene=root.parent, before=scene.onBeforeRender; scene.onBeforeRender=function (r,s,cam,...rest) { before?.call(this,r,s,cam,...rest); const k=Math.min(1,Math.max(0,(1.1-cam.aspect)/.35)); if (k) { cam.rotateX(.10*k); cam.updateMatrixWorld(true); } };
   let step=0, place=0;
   return {
     ...view,
@@ -102,9 +104,9 @@ export function headlessHen(root,kit) {
       const n=walk.step(dt); if (n!==drawn) { drawn=n; tally(n?Math.max(1,n):0); }
       // Zij groeide echt: van klein kippetje tot flinke hen, in één vloeiende lijn. Bij een heel hoge gok groeit ze het hok voorbij.
       const L=Math.min(4.6,Math.log10(1+n)), fat=1+.656*(L/4.6)**.85, size=1.85*(1+1.665*(L/4.6)**1.6);
-      const pace=1.15/Math.sqrt(size/1.85), rx=.62, rz=.42*Math.sqrt(size/1.85);
+      const pace=1.15/Math.sqrt(size/1.85), rx=.34, rz=.42*Math.sqrt(size/1.85);
       place+=dt*pace*.55; step+=dt*pace*7.6;
-      const a=place+5.5, mid=-3.1-.85*(size-1.85), x=mid+rx*Math.sin(a), z=2.75+rz*Math.cos(a)+.45*(size-1.85), vx=rx*Math.cos(a), vz=-rz*Math.sin(a);
+      const a=place+5.5, mid=-2.3-.8*(size-1.85), x=mid+rx*Math.sin(a), z=2.75+rz*Math.cos(a)+.45*(size-1.85), vx=rx*Math.cos(a), vz=-rz*Math.sin(a);
       hen.position.set(x,0,z); hen.scale.setScalar(size); hen.rotation.y=Math.atan2(vx,vz*1.6+.25);
       const s=Math.sin(step), hop=Math.abs(Math.cos(step));
       body.position.set(.03*s,.02+.035*hop,0); body.scale.set(fat,1+(fat-1)*.55,1+(fat-1)*.45); body.rotation.set(-.05+.045*Math.sin(step*2),.07*s,-.07*s);
@@ -112,7 +114,7 @@ export function headlessHen(root,kit) {
       legs.forEach((l,i)=>{ const q=step+i*Math.PI, up=Math.max(0,Math.sin(q)); l.position.set((i?1:-1)*.17*fat,.3+.13*up,.14*Math.cos(q)); l.rotation.x=.55*up*(Math.cos(q)>0?.4:1)-.12*Math.cos(q); });
       shade.position.set(x,.02,z); shade.scale.set(size*.52*fat,1,size*.5); air.u.uTime.value=t;
       const wide=size*.8, top=size*1.62;
-      frame([[-2.9,2.9,0,4.9,-.5,2.6],[mid-wide-.5,mid+wide,0,top,1,z+size*.5]]);
+      frame([[-.9,2.8,1.1,3.9,-.5,-.4],[mid-wide*(.92+.14*Math.min(1,size-1.85)),mid+wide,.05,top,2.2,2.9+.75*(size-1.85)]]); // dicht op de kip en haar streepjes
     },
   };
 }
