@@ -14,7 +14,7 @@ import { SUN, shared, sky, rainbow, pali, land, ground, water, rain, kind, PLANT
 
 const FL=1.05, UP=FL-.62, mix=(a,b,k)=>a+(b-a)*k;
 // Stand van het water en diepgang van het huis, bij het aantal dagen (als macht van tien).
-const LEVEL=[[0,-.60],[.7,-.36],[1.2,-.22],[1.7,-.10],[2.1,.12],[3,.80],[3.5,1.35],[4,2.3],[5,6],[6,16],[7,40],[9,150]], DRAFT=[[0,.97],[3.9,1.0],[4.6,1.5],[5.3,2.5],[6.2,3.25],[9,3.45]];
+const LEVEL=[[0,-.60],[.7,-.36],[1.2,-.22],[1.7,-.06],[2.1,.20],[2.5,.52],[3,.93],[3.5,1.35],[4,2.3],[5,6],[6,16],[7,40],[9,150]], DRAFT=[[0,.97],[3.9,1.0],[4.6,1.5],[5.3,2.5],[6.2,3.25],[9,3.45]];
 const read=(T,x)=>{ let i=1; while (i<T.length-1&&T[i][0]<x) i++; const [a,p]=T[i-1], [b,q]=T[i]; return mix(p,q,clamp((x-a)/(b-a))); };
 
 /* ---------- huis ---------- */
@@ -113,17 +113,17 @@ export function ranch(root,kit) {
       world.position.y=down; pond.mesh.position.y=W+down; u.level.value=W; pond.mesh.visible=W>-.5; pond.deep.value=W>12?3:0;
       if (now!==was||first) {
         was=now; u.gloom.value=smooth(.3,3.4,x)*(1-.35*smooth(5,7,x)); u.sea.value=smooth(3.6,5.6,x); hemi.intensity=mix(1.7,1.75,u.gloom.value); sun.intensity=mix(3.6,1.5,u.gloom.value); bow.show.value=(1-smooth(.35,1.3,x))*(idle&&want===now?.0:1); bow.mesh.visible=bow.show.value>.01;
-        shower.much.value=pond.pour.value=mix(.10,1,smooth(-.2,3.2,x)); shower.floor.value=Math.max(-.15,W); drip.value=smooth(.1,2.6,x); cliffs.open.value=mix(.12,1,smooth(.4,3.3,x)); lamp.intensity=pane.color.r=1; const lit=1-smooth(4.3,5.3,x); lamp.intensity=mix(4,13,u.gloom.value)*lit; pane.color.setScalar(mix(.16,mix(.85,1.15,u.gloom.value),lit));
-        const g=smooth(.2,3.5,x), big=.74+.62*g, gone=x<4.6; P.tuft.show(gone?mix(.72,1,g):0,.8+.6*g); P.fern.show(gone?mix(.22,1,g):0,big); P.taro.show(gone?mix(.25,1,g):0,big); P.ti.show(gone?mix(.4,1,g):0,big); P.banana.show(gone?mix(.65,1,smooth(.2,2.4,x)):0,.72+.5*g); jungle.show(x<6.3,.86+.34*g); stems.show(x<6?1:0); tops.show(x<6?1:0,.86+.24*g);
-        moss.value=smooth(1.6,5.4,x)*.95; vine.show(smooth(2.3,4.8,x),.55+.35*smooth(2.3,5,x)); sprout.show(smooth(2.7,5.6,x),.6+.7*smooth(3,6,x)); shoot.show(smooth(3.4,5.2,x)>0?1:0,Math.max(.001,smooth(3.4,6.2,x))); lilies.show(smooth(1.9,3.6,x)*(1-smooth(5.2,6.0,x)),.5+.6*smooth(1.9,3.8,x)); cliffs.group.visible=x<8.6; soil.visible=x<5.9;
+        shower.much.value=pond.pour.value=mix(.10,1,smooth(-.2,3.2,x)); shower.floor.value=Math.max(-.15,W); drip.value=smooth(.1,3.6,x); cliffs.open.value=mix(.12,1,smooth(.4,3.3,x)); lamp.intensity=pane.color.r=1; const lit=1-smooth(4.3,5.3,x); lamp.intensity=mix(4,13,u.gloom.value)*lit; pane.color.setScalar(mix(.16,mix(.85,1.15,u.gloom.value),lit));
+        const g=smooth(.2,3.5,x), big=.74+.62*g, gone=x<4.6; P.tuft.show(gone?mix(.72,1,g):0,.8+.6*g); P.fern.show(gone?mix(.22,1,g):0,big); P.taro.show(gone?mix(.25,1,g):0,big); P.ti.show(gone?mix(.4,1,g):0,big); P.banana.show(gone?mix(.65,1,smooth(.2,3.6,x)):0,.72+.5*g); jungle.show(x<6.3,.86+.34*g); stems.show(x<6?1:0); tops.show(x<6?1:0,.86+.24*g);
+        moss.value=smooth(1.3,4.8,x)*.95; vine.show(smooth(1.3,4.0,x),.55+.35*smooth(1.3,5,x)); sprout.show(smooth(1.6,4.6,x),.6+.7*smooth(2,6,x)); shoot.show(smooth(3.4,5.2,x)>0?1:0,Math.max(.001,smooth(3.4,6.2,x))); lilies.show(smooth(1.4,3.6,x)*(1-smooth(5.2,6.0,x)),.5+.6*smooth(1.4,4.2,x)); cliffs.group.visible=x<8.6; soil.visible=x<5.9;
         const roost=x>3.05; bird.position.set(roost?.85:-2.3,roost?4.76:1.48,roost?-.75:3.12); bird.rotation.y=roost?.9:.5; bird.scale.setScalar(roost?1.25:1.15);
         sun.target.position.set(0,1.6,.5); sun.position.copy(sun.target.position).addScaledVector(SUN,22); sun.shadow.needsUpdate=true;
       }
       const roll=free*(1-.6*smooth(5,6.5,x)); home.position.y=lift+roll*.05*Math.sin(t*1.0); home.rotation.set(roll*(.02+.016*Math.sin(t*.8+1)),roll*.10*Math.sin(t*.17),roll*(.035+.022*Math.sin(t*.7))); shower.lift.value=lift+UP; floats.position.y=W+.012*Math.sin(t*1.1);
       // De plank staat tegen de leuning en gaat drijven zodra er genoeg water staat; daarna dobbert hij naast het huis.
-      const f=smooth(-.05,.55,W), gy=land(-2.35,3.95); board.position.set(mix(-2.35,-1.15,f),mix(gy+1.36,W+.05+.02*Math.sin(t*1.2),f)+.35*Math.sin(f*Math.PI)*0,mix(3.92,6.55,f)); board.quaternion.copy(stand).slerp(lie,f); if (f>.9) { flat.setFromEuler(new THREE.Euler(.03*Math.sin(t*1.1),.12*Math.sin(t*.23),.03*Math.sin(t*.9))); board.quaternion.premultiply(flat); } board.visible=x<6.4;
+      const f=smooth(-.22,.06,W), gy=land(-2.35,3.95); board.position.set(mix(-2.35,-1.15,f),mix(gy+1.36,W+.05+.02*Math.sin(t*1.2),f)+.35*Math.sin(f*Math.PI)*0,mix(3.92,6.55,f)); board.quaternion.copy(stand).slerp(lie,f); if (f>.9) { flat.setFromEuler(new THREE.Euler(.03*Math.sin(t*1.1),.12*Math.sin(t*.23),.03*Math.sin(t*.9))); board.quaternion.premultiply(flat); } board.visible=x<6.4;
       // De schildpad komt aanzwemmen en klimt bij heel gekke gokken op het dak.
-      const s=smooth(2.75,4.6,x), climb=smooth(5.5,6.5,x); honu.visible=x>2.75; honu.position.set(mix(mix(11,3.4,s),.35,climb),mix(W-.06+.03*Math.sin(t*.9),lift+UP+3.74,climb),mix(mix(4.6,5.4,s),.78,climb)); honu.rotation.set(mix(.04*Math.sin(t*.9),.62,climb),mix(-1.15+.15*Math.sin(t*.31),.35,climb),0); honu.scale.setScalar(mix(1.15,1.85,climb));
+      const s=smooth(3.05,4.7,x), climb=smooth(5.5,6.5,x); honu.visible=x>3.05; honu.position.set(mix(mix(11,3.4,s),.35,climb),mix(W-.06+.03*Math.sin(t*.9),lift+UP+3.74,climb),mix(mix(4.6,5.4,s),.78,climb)); honu.rotation.set(mix(.04*Math.sin(t*.9),.62,climb),mix(-1.15+.15*Math.sin(t*.31),.35,climb),0); honu.scale.setScalar(mix(1.15,1.85,climb));
       if (free>0&&dt&&++beat%4===0) sun.shadow.needsUpdate=true; first=false;
     },
   };
