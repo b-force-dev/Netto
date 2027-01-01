@@ -1,5 +1,6 @@
 // Badkamers, overgeslagen dagen en een heel lang woord.
+import { bathLawn } from './bathlawn.js';
 import { brick } from './brick.js';
 import { longWord } from './foldout.js';
 
-export default [brick,brick,longWord];
+export default [bathLawn,brick,longWord];
