@@ -8,7 +8,7 @@ import { smooth } from './diorama.js';
 import { tau } from './kit.js';
 
 export const SUN=V(-.78,.33,.50).normalize();
-export const shared=()=>({ uTime:{ value:0 },uGrit:{ value:grit() },uHaze:{ value:260 },uNear:{ value:30 },uOval:{ value:new THREE.Vector4(0,-10,12,10) },uAxis:{ value:new THREE.Vector2(1,0) },uSpace:{ value:0 } });
+export const shared=()=>({ uTime:{ value:0 },uGrit:{ value:grit() },uHaze:{ value:260 },uNear:{ value:30 },uOval:{ value:new THREE.Vector4(0,-10,12,10) },uAxis:{ value:new THREE.Vector2(1,0) },uSpace:{ value:0 },uLamp:{ value:1 },uLit:{ value:0 } });
 const F=v=>v.toFixed(4);
 export const AIR=`uniform float uTime, uHaze, uNear, uSpace; uniform sampler2D uGrit; ${HEX}
   const vec3 SUN=vec3(${F(SUN.x)},${F(SUN.y)},${F(SUN.z)});
@@ -56,11 +56,11 @@ export function ground(parent,u) {
   const g=new THREE.RingGeometry(.05,9000,48,36), P=g.attributes.position; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), r=Math.hypot(x,y), k=(.05+9000*(r/9000)**4)/r; P.setXY(i,x*k,y*k); } g.rotateX(-Math.PI/2); g.deleteAttribute('uv');
   const m=dusty({ ...u },{ key:'grond',options:{ vertexColors:false,roughness:.95 },glsl:`vec2 p=vW.xz; float t=length(vW-cameraPosition), D=off(p), fine=smoothstep(70.,14.,t); vec3 a=mix(texture2D(uGrit,p*.021).rgb,texture2D(uGrit,p*.0021).rgb,smoothstep(80.,400.,t)), b=texture2D(uGrit,p*.16+a.rg*.1).rgb, n=texture2D(uGrit,p*.9).rga;
       vec3 dirt=mix(hex(150.,116.,84.),hex(206.,170.,126.),a.r*.6+b.g*.4)*(.82+.36*n.y), grass=mix(hex(84.,88.,46.),hex(146.,134.,72.),b.r)*(.75+.5*n.z);
-      vec3 far=mix(dirt,grass,smoothstep(.50,.62,a.g*.7+b.b*.18+n.x*.12));
+      vec3 far=mix(mix(dirt,grass,smoothstep(.50,.62,a.g*.7+b.b*.18+n.x*.12)),mix(hex(176.,142.,104.),hex(128.,118.,66.),.35),smoothstep(500.,2600.,t)*.85);
       // Platen steen in verspringende rijen, met versleten naden en stof in de hoeken.
       vec2 q=p*mat2(.966,-.259,.259,.966)/vec2(1.24,.74); q.x+=.5*floor(mod(q.y,2.)); vec2 id=floor(q), f=fract(q); vec2 e=min(f,1.-f)*vec2(1.24,.74); float w=max(length(fwidth(p))*.9,.018), seam=smoothstep(w*1.6,w*.4,min(e.x,e.y)), tone=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453); vec3 slab=mix(hex(186.,172.,154.),hex(230.,216.,194.),tone*.45+.5*b.r)*(.84+.24*n.y)*(1.-.24*seam*smoothstep(.2,.03,w));
-      float plaza=smoothstep(34.,24.,D+7.*(a.g-.5)+4.*(b.r-.5))*(1.-smoothstep(.56,.72,b.g*.6+a.b*.4)*.45); diffuseColor.rgb=mix(far,slab,plaza); diffuseColor.rgb*=1.-.35*exp(-max(D,0.)*1.1);` });
-  const old=m.onBeforeCompile; m.onBeforeCompile=(s,r)=>{ old(s,r); s.fragmentShader=s.fragmentShader.replace('varying vec3 vW, vL;\n','varying vec3 vW, vL;\n'+OVAL); };
+      float plaza=smoothstep(34.,24.,D+7.*(a.g-.5)+4.*(b.r-.5))*(1.-smoothstep(.56,.72,b.g*.6+a.b*.4)*.45); diffuseColor.rgb=mix(far,slab,plaza); diffuseColor.rgb*=1.-.35*exp(-max(D,0.)*1.1); diffuseColor.rgb+=vec3(1.,.44,.13)*.55*uLit*exp(-max(D,0.)/(1.1*uLamp));` });
+  const old=m.onBeforeCompile; m.onBeforeCompile=(s,r)=>{ old(s,r); s.fragmentShader=s.fragmentShader.replace('varying vec3 vW, vL;\n','varying vec3 vW, vL;\nuniform float uLamp, uLit;\n'+OVAL); };
   const mesh=new THREE.Mesh(g,m); mesh.frustumCulled=false; mesh.receiveShadow=true; parent.add(mesh); return mesh;
 }
 
