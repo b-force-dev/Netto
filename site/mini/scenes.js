@@ -3,14 +3,15 @@ import { Stage, V, calm, lights } from '../worlds.js';
 import { reveals } from '../reveal.js';
 import { glowTexture } from '../models.js';
 import { tools } from './kit.js';
-import { gently } from '../slow.js';
+import { gently, slow, whole } from '../slow.js';
 
 // Eén renderer per puzzel. Alleen een vraag die de speler opent krijgt een model.
 export function scenes(puzzle, canvas, setColour, subjects) {
   const stage = new Stage(canvas, 30);
   const made = new Map(), kit = tools(), glow = glowTexture();
 
-  function create(item, coloured = canvas.closest('#tomorrow, #tryout') || document.body) {
+  // Een beeld mag ook een generator zijn: dan is er tijdens het bouwen ruimte voor typen (zie slow.js).
+  function* building(item, coloured = canvas.closest('#tomorrow, #tryout') || document.body) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(getComputedStyle(coloured).getPropertyValue('--bg').trim());
     lights(scene, '#f4f9ff', '#7b8dbc', 2.85);
@@ -18,7 +19,8 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     rim.position.set(6,4,-6);
     scene.add(rim);
     const root = kit.group(scene);
-    const model = subjects[puzzle.items.indexOf(item)](root, kit, item);
+    let model = subjects[puzzle.items.indexOf(item)](root, kit, item);
+    if (model.next) model = yield* model;
     const dir = V(...(model.dir || [2.4,1.8,9]));
     const look = V(...(model.look || [0,0,0]));
     const pool = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -51,19 +53,21 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     let world = made.get(item);
     const fresh = !world || world !== stage.world;
     if (fresh) setColour(item.palette);
-    if (!world) { world = create(item); made.set(item,world); }
+    if (!world) { world = whole(building(item)); made.set(item,world); }
     world.set(n,real);
     if (fresh) return stage.show(world);
   }
   // Bouwt een beeld dat straks pas aan de beurt is, in zijn eigen kleur.
   async function prepare(item) {
     const { pieces } = subjects[puzzle.items.indexOf(item)];
-    await gently(pieces, () => made.has(item));
+    const build = slow(function* () {
+      const colour = document.body.appendChild(document.createElement('i'));
+      colour.dataset.world = item.palette;
+      try { return yield* building(item, colour); } finally { colour.remove(); }
+    });
+    await gently([...pieces || [], build], () => made.has(item));
     if (made.has(item)) return;
-    const colour = document.body.appendChild(document.createElement('i'));
-    colour.dataset.world = item.palette;
-    const world = create(item, colour);
-    colour.remove();
+    const world = build();
     made.set(item,world);
     world.set(0,false);
     stage[pieces ? 'rehearse' : 'prepare'](world);
