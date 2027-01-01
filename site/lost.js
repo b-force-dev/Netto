@@ -1,5 +1,7 @@
 // Bij 404.html: een kaartenhuis dat één keer inzakt. Zonder beweging of zonder 3D ligt het er al.
 import { settings } from './store.js';
+// Zelfde als in ui.js: een klik met een schuivende vinger mag geen link verslepen.
+document.addEventListener('dragstart', event => event.preventDefault());
 
 const box = document.querySelector('.day'), canvas = box.querySelector('canvas'), { motion, worlds } = settings();
 document.documentElement.dataset.motion = motion ? 'on' : 'off';
