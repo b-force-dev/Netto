@@ -115,7 +115,7 @@ export function headlessHen(root,kit) {
       legs.forEach((l,i)=>{ const q=step+i*Math.PI, up=Math.max(0,Math.sin(q)); l.position.set((i?1:-1)*.17*fat,.3+.13*up,.14*Math.cos(q)); l.rotation.x=.55*up*(Math.cos(q)>0?.4:1)-.12*Math.cos(q); });
       shade.position.set(x,.02,z); shade.scale.set(size*.52*fat,1,size*.5); air.u.uTime.value=t;
       const wide=size*.8, top=size*1.62;
-      frame([[-.9,2.8,1.1,3.9,-.5,-.4],[mid-wide*(.92+.14*Math.min(1,size-1.85)),mid+wide,.05,top,2.2,2.9+.75*(size-1.85)]]); // dicht op de kip en haar streepjes
+      frame([[-.9,2.8,1.1,3.9,-.5,-.4],[mid-wide*(.92+.46*Math.min(1,size-1.85)),mid+wide,.05,top,2.2,2.9+.75*(size-1.85)]]); // dicht op de kip en haar streepjes
     },
   };
 }
