@@ -156,13 +156,13 @@ export function sunCat(root,kit,item) {
       const halfW=.42*size, high=1.42*size*(1+.2*tiny);
       if (now==='room') {
         // Hoe langer, hoe meer hij dwars door de kamer ligt: de kop blijft in het zonlicht, de camera draait mee.
-        const strip=smooth(.7,.35,wide), long=smooth(0,.6,grow), side=mix(.62,1.02,broad)-.20*strip, turn=mix(mix(side,1.36,long),.16,idle), along=Math.min(-mid*size,6.2-NOSE*size)*(1-idle);
+        const strip=smooth(.7,.35,wide), long=smooth(0,.6,grow), side=mix(.62,1.02,broad)-.36*strip, turn=mix(mix(side,1.36,long),.16,idle), along=Math.min(-mid*size,6.2-NOSE*size)*(1-idle);
         cat.rotation.y=turn; cat.position.set(Math.sin(turn)*along,.06,Math.cos(turn)*along); cat.updateMatrix(); mat.rotation.y=mix(mix(side,1.36,long),.16,idle); mat.position.set(0,0,mix(0,-3.0,idle));
         // De bol wol (altijd even groot) ligt bij een kleintje naast zijn voorpoten, bij een grote kat ervoor.
         const fore=smooth(1.2,1.6,l)*(1-idle); put(mix(.62,.30,fore),0,mix(.55,1.92,fore)); ball.position.set(P.x+Math.cos(turn)*.52,.05,P.z-Math.sin(turn)*.52+mix(.35,-.05,tiny)); ball.rotation.y=.4; see.used=0;
-        see.turn=mix(turn-side,.06,idle)+.02*Math.sin(t*.15); see.tilt=mix(.25+.07*long*broad+(.10+.12*long)*(1-broad)+.06*strip,.13,idle); see.near=.06; see.far=700; see.room=mix(.93,.80,idle);
+        see.turn=mix(turn-side,.06,idle)+.02*Math.sin(t*.15); see.tilt=mix(.25+.07*long*broad+(.10+.12*long)*(1-broad)+.24*strip,.13,idle); see.near=.06; see.far=700; see.room=mix(.93,.80,idle);
         // Een kleine kat vult minder van het beeld, een lange meer: zo zie je elke stap.
-        if (idle<1) { const pad=mix(10**(.25*Math.max(0,2.6-Math.max(l,CAT))+.54*Math.max(0,CAT-Math.max(l,1.35))+.30*Math.max(0,1.35-Math.max(l,.5))),1,idle), x0=cat.position.x+Math.sin(turn)*mid*size, z0=cat.position.z+Math.cos(turn)*mid*size, wider=(x,y,z)=>{ P.set(x,y,z).applyMatrix4(cat.matrix); see.put(x0+(P.x-x0)*pad,P.y*mix(1,pad,.55),z0+(P.z-z0)*pad); };
+        if (idle<1) { const pad=mix(10**(mix(.72,1,broad)*(.25*Math.max(0,2.6-Math.max(l,CAT))+.54*Math.max(0,CAT-Math.max(l,1.35))+.30*Math.max(0,1.35-Math.max(l,.5)))),1,idle), x0=cat.position.x+Math.sin(turn)*mid*size, z0=cat.position.z+Math.cos(turn)*mid*size, wider=(x,y,z)=>{ P.set(x,y,z).applyMatrix4(cat.matrix); see.put(x0+(P.x-x0)*pad,P.y*mix(1,pad,.55),z0+(P.z-z0)*pad); };
           for (const q of [-.5,.5]) { wider(q,0,NOSE); wider(q*.8,.3,tip); } wider(0,1.55,.95); if (fore) see.put(ball.position.x+.5*fore,.4,ball.position.z); }
         if (idle) { put(-.72,0,NOSE+.05); put(.72,0,NOSE+.05); put(0,1.66,.9); }
         const q=Math.max(17,BASE*a*size*.55+8); sun.target.position.set(Math.min(0,Math.sin(turn)*(along+mid*size)),0,-2); sun.position.copy(sun.target.position).addScaledVector(INSIDE,110); if (Math.abs(range/q-1)>.01) { range=q; const c2=sun.shadow.camera; Object.assign(c2,{ left:-q,right:q,top:q,bottom:-q,near:20,far:210 }); c2.updateProjectionMatrix(); sun.shadow.normalBias=.03*q/17; }
