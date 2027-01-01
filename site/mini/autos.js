@@ -2,9 +2,10 @@
    Eén vorm per soort: lak krijgt de kleur van het exemplaar, lampen geven zelf licht, en de lak spiegelt de avondlucht. */
 import * as THREE from 'three';
 import { join } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { shine } from '../craft.js';
+import { lean } from './leanparts.js';
 
-const COAT=2, LAMP=-1; // staan in aGloss: 2+glans = lak, -1 = lamp
+const bake=lean({ round:.05,ball:[16,10,10,7],rod:6 }), COAT=2, LAMP=-1; // staan in aGloss: 2+glans = lak, -1 = lamp
 const coat=m=>shine(m,COAT+.75), lamp=m=>shine(m,LAMP);
 
 // Een huid over halve doorsneden [x,y] langs z; de andere kant is het spiegelbeeld.
@@ -34,18 +35,18 @@ const CASES=(g,box,top)=>{ // koffers met een riem erover
   for (const [x,z,w,h,d,c] of [[-.32,-.12,.56,.24,.66,'#8a5a34'],[.30,-.20,.58,.30,.78,'#3c5a68'],[-.28,-.84,.62,.30,.58,'#a34a34'],[.34,-.90,.52,.22,.54,'#c49a4c'],[-.02,-.42,.70,.20,.46,'#5f6b46']]) { const y=top+.09+(k++===4?.40:h/2); box(g,c,x,y,z,w,h,d); for (const s of [-1,1]) box(g,'#3b2a20',x+s*w*.28,y,z,.045,h+.012,d+.012); } };
 
 export function car(kind,fine=true,load='') {
-  const K=KINDS[kind], y0=K.y0??.27, front=K.body[0][0], back=K.body.at(-1)[0], [,,W]=K.body[5], side=fine?22:8;
-  const parts=[[hull(K.body.map(([z,y,w],i)=>[z,lower(w,y0+(i<1||i>K.body.length-2?.12:0),y)])),'#ffffff',{ gloss:COAT+.75 }],
-    [hull(K.cab.map(([z,y,w,t],i)=>[z,upper(w,i===0||i===K.cab.length-1?w:t,K.body[5][1]-.10,y)])),GLASS,{ gloss:1 }]];
+  const K=KINDS[kind], y0=K.y0??.27, front=K.body[0][0], back=K.body.at(-1)[0], [,,W]=K.body[5], side=fine?16:6, few=(rows,...keep)=>fine?rows:rows.filter((_,i)=>keep.includes(i)||i===rows.length-1);
+  const parts=[[hull(few(K.body.map(([z,y,w],i)=>[z,lower(w,y0+(i<1||i>K.body.length-2?.12:0),y)]),0,2,4,7)),'#ffffff',{ gloss:COAT+.75 }],
+    [hull(few(K.cab.map(([z,y,w,t],i)=>[z,upper(w,i===0||i===K.cab.length-1?w:t,K.body[5][1]-.10,y)]),0,1,3,4)),GLASS,{ gloss:1 }]];
   // Dakplaat: dezelfde lijn als de ruiten, een slag groter en alleen het bovenste stuk.
   const at=z=>{ let i=1; while (i<K.cab.length-1&&K.cab[i][0]>z) i++; const a=K.cab[i-1], b=K.cab[i], k=(a[0]-z)/(a[0]-b[0]); return a.map((v,q)=>v+(b[q]-v)*k); };
-  const [r0,r1]=K.roof, rows=[]; for (let i=0; i<=5; i++) { const z=r0+(r1-r0)*i/5, [,y,,t]=at(z); rows.push([z,[[0,y-.05],[t*.98,y-.115],[t+.014,y-.105],[t+.004,y-.055],[t*.955,y-.012],[t*.82,y+.018],[0,y+.045]]]); } parts.push([hull(rows),'#ffffff',{ gloss:COAT+.75 }]);
+  const [r0,r1]=K.roof, rows=[]; const steps=fine?5:2; for (let i=0; i<=steps; i++) { const z=r0+(r1-r0)*i/steps, [,y,,t]=at(z); rows.push([z,[[0,y-.05],[t*.98,y-.115],[t+.014,y-.105],[t+.004,y-.055],[t*.955,y-.012],[t*.82,y+.018],[0,y+.045]]]); } parts.push([hull(rows),'#ffffff',{ gloss:COAT+.75 }]);
   parts.push([bake((g,{ box:soft,disc,rod,ball })=>{ const box=fine?soft:(...a)=>soft(...a.slice(0,8));
     const belt=K.body[5][1], F=K.body[1], R=K.body.at(-2);
     if (fine) for (const [za,zb] of K.posts) { const [,ya,wa]=at(za), [,yb,,tb]=at(zb); for (const s of [-1,1]) coat(rod(g,'#ffffff',[s*(wa+.002),belt-.06,za],[s*(tb+.004),yb-.10,zb],.030)); }
     for (const z of K.wheels) for (const s of [-1,1]) {
       const w=W-.035; if (fine) disc(g,DARK,s*(w-.02),K.r+.02,z,K.r+.075,.10,K.r+.075,side).rotation.z=Math.PI/2;
-      disc(g,WHEEL,s*(w-.06),K.r,z,K.r,.22,K.r,side).rotation.z=Math.PI/2; shine(disc(g,RIM,s*(w+.043),K.r,z,K.r*.66,.02,K.r*.66,fine?18:6),.6).rotation.z=Math.PI/2;
+      disc(g,WHEEL,s*(w-.06),K.r,z,K.r,.22,K.r,side).rotation.z=Math.PI/2; shine(disc(g,RIM,s*(w+.043),K.r,z,K.r*.66,.02,K.r*.66,fine?16:5),.6).rotation.z=Math.PI/2;
       if (fine) { disc(g,'#5a5f6a',s*(w+.054),K.r,z,K.r*.20,.012,K.r*.20,10).rotation.z=Math.PI/2; for (let i=0; i<5; i++) { const a=i/5*Math.PI*2; const b=box(g,'#33363e',s*(w+.052),K.r+Math.cos(a+.63)*K.r*.44,z+Math.sin(a+.63)*K.r*.44,.008,K.r*.22,K.r*.20); b.rotation.x=a+.63; } } }
     const hy=F[1]-.07, hx=F[2]*.74;
     for (const s of [-1,1]) {
@@ -72,7 +73,7 @@ export function car(kind,fine=true,load='') {
 
 // Een kampeerbus met hefdak, een bestelbus en een bakwagen.
 export function van(kind,fine=true) {
-  const long=kind==='truck'?7.2:4.9, H=kind==='truck'?2.45:kind==='camper'?2.02:2.06, f=long/2, side=fine?22:8, W=kind==='truck'?1.12:.95, end=kind==='truck'?f-1.95:-f;
+  const long=kind==='truck'?7.2:4.9, H=kind==='truck'?2.45:kind==='camper'?2.02:2.06, f=long/2, side=fine?16:6, W=kind==='truck'?1.12:.95, end=kind==='truck'?f-1.95:-f;
   const nose=kind==='camper'?[[f,.62,.70],[f-.03,.95,.84],[f-.12,1.12,.90],[f-.30,1.22,.93]]:[[f,.70,.74],[f-.05,.98,.88],[f-.22,1.10,W*.97],[f-.50,1.24,W]];
   const body=[...nose,[f-.9,1.25,W],[end+.12,1.25,W],[end,1.18,W*.95]], parts=[[hull(body.map(([z,y,w],i)=>[z,lower(w,i<1?.46:.34,y,.05)])),'#ffffff',{ gloss:COAT+.7 }]];
   const b0=f-(kind==='camper'?.26:.46), slant=kind==='camper'?.42:kind==='truck'?.34:.66;
@@ -85,7 +86,7 @@ export function van(kind,fine=true) {
     if (kind==='van') for (const s of [-1,1]) coat(box(g,'#ffffff',s*W*.905,1.60,(b0-1.6+end)/2,.10,.82,b0-1.6-end-.05,.02)).rotation.z=s*.09;
     if (kind==='truck') { shine(box(g,'#ece6d8',0,1.98,(end-f)/2-.06,2.36,2.42,end+f-.12,.05),.15); box(g,'#33363e',0,.70,(end-f)/2,1.9,.18,end+f,.02); for (const z of [end-.2,-f+.05]) box(g,'#b9b2a4',0,1.98,z,2.40,2.46,.07,.02); coat(box(g,'#ffffff',0,1.12,(end-f)/2-.06,2.385,.32,end+f-.2,.01)); }
     if (kind==='camper') { coat(box(g,'#ffffff',0,H+.10,-.55,1.36,.10,2.5,.04)); for (const s of [-1,1]) box(g,'#e2d6bd',s*.60,H+.28,-.60,.02,.28,2.1); const l=box(g,'#f4efe2',0,H+.42,-.70,1.36,.07,2.5,.03); l.rotation.x=0; box(g,'#e2d6bd',0,H+.27,.44,1.2,.26,.02); shine(box(g,'#f4efe2',0,1.20,f-.17,W*1.60,.10,.10,.03),.5); }
-    for (const z of kind==='truck'?[f-1.0,-f+1.1,-f+1.95]:[f-.98,end+1.02]) for (const s of [-1,1]) { const r=kind==='truck'?.43:.335; if (fine) disc(g,DARK,s*(W-.055),r+.02,z,r+.08,.10,r+.08,side).rotation.z=Math.PI/2; disc(g,WHEEL,s*(W-.10),r,z,r,.24,r,side).rotation.z=Math.PI/2; shine(disc(g,RIM,s*(W+.028),r,z,r*.6,.02,r*.6,fine?16:6),.6).rotation.z=Math.PI/2; }
+    for (const z of kind==='truck'?[f-1.0,-f+1.1,-f+1.95]:[f-.98,end+1.02]) for (const s of [-1,1]) { const r=kind==='truck'?.43:.335; if (fine) disc(g,DARK,s*(W-.055),r+.02,z,r+.08,.10,r+.08,side).rotation.z=Math.PI/2; disc(g,WHEEL,s*(W-.10),r,z,r,.24,r,side).rotation.z=Math.PI/2; shine(disc(g,RIM,s*(W+.028),r,z,r*.6,.02,r*.6,fine?16:5),.6).rotation.z=Math.PI/2; }
     for (const s of [-1,1]) { if (kind==='camper') { if (fine) shine(disc(g,'#d5d8dd',s*.62,.86,f-.045,.165,.06,.165,20),.7).rotation.x=Math.PI/2; lamp(ball(g,'#fff3d2',s*.62,.86,f-.02,.13,.13,.06)); } else lamp(box(g,'#fff3d2',s*W*.72,.86,f-.045,.32,.16,.12,.04)); lamp(box(g,'#c01a16',s*W*.84,.95,kind==='truck'?-f-.03:end-.005,.14,.34,.06,.02)); if (fine) { coat(box(g,'#ffffff',s*(W+.16),1.42,b0-.12,.10,.24,.10,.03)); rod(g,DARK,[s*W*.93,1.36,b0-.14],[s*(W+.13),1.40,b0-.12],.014); } }
     box(g,DARK,0,.52,f-.02,W*1.62,.15,.09,.03); if (kind!=='camper') shine(box(g,DARK,0,.86,f-.03,W*.84,.14,.07,.02),.3); if (fine) box(g,'#e8e6dc',0,.52,f+.03,.46,.10,.012);
   })]);

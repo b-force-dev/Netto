@@ -8,6 +8,8 @@ import { glide } from './flow.js';
 import { HEX, dome, grit } from './optics.js';
 import { air, car, caravan, enamel, van } from './autos.js';
 import { camp } from './camp.js';
+import { join } from '../clay.js';
+import { casting, size } from './leanparts.js';
 import { EYE, LANES, PATH, SUN, along, highway } from './highway.js';
 import { orbit } from './skyglobe.js';
 
@@ -46,13 +48,15 @@ export function trafficJam(root,kit) {
 
   // Elke soort in twee fijnheden, en ver weg nog maar een blokje met een dak.
   const pools={}, pool=(key,geo,cap,shadow)=>{ const m=new THREE.InstancedMesh(geo,lit,cap); m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor.setUsage(THREE.DynamicDrawUsage); m.frustumCulled=false; m.castShadow=m.receiveShadow=shadow; m.count=0; ground.add(m); pools[key]=m; };
-  for (const [k,g] of [['hatch',car('hatch')],['wagon',car('wagon',true,'cases')],['suv',car('suv',true,'pod')],['round',car('round',true,'board')],['van',van('van')],['camper',van('camper')],['truck',van('truck')],['trailer',caravan()]]) pool(k,g,40,true);
-  for (const [k,g] of [['hatch-',car('hatch',false)],['wagon-',car('wagon',false)],['suv-',car('suv',false)],['van-',van('van',false)],['truck-',van('truck',false)]]) pool(k,g,160,false);
+  // De schaduw komt van de eenvoudige vorm, die achter de mooie in hetzelfde model zit.
+  const plain={ hatch:car('hatch',false),wagon:car('wagon',false),suv:car('suv',false),van:van('van',false),truck:van('truck',false) };
+  for (const [k,g,dark] of [['hatch',car('hatch'),plain.hatch],['wagon',car('wagon',true,'cases'),plain.wagon],['suv',car('suv',true,'pod'),plain.suv],['round',car('round',true,'board'),car('round',false)],['van',van('van'),plain.van],['camper',van('camper'),plain.van],['truck',van('truck'),plain.truck],['trailer',caravan()]]) { pool(k,dark?join([[g,null],[dark,null]]):g,40,true); if (dark) casting(pools[k],size(pools[k].geometry)-size(dark)); }
+  for (const k in plain) pool(k+'-',plain[k],160,false);
   pool('dot',(()=>{ const g=new THREE.BoxGeometry(1.75,.75,4.2).translate(0,.62,0), r=new THREE.BoxGeometry(1.45,.55,2.2).translate(0,1.2,-.3), n=g.attributes.position.count, out=new THREE.BufferGeometry(); for (const [name,s] of [['position',3],['normal',3]]) { const a=new Float32Array(n*2*s); a.set(g.attributes[name].array); a.set(r.attributes[name].array,n*s); out.setAttribute(name,new THREE.BufferAttribute(a,s)); } out.setIndex([...g.index.array,...[...r.index.array].map(i=>i+n)]); out.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*6).fill(1).map((_,i)=>i<n*3?1:.35),3)); out.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(n*2).fill(2.5),1)); return out; })(),900,false);
   const coarse={ hatch:'hatch-',round:'hatch-',wagon:'wagon-',suv:'suv-',van:'van-',camper:'van-',truck:'truck-',trailer:'van-' };
   const white=sparks(ground,2600,'#ffd08a'), red=sparks(ground,1500,'#e02413'), e=new Float32Array(16), p={};
   function place(kind,s,a,dir,tint,k) { // zet er één neer; dir -1 = naar ons toe
-    along(Math.max(0,s),a,p); const m=pools[p.d<68?kind:p.d<230?coarse[kind]:'dot'], i=m.count; if (i>=m.instanceMatrix.count||k<.02) return p; m.count++;
+    along(Math.max(0,s),a,p); const m=pools[p.d<56?kind:p.d<230?coarse[kind]:'dot'], i=m.count; if (i>=m.instanceMatrix.count||k<.02) return p; m.count++;
     const fx=p.tx*dir, fz=p.tz*dir, fy=p.ty*dir, l=k; e[0]=fz*l; e[1]=0; e[2]=-fx*l; e[3]=0; e[4]=-fx*fy*l; e[5]=l; e[6]=-fz*fy*l; e[7]=0; e[8]=fx*l; e[9]=fy*l; e[10]=fz*l; e[11]=0; e[12]=p.x; e[13]=p.y; e[14]=p.z; e[15]=1;
     m.instanceMatrix.array.set(e,i*16); PAINTS[tint].toArray(m.instanceColor.array,i*3); return p; }
 
