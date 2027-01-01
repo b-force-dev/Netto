@@ -31,3 +31,30 @@ export const gently = (pieces = [], enough = () => false) => new Promise(done =>
   };
   idle(work);
 });
+
+/* Shaders in porties. Biedt three ze allemaal tegelijk aan, dan zit de videokaart seconden vast en tekent de pagina niets, ook geen getypte toets.
+   Het beeld waar de speler nu naar kijkt, krijgt ruimere porties. Met userData.gone is een beeld niet meer nodig en vervalt de rest. */
+export function portions(stage) {
+  const { r } = stage, whole = r.compileAsync.bind(r), { programs } = r.info, back = 4, front = 8;
+  r.compileAsync = async (root, cam, scene = root) => {
+    const first = [], rest = [], known = new Set(), busy = new Set();
+    root.traverse(o => {
+      if (!o.material) return;
+      // Dezelfde stof op hetzelfde soort voorwerp heeft dezelfde shader.
+      const kind = [[o.material].flat().map(m => m.uuid), o.isInstancedMesh, !!o.instanceColor, o.isSkinnedMesh, o.receiveShadow, !!o.morphTargetInfluences, Object.keys(o.geometry?.attributes || {})].join();
+      (known.has(kind) ? rest : first).push(o);
+      known.add(kind);
+    });
+    const compile = list => whole({ traverse:f => list.forEach(f), traverseVisible() {} }, cam, scene);
+    for (const o of first) {
+      const before = programs.length, job = compile([o]);
+      if (programs.length === before) continue;
+      busy.add(job);
+      job.then(() => busy.delete(job));
+      while (busy.size >= (stage.world?.scene === scene ? front : back)) await Promise.race(busy);
+      if (scene.userData.gone) return root;
+    }
+    await compile([...first, ...rest]); // en wachten tot alles klaar is
+    return root;
+  };
+}

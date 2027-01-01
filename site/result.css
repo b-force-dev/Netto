@@ -101,8 +101,6 @@
   background:#fff; color:var(--blue); font:700 32px/1 var(--text); box-shadow:0 3px 14px #0003; pointer-events:none;
 }
 [data-phase=done] #view { cursor:pointer }
-/* Zonder 3D: de hele foto in beeld, ook als er weinig hoogte is. */
-[data-phase=done] #picture { grid-template:100% / 100% }
 
 @media(max-width:859px) {
   #signs b { width:34px; height:34px; font-size:22px }
