@@ -2,16 +2,17 @@
    geen enkele gok heeft dus als enige de goede verhouding. Zonder gok kijk je recht op de boeg, en is de lengte niet te zien. */
 import * as THREE from 'three';
 import { calm, clamp } from '../worlds.js';
-import { makeElephant } from '../animals.js';
-import { bake } from '../craft.js';
+import { elephant, makeElephant } from '../animals.js';
+import { baking } from '../craft.js';
 import { blot } from '../studio.js';
-import { yard } from './arkyard.js';
+import { yard, yardPieces } from './arkyard.js';
 import { smooth } from './diorama.js';
 import { glide } from './flow.js';
 import { giraffe, tortoise } from './herd.js';
 import { refit } from './narrow.js';
 import { outdoors } from './openfield.js';
 import { lens } from './optics.js';
+import { portions } from './portions.js';
 
 const DOOR=3.55, DECK=2.3, WALL=1.12, PEAK=.86, HALF=1.27, FIRST=2.25;
 const round=t=>{ t=clamp(t); return Math.sqrt(1-(1-t)**2); };
@@ -87,14 +88,14 @@ function hull(parent,w) {
   return long=>{ for (const q of list) for (let i=0,v=q.base;i<=q.rows;i++) for (let j=0;j<=q.cols;j++,v++) { const p=q.at(i,j,long); P.setXYZ(v,p[0],p[1],p[2]); A.setXY(v,p[3],p[4]); } P.needsUpdate=A.needsUpdate=true; g.computeVertexNormals(); };
 }
 
-const stem=()=>bake((g,{ curve,ball })=>{
+const stem=()=>baking((g,{ curve,ball })=>{
   const p=[]; for (let i=0;i<=8;i++) { const y=-.05+i/8*4.15; p.push([rake(0,Math.max(0,y),60)-.02,y,0]); }
   curve(g,'#8a4f27',p,.13); ball(g,'#a8683a',p[8][0],p[8][1]+.06,0,.16,.145,.145);
 });
-const sternpost=()=>bake((g,{ curve })=>{ const p=[]; for (let i=0;i<=6;i++) { const y=-.05+i/6*3.75; p.push([.45*(Math.max(0,y)/3)**1.5,y,0]); } curve(g,'#8a4f27',p,.12); });
+const sternpost=()=>baking((g,{ curve })=>{ const p=[]; for (let i=0;i<=6;i++) { const y=-.05+i/6*3.75; p.push([.45*(Math.max(0,y)/3)**1.5,y,0]); } curve(g,'#8a4f27',p,.12); });
 // Deuropening met een zware omlijsting, en de loopplank naar het gras.
 const LIFT=.34, RUN=2.1;
-const gate=()=>bake((g,{ box,rod })=>{
+const gate=()=>baking((g,{ box,rod })=>{
   const z=1.94, y0=.92, w=1.3, h=1.42;
   box(g,'#1d100c',0,y0+h/2,z-.04,w,h,.12);
   for (const s of [-1,1]) box(g,'#8a4f27',s*(w/2+.07),y0+h/2,z+.03,.15,h+.14,.17,.02);
@@ -108,20 +109,20 @@ const gate=()=>bake((g,{ box,rod })=>{
 
 // Lengte van het schip in eenheden. Heel kleine gokken blijven net zichtbaar, heel grote lopen steeds trager de horizon tegemoet.
 const length=n=>{ const m=n<=2400?n:n<=8000?2400*(n/2400)**.75:5922*(1+.21*Math.min(4,Math.log(n/8000))); return m/6+.75*Math.exp(-m/40); };
-let shapes;
-export function ark(root,kit,item) {
-  shapes??={ stem:stem(),back:sternpost(),gate:gate(),sash:bake((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#8a4f27',s*.19,0,0,.06,.46,.08); box(g,'#8a4f27',0,s*.20,0,.44,.06,.08); } box(g,'#d6a566',-.40,0,.0,.30,.42,.04); box(g,'#1d100c',0,0,-.01,.34,.36,.03); }),giraffe:giraffe(),tortoise:tortoise() };
-  const scene=root.parent, { group,mesh,batch }=kit, { w,aim,skin }=yard(root), cast=o=>{ o.castShadow=o.receiveShadow=true; return o; };
+const stock=portions({ stem,back:sternpost,gate,sash:()=>baking((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#8a4f27',s*.19,0,0,.06,.46,.08); box(g,'#8a4f27',0,s*.20,0,.44,.06,.08); } box(g,'#d6a566',-.40,0,.0,.30,.42,.04); box(g,'#1d100c',0,0,-.01,.34,.36,.03); }),giraffe,tortoise });
+export function* ark(root,kit,item) {
+  const shapes=stock();
+  const scene=root.parent, { group,mesh,batch }=kit, { w,aim,skin }=yield* yard(root), cast=o=>{ o.castShadow=o.receiveShadow=true; return o; };
   // De ark draait en schaalt om de voet van de loopplank; daar staan de dieren.
-  const spot=group(root,1.15,0,-.6), ship=group(spot), form=hull(ship,w);
+  const spot=group(root,1.15,0,-.6), ship=group(spot), form=hull(ship,w); yield;
   cast(mesh(ship,shapes.stem,skin)); const back=cast(mesh(ship,shapes.back,skin)); cast(mesh(ship,shapes.gate,skin,DOOR,0,0));
   const sash=batch(ship,shapes.sash,skin,420), logs=batch(ship,new THREE.CylinderGeometry(.17,.17,3.0,8).rotateX(Math.PI/2),outdoors(new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.9 }),w,{ key:'stam' }),210); cast(logs.mesh); sash.mesh.receiveShadow=true;
   const shade=blot(ship,1,1,'#1c140c',.62,-LIFT+.02);
 
-  const herd=[], put=(m,x,z,turn,size,wide,d)=>{ const g=group(spot,x,0,z); g.rotation.y=turn; g.add(m); m.scale.setScalar(size); m.traverse(o=>{ if (o.isMesh) { o.receiveShadow=true; o.castShadow=size>=.8; } }); blot(g,wide,d,'#1c140c',.5,.03); herd.push(g); return g; };
+  yield; const herd=[], put=(m,x,z,turn,size,wide,d)=>{ const g=group(spot,x,0,z); g.rotation.y=turn; g.add(m); m.scale.setScalar(size); m.traverse(o=>{ if (o.isMesh) { o.receiveShadow=true; o.castShadow=size>=.8; } }); blot(g,wide,d,'#1c140c',.5,.03); herd.push(g); return g; };
   const el=[makeElephant(),makeElephant()]; el.forEach(e=>e.g.traverse(o=>{ if (o.isMesh&&!o.material.userData.out) { o.material=o.material.clone(); o.material.userData.out=true; o.material.color.set('#e6d6c0'); outdoors(o.material,w,{ key:'olifant' }); } }));
   put(el[0].g,2.5,-.2,-1.72,.80,.62,1.0); put(el[1].g,3.2,-1.6,-1.80,.74,.6,.95);
-  const necks=[[4.15,-.75,-1.62,.86],[4.6,-2.4,-1.9,.80]].map(([x,z,r,s])=>put(new THREE.Mesh(shapes.giraffe,skin),x,z,r,s,.42,.75));
+  yield; const necks=[[4.15,-.75,-1.62,.86],[4.6,-2.4,-1.9,.80]].map(([x,z,r,s])=>put(new THREE.Mesh(shapes.giraffe,skin),x,z,r,s,.42,.75));
   const pair=[[1.75,2.0,-1.95,.66],[2.8,2.25,-1.75,.56]].map(([x,z,r,s])=>put(new THREE.Mesh(shapes.tortoise,skin),x,z,r,s,.32,.40));
 
   const BARE=46, FRONT=-.17, TURN=.29; let high=0, len=BARE, goal=BARE, turn=FRONT, bare=true, shown='', first=true, k=1;
@@ -152,3 +153,4 @@ export function ark(root,kit,item) {
     },
   };
 }
+ark.pieces=[...yardPieces,elephant,...stock.pieces];

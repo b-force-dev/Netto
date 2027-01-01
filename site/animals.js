@@ -1,6 +1,7 @@
 // Dieren en mensen, geboetseerd in code. Voorkant naar +z, voeten op y = 0.
 import * as THREE from 'three';
 import { Clay, join, orb, place, wire, mirror, noise } from './clay.js';
+import { slow } from './slow.js';
 import { matte } from './studio.js';
 
 const cache = new Map();
@@ -228,44 +229,46 @@ const JOINTS = [ // naam, ouder, plek
   ['head', 0, 0, 1.3, .42], ['earL', 9, -.27, 1.42, .5], ['earR', 9, .27, 1.42, .5],
   ['t0', 9, 0, 1.2, .86], ['t1', 12, 0, 1.0, .99], ['t2', 13, 0, .8, 1.05], ['t3', 14, 0, .6, 1.08], ['t4', 15, 0, .42, 1.13], ['tail', 0, 0, 1.12, -.8],
 ];
-export function makeElephant() {
-  const geo = once('elephant', () => {
-    const G = '#8f9cb8', D = '#77849f', c = new Clay(G, .14);
-    c.ball([0, 1.02, -.16], [.5, .5, .68]).ball([0, 1.1, .16], [.42, .43, .4]).ball([0, .96, -.56], [.4, .43, .34]);
-    for (const [z, a, b] of [[.3, 1, 5], [-.5, 3, 7]]) {
-      c.limb([.27, .85, z], [.275, .45, z + .02], .2, .15, { both:true, bone:[a + 1, a], k:.09 })
-        .limb([.275, .45, z + .02], [.275, .12, z], .148, .15, { both:true, bone:[b + 1, b], k:.05 })
-        .slab([.275, .06, z + .015], [.34, .13, .35], .06, { both:true, bone:[b + 1, b], k:.05 });
-    }
-    c.ball([0, 1.42, .5], [.33, .35, .34], { bone:9, k:.12 }).ball([.12, 1.62, .47], [.17, .14, .19], { bone:9, both:true, k:.09 })
-      .ball([0, 1.27, .72], [.21, .22, .2], { bone:9, k:.12 }).ball([.17, 1.22, .62], [.13, .16, .15], { bone:9, both:true, k:.09 });
-    c.tube([[0, 1.27, .8], [0, 1.0, .985], [0, .8, 1.05], [0, .6, 1.08], [0, .42, 1.13], [0, .29, 1.23]], [.155, .125, .1, .082, .067, .058], { bones:[12, 13, 14, 15, 16], k:.05 });
-    // oren: dunne schelpen die naar achteren staan
-    c.ball([.52, 1.36, .4], [.31, .36, .062], { both:true, bone:[11, 10], rot:[0, .45, -.12], k:.05 })
-      .ball([.5, 1.12, .41], [.19, .23, .056], { both:true, bone:[11, 10], rot:[0, .45, .2], k:.05 });
-    c.tube([[0, 1.14, -.78], [0, .92, -.9], [0, .66, -.92]], [.05, .032, .022], { bone:17, k:.05, c:D }).ball([0, .6, -.92], [.04, .085, .04], { bone:17, k:.03, c:'#3d4356' });
-    // rimpels: ringen over de slurf en plooien bij de knieën
-    c.rough((x, y, z) => {
-      if (z > .85 && Math.abs(x) < .2) return Math.sin((y * 1.1 - z * .5) * 78) * .0045;
-      if (y < .62) return Math.sin(y * 62 + noise(x * 9, y * 3, z * 9) * 4) * .004;
-      return Math.abs(x) > .42 && z > .2 ? 0 : (noise(x * 9, y * 14, z * 9) - .5) * .012;
-    });
-    c.paint([.56, 1.32, .53], [.24, .3, .12], '#e0a7ad', { both:true, soft:.5, power:.75 }).paint([0, .95, 1.1], [.2, .6, .12], D, { soft:.8, power:.35 })
-      .paint([.275, .02, .47], [.17, .07, .1], '#dfe0dc', { both:true, soft:.4, power:.0 });
-    const L = [[c.build({ cell:.036, box:[-1, -.05, -1.1, 1, 1.9, 1.45], floor:0, shade:.8, soft:.05 })]];
-    for (const [z, b] of [[.3, 5], [-.5, 7]]) for (const s of [-1, 1]) for (const a of [-.62, 0, .62]) {
-      L.push([orb(s * .275 + Math.sin(a) * .16, .045, z + .015 + Math.cos(a) * .168, .05, .042, .026, [0, a, 0], 10), '#e8e3d4', { bone:s < 0 ? b : b + 1, gloss:.2 }]);
-    }
-    const tusk = wire([[.125, 1.14, .8], [.16, 1.0, .93], [.17, .94, 1.08], [.155, .95, 1.2]], .036, 10, 16);
-    const P = tusk.attributes.position; // naar de punt toe smaller
-    for (let i = 0; i < P.count; i++) {
-      const t = Math.floor(i / 11) / 16, m = new THREE.CatmullRomCurve3([[.125, 1.14, .8], [.16, 1.0, .93], [.17, .94, 1.08], [.155, .95, 1.2]].map(p => new THREE.Vector3(...p))).getPointAt(t), k = 1 - t * .86;
-      P.setXYZ(i, m.x + (P.getX(i) - m.x) * k, m.y + (P.getY(i) - m.y) * k, m.z + (P.getZ(i) - m.z) * k);
-    }
-    L.push([tusk, '#fbf1da', { bone:9, gloss:.35 }], [mirror(tusk), '#fbf1da', { bone:9, gloss:.35 }]);
-    for (const x of [-.235, .235]) L.push(...eye(x, 1.43, .735, .043, { bone:9, brown:[.2, .09, .03] }));
-    return join(L);
+export const elephant = slow(function* () {
+  const G = '#8f9cb8', D = '#77849f', c = new Clay(G, .14);
+  c.ball([0, 1.02, -.16], [.5, .5, .68]).ball([0, 1.1, .16], [.42, .43, .4]).ball([0, .96, -.56], [.4, .43, .34]);
+  for (const [z, a, b] of [[.3, 1, 5], [-.5, 3, 7]]) {
+    c.limb([.27, .85, z], [.275, .45, z + .02], .2, .15, { both:true, bone:[a + 1, a], k:.09 })
+      .limb([.275, .45, z + .02], [.275, .12, z], .148, .15, { both:true, bone:[b + 1, b], k:.05 })
+      .slab([.275, .06, z + .015], [.34, .13, .35], .06, { both:true, bone:[b + 1, b], k:.05 });
+  }
+  c.ball([0, 1.42, .5], [.33, .35, .34], { bone:9, k:.12 }).ball([.12, 1.62, .47], [.17, .14, .19], { bone:9, both:true, k:.09 })
+    .ball([0, 1.27, .72], [.21, .22, .2], { bone:9, k:.12 }).ball([.17, 1.22, .62], [.13, .16, .15], { bone:9, both:true, k:.09 });
+  c.tube([[0, 1.27, .8], [0, 1.0, .985], [0, .8, 1.05], [0, .6, 1.08], [0, .42, 1.13], [0, .29, 1.23]], [.155, .125, .1, .082, .067, .058], { bones:[12, 13, 14, 15, 16], k:.05 });
+  // oren: dunne schelpen die naar achteren staan
+  c.ball([.52, 1.36, .4], [.31, .36, .062], { both:true, bone:[11, 10], rot:[0, .45, -.12], k:.05 })
+    .ball([.5, 1.12, .41], [.19, .23, .056], { both:true, bone:[11, 10], rot:[0, .45, .2], k:.05 });
+  c.tube([[0, 1.14, -.78], [0, .92, -.9], [0, .66, -.92]], [.05, .032, .022], { bone:17, k:.05, c:D }).ball([0, .6, -.92], [.04, .085, .04], { bone:17, k:.03, c:'#3d4356' });
+  // rimpels: ringen over de slurf en plooien bij de knieën
+  c.rough((x, y, z) => {
+    if (z > .85 && Math.abs(x) < .2) return Math.sin((y * 1.1 - z * .5) * 78) * .0045;
+    if (y < .62) return Math.sin(y * 62 + noise(x * 9, y * 3, z * 9) * 4) * .004;
+    return Math.abs(x) > .42 && z > .2 ? 0 : (noise(x * 9, y * 14, z * 9) - .5) * .012;
   });
+  c.paint([.56, 1.32, .53], [.24, .3, .12], '#e0a7ad', { both:true, soft:.5, power:.75 }).paint([0, .95, 1.1], [.2, .6, .12], D, { soft:.8, power:.35 })
+    .paint([.275, .02, .47], [.17, .07, .1], '#dfe0dc', { both:true, soft:.4, power:.0 });
+  const L = [[yield* c.sculpt({ cell:.036, box:[-1, -.05, -1.1, 1, 1.9, 1.45], floor:0, shade:.8, soft:.05 })]];
+  for (const [z, b] of [[.3, 5], [-.5, 7]]) for (const s of [-1, 1]) for (const a of [-.62, 0, .62]) {
+    L.push([orb(s * .275 + Math.sin(a) * .16, .045, z + .015 + Math.cos(a) * .168, .05, .042, .026, [0, a, 0], 10), '#e8e3d4', { bone:s < 0 ? b : b + 1, gloss:.2 }]);
+  }
+  const tusk = wire([[.125, 1.14, .8], [.16, 1.0, .93], [.17, .94, 1.08], [.155, .95, 1.2]], .036, 10, 16);
+  const line = new THREE.CatmullRomCurve3([[.125, 1.14, .8], [.16, 1.0, .93], [.17, .94, 1.08], [.155, .95, 1.2]].map(p => new THREE.Vector3(...p))), P = tusk.attributes.position; // naar de punt toe smaller
+  for (let i = 0; i < P.count; i++) {
+    const t = Math.floor(i / 11) / 16, m = line.getPointAt(t), k = 1 - t * .86;
+    P.setXYZ(i, m.x + (P.getX(i) - m.x) * k, m.y + (P.getY(i) - m.y) * k, m.z + (P.getZ(i) - m.z) * k);
+  }
+  L.push([tusk, '#fbf1da', { bone:9, gloss:.35 }], [mirror(tusk), '#fbf1da', { bone:9, gloss:.35 }]);
+  for (const x of [-.235, .235]) L.push(...eye(x, 1.43, .735, .043, { bone:9, brown:[.2, .09, .03] }));
+  yield;
+  return join(L);
+});
+export function makeElephant() {
+  const geo = elephant();
   const bones = JOINTS.map(([name, up, x, y, z]) => { const b = new THREE.Bone(); b.name = name; const p = up === null ? [0, 0, 0] : JOINTS[up].slice(2); b.position.set(x - p[0], y - p[1], z - p[2]); return b; });
   JOINTS.forEach(([, up], i) => { if (up !== null) bones[up].add(bones[i]); });
   const g = new THREE.Group(), m = new THREE.SkinnedMesh(geo, matte());
