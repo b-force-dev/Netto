@@ -1,4 +1,4 @@
-/* Suiker uit een blikje fris. Een geschud blikje op een terrastafel in de avondzon spuit geen cola maar suiker: precies zoveel gram als de gok ligt eromheen.
+/* Suiker uit een blikje fris. Een geschud blikje op een terrastafel in de avondzon spuit geen cola maar suiker. Bij kleine gokken is de hoop tot drie keer te groot, zodat elke stap opvalt; daarboven klopt hij.
    Boven een paar ons groeit het blikje mee, want ergens moet die suiker vandaan komen: dan loopt de tafel over, het terras, en ten slotte het hele plein.
    Zonder gok: een dicht, koud blikje. Alles in centimeters en grammen, met de mond van het blikje naar +z. */
 import * as THREE from 'three';
@@ -15,7 +15,7 @@ import { AIR, SUN, TABLE, TOP, piazza } from './piazza.js';
 const HIGH=12.2, WIDE=3.3, SLOPE=.62, DENSE=.85, MOUTH=1.18, mix=(a,b,k)=>a+(b-a)*k;
 /* ---------- maten ---------- : l is de log van het aantal grammen */
 const read=(x,T)=>{ let i=1; while (i<T.length-1&&T[i][0]<x) i++; const [a,p]=T[i-1], [b,q]=T[i]; return p+(q-p)*Math.min(1,Math.max(0,(x-a)/(b-a))); };
-const grow=l=>10**read(l,[[2.5,0],[4.4,.36],[5.5,.72],[9,1.84]]), spout=l=>{ const k=Math.min(l,3); return 2.5+6.5*k+.9*k*k+1.4*Math.max(0,l-3); };
+const grow=l=>10**read(l,[[2.5,0],[4.4,.36],[5.5,.72],[9,1.84]]), spout=l=>33*10**((Math.min(l,3)-3)*.50)+1.4*Math.max(0,l-3); // de straal groeit bij elke stap evenveel keer
 // Straal van een berg met inhoud v rond een ronde kern.
 function rim(v,core) { let a=core, b=core+Math.cbrt(v*3/(Math.PI*SLOPE))+.01; for (let i=0; i<30; i++) { const r=(a+b)/2; Math.PI*SLOPE*(r-core)**2*(r+2*core)/3<v?a=r:b=r; } return a; }
 
@@ -109,7 +109,7 @@ export function sugarCan(root,kit) {
       if (first) { first=false; for (const q of scene.children) if (q.isSprite) q.visible=false; }
       const lg=n?Math.log10(n):-.6; st.l+=(lg-st.l)*glide(dt,2.8); if (Math.abs(lg-st.l)<.0008) st.l=lg; const l=st.l, g=l<=-.55?0:10**l; u.uTime.value=t;
       st.jet+=((n?1:0)-st.jet)*glide(dt,n?3:6); if (Math.abs((n?1:0)-st.jet)<.004) st.jet=n?1:0;
-      const k=grow(l), core=WIDE*k, sink=smooth(4.6,5.5,l), base=TOP*(1-sink), vol=g/DENSE, full=Math.PI*SLOPE*Math.max(0,TABLE-core)**2*(TABLE+2*core)/3, over=Math.max(0,vol-full*.9);
+      const k=grow(l), core=WIDE*k, sink=smooth(4.6,5.5,l), base=TOP*(1-sink), vol=g/DENSE*mix(1,3,smooth(0,1.3,l)*(1-smooth(2.4,4.3,l))), full=Math.PI*SLOPE*Math.max(0,TABLE-core)**2*(TABLE+2*core)/3, over=Math.max(0,vol-full*.9);
       const out=Math.min(TABLE,rim(vol,core)), far=over?Math.cbrt(over*3/(Math.PI*SLOPE)):0;
       if (l!==laid) { laid=l; onTable.lay(core,g&&base>1?out:core,TABLE); onTable.mesh.position.y=base; onGround.lay(0,far,1e9,2.1); place.spill(over?smooth(0,20000,over)*(1-sink):0,base,Math.max(0,(far-TABLE)*SLOPE)); place.sink(base); }
       const high=Math.max(base+(out-core)*SLOPE,(far-core)*SLOPE), F=spout(Math.max(0,l))*k*st.jet, mouth=base+11.74*k;
