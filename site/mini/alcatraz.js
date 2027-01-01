@@ -17,12 +17,12 @@ const STOREY=3.3, STEP=2.15, MOST=15500, EXACT=9000;
 const BLOCKS=[
   { x:-8,z:-10,y:27,L:78,D:27,base:5,speed:1.5,late:0 },
   { x:47,z:-13,y:24.5,L:30,D:20,base:4,speed:1.15,late:.5 },
-  { x:-66,z:15,y:11,L:46,D:15,base:4,speed:.9,late:3 },
-  { x:76,z:8,y:12,L:44,D:15,base:3,speed:.95,late:4 },
-  { x:-64,z:-12,y:18,L:32,D:22,base:0,speed:1.3,late:6 },
+  { x:-58,z:15,y:11,L:46,D:15,base:4,speed:.9,late:3 },
+  { x:66,z:8,y:12,L:38,D:15,base:3,speed:.95,late:4 },
+  { x:-60,z:-12,y:18,L:30,D:22,base:0,speed:1.3,late:6 },
   { x:-18,z:17,y:17,L:40,D:13,base:0,speed:.62,late:9 },
   { x:24,z:20,y:16,L:32,D:13,base:0,speed:.7,late:11 },
-  { x:84,z:-14,y:12,L:34,D:18,base:0,speed:1.15,late:13 },
+  { x:78,z:-14,y:12,L:30,D:18,base:0,speed:1.15,late:13 },
   { x:4,z:33,y:9,L:62,D:10,base:0,speed:.34,late:19 },
 ];
 const sizeOf=(b,f)=>{ const t=Math.floor(Math.max(0,f-b.base)/11), k=Math.max(.62,1-.065*t); return [b.L*k,b.D*Math.max(.6,k)]; };
@@ -63,7 +63,7 @@ const works=()=>bake((g,k)=>{
   // Vuurtoren.
   box(g,WALL,lx,ly+1.2,lz,9,4,7,.2); box(g,CAP,lx,ly+3.4,lz,9.8,.5,7.8,.1); disc(g,'#d9cfbe',lx,ly+13,lz,2.5,24,1.75,8); for (const y of [6,12,18]) shine(box(g,'#20263c',lx,ly+y,lz+2.15,.7,1.5,.5),.8); disc(g,CAP,lx,ly+25.2,lz,2.9,.6,2.9,20); ring(g,IRON,lx,ly+26.5,lz,2.7,.07).rotation.x=Math.PI/2; for (let i=0; i<12; i++) { const a=i/12*tau; rod(g,IRON,[lx+Math.sin(a)*2.7,ly+25.4,lz+Math.cos(a)*2.7],[lx+Math.sin(a)*2.7,ly+26.5,lz+Math.cos(a)*2.7],.05); if (i%2) rod(g,IRON,[lx+Math.sin(a)*1.45,ly+25.4,lz+Math.cos(a)*1.45],[lx+Math.sin(a)*1.45,ly+28.3,lz+Math.cos(a)*1.45],.07); } disc(g,IRON,lx,ly+28.9,lz,1.75,1.2,.2,16); ball(g,IRON,lx,ly+29.7,lz,.35);
   // Watertoren op poten.
-  const [wx,wy,wz]=[-88,12,-6]; for (let i=0; i<6; i++) { const a=i/6*tau, b=a+tau/6, P=(a,y)=>[wx+Math.sin(a)*(5-.09*y),wy+y,wz+Math.cos(a)*(5-.09*y)]; rod(g,IRON,P(a,-3),P(a,19),.28); for (const y of [0,6.5,13]) { rod(g,IRON,P(a,y),P(b,y+6),.09); rod(g,IRON,P(b,y),P(a,y+6),.09); rod(g,IRON,P(a,y+6),P(b,y+6),.12); } } disc(g,'#a9a39c',wx,wy+23.5,wz,5.1,9,5.1,26); disc(g,'#7f7b7c',wx,wy+29.2,wz,5.5,2.4,.4,26); disc(g,'#7f7b7c',wx,wy+18.4,wz,1.0,1.4,5.0,26); rod(g,IRON,[wx,wy-3,wz],[wx,wy+18,wz],.5); for (const y of [20.4,23.5,26.6]) ring(g,'#7f7b7c',wx,wy+y,wz,5.13,.09).rotation.x=Math.PI/2;
+  const [wx,wy,wz]=[-83,12,-6]; for (let i=0; i<6; i++) { const a=i/6*tau, b=a+tau/6, P=(a,y)=>[wx+Math.sin(a)*(5-.09*y),wy+y,wz+Math.cos(a)*(5-.09*y)]; rod(g,IRON,P(a,-3),P(a,19),.28); for (const y of [0,6.5,13]) { rod(g,IRON,P(a,y),P(b,y+6),.09); rod(g,IRON,P(b,y),P(a,y+6),.09); rod(g,IRON,P(a,y+6),P(b,y+6),.12); } } disc(g,'#a9a39c',wx,wy+23.5,wz,5.1,9,5.1,26); disc(g,'#7f7b7c',wx,wy+29.2,wz,5.5,2.4,.4,26); disc(g,'#7f7b7c',wx,wy+18.4,wz,1.0,1.4,5.0,26); rod(g,IRON,[wx,wy-3,wz],[wx,wy+18,wz],.5); for (const y of [20.4,23.5,26.6]) ring(g,'#7f7b7c',wx,wy+y,wz,5.13,.09).rotation.x=Math.PI/2;
   // Wachttoren bij de steiger.
   const [tx,ty,tz]=[-28,2,44]; for (const s of [-1,1]) for (const q of [-1,1]) rod(g,IRON,[tx+s*2.1,ty-4,tz+q*2.1],[tx+s*1.4,ty+13,tz+q*1.4],.2); for (const y of [1,5,9]) for (const s of [-1,1]) { rod(g,IRON,[tx-2,ty+y,tz+s*1.9],[tx+2,ty+y+4,tz+s*1.6],.09); rod(g,IRON,[tx+2,ty+y,tz+s*1.9],[tx-2,ty+y+4,tz+s*1.6],.09); } box(g,CAP,tx,ty+13.2,tz,5,.3,5,.05); shine(box(g,'#26304c',tx,ty+14.9,tz,2.9,1.6,2.9),.9); box(g,WALL,tx,ty+13.9,tz,3.1,1.0,3.1); box(g,CAP,tx,ty+15.9,tz,3.9,.35,3.9,.06); for (const s of [-1,1]) for (const y of [.55,1.1]) { rod(g,IRON,[tx-2.4,ty+13.2+y,tz+s*2.4],[tx+2.4,ty+13.2+y,tz+s*2.4],.05); rod(g,IRON,[tx+s*2.4,ty+13.2+y,tz-2.4],[tx+s*2.4,ty+13.2+y,tz+2.4],.05); }
   // Steiger met palen en een loods.
@@ -138,7 +138,7 @@ export function alcatraz(root) {
   }
   const shown=v=>v<=EXACT?v:EXACT+(P.at.length-EXACT-700)*(1-Math.exp(-Math.log10(v/EXACT)*.85))/(1-Math.exp(-5.05*.85));
   lens(scene,{ near:4,far:9000,
-    fit:h=>{ const c=s.near, W=mix(112,76,h), tall=Math.max(58,top+6), pts=[[-W,0,30],[W,0,26],[-W*.8,14,50],[0,-9,62],[-20,tall,0],[30,tall,0]], one=[[fx-19,fy+9,0],[fx+mix(27,17,h),fy+9,0],[fx-19,fy-11,2],[fx+mix(27,17,h),fy-11,2],[fx,fy-12,3],[fx,fy+mix(17,19,h),0]];
+    fit:h=>{ const c=s.near, W=mix(112,92,h), tall=Math.max(58,top+6), pts=[[-W,0,30],[W,0,26],[-W*.8,14,50],[0,-9,62],[-20,tall,0],[30,tall,0]], one=[[fx-19,fy+9,0],[fx+mix(27,17,h),fy+9,0],[fx-19,fy-11,2],[fx+mix(27,17,h),fy-11,2],[fx,fy-12,3],[fx,fy+mix(17,19,h),0]];
       return { dir:[.30,mix(.105,.085,c)+.04*smooth(100,400,top),1],pts:pts.map((p,i)=>p.map((v,k)=>mix(v,one[i][k],c))),room:1.03 }; },
     after:(c,X,Y)=>{ const d=6000; disc.position.set(X*d*.50,Y*d*.60,-d).applyMatrix4(c.matrixWorld); disc.quaternion.copy(c.quaternion); disc.scale.setScalar(Math.min(X,Y)*d*.72); disc.updateMatrixWorld(); } });
   const calls=scene.onBeforeRender; scene.onBeforeRender=(r,sc,c)=>{ if (sea.glass.busy) return; calls(r,sc,c); const auto=r.shadowMap.autoUpdate; r.shadowMap.autoUpdate=false; r.shadowMap.needsUpdate=dirty; sea.glass.uniforms.seen.value=1; sea.glass.draw(r,sc,c); r.shadowMap.autoUpdate=auto; dirty=false; };
@@ -148,7 +148,7 @@ export function alcatraz(root) {
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(m=>m.isSprite); if (pool) pool.visible=false; }
       const want=n?Math.log10(n+1):0, k=glide(dt,5), go=(key,to,f=k)=>{ s[key]+=(to-s[key])*f; if (Math.abs(to-s[key])<.0008) s[key]=to; };
-      go('l',want,glide(dt,7)); const l=s.l, exact=l===want; go('near',n?1-smooth(.3,1.75,want):0,glide(dt,3)); go('rope',n>0&&n<=3?1:0);
+      go('l',want,glide(dt,7)); const l=s.l, exact=l===want; go('near',n?1-smooth(.3,1.05,want):0,glide(dt,3)); go('rope',n>0&&n<=3?1:0);
       const v=exact?n:Math.max(n?1:0,Math.round(10**l-1)), on=Math.round(shown(v)), count=P.room(on);
       lit.value=on; panes.instanceCount=count; const key=[count,on].join(); if (key!==seen) { seen=key; build(count); dirty=true; }
       // Losse lampen gloeien stuk voor stuk; bij heel veel lampen neemt één grote gloed het over.
