@@ -41,9 +41,10 @@ const stone=()=>{ const g=new THREE.IcosahedronGeometry(1,5), P=g.attributes.pos
 function pool(root,u) {
   const m=new THREE.Mesh(new THREE.PlaneGeometry(60,44).rotateX(-Math.PI/2),new THREE.ShaderMaterial({ uniforms:{ ...u,uRip:{ value:ripples() } },vertexShader:'varying vec3 p; void main(){ p=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }',
     fragmentShader:`varying vec3 p; uniform sampler2D uRip; uniform float uTime, uGap, uPhase, uWave, uBoil, uGlow; uniform vec3 uWho; ${FOREST}
-      float ring(float r,float px){ float d=fract(uPhase-r/uGap)*uGap, W=uGap/ceil(uGap/.62), e=mix(exp(-d/(W*1.15)),1.,smoothstep(1.5,.62,uGap)); return (.5-.5*cos(d/W*6.28318))*1.7*e*smoothstep(uPhase*uGap,uPhase*uGap-W*.5,r)*smoothstep(.42,.15,px/W); }
+      float width(){ return uGap<1.5?uGap:uGap/ceil(uGap/.62); } // breedte van één golf
+      float ring(float r,float px){ float d=fract(uPhase-r/uGap)*uGap, W=width(), e=mix(exp(-d/(W*1.15)),1.,smoothstep(1.5,.62,uGap)); return (.5-.5*cos(d/W*6.28318))*1.7*e*smoothstep(uPhase*uGap,uPhase*uGap-W*.5,r)*smoothstep(.42,.15,px/W); }
       float high(vec2 q,float px){ float r=length(q); r+=(texture2D(uGrit,(q+uWho.xz)*.07).g-.5)*.22*smoothstep(.2,2.,r); return ring(r,px)*W1(r); }
-      void main(){ vec2 q=p.xz-uWho.xz; float r=length(q), px=length(fwidth(p.xz)), e=max(.008,px*.7); vec2 g=(vec2(high(q+vec2(e,0.),px),high(q+vec2(0.,e),px))-high(q,px))/e; float amp=uWave*min(uGap,.62)*.17; g*=amp*(.55+.9*texture2D(uGrit,p.xz*.045+uTime*.003).r);
+      void main(){ vec2 q=p.xz-uWho.xz; float r=length(q), px=length(fwidth(p.xz)), e=max(.008,px*.7); vec2 g=(vec2(high(q+vec2(e,0.),px),high(q+vec2(0.,e),px))-high(q,px))/e; float amp=uWave*min(width(),.9)*.17; g*=amp*(.55+.9*texture2D(uGrit,p.xz*.045+uTime*.003).r);
         // Bij een razend hart staat het water in blokjes te trillen.
         vec2 z=p.xz*7.; float s=sin(uTime*31.); g+=uBoil*exp(-r*.13)*.75*vec2(cos(z.x+.6*sin(z.y*.7))*sin(z.y),sin(z.x)*cos(z.y+.5*sin(z.x*.6)))*(.75+.25*s);
         g+=(texture2D(uRip,p.xz*.05+uTime*.004).rg-.5)*.10+(texture2D(uRip,p.xz*.17-uTime*.006).rg-.5)*.05; vec3 N=normalize(vec3(-g.x,1.,-g.y)), v=normalize(p-cameraPosition), R=reflect(v,N); R.y=abs(R.y); float f=.10+.90*pow(1.-max(dot(-v,N),0.),3.2);

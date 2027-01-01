@@ -14,10 +14,10 @@ import { grit, lens } from './optics.js';
 import { LAMP, market, sack, sheen } from './nightmarket.js';
 
 const BRASS='#e0a23c', PALE='#ffd884', WOOD='#6b2f1c', DARK='#43190f', mix=(a,b,k)=>a+(b-a)*k, NUT=.60;
-const TOP=5.65, HALF=4.0, PUFF=9.2, WIDE=17.5, LONG=12.6; // bovenkant van de sokkel; het kussen eronder, erboven, half breed en half diep
+const TOP=5.65, HALF=4.0, PUFF=11.6, WIDE=17.5, LONG=12.6; // bovenkant van de sokkel; het kussen eronder, erboven, half breed en half diep
 // Hoe diep iets zakt bij tien tot de macht w gram: overal even geleidelijk, zonder opvallend punt.
 const along=list=>w=>{ let i=1; while (i<list.length-1&&list[i][0]<w) i++; const [a,b]=[list[i-1],list[i]]; return a[1]+(b[1]-a[1])*clamp((w-a[0])/(b[0]-a[0])); };
-const DENT=w=>.25+6.9*clamp((w-.5)/4.7)**1.05, SAG=along([[4.4,0],[5.2,2],[6,9],[6.8,24],[7.6,40],[9,58]]), REACH=along([[4.4,34],[6,44],[7.6,60],[9,70]]);
+const HEFT=w=>clamp((w-.95)/2.85), SAG=along([[3.5,0],[4.5,3.5],[5.5,11],[6.5,24],[7.6,41],[9,58]]), REACH=along([[3.5,34],[5.5,42],[7.6,60],[9,70]]);
 
 /* ---------- de telefoon ---------- : 7,2 bij 14,8 cm, een eigen ontwerp */
 function pane(w,h,r) { const s=new THREE.Shape(), a=w/2, b=h/2; s.moveTo(-a+r,-b); s.lineTo(a-r,-b); s.absarc(a-r,-b+r,r,-tau/4,0); s.lineTo(a,b-r); s.absarc(a-r,b-r,r,0,tau/4); s.lineTo(-a+r,b); s.absarc(-a+r,b-r,r,tau/4,tau/2); s.lineTo(-a,-b+r); s.absarc(-a+r,-b+r,r,tau/2,tau*.75); return s; }
@@ -83,9 +83,14 @@ export function velvetPhone(root,kit,item) {
   const bag=group(all,50,0,-24); bag.rotation.y=.6; cast(mesh(bag,shapes.bag,skin)); { const dark=mesh(bag,new THREE.CircleGeometry(13.4,30).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({ color:'#2b150b' }),0,20.7,0); dark.frustumCulled=false; } const stock=new THREE.InstancedMesh(shapes.nuts,skin,230); stock.receiveShadow=true; stock.frustumCulled=false; bag.add(stock); for (let i=0; i<230; i++) { const r=13.2*Math.sqrt((i+.5)/230), a=i*2.399963; o.position.set(Math.sin(a)*r,20.6+2.6*(1-(r/13.2)**2)+.5*rnd(i),Math.cos(a)*r); o.rotation.set(rnd(i+1)*tau,rnd(i+2)*tau,rnd(i+3)*tau); o.updateMatrix(); stock.setMatrixAt(i,o.matrix); }
   const loose=many(shapes.nuts,34), fluff=many(shapes.down,9,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:1,emissive:'#6a5030',emissiveIntensity:.5 }));
 
-  const P=soft.attributes.position, half=(NS+1)*(NT+1); let made='';
-  function press(D,thick) { // de deuk om de voet van de telefoon, met plooien die ernaartoe lopen
-    const k=D.toFixed(3)+thick.toFixed(3); if (k===made) return; made=k; const spread=2.6+.30*D; for (let i=0; i<half; i++) { const s=soft.st[i*2], t=soft.st[i*2+1], x=P.getX(i), z=P.getZ(i), full=PUFF*plump(s,t), dx=Math.max(0,Math.abs(x)-3.7), dz=Math.max(0,Math.abs(z)-1.0), q=Math.hypot(dx,dz), a=Math.atan2(z*1.6,x), e=Math.exp(-((q/spread)**1.25)), fold=.10*D*Math.sin(a*13+2*Math.sin(a*3))*Math.exp(-(((q-spread*.9)/(spread*.7))**2))*(1-e); const low=PUFF-D; let y=full-D*e*(full/PUFF)**.5; if (q<.4) y=Math.min(y,low); P.setY(i,(y+fold+.05*Math.sin(s*38)*(1-plump(s,t)))*thick); } P.needsUpdate=true; soft.computeVertexNormals();
+  const P=soft.attributes.position, flat=P.array.slice(), K=cord.geometry=cord.geometry.clone(), KP=K.attributes.position, taut=KP.array.slice(), half=(NS+1)*(NT+1); let made='';
+  // Hoe zwaarder, hoe dieper de telefoon wegzakt en hoe hoger de punten van het kussen om hem heen komen.
+  const cup=(x,z,a)=>a*(13*Math.min(1.2,(x/WIDE)**2)+2.4*Math.min(1.2,(z/LONG)**2)), tuck=(x,a)=>x*(1-.19*a*Math.min(1.2,(x/WIDE)**2));
+  function press(D,thick,a) {
+    const k=D.toFixed(3)+thick.toFixed(3)+a.toFixed(3); if (k===made) return; made=k; const spread=2.6+.22*D;
+    for (let i=0; i<P.count; i++) { const x=flat[i*3], z=flat[i*3+2], up=cup(x,z,a); if (i>=half) { P.setXYZ(i,tuck(x,a),flat[i*3+1]*mix(1,.5,1-(thick-.42)/.58)+up,z); continue; }
+      const s=soft.st[i*2], t=soft.st[i*2+1], full=PUFF*plump(s,t), dx=Math.max(0,Math.abs(x)-3.7), dz=Math.max(0,Math.abs(z)-1.0), q=Math.hypot(dx,dz), n=Math.atan2(z*1.6,x), e=Math.exp(-((q/spread)**1.25)), fold=.075*D*Math.sin(n*13+2*Math.sin(n*3))*Math.exp(-(((q-spread*.9)/(spread*.7))**2))*(1-e); let y=full-D*e*(full/PUFF)**.5; if (q<.4) y=Math.min(y,PUFF-D); P.setXYZ(i,tuck(x,a),(y+fold+.05*Math.sin(s*38)*(1-plump(s,t)))*thick+up*(1-e),z); }
+    P.needsUpdate=true; soft.computeVertexNormals(); for (let i=0; i<KP.count; i++) { const x=taut[i*3], z=taut[i*3+2]; KP.setXYZ(i,tuck(x,a),taut[i*3+1]+cup(x,z,a),z); } KP.needsUpdate=true;
   }
   const view=lens(scene,item,{ near:4,far:16000,room:.95 }), s={ w:1.6,on:0,v:0 }; let n=0, first=true;
   return { width:6,height:5,dir:[0,.3,1],look:[0,0,0],
@@ -94,16 +99,16 @@ export function velvetPhone(root,kit,item) {
       const start=first; if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       // Zwaarder is trager: de telefoon veert in het kussen na.
       const goal=n?Math.log10(n):1.6; if (dt&&!start) for (let i=0; i<3; i++) { const h=dt/3, stiff=mix(70,26,clamp(s.w/9)); s.v+=((goal-s.w)*stiff-s.v*mix(9,8.6,clamp(s.w/9)))*h; s.w+=s.v*h; } else { s.w=goal; s.v=0; } s.on+=((n?1:0)-s.on)*(start||!dt?1:glide(dt,5)); if (Math.abs((n?1:0)-s.on)<.003) s.on=n?1:0;
-      const w=clamp(s.w,0,9.3), on=s.on, light=on*(1-smooth(.1,.95,w)), free=Math.max(1-on,light), D=DENT(w)*(1-free), thick=mix(1,.42,smooth(4.6,6.6,w)), S=SAG(w), R=REACH(w), pull=smooth(6.6,9,w)*.98; u.uSag.value=S; u.uReach.value=R; u.uPull.value=pull;
-      const crush=mix(1,.55,smooth(5.6,7.4,w)); foot.position.y=-S; foot.scale.y=crush; foot.rotation.z=.05*smooth(5.4,7,w); cushion.position.y=-S+TOP*crush+HALF*mix(1,.42,smooth(4.6,6.6,w)); cushion.rotation.z=foot.rotation.z; press(D,thick); cord.scale.y=thick;
+      const w=clamp(s.w,0,9.3), on=s.on, light=on*(1-smooth(.1,.95,w)), free=Math.max(1-on,light), heft=HEFT(w)*(1-free), D=(.2+14.6*HEFT(w))*(1-free), thick=mix(1,.42,smooth(4.2,6.6,w)), S=SAG(w), R=REACH(w), pull=smooth(6.6,9,w)*.98; u.uSag.value=S; u.uReach.value=R; u.uPull.value=pull;
+      const crush=mix(1,.55,smooth(5.2,7.4,w)); foot.position.y=-S; foot.scale.y=crush; foot.rotation.z=.05*smooth(5.4,7,w); cushion.position.y=-S+TOP*crush+HALF*mix(1,.5,1-(thick-.42)/.58); cushion.rotation.z=foot.rotation.z; press(D,thick,heft*mix(.15,1,(thick-.42)/.58));
       float.position.set(light*1.6*Math.sin(t*.9),cushion.position.y+(PUFF-D)*thick-.05+free*(2.3+.25*Math.sin(t*1.3))+light*(2.2+1.2*Math.sin(t*1.1)),0); float.rotation.set(-.13*(1-light)+light*.22*Math.sin(t*1.0+1),(1-on)*.22*Math.sin(t*.5)-.06+light*.35*Math.sin(t*.7),light*(-.22+.26*Math.sin(t*.8))+foot.rotation.z*.6,'YXZ');
-      const at=(x,z)=>S/(1+(x*x+(z>0?z*.42:z)**2)/(R*R)); { const k=smooth(5,7.6,w), x=mix(50,41,k), z=mix(-24,-19,k); bag.position.set(x,-at(x,z)-.5*k,z); bag.rotation.z=.42*k; }
-      for (let i=0; i<34; i++) { const a=i*2.399963+.6, far=27+44*rnd(i*3+1), k=smooth(4.8+.6*rnd(i),6.6+.6*rnd(i+5),w), r=mix(far,21+5*rnd(i+9),k), x=Math.sin(a)*r*1.05, z=Math.cos(a)*r*.9+3; o.position.set(x,NUT*.95-at(x,z)+(k>.5?.35*(i%3):0),z<-44?-44:z); o.rotation.set(rnd(i)*tau+(far-r)*.9,a,rnd(i+2)*tau); o.scale.setScalar(1); o.updateMatrix(); loose.setMatrixAt(i,o.matrix); } loose.instanceMatrix.needsUpdate=true;
+      const at=(x,z)=>S/(1+(x*x+(z>0?z*.42:z)**2)/(R*R)); { const k=smooth(4.2,7.6,w), x=mix(50,41,k), z=mix(-24,-19,k); bag.position.set(x,-at(x,z)-.5*k,z); bag.rotation.z=.42*k; }
+      for (let i=0; i<34; i++) { const a=i*2.399963+.6, far=27+44*rnd(i*3+1), k=smooth(4+.8*rnd(i),6.2+.8*rnd(i+5),w), r=mix(far,21+5*rnd(i+9),k), x=Math.sin(a)*r*1.05, z=Math.cos(a)*r*.9+3; o.position.set(x,NUT*.95-at(x,z)+(k>.5?.35*(i%3):0),z<-44?-44:z); o.rotation.set(rnd(i)*tau+(far-r)*.9,a,rnd(i+2)*tau); o.scale.setScalar(1); o.updateMatrix(); loose.setMatrixAt(i,o.matrix); } loose.instanceMatrix.needsUpdate=true;
       fluff.visible=light>.02; if (fluff.visible) { for (let i=0; i<9; i++) { const a=i*2.4+t*.16*(i%2?1:-1), r=9+7*rnd(i), y=20+16*rnd(i*3)+2.4*Math.sin(t*.6+i*2); o.position.set(Math.sin(a)*r,y,Math.cos(a)*r*.6+2); o.rotation.set(.5*Math.sin(t*.8+i),t*.3+i,.6*Math.sin(t*.7+i*2)); o.scale.setScalar(1.35*light); o.updateMatrix(); fluff.setMatrixAt(i,o.matrix); } fluff.instanceMatrix.needsUpdate=true; }
-      roof.visible=w<5.6; pendant.forEach(q=>{ q.visible=w<5.6; });
+      roof.visible=w<4.8; pendant.forEach(q=>{ q.visible=w<4.8; });
       // Kader: telefoon en kussen; bij heel zwaar de hele kuil en het plein dat meebuigt.
-      const slim=smooth(.95,.42,view.wide), deep=smooth(4.8,7.6,w); view.turn=-.15+.02*Math.sin(t*.2); view.tilt=mix(.20,mix(.23,.18,pull),deep); view.used=0; const X=mix(20,mix(50,24,slim),deep)*mix(1,.40,slim);
-      view.put(-X,mix(3,-at(X,0),deep),8); view.put(X,mix(3,-at(X,0),deep),8); view.put(0,-S-mix(1,3,slim),12); view.put(0,mix(38.5+2.5*light,mix(22,52,pull),deep),0);
+      const slim=smooth(.95,.42,view.wide), deep=smooth(4.1,7.6,w); view.turn=-.15+.02*Math.sin(t*.2); view.tilt=mix(.20,mix(.23,.18,pull),deep); view.used=0; const X=mix(20,mix(50,24,slim),deep)*mix(1,.40,slim);
+      view.put(-X,mix(3,-at(X,0),deep),8); view.put(X,mix(3,-at(X,0),deep),8); view.put(0,-S-mix(1,3,slim),12); view.put(0,mix(40.5+2*light,mix(22,52,pull),deep),0);
     } };
 }
 velvetPhone.pieces=Object.keys(make).map(k=>()=>{ (shapes??={})[k]??=make[k](); });

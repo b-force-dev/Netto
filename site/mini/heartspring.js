@@ -51,7 +51,7 @@ function plumage(u) {
 
 let shapes; const make={ body,eyes,lids,wing,tail,folded,trumpet,vine };
 // Hoe dicht de kringen op elkaar zitten en hoe vaak ze komen. Tot acht slagen per seconde klopt het tempo precies; daarna ziet een oog het niet meer.
-const gap=n=>n<=60?84/n:Math.max(.115,1.4*(60/n)**.56), pace=n=>{ const f=n/60; return f<8?f:8+3*(1-8/f); };
+const gap=n=>n<=60?84/n:Math.max(.11,1.4*(60/n)**.46), pace=n=>{ const f=n/60; return f<8?f:8+3*(1-8/f); };
 export function heartSpring(root,kit,item) {
   shapes??={}; for (const k in make) shapes[k]??=make[k]();
   const scene=root.parent, { group,sign }=kit, u=shared(); scene.fog=null; const [hemi,sun,rim]=scene.children.filter(o=>o.isLight); hemi.color.set('#cfe8c4'); hemi.groundColor.set('#22463a'); hemi.intensity=1.15; sun.color.set('#fff3cc'); sun.intensity=3.1; sun.position.copy(SUN).multiplyScalar(14); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.001; sun.shadow.normalBias=.03; Object.assign(sun.shadow.camera,{ left:-7,right:7,top:6,bottom:-6,near:1,far:30 }); rim.color.set('#d8f0a0'); rim.intensity=2.6; rim.position.set(3,5,-6);
@@ -79,10 +79,13 @@ export function heartSpring(root,kit,item) {
       const puff=1+.012*knock*hum+.012*Math.sin(t*1.3)*nap; bird.scale.setScalar(BIG*puff); lean.scale.set(1+.13*nap,1-.02*nap,1+.09*nap); lean.rotation.set(mix(-.02+.025*Math.sin(t*1.3),-.20+.02*Math.sin(t*.9),nap),0,0); rudder.rotation.set(mix(-.95+.09*Math.sin(t*1.9+.8),-.62,nap),0,0); rudder.scale.x=mix(1,.55,nap); shut.visible=nap>.5||(t%4.3<.12&&dt>0); open.visible=!shut.visible; rest.forEach(g=>{ g.visible=nap>.5; });
       // De slag gaat zo snel dat je naast de vleugel zijn eigen spoor ziet.
       const sweep=.27+.27*Math.sin(t*23); for (const set of wings) set.forEach((b,i)=>{ b.visible=nap<=.5; const k=dt?Math.min(1,Math.max(0,i?(i-.5)/5:sweep)):i/5; b.rotation.set(.35-.5*k,.55-.75*k,1.05-1.35*k-.5*nap,'ZYX'); });
-      flower.position.y=1.62+hover*.9; flower.rotation.set(-.03+.02*Math.sin(t*1.9)+boil*.05*Math.sin(t*41),Math.PI/2+.22+boil*.10,0,'YXZ'); plant.rotation.z=.010*Math.sin(t*.8); flower.scale.setScalar(1.12*(1+.10*boil));
+      flower.position.y=1.62+hover*.9;
+      plant.rotation.z=.010*Math.sin(t*.8); flower.scale.setScalar(1.12*(1+.10*boil));
+      // De bloem richt zich naar de snavelpunt, zodat die altijd midden in de kelk zit.
+      lean.updateWorldMatrix(true,false); Q.set(0,.71,1.92).applyMatrix4(lean.matrixWorld); flower.lookAt(P.set(-1.97,1.60+hover*.9,.57).lerp(Q,1-smooth(0,.10,nap)));
       spots.forEach(([x,y,z,r],i)=>{ const w=n?.010*knock*hum:0; o.position.set(x+w*Math.sin(i),y-w,z); o.scale.set(r*(1+w*4),r,r*.72); o.updateMatrix(); beads.setMatrixAt(i,o.matrix); }); beads.instanceMatrix.needsUpdate=true;
       // Dansende druppels: eerst een handvol op het water, op het laatst hangt de hele poel in de lucht.
-      const many=n?Math.round(420*smooth(4.1,8.2,l)):0; spray.count=many; const T=dt?t:1.7; for (let i=0; i<many; i++) { const a=i*2.399963, r=.35+4.6*Math.sqrt((i+.5)/420)*(.4+.6*smooth(4.1,7,l)), e=rnd(i*3+1), h=mix(.25,1.1,smooth(4.1,6.4,l))*(.3+e)+boil*boil*5.2*rnd(i*5+2)**1.4, sp=1.1+1.9*rnd(i*7), k=((T*sp/Math.sqrt(1+h)+rnd(i*11))%1), y=4*k*(1-k)*h*(1-.45*boil)+boil*boil*.45*h, z=(.022+.058*rnd(i*13)**2)*(1+.5*boil); o.position.set(u.uWho.value.x+Math.sin(a)*r*1.35,POND+y,.1+Math.cos(a)*r*.95); const d=Math.hypot(o.position.x-bird.position.x,(o.position.y-bird.position.y)*.8,o.position.z); if (d<1.7&&o.position.z>-.8) o.scale.setScalar(1e-4); else o.scale.set(z*(1-.15*k),z*(1+.25*k),z*(1-.15*k)); o.updateMatrix(); spray.setMatrixAt(i,o.matrix); } spray.instanceMatrix.needsUpdate=true;
+      const many=n?Math.round(420*smooth(3.75,8.2,l)):0; spray.count=many; const T=dt?t:1.7; for (let i=0; i<many; i++) { const a=i*2.399963, r=.35+4.6*Math.sqrt((i+.5)/420)*(.4+.6*smooth(3.75,7,l)), e=rnd(i*3+1), h=mix(.25,1.1,smooth(3.75,6.4,l))*(.3+e)+boil*boil*5.2*rnd(i*5+2)**1.4, sp=1.1+1.9*rnd(i*7), k=((T*sp/Math.sqrt(1+h)+rnd(i*11))%1), y=4*k*(1-k)*h*(1-.45*boil)+boil*boil*.45*h, z=(.022+.058*rnd(i*13)**2)*(1+.5*boil); o.position.set(u.uWho.value.x+Math.sin(a)*r*1.35,POND+y,.1+Math.cos(a)*r*.95); const d=Math.hypot(o.position.x-bird.position.x,(o.position.y-bird.position.y)*.8,o.position.z); if (d<1.7&&o.position.z>-.8) o.scale.setScalar(1e-4); else o.scale.set(z*(1-.15*k),z*(1+.25*k),z*(1-.15*k)); o.updateMatrix(); spray.setMatrixAt(i,o.matrix); } spray.instanceMatrix.needsUpdate=true;
       // Kader: vogel, bloem en een stuk water; in een smalle strook vooral de vogel.
       const slim=smooth(.95,.42,view.wide), wide=smooth(1.15,1.6,view.wide); view.turn=.03*Math.sin(t*.17)-.42*slim; view.tilt=mix(.25,.27,boil); view.used=0; view.put(mix(-3.3,-1.25,slim),1.6,.7); view.put(mix(3.0,2.05,slim),.3,0); view.put(0,mix(2.75,2.35,wide),0); view.put(0,-3.15,mix(1.3,.6,slim)); was=n;
     } };

@@ -1,6 +1,6 @@
 /* Een zonnebloem in een tuin met een huis, zo hoog als de gok. Bij 1 centimeter is het een kiemplantje met een mier ernaast,
    daarna groeit hij boven de tuin, het dak, het dorp en de wolken uit, tot de hele aarde zijn bloempot is. Alles in meters.
-   Van een halve tot honderd meter groeit de tuin een stuk mee: je kunt de hoogte dus niet aan het huis afmeten. */
+   Van een halve tot honderd meter groeit de tuin een klein stukje mee: je kunt de hoogte dus niet aan het huis afmeten. */
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
 import { join, noise, orb } from '../clay.js';
@@ -15,7 +15,7 @@ import { AIR, HOME, SOIL, SUN, homestead, pieces as yard, sunlit } from './homes
 const R=6.371e6, IDLE=1.72, mix=(a,b,k)=>a+(b-a)*k, C=new THREE.Color();
 // Verhoudingen bij elke hoogte in meters, vloeiend ertussen.
 const along=list=>{ const L=list.map(([h,v])=>[Math.log10(h),v]); return h=>{ const x=Math.log10(h); let i=1; while (i<L.length-1&&L[i][0]<x) i++; const [a,b]=[L[i-1],L[i]]; return a[1]+(b[1]-a[1])*clamp((x-a[0])/(b[0]-a[0])); }; };
-const LOG=[[-3,-3],[-.301,-.301],[2,1.31],[7,7],[9,9]], drawn=l=>{ let i=1; while (LOG[i][0]<l) i++; const [a,b]=[LOG[i-1],LOG[i]]; return a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]); }; // log van de gok naar log van de getekende hoogte
+const LOG=[[-3,-3],[-.301,-.301],[2,1.655],[7,7],[9,9]], drawn=l=>{ let i=1; while (LOG[i][0]<l) i++; const [a,b]=[LOG[i-1],LOG[i]]; return a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]); }; // log van de gok naar log van de getekende hoogte
 const HEAD=along([[.03,.05],[.12,.10],[.5,.15],[1.7,.115],[4,.090],[14,.070],[60,.064],[2e3,.080],[1e5,.10],[1e7,.19]]);
 const THICK=along([[.01,.060],[.05,.036],[.2,.018],[.6,.0125],[1.7,.0105],[6,.0080],[30,.0070],[2e3,.0085],[1e7,.016]]);
 const LEAF=along([[.02,.10],[.08,.22],[.5,.235],[1.7,.165],[5,.115],[20,.078],[1e3,.078],[1e7,.115]]);
