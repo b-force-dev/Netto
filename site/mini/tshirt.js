@@ -11,9 +11,9 @@ import { lens } from './optics.js';
 import { LONG, TIP, shirt } from './cloth.js';
 import { FULL, HANG, KEY, LINE, RELIEF, SKY, TUB, WALL, bottle, cord, cork, dome, greenery, lemon, lineAt, litres, peg, shared, tub, village, walls, water, wood } from './patio.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, FLOOR=24000, BOTTLES=9, SWIM=1.12, BRIM=FULL+WALL*FLOOR, PEG=.166, CLIP=.366; // vloer van 24 vierkante meter: 24.000 liter is een meter water
-// Hoogte van het water op de plaats. Boven de muur loopt ook het dorp onder, steeds langzamer.
-const depth=n=>n<=FULL?0:n<=BRIM?(n-FULL)/FLOOR:WALL+19*(Math.log10(n/BRIM)/(9-Math.log10(BRIM)))**.85;
+const mix=(a,b,k)=>a+(b-a)*k, FLOOR=24000, RISE=.45, BOTTLES=9, SWIM=1.12, BRIM=FULL+WALL*FLOOR, PEG=.166, CLIP=.366; // tot de rand van de muur past 24 vierkante meter vloer maal de hoogte
+// Hoogte van het water op de plaats. Een klein beetje staat al zichtbaar hoog, zodat elke stap telt; bij de rand van de muur klopt de inhoud. Boven de muur loopt ook het dorp onder, steeds langzamer.
+const depth=n=>n<=FULL?0:n<=BRIM?WALL*((n-FULL)/(BRIM-FULL))**RISE:WALL+19*(Math.log10(n/BRIM)/(9-Math.log10(BRIM)))**.85;
 const inTub=n=>{ let a=0, b=TUB.h-.012; if (n>=FULL) return b; for (let i=0; i<22; i++) { const m=(a+b)/2; if (litres(m)<n) a=m; else b=m; } return a; };
 
 // Plooien die vanaf de knijpers uitwaaieren.
@@ -56,7 +56,7 @@ export function tShirt(root,kit,item) {
   function aim(n,y,l,tall) {
     if (mode===2) { const k=smooth(4.4,9,l), r=mix(1.35,3.0,k); [[-r*mix(1,.8,tall),y,0],[r*mix(1,.8,tall),y,0],[0,y+2.45+1.2*k,0],[0,y-.35-.5*k,.6],[0,y,0],[0,y,0],[0,y+1,0]].forEach((p,i)=>goal[i].set(...p)); return [.11,mix(.17,.075,k)]; }
     if (mode===1) { const k=smooth(SWIM,WALL,y); [[-.95-.5*k,y,0],[1.0+.5*k,y,0],[0,y+.25,-.75],[0,y-.10,1.15],[0,y,.3],[0,y,.3],[0,y,.5]].forEach((p,i)=>goal[i].set(...p)); return [.10,.58]; }
-    const few=n&&n<30?1-smooth(9,30,n):0, w=n?mix(1.12,.74,tall)-.10*few:mix(.98,.60,tall); [[-w,1.2,0],[w,1.2,0],[0,n?2.72+.1*tall:2.74,-1.2],[0,mix(n?-.02:.46,Math.max(0,y-.16),smooth(.1,.5,y)),.52],[-w,LINE,0],[w,LINE,0],[0,1,0]].forEach((p,i)=>goal[i].set(...p)); return [.10,mix(.115,.175,smooth(.004,.25,y))+.02*few];
+    const few=n&&n<30?1-smooth(9,30,n):0, w=n?mix(1.12,.74,tall)-.10*few:mix(.98,.60,tall); [[-w,1.2,0],[w,1.2,0],[0,n?2.72+.1*tall:2.74,-1.2],[0,n?-.02:.46,.52],[-w,LINE,0],[w,LINE,0],[0,1,0]].forEach((p,i)=>goal[i].set(...p)); return [.10,mix(.115,.175,smooth(.004,.25,y))+.02*few];
   }
   return { width:6,height:4,dir:[0,.15,1],look:[0,.5,0],
     set(v) { n=v; },
