@@ -302,8 +302,9 @@ export function tunnel(root,kit,item) {
       for (const b of [cars,panes,hulls]) b.update(more,(q,i)=>{ q.position.x=(i-more/2)*STEP+.025; q.rotation.y=Math.PI/2; });
       const ahead=smooth(0,.35,speed), behind=smooth(0,.35,-speed); beams[0].material.opacity=.85*ahead; beams[1].material.opacity=.85*behind; u.train.value.set(x-half,x+half,behind,ahead);
       // Veerboot vaart rustig een lang rondje.
-      const size=clamp((len-.35)*.2,.16,.6)*(1-.35*smooth(12,24,len)), a=clamp((len-.25-jut*.8)/2-1.5*size-.12,.03,2.6), b=Math.min(.42,a*.5), w=t*.16/Math.max(.6,a*.55)+1.9, sx=-a*Math.sin(w), sz=b*Math.cos(w), sl=Math.hypot(sx,sz)||1;
-      boat.position.set((len-.25+jut*.8)/2+a*Math.cos(w),.012*Math.sin(t*1.1)-.01,-1.25+b*Math.sin(w)); boat.rotation.set(.014*Math.sin(t*.9),Math.atan2(sx,sz),.02*Math.sin(t*1.3)); boat.scale.setScalar(size); u.boat.value.set(boat.position.x,boat.position.z,size,0); u.go.value.set(sx/sl,sz/sl);
+      const size=clamp((len-.35)*.2,.16,.6)*(1-.35*smooth(12,24,len)), tight=1-smooth(3.2,5.6,len), a=clamp((len-.25-jut*.8)/2-1.5*size-.12,.03,2.6)*(1-.45*tight), b=Math.min(.42,a*.5), w=t*.16/Math.max(.6,a*.55)+1.9, sx=-a*Math.sin(w), sz=b*Math.cos(w), sl=Math.hypot(sx,sz)||1;
+      // In een smalle zee vaart hij vooraan bij de overkant, anders staat de kaap ervoor.
+      boat.position.set((len-.25+jut*.8)/2+.12*len*tight+a*Math.cos(w),.012*Math.sin(t*1.1)-.01,-1.25+.67*tight+b*Math.sin(w)); boat.rotation.set(.014*Math.sin(t*.9),Math.atan2(sx,sz),.02*Math.sin(t*1.3)); boat.scale.setScalar(size); u.boat.value.set(boat.position.x,boat.position.z,size,0); u.go.value.set(sx/sl,sz/sl);
       const free=len-2.9; fish.update(free>0?7:0,(q,i)=>{ const c=t*(.16+.05*rnd(i))+i*.5, g=Math.min(1,free/1.5), k=.30+.4*g; q.position.set(1.15+free*clamp(.34+.05*(i%4)+.03*rnd(i+3))+k*Math.cos(c),-.62-.09*(i%3)-.05*rnd(i+8),-.62-.1*(i%2)+.26*Math.sin(c)); q.rotation.set(0,Math.atan2(-k*Math.sin(c),.26*Math.cos(c))+.12*Math.sin(t*5+i),0); q.scale.setScalar((.55+.25*rnd(i+5))*g); });
       beam.material.opacity=.5+.25*Math.sin(t*.9);
     },
