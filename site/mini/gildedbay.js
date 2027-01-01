@@ -63,14 +63,6 @@ export const lustre=fine=>bake((g,k)=>{
 // Vergulde kandelaar op een voet, tegen de zuilen.
 export const torch=fine=>bake((g,k)=>{ const { mesh,disc }=k; gold(mesh(g,new THREE.LatheGeometry([[.27,0],[.26,.07],[.13,.13],[.07,.24],[.13,.42],[.16,.60],[.07,.78],[.05,1.05],[.08,1.22],[.24,1.34],[.25,1.40],[0,1.41]].map(p=>new THREE.Vector2(...p)),fine?14:6),GOLD)); gold(disc(g,GOLD,0,1.66,0,.05,.5,.03,6)); const n=fine?6:4; for (let i=0; i<=n; i++) { const a=i/n*tau, r=i===n?0:.24, y=i===n?1.98:1.78, X=Math.sin(a)*r, Z=Math.cos(a)*r; if (fine&&r) gold(mesh(g,wire([[0,1.62,0],[X*.7,1.60,Z*.7],[X,y,Z]],.014,3,5),GOLD)); gold(disc(g,GOLD,X,y,Z,.02,.03,.05,5)); disc(g,WAX,X,y+.12,Z,.02,.22,.02,4); flame(g,k,X,y+.23,Z); } });
 
-/* ---------- handspiegel: het glas is een losse schijf, ovaal .30 bij .38 ---------- */
-export const hand=()=>bake((g,k)=>{ const { mesh,disc }=k, bead=(c,x,y,z,r)=>{ const m=mesh(g,new THREE.SphereGeometry(1,7,5),c,x,y,z); m.scale.set(r,r,r*.8); return m; }, ring=(r,t,z)=>{ const m=gold(mesh(g,new THREE.TorusGeometry(1,t,6,36),GOLD,0,0,z)); m.scale.set(.30*r,.38*r,1); return m; }; ring(1.03,.045,.02).scale.z=.7; ring(1.16,.02,.01); const back=gold(disc(g,GOLD,0,0,-.012,1,.02,1,32)); back.rotation.x=Math.PI/2; back.scale.set(.33,1,.41);
-  for (let i=0; i<20; i++) { const a=i/20*tau; gold(bead(GOLD,Math.sin(a)*.352,Math.cos(a)*.445,.012,.026)); } for (let i=0; i<7; i++) { const a=(i-3)*.36; leaf(k,g,Math.sin(a)*.11,.47+Math.cos(a)*.10,.02,.032,.10,0,-a); } bead('#d8475a',0,.47,.045,.032);
-  gold(mesh(g,new THREE.LatheGeometry([[0,-1.02],[.05,-1.0],[.062,-.95],[.03,-.90],[.042,-.80],[.055,-.68],[.036,-.56],[.05,-.50],[.09,-.44],[.05,-.40]].map(p=>new THREE.Vector2(...p)),14),GOLD)).scale.z=.7; for (const u of [-1,1]) gold(mesh(g,wire([[u*.04,-.50,0],[u*.15,-.52,.01],[u*.19,-.43,.01],[u*.13,-.39,.01]],.018,5,10),GOLD));
-  gold(mesh(g,new THREE.TorusGeometry(.045,.012,5,14),GOLD,0,.62,.01)); disc(g,'#4a3a30',0,.665,.02,.014,.09,.014,6).rotation.x=Math.PI/2; });
-// Ladder tegen de wand, en een krat met glas in stro.
-export const ladder=()=>bake((g,k)=>{ for (const u of [-1,1]) k.box(g,'#a86f3a',u*.24,2.35,0,.06,4.7,.09); for (let i=0; i<12; i++) k.box(g,'#c48a4c',0,.35+i*.37,.01,.46,.045,.07); });
-
 /* ---------- plaatjes ---------- */
 const sheet=(w,h,draw)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8; return t; };
 // Geschilderd gewelf: luchten met wolken en gewaden in vergulde lijsten. Breedte is de boog, hoogte is dertien meter zaal.
@@ -121,9 +113,10 @@ export const HALL=`uniform sampler2D uGrit, uVault, uWood, uLustre; uniform floa
     else c=texture2D(uWood,q.xz/2.2).rgb*candle(q,vec3(0.,1.,0.));
     float e=-p.x/d.x; if(e>0.&&e<t){ vec3 v=p+d*e; float k=v.z/STEP; k=(k-floor(k)-.5)*STEP; vec2 m=vec2(k/2.5+.5,(v.y-4.85)/2.5); if(m.x>0.&&m.x<1.&&m.y>0.&&m.y<1.){ vec4 l=texture2D(uLustre,m); c=mix(c,l.rgb*1.35,l.a); } c+=hex(255.,196.,120.)*.42*exp(-1.15*length(vec2(k,v.y-5.9))); t=e+4.; }
     return mix(uFog,c,exp(-t*uHaze*1.3)); }
-  // Een spiegelruit: elk glas hangt een haar anders en heeft een geslepen rand. m loopt van nul tot één over de ruit.
-  vec3 pane(vec3 p,vec3 n,vec3 a,vec3 b,vec2 m,float seed,float size){ vec2 r=vec2(h21(vec2(seed,1.7)),h21(vec2(seed,5.1)))-.5, e=.5-abs(m-.5); float edge=min(e.x,e.y), cut=smoothstep(.075,.055,edge); vec2 s=e.x<e.y?vec2(sign(m.x-.5),0.):vec2(0.,sign(m.y-.5)); vec3 k=normalize(n+(a*r.x+b*r.y)*.020+(a*s.x+b*s.y)*cut*.26), eye=normalize(p-cameraPosition);
-    vec3 c=room(p+n*.03,reflect(eye,k))*hex(238.,240.,232.)*(1.+.45*cut); return mix(hex(74.,44.,22.),c,smoothstep(.004,.018,edge)); }\n`;
+  // Een spiegel in een smal donker lijstje. Elk glas hangt een haar anders (wide), zodat het een eigen stukje zaal laat zien. m loopt van nul tot één; cell is de maat in meters.
+  vec3 glass(vec3 p,vec3 n,vec3 a,vec3 b,vec2 m,vec2 cell,float seed,float px,float wide){ vec2 e=(.5-abs(m-.5))*cell; float small=min(cell.x,cell.y), edge=min(e.x,e.y), w=clamp(small*.06,.004,.03), clear=smoothstep(.55,.18,px/small), cut=smoothstep(w*2.8,w*2.2,edge)*clear;
+    vec2 r=vec2(h21(vec2(seed,1.7)),h21(vec2(seed,5.1)))-.5, k=e.x<e.y?vec2(sign(m.x-.5),0.):vec2(0.,sign(m.y-.5)); r*=wide*mix(.3,1.,clear); vec3 N=normalize(n+a*(r.x+k.x*cut*.22)+b*(r.y+k.y*cut*.22));
+    vec3 c=room(p+n*.03,reflect(normalize(p-cameraPosition),N))*hex(238.,240.,232.)*(1.+.4*cut)*(.84+.34*h21(vec2(seed,9.3))); return mix(c,hex(112.,62.,26.)*(.3+candle(p,n)*.7),smoothstep(w+px,w-px*.3,edge)*mix(.30,1.,clear)); }\n`;
 const FOGGED='gl_FragColor.rgb=mix(uFog,gl_FragColor.rgb,exp(-length(vP-cameraPosition)*uHaze)); #include <colorspace_fragment>'.replace(' #','\n#');
 
 // Marmer, goud, hout en gewelf. kind: wall, floor, vault.
@@ -148,28 +141,42 @@ export function palace(u,kind='wall',options={}) {
       else if(vG>.65) { vec3 r=reflect(eye,nw); totalEmissiveRadiance=mix(hex(150.,96.,60.),hex(255.,244.,224.)*1.25,pow(.5+.5*sin(r.x*9.+r.y*13.+r.z*7.),2.)); diffuseColor.rgb*=0.; }
       ${kind==='floor'?'{ vec2 w=(texture2D(uGrit,vP.xz*.35).rg-.5)*.045*exp(-.05*length(vP-cameraPosition)); vec3 r=normalize(reflect(eye,normalize(vec3(w.x,1.,w.y)))); float f=pow(1.-max(0.,-eye.y),3.); totalEmissiveRadiance+=room(vP+vec3(0.,.02,0.),r)*(.10+.62*f); }':''}
       ${kind==='wall'?'if(marble>.5){ vec3 r=reflect(eye,nw); totalEmissiveRadiance+=room(vP+nw*.05,r)*.09; }':''}`)
-      .replace('#include <opaque_fragment>',`if(uGlass>0.&&vG<1.5){ vec2 q=${kind==='wall'?'vec2(vP.z,vP.y)':kind==='floor'?'vP.zx':'vec2(vP.z,ang*13.)'}/.61, id=floor(q); if(h21(id*1.3)*.72+.28*texture2D(uGrit,id*.031).r<uGlass*1.04-.02){ vec3 a=vec3(0.,0.,1.), b=normalize(cross(nw,a)); outgoingLight=pane(vP,nw,a,b,fract(q),dot(id,vec2(1.,57.)),.61); } }
+      .replace('#include <opaque_fragment>',`if(uGlass>0.${kind==='wall'?'&&abs(nw.x)>.96&&(marble>.5||vG<.1)&&abs(vP.x)>W-.5':''}){ const float SIZE=${kind==='wall'?'.44':'.65'}; vec2 q=${kind==='wall'?'vec2(vP.z,vP.y)':kind==='floor'?'vec2(vP.z,vP.x)':'vec2(vP.z,ang*13.)'}/SIZE, id=floor(q), at=(id+.5)*SIZE;
+        // Zoveel meter van de dichtstbijzijnde spiegel: eerst het marmer ertussen, dan de vloer en het gewelf, als laatste de overkant.
+        float far=${kind==='wall'?'vP.x<0.?max(0.,arch(mod(-at.x,BAY)-BAY*.5,at.y)):15.+max(0.,H-at.y)*.5':kind==='floor'?'1.6+at.y+W':'2.+13.-at.y'};
+        if(far+(h21(id*1.3)-.5)*.5<uGlass*24.-.3){ vec3 a=vec3(0.,0.,1.), b=normalize(cross(nw,a)); outgoingLight=glass(vP,nw,a,b,fract(q),vec2(SIZE),dot(id,vec2(1.,57.)),length(fwidth(q))*SIZE*.7,.05); } }
       #include <opaque_fragment>
       gl_FragColor.rgb=mix(uFog,gl_FragColor.rgb,exp(-length(vP-cameraPosition)*uHaze));`); };
   m.customProgramCacheKey=()=>'paleis'+kind; shadows(m); return m;
 }
-// Ruiten zonder eigen gegevens: het volgnummer zegt in welke boog en op welke plek een glas hangt.
-export function panes(u,most) {
-  const g=new THREE.InstancedBufferGeometry(), q=new THREE.PlaneGeometry(1,1); g.setAttribute('position',q.attributes.position); g.setAttribute('uv',q.attributes.uv); g.setIndex(q.index); g.instanceCount=0;
-  const v={ ...u,uCount:{ value:0 } }, m=new THREE.Mesh(g,new THREE.ShaderMaterial({ uniforms:v,vertexShader:`uniform float uCount; varying vec2 vM, vL; varying vec3 vP; flat varying float vI; void main(){ float i=float(gl_InstanceID), k=floor(i/32.), j=i-k*32., row=floor(j/4.), col=j-row*4., s=smoothstep(0.,1.,clamp(uCount-i,0.,1.)); vec2 c=vec2((col-1.5)*.625,${SILL.toFixed(2)}+(row+.5)*.61125); vL=c+position.xy*vec2(.625,.61125)*s; vM=uv; vI=i;
-      vP=vec3(${(-W-.085).toFixed(3)}+.5*(1.-s),vL.y,-(k+.5)*${BAY.toFixed(2)}-vL.x); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`,
-    fragmentShader:`varying vec2 vM, vL; varying vec3 vP; flat varying float vI; ${HALL} void main(){ if(arch(vL.x,vL.y)>-.004) discard; gl_FragColor=vec4(pane(vP,vec3(1.,0.,0.),vec3(0.,0.,-1.),vec3(0.,1.,0.),vM,vI,.61),1.); ${FOGGED} }` })); m.frustumCulled=false;
-  return { mesh:m,show(n) { v.uCount.value=n; g.instanceCount=Math.min(most,Math.ceil(n-1e-6)); m.visible=n>0; } };
+/* De spiegels: elke boog is verdeeld in precies zoveel ruiten als hem toekomen. Rijen zijn even hoog; een rij krijgt ruiten naar de ruimte die er is.
+   Een nieuw aantal trekt als een golf door de zaal: tot daar geldt het nieuwe rooster, daarachter nog het oude. */
+const RAW=SPRING-SILL, TALL=RAW+HALF, AREA=2*HALF*RAW+Math.PI*HALF*HALF/2;
+const filled=y=>{ const t=Math.min(HALF,Math.max(0,y-RAW)); return (2*HALF*Math.min(y,RAW)+t*Math.sqrt(HALF*HALF-t*t)+HALF*HALF*Math.asin(t/HALF))/AREA; };
+const tile=k=>Math.sqrt(AREA*1.25/Math.max(1,k));
+function rows(k) { // zoveel rijen dat elke rij minstens één ruit heeft
+  if (!k) return 1; let r=Math.max(1,Math.round(TALL/tile(k)));
+  while (r>1&&Math.floor(k+.5)-Math.floor(k*filled(TALL*(r-1)/r)+.5)<1) r--; return r;
 }
-// Het glas van een handspiegel, als schijf.
-export const oval=u=>{ shadows; return new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 vP; varying vec2 vM; flat varying float vI; void main(){ vM=position.xy; vec4 p=instanceMatrix*vec4(position*vec3(.30,.38,1.),1.); vI=p.x*7.+p.y*3.; vP=(modelMatrix*p).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }',
-  fragmentShader:`varying vec3 vP; varying vec2 vM; flat varying float vI; ${HALL} void main(){ float r=length(vM); vec3 n=normalize(vec3(1.,vM.y*.10+(h21(vec2(vI,2.))-.5)*.10,-vM.x*.10+(h21(vec2(vI,6.))-.5)*.14)); n=normalize(n+vec3(0.,vM.y,-vM.x)*.35*smoothstep(.86,.92,r)); vec3 c=room(vP+vec3(.05,0.,0.),reflect(normalize(vP-cameraPosition),n)); c+=.10*smoothstep(.12,.0,abs(vM.x+vM.y*.6-.25))+.06*smoothstep(.06,.0,abs(vM.x+vM.y*.6-.02)); gl_FragColor=vec4(c*1.15,1.); ${FOGGED} }` }); };
+export function panes(u,arches) {
+  const g=new THREE.InstancedBufferGeometry(), q=new THREE.PlaneGeometry(HALF*2,TALL).translate(0,SILL+TALL/2,0), set=new THREE.InstancedBufferAttribute(new Float32Array(arches*4),4); g.setAttribute('position',q.attributes.position); g.setIndex(q.index); g.setAttribute('aSet',set); g.instanceCount=arches;
+  const v={ ...u,uWave:{ value:1 } }, m=new THREE.Mesh(g,new THREE.ShaderMaterial({ uniforms:v,vertexShader:`attribute vec4 aSet; flat varying vec4 vSet; flat varying float vI; varying vec2 vL; varying vec3 vP; void main(){ vI=float(gl_InstanceID); vSet=aSet; vL=position.xy; vP=vec3(${(-W-.085).toFixed(3)},position.y,-(vI+.5)*BAY-position.x); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`.replace('BAY',BAY.toFixed(2)),
+    fragmentShader:`flat varying vec4 vSet; flat varying float vI; varying vec2 vL; varying vec3 vP; uniform float uWave; ${HALL}
+      float filled(float y){ float t=clamp(y-${RAW.toFixed(4)},0.,${HALF.toFixed(4)}); return (${(2*HALF).toFixed(4)}*min(y,${RAW.toFixed(4)})+t*sqrt(max(0.,${(HALF*HALF).toFixed(4)}-t*t))+${(HALF*HALF).toFixed(4)}*asin(t/${HALF.toFixed(4)}))/${AREA.toFixed(5)}; }
+      void main(){ if(arch(vL.x,vL.y)>-.004) discard; float along=(vI*BAY+vL.x+${HALF.toFixed(2)})/${(arches*BAY).toFixed(2)}; vec2 s=along<uWave*1.02?vSet.zw:vSet.xy; if(s.x<.5) discard;
+        float y=vL.y-${SILL.toFixed(4)}, h=${TALL.toFixed(4)}/s.y, row=min(floor(y/h),s.y-1.), lo=row*h, a=floor(s.x*filled(lo)+.5), n=max(1.,floor(s.x*filled(lo+h)+.5)-a), t=max(0.,lo-${RAW.toFixed(4)}), half_=sqrt(max(.0004,${(HALF*HALF).toFixed(4)}-t*t)), cw=2.*half_/n, x=(vL.x+half_)/cw, col=clamp(floor(x),0.,n-1.);
+        gl_FragColor=vec4(glass(vP,vec3(1.,0.,0.),vec3(0.,0.,-1.),vec3(0.,1.,0.),vec2(x-col,y/h-row),vec2(cw,h),a+col+vI*977.,length(fwidth(vL))*.7,mix(.02,.15,smoothstep(1.,40.,s.x))),1.); ${FOGGED} }`.replace('vI*BAY','vI*'+BAY.toFixed(2)) })); m.frustumCulled=false;
+  return { mesh:m,
+    // list: het aantal per boog. Wat er hing, blijft staan tot de golf langskomt.
+    hang(list) { const d=set.array; list.forEach((k,i)=>{ d[i*4]=d[i*4+2]; d[i*4+1]=d[i*4+3]; d[i*4+2]=k; d[i*4+3]=rows(k); }); set.needsUpdate=true; },
+    wave(k) { v.uWave.value=k; } };
+}
 // Avond achter de ramen, met roeden.
 export const windows=u=>new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 vP; varying vec2 vL; void main(){ vL=position.xy; vP=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }',
   fragmentShader:`varying vec3 vP; varying vec2 vL; ${HALL} void main(){ if(arch(vL.x,vL.y)>0.) discard; vec2 g=abs(fract(vec2(vL.x/.625,(vL.y-.66)/.61))-.5); gl_FragColor=vec4(mix(dusk(vec2(vP.z,vL.y))*1.1,hex(214.,170.,110.)*candle(vP,vec3(-1.,0.,0.)),smoothstep(.43,.46,max(g.x,g.y))),1.); ${FOGGED} }` });
 // Velours voor een boog: valt in plooien, en gaat als een gordijn omhoog.
 export function drape(u) {
-  const g=new THREE.PlaneGeometry(HALF*2,1,40,8), m=new THREE.ShaderMaterial({ side:THREE.DoubleSide,uniforms:{ ...u,uOpen:{ value:0 } },vertexShader:`uniform float uOpen; varying vec3 vP, vN; varying vec2 vL, vQ; void main(){ vec2 q=position.xy; float d=.5-q.y, k=q.x*13.+sin(q.x*5.)*1.6, deep=.075+.03*sin(q.x*3.+1.); float fall=mix(4.84,.05,uOpen); vec3 p=vec3(q.x,5.55-d*fall,-.03+deep*sin(k+d*.7)*(.45+.55*d)); vL=vec2(k+d*.7,d); vec3 n=normalize(vec3(-cos(k+d*.7)*deep*13.*(.45+.55*d),.12,1.)); vQ=p.xy; vec4 w=modelMatrix*instanceMatrix*vec4(p,1.); vN=mat3(modelMatrix)*mat3(instanceMatrix)*n; vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  const g=new THREE.PlaneGeometry(HALF*2,1,40,8), m=new THREE.ShaderMaterial({ side:THREE.DoubleSide,uniforms:u,vertexShader:`attribute float aOpen; varying vec3 vP, vN; varying vec2 vL, vQ; void main(){ vec2 q=position.xy; float d=.5-q.y, k=q.x*13.+sin(q.x*5.)*1.6, deep=.075+.03*sin(q.x*3.+1.); float fall=mix(4.84,.05,aOpen); vec3 p=vec3(q.x,5.55-d*fall,-.03+deep*sin(k+d*.7)*(.45+.55*d)); vL=vec2(k+d*.7,d); vec3 n=normalize(vec3(-cos(k+d*.7)*deep*13.*(.45+.55*d),.12,1.)); vQ=p.xy; vec4 w=modelMatrix*instanceMatrix*vec4(p,1.); vN=mat3(modelMatrix)*mat3(instanceMatrix)*n; vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
     fragmentShader:`varying vec3 vP, vN; varying vec2 vL, vQ; ${HALL} void main(){ if(arch(vQ.x,vQ.y+.04)>0.) discard; vec3 n=normalize(vN), v=normalize(cameraPosition-vP); vec3 c=hex(150.,22.,40.); float rim=pow(1.-abs(dot(n,v)),2.); float fringe=smoothstep(.945,.95,vL.y); c=mix(c,hex(255.,196.,92.)*(.7+.3*sin(vP.z*160.)),max(fringe,smoothstep(.012,.0,abs(vL.y-.90))));
       vec3 l=candle(vP,n)*1.25; c=c*(l+.05)+hex(255.,120.,110.)*rim*l*.35; c*=(.72+.28*sin(vL.x))*(1.-.45*smoothstep(-.35,.0,arch(vQ.x,vQ.y))); gl_FragColor=vec4(c,1.); ${FOGGED} }` }); return { g,m };
 }
