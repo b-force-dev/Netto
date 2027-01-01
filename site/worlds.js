@@ -26,6 +26,10 @@ export function lights(scene, sky, ground, key = 2.4) {
 }
 
 /* ---------- toneel ---------- */
+// Een deel van een beeld, voor wie daarvan alleen de shaders wil maken.
+const some = list => ({ list, traverse:f => list.forEach(f), traverseVisible() {} });
+// Alles wat nu echt getekend wordt.
+const inSight = scene => { const list = []; scene.traverseVisible(o => { if (o.material && (o.isInstancedMesh ? o.count : o.geometry?.instanceCount ?? 1)) list.push(o); }); return some(list); };
 export class Stage {
   constructor(canvas, fps = 60) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -115,7 +119,7 @@ export class Stage {
       if (this.world !== world) return;
       if (!this.ready) {
         // Het eerste beeld is het traagst: dan gaan alle vormen en plaatjes naar de videokaart. Dat gebeurt nog onzichtbaar.
-        if (!world.draw) this.debut(world.scene);
+        if (!world.draw && !world.first) this.debut(world.scene);
         this.ready = true; this.step(1e-4); this.ready = false;
         await this.settled();
         for (const w of all) w.drawn = true;
@@ -160,21 +164,47 @@ export class Stage {
     await this.settled();
     world.drawn = true;
   }
+  // Houdt alles wat nog niet klaarstaat buiten beeld. Ook een groep met nul exemplaren zou anders midden in een beeld zijn shader laten maken.
+  hold(world) {
+    const known = new Set(world.first), held = world.held ??= new Map();
+    world.scene.traverse(o => { if (o.material && !known.has(o) && !held.has(o)) { held.set(o, o.layers.mask); o.layers.mask = 0; } });
+  }
+  free(world) { world.held?.forEach((mask, o) => { o.layers.mask = mask; }); world.held?.clear(); }
+  // Bij een beeld met world.first staat eerst alleen klaar wat je meteen ziet. Dit doet de rest, net als rehearse in stilte.
+  async finish(world) {
+    const { scene } = world, known = new Set(world.first), rest = [], cam = this.cam.clone();
+    cam.layers.set(30);
+    scene.traverse(o => { if (o.material && !known.has(o)) rest.push(o); });
+    const part = some([...rest]);
+    await Promise.all([this.r.compileAsync(part, this.cam, scene), this.shades(world, part)]);
+    while (rest.length && world.first) await new Promise(done => {
+      this.chores.push(() => {
+        const start = performance.now();
+        do this.debut(scene, cam, rest.shift()); while (rest.length && performance.now() - start < 8);
+        done();
+      });
+      this.dirty = true;
+    });
+    await this.settled();
+    if (world.first) { world.first = [...known, ...part.list]; this.free(world); }
+  }
   // Shaders compileren duurt soms seconden. De videokaart doet dat naast de pagina, zodat typen gewoon doorgaat.
   prepare(world) {
     if (!world.compiling) {
       const { shadowMap } = this.r;
       if (world.scene.userData.shadows) { shadowMap.enabled = true; shadowMap.type = world.scene.userData.shadows; }
       this.advance(world, 0);
-      world.compiling = Promise.all([world.warm?.(this.r, this.cam), this.r.compileAsync(world.scene, this.cam), this.shades(world)]).then(() => this.settled()).then(() => { world.compiled = true; });
+      const part = world.first ? inSight(world.scene) : world.scene;
+      if (world.first) { world.first = part.list; this.hold(world); }
+      world.compiling = Promise.all([world.warm?.(this.r, this.cam), this.r.compileAsync(part, this.cam, world.scene), this.shades(world, part)]).then(() => this.settled()).then(() => { world.compiled = true; });
       this.busy = Promise.all([this.busy, world.compiling]);
     }
     return world.compiling;
   }
   // De schaduwkaart tekent met eigen shaders. Three maakt die pas in het eerste beeld en houdt dan alles op; zo staan ze klaar.
-  shades(world) {
+  shades(world, part = world.scene) {
     const { r } = this, known = new Set(), kit = new THREE.Group();
-    if (r.shadowMap.enabled) world.scene.traverse(m => {
+    if (r.shadowMap.enabled) part.traverse(m => {
       const q = m.material;
       if (!m.castShadow || !q || Array.isArray(q)) return;
       const own = m.customDepthMaterial, cut = q.alphaToCoverage ? .5 : q.alphaTest, side = q.shadowSide ?? FLIP[q.side];
@@ -186,7 +216,7 @@ export class Stage {
       kit.children.push(Object.assign(Object.create(m), { material, children:[] }));
     });
     if (!kit.children.length) return;
-    world.shades = kit; // vasthouden, anders gooit three de shaders weer weg
+    (world.shades ??= []).push(kit); // vasthouden, anders gooit three de shaders weer weg
     const old = r.getRenderTarget(), other = new THREE.WebGLRenderTarget(1, 1);
     r.setRenderTarget(other);
     const done = r.compileAsync(kit, this.cam, world.scene);

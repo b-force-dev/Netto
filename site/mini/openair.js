@@ -12,6 +12,7 @@ export function openair(name, sun, glsl, extra={}) {
   /* color: verf per punt, vert: beweging, head: eigen functies, glow: licht dat het ding zelf geeft. vW is de plek in de wereld, vL die in de vorm.
      normal: eigen berekening van de richting van het vlak. leafy: blad heeft geen achterkant. mirror: hoe sterk glanzende delen (aGloss) de lucht spiegelen. */
   function paint({ options={},color='',vert='',head='',vary='',glow='',normal='',key='',leafy=false,mirror=0,own={} }={}) {
+    const gleam=typeof mirror==='string'?mirror:F(mirror);   // een naam: dan komt het getal uit own, en delen meer dingen dezelfde shader
     const m=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.85,...options }); shadows(m); const old=m.onBeforeCompile;
     m.onBeforeCompile=(s,r)=>{ old(s,r); Object.assign(s.uniforms,u,own);
       s.vertexShader=`uniform float uTime; varying vec3 vW, vL; ${vary} ${mirror?'attribute float aGloss; varying float vGloss;':''}\n`+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\n${mirror?'vGloss=aGloss;':''} vL=position;\n${vert}`)
@@ -19,7 +20,7 @@ export function openair(name, sun, glsl, extra={}) {
       s.fragmentShader=`varying vec3 vW, vL; ${vary} ${mirror?'varying float vGloss;':''}\n${AIR}${head}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n{ ${color} }`)
         .replace('#include <roughnessmap_fragment>',mirror?'float roughnessFactor=mix(roughness,.22,vGloss);':'#include <roughnessmap_fragment>')
         .replace('#include <normal_fragment_maps>',normal||(leafy?'normal=normalize(vNormal);':'#include <normal_fragment_maps>'))
-        .replace('#include <opaque_fragment>',`${mirror?`{ vec3 e=normalize(vW-cameraPosition), n=inverseTransformDirection(normal,viewMatrix), r=reflect(e,n); float f=vGloss*(${F(mirror)}+(1.-${F(mirror)})*pow(1.-clamp(-dot(e,n),0.,1.),4.)); outgoingLight=mix(outgoingLight,r.y>0.?day(r):day(vec3(r.x,.02,r.z))*.34,f); }`:''}
+        .replace('#include <opaque_fragment>',`${mirror?`{ vec3 e=normalize(vW-cameraPosition), n=inverseTransformDirection(normal,viewMatrix), r=reflect(e,n); float f=vGloss*(${gleam}+(1.-${gleam})*pow(1.-clamp(-dot(e,n),0.,1.),4.)); outgoingLight=mix(outgoingLight,r.y>0.?day(r):day(vec3(r.x,.02,r.z))*.34,f); }`:''}
           ${glow?`outgoingLight+=${glow};`:''}\n outgoingLight=haze(outgoingLight,vW);\n#include <opaque_fragment>`); };
     m.customProgramCacheKey=()=>['openair',name,key,mirror,leafy].join('|'); return m;
   }

@@ -18,6 +18,9 @@ export function slow(make) {
 // Draait zo'n bouwer in één keer af, voor wie niet hoeft te wachten.
 export const whole = job => { for (;;) { const bit = job.next(); if (bit.done) return bit.value; } };
 
+// Onderdelen hapje voor hapje, binnen een andere bouwer.
+export function* bits(pieces) { for (const piece of pieces) { if (piece.step) while (!piece.step()) yield; else piece(); yield; } }
+
 const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout:80 }) : setTimeout(f, 16);
 
 // Maakt de onderdelen klaar in vrije momenten. enough() zegt dat het niet meer hoeft.

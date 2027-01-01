@@ -3,7 +3,7 @@ import { Stage, V, calm, lights } from '../worlds.js';
 import { reveals } from '../reveal.js';
 import { glowTexture } from '../models.js';
 import { tools } from './kit.js';
-import { gently, slow, whole } from '../slow.js';
+import { bits, gently, slow, whole } from '../slow.js';
 
 // Eén renderer per puzzel. Alleen een vraag die de speler opent krijgt een model.
 export function scenes(puzzle, canvas, setColour, subjects) {
@@ -32,10 +32,38 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     scene.add(pool);
     const view = { look,dir,fitW:model.width || 8,fitH:model.height || 8,snap:6 };
     let shown = null, revealed = false;
-    return {
-      scene, labels:[], still:true, warm:model.warm,
+    /* model.later: wat bij een leeg vak nog niet te zien is, als lijst van [tot welk getal, bouwer of niets].
+       Het eerste beeld staat er dan eerder. Een getal dat de rest nodig heeft wacht even, zodat typen nooit hapert. */
+    const rest = (model.later || []).map(([upto, make]) => [upto, slow(make || function* () {})]);
+    let reach = Infinity, waiting = null, busy = false;
+    const world = {
+      scene, labels:[], still:true, warm:model.warm, chunks:rest.map(([, make]) => make),
+      // Alleen wat je nu ziet hoeft klaar te staan.
+      quick() { if (rest.length) { reach = 0; world.first = []; } else world.whole(); },
+      whole() {
+        for (const [, make] of rest) make();
+        reach = Infinity; world.first = null; stage.free(world);
+        if (waiting) world.set(...waiting);
+      },
+      async later() {
+        if (!world.first || busy) return;
+        busy = true;
+        for (const [upto, make] of rest) {
+          await gently([{ step() { const done = make.step(); if (world.first) stage.hold(world); return done; } }], () => !world.first);
+          if (world.first) await stage.finish(world);
+          if (!world.first) return;
+          reach = upto;
+          if (waiting) world.set(...waiting);
+        }
+        world.first = null;
+      },
       view:() => view,
       set(n, real) {
+        waiting = null;
+        if (n > reach) {
+          if (!real) { waiting = [n, real]; return; }
+          world.whole();
+        }
         if (shown === n && revealed === real) return;
         shown = n;
         revealed = real;
@@ -47,13 +75,14 @@ export function scenes(puzzle, canvas, setColour, subjects) {
         model.update?.(still ? 0 : now, still ? 0 : dt);
       },
     };
+    return world;
   }
   // Het resultaat is klaar zodra een nieuw beeld er staat.
   function show(item, n, real=false) {
     let world = made.get(item);
     const fresh = !world || world !== stage.world;
     if (fresh) setColour(item.palette);
-    if (!world) { world = whole(building(item)); made.set(item,world); }
+    if (!world) { world = whole(building(item)); made.set(item,world); world[n || real ? 'whole' : 'quick'](); }
     world.set(n,real);
     if (fresh) return stage.show(world);
   }
@@ -63,7 +92,7 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     const build = slow(function* () {
       const colour = document.body.appendChild(document.createElement('i'));
       colour.dataset.world = item.palette;
-      try { return yield* building(item, colour); } finally { colour.remove(); }
+      try { const world = yield* building(item, colour); yield* bits(world.chunks); return world; } finally { colour.remove(); }
     });
     await gently([...pieces || [], build], () => made.has(item));
     if (made.has(item)) return;
