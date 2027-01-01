@@ -5,6 +5,7 @@ import { join } from '../clay.js';
 import { baking, shine } from '../craft.js';
 import { matte, blotGeo, blotMaterial } from '../studio.js';
 import { makeEarth } from '../models.js';
+import { herds, sectors, squares } from './sectors.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { glide } from './flow.js';
@@ -105,14 +106,14 @@ export function* moonRover(root,kit) {
     sh.fragmentShader='varying vec3 vGround; uniform float shift,track; float hg(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float along=mod(vGround.x-shift+${(LONG/2).toFixed(1)},${LONG.toFixed(1)})-${(LONG/2).toFixed(1)}, side=abs(abs(vGround.z)-${TRACK}); float rut=(1.-smoothstep(.085,.125,side))*smoothstep(-${AXLE.toFixed(2)},-${(AXLE-.2).toFixed(2)},along)*track; float tread=smoothstep(.25,.6,abs(fract(vGround.x*7.+side*9.)-.5)*2.);
       diffuseColor.rgb*=1.-rut*(.3+.25*tread); diffuseColor.rgb*=.94+.12*hg(floor(vGround.xz*26.));`); };
-  const tiles=[-1,0,1].map(()=>{ const m=mesh(world,S.ground,dirt); m.frustumCulled=false; return m; }); mesh(world,S.hills,new THREE.MeshStandardMaterial({ color:'#a5a2bd',roughness:1 }));
+  const tiles=[-1,0,1].map(()=>sectors(mesh(world,S.ground,dirt),squares(4))); mesh(world,S.hills,new THREE.MeshStandardMaterial({ color:'#a5a2bd',roughness:1 }));
   yield;
   // Voor een hoge smalle strook loopt de maangrond naar voren door.
   { const g=new THREE.PlaneGeometry(220,64,110,32).rotateX(-Math.PI/2).translate(0,-.4,40.6), p=g.attributes.position, col=[], lo=new THREE.Color('#77748f'), hi=new THREE.Color('#c9c6d8'), c=new THREE.Color(); for (let i=0;i<p.count;i++) { c.copy(lo).lerp(hi,.25+.75*smooth(.2,.8,noise(p.getX(i)*.3,7,p.getZ(i)*.3))); col.push(c.r,c.g,c.b); } g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); mesh(world,g,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.97 })); }
   yield;
   const stones=[]; for (let i=0;i<150;i++) { const z=6-17*rnd(i*3+7), s=.04+.17*rnd(i*5)**3; if (Math.abs(z)<1.25+s) continue; stones.push([LONG*rnd(i*7),z,s,i]); }
   const pebble=(()=>{ const g=new THREE.IcosahedronGeometry(1,2), p=g.attributes.position; for (let i=0;i<p.count;i++) { const v=V().fromBufferAttribute(p,i); v.multiplyScalar(.75+.5*noise(v.x*1.2+4,v.y*1.2,v.z*1.2)); p.setXYZ(i,v.x,v.y*.7,v.z); } g.computeVertexNormals(); return g; })();
-  for (const tile of tiles) { yield; batch(tile,pebble,new THREE.MeshStandardMaterial({ color:'#a09db6',roughness:.95 }),stones.length).update(stones.length,(o,j)=>{ const [x,z,s,i]=stones[j]; o.position.set(x,moon(x,z)+s*.25,z); o.rotation.y=i*1.3; o.scale.set(s,s*(.7+.5*rnd(i)),s); }); }
+  for (const tile of tiles) { yield; batch(tile,pebble,new THREE.MeshStandardMaterial({ color:'#a09db6',roughness:.95 }),stones.length).update(stones.length,(o,j)=>{ const [x,z,s,i]=stones[j]; o.position.set(x,moon(x,z)+s*.25,z); o.rotation.y=i*1.3; o.scale.set(s,s*(.7+.5*rnd(i)),s); }); herds(tile.children.at(-1),squares(5)); }
 
   yield;
   /* ---------- rijden ---------- */
