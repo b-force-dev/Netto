@@ -62,8 +62,8 @@ const SKY=`const vec3 SUN=vec3(${SUN.toArray().map(v=>v.toFixed(4))});
 
 /* ---------- goud ---------- */
 const COIN=.105, THICK=.030, MOST=850, LOOSE=12, C=2.15; // C: zo hoog komt het goud hooguit tussen de stenen
-// Straal van de hoop: eerst losse munten, dan de echte inhoud van zoveel munten, en voorbij een paar ton steeds trager de vlakte op.
-const spread=n=>{ const r=.122*Math.cbrt(n); return r<8?r:8*(r/8)**1.15; };
+// Straal van de hoop: eerst losse munten, dan een hoop die elke stap flink breder wordt en tussen de stenen door stroomt, en daarna trager de vlakte op.
+const spread=n=>{ const r=n<100?.122*Math.cbrt(n):.566*(n/100)**.43; return r<8?r:8*(r/8)**.73; };
 const middle=R=>{ const k=smooth(1.2,8,R); return [.35*(1-k),3.0-3.6*k]; };
 const dune=(x,z)=>.55*noise(x*.33+4,1,z*.33)+.3*noise(x*.11,5,z*.11+9);
 // Storthelling aan de rand, naar het midden toe steeds vlakker; x en z vanaf het midden van de hoop.
