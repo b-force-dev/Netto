@@ -107,7 +107,7 @@ const gate=()=>bake((g,{ box,rod })=>{
 });
 
 // Lengte van het schip in eenheden. Heel kleine gokken blijven net zichtbaar, heel grote lopen steeds trager de horizon tegemoet.
-const length=n=>{ const m=n<=2400?n:n<=8000?2400*(n/2400)**.75:5922*(1+.21*Math.log(n/8000)); return m/6+.75*Math.exp(-m/40); };
+const length=n=>{ const m=n<=2400?n:n<=8000?2400*(n/2400)**.75:5922*(1+.21*Math.min(4,Math.log(n/8000))); return m/6+.75*Math.exp(-m/40); };
 let shapes;
 export function ark(root,kit,item) {
   shapes??={ stem:stem(),back:sternpost(),gate:gate(),sash:bake((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#8a4f27',s*.19,0,0,.06,.46,.08); box(g,'#8a4f27',0,s*.20,0,.44,.06,.08); } box(g,'#d6a566',-.40,0,.0,.30,.42,.04); box(g,'#1d100c',0,0,-.01,.34,.36,.03); }),giraffe:giraffe(),tortoise:tortoise() };
