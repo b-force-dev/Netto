@@ -4,11 +4,11 @@ import * as THREE from 'three';
 import { rnd } from '../worlds.js';
 import { tau } from './kit.js';
 
-function draw(geos,wide,high,turns) {
+export function draw(geos,wide,high,turns) {
   let W=0, Y0=1e9, Y1=-1e9; for (const g of geos) { const P=g.attributes.position; for (let i=0; i<P.count; i++) { W=Math.max(W,Math.hypot(P.getX(i),P.getZ(i))); Y0=Math.min(Y0,P.getY(i)); Y1=Math.max(Y1,P.getY(i)); } }
-  W*=1.03; const H=(Y1-Y0)*1.03, N=geos.length*turns, full=wide*N, map=new Uint8Array(full*high*4), form=new Uint8Array(full*high*4), deep=new Float32Array(full*high).fill(-1e9); let R=0, G=0, B=0, M=0;
+  W*=1.03; const H=(Y1-Y0)*1.03, poses=Array.isArray(turns)?turns:null, T=poses?.length??turns, N=geos.length*T, full=wide*N, map=new Uint8Array(full*high*4), form=new Uint8Array(full*high*4), deep=new Float32Array(full*high).fill(-1e9); let R=0, G=0, B=0, M=0;
   geos.forEach((g,k)=>{ const P=g.attributes.position.array, O=g.attributes.normal.array, C=g.attributes.color.array, I=g.index?.array, n=I?I.length:P.length/3;
-    for (let t=0; t<turns; t++) { const a=t/turns*tau+k, c=Math.cos(a), s=Math.sin(a), left=(k*turns+t)*wide, X=[0,0,0], Y=[0,0,0], Z=[0,0,0], v=[0,0,0];
+    for (let t=0; t<T; t++) { const a=poses?poses[t]:t/turns*tau+k, c=Math.cos(a), s=Math.sin(a), left=(k*T+t)*wide, X=[0,0,0], Y=[0,0,0], Z=[0,0,0], v=[0,0,0];
       for (let f=0; f<n; f+=3) {
         for (let q=0; q<3; q++) { const i=v[q]=(I?I[f+q]:f+q)*3; X[q]=((P[i]*c+P[i+2]*s)/W*.5+.5)*wide; Y[q]=(P[i+1]-Y0)/H*high; Z[q]=P[i+2]*c-P[i]*s; }
         const area=(X[1]-X[0])*(Y[2]-Y[0])-(X[2]-X[0])*(Y[1]-Y[0]); if (Math.abs(area)<1e-6) continue;
