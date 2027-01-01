@@ -1,5 +1,5 @@
-/* Een moederpoes in een zonnige boerenkeuken, tot zestig met precies zoveel kittens als de gok. Eén kitten krijgt een hele vis voor zichzelf.
-   Daarna loopt de vloer vol en stapelen ze zich op tot een berg die bij elke stap hoger wordt, met moeder op de top. Bij heel gekke gokken staat ze boven op een vloed van kittens en komen ze over de heuvels aan. */
+/* Een moederpoes in een zonnige boerenkeuken, met eerst precies zoveel kittens als de gok. Eén kitten krijgt een hele vis voor zichzelf.
+   Na een paar honderd is de vloer vol. Dan stijgt de menigte, bij elke stap een stuk hoger: over de stoelen, de tafel, het aanrecht en de vensterbank, met moeder altijd bovenop. De camera blijft dichtbij, zodat het kittens blijven. */
 import * as THREE from 'three';
 import { Clay, join, orb, wire } from '../clay.js';
 import { shine, bake } from '../craft.js';
@@ -13,11 +13,12 @@ import { paint } from './viewpoint.js';
 import { BACK, CHAIRS, GLASS, SINK, SUN, TABLE, TOP, TUBS, farmkitchen, garden, roomPieces } from './farmkitchen.js';
 import { POSES, SHELLS, TILES, album, carpet, catPieces, kitten, kittenFur, tabby } from './tabby.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, SIZE=.84, FURRY=7, FINE=20, SOLID=165, HAIRY=24, NEAR=60, MOST=2600;
-// De berg rond de moeder (M: hoogte, w: breedte) en de vloed (L) op elke plek, in js en in de shader hetzelfde.
-const hilly=(x,z,[M,w])=>{ if (!M) return -9; const e=Math.exp(-(x*x+z*z)/(w*w)); return M*(1.14*e-.14)+Math.min(1,M*.5)*e*(.34*Math.sin(x*1.9+1.3)*Math.sin(z*1.7+.7)+.16*Math.sin(x*3.3+z*2.1)); };
-const piled=(x,z,L,H)=>Math.max(hilly(x,z,H),swamp(x,z,L)), swamp=(x,z,L)=>L+Math.min(1,Math.max(0,(L+1.5)*.5))*(.55*Math.sin(x*.55+1.3)*Math.sin(z*.62+.7)+.22*Math.sin(x*1.3+z*.9))+.52*Math.max(0,L+.5)*Math.exp(-(x*x+z*z)/8);
-const PILED='uniform float uLevel; uniform vec2 uPile; float piled(vec2 p){ float e=exp(-dot(p,p)/max(.01,uPile.y*uPile.y)), m=uPile.x>0.?uPile.x*(1.14*e-.14)+min(1.,uPile.x*.5)*e*(.34*sin(p.x*1.9+1.3)*sin(p.y*1.7+.7)+.16*sin(p.x*3.3+p.y*2.1)):-9.; return max(m,uLevel+clamp((uLevel+1.5)*.5,0.,1.)*(.55*sin(p.x*.55+1.3)*sin(p.y*.62+.7)+.22*sin(p.x*1.3+p.y*.9))+.52*max(0.,uLevel+.5)*exp(-dot(p,p)/8.)); }\n';
+const mix=(a,b,k)=>a+(b-a)*k, SIZE=.84, FURRY=7, FINE=20, SOLID=165, HAIRY=24, MOST=2600;
+// Hoe hoog de kittens op een plek staan bij vloed L, in js en in de shader hetzelfde: zachte golven, met een kussen onder de moeder.
+const swamp=(x,z,L)=>L+Math.min(1,Math.max(0,(L+.3)*.7))*(.42*Math.sin(x*.55+1.3)*Math.sin(z*.62+.7)+.16*Math.sin(x*1.3+z*.9))+Math.min(.9,.55*Math.max(0,L+.5))*Math.exp(-(x*x+z*z)/3.2);
+const PILED='uniform float uLevel; float piled(vec2 p){ return uLevel+clamp((uLevel+.3)*.7,0.,1.)*(.42*sin(p.x*.55+1.3)*sin(p.y*.62+.7)+.16*sin(p.x*1.3+p.y*.9))+min(.9,.55*max(0.,uLevel+.5))*exp(-dot(p,p)/3.2); }\n';
+// Van de gok (als macht van tien) naar de vloed: per verdubbeling ruim driekwart hoger, nooit een sprong; ver boven elk denkbaar aantal stopt hij onder de balken.
+const level=x=>x<4.3?.7+2.75*(x-2.62):5.32+2.3*(1-Math.exp(-(x-4.3)*1.196));
 
 /* ---------- plaatsen ---------- : elk nummer heeft een vaste plek, niemand zit door een ander heen. */
 function places() {
@@ -40,7 +41,10 @@ function places() {
   // De rest zoekt zelf een plekje op de vloer, steeds iets verder van de moeder.
   const kinds=['sit','loaf','walk','curl','stand','sit','play','wash','loaf','roll','sit','stand','reach','curl','walk','loaf'], C=[]; for (let i=0; i<44000; i++) { const x=(rnd(i*3+1)*2-1)*14.5, z=mix(BACK+2.75,14.5,rnd(i*7+2)); if (x<-3.6&&z<STOVEZ) continue; C.push([Math.hypot(x*.62,(z-.6)*(z>.6?.92:1.15))*(1+.95*rnd(i*5)**1.5),x,z,i]); } C.sort((a,b)=>a[0]-b[0]);
   const want=MOST-extra.length; for (const [,x,z,i] of C) { if (L.length>=want) break; const p=kinds[Math.floor(16*rnd(i*11+3))], a=(rnd(i*13)-.5)*3.8-x*.08, s=SIZE*(.90+.18*rnd(i*17)); if (free(rings(x,z,a,p,s*(L.length<700?mix(1.42,1.05,L.length/700):1)))) add(x,z,a,p,{ s }); }
-  extra.sort((a,b)=>a[0]-b[0]); for (const [o,x,z,a,p,y,s=SIZE] of extra) L.splice(o,0,{ x,z,a,p,y,s,up:true }); return L;
+  extra.sort((a,b)=>a[0]-b[0]); for (const [o,x,z,a,p,y,s=SIZE] of extra) L.splice(o,0,{ x,z,a,p,y,s,up:true });
+  // Waar meubels staan is de vloer leeg; komt de vloed daarboven, dan zitten er ook kittens.
+  const near=new Map(), id=(x,z)=>Math.floor(x/.6)*4096+Math.floor(z/.6), clear=(x,z)=>{ for (let i=-1; i<2; i++) for (let j=-1; j<2; j++) for (const [u,v] of near.get(id(x+i*.6,z+j*.6))||[]) if ((x-u)**2+(z-v)**2<.30) return false; return true; }, mark=(x,z)=>{ const k=id(x,z); near.has(k)?near.get(k).push([x,z]):near.set(k,[[x,z]]); }; for (const q of L) if (!q.up) mark(q.x,q.z);
+  L.more=[]; for (let i=0; i<9000; i++) { const x=(rnd(i*3+1)*2-1)*14, z=mix(BACK+.6,12,rnd(i*7+2)); if (Math.hypot(x,z+.2)<.95||!clear(x,z)) continue; mark(x,z); L.more.push({ x,z }); } return L;
 }
 const STOVEZ=-4.2;
 // Een zilveren schaal met een makreel, groter dan het kitten zelf.
@@ -51,7 +55,7 @@ const braid=()=>paint(1024,1024,x=>{ const tones=['#2f6f7a','#f0dfb4','#2f6f7a',
 
 const once=f=>{ let v; return ()=>v??=f(); }, names=Object.keys(POSES), FINES=Object.fromEntries(names.map(n=>[n,once(()=>kitten(n))])), LOWS=Object.fromEntries(names.map(n=>[n,once(()=>kitten(n,true))])), pictures=once(()=>album(Object.fromEntries(names.map(n=>[n,FINES[n]()])),SUN)), quilted=once(()=>carpet(pictures())), meal=once(feast), plait=once(braid), seats=once(places);
 export function kittenFlood(root,kit,item) {
-  const scene=root.parent, U={ uGrit:{ value:grit() },uTime:{ value:0 },uLevel:{ value:-4 },uPile:{ value:new THREE.Vector2() },uHill:{ value:0 },uEye:{ value:V() } }; scene.fog=null; scene.background=new THREE.Color('#cfe6ea');
+  const scene=root.parent, U={ uGrit:{ value:grit() },uTime:{ value:0 },uLevel:{ value:-4 },uHill:{ value:0 },uEye:{ value:V() } }; scene.fog=null; scene.background=new THREE.Color('#cfe6ea');
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight); hemi.color.set('#e4f0fb'); hemi.groundColor.set('#c39a78'); hemi.intensity=1.75; sun.color.set('#fff0cf'); sun.intensity=3.3; rim.color.set('#cfeaff'); rim.intensity=1.1; rim.position.set(4,5,-7); scene.add(sun.target);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.normalBias=.03; sun.shadow.radius=3; sun.shadow.camera.near=1; sun.shadow.camera.far=80; sun.shadow.autoUpdate=false;
   const fine={}, low={}; for (const n of names) { fine[n]=FINES[n](); low[n]=LOWS[n](); } const shapes={ art:pictures(),rug:quilted(),feast:meal(),braid:plait(),spots:seats() };
@@ -61,42 +65,40 @@ export function kittenFlood(root,kit,item) {
   const nest=kit.group(root,0,.02,0), mum=tabby(nest); nest.rotation.y=.06;
 
   /* ---------- kittens ---------- : de dichtste met een echte vacht in lagen, daarna eenvoudiger, ver weg een plaatje. */
-  const LIFT='max(0.,piled(spot.xz)-spot.y)', fur=kittenFur({ time,count,lift:LIFT }), old=fur.onBeforeCompile; fur.onBeforeCompile=(s,r)=>{ old.call(fur,s,r); s.uniforms.uLevel=U.uLevel; s.uniforms.uPile=U.uPile; s.vertexShader=PILED+s.vertexShader; };
+  const LIFT='max(0.,piled(spot.xz)-spot.y)', fur=kittenFur({ time,count,lift:LIFT }), old=fur.onBeforeCompile; fur.onBeforeCompile=(s,r)=>{ old.call(fur,s,r); s.uniforms.uLevel=U.uLevel; s.vertexShader=PILED+s.vertexShader; };
   const o=new THREE.Object3D(), sets=[]; for (const [geos,a,b,hair,far] of [[fine,0,FINE],[fine,0,FURRY,true],[low,FINE,SOLID],[low,0,FINE,false,true]]) for (const name of Object.keys(POSES)) { const own=[]; for (let i=a; i<b; i++) if (spots[i].p===name) for (let l=hair?1:0; l<(hair?SHELLS:1); l++) own.push([i,l]); if (!own.length) continue;
     const g=new THREE.BufferGeometry(); for (const k in geos[name].attributes) g.setAttribute(k,geos[name].attributes[k]); g.setIndex(geos[name].index); if (hair) g.setDrawRange(0,geos[name].userData.skin); g.setAttribute('born',new THREE.InstancedBufferAttribute(new Float32Array(own.flatMap(([i,l])=>[i,rnd(i*5+2),l/SHELLS,POSES[name].awake||0])),4));
     const m=new THREE.InstancedMesh(g,fur,own.length); own.forEach(([i],j)=>{ const q=spots[i]; o.position.set(q.x,q.y,q.z); o.rotation.set(0,q.a,0); o.scale.setScalar(q.s); o.updateMatrix(); m.setMatrixAt(j,o.matrix); }); m.castShadow=!hair; m.receiveShadow=true; m.frustumCulled=false; root.add(m); sets.push({ m,own,hair,far:geos===fine?false:far?true:null }); } const coat=[]; nest.traverse(q=>{ if (q.isInstancedMesh) coat.push([q,q.count]); });
   const cards=list=>{ const g=new THREE.PlaneGeometry(1.255,1.255).translate(0,.5275,0), at=new Float32Array(list.length*4), tint=new Float32Array(list.length*3); list.forEach((q,i)=>{ at.set([q.x,q.y,q.z,q.s],i*4); tint.set([q.k,q.t,q.n],i*3); }); const b=new THREE.InstancedBufferGeometry(); b.index=g.index; b.attributes.position=g.attributes.position; b.attributes.uv=g.attributes.uv; b.setAttribute('at',new THREE.InstancedBufferAttribute(at,4)); b.setAttribute('tint',new THREE.InstancedBufferAttribute(tint,3));
     const m=new THREE.Mesh(b,new THREE.ShaderMaterial({ side:2,alphaToCoverage:true,uniforms:{ ...U,map:{ value:art },count },vertexShader:PILED+`attribute vec4 at; attribute vec3 tint; uniform vec3 uEye; uniform float uTime, count; varying vec2 q; varying float k; void main(){ q=vec2((uv.x+tint.x)/${TILES.length.toFixed(1)},uv.y); k=tint.y; float up=tint.z<0.?smoothstep(.0,.25,piled(at.xz)):clamp(count-tint.z,0.,1.); vec3 p=position*at.w*up*(1.+.28*sin(up*3.1416)); p.y+=.012*sin(uTime*2.+tint.y*90.)*uv.y; vec2 f=normalize(uEye.xz-at.xz); p=vec3(p.x*f.y,p.y,-p.x*f.x)+vec3(at.x,max(at.y,piled(at.xz)-.06),at.z); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-      fragmentShader:'varying vec2 q; varying float k; uniform sampler2D map; void main(){ vec4 c=texture2D(map,q,-.6); if (c.a<.4) discard; gl_FragColor=vec4(c.rgb*k,1.);\n#include <colorspace_fragment>\n}' })); m.frustumCulled=false; root.add(m); return { show(n) { b.instanceCount=n; m.visible=n>0; } }; };
+      fragmentShader:'varying vec2 q; varying float k; uniform sampler2D map; void main(){ vec4 c=texture2D(map,q,-.6); if (c.a<.4) discard; gl_FragColor=vec4(c.rgb*k*mix(.58,1.08,smoothstep(.06,.50,q.y)),1.);\n#include <colorspace_fragment>\n}' })); m.frustumCulled=false; root.add(m); return { show(n) { b.instanceCount=n; m.visible=n>0; } }; };
   const kin=(p,i)=>{ const L=TILES.map(([n],k)=>[n,k]).filter(([n])=>n===p).map(l=>l[1]); return L.length?L[Math.floor(L.length*rnd(i*19))]:0; }, many=cards(spots.slice(SOLID).map((q,i)=>({ ...q,k:kin(q.p,i),t:.86+.24*rnd(i*13),n:i+SOLID })));
-  const loose=[]; for (let i=0; i<6500; i++) { const x=(rnd(i*3+1)*2-1)*15, z=mix(BACK+.6,15.5,rnd(i*7+2)); if (Math.hypot(x,z-.1)<1.25) continue; loose.push({ x,y:-9,z,s:SIZE*(.92+.2*rnd(i*11)),k:Math.floor(TILES.length*rnd(i*5)),t:.80+.30*rnd(i*13),n:-1 }); } const flood=cards(loose);
+  const loose=spots.more.map(({ x,z },i)=>({ x,y:-9,z,s:SIZE*(.92+.2*rnd(i*11)),k:Math.floor(TILES.length*rnd(i*5)),t:.86+.24*rnd(i*13),n:-1 })), flood=cards(loose);
   // Onder de vloed ligt een tapijt van kittens, zodat er nergens vloer doorheen schemert.
-  const quilt=new THREE.PlaneGeometry(32,25,64,50).rotateX(-Math.PI/2).translate(0,0,BACK+12.7), Q=quilt.attributes.position, QU=quilt.attributes.uv; for (let i=0; i<Q.count; i++) QU.setXY(i,Q.getX(i)*.135,-Q.getZ(i)*.115); const bed=new THREE.Mesh(quilt,new THREE.MeshStandardMaterial({ map:rug,roughness:.95 })); bed.receiveShadow=true; bed.visible=false; bed.frustumCulled=false; root.add(bed);
+  const quilt=new THREE.PlaneGeometry(32,25,64,50).rotateX(-Math.PI/2).translate(0,0,BACK+12.7), Q=quilt.attributes.position, QU=quilt.attributes.uv; for (let i=0; i<Q.count; i++) QU.setXY(i,Q.getX(i)*.135,-Q.getZ(i)*.115); const bed=new THREE.Mesh(quilt,new THREE.MeshStandardMaterial({ map:rug,roughness:.95,emissive:'#ffffff',emissiveMap:rug,emissiveIntensity:.28 })); bed.receiveShadow=true; bed.visible=false; bed.frustumCulled=false; root.add(bed);
   const DARK=1500, dark=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({ map:blotTexture(),color:'#3a1608',transparent:true,opacity:.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4 }),DARK); for (let i=0; i<DARK; i++) { const q=spots[i]; o.position.set(q.x,q.y+.03,q.z); o.rotation.set(0,q.a,0); o.scale.set(.62,1,.80); if (q.p==='peek') o.scale.setScalar(.001); o.updateMatrix(); dark.setMatrixAt(i,o.matrix); } dark.frustumCulled=false; dark.renderOrder=1; root.add(dark);
   const dish=new THREE.Mesh(shapes.feast,matte({ roughness:.5 })); dish.castShadow=dish.receiveShadow=true; dish.position.set(1.42,.03,1.95); dish.rotation.y=.22; root.add(dish);
 
   const reach=[]; { let l=-1.5, r=1.5, f=1.2, h=2.05; for (const q of spots) { if (q.up&&q.p!=='peek') { reach.push([l,r,f,h]); continue; } l=Math.min(l,q.x-.35); r=Math.max(r,q.x+.35); f=Math.max(f,q.z+.35); h=Math.max(h,q.y+.8); reach.push([l,r,f,h]); } }
   const view=lens(scene,item,{ near:.2,far:400,room:.95,after:c=>U.uEye.value.copy(c.position) });
-  let want=0, now=0, idle=true, begin=true, solo=0, seen='', frame=null, level='';
+  let want=0, now=0, idle=true, begin=true, solo=0, seen='', frame=null, level0='';
   return { width:7,height:5,dir:[.1,.3,1],look:[0,.5,0],
     set(n) { idle=!n; want=n?Math.log10(n):0; if (begin) now=want; },
     update(t,dt) {
       if (begin) { const halo=scene.children.find(q=>q.isSprite); if (halo) halo.visible=false; } time.value=t;
-      now+=(want-now)*(begin?1:glide(dt,4.2)); if (Math.abs(want-now)<.0012) now=want; const real=idle?0:now===want?Math.round(10**now):10**now, n=real<60?real:60*(real/60)**.6, shown=Math.min(spots.length,Math.ceil(n-1e-6)), x=idle?0:now; count.value=n;
+      now+=(want-now)*(begin?1:glide(dt,4.2)); if (Math.abs(want-now)<.0012) now=want; const real=idle?0:now===want?Math.round(10**now):10**now, n=Math.min(spots.length,real*(1+7*smooth(2.25,2.9,idle?0:now))), shown=Math.min(spots.length,Math.ceil(n-1e-6)), x=idle?0:now; count.value=n;
       const alone=!idle&&n<1.6?1:0; solo+=(alone-solo)*(begin?1:glide(dt,6)); if (Math.abs(alone-solo)<.004) solo=alone; dish.visible=solo>.01; dish.scale.setScalar(Math.max(.001,solo*.92));
-      const crowded=real>NEAR; for (const [q,k] of coat) q.count=crowded?Math.ceil(k*.45):k; // van ver zie je minder lagen vacht
+      const crowded=real>HAIRY; for (const [q,k] of coat) q.count=crowded?Math.ceil(k*.45):k; // van ver zie je minder lagen vacht
       for (const { m,own,hair,far } of sets) { let c=0; while (!(hair&&shown>HAIRY)&&!(far!==null&&far!==crowded)&&c<own.length&&own[c][0]<shown) c++; m.count=c; m.visible=c>0; } many.show(Math.max(0,shown-SOLID)); dark.count=Math.min(DARK,shown);
-      // De vloed begint pas ver boven elk denkbaar aantal en stijgt tot boven de tafel.
-      // Vanaf een volle vloer groeit de berg: per verdubbeling ruim een derde hoger, tot moeder bijna tegen de balken zit.
-      const L=x<3.35?-4:-1.3+1.5*smooth(3.35,4.2,x)+4.1*smooth(4.0,8.8,x); const M=real<40?0:Math.min(8.3,1.75*(real/100)**.46)*smooth(40,90,real), H=[M,M*.94+.35], key=L.toFixed(3)+M.toFixed(3); U.uLevel.value=L; U.uPile.value.set(...H); U.uHill.value=smooth(4.6,8.6,x); if (key!==level) { level=key; bed.visible=L>-1.2||M>0; if (bed.visible) { for (let i=0; i<Q.count; i++) Q.setY(i,piled(Q.getX(i),Q.getZ(i),L,H)-.10); Q.needsUpdate=true; quilt.computeVertexNormals(); } dark.visible=L<-.5; sun.shadow.needsUpdate=true; } flood.show(M>0?loose.length:0);
-      nest.position.y=Math.max(.02,piled(0,0,L,H)-.12); const swim=Math.max(.02,swamp(0,0,L)); room.gobo.position.y=nest.position.y-.02;
+      const L=idle?-4:level(x), key=L.toFixed(3); U.uLevel.value=L; U.uHill.value=smooth(4.6,8.6,x); if (key!==level0) { level0=key; bed.visible=L>-1.2; if (bed.visible) { for (let i=0; i<Q.count; i++) Q.setY(i,swamp(Q.getX(i),Q.getZ(i),L)-.10); Q.needsUpdate=true; quilt.computeVertexNormals(); } dark.visible=L<-.5; sun.shadow.needsUpdate=true; } flood.show(L>-.8?loose.length:0);
+      nest.position.y=Math.max(.02,swamp(0,0,L)-.12); const swim=Math.max(.02,L+.1); room.gobo.position.y=nest.position.y-.02;
 
       // Kader: van portret naar de hele keuken, en bij de vloed omhoog mee.
-      const e=reach[clamp(shown-1,0,reach.length-1)], wild=smooth(3.4,8.6,x), slim=smooth(1.05,.70,view.wide), thin=smooth(.62,.40,view.wide), goal=[idle?-1.18:alone?-.95:mix(Math.max(-9.4,e[0]),-5.6,wild),idle?1.18:alone?2.35:mix(Math.min(9.6,e[1]),5.6,wild),idle?.55:alone?2.35:mix(Math.min(7.6,e[2]),3.4,wild),idle?2.55:mix(2.12,3.6,smooth(1.4,3.0,x)),mix(-.20,-.05,smooth(.6,2.6,x)),mix(idle?.045:.17,.26,smooth(0,2.2,x))-.05*wild];
-      frame??=goal.slice(); if (M>0&&!idle) { const e=H[1]*1.35; goal[0]=Math.min(goal[0],-e); goal[1]=Math.max(goal[1],e); } goal.forEach((v,i)=>{ frame[i]+=(v-frame[i])*(begin?1:glide(dt,4.4)); }); const [l,r,f,h,turn,tilt]=frame, base=nest.position.y-.02;
-      view.turn=turn+.012*Math.sin(t*.16); view.tilt=tilt; view.used=0; const crowd=smooth(3,8,r-l), tight=mix(1-.34*slim*crowd,Math.min(1,4.6/(r-l)),thin), front=f*(1-mix(.35*slim,.55,thin)*crowd), low=Math.max(0,swim-1.6);
-      for (const a of [l*tight,r*tight]) { view.put(a,low,front); view.put(a,low,-.3); view.put(a*.8,Math.min(h,1.2)+swim,-.2); } view.put(0,Math.max(h,base+2.15),0); view.put(0,low-.06,front+.1);
-      { const wide=(r-l)*tight, tall=wide/Math.max(.3,view.wide), used=h*Math.cos(tilt)+(f+.5)*Math.sin(tilt), air=Math.max(0,tall-used)*mix(.60+.32*crowd,.5+.25*crowd,slim); view.put(0,Math.min(TOP+.4,h+air/Math.cos(tilt)),0); }
+      const e=reach[clamp(shown-1,0,reach.length-1)], slim=smooth(1.05,.70,view.wide), thin=smooth(.62,.40,view.wide), full=smooth(1.9,2.75,x), W=mix(mix(5.0,3.4,slim),2.5,thin), goal=[idle?-1.18:alone?-.95:Math.max(-W,e[0]),idle?1.18:alone?2.35:Math.min(W,e[1]),idle?.55:alone?2.35:Math.min(4.5,e[2]),idle?2.55:2.3,mix(-.20,-.05,smooth(.6,2.6,x)),mix(idle?.045:.17,mix(.26,.34,full),smooth(0,2.2,x))-.20*smooth(3.0,7.4,L)];
+      frame??=goal.slice(); goal.forEach((v,i)=>{ frame[i]+=(v-frame[i])*(begin?1:glide(dt,4.4)); }); const [l,r,f,h,turn,tilt]=frame, base=nest.position.y-.02;
+      view.turn=turn+.012*Math.sin(t*.16); view.tilt=tilt; view.used=0; const crowd=smooth(3,8,r-l), low=Math.max(0,L);
+      for (const a of [l,r]) { view.put(a,low,f); view.put(a,low,-.3); view.put(a*.8,Math.min(h,1.2)+low,-.2); } view.put(0,Math.max(h,base+2.15),0); view.put(0,low-.06,f+.1);
+      { const wide=r-l, tall=wide/Math.max(.3,view.wide), used=h*Math.cos(tilt)+(f+.5)*Math.sin(tilt), air=Math.max(0,tall-used)*mix(.60+.32*crowd,.5+.25*crowd,slim)*(1-.8*smooth(2.0,2.7,x)); view.put(0,Math.min(TOP-1.2,base+h+air/Math.cos(tilt)),0); }
 
       const wink=(t*.19)%1, shut=dt&&wink<.08?Math.sin(wink/.08*Math.PI):0, awe=idle?0:smooth(2.0,3.6,x), look=Math.sin(t*.36); mum.pose({ turn:mix(.10+.34*look*Math.abs(look),mix(.42,.10+.40*look,smooth(0,.5,x)),idle?0:1)*(1-.4*awe),nod:mix(.02,mix(.20,.10,smooth(.3,2,x)),idle?0:1)-.10*awe+.03*Math.sin(t*.7),roll:.05*Math.sin(t*.31)+(alone?.06:0),shut:Math.max(mix(.14,.02,awe),shut),breath:Math.sin(t*1.5) });
       const z=mix(3.6,15,smooth(3,18,r-l)), id=z.toFixed(1)+shown+solo.toFixed(2)+base.toFixed(2); if (id!==seen) { seen=id; Object.assign(sun.shadow.camera,{ left:-z,right:z,top:z*.8,bottom:-z*.8 }); sun.shadow.camera.updateProjectionMatrix(); sun.target.position.set(0,.6+base,z>6?2:.4); sun.position.copy(sun.target.position).addScaledVector(SUN,36); sun.shadow.needsUpdate=true; } begin=false;
