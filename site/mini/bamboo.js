@@ -4,7 +4,7 @@ import { Clay, join, orb, wire, noise } from '../clay.js';
 import { bake } from '../craft.js';
 import { matte, blot } from '../studio.js';
 import { follow, framing, smooth } from './diorama.js';
-import { HEX, dome, grit } from './optics.js';
+import { HEX, dome, weave } from './optics.js';
 import { tamed } from './flow.js';
 import { mood } from './growth.js';
 import { rnd } from '../worlds.js';
@@ -82,6 +82,12 @@ const MORNING=`uniform sampler2D uGrit; ${HEX}
     float w=texture2D(uGrit,vec2(az*.30,h*1.5+.2)).r*.6+texture2D(uGrit,vec2(az*.85,h*4.)).g*.4; c=mix(c,hex(250.,250.,238.),smoothstep(.52,.72,w)*smoothstep(.06,.16,h)*.6);
     float A=.060+.085*texture2D(uGrit,vec2(az*.16+.33,.3)).r, B=.030+.075*texture2D(uGrit,vec2(az*.27+.1,.7)).g+.004*texture2D(uGrit,vec2(az*6.,.2)).r, C=.008+.052*texture2D(uGrit,vec2(az*.45+.6,.45)).r+.008*texture2D(uGrit,vec2(az*9.,.9)).a;
     vec3 mist=hex(214.,232.,206.); c=mix(c,mix(mist,hex(112.,168.,168.),clamp(h/A,0.,1.)),smoothstep(.002,-.002,h-A)); c=mix(c,mix(mist,hex(84.,148.,118.),clamp(h/B,0.,1.)),smoothstep(.002,-.002,h-B)); return mix(c,mix(mist,hex(70.,132.,82.),clamp(h/C,0.,1.)),smoothstep(.002,-.002,h-C)); }\n`;
+// Klein vlekkenplaatje voor lucht, heuvels en gras.
+function mottle() {
+  const N=128, sheets=[weave(N,[4,8,16,32],3),weave(N,[8,16,32,64],9)], data=new Uint8Array(N*N*4);
+  for (let i=0; i<N*N; i++) { for (let k=0; k<2; k++) data[i*4+k]=sheets[k][i]*255; data[i*4+3]=data[i*4+1]; }
+  const t=new THREE.DataTexture(data,N,N); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter; t.generateMipmaps=true; t.anisotropy=4; t.needsUpdate=true; return t;
+}
 // De grasgrond loopt door tot in de nevel aan de horizon. Het patroon zit vast aan het bos en schaalt dus mee; van veraf neemt een grover patroon het over.
 function meadow(root,uGrit) {
   const at={ value:new THREE.Vector3() }, scale={ value:1 }, m=new THREE.MeshStandardMaterial({ roughness:1 });
@@ -98,9 +104,9 @@ function meadow(root,uGrit) {
 const STEMS=Array.from({ length:64 },(_,i)=>{ const row=i/63, z=-95-1250*row**1.5-40*rnd(i+4), x=(i<9?-170+i*42:(rnd(i*3+1)-.5)*(620+2300*row))+18*(rnd(i)-.5); return { x,z,w:(5+3*rnd(i+8))*(1+.5*row),q:(rnd(i+2)-.5)*.09,h:410+290*rnd(i*7+1) }; });
 
 export function bamboo(root,kit) {
-  shapes??={panda:panda(),twig:twig(),shoot:shoot(),sheath:sheath(),culm:culm(),leaf:join([[leaf(1,.085),'#ffffff']])};
+  shapes??={panda:panda(),twig:twig(),shoot:shoot(),sheath:sheath(),culm:culm(),leaf:join([[leaf(1,.085),'#ffffff']]),mottle:mottle()};
   const { group,mesh,batch }=kit, view={width:7.4,height:7.2,dir:[1.1,1.5,10],look:[0,0,0],halo:'#e8ffd8'};
-  const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), skin=matte(), two=matte({side:THREE.DoubleSide}), uGrit=grit();
+  const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), skin=matte(), two=matte({side:THREE.DoubleSide}), uGrit=shapes.mottle;
   mood(root,{ sky:1.5,key:2.9,rim:1.3,skyColor:'#eafaf2',groundColor:'#7fa05e',keyColor:'#fff0cf',rimColor:'#fff2c0' });
   dome(root,MORNING,{ uGrit:{ value:uGrit } }); const lawn=meadow(root,uGrit);
   // Panda links. Hij groeit een beetje mee met de scheut, zodat hij niet verraadt hoe hoog die is.
