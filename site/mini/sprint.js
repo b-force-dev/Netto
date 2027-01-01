@@ -139,7 +139,7 @@ export function strides(root,kit) {
   // Waar voet s (0 rechts, 1 links) is als de sprinter p passen ver is. De blokken tellen als pas 0 en -1.
   const spot=k=>k<=0?(k===0?.62:1.42):-LONG*Math.min(1,k/at.n)+at.len*.42*(k>at.n?1.9:1);
   function pose(s,p,u) {
-    const {g,shade}=feet[s], side=s?-1:1, tiny=at.n>64, size=Math.max(.24,at.len*(1.3-.3*smooth(.8,1.7,at.len)))*(1-at.wear)+.001; let z, y=0, tip=0;
+    const {g,shade}=feet[s], side=s?-1:1, tiny=at.n>64, size=Math.max(.42,at.len*(1.3-.3*smooth(.8,1.7,at.len)))*(1-at.wear)+.001; let z, y=0, tip=0;
     if (tiny) { const q=(p+s)%2; z=-LONG*u+(q<1?at.step*(q-.5):at.step*(.5-(q-1))); y=q<1?0:Math.sin((q-1)*Math.PI)*size*.5; tip=q<1?-.1:-.7*Math.sin((q-1)*Math.PI); }
     else {
       const k=2*Math.floor((p+s)/2)-s, q=(p-k)/2, down=.24; // landt bij pas k, komt weer neer bij pas k+2
