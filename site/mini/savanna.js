@@ -1,4 +1,4 @@
-// De savanne aan het eind van de dag. De gok is de maaltijd: één kilo is één treurig takje, een hoop is zo groot als dat gewicht echt is.
+// De savanne aan het eind van de dag. De gok is de maaltijd: één kilo is één treurig takje, de hoop groeit sneller dan echt en komt boven hem uit.
 import * as THREE from 'three';
 import { makeTusker, tuskerPieces, tuskerSkin } from '../elephant.js';
 import { V, rnd, clamp } from '../worlds.js';
@@ -11,14 +11,14 @@ import { air, heaven, plain, grasses, trees, earth, leafy, sprig, branch, tuft, 
 
 const SPOT=V(.35,0,-.35), YAW=-.92, WAY=V(Math.sin(YAW),0,Math.cos(YAW));
 const SUNLIT=V(-.90,.40,-.06).normalize();
-const LOOSE=90, FEW=12, HIGH=15000;          // kilo per kuub los groen; tot hier losse takken; hierboven staat hij erop
+const FEW=12, HIGH=4000;          // tot hier losse takken; hierboven staat hij erop
 const mix=(a,b,k)=>a+(b-a)*k;
 
-/* Straal en hoogte van de hoop in meters. Tot zeven meter klopt de maat, daarna groeit hij steeds langzamer door. */
+/* Straal en hoogte van de hoop in meters. Hij groeit sneller dan echt, tot ver boven de olifant; daarna steeds langzamer door. */
 function heapOf(n) {
   if (n<=FEW) return [0,0];
-  const r=Math.cbrt(n/LOOSE/.78), R=r<7?r:7+21*(r-7)/(r+33);
-  return [R,R*mix(.62,.40,smooth(2.5,12,R))];
+  const h=.34*(Math.min(n,HIGH)/FEW)**.53, k=smooth(3.5,9,Math.log10(n));
+  return [h*1.42+18*k,h+5*k];
 }
 
 // Bobbels uit een tabel die zich herhaalt: de hoop verandert soms elk beeldje, dan is echte ruis te traag.
