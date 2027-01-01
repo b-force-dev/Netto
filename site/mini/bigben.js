@@ -1,6 +1,6 @@
 // De grote klok in de klokkenzolder, met Londen in het avondlicht. Hoe hoger de gok, hoe vaker de hamer slaat:
 // de slagplek slijt blank en deukt in, stof valt van de balk, de klok begint te zwaaien en bij elke slag komt er één duif bij,
-// tot de hele zolder vol duiven zit en ze langs de klok omhoog kruipen.
+// tot de hele zolder vol duiven zit en ze langs de muren omhoog klimmen. De klok en de hamer blijven altijd vrij.
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
 import { matte, blot } from '../studio.js';
@@ -224,9 +224,9 @@ export function bigben(root,kit) {
       ghosts.forEach((g,i)=>{ g.visible=blur>.02; g.rotation.z=touch+wide*((i+.5)/3+.12*Math.sin(t*31+i*2)); });
       // Elke slag jaagt één duif op, op de gok af tot een paar honderd. De duiven die nog zitten, zijn die van het lege beeld.
       // Precies één duif per slag zolang er plek is; daarna stijgen ze, steeds iets hoger.
-      const up=want?10**Math.max(0,wild-.35):0, count=want&&wild>.2?Math.max(1,Math.round(up)):0, flying=Math.min(AIR,Math.ceil(count/4)), full=AIR+sitters.places, sea=up>full?5.5*Math.min(1,Math.log10(up/full)/(9-Math.log10(full)))**.64:0;
+      const up=want?10**Math.max(0,wild-.35):0, count=want&&wild>.2?Math.max(1,Math.round(up)):0, flying=Math.min(AIR,Math.ceil(count/4)), full=AIR+sitters.places, sea=up>full?6.4*(1-(full/up)**.39):0;
       sit.update(count?0:5,(o,i)=>{ const [px,py]=perch[i]; o.position.set(px,py,py>5?.25:BACK+.24); o.scale.setScalar(.62); o.rotation.y=.5*Math.sin(i*2.7+1)+.35*Math.sin(t*.6+i*1.9); return ['#ffffff','#e6e9ff','#ffeede'][i%3]; });
-      birds(flying,t,sea); sitters(count-flying,sea);
+      birds(flying,t); sitters(count-flying,sea);
       // Stof en gruis dat bij elke dreun van de balk komt.
       dust.update(Math.round(250*smooth(.6,6.4,wild)),(o,i)=>{ const q=(t*(.22+.14*rnd(i+2))+rnd(i))%1, z=.2+1.1*(rnd(i+40)-.4); o.position.set((rnd(i+7)-.5)*2*(W-.75)+.12*Math.sin(t+i),5.95*(1-q*q)+.03,z<.2&&Math.abs(o.position.x)<9?z-1.2:z+1.0); o.scale.setScalar((.5+1.1*rnd(i+11))*Math.min(1,8*q)); o.rotation.set(i,t*2+i,0); });
       const quake=.03*force*force; all.position.set(quake*Math.sin(t*41),FOOT+quake*.7*Math.sin(t*37),0);
