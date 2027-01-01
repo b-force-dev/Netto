@@ -108,7 +108,7 @@ export class Stage {
     const { cam } = this;
     Object.assign(cam, { fov:36, near:.1, far:900, zoom:1 }); cam.up.set(0, 1, 0); cam.layers.set(0); cam.clearViewOffset();
     // De achtergrond volgt de kleur van de pagina, zodat paneel en beeld altijd in elkaar overlopen.
-    world.scene?.userData.paper?.(getComputedStyle(this.r.domElement.closest('.view') || document.body).getPropertyValue('--bg').trim());
+    world.scene?.userData.paper?.(getComputedStyle(document.body).getPropertyValue('--bg').trim());
     const all = world.parts ? world.parts.map(part => part.world) : [world], { classList } = this.r.domElement;
     this.ready = all.every(w => w.compiled && w.drawn);
     classList.toggle('wait', !this.ready);
