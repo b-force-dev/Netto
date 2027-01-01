@@ -48,13 +48,37 @@ export function flock(parent,most) {
   mat.customProgramCacheKey=()=>'klokduif';
   const m=new THREE.InstancedMesh(shape??=bird(),mat,most), o=new THREE.Object3D(), c=new THREE.Color(); m.frustumCulled=false; m.count=0; parent.add(m);
   for (let i=0; i<most; i++) m.setColorAt(i,c.set(['#ffffff','#e3e8f8','#ffeedd','#b9c3da'][i%4]));
-  return (count,t)=>{
-    time.value=t; m.count=count; const size=clamp(1.3*(Math.max(4,count)/4)**-.19,.42,1.3);
+  return (count,t,low=0)=>{
+    time.value=t; m.count=count; const size=1.35-.25*clamp(count/60);
     for (let i=0; i<count; i++) {
-      // De eerste duiven vliegen in het zicht; bij meer wordt de kring breder en voller.
-      const q=t*(.34+.16*rnd(i+9))+i*2.39996+2.2, full=clamp(i/260), r=2.95+(.5+1.9*full)*rnd(i+3), y=1.1+6.5*rnd(i*1.37+17), x=Math.sin(q)*r*1.12, z=.2+Math.cos(q)*(Math.cos(q)>0?r*.95:2.75);
+      // De eerste duiven vliegen in het zicht; bij meer wordt de kring breder en voller. low = zo hoog staan de andere duiven al.
+      const q=t*(.34+.16*rnd(i+9))+i*2.39996+2.2, full=clamp(i/90), r=2.95+(.5+1.7*full)*rnd(i+3), y=Math.max(low*.8+1.1+.9*rnd(i+5),1.1+6.3*rnd(i*1.37+17)), x=Math.sin(q)*r*1.12, z=.2+Math.cos(q)*(Math.cos(q)>0?r*.95:2.75);
       o.position.set(x,y+.25*Math.sin(q*1.7+i),z); o.rotation.set(-.12*Math.cos(q*1.7+i),Math.atan2(Math.cos(q)*1.12,-Math.sin(q)*.95),-.35,'YXZ'); o.scale.setScalar(size*(.85+.3*rnd(i+5))); o.updateMatrix(); m.setMatrixAt(i,o.matrix);
     }
     m.instanceMatrix.needsUpdate=true;
   };
+}
+
+/* De duiven die zitten: eerst op de stoel van de klok, in de ramen, op de richel en de balken, en ondertussen steeds meer op de vloer.
+   Is de vloer vol, dan gaan ze op elkaar zitten en stijgt de zee van duiven langs de klok omhoog. */
+const sitter=()=>{ const e=(x,y,z,a,b,c,rx,c0,s=6)=>[orb(x,y,z,a,b,c,[rx,0,0],s),c0]; return join([e(0,.34,-.05,.26,.25,.37,-.35,'#e6ebf7',6),e(0,.60,.17,.13,.20,.13,.25,'#64a396',5),e(0,.80,.22,.135,.13,.14,0,'#8f9fc6'),e(0,.78,.39,.035,.03,.08,0,'#ffb84d',4),e(0,.22,-.46,.14,.045,.22,-.42,'#7f8fb6',5),...[-1,1].flatMap(s=>[e(s*.22,.37,-.11,.08,.18,.32,-.4,'#9aa9cd',5),e(s*.115,.83,.28,.03,.033,.03,0,'#241a22',4)])]); };
+function feathers() { const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'); x.fillStyle='#4f5570'; x.fillRect(0,0,256,256); for (let i=0; i<150; i++) for (const [p,q] of [[0,0],[256,0],[0,256],[-256,0],[0,-256]]) { x.fillStyle=['#8b96b8','#a9b3cf','#c3cadd','#707a9c'][i%4]; x.beginPath(); x.ellipse(rnd(i)*256+p,rnd(i+200)*256+q,17,11,i*1.3,0,7); x.fill(); } const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(5,5); return t; }
+let sitting;
+export function roost(parent,{ WIDE,BACK,SILL,ledge,frame,keep }) {
+  const S=[], put=(key,x,y,z,a,floor=0)=>S.push({ key,x,y,z,a,floor });
+  for (let i=0; i<14; i++) put(1.15*((i*5)%14),-4.1+i*.63,frame,.22+.1*(rnd(i)-.5),.8*(rnd(i+3)-.5));
+  [-5.5,-2.75,0,2.75,5.5].forEach((x,i)=>{ for (const k of [-1,0,1]) put(9+2.2*((i*3+k*4+20)%15),x+k*.66,SILL,BACK+.24,.9*(rnd(i*3+k)-.5)); });
+  for (let i=0; i<23; i++) put(24+3.3*((i*7)%23),-WIDE+.5+i*.63,ledge,BACK+.16,.8*(rnd(i+5)-.5));
+  [-2.3,.2,2.7].forEach((z,j)=>{ for (let i=0; i<22; i++) put(34+2.5*((i*9+j*7)%22*3+j),-WIDE+.55+i*.66,9.02,z,1.2*(rnd(i+j*9)-.5)+(i%5?0:3.1)); });
+  const near=[]; for (let i=0; i<24; i++) for (let j=0; j<22; j++) { const x=-WIDE+.42+i*.615+.16*(rnd(i*31+j)-.5)+(j%2?.15:-.15), z=BACK+.55+j*.63+.18*(rnd(i*17+j*3)-.5); near.push({ x,z,d:Math.hypot(x*.9,z-.9)+1.6*rnd(i*7+j*11) }); } near.sort((a,b)=>a.d-b.d); let free=0; near.forEach((q,k)=>put(keep(q.x,q.z,0)?7+1.18*free++:900,q.x,0,q.z,(rnd(k*3)-.5)*2.6+(k%4?0:2.4),1));
+  S.sort((a,b)=>a.key-b.key);
+  const seats=S.filter(q=>!q.floor||keep(q.x,q.z,0)), extra=S.filter(q=>q.floor&&!keep(q.x,q.z,0)), all=[...seats,...extra];
+  const mat=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.85,emissive:'#6a5560',emissiveIntensity:.18 }), m=new THREE.InstancedMesh(sitting??=sitter(),mat,all.length), o=new THREE.Object3D(), c=new THREE.Color(); m.frustumCulled=false; m.count=0; parent.add(m); all.forEach((_,i)=>m.setColorAt(i,c.set(['#ffffff','#d5dcf0','#ffe9d8','#aab4d0','#f2f4ff','#c9a994'][i*7%13%6])));
+  const bed=new THREE.PlaneGeometry(2*WIDE,13.5,20,22).rotateX(-Math.PI/2).translate(0,0,BACK+6.75), base=bed.attributes.position, under=new THREE.Mesh(bed,new THREE.MeshStandardMaterial({ map:feathers(),roughness:1 })); under.frustumCulled=false; parent.add(under);
+  const slope=z=>{ const k=clamp((z-.6)/9.2); return 1-k*k*(3-2*k); }; // een berg tegen de klok aan, die naar de kijker afloopt
+  const swell=(x,z,h)=>h*slope(z)*(1+.10*Math.sin(x*.9+2)*Math.cos(z*.8))+Math.min(.5,h)*.35*(rnd(Math.round(x*3)+Math.round(z*5)*7)-.5);
+  let was='';
+  const f=(count,h)=>{ const key=count+'/'+h.toFixed(3); if (key===was) return; was=key; under.visible=h>.05; if (under.visible) { for (let i=0; i<base.count; i++) base.setY(i,h*slope(base.getZ(i))*(1+.10*Math.sin(base.getX(i)*.9+2)*Math.cos(base.getZ(i)*.8))-.03); base.needsUpdate=true; bed.computeVertexNormals(); }
+    let k=0; const list=h>.05?all:seats, most=h>.05?all.length:Math.min(count,seats.length); for (let i=0; i<most; i++) { const q=list[i], y=q.floor?swell(q.x,q.z,h):q.y; if (q.floor?!keep(q.x,q.z,h):y<swell(q.x,q.z,h)+.1) continue; o.position.set(q.x,y,q.z); o.rotation.set(0,q.a,0); o.scale.setScalar(.80+.16*rnd(i*3)); o.updateMatrix(); m.setMatrixAt(k++,o.matrix); } m.count=k; m.instanceMatrix.needsUpdate=true; };
+  f.places=seats.length; return f;
 }

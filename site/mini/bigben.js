@@ -1,14 +1,15 @@
 // De grote klok in de klokkenzolder, met Londen in het avondlicht. Hoe hoger de gok, hoe vaker de hamer slaat:
-// de slagplek slijt blank en deukt in, stof valt van de balk, de klok begint te zwaaien en elke slag jaagt één duif de lucht in.
+// de slagplek slijt blank en deukt in, stof valt van de balk, de klok begint te zwaaien en bij elke slag komt er één duif bij,
+// tot de hele zolder vol duiven zit en ze langs de klok omhoog kruipen.
 import * as THREE from 'three';
 import { bake, shine } from '../craft.js';
 import { matte, blot } from '../studio.js';
 import { rnd } from '../worlds.js';
 import { smooth } from './diorama.js';
-import { glide, tamed } from './flow.js';
+import { glide } from './flow.js';
 import { mood } from './growth.js';
 import { dove } from './pisa.js';
-import { belfry, flock } from './belfry.js';
+import { belfry, flock, roost } from './belfry.js';
 import { tau } from './kit.js';
 
 const W=4.35, H=7.1, BACK=-3.1, T=.5;            // halve breedte, hoogte, plek en dikte van de achterwand
@@ -164,6 +165,7 @@ const hammer=()=>bake((g,{ box,disc,ball,rod })=>{
   const face=disc(g,'#8f98ab',-.4,-ARM,0,.3,.14,.36,32); face.rotation.z=Math.PI/2; shine(face,.9);
   box(g,brass,.05,-ARM+.43,0,.34,.16,.3,.04);
 });
+const AIR=70;                                    // zoveel duiven vliegen er hoogstens
 const FACE=.47;                                  // van het hart van de steel tot het slagvlak
 
 let shapes;
@@ -192,7 +194,9 @@ export function bigben(root,kit) {
   const swing=group(side,PX,PY,0), steel=matte({roughness:.55}); mesh(swing,shapes.hammer,steel);
   const mist=matte({roughness:.55,transparent:true,opacity:.16,depthWrite:false}), ghosts=[1,2,3].map(()=>{ const g=group(side,PX,PY,0); mesh(g,shapes.hammer,mist); return g; });
 
-  const sit=batch(all,shapes.dove,paint,5), birds=flock(all,1100);
+  const sit=batch(all,shapes.dove,paint,5), birds=flock(all,AIR), sitters=roost(all,{ WIDE,BACK,SILL:SILL+.01,ledge:H+.17,frame:6.78,
+    // Vrij van de klok, de poten van de stoel, de hamer, het luik en het touw. h = hoe hoog de duiven staan.
+    keep:(x,z,h)=>{ const y=(h-HANG+DROP+.25)/BIG, r=Math.hypot(x,z-.2); return r>(h<.05?2.45:y>3.7?0:outer(Math.max(0,y))*BIG+.42)&&(h>6||Math.abs(Math.abs(x)-W+.15)>.62||Math.abs(z-.2)>.62)&&(h>3.2||Math.hypot(x-dir.x*3.15,z-.2-dir.z*3.15)>.95)&&(h>.3||Math.hypot(x+3.1,z-2.3)>1&&Math.hypot(x-5.5,z+.9)>.95); } });
   const dust=batch(all,new THREE.IcosahedronGeometry(.035,0),'#e8cfa4',260);
   const perch=[[-3.35,SILL+.01],[-2.7,SILL+.01],[3.2,SILL+.01],[.75,6.78],[-1.7,6.78]];
 
@@ -219,9 +223,10 @@ export function bigben(root,kit) {
       const blur=smooth(2.2,5.2,wild); mist.opacity=.2*blur;
       ghosts.forEach((g,i)=>{ g.visible=blur>.02; g.rotation.z=touch+wide*((i+.5)/3+.12*Math.sin(t*31+i*2)); });
       // Elke slag jaagt één duif op, op de gok af tot een paar honderd. De duiven die nog zitten, zijn die van het lege beeld.
-      const up=want?10**Math.max(0,wild-.35):0, count=want&&wild>.2?Math.max(1,Math.round(tamed(up,600,1100))):0;
-      sit.update(Math.max(0,5-count),(o,i)=>{ const [px,py]=perch[i]; o.position.set(px,py,py>5?.25:BACK+.24); o.scale.setScalar(.62); o.rotation.y=.5*Math.sin(i*2.7+1)+.35*Math.sin(t*.6+i*1.9); return ['#ffffff','#e6e9ff','#ffeede'][i%3]; });
-      birds(count,t);
+      // Precies één duif per slag zolang er plek is; daarna stijgen ze, steeds iets hoger.
+      const up=want?10**Math.max(0,wild-.35):0, count=want&&wild>.2?Math.max(1,Math.round(up)):0, flying=Math.min(AIR,Math.ceil(count/4)), full=AIR+sitters.places, sea=up>full?5.5*Math.min(1,Math.log10(up/full)/(9-Math.log10(full)))**.64:0;
+      sit.update(count?0:5,(o,i)=>{ const [px,py]=perch[i]; o.position.set(px,py,py>5?.25:BACK+.24); o.scale.setScalar(.62); o.rotation.y=.5*Math.sin(i*2.7+1)+.35*Math.sin(t*.6+i*1.9); return ['#ffffff','#e6e9ff','#ffeede'][i%3]; });
+      birds(flying,t,sea); sitters(count-flying,sea);
       // Stof en gruis dat bij elke dreun van de balk komt.
       dust.update(Math.round(250*smooth(.6,6.4,wild)),(o,i)=>{ const q=(t*(.22+.14*rnd(i+2))+rnd(i))%1, z=.2+1.1*(rnd(i+40)-.4); o.position.set((rnd(i+7)-.5)*2*(W-.75)+.12*Math.sin(t+i),5.95*(1-q*q)+.03,z<.2&&Math.abs(o.position.x)<9?z-1.2:z+1.0); o.scale.setScalar((.5+1.1*rnd(i+11))*Math.min(1,8*q)); o.rotation.set(i,t*2+i,0); });
       const quake=.03*force*force; all.position.set(quake*Math.sin(t*41),FOOT+quake*.7*Math.sin(t*37),0);
