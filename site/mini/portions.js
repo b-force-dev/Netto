@@ -1,9 +1,9 @@
 // Onderdelen van een beeld, één voor één te maken (zie slow.js): typen gaat door terwijl het volgende beeld klaargezet wordt.
 import { slow } from '../slow.js';
 
-/* makers: { naam: functie of generator }. all() geeft alles af, all.pieces zijn de losse hapjes voor gently. */
+/* makers: { naam: functie, generator of een eerder onderdeel uit slow() }. all() geeft alles af, all.pieces zijn de losse hapjes voor gently. */
 export function portions(makers) {
-  const made=Object.entries(makers).map(([name,make])=>[name,slow(function*(){ const r=make(); return typeof r?.next==='function'?yield* r:r; })]);
+  const made=Object.entries(makers).map(([name,make])=>[name,slow(function*(){ if (make.step) { while (!make.step()) yield; } const r=make(); return typeof r?.next==='function'?yield* r:r; })]);
   let value; const all=()=>value??=Object.fromEntries(made.map(([name,f])=>[name,f()]));
   all.pieces=made.map(([,f])=>f); return all;
 }
