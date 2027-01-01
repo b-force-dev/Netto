@@ -183,7 +183,7 @@ const wide=d=>(EYE+d)/EYE;
 const lift=(x,d)=>.55*smooth(5,40,d)+3.1*smooth(18,FAR,d)+(noise(x*.10+4,2,d*.10)-.5)*1.1*smooth(9,30,d)+(noise(x*.5,7,d*.32)-.5)*.06;
 const height=(x,z)=>lift(x,NEAR-z);
 // De slinger: van linksvoor naar rechtsachter, en dan in steeds langere bochten naar de horizon.
-const KEYS=[[-4,-3.3],[0,-1.75],[3.2,.35],[7.5,1.9],[13,1.55],[21,-1.0],[31,-1.9],[43,-.7],[58,1.55],[74,1.35],[90,.25],[104,-.1]];
+const KEYS=[[-4,-3.3],[0,-1.75],[3.2,.35],[7.5,1.9],[13,1.55],[21,-1.0],[31,-1.9],[36,1.9],[42,-2.3],[49,2.5],[57,-2.5],[66,2.5],[77,-2.3],[90,1.7],[104,-.1]];
 const TRAIL=(()=>{
   const line=new THREE.CatmullRomCurve3(KEYS.map(([d,u])=>V(u*wide(d),0,NEAR-d)),false,'centripetal'), pts=line.getSpacedPoints(1400); let start=0;
   pts.forEach((p,i)=>{ p.y=height(p.x,p.z); if (Math.abs(p.z-NEAR)<Math.abs(pts[start].z-NEAR)) start=i; });
@@ -230,7 +230,7 @@ function drift(parent,time) {
   m.frustumCulled=false; m.renderOrder=3; parent.add(m);
 }
 
-const EXACT=60, STEP=2.2, MOST=2*Math.floor((LONG-7)/STEP), SIDE=.56, FURS=6, CLOSE=5, MID=22;
+const EXACT=160, STEP=2.2, MOST=2*Math.floor((LONG-7)/STEP), SIDE=.56, FURS=6, CLOSE=5, MID=22;
 const COATS=['#4a4c55','#8b5a36','#2a2930','#c9b08a','#6c6a6b','#39363c','#a5744a','#85888f','#e6dac3','#54433b'];
 // Voorop loopt één hond, daarachter steeds twee naast elkaar.
 const row=i=>Math.ceil(i/2), seat=i=>i%9===3||i%14===11;
