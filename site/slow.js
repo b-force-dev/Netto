@@ -18,6 +18,15 @@ export function slow(make) {
 // Draait zo'n bouwer in één keer af, voor wie niet hoeft te wachten.
 export const whole = job => { for (;;) { const bit = job.next(); if (bit.done) return bit.value; } };
 
+// Draait een bouwer in stukjes van hooguit room ms, met steeds ruimte voor de pagina ertussen.
+export const steps = async (job, room = 40) => {
+  while (job) {
+    const start = performance.now();
+    do if (job.next().done) return; while (performance.now() - start < room);
+    await new Promise(done => setTimeout(done));
+  }
+};
+
 const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout:80 }) : setTimeout(f, 16);
 
 // Maakt de onderdelen klaar in vrije momenten. enough() zegt dat het niet meer hoeft.
