@@ -63,7 +63,7 @@ export function moonBeach(root,kit) {
         const spin=.10*Math.sin(t*.10); ball.rotation.set(.1,spin,0); cards.turn(ball.quaternion); earth.all.position.set(1.62,1.02,-3.4); earth.all.scale.setScalar(.34);
         if (Math.abs(l-drawn)>.002) { drawn=l; const part=table(l,[[3.5,.05],[5.6,.66],[6.1,1.3]]), size=table(l,[[3.5,.040],[6,.047],[7.5,.072],[9,.112]]), pile=table(l,[[6,0],[7.5,.10],[9,.30]]); let c=0; globe.forEach((p,i)=>{ if (p.order>part) return; const h=1+pile*rnd(i*9.7)*(.55+.45*Math.sin(p.x*4+1)*Math.sin(p.y*5))-.004; cards.put(c++,p.x*h,p.y*h,p.z*h,size*(.85+.3*rnd(i*4.1)),poseOf(i+20),.82+.25*rnd(i*6.3)); });
           const loose=Math.floor(table(l,[[6.6,0],[9,46]])); for (let i=0; i<loose; i++) { const q=i*2.4+.4, r=1.42+.42*rnd(i*3.1); cards.put(c++,Math.cos(q)*r,Math.sin(q)*r*.86,.5*(rnd(i*5)-.5),.10+.05*rnd(i*7),[11,1,15,7][i%4],1); } cards.show(c); }
-        sun.castShadow=false; return; }
+        return; }
       const want=Math.min(n,MOST), span=Math.max(1.2,want*.18), goal=want?want+span:0; if (st.now>goal) st.now=goal; st.now+=(goal-st.now)*glide(dt,2.4)+(dt?Math.min(goal-st.now,dt*3):0); if (goal-st.now<.02) st.now=goal; const count=Math.min(want,Math.ceil(st.now)), fall=i=>clamp((st.now-i)/span);
       u.uTrod.value=want?spread(st.now)*1.15:0;
       // De eersten bewegen echt; de rest staat op kaartjes die van hetzelfde model zijn gemaakt.
