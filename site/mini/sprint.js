@@ -89,14 +89,16 @@ function trail(root) {
   const uniforms={map:{value:prints()},n:{value:1},size:{value:new THREE.Vector2(1,1)},gap:{value:.2},run:{value:-1},hot:{value:1},big:{value:1}};
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6,
     blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
-    vertexShader:`attribute float nr; uniform float n,gap,run; uniform vec2 size; varying vec2 at; varying float fresh,age,far;
-      void main(){ float s=mod(nr,2.)<.5?1.:-1., u=min(1.,nr/n); at=vec2(s>0.?uv.x:1.-uv.x,uv.y); age=clamp(n-nr+1.,0.,1.); float past=(run-u)*7.; fresh=run<0.?0.:past<0.?0.:exp(-past*2.2)*smoothstep(0.,.04,past+.04);
+    vertexShader:`attribute float nr; uniform float n,gap,run; uniform vec2 size; varying vec2 at; varying float fresh,age,far,side;
+      void main(){ float s=mod(nr,2.)<.5?1.:-1.; side=s; float  u=min(1.,nr/n); at=vec2(s>0.?uv.x:1.-uv.x,uv.y); age=clamp(n-nr+1.,0.,1.); float past=(run-u)*7.; fresh=run<0.?0.:past<0.?0.:exp(-past*2.2)*smoothstep(0.,.04,past+.04);
         vec3 p=position*vec3(size.x,1.,size.y)*1.61; float t=s*-.10; p.xz=mat2(cos(t),-sin(t),sin(t),cos(t))*p.xz; p.x+=s*gap; p.z-=u*${LONG.toFixed(1)}-size.y*.42; p.y+=.012;
         vec4 q=modelViewMatrix*vec4(p,1.); far=-q.z; gl_Position=projectionMatrix*q; }`,
-    fragmentShader:`uniform sampler2D map; uniform float hot,big; varying vec2 at; varying float fresh,age,far;
+    fragmentShader:`uniform sampler2D map; uniform float hot,big; varying vec2 at; varying float fresh,age,far,side;
       void main(){ vec3 k=min(vec3(1.),texture2D(map,at).rgb*big); float body=smoothstep(.25,.75,k.r), glow=k.g, heat=.62+.75*fresh;
         vec3 c=mix(vec3(1.,.30,.03),vec3(1.,.70,.20),smoothstep(.45,1.,glow)*(.55+.45*fresh))*heat*body*1.25+vec3(1.,.27,.025)*glow*glow*(.42+.75*fresh)*(1.-body*.6)+vec3(1.,.85,.6)*fresh*body*.5;
-        float a=clamp(body*.96+glow*.35,0.,1.); gl_FragColor=vec4(c,a)*age*hot;
+        // Links geel en rechts roze, net als de schoen: zo blijven de stappen los van elkaar.
+        c=mix(c,side>0.?vec3(1.,.72,.10)*(.9+.6*fresh)*body:vec3(1.,.10,.30)*(.95+.6*fresh)*body,.78); c+=glow*glow*(1.-body)*vec3(.5,.14,.05)*.5;
+        float a=clamp(body*.96+glow*.12,0.,1.); gl_FragColor=vec4(c,a)*age*hot;
         #include <colorspace_fragment>
         }`}));
   m.frustumCulled=false; m.renderOrder=1; root.add(m);
@@ -127,8 +129,8 @@ export function strides(root,kit) {
   // Pasafstand bepaalt alles: weinig passen geven reuzensprongen en grote voeten, veel passen getrippel.
   function lay(real) {
     const n=tamed(real,EXACT,MOST), log=Math.log10(Math.max(1,real)), step=LONG/Math.max(1,n), len=2.2*(1-Math.exp(-step/2.3)), wear=smooth(3.55,4.5,log), deep=clamp((log-4)/5);
-    Object.assign(at,{n,len,step,wear,gap:.17+.13*Math.min(1,len)});
-    steps.g.instanceCount=Math.min(MOST,Math.ceil(n-.001)); U.n.value=Math.max(1,n); U.size.value.set(Math.max(len,.24*smooth(0,.03,len)+.06),Math.max(len,.012)); U.gap.value=at.gap; U.hot.value=1-wear; U.big.value=1+1.9*smooth(.32,.04,len); // piepkleine afdrukken vervagen anders
+    Object.assign(at,{n,len,step,wear,gap:.50-.12*Math.min(1,len)});
+    steps.g.instanceCount=Math.min(MOST,Math.ceil(n-.001)); U.n.value=Math.max(1,n); U.size.value.set(Math.max(len,.62*smooth(0,.12,len)+.06),Math.max(len,.012)); U.gap.value=at.gap; U.hot.value=1-wear; U.big.value=1+1.9*smooth(.32,.04,len); // piepkleine afdrukken vervagen anders
     // Tot vijf passen past de schoen in een echte krater; daarna alleen scheuren, die naar veertien toe verdwijnen.
     const m=n&&n<14?Math.ceil(n-.001):0, R=n<=5?3.4-.06*n:Math.min(3.1,step*.42)*clamp((14-n)/7), at_=(o,i,y)=>{ o.position.set(0,y,-LONG*Math.min(1,(i+1)/n)+len*.42); o.rotation.y=i*2.4; };
     holes.update(n<=5?m:0,(o,i)=>{ at_(o,i,0); o.scale.set(R,R*.9,R); });
@@ -153,7 +155,7 @@ export function strides(root,kit) {
   function ready(size) { for (const [s,{g,shade}] of feet.entries()) { const x=s?1.42:2.12, z=s?1.42:.98, turn=1.02-.12*s; g.position.set(x,.075*size,z); g.rotation.set(0,turn,0); g.scale.setScalar(size); shade.position.set(x,.016,z); shade.rotation.y=turn; shade.scale.set(size*.34,1,size*.66); shade.material.opacity=.85*Math.min(1,size); } }
 
   return {
-    width:3.6,height:8.75,dir:[.10,.125,1],look:[.35,2.55,-1.1],halo:'#6f8dff',
+    width:4.8,height:12,dir:[.10,.345,1],look:[.35,.5,-5.2],halo:'#6f8dff',
     set(n) { if (n&&!raw) begun=null; raw=n||0; count.set(raw); },
     update(t,dt) {
       if (!pool) { pool=root.parent.children.find(o=>o.isSprite); if (pool) pool.visible=false; }

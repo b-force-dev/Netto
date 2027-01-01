@@ -1,6 +1,6 @@
-// De tenen van een kat in de sneeuw, de eerste digitale camera en de ringen van Uranus.
+// De tenen van een kat, de eerste digitale camera en de ringen van Uranus.
 import { firstPixels } from './firstpixels.js';
-import { pawPrints } from './pawprints.js';
+import { manyToes } from './manytoes.js';
 import { tiltedRings } from './tiltedrings.js';
 
-export default [pawPrints, firstPixels, tiltedRings];
+export default [manyToes, firstPixels, tiltedRings];

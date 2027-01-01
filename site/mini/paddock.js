@@ -6,12 +6,12 @@ import { crowns } from './crowns.js';
 import { plain, vec } from './openair.js';
 
 const rgb=c=>{ const k=new THREE.Color(c); return `vec3(${k.r.toFixed(4)},${k.g.toFixed(4)},${k.b.toFixed(4)})`; };
-/* top, mid, low: lucht van boven naar de horizon. cloud, shade: wolken aan de zon- en schaduwkant. hills: de verre heuvels en de bosrand. haze: hoe ver je kijkt. */
+/* top, mid, low: lucht van boven naar de horizon. cloud, shade: wolken aan de zon- en schaduwkant. hills: de verre heuvels en de bosrand. haze: hoe ver je kijkt. uNear: tot zo ver is er geen nevel. */
 export function paddock({ sun,top,mid,low,cloud='#fffdf6',shade='#b9cbe4',hills=['#9dc0c8','#7fa983'],cover=.5,haze=260 }) {
-  const u={ uTime:{ value:0 },uGrit:{ value:grit() },uHaze:{ value:haze } };
-  const AIR=`uniform float uTime, uHaze; uniform sampler2D uGrit; ${HEX} const vec3 SUN=${vec(sun.clone().normalize())};
+  const u={ uTime:{ value:0 },uGrit:{ value:grit() },uHaze:{ value:haze },uNear:{ value:0 } };
+  const AIR=`uniform float uTime, uHaze, uNear; uniform sampler2D uGrit; ${HEX} const vec3 SUN=${vec(sun.clone().normalize())};
     vec3 day(vec3 d){ float h=max(d.y,0.); vec3 c=mix(${rgb(low)},${rgb(mid)},smoothstep(.0,.20,h)); return mix(c,${rgb(top)},smoothstep(.14,.62,h)); }
-    vec3 haze(vec3 c, vec3 p){ vec3 d=p-cameraPosition; float t=length(d); d/=t; return mix(c,day(vec3(d.x,max(d.y,.01),d.z))*.98,1.-exp(-t*t/(uHaze*uHaze))); }\n`;
+    vec3 haze(vec3 c, vec3 p){ vec3 d=p-cameraPosition; float t=length(d); d/=t; t=max(0.,t-uNear); return mix(c,day(vec3(d.x,max(d.y,.01),d.z))*.98,1.-exp(-t*t/(uHaze*uHaze))); }\n`;
   const SKY=`${AIR} float puff(vec2 q){ return texture2D(uGrit,q).r*.56+texture2D(uGrit,q*vec2(2.3,2.6)+.3).g*.28+texture2D(uGrit,q*5.1+.6).r*.16; }
     vec3 heaven(vec3 d){ vec3 c=day(d); float h=d.y, az=atan(d.x,-d.z); vec2 w=vec2(az*.40+uTime*.0009+.21,h*1.5+.1); float n=puff(w), m=puff(w+vec2(-.014,.026));
       float a=smoothstep(${cover.toFixed(2)},${(cover+.09).toFixed(2)},n)*smoothstep(.05,.13,h), lit=clamp((n-m)*7.+.6,0.,1.); c=mix(c,mix(${rgb(shade)},${rgb(cloud)},lit),a*.94);
