@@ -50,7 +50,7 @@ const heap = slow(function* () {
   c.ball([0, .02, 0], [.52, .27, .4]).ball([.2, .05, .1], [.36, .3, .3]).rough((x, y, z) => (noise(x * 9, y * 9, z * 9) - .5) * .12);
   return join([[yield* c.sculpt({ cell:.055, box:[-.8, -.05, -.7, .8, .55, .7], floor:0, shade:.8 })]]);
 });
-const longNeck = slow(function* () { return giraffe(); });
+const longNeck = slow(giraffe);
 export const zooPieces = [...tuskerPieces, fence, rocks, heap, longNeck];
 
 // Het kader van een zoeker met een rood opnamelampje, zoals een camera uit 2005 (4 bij 3).
