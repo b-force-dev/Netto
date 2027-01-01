@@ -1,6 +1,7 @@
 /* Een ronde museumzaal met een koepel en daglicht van boven, in meters. Het beeld staat in het midden, je kijkt naar -z.
    Van buiten kijk je door de voorste wand naar binnen tot het gebouw dichtgaat (shut). Waar het beeld door het dak groeit, is een gat (hole). */
 import * as THREE from 'three';
+import { wire } from '../clay.js';
 import { bake, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { V, rnd } from '../worlds.js';
@@ -48,21 +49,21 @@ function shell() {
 /* Versiering van één vak, recht achter het beeld gemaakt en daarna rondgedraaid. */
 const GOLD='#cfa24e', CREAM='#f3ead8';
 function bay(plain) {
-  return bake((g,{ box,rod,lathe,curve,ball,group })=>{ const arc=(r,out,y0=SPRING)=>[...Array(25).keys()].map(i=>{ const a=i/24*Math.PI, u=Math.cos(a)*r, p=on(u/HALL,HALL-out,y0+Math.sin(a)*r); return p; });
+  return bake((g,{ box,rod,lathe,curve,ball,group,mesh })=>{ const arc=(r,out,y0=SPRING)=>[...Array(25).keys()].map(i=>{ const a=i/24*Math.PI, u=Math.cos(a)*r, p=on(u/HALL,HALL-out,y0+Math.sin(a)*r); return p; });
     if (!plain) { for (const [r,out,t,c] of [[HALF+.02,.02,.075,GOLD],[HALF+.22,.05,.13,CREAM],[HALF+.40,.03,.05,CREAM]]) { curve(g,c,arc(r,out),t); for (const s of [-1,1]) rod(g,c,on(s*r/HALL,HALL-out,FOOT),on(s*r/HALL,HALL-out,SPRING),t); }
     // Schelp boven in de nis, sluitsteen en vensterbank.
     for (let i=-4; i<=4; i++) { const a=i/4.5*1.35; curve(g,'#b9c5c4',[.12,.4,.68,.94].map(q=>{ const u=Math.sin(a)*q, v=Math.cos(a)*q; return on(u*HALF/HALL,HALL+DEEP*Math.sqrt(Math.max(0,1-u*u-v*v))+.09,SPRING+v*HALF); }),.045); }
     box(g,CREAM,0,SPRING+HALF+.22,-HALL+.10,.42,.62,.34,.05); box(g,CREAM,0,FOOT-.09,-HALL+.05,HALF*2+.7,.18,.62,.04); box(g,'#d9ccb4',0,.22,-HALL+.03,HALF*2+.9,.44,.30,.03);
     // Marmeren vaas in de nis.
-    const v=group(g,0,FOOT,-HALL-.42); lathe(v,'#e8e4da',[[0,0],[.40,0],[.40,.10],[.30,.16],[.13,.30],[.12,.44],[.22,.52],[.46,.86],[.56,1.24],[.54,1.52],[.38,1.74],[.30,1.84],[.36,1.98],[.50,2.06],[.50,2.12],[.0,2.10]],28); for (const s of [-1,1]) curve(v,'#e8e4da',[[s*.52,1.28,0],[s*.78,1.52,0],[s*.72,1.86,0],[s*.40,1.92,0]],.045);
+    const v=group(g,0,FOOT,-HALL-.42); lathe(v,'#e8e4da',[[0,0],[.40,0],[.40,.10],[.30,.16],[.13,.30],[.12,.44],[.22,.52],[.46,.86],[.56,1.24],[.54,1.52],[.38,1.74],[.30,1.84],[.36,1.98],[.50,2.06],[.50,2.12],[.0,2.10]],20); for (const s of [-1,1]) curve(v,'#e8e4da',[[s*.52,1.28,0],[s*.78,1.52,0],[s*.72,1.86,0],[s*.40,1.92,0]],.045);
     }
     // Raam in de bovenrand met daglicht.
     box(g,CREAM,0,10.75,-HALL+.05,2.5,1.75,.22,.04); shine(box(g,'#dfeefa',0,10.75,-HALL+.17,2.06,1.34,.03),1); for (const x of [-.34,.34]) box(g,CREAM,x,10.75,-HALL+.20,.07,1.34,.05); box(g,CREAM,0,10.75,-HALL+.20,2.06,.07,.05);
     // Paneel met guirlande onder de kroonlijst.
     curve(g,GOLD,[...Array(13).keys()].map(i=>{ const u=(i/6-1)*1.2; return on(u/HALL,HALL-.06,7.55-.42*(1-(u/1.2)**2)); }),.075); for (const s of [-1.2,0,1.2]) ball(g,GOLD,...on(s/HALL,HALL-.06,s?7.62:7.06),.13);
     // Twee zuilen van groen gevlekt marmer op een voet, met een verguld kapiteel.
-    for (const s of [-1,1]) { const a=s*.3010, [x,,z]=on(a,HALL-.95,0), c=group(g,x,0,z); c.rotation.y=-a; box(c,'#d9ccb4',0,.30,0,1.02,.60,1.02,.04); lathe(c,CREAM,[[.0,.60],[.48,.60],[.48,.70],[.44,.78],[.47,.84],[.42,.92],[.40,.98]],28); lathe(c,'#7f9c8b',[[.385,.97],[.39,2.6],[.365,5.0],[.330,7.15],[.335,7.22]],28); lathe(c,GOLD,[[.34,7.18],[.37,7.22],[.34,7.28],[.36,7.55],[.44,7.86],[.52,7.98]],20);
-      for (let i=0; i<16; i++) { const q=i/16*tau, up=i%2; curve(c,GOLD,[[Math.sin(q)*.35,7.26,Math.cos(q)*.35],[Math.sin(q)*.40,7.46+.18*up,Math.cos(q)*.40],[Math.sin(q)*.52,7.58+.22*up,Math.cos(q)*.52],[Math.sin(q)*.54,7.52+.22*up,Math.cos(q)*.54]],.042); } box(c,CREAM,0,8.06,0,1.06,.16,1.06,.03); }
+    for (const s of [-1,1]) { const a=s*.3010, [x,,z]=on(a,HALL-.95,0), c=group(g,x,0,z); c.rotation.y=-a; box(c,'#d9ccb4',0,.30,0,1.02,.60,1.02,.04); lathe(c,CREAM,[[.0,.60],[.48,.60],[.48,.70],[.44,.78],[.47,.84],[.42,.92],[.40,.98]],20); lathe(c,'#7f9c8b',[[.385,.97],[.39,2.6],[.365,5.0],[.330,7.15],[.335,7.22]],20); lathe(c,GOLD,[[.34,7.18],[.37,7.22],[.34,7.28],[.36,7.55],[.44,7.86],[.52,7.98]],20);
+      for (let i=0; i<16; i++) { const q=i/16*tau, up=i%2; mesh(c,wire([[Math.sin(q)*.35,7.26,Math.cos(q)*.35],[Math.sin(q)*.40,7.46+.18*up,Math.cos(q)*.40],[Math.sin(q)*.52,7.58+.22*up,Math.cos(q)*.52],[Math.sin(q)*.54,7.52+.22*up,Math.cos(q)*.54]],.042,5,9),GOLD); } box(c,CREAM,0,8.06,0,1.06,.16,1.06,.03); }
   });
 }
 const ring=(pts,c,seg=96)=>color(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),seg),(x,y)=>typeof c==='function'?c(y):c);

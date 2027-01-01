@@ -14,13 +14,13 @@ export const PERCH=.47; // hoogte van de heup boven de steen als hij zit
 
 /* Verzamelbak: vorm in twee houdingen. feat = [dwars -1..1, langs 0..1, soort, toeval], size = [halve breedte, lengte], limb = [deel, plek op de vleugel]. */
 class Plumage {
-  p=[]; q=[]; n=[]; m=[]; c=[]; f=[]; s=[]; l=[]; i=[];
+  p=[]; q=[]; n=[]; m=[]; c=[]; f=[]; s=[]; l=[]; i=[]; fluff=[];
   /* fly en sit: [plek, normaal, richting van de punt]. soort 0 dekveer, 1 slagpen, 2 dons. */
   feather({ long,wide,color,kind=0,fly,rest=fly,limb=[0,0],rows=5,cols=2,point=.7,foot=.5,dome=.16,bend=0,sag=0,seed=0 }) {
-    const base=this.p.length/3, F=[fly,rest].map(([o,n,d])=>{ const D=d.clone().normalize(), N=n.clone().addScaledVector(D,-n.dot(D)).normalize(); return [o,N,D,D.clone().cross(N)]; }), k=.90+.2*rnd(seed*3+1), r=rnd(seed*7+2);
+    const base=this.p.length/3, F=[fly,rest].map(([o,n,d])=>{ const D=d.clone().normalize(), N=n.clone().addScaledVector(D,-n.dot(D)).normalize(); return [o,N,D,D.clone().cross(N)]; }), k=.90+.2*rnd(seed*3+1), r=rnd(seed*7+2), I=kind!==1&&long<.105?this.fluff:this.i;
     for (let i=0; i<=rows; i++) { const t=1-(1-i/rows)**1.5, tip=t<point?1:sqrt(max(0,1-((t-point)/(1-point))**2)), w=wide/2*(foot+(1-foot)*min(1,t*3.2)**.7)*(i===rows?.10:tip);
       for (let j=0; j<=cols; j++) { const u=j/cols*2-1; F.forEach(([o,N,D,X],h)=>{ const b=h?sag:bend, y=dome*wide*(1-u*u)*(1-.4*t)+b*t*t*long; const P=h?this.q:this.p, M=h?this.m:this.n; for (const a of 'xyz') P.push(o[a]+X[a]*u*w+N[a]*y+D[a]*t*long); const v=N.clone().addScaledVector(X,u*dome*2.4).addScaledVector(D,-2*b*t).normalize(); M.push(v.x,v.y,v.z); });
-        this.c.push(color[0]*k,color[1]*k,color[2]*k); this.f.push(u,t,kind,r); this.s.push(w,long); this.l.push(...limb); if (i<rows&&j<cols) { const a=base+i*(cols+1)+j, b=a+cols+1; this.i.push(a,a+1,b,a+1,b+1,b); } } }
+        this.c.push(color[0]*k,color[1]*k,color[2]*k); this.f.push(u,t,kind,r); this.s.push(w,long); this.l.push(...limb); if (i<rows&&j<cols) { const a=base+i*(cols+1)+j, b=a+cols+1; I.push(a,a+1,b,a+1,b+1,b); } } }
     return this;
   }
   // Een vaste vorm met een plek voor elke houding. soort 3 = huid en hoorn, 4 = donzig vel.
@@ -29,13 +29,13 @@ class Plumage {
     for (let i=0; i<P.count; i++) { for (const [M,p,n] of [[fly,this.p,this.n],[rest,this.q,this.m]]) { a.fromBufferAttribute(P,i).applyMatrix4(M); p.push(a.x,a.y,a.z); a.fromBufferAttribute(N,i).transformDirection(M); n.push(a.x,a.y,a.z); } this.c.push(...(col||[C.getX(i),C.getY(i),C.getZ(i)])); this.f.push(0,0,kind,G?G.getX(i):gloss); this.s.push(1,1); this.l.push(...limb); }
     if (g.index) for (const i of g.index.array) this.i.push(base+i); else for (let i=0; i<P.count; i++) this.i.push(base+i); return this;
   }
-  // Huid over ringen; at(i,j) geeft voor beide houdingen een punt.
+  // Kleine veertjes staan vooraan in de lijst: de schaduw slaat ze over. Huid over ringen; at(i,j) geeft voor beide houdingen een punt.
   skin(A,B,at,color,{ kind=4,limb=()=>[0,0] }={}) {
     const base=this.p.length/3, g=[0,1].map(h=>{ const pos=[], idx=[]; for (let i=0; i<=A; i++) for (let j=0; j<=B; j++) { const v=at(i/A,j/B)[h]; pos.push(v.x,v.y,v.z); if (i<A&&j<B) { const a=i*(B+1)+j, b=a+B+1; idx.push(a,b,a+1,a+1,b,b+1); } } const q=new THREE.BufferGeometry(); q.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); q.setIndex(idx); q.computeVertexNormals(); return q; });
     this.p.push(...g[0].attributes.position.array); this.q.push(...g[1].attributes.position.array); this.n.push(...g[0].attributes.normal.array); this.m.push(...g[1].attributes.normal.array);
     for (let i=0; i<=A; i++) for (let j=0; j<=B; j++) { this.c.push(...(typeof color==='function'?color(i/A,j/B):color)); this.f.push(0,0,kind,0); this.s.push(1,1); this.l.push(...limb(i/A,j/B)); } for (const i of g[0].index.array) this.i.push(base+i); return this;
   }
-  done() { const g=new THREE.BufferGeometry(); for (const [k,a,n] of [['position',this.p,3],['normal',this.n,3],['pos2',this.q,3],['nor2',this.m,3],['color',this.c,3],['feat',this.f,4],['size',this.s,2],['limb',this.l,2]]) g.setAttribute(k,new THREE.Float32BufferAttribute(a,n)); g.setIndex(this.i); return g; }
+  done() { const g=new THREE.BufferGeometry(); for (const [k,a,n] of [['position',this.p,3],['normal',this.n,3],['pos2',this.q,3],['nor2',this.m,3],['color',this.c,3],['feat',this.f,4],['size',this.s,2],['limb',this.l,2]]) g.setAttribute(k,new THREE.Float32BufferAttribute(a,n)); g.setIndex([...this.fluff,...this.i]); g.userData.fluff=this.fluff.length; return g; }
 }
 
 /* ---------- lijf ---------- */
