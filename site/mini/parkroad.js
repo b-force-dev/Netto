@@ -61,8 +61,8 @@ export function scenery(root,u) {
 }
 
 /* ---------- slak ---------- : zo groot als een schoenendoos, neus naar +x */
-export function snail() {
-  const b=new Clay('#d9b48a',.04); b.limb([-.42,.03,0],[.22,.06,0],.035,.085).ball([-.05,.05,0],[.34,.07,.12],{ k:.05 }).limb([.20,.07,0],[.36,.24,0],.085,.062,{ k:.06 }).ball([.39,.27,0],[.085,.070,.070],{ k:.05 }).rough((x,y,z)=>.006*Math.sin(x*50)*Math.sin(z*50+y*40)); const body=b.build({ cell:.032,box:[-.52,-.04,-.20,.54,.40,.20],floor:0,shade:.7 });
+export function* snail() {
+  const b=new Clay('#d9b48a',.04); b.limb([-.42,.03,0],[.22,.06,0],.035,.085).ball([-.05,.05,0],[.34,.07,.12],{ k:.05 }).limb([.20,.07,0],[.36,.24,0],.085,.062,{ k:.06 }).ball([.39,.27,0],[.085,.070,.070],{ k:.05 }).rough((x,y,z)=>.006*Math.sin(x*50)*Math.sin(z*50+y*40)); const body=yield* b.sculpt({ cell:.032,box:[-.52,-.04,-.20,.54,.40,.20],floor:0,shade:.7 });
   const list=[[body]]; for (const s of [-1,1]) { list.push([wire([[.42,.31,s*.03],[.46,.40,s*.06],[.48,.48,s*.085]],.013,7,8),'#d9b48a'],[orb(.482,.495,s*.088,.026,.026,.026,undefined,12),'#fdf8ee',{ gloss:.8 }],[orb(.500,.500,s*.094,.014,.015,.013,undefined,10),'#17130f',{ gloss:1 }],[wire([[.46,.25,s*.03],[.51,.22,s*.05]],.010,6,5),'#d9b48a']); }
   list.push([wire([[.462,.245,-.030],[.474,.232,0],[.462,.245,.030]],.006,6,8),'#7a4a34']);
   // Huisje: een buis die in een spiraal steeds dikker wordt.
