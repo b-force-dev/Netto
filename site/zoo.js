@@ -71,7 +71,7 @@ function viewfinder(scene) {
       bars[i].position.set(a * (x - l / 2), b * y, 0); bars[i++].scale.set(l, t, 1);
       bars[i].position.set(a * x, b * (y - l / 2 + t / 2), 0); bars[i++].scale.set(t, l, 1);
     }
-    lamp.position.set(-x + l * .72, y - l * .72, 0);
+    lamp.position.set(x - l * .72, y - l * .72, 0); // rechts: links staat de giraffe
     lamp.scale.setScalar(t * 2.5);
     lamp.visible = on;
     g.position.copy(look);
