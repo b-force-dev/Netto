@@ -209,8 +209,8 @@ function statistics(page) {
        <p class="said"><b>${said(wild)[0]}</b> ${said(wild)[1]}</p>
        <a class="subtle" href="${link(wild)}">${dateText(wild.day,{day:'numeric',month:'long',year:'numeric'})}${icon('next')}</a></section>` : title(names.stats)) +
      figures(figureList) + `<div class="split stats-body">
-       <section class="panel distribution"><h2>${t('Scores','Scores')}</h2>${graph(bands,data[0]?.score,t('Hoe vaak je elke score haalde','How often you got each score'),t('Laatste','Latest'))}</section>
-       ${all.length > 5 ? aim(all) : ''}
+       ${count > 2 ? `<section class="panel distribution"><h2>${t('Scores','Scores')}</h2>${graph(bands,data[0]?.score,t('Hoe vaak je elke score haalde','How often you got each score'),t('Laatste','Latest'))}</section>` : ''}
+       ${count > 2 && all.length > 5 ? aim(all) : ''}
        <section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div>
          ${count > 5 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
        ${wild && !perfect ? `<section class="panel guess"><h2>${t('Dichtstbij','Your closest guess')}</h2><a href="${link(close)}"><img src="${picture(close.puzzle.id, close.i)}" alt="" width="390" height="520" loading="lazy" decoding="async">
