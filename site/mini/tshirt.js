@@ -11,7 +11,7 @@ import { lens } from './optics.js';
 import { LONG, TIP, shirt } from './cloth.js';
 import { FULL, HANG, KEY, LINE, RELIEF, SKY, TUB, WALL, bottle, cord, cork, dome, greenery, lemon, lineAt, litres, peg, shared, tub, village, walls, water, wood } from './patio.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, FLOOR=10000, BOTTLES=9, SWIM=1.12, BRIM=FULL+WALL*FLOOR, PEG=.166, CLIP=.366; // vloer van tien vierkante meter: 10.000 liter is een meter water
+const mix=(a,b,k)=>a+(b-a)*k, FLOOR=24000, BOTTLES=9, SWIM=1.12, BRIM=FULL+WALL*FLOOR, PEG=.166, CLIP=.366; // vloer van 24 vierkante meter: 24.000 liter is een meter water
 // Hoogte van het water op de plaats. Boven de muur loopt ook het dorp onder, steeds langzamer.
 const depth=n=>n<=FULL?0:n<=BRIM?(n-FULL)/FLOOR:WALL+19*(Math.log10(n/BRIM)/(9-Math.log10(BRIM)))**.85;
 const inTub=n=>{ let a=0, b=TUB.h-.012; if (n>=FULL) return b; for (let i=0; i<22; i++) { const m=(a+b)/2; if (litres(m)<n) a=m; else b=m; } return a; };

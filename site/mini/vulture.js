@@ -63,7 +63,7 @@ export function highFlyer(root,kit,item) {
       now+=(want-now)*(begin?1:glide(dt,3.0)); if (Math.abs(want-now)<.0006) now=want; const aim=idle?0:1; free+=(aim-free)*(begin?1:glide(dt,idle?3.4:5)); if (Math.abs(aim-free)<.003) free=aim;
       const H=10**now, low=smooth(12,3,H), work=smooth(90,8,H), space=smooth(6e4,3e5,H);
       // Vooruit over het dal, langs de open strook.
-      trip+=dt*free*mix(mix(1.2,9,smooth(2,40,H)),70,smooth(300,9000,H)); hold.value.set(-trip*.7071,0,trip*.7071);
+      trip+=dt*free*mix(mix(1.2,9,smooth(2,40,H)),70,smooth(300,4e4,H)); hold.value.set(-trip*.7071,0,trip*.7071);
       // De aarde onder hem; van heel hoog zakt ze schuin weg, zodat ze in beeld blijft.
       const S=H<6e7?H:6e7*(H/6e7)**.38, dip=Math.acos(R/(R+S)), rho=Math.PI/2-dip, rest=Math.min(dip,.20+.05*smooth(5e5,3e7,H)), down=rho+rest, side=.055*smooth(4e6,2e8,H);
       if (dip<=.20) u.origin.value.set(-hold.value.x,-H,-hold.value.z); else u.origin.value.set(Math.sin(side)*Math.cos(down)*(R+S),R-Math.sin(down)*(R+S),-Math.cos(side)*Math.cos(down)*(R+S));
@@ -79,7 +79,7 @@ export function highFlyer(root,kit,item) {
       rock.position.set(.02*0,-PERCH-(H-CRAG)*(H>CRAG?1:1),0); if (free>0&&H<CRAG) rock.position.y=-PERCH-(1-(1-free)**2)*Math.min(CRAG,9); rock.visible=rock.position.y>-14&&(idle||free<.999);
       patch.visible=!idle&&H<9; patch.position.y=-H+.03; patch.material.opacity=.52*smooth(9,3,H);
       // Hoger is het licht helderder en kouder.
-      hemi.intensity=mix(1.28,.55,space); hemi.color.set('#dcebff'); hemi.groundColor.set(H<3e4?'#8c8f62':'#7f9cc4').lerp(P2.set('#8fb2dc'),smooth(1200,1.2e4,H)); sun.intensity=mix(3.0,3.5,smooth(2e3,6e4,H)); sun.color.set('#fff0d2').lerp(P2.set('#ffffff'),smooth(1e3,5e4,H)); rim.intensity=mix(.9,1.5,space);
+      hemi.intensity=mix(1.28,.55,space); hemi.color.set('#dcebff'); hemi.groundColor.set(H<4e4?'#8c8f62':'#7f9cc4').lerp(P2.set('#8fb2dc'),smooth(1200,4e4,H)); sun.intensity=mix(3.0,3.5,smooth(2e3,6e4,H)); sun.color.set('#fff0d2').lerp(P2.set('#ffffff'),smooth(1e3,5e4,H)); rim.intensity=mix(.9,1.5,space);
       // Kader: vleugeltoppen, snavel en staart; zittend de rots en de kop.
       bird.updateMatrixWorld(); const goal=[mix(.055,.13,e)+.07*low-.02*smooth(1e6,1e8,H),mix(-.05,.0,e)]; frame??=goal.slice(); goal.forEach((v,i)=>{ frame[i]+=(v-frame[i])*(begin?1:glide(dt,4)); }); view.tilt=frame[0]; view.turn=frame[1]+.010*Math.sin(t*.17); view.used=0;
       const slim=smooth(1.15,.70,view.wide), reach=mix(1.50,1.44,slim); for (const s of [-1,1]) { P.set(s*reach,.34+.40*Math.max(low,work),s>0?.05:.0).applyQuaternion(bird.quaternion); view.put(P.x*e+s*.42*(1-e),mix(.0,P.y,e),P.z*e); } P.set(0,.10,.78).applyQuaternion(bird.quaternion); view.put(P.x*e,mix(.74,P.y,e),P.z*e); P.set(0,-.12,-.55).applyQuaternion(bird.quaternion); view.put(P.x*e,mix(-.96,P.y,e),P.z*e); view.put(0,mix(-.96,-.62-.20*low,e),0); view.put(0,mix(.76,.52,e),0);

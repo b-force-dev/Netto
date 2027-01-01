@@ -252,7 +252,7 @@ export function tunnel(root,kit,item) {
   const bulbs=batch(all,shapes.lamp,shine0,MOST), halos=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({ map:blotTexture(),color:'#ffad4d',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.75 }),MOST); still(halos).count=0; halos.renderOrder=6; all.add(halos);
   const marks=[]; if (item.signs) for (const [m,x,y,s,c,far] of [['+',-1.42,.22,.54,'#d8caa8'],['×',-.72,-.72,.54,'#d8caa8'],['÷',1.3,-.42,.6,'#d8caa8',true]]) marks.push([sign(all,c,m,x,y,-.022,s,.07),x,far]);
 
-  const walk=follow(5), o=new THREE.Object3D(); let n=0, len=7, seen='', phase=.35, boxes=[], count=0;
+  const walk=follow(5), o=new THREE.Object3D(); let n=0, len=3.8, seen='', phase=.35, boxes=[], count=0;
   function rebuild() {
     const jut=clamp(len*.27,.3,HEAD); chalk.jut.value=jut/HEAD;
     const west=z=>jut*cape(z), east=z=>len+coastB(z);
@@ -288,7 +288,7 @@ export function tunnel(root,kit,item) {
     ...view,
     set(v) { n=v; walk.set(tamed(v,160,MOST)); },
     update(t,dt) {
-      glowBack(); const now=walk.step(dt), big=n>160?n:now, want=n?1.05+26.5*big/(big+82):7, before=len; len+=(want-len)*glide(dt,5); if (Math.abs(want-len)<.004) len=want;
+      glowBack(); const now=walk.step(dt), big=n>160?n:now, want=n?1.05+26.5*big/(big+82):3.8, before=len; len+=(want-len)*glide(dt,5); if (Math.abs(want-len)<.004) len=want;
       if (len!==before) rebuild();
       u.t.value=t; count=n?Math.max(1,Math.round(now)):0; u.lamps.value=count;
       const jut=chalk.jut.value*HEAD, key=count+'/'+len.toFixed(3), T=A+len+B;

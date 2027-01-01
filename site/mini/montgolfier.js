@@ -267,7 +267,7 @@ export function montgolfier(root,kit,item) {
   let want=idle, phase=0, high=0, first=true;
   return {
     height:8.1,width:5.6,dir:[0,2.0,10],look:[0,0,0],halo:'#ffb27a',
-    set(n) { want=n?4.55*n/(n+64)+.1:idle; },
+    set(n) { want=n?4.55*n/(n+200)+.1:idle; },
     update(t,dt) {
       const k=first?1:glide(dt,3.2); first=false;
       phase+=(want-phase)*k; high+=((want?1:0)-high)*k;

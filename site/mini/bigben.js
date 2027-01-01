@@ -225,7 +225,7 @@ export function bigben(root,kit) {
       const blur=smooth(2.2,5.2,wild); mist.opacity=.2*blur;
       ghosts.forEach((g,i)=>{ g.visible=blur>.02; g.rotation.z=touch+wide*((i+.5)/3+.12*Math.sin(t*31+i*2)); });
       // Duiven: eerst op de rand, daarna één voor één de lucht in, en het worden er steeds meer.
-      const fled=Math.min(5,Math.floor(5*smooth(.9,4.2,wild)+.2)), flock=Math.round(34*smooth(1.6,6.6,wild));
+      const fled=Math.min(5,Math.floor(5*smooth(.2,2.2,wild)+.2)), flock=Math.round(34*smooth(1.4,5.2,wild));
       sit.update(5-fled,(o,i)=>{ const [px,py]=perch[i]; o.position.set(px,py,py>5?.25:BACK+.24); o.scale.setScalar(.62); o.rotation.y=.5*Math.sin(i*2.7+1)+.35*Math.sin(t*.6+i*1.9); return ['#ffffff','#e6e9ff','#ffeede'][i%3]; });
       const path=(o,i)=>{ const q=t*(.5+.25*rnd(i+9))+i*2.4, r=2.9+1.5*rnd(i+3); o.position.set(Math.sin(q)*r,3.9+2.3*(rnd(i+17)-.5)+.35*Math.sin(q*1.7),BACK-T-.35+.2*Math.cos(q)); o.rotation.y=Math.cos(q)>0?Math.PI/2:-Math.PI/2; o.scale.setScalar(.5+.2*rnd(i+5)); };
       fly.update(flock,(o,i)=>{ path(o,i); return ['#ffffff','#dfe4f6','#ffe6cf'][i%3]; });

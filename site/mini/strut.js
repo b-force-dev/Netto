@@ -93,8 +93,8 @@ export function headlessHen(root,kit) {
     set(n) { walk.set(n); },
     update(t,dt) {
       const n=walk.step(dt); if (n!==drawn) { drawn=n; tally(n?Math.max(1,n):0); }
-      // Zij groeide echt: van klein kippetje tot flinke hen. Bij een heel hoge gok groeit ze het hok voorbij.
-      const L=Math.min(4.6,Math.log10(1+n)), fat=1+.2*Math.min(L,1.3)+.12*Math.max(0,L-1.3), size=1.85*(1+.12*Math.min(L,1.3)+.36*Math.max(0,L-1.3)**1.2);
+      // Zij groeide echt: van klein kippetje tot flinke hen, in één vloeiende lijn. Bij een heel hoge gok groeit ze het hok voorbij.
+      const L=Math.min(4.6,Math.log10(1+n)), fat=1+.656*(L/4.6)**.85, size=1.85*(1+1.665*(L/4.6)**1.6);
       const pace=1.15/Math.sqrt(size/1.85), rx=.62, rz=.42*Math.sqrt(size/1.85);
       place+=dt*pace*.55; step+=dt*pace*7.6;
       const a=place+5.5, mid=-3.1-.85*(size-1.85), x=mid+rx*Math.sin(a), z=2.75+rz*Math.cos(a)+.45*(size-1.85), vx=rx*Math.cos(a), vz=-rz*Math.sin(a);

@@ -83,7 +83,7 @@ export function indexFinger(root,kit,item) {
       day.visible=!out; space.all.visible=out; u.uNight.value=out?1:0; hemi.color.set(out?'#8ea6e8':'#b9dcf4'); hemi.groundColor.set(out?'#2c3c78':'#8f8266'); hemi.intensity=out?.9:1.25;
       // Waar de hand staat: eerst op de kade, later in het water ernaast, en ten slotte op de wereld.
       finger.visible=idle<.96; finger.scale.setScalar(h); finger.position.set(aside,out?1-.045*h:QUAY-smooth(9,22,s)*(QUAY+.4+.012*s),0); fence.visible=s<4.4; pier.position.y=-6.4*smooth(10,30,s); u.uHigh.value=smooth(900,7000,s*TIP); finger.rotation.y=FACE;
-      const hop=!out&&s>1.35?1:0; perch+=(hop-perch)*glide(dt,3); if (Math.abs(hop-perch)<.002) perch=hop;
+      const hop=!out&&s>.8?1:0; perch+=(hop-perch)*glide(dt,3); if (Math.abs(hop-perch)<.002) perch=hop;
       const zoom=Math.max(.01,Math.log(300/h)), ease=idle*idle*(3-2*idle), e=(Math.exp(zoom*ease)-1)/(Math.exp(zoom)-1);
       // Heel dichtbij is het water zo ver weg dat de diepte niet meer klopt; dan gaat het als eerste.
       // De meeuw staat naast het stompje te kijken, en verhuist naar de knokkels zodra hij daar past.

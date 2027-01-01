@@ -17,7 +17,7 @@ const YAW=.76, TINY=.8, DOWN=-MUD*20.4, SUN=V(-.50,.17,-1).normalize(), mix=(a,b
 // Water per macht van tien: boven, midden, onder, hoe troebel, licht van boven, en de kleur van het slik.
 const TINTS=[
   [0,'#0e4a72','#082c47','#031320',.0140,.00,'#968d7a'],
-  [2,'#0e4a72','#082c47','#031320',.0140,.00,'#968d7a'],
+  [2.6,'#0e4a72','#082c47','#031320',.0140,.00,'#968d7a'],
   [3,'#0f5878','#083448','#03141f',.0145,.05,'#9a907c'],
   [4,'#2a9dbd','#0d5f82','#06304a',.0115,.45,'#c2b490'],
   [4.7,'#7fe0e4','#2ea6c0','#14708a',.0080,1.0,'#ead9ab'],
@@ -207,7 +207,7 @@ export function wreck(root,kit,item) {
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const lg=Math.log10(Math.max(1,n)), go=(key,to,speed)=>{ s[key]+=(to-s[key])*glide(dt,speed); if (Math.abs(to-s[key])<.0015) s[key]=to; };
-      go('l',lg,4); go('on',n?1:0,3.2); go('dry',lg>5.02?1:0,3.4); const l=s.l, dry=s.dry, rise=smooth(2.0,4.15,l)*(1-.93*dry), old=mix(l,1.75,dry);
+      go('l',lg,4); go('on',n?1:0,3.2); go('dry',lg>5.02?1:0,3.4); const l=s.l, dry=s.dry, rise=smooth(2.6,4.15,l)*(1-.93*dry), old=mix(l,1.75,dry);
       let i=1; while (i<TINTS.length-1&&TINTS[i][0]<l) i++; const a=TINTS[i-1], b=TINTS[i], q=clamp((l-a[0])/(b[0]-a[0])), ray=mix(a[5],b[5],q)*(1-dry);
       U.uTop.value.copy(a[1]).lerp(b[1],q); U.uMid.value.copy(a[2]).lerp(b[2],q); U.uLow.value.copy(a[3]).lerp(b[3],q); U.uSand.value.copy(a[6]).lerp(b[6],q);
       U.uTime.value=t; U.uRay.value=ray; U.uDry.value=dry; U.uAge.value=old; U.uRust.value=clamp(.02+old/2.75); U.uSilt.value=clamp(.10+old/3); U.uLife.value=clamp((l-.7)/2.9)*(1-dry); U.uReef.value=rise; U.uCity.value=smooth(5.35,5.98,l)*dry;

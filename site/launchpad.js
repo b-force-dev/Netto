@@ -216,7 +216,7 @@ export function floodlight(scene, at = 0) {
 }
 
 /* ---------- de wereld ---------- */
-const SIZE = [[0, .72], [.3, 1.36], [.7, 3.1], [1.3, 5.7], [1.6, 6.9], [2.045, 8.9], [2.5, 9.5], [3, 9.9], [6, 10.1]]; // tiendemachten van de gok, hoogte in beeld
+const SIZE = [[0, .72], [.3, 1.36], [.7, 3.1], [1.3, 5.7], [3, 9.9], [6, 10.2]]; // tiendemachten van de gok, hoogte in beeld
 const drawn = n => { const x = Math.log10(Math.max(1, n)); let i = 1; while (i < SIZE.length - 1 && SIZE[i][0] < x) i++; const [a, b] = [SIZE[i - 1], SIZE[i]]; return a[1] + (b[1] - a[1]) * clamp((x - a[0]) / (b[0] - a[0])); };
 const EMPTY = 9.4, FOOT = .15, O = new THREE.Object3D();
 export class LaunchWorld {
@@ -273,10 +273,10 @@ export class LaunchWorld {
     if (!this.h || still) this.h = empty ? 0 : goal || 1e-6;
     if (!empty) this.h += (goal - this.h) * k(7);
     this.up += ((empty ? EMPTY : drawn(n)) - this.up) * k(5); this.life += ((empty ? 0 : 1) - this.life) * k(empty ? 12 : 6);
-    const metres = Math.exp(this.h), s = this.s = this.up / metres, all = this.set_.all, q = this.up / TALL, base = FOOT + GROUND * q;
+    const metres = Math.exp(this.h), s = this.s = this.up / metres * clamp((metres / 30) ** .22, .4, 4), all = this.set_.all, q = this.up / TALL, base = FOOT + GROUND * q;
     all.scale.setScalar(q); all.position.set(0, base, 0);
     this.launch(dt, still); this.tip = base + this.up;
-    // Alles op ware grootte krimpt als de raket groeit. Een plant wijkt als hij niet meer tussen zijn buren past.
+    // Alles ernaast krimpt als de raket groeit, maar groeit zelf ook een beetje mee: zo verraadt een palm of busje de maat niet. Een plant wijkt als hij niet meer tussen zijn buren past.
     const life = this.life; if (this.last !== s * 1e6 + life) {
       this.last = s * 1e6 + life;
       for (const { m, group, wide, shapes } of this.green) { m.visible = life > .01 && s > 1e-4; if (!m.visible) continue; let i = 0; m.geometry = shapes[Math.min(shapes.length - 1, s > .16 ? 0 : s > .03 ? 1 : 2)]; for (const p of group) { const fit = 1 - smooth(p.room * .78, p.room * 1.12, wide * s), free = Math.hypot(p.x - .4, p.z) > 47 * q + .4 ? 1 : 0; const big = s * p.big * fit * free * life * (p.room < 2 ? smooth(.012, .034, s) : 1); if (big < 5e-4) continue; O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.turn, 0); O.scale.setScalar(big); O.updateMatrix(); m.setMatrixAt(i++, O.matrix); } m.count = i; m.visible = i > 0; m.instanceMatrix.needsUpdate = true; }
@@ -284,7 +284,7 @@ export class LaunchWorld {
     }
     this.cold.uniforms.time.value = this.low.uniforms.time.value = this.sky.time.value = this.water.uniforms.time.value = t; this.beams.aim(t);
     // Wolken hangen op zevenhonderd meter; wie veel hoger gokt, ziet ze als een laag onder zich.
-    const lg = empty ? 0 : this.h / Math.LN10, up = smooth(2.55, 2.95, lg) * life, far = smooth(3.2, 5.4, lg) * life; this.clouds.visible = up > .01; this.puffs.uniforms.power.value = up; this.clouds.position.set(still ? 0 : Math.sin(t * .04) * .7, Math.max(1.5, Math.min(8, 700 * s)), 0); this.clouds.scale.setScalar(1);
+    const lg = empty ? 0 : this.h / Math.LN10, up = smooth(2.55, 2.95, lg) * life, far = smooth(3.2, 5.4, lg) * life; this.clouds.visible = up > .01; this.puffs.uniforms.power.value = up; this.clouds.position.set(still ? 0 : Math.sin(t * .04) * .7, Math.max(1.5, Math.min(8, 700 * this.up / metres)), 0); this.clouds.scale.setScalar(1);
     this.sky.high.value = far * .92; this.sky.size.value = .0135 + .062 * smooth(4, 6, lg) * life; this.beams.power.value = 1 - .8 * far;
   }
   view() {

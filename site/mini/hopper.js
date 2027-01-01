@@ -84,8 +84,8 @@ export function hopper(root) {
 
   const s={ l:0,on:0,fog:1,pos:0 }; let n=0, first=true, p=0, way=1, wait=0, fresh=false, gap=0, slim=0;
   const at=V(), ahead=V(), q=V(), eye=V(0,40,80), A=V(), B=V(), M=V();
-  /* De vlucht duurt echt zo lang als de gok, tot een minuut. Daarboven gaat hij sneller, anders zie je hem nooit aankomen. */
-  const time=()=>n<=60?Math.max(1,n):60-34*(1-Math.exp(-Math.log10(n/60)));
+  /* De vlucht duurt echt zo lang als de gok, tot ruim drie minuten. Daarboven gaat hij sneller, anders zie je hem nooit aankomen. */
+  const time=()=>n<=200?Math.max(1,n):200-150*(1-Math.exp(-Math.log10(n/200)*3));
   const path=(k,out)=>{ // van strook naar strook, met een boog; hoog en ver bij een lange vlucht
     A.set(0,TOP,EDGE+9); B.set(0,TOP,EDGE-9).applyMatrix4(over.matrixWorld); const far=A.distanceTo(B), top=mix(Math.min(170,2.4+far*.085),far*.03,u.space.value); M.lerpVectors(A,B,k); const e=smooth(0,1,Math.min(1,k/.42))*smooth(0,1,Math.min(1,(1-k)/.42)); return out.copy(M).setY(M.y+top*(far<60?Math.sin(Math.PI*k):e)); };
   lens(scene,{ near:.8,far:120000,
