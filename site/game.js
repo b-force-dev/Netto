@@ -518,11 +518,12 @@ export async function play(key, puzzle) {
     // Je eigen record is leuker om te horen dan een vast zinnetje.
     const when = read('result.daily.' + key)?.when, earlier = practice ? [] : results('daily').filter(r => r.key !== key && r.when < when);
     const best = earlier.length > 2 && result.score >= 60 && result.score < 100 && earlier.every(r => r.score < result.score);
+    const usual = earlier.length > 2 ? `<span>${t('Je gemiddelde', 'Your average')} <b>${Math.round(earlier.reduce((sum, r) => sum + r.score, 0) / earlier.length)}</b></span>` : '';
     const praise = best ? t('Je beste tot nu toe', 'Your best so far') : result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
       : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
         : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
     $('#say').innerHTML = `<b aria-label="${tr('# out of 100', result.score)}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
-      <span id="others">${(versus || [praise]).map(line => `<span>${esc(line)}</span>`).join('')}</span>`;
+      <span id="others">${versus ? versus.map(line => `<span>${esc(line)}</span>`).join('') : `<span>${praise}</span>${usual}`}</span>`;
     if (current.fresh) countUp($('#say i'), result.score);
     body.classList.toggle('fresh', Boolean(current.fresh));
     tiles.forEach((tile, i) => {

@@ -189,10 +189,10 @@ function statistics(page) {
   const count = data.length;
   const figureList = [
     [t('Gespeeld','Played'),count],
-    [t('Gemiddeld','Average'),count ? Math.round(data.reduce((sum,r) => sum+r.score,0)/count) : 0],
-    [t('Beste score','Best score'),Math.max(...data.map(r => r.score))],
+    count > 1 && [t('Gemiddeld','Average'),count ? Math.round(data.reduce((sum,r) => sum+r.score,0)/count) : 0],
+    count > 1 && [t('Beste score','Best score'),Math.max(...data.map(r => r.score))],
     [t('Precies goed','Spot on'),all.filter(g => g.ratio === 1).length],
-  ];
+  ].filter(Boolean);
   // Dezelfde grafiek als na een Daily, maar dan met al je eigen scores.
   const bands = Array(10).fill(0);
   for (const { score } of data) bands[Math.min(9,Math.floor(score/10))]++;
