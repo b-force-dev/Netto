@@ -31,15 +31,15 @@ function shade(x,y,z) {
   if (x>-1.0&&x<-.30&&w>.82&&y>.30&&y<.58) return DARK;
   return BODY;
 }
-function build() {
+function* build() {
   const f=body(), X=50, Y=22, Z=22, at=(i,j,k)=>[(i-(X-1)/2)*P,.115+j*H+H/2,(k-(Z-1)/2)*P], solid=new Uint8Array(X*Y*Z), id=(i,j,k)=>i+X*(j+Y*k), full=(i,j,k)=>i>=0&&j>=0&&k>=0&&i<X&&j<Y&&k<Z&&solid[id(i,j,k)];
-  for (let k=0; k<Z; k++) for (let j=0; j<Y; j++) for (let i=0; i<X; i++) solid[id(i,j,k)]=f.distance(...at(i,j,k))<.012?1:0;
+  for (let k=0; k<Z; k++) { for (let j=0; j<Y; j++) for (let i=0; i<X; i++) solid[id(i,j,k)]=f.distance(...at(i,j,k))<.012?1:0; if (k%3===2) yield; }
   const bricks=[], studs=[], used=new Uint8Array(solid.length);
   const skin=(i,j,k)=>full(i,j,k)&&!(full(i+1,j,k)&&full(i-1,j,k)&&full(i,j+1,k)&&full(i,j-1,k)&&full(i,j,k+1)&&full(i,j,k-1));
-  for (let j=0; j<Y; j++) for (let k=0; k<Z; k++) for (let i=0; i<X; i++) {
+  for (let j=0; j<Y; j++) { if (j%6===0) yield; for (let k=0; k<Z; k++) for (let i=0; i<X; i++) {
     if (used[id(i,j,k)]||!skin(i,j,k)) continue; const c=shade(...at(i,j,k)), most=1+Math.floor(rnd(i*3+j*17+k*31)*4); let n=1; while (n<most&&i+n<X&&skin(i+n,j,k)&&!used[id(i+n,j,k)]&&shade(...at(i+n,j,k))===c) n++;
     for (let q=0; q<n; q++) { used[id(i+q,j,k)]=1; if (!full(i+q,j+1,k)) { const [x,y,z]=at(i+q,j,k); studs.push([x,y+H/2,z,c]); } } const [x,y,z]=at(i,j,k); bricks.push([x+(n-1)*P/2,y,z,n,c]);
-  }
+  } }
   return { bricks,studs };
 }
 const jitter=(c,i)=>{ const k=.90+.18*rnd(i*7+3); return new THREE.Color(c).multiplyScalar(k); };
@@ -61,7 +61,7 @@ const loose=()=>{ const L=[[new THREE.BoxGeometry(P*3,H*2.6,P*2),'#ffffff']]; fo
 const LOOSE=[BODY,HOT,'#fff1dc','#262b38',BODY,'#f2b430'];
 
 // De losse onderdelen voor het beeld: stenen [x,y,z,noppen,kleur], noppen [x,y,z,kleur], vaste delen, wiel en vliegend steentje.
-export const brickModel=slow(function*() { const b=build(); yield; const e=extras(); yield; const w=wheel(); yield; return { ...b,extras:e,wheel:w,loose:loose(),frame:frame() }; });
+export const brickModel=slow(function*() { const b=yield* build(); yield; const e=extras(); yield; const w=wheel(); yield; const l=loose(), q=frame(); return { ...b,extras:e,wheel:w,loose:l,frame:q }; });
 export { AXLE, WHEEL, LOOSE, jitter, P, H };
 // Wat er onder de steentjes zit: bodem, motorblok, twee stoelen en een stuur.
 function frame() {

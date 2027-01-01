@@ -8,7 +8,7 @@ import { tau } from './kit.js';
 // Panelen: [x, y, breed, hoog] op het schilderdoek van 2048 bij 1400.
 const ART={ mary:[20,20,330,640], king:[370,20,400,720], john:[790,20,330,640], lamb:[20,770,1100,560], sing:[1150,20,430,560], play:[1600,20,430,560], ride:[1150,600,205,560], judge:[1370,600,205,560], walk:[1600,600,205,560], pilgrim:[1820,600,205,560] };
 
-function paint() {
+function* paint() {
   const c=document.createElement('canvas'); c.width=2048; c.height=1400;
   const x=c.getContext('2d'); let seed=1; const r=()=>rnd(seed++);
   const grad=(y0,y1,...s)=>{ const g=x.createLinearGradient(0,y0,0,y1); s.forEach((q,i)=>g.addColorStop(i/(s.length-1),q)); return g; };
@@ -38,15 +38,15 @@ function paint() {
     x.fillStyle='#f1c55a'; x.fillRect(w*.47,h*.42,w*.06,h*.5); oval(w/2,h*.455,30,30,'#f7dc8c'); oval(w/2,h*.455,17,17,'#2b6a8c'); head(w/2,h*.275,45,'#5b3820'); oval(w/2,h*.325,31,30,'#5b3820'); oval(w/2,h*.297,24,15,'#e4b48a');
     x.fillStyle='#f6d274'; x.beginPath(); x.moveTo(w/2-44,h*.235); x.quadraticCurveTo(w/2-46,h*.15,w/2,h*.115); x.quadraticCurveTo(w/2+46,h*.15,w/2+44,h*.235); x.fill(); x.strokeStyle='#a33a2a'; x.lineWidth=5; for (const q of [.22,.19,.16]) { x.beginPath(); x.moveTo(w/2-42,h*q); x.lineTo(w/2+42,h*q); x.stroke(); }
     oval(w*.3,h*.56,20,15,'#e9bd94'); oval(w*.7,h*.56,20,15,'#e9bd94'); x.strokeStyle='#f6dc90'; x.lineWidth=8; x.beginPath(); x.moveTo(w*.72,h*.36); x.lineTo(w*.7,h*.86); x.stroke(); oval(w*.722,h*.35,14,14,'#fff2c0'); arch(w,h); });
-  inside(ART.mary,(w,h)=>{ brocade(w,h,'#7a2b2f','#451518'); tiles(w,h,h*.9); halo(w/2,h*.28,88); robe(w/2,h*.37,w*.86,h*.6,'#2857a8','#0f2458','#e9bf5c'); head(w*.5,h*.3,40,'#b8772e'); x.fillStyle='#f3cc68'; x.fillRect(w/2-40,h*.215,80,16); for (let i=0; i<5; i++) oval(w/2-36+i*18,h*.205,8,11,['#fff','#e2504a','#ffe6a0'][i%3]);
+  yield; inside(ART.mary,(w,h)=>{ brocade(w,h,'#7a2b2f','#451518'); tiles(w,h,h*.9); halo(w/2,h*.28,88); robe(w/2,h*.37,w*.86,h*.6,'#2857a8','#0f2458','#e9bf5c'); head(w*.5,h*.3,40,'#b8772e'); x.fillStyle='#f3cc68'; x.fillRect(w/2-40,h*.215,80,16); for (let i=0; i<5; i++) oval(w/2-36+i*18,h*.205,8,11,['#fff','#e2504a','#ffe6a0'][i%3]);
     x.fillStyle='#8c2f2b'; x.fillRect(w*.36,h*.57,w*.28,h*.09); x.fillStyle='#fbf0d3'; x.fillRect(w*.37,h*.56,w*.125,h*.08); x.fillRect(w*.505,h*.56,w*.125,h*.08); arch(w,h); });
-  inside(ART.john,(w,h)=>{ brocade(w,h,'#7a2b2f','#451518'); tiles(w,h,h*.9); halo(w/2,h*.28,88); robe(w/2,h*.37,w*.86,h*.6,'#2f7a46','#113a20','#e9bf5c'); head(w*.5,h*.3,40,'#4a2d1b'); oval(w/2,h*.348,27,27,'#4a2d1b'); oval(w/2,h*.325,19,11,'#dfad82'); oval(w*.66,h*.5,17,14,'#e9bd94'); x.fillStyle='#fbf0d3'; x.fillRect(w*.3,h*.6,w*.34,h*.08); arch(w,h); });
+  yield; inside(ART.john,(w,h)=>{ brocade(w,h,'#7a2b2f','#451518'); tiles(w,h,h*.9); halo(w/2,h*.28,88); robe(w/2,h*.37,w*.86,h*.6,'#2f7a46','#113a20','#e9bf5c'); head(w*.5,h*.3,40,'#4a2d1b'); oval(w/2,h*.348,27,27,'#4a2d1b'); oval(w/2,h*.325,19,11,'#dfad82'); oval(w*.66,h*.5,17,14,'#e9bd94'); x.fillStyle='#fbf0d3'; x.fillRect(w*.3,h*.6,w*.34,h*.08); arch(w,h); });
   const choir=(w,h,organ)=>{ x.fillStyle=grad(0,h,'#7fb4d8','#d7e6e4'); x.fillRect(0,0,w,h); tiles(w,h,h*.86); const cols=['#b8322c','#d8a040','#2f6a4c','#8c4a8a','#e8d8b8','#2f5a98','#c2643a'];
     if (organ) for (let i=0; i<11; i++) { x.fillStyle=i%2?'#d5dbe0':'#aab6c2'; x.fillRect(w*.08+i*17,h*(.26+i*.012),14,h*.4); }
     for (const [row,many,q] of [[.3,5,25],[.42,4,29],[.56,3,34]]) for (let i=0; i<many; i++) { const px=w*(organ?.42+.52*(i+.5)/many:.08+.84*(i+.5)/many), py=h*(row+.012*Math.sin(i*2)); if (organ&&i===0&&many===5) continue; robe(px,py+q*.8,q*4.4,h*.5,cols[(i*2+many)%7],'#3a1618','#f0c860'); head(px,py,q,'#dba545'); x.fillStyle='#f6d274'; x.fillRect(px-q,py-q*.95,q*2,q*.26); }
     if (organ) { robe(w*.42,h*.5,w*.5,h*.48,'#2a2148','#120c26','#f0c860'); head(w*.42,h*.45,36,'#e0ac50'); x.fillStyle='#8a5526'; x.fillRect(w*.06,h*.65,w*.26,h*.28); x.fillStyle='#fbf3dc'; x.fillRect(w*.07,h*.63,w*.27,h*.028); } else { x.fillStyle='#7a4a20'; x.fillRect(w*.3,h*.66,w*.4,h*.27); x.fillStyle='#fbf0d3'; x.beginPath(); x.moveTo(w*.26,h*.6); x.lineTo(w*.74,h*.6); x.lineTo(w*.7,h*.69); x.lineTo(w*.3,h*.69); x.fill(); } arch(w,h); };
-  inside(ART.sing,(w,h)=>choir(w,h,false)); inside(ART.play,(w,h)=>choir(w,h,true));
-  inside(ART.lamb,(w,h)=>{
+  yield; inside(ART.sing,(w,h)=>choir(w,h,false)); yield; inside(ART.play,(w,h)=>choir(w,h,true));
+  yield; inside(ART.lamb,(w,h)=>{
     land(w,h,['#4f93c8','#a9d0dc','#f5e8bd'],['#5f9a4c','#3f7d3c','#2f6231']); towers(w,h*.36,60); for (let i=0; i<15; i++) if (Math.abs(i-7)>1) tree(w*(i+.5)/15,h*(.44+.02*(i%3)),52);
     // Stralen en de duif.
     for (let i=0; i<25; i++) { const a=Math.PI*(i+.5)/25; x.strokeStyle='rgba(255,226,130,.6)'; x.lineWidth=3.5; x.beginPath(); x.moveTo(w/2+Math.cos(a)*46,h*.09+Math.sin(a)*46); x.lineTo(w/2+Math.cos(a)*560,h*.09+Math.sin(a)*330); x.stroke(); }
@@ -65,19 +65,19 @@ function paint() {
   const riders=(w,h,k)=>{ land(w,h,['#4f93c8','#c9dfdc'],['#8a9a58','#6f6a3c','#5a4a2c']); x.fillStyle='#a59a88'; x.beginPath(); x.moveTo(k?w:0,h*.42); x.lineTo(k?w*.5:w*.5,h*.4); x.lineTo(k?w*.75:w*.25,h*.13); x.lineTo(k?w:0,h*.08); x.fill(); tree(w*(k?.2:.82),h*.42,60);
     for (const [px,py,q,horse,coat] of [[.66,.42,20,'#6b4226','#2f5a98'],[.3,.45,22,'#3f2a1c','#b8322c'],[.6,.56,27,'#f1e9da',k?'#2f7a46':'#c8ccd4'],[.3,.62,29,k?'#8a5a34':'#f4eee2',k?'#7a2a34':'#3a5a9a']]) { const X=w*px, Y=h*py; for (const l of [-1,1]) { x.fillStyle=horse; x.fillRect(X+l*q*1.0-q*.24,Y+q*3.2,q*.48,q*4.2); } oval(X,Y+q*3,q*1.75,q*1.75,horse); oval(X+q*.95,Y+q*1.9,q*.62,q*1.6,horse,-.35); oval(X+q*1.32,Y+q*2.1,q*.44,q*1.15,horse,.15); robe(X-q*.2,Y+q*.6,q*2.9,q*3.3,coat,'#24141c','#e9bf5c'); head(X-q*.2,Y,q*.72,'#5a3820'); x.fillStyle=k?'#3a2430':'#c9d0d8'; x.beginPath(); x.ellipse(X-q*.2,Y-q*.6,q*1.05,q*.5,0,Math.PI,0); x.fill(); }
     if (!k) for (const p of [.24,.5,.8]) { x.fillStyle='#8a6a3a'; x.fillRect(w*p,h*.1,4,h*.36); x.fillStyle=['#e8e0d0','#c42a24','#e8b040'][Math.round(p*3)%3]; x.beginPath(); x.moveTo(w*p+4,h*.1); x.lineTo(w*p+48,h*.13); x.lineTo(w*p+4,h*.18); x.fill(); } };
-  inside(ART.judge,(w,h)=>riders(w,h,0)); inside(ART.ride,(w,h)=>riders(w,h,1));
+  yield; inside(ART.judge,(w,h)=>riders(w,h,0)); yield; inside(ART.ride,(w,h)=>riders(w,h,1));
   const walkers=(w,h,k)=>{ land(w,h,['#4f93c8','#c9dfdc'],['#7f9a52','#5c7a3c','#6a5532']); tree(w*.25,h*.4,82); tree(w*.75,h*.38,96,'#48702f'); if (k) { x.fillStyle='#6a4a2c'; x.fillRect(w*.46,h*.12,8,h*.28); for (let i=0; i<9; i++) oval(w*.48+Math.cos(i/9*tau)*26,h*.13+Math.sin(i/9*tau)*15,20,6,'#4f8a42',i/9*tau); }
     for (let i=0; i<9; i++) { const row=Math.floor(i/3), q=17+row*4, X=w*(.2+.3*(i%3)+.05*(row%2)), Y=h*(.44+.13*row); robe(X,Y+q*.6,q*3.6,h*.42,['#7a5a38','#4a3a2c','#9a8462','#a33a2a','#5a6a7a'][(i*2+k)%5],'#22140e'); head(X,Y,q*.8,['#cfc6b4','#5a3820','#8a7a68'][i%3]); if (k&&i===6) { robe(X,Y+q*.6,q*4.4,h*.5,'#c42a24','#5a0c10'); head(X,Y,q,'#5a3820'); } if (i%3===0) { x.strokeStyle='#8a5f30'; x.lineWidth=5; x.beginPath(); x.moveTo(X+q*1.6,Y-q); x.lineTo(X+q*1.9,Y+h*.36); x.stroke(); } } };
-  inside(ART.walk,(w,h)=>walkers(w,h,0)); inside(ART.pilgrim,(w,h)=>walkers(w,h,1));
+  yield; inside(ART.walk,(w,h)=>walkers(w,h,0)); yield; inside(ART.pilgrim,(w,h)=>walkers(w,h,1));
   // Oud vernis: warmer, met donkere randen.
-  x.globalCompositeOperation='multiply'; x.fillStyle='#f3dfb4'; x.fillRect(0,0,2048,1400); x.globalCompositeOperation='source-over';
+  yield; x.globalCompositeOperation='multiply'; x.fillStyle='#f3dfb4'; x.fillRect(0,0,2048,1400); x.globalCompositeOperation='source-over';
   for (const [px,py,w,h] of Object.values(ART)) for (const [a,b,X,Y,W,H] of [[[0,py],[0,py+22],px,py,w,22],[[px,0],[px+16,0],px,py,16,h]]) { const g=x.createLinearGradient(...a,...b); g.addColorStop(0,'rgba(30,14,6,.55)'); g.addColorStop(1,'rgba(30,14,6,0)'); x.fillStyle=g; x.fillRect(X,Y,W,H); }
   const map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=8; return map;
 }
 // Panelen op het altaarstuk: [naam, x, y, breed, hoog]; de vleugels hangen aan hun binnenrand.
 export const CENTRE=[['mary',-1.62,3.95,1.36,2.64],['king',0,4.12,1.66,2.99],['john',1.62,3.95,1.36,2.64],['lamb',0,1.27,4.6,2.34]];
 export const WING=k=>[[k?'play':'sing',1.17,3.72,2.1,2.18],[k?'walk':'ride',.6,1.27,.96,2.34],[k?'pilgrim':'judge',1.74,1.27,.96,2.34]];
-export const painting=slow(function*() { yield; return paint(); });
+export const painting=slow(function*() { return yield* paint(); });
 // Het stuk van het doek dat bij een paneel hoort.
 export function panel(key,w,h) { const g=new THREE.PlaneGeometry(w,h), uv=g.attributes.uv, [x,y,W,H]=ART[key]; for (let i=0; i<4; i++) uv.setXY(i,(x+uv.getX(i)*W)/2048,1-(y+(1-uv.getY(i))*H)/1400); return g; }
 /* Gouden lijst met verstek: het profiel [naar buiten, naar voren] loopt rond een vlak van w bij h. */

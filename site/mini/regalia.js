@@ -16,11 +16,11 @@ const cross=(q,w=.10)=>[[-w*.35,w*.35],[-w,q],[w,q],[w*.35,w*.35],[q,w],[q,-w],[
 // Een lelie: een spits middenblad, twee omkrullende zijbladen en een bandje.
 const lily=()=>join([[orb(0,.20,0,.085,.25,.045,undefined,14),'#ffffff'],...[-1,1].flatMap(s=>[[orb(s*.12,.10,0,.055,.15,.040,[0,0,-s*.62],12),'#ffffff'],[orb(s*.215,.13,0,.050,.055,.040,undefined,10),'#ffffff'],[orb(s*.09,-.13,0,.035,.09,.035,[0,0,s*.7],10),'#ffffff']]),[new THREE.BoxGeometry(.24,.055,.10).translate(0,-.03,0),'#ffffff'],[orb(0,-.15,0,.045,.10,.035,undefined,10),'#ffffff']]);
 
-export function crown(signs) {
+export function* crown(signs) {
   const gold=[], soft=[], gems=[], curve=new THREE.CatmullRomCurve3(ARCH.map(([r,y])=>new THREE.Vector3(0,y,r)));
   gold.push([lathe([[.93,.30],[1.0,.30],[1.05,.33],[1.05,.37],[1.0,.40],[.995,.66],[1.05,.69],[1.05,.73],[1.0,.76],[.93,.76]],96),'#ffffff']);
   for (let i=0; i<4; i++) {
-    const a=i*tau/4, b=a+tau/8;
+    yield; const a=i*tau/4, b=a+tau/8;
     gold.push([turned(bent(relief(cross(.185),.05,.018).translate(0,.985,0),1.0),a),'#ffffff'],[turned(lily().translate(0,.985,1.02),b),'#ffffff']);
     gems.push([turned(orb(0,.985,1.06,.062,.062,.04,undefined,12),a),i%2?'#0b3fb0':'#c10f2c']); for (const [x,y] of [[0,.13],[0,-.13],[.13,0],[-.13,0]]) soft.push([turned(bead(x,.985+y,1.045,.024),a),'#fff6e6',{ gloss:.7 }]);
     gems.push([turned(orb(0,1.15,1.055,.036,.052,.03,undefined,10),b),'#0f8a55']);
@@ -28,7 +28,8 @@ export function crown(signs) {
     const n=22, w=.085, pos=[], idx=[], T=new THREE.Vector3(), P=new THREE.Vector3(); for (let j=0; j<=n; j++) { curve.getPoint(j/n,P); curve.getTangent(j/n,T); const ny=T.z, nz=-T.y, W=w*(1-.35*j/n); for (const [x,o] of [[-1,-.02],[-.8,.03],[.8,.03],[1,-.02]]) pos.push(x*W,P.y-ny*o,P.z-nz*o); if (j<n) for (let k=0; k<4; k++) { const p=j*4+k, q=j*4+(k+1)%4; idx.push(p,p+4,q,q,p+4,q+4); } if (j%2===1&&j<n-1) soft.push([turned(bead(0,P.y-ny*.045,P.z-nz*.045,.040),a),'#fff6e6',{ gloss:.7 }]); }
     const band=new THREE.BufferGeometry(); band.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); band.setIndex(idx); band.computeVertexNormals(); gold.push([turned(band,a),'#ffffff']); for (const s of [-1,1]) { const e=new THREE.CatmullRomCurve3(curve.getPoints(12).map((p,j)=>new THREE.Vector3(s*w*(1-.35*j/12),p.y,p.z))); gold.push([turned(new THREE.TubeGeometry(e,22,.020,6),a),'#ffffff']); }
   }
-  for (let i=0; i<52; i++) for (const y of [.35,.71]) soft.push([bead(S(i*tau/52)*1.055,y,K(i*tau/52)*1.055,.028,7),'#fff6e6',{ gloss:.7 }]);
+  yield; for (let i=0; i<52; i++) for (const y of [.35,.71]) soft.push([bead(S(i*tau/52)*1.055,y,K(i*tau/52)*1.055,.028,7),'#fff6e6',{ gloss:.7 }]);
+  yield;
   // Op de band: grote stenen in een gouden kas, of op het startscherm de rekentekens.
   for (let i=0; i<12; i++) { const a=(i+.5)*tau/12, big=i%2; if (signs) { // tekens van saffier en robijn, in een gouden kas
       const m='×÷+−'[(i+1)%4], c=i%2?'#0b3fb0':'#c10f2c', bar=(w,h,r=0)=>gems.push([turned(new THREE.BoxGeometry(w,h,.07).rotateZ(r).translate(0,.53,1.015),a),c]); if (m==='×') { bar(.24,.066,.785); bar(.24,.066,-.785); } else { bar(.23,.066); if (m==='+') bar(.066,.23); if (m==='÷') for (const s of [-1,1]) gems.push([turned(orb(0,.53+s*.088,1.02,.036,.036,.045,undefined,10),a),c]); } continue; }
@@ -36,12 +37,14 @@ export function crown(signs) {
   // Bol en kruis bovenop.
   gold.push([orb(0,2.0,0,.17,.17,.17,undefined,24),'#ffffff'],[new THREE.TorusGeometry(.172,.018,8,32).rotateX(Math.PI/2).translate(0,2.0,0),'#ffffff'],[new THREE.TorusGeometry(.172,.018,8,24,Math.PI).translate(0,2.0,0),'#ffffff'],[relief(cross(.145,.075),.05,.016).translate(0,2.34,0),'#ffffff']);
   gems.push([orb(0,2.34,.035,.045,.045,.03,undefined,10),'#0b3fb0']); for (const [x,y] of [[0,.175],[.175,0],[-.175,0]]) soft.push([bead(x,2.34+y,0,.036),'#fff6e6',{ gloss:.7 }]);
+  yield;
   // Fluwelen muts: bolt op tussen de bogen, met een diepe vouw eronder.
   const cap=lathe([[.90,.55],[.96,.80],[1.0,1.05],[.99,1.30],[.90,1.52],[.72,1.68],[.48,1.76],[.22,1.77],[.0,1.74]].map(p=>p),96), P=cap.attributes.position, col=[]; for (let i=0; i<P.count; i++) { const x=P.getX(i), y=P.getY(i), z=P.getZ(i), a=Math.atan2(x,z), f=Math.abs(S(a*2)), k=(.86+.12*f**.6)+.018*S(a*22+y*3)*Math.max(0,1.2-y), lift=1+.03*f; P.setXYZ(i,x*k,y*lift-.02,z*k); const d=.42+.58*f**.7+.10*S(a*22+y*3)*Math.max(0,1.25-y); col.push(.33*d,.008*d,.035*d); } cap.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); cap.computeVertexNormals(); 
+  yield;
   // Hermelijn: een dikke witte rol met donkere staartjes.
   const fur=lathe([[.90,.0],[1.04,-.01],[1.13,.05],[1.165,.15],[1.13,.26],[1.03,.32],[.92,.33]],160), F=fur.attributes.position; for (let i=0; i<F.count; i++) { const x=F.getX(i), y=F.getY(i), z=F.getZ(i), k=1+.045*(noise(x*16+40,y*16+40,z*16+40)-.5)+.03*(noise(x*5+9,y*5+9,z*5+9)-.5); F.setXYZ(i,x*k,y,z*k); } fur.computeVertexNormals(); soft.push([fur,'#f6efe2']);
   for (let i=0; i<30; i++) { const a=(i+.5)*tau/30, y=i%2?.20:.10; soft.push([turned(place(new THREE.SphereGeometry(1,8,6),0,y,1.155,.022,.055,.018,[.25,0,.12]),a),'#17110f']); }
-  return { gold:join(gold),soft:join(soft),gems:join(gems),cap:join([[cap]]) };
+  yield; const G=join(gold); yield; const Q=join(soft); yield; return { gold:G,soft:Q,gems:join(gems),cap:join([[cap]]) };
 }
 
 // Kussen met een bies van gouden koord en kwasten aan de hoeken.
