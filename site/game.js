@@ -127,10 +127,11 @@ async function share(button, text) {
 }
 
 // De andere spelers komen soms later binnen. Hun plek is al vrij, dus er verschuift niets.
+// Wie bij de onderste helft zit, ziet alleen het gemiddelde.
 function showOthers(data) {
   const better = beaten(data), lines = [];
   if (Number.isFinite(data.average)) lines.push(`${t('Gemiddelde score', 'Average score')} <b>${data.average}</b>`);
-  if (better) lines.push(t(`Beter dan ${better}% van de spelers`, `Better than ${better}% of players`));
+  if (better >= 50) lines.push(t(`Beter dan ${better}% van de spelers`, `Better than ${better}% of players`));
   $('#others').innerHTML = lines.map(line => `<span>${line}</span>`).join('');
 }
 
