@@ -1,5 +1,5 @@
-/* Wat kreeg de studente voor haar ontwerp? De schoen staat op de tekentafel, op precies zoveel zilveren dollars als de gok.
-   Eén dollar: de schoen wiebelt op één munt. Boven de tweehonderd komen er bundels biljetten onder (honderd dollar per bundel), dan een trap van geld die de tafel en de kamer opslokt, en de schoen wordt goud. */
+/* Wat kreeg de studente voor haar ontwerp? De schoen staat op de tekentafel, met precies zoveel zilveren dollars als de gok.
+   Eén dollar: de schoen wiebelt op één munt. Een handvol ligt los voor de neus, daarna staat hij op vier torens die snel de hoogte in gaan. Boven de tweehonderd komen er bundels biljetten onder (honderd dollar per bundel), dan een trap van geld die de tafel en de kamer opslokt, en de schoen wordt goud. */
 import * as THREE from 'three';
 import { V, clamp, rnd } from '../worlds.js';
 import { glide } from './flow.js';
@@ -9,8 +9,8 @@ import { AIM, DESK, FLOOR, GLEAM, HEAD, HIGH, NOTE, bundle, coin, silver, studio
 import { runner } from './runner.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, COINS=200, EXACT=5, [NW,NH,ND]=NOTE, GX=16.1, GZ=6.95, MOST=9000;
-// Tien torentjes onder de zool; de voorste steken uit, zodat je de munten ziet.
-const TOWER=[[-10.8,5.4],[10.6,5.6],[0,5.0],[-5.4,-4.9],[5.6,-5.2],[5.4,5.8],[-5.5,5.1],[11.0,-4.4],[-11.0,-4.2],[0,-5.0]];
+// Vier torens onder de zool; de voorste steken uit, zodat je de munten ziet. LOOSE: waar de eerste munten los liggen.
+const TOWER=[[-9.6,5.6],[10.2,5.8],[10.4,-4.6],[-10.2,-4.4]], LOOSE=[[1.5,14.2],[-5.0,13.4],[8.0,13.0],[-11.4,14.4],[14.2,14.8],[-1.8,19.8],[5.0,19.4],[-8.4,20.2],[11.4,20.4],[1.8,25.2],[-5.2,25.6]];
 // Hoeveel lagen een plek achterloopt op het midden. flat: hoe groot de vlakke top is.
 const lag=(x,z,flat=1)=>.10*Math.max(0,Math.abs(x)-16.2*flat)+.13*Math.max(0,Math.abs(z)-7.1*flat);
 const FIELD=(()=>{ const L=[]; for (let i=-5; i<5; i++) for (let j=-2; j<6; j++) { const x=(i+.5)*GX, z=(j+.5)*GZ; if (Math.abs(x)>DESK[0]-9||x<-30&&z<-3||x>30&&z<-3) continue; L.push([x,z,lag(x,z)+.4*rnd(i*7+j*31+99)*(lag(x,z)>0?1:0)]); } return L; })();
@@ -24,12 +24,11 @@ export function logoFee(root,kit,item) {
   const room=studio(root,uTime), stand=kit.group(root), rock=kit.group(stand), shoe=runner(rock,uGold,GLEAM,item.signs); shoe.position.x=0; shoe.children.forEach(m=>shadows(m.material));
   const metal=silver(), money=new THREE.InstancedMesh(coin(),metal,COINS); money.castShadow=money.receiveShadow=true; money.frustumCulled=false; money.count=0; stand.add(money);
   const B=bundle(), cash=new THREE.InstancedMesh(B.geo,B.mat,MOST); cash.castShadow=cash.receiveShadow=true; cash.frustumCulled=false; cash.count=0; cash.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(MOST*3).fill(1),3); root.add(cash);
-  const o=new THREE.Object3D(), tint=new THREE.Color(), high=new Float32Array(TOWER.length); let laid=-1, piled='';
+  const o=new THREE.Object3D(), tint=new THREE.Color(), high=new Float32Array(TOWER.length); let laid=-1, piled='', stood=-1;
 
-  const spotOf=i=>TOWER[i%10];
-  function coins(n) { // precies zoveel munten; de laatste valt nog
-    if (laid===n) return; laid=n; const c=Math.min(COINS,Math.ceil(n-1e-6)); high.fill(0);
-    for (let i=0; i<c; i++) { const [x,z]=spotOf(i), k=Math.floor(i/10), f=clamp(n-i); o.position.set(x+(rnd(i)-.5)*.34*Math.min(1,k),HIGH*(k+.5)+(1-f)**2*7,z+(rnd(i+9)-.5)*.34*Math.min(1,k)); o.rotation.set(0,(rnd(i+3)-.5)*(k<c/10-1?6:.7)+(n<2?.1:0),0); o.scale.setScalar(1); if (c<2) { o.position.set(-.6,2.42+(1-f)**2*7,.6); o.rotation.set(Math.PI/2,.10,0,'YXZ'); } else o.rotation.order='XYZ'; o.updateMatrix(); money.setMatrixAt(i,o.matrix); high[i%10]=c<2?4.84*f:HIGH*(k+f); }
+  function coins(n,up) { // precies zoveel munten; de laatste valt nog. up: van los op tafel naar de torens
+    if (laid===n&&stood===up) return; laid=n; stood=up; const c=Math.min(COINS,Math.ceil(n-1e-6)); high.fill(0);
+    for (let i=0; i<c; i++) { let [x,z]=TOWER[i%4], k=Math.floor(i/4), f=clamp(n-i), y=HIGH*(k+.5); if (up<1) { const q=LOOSE[i%11], e=smooth(0,1,up); x=mix(q[0],x,e); z=mix(q[1],z,e); y=mix(HIGH*(.5+Math.floor(i/11)),y,e)+9*e*(1-e); } o.position.set(x+(rnd(i)-.5)*.34*Math.min(1,k),y+(1-f)**2*7,z+(rnd(i+9)-.5)*.34*Math.min(1,k)); o.rotation.set(0,(rnd(i+3)-.5)*(k<c/4-1?6:.7)+(n<2?.1:0),0); o.scale.setScalar(1); if (c<2) { o.position.set(-.6,2.42+(1-f)**2*7,.6); o.rotation.set(Math.PI/2,.10,0,'YXZ'); } else o.rotation.order='XYZ'; o.updateMatrix(); money.setMatrixAt(i,o.matrix); high[i%4]=c<2?4.84*f:HIGH*(k+f)*up; }
     money.count=c; money.instanceMatrix.needsUpdate=true;
   }
   let top=0;
@@ -47,14 +46,14 @@ export function logoFee(root,kit,item) {
   const grow=l=>1+15*smooth(5.4,9.2,l)**1.1;
 
   const view=lens(scene,item,{ near:4,far:12000,room:.96 }), L=V(), T=V();
-  let n=0, first=true; const s={ c:0,l:0,on:0,y:0 };
+  let n=0, first=true; const s={ c:0,l:0,on:0,y:0,up:0 };
   return { width:6,height:5,dir:[.4,.3,1],look:[0,0,0],
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       uTime.value=t; const go=(key,to,speed,near=.002)=>{ s[key]+=(to-s[key])*glide(dt,speed); if (Math.abs(to-s[key])<near) s[key]=to; };
-      go('l',Math.log10(Math.max(1,n)),4.2); go('on',n?1:0,6); go('c',Math.min(n,COINS),6,.02);
-      const l=s.l, exact=l===Math.log10(Math.max(1,n))?n:10**l, coinsLeft=1-smooth(5,6.2,l), g=grow(l); coins(s.c); money.visible=coinsLeft>.01; pile(s.on?exact:0,l);
+      go('l',Math.log10(Math.max(1,n)),4.2); go('on',n?1:0,6); go('c',Math.min(n,COINS),6,.02); go('up',n>LOOSE.length?1:0,6);
+      const l=s.l, exact=l===Math.log10(Math.max(1,n))?n:10**l, coinsLeft=1-smooth(5,6.2,l), g=grow(l); coins(s.c,s.up); money.visible=coinsLeft>.01; pile(s.on?exact:0,l);
       // De munten staan boven op het geld; de schoen staat op de hoogste munt.
       const stack=n<2&&s.c<=1?high[0]:Math.max(...high); stand.position.y=top; stand.scale.setScalar(g); money.scale.set(1,Math.max(.01,coinsLeft),1); rock.position.y=.14+stack*coinsLeft;
       const one=clamp(1-Math.abs(s.c-1))*s.on, tall=smooth(60,200,s.c)*(1-smooth(3.2,4.6,l)); rock.rotation.set(one*.020*Math.sin(t*1.9)+tall*.006*Math.sin(t*1.3),0,one*(.055+.050*Math.sin(t*1.35))+tall*.008*Math.sin(t*1.7)); rock.position.y+=one*.10;
@@ -65,7 +64,7 @@ export function logoFee(root,kit,item) {
       room.halo.visible=l<6.2; sun.intensity=mix(1.35,1.1,up); hemi.intensity=mix(.95,1.25,up);
 
       // Kader: de schoen, dan de tafel, dan de hele kamer.
-      const wide=smooth(3.4,5.4,l), big=smooth(5.3,8.2,l), slim=smooth(1.05,.72,view.wide), hi=top+(stack*coinsLeft+15)*g; view.turn=mix(mix(.36,.24,wide),.16,big)+.02*Math.sin(t*.15); view.tilt=mix(mix(mix(.27,.25,wide),.13,big),mix(.34,.16,big),slim); view.used=0;
-      const w=mix(mix(17.5,30,wide),16*g+130,big), f=mix(mix(8,26,wide),170,big), low=mix(0,FLOOR+20,big); for (const q of [-1,1]) { view.put(q*w,low,f); view.put(q*mix(17,15*g,big),hi-7*g,0); } view.put(0,hi+mix(mix(6.5,2,s.on),6*g,big),0); view.put(-6*g,hi,0); view.put(mix(-24.5,0,s.on),mix(32,hi,s.on),0); view.put(0,low-mix(1.5,8,big),f);
+      const wide=smooth(3.4,5.4,l), big=smooth(5.3,8.2,l), slim=smooth(1.05,.72,view.wide), loose=(1-s.up)*s.on, hi=top+(stack*coinsLeft+15)*g; view.turn=mix(mix(.36,.24,wide),.16,big)+.02*Math.sin(t*.15); view.tilt=mix(mix(mix(.27,.25,wide),.13,big),mix(.34,.16,big),slim)+.15*loose; view.used=0;
+      const w=mix(mix(17.5,30,wide),16*g+130,big), f=mix(mix(mix(8,mix(20,27,smooth(5,8,s.c)),loose),26,wide),170,big), low=mix(0,FLOOR+20,big); for (const q of [-1,1]) { view.put(q*w,low,f); view.put(q*mix(17,15*g,big),hi-7*g,0); } view.put(0,hi+mix(mix(6.5,2,s.on),6*g,big),0); view.put(-6*g,hi,0); view.put(mix(-24.5,0,s.on),mix(32,hi,s.on),0); view.put(0,low-mix(1.5,8,big),f);
     } };
 }

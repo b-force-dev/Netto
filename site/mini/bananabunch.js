@@ -11,7 +11,7 @@ import { tau } from './kit.js';
 import { refit } from './narrow.js';
 import { dome, grit, lens, ripples, shadows } from './optics.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, OUT=3.4, MOST=2600, GLOBE=1300, IDLE=160;
+const mix=(a,b,k)=>a+(b-a)*k, OUT=3.4, MOST=2600, GLOBE=2600, IDLE=160;
 const around=n=>n<160?32:2*Math.round(16*(n/160)**.66); // hoeveel er in één kam passen
 // De kammen, van boven naar beneden: hoeveel erin passen en hoe wijd ze staan. Naar onderen loopt de tros spits toe.
 function plan(count) { const P=around(count), W=(P/32-1)*.60; if (count<33) return { W,rows:[{ per:32,w:0,from:0 }] }; for (let R=1;;R++) { const rows=[]; let from=0; for (let r=0; r<R; r++) { const w=W*(1-.86*smooth(R*.30,R+.2,r+1)**1.3)*(1-.22*smooth(1.6,0,r)), per=2*Math.round(16*(1+w/.60)); rows.push({ per,w,from }); from+=per; } if (from>=count) return { W,rows }; } }
@@ -19,7 +19,7 @@ function plan(count) { const P=around(count), W=(P/32-1)*.60; if (count<33) retu
 const spot=(k,ring,per)=>{ const row=k%2, m=k>>1, half=per/2, side=m%2?1:-1; return { row,a:side*Math.ceil(m/2)*tau/half+(row?Math.PI/half:0)+(ring%2?Math.PI/half*.9:0)+.12*Math.sin(ring*2.1) }; };
 
 // Plekken op de planeet: ook daar kammen, van pool tot pool; de achterkant blijft leeg.
-const SEATS=[]; for (let r=0; r<23; r++) { const e=Math.PI/2-(r+.35)/23*Math.PI, per=Math.max(3,Math.round(72*Math.cos(e))); for (let k=0; k<per; k++) { const a=(k+(r%2)*.5)/per*tau; if (Math.cos(a)*Math.cos(e)>-.34&&SEATS.length<GLOBE) SEATS.push([a,e]); } }
+const SEATS=[]; for (let r=0; r<33; r++) { const e=Math.PI/2-(r+.35)/33*Math.PI, per=Math.max(3,Math.round(103*Math.cos(e))); for (let k=0; k<per; k++) { const a=(k+(r%2)*.5)/per*tau; if (Math.cos(a)*Math.cos(e)>-.34&&SEATS.length<GLOBE) SEATS.push([a,e]); } }
 
 let made;
 export function bananaBunch(root,kit,item) {
@@ -37,7 +37,7 @@ export function bananaBunch(root,kit,item) {
   const fruit=made.fingers.map((g,k)=>{ const b=batch(bunch,g,flesh,[160,760,MOST][k]); b.mesh.castShadow=true; b.mesh.receiveShadow=true; return b; }), cols=['#ffffff','#fff3d6','#f6f7cc','#ffeec0'].map(c=>new THREE.Color(c)), lime=new THREE.Color('#c3dc72'), c=new THREE.Color();
   if (item.signs) { for (const [m,y,turn] of [['+',-.22,-.36],['×',-.48,.12]]) { const g=group(knob); g.rotation.y=turn+.12; const r=.262*Math.sin(Math.PI*(.12-.88*y)**.8)**.8; kit.sign(g,'#ffb9c8',m,0,y,r+.012,.14,.03).rotation.x=y<-.45?.3:0; } kit.sign(clock,'#f3d6a2','÷',0,.50,.365,.23,.02); kit.sign(clock,'#f3d6a2','=',0,-.42,.365,.23,.02); }
   /* ---------- de planeet ---------- */
-  const globe=group(root), core=mesh(globe,new THREE.SphereGeometry(1,48,32),new THREE.MeshStandardMaterial({ color:'#b98a1c',roughness:.9 })), peel=batch(globe,made.fingers[1],flesh,GLOBE); peel.mesh.receiveShadow=true;
+  const globe=group(root), core=mesh(globe,new THREE.SphereGeometry(1,48,32),new THREE.MeshStandardMaterial({ color:'#b98a1c',roughness:.9 })), peel=batch(globe,made.fingers[2],flesh,GLOBE); peel.mesh.receiveShadow=true;
   const rope=group(root); mesh(rope,strand([0,4.0,0],[0,64,0],.15),twine); mesh(rope,new THREE.SphereGeometry(.26,18,12),twine,0,4.1,0).scale.y=.8;
   const see=lens(scene,item,{ near:.1,far:1200,room:.95 }); let aim=()=>{}, n=0, first=true, was=null, span=0, drawn=-1, rings=-1, wide=0, laid=-1; refit(scene,see,()=>aim()); const s={ l:Math.log10(IDLE),on:0,tall:0,fat:0 }, N=V(), Q=V(), X=V(), U=V(), B=new THREE.Matrix4(), TILT=new THREE.Quaternion(), TURN=new THREE.Euler();
   function light(r,x,y) { if (Math.abs(r/span-1)<.04) return; span=r; sun.target.position.set(x,y,0); sun.position.set(x-.85*r,y+1.35*r,1.15*r); Object.assign(sun.shadow.camera,{ left:-r,right:r,top:r,bottom:-r,near:.05,far:r*5 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias=.004*r; }
@@ -56,10 +56,10 @@ export function bananaBunch(root,kit,item) {
       aim=()=>{ see.used=0; see.turn=-.10+.012*Math.sin(t*.13); see.tilt=mix(.03,.055,smooth(2,3.3,l)); for (const e of [-1,1]) { see.put(e*w,hi,0); see.put(e*w,foot,.4); } }; aim();
     }};
   function planet(l,t) {
-    // De planeet hangt aan dezelfde haak. Hoe meer bananen, hoe kleiner de haak ernaast.
-    const Rp=mix(4.2,13,smooth(OUT,8.8,l)); const s=.40*Rp, foot=-2*Rp-s*1.1; globe.position.y=.1-Rp-s*.55; globe.rotation.y=.16*Math.sin(t*.16); core.scale.setScalar(Rp); port.visible=l<6.6; port.position.set(0,foot-1.5-QUAY-430*smooth(4.6,6.6,l)**2,-Rp*1.7); hang.rotation.set(0,0,0); fruit.forEach(b=>{ b.mesh.visible=false; }); prize.scale.setScalar(1e-3); knob.scale.setScalar(1e-3); drawn=-1; if (rings!==0) { rings=0; wide=0; stem.geometry.dispose(); stem.geometry=stalk(0,.17); }
+    // De planeet hangt aan dezelfde haak en groeit de haven uit: bij elke stap worden kraan, kade en eiland kleiner.
+    const Rp=4.2*10**(.70*(Math.min(l,5.0)-OUT)+.08*Math.max(0,l-5.0)), snug=smooth(OUT,5.0,l); const s=.29*Rp, foot=-2*Rp-s*1.1; globe.position.y=.1-Rp-s*.55; globe.rotation.y=.16*Math.sin(t*.16); core.scale.setScalar(Rp); port.visible=l<6.6; port.position.set(0,foot-1.5-QUAY-430*smooth(4.6,6.6,l)**2,-Rp*1.7); hang.rotation.set(0,0,0); fruit.forEach(b=>{ b.mesh.visible=false; }); prize.scale.setScalar(1e-3); knob.scale.setScalar(1e-3); drawn=-1; if (rings!==0) { rings=0; wide=0; stem.geometry.dispose(); stem.geometry=stalk(0,.17); }
     if (Math.abs(laid-l)>.004) { laid=l; peel.update(SEATS.length,(o,i)=>{ const [a,e]=SEATS[i]; N.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)); U.set(-Math.sin(a)*Math.sin(e),Math.cos(e),-Math.cos(a)*Math.sin(e)); X.crossVectors(U,N); B.makeBasis(X,U,N); o.quaternion.setFromRotationMatrix(B).multiply(TILT.setFromEuler(TURN.set(.22+.3*(rnd(i*5)-.5),.3*(rnd(i*9)-.5),.4*(rnd(i*3)-.5)))); o.position.copy(N).multiplyScalar(Rp*.97); o.scale.setScalar(s*(.92+.16*rnd(i))); return c.copy(cols[i%4]).lerp(lime,.35*rnd(i*7)*rnd(i*3)); }); }
-    light(Rp*1.6,0,-Rp); aim=()=>{ see.used=0; see.turn=-.06; see.tilt=.10; const e=Rp*1.2; for (const [x,y,z] of [[-e,-Rp-s*.55,0],[e,-Rp-s*.55,0],[0,foot,0],[0,4.6,0],[0,-Rp,e],[0,foot+Rp*.1,Rp*.7]]) see.put(x,y,z); }; aim();
+    light(Rp*1.6,0,-Rp); aim=()=>{ see.used=0; see.turn=-.06; see.tilt=.10; const e=Rp*mix(1.75,1.12,snug); for (const [x,y,z] of [[-e,-Rp-s*.55,0],[e,-Rp-s*.55,0],[0,foot,0],[0,4.6,0],[0,-Rp,e],[0,foot+Rp*.1,Rp*.7]]) see.put(x,y,z); }; aim();
   }
 }
 bananaBunch.pieces=[landing,island];
