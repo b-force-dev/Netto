@@ -8,10 +8,10 @@ import { tau } from './kit.js';
 import { Body, noise } from './anatomy.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
-import { grit, lens, shadows } from './optics.js';
+import { grit, lens } from './optics.js';
 import { clouds, earthPieces, planet, shared } from './earthview.js';
 import { AIR, SOIL, SUN, birds, city, hills, tuscany } from './tuscany.js';
-import { APEX, HALL, KEY, WALL, hall, hallUniforms, outside, rotunda, shaft, stone } from './rotunda.js';
+import { HALL, KEY, gevel, hall, hallUniforms, lone, marble, outside, rotunda, shaft } from './rotunda.js';
 import { david } from './marble.js';
 import { portions } from './portions.js';
 
@@ -34,19 +34,18 @@ const tools=()=>baking((g,{ box,rod,group })=>{ // beitel van 22 cm en een ijzer
 function* figures() { const man=yield* david(); man.computeBoundingBox(); const { min,max }=man.boundingBox, s=1/(max.y-min.y); man.translate(0,-min.y,0).scale(s,s,s); return { man,block:yield* rough(s) }; }
 const stock=portions({ figures,tools });
 export function sculpture(root,kit,item) {
-  const scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null;
-  const { figures:{ man:figure,block:lump },tools:kitbags }=stock();
+  const scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null; scene.userData.shadows=THREE.PCFSoftShadowMap; const empty=()=>new THREE.BufferGeometry();
   const u={ ...shared(),...hallUniforms() }, hemi=new THREE.HemisphereLight('#eef3fb','#c9b79c',1.35), sun=new THREE.DirectionalLight('#fff1da',2.6), rim=new THREE.DirectionalLight('#d8e8ff',.9); rim.position.set(5,5,-6); scene.add(hemi,sun,sun.target,rim);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.normalBias=.016; sun.shadow.radius=4; sun.shadow.autoUpdate=false; Object.assign(sun.shadow.camera,{ left:-3.6,right:3.6,top:3.6,bottom:-3.6,near:1,far:40 });
-  const sky=planet(root,u,{ glsl:AIR,soil:SOIL,at:[43.77,11.26] }), far=hills(root,u), town=city(root,u), world=kit.group(root), room=hall(world,u), beam=shaft(world,u), shellOut=outside(world,u,AIR);
-  const mist=clouds(root,u,AIR,Array.from({ length:58 },(_,i)=>{ const a=rnd(i*3+2)*tau, r=1500+11000*rnd(i*7+1); return [Math.sin(a)*r,1250+1100*rnd(i*5),Math.cos(a)*r-1500,900+1500*rnd(i*11),i%4]; })), flock=birds(root,u);
-  // Glad wit marmer met een zachte gloed waar het dun is.
-  const skin=stone(u,{ roughness:.40,inside:false,key:'beeld',veins:.55,vary:'uniform float tall;\n',move:'',kind:'diffuseColor.rgb*=vec3(1.,1.005,1.005);' }); { const was=skin.onBeforeCompile; skin.onBeforeCompile=s=>{ was(s); s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`{ float g=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.); outgoingLight+=diffuseColor.rgb*vec3(.20,.150,.105)*pow(g,2.4); float l=dot(outgoingLight,vec3(.33)); outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.05,.99,.93),smoothstep(.55,.12,l)); }\n#include <opaque_fragment>`); }; } shadows(skin);
-  const raw=stone(u,{ roughness:.86,inside:false,key:'ruw',veins:.7,kind:'diffuseColor.rgb*=.90+.22*fineg.g;' }), man=kit.group(root), statue=new THREE.Mesh(figure,skin), block=new THREE.Mesh(lump,raw), base=new THREE.Mesh(rotunda().plinth,stone(u,{ roughness:.42,inside:false,key:'sokkel',veins:.8,kind:'diffuseColor.rgb*=vec3(.90,.90,.89);' })); for (const m of [statue,block,base]) { m.castShadow=m.receiveShadow=true; m.frustumCulled=false; } man.add(statue,block); root.add(base);
-  const kitbag=new THREE.Mesh(kitbags,matte({ roughness:.6 })); kitbag.castShadow=kitbag.receiveShadow=true; world.add(kitbag);
+  const sky=planet(root,u,{ glsl:AIR,soil:SOIL,at:[43.77,11.26],near:true }), world=kit.group(root), room=hall(world,u), beam=shaft(world,u);
+  // Stad, heuvels, gevel en wolken zie je binnen niet; die komen na het eerste beeld (zie more onderaan).
+  let far={}, town={ group:{},foot:{} }, shellOut={}, mist={ see() {} };
+  const puffs=()=>clouds(root,u,AIR,Array.from({ length:58 },(_,i)=>{ const a=rnd(i*3+2)*tau, r=1500+11000*rnd(i*7+1); return [Math.sin(a)*r,1250+1100*rnd(i*5),Math.cos(a)*r-1500,900+1500*rnd(i*11),i%4]; })); const flock=birds(root,u);
+  const man=kit.group(root), statue=lone(empty(),marble(u,{ which:'beeld',roughness:.40,inside:false,veins:.55 })), block=lone(empty(),marble(u,{ which:'ruw',roughness:.86,inside:false,veins:.7 })), base=lone(empty(),marble(u,{ which:'sokkel',roughness:.42,inside:false,veins:.8 })); for (const m of [statue,block,base]) { m.castShadow=m.receiveShadow=true; m.frustumCulled=false; } man.add(statue,block); root.add(base);
+  const kitbag=new THREE.Mesh(empty(),matte({ roughness:.6 })); kitbag.castShadow=kitbag.receiveShadow=true; world.add(kitbag);
   const marks=kit.group(world); if (item.signs) ['+','×','='].forEach((m,i)=>{ const q=kit.sign(marks,'#a08c6c',m,(i-1)*.44,0,0,.23,.020); q.rotation.z=0; });
   // Sneeuwbol: glas, voet en vlokken.
-  const globe=kit.group(root), foot=new THREE.Mesh(bake((g,{ lathe })=>{ lathe(g,'#7a4a2c',[[0,0],[.66,0],[.68,.03],[.66,.07],[.58,.10],[.56,.17],[.52,.20],[0,.20]],56); shine(lathe(g,'#d0a24c',[[.565,.115],[.590,.13],[.575,.155]],56),.7); }),matte({ roughness:.45 })), glass=new THREE.Mesh(new THREE.SphereGeometry(.80,48,32).translate(0,.78,0),new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ show:{ value:1 } },vertexShader:'varying vec3 n, v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',fragmentShader:`varying vec3 n, v; uniform float show; void main(){ vec3 N=normalize(n); float f=pow(1.-max(dot(N,normalize(v)),0.),3.); vec2 q=N.xy; float w=smoothstep(.02,.0,max(abs(q.x+.47)-.15,abs(q.y-.50)-.17))*(1.-smoothstep(.0,.02,.012-min(abs(q.x+.47),abs(q.y-.50)))); float c=smoothstep(.06,.0,abs(length(q-vec2(.12,-.10))-.80))*smoothstep(.1,.7,q.x)*smoothstep(.3,-.4,q.y); gl_FragColor=vec4(vec3(.93,.97,1.),(.05+.62*f+w*.55+c*.20)*show);
+  const globe=kit.group(root), stand=()=>bake((g,{ lathe })=>{ lathe(g,'#7a4a2c',[[0,0],[.66,0],[.68,.03],[.66,.07],[.58,.10],[.56,.17],[.52,.20],[0,.20]],56); shine(lathe(g,'#d0a24c',[[.565,.115],[.590,.13],[.575,.155]],56),.7); }), foot=new THREE.Mesh(empty(),matte({ roughness:.45 })), glass=new THREE.Mesh(new THREE.SphereGeometry(.80,48,32).translate(0,.78,0),new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ show:{ value:1 } },vertexShader:'varying vec3 n, v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',fragmentShader:`varying vec3 n, v; uniform float show; void main(){ vec3 N=normalize(n); float f=pow(1.-max(dot(N,normalize(v)),0.),3.); vec2 q=N.xy; float w=smoothstep(.02,.0,max(abs(q.x+.47)-.15,abs(q.y-.50)-.17))*(1.-smoothstep(.0,.02,.012-min(abs(q.x+.47),abs(q.y-.50)))); float c=smoothstep(.06,.0,abs(length(q-vec2(.12,-.10))-.80))*smoothstep(.1,.7,q.x)*smoothstep(.3,-.4,q.y); gl_FragColor=vec4(vec3(.93,.97,1.),(.05+.62*f+w*.55+c*.20)*show);
     #include <colorspace_fragment>
   }` })); foot.castShadow=foot.receiveShadow=true; glass.renderOrder=8; globe.add(foot,glass);
   const N=150, fp=new Float32Array(N*3), fs=new Float32Array(N); for (let i=0; i<N; i++) { const a=rnd(i*3)*tau, r=.66*Math.sqrt(rnd(i*5)); fp.set([Math.sin(a)*r,rnd(i*7),Math.cos(a)*r],i*3); fs[i]=rnd(i*11); } const fg=new THREE.BufferGeometry(); fg.setAttribute('position',new THREE.BufferAttribute(fp,3)); fg.setAttribute('seed',new THREE.BufferAttribute(fs,1));
@@ -57,13 +56,15 @@ export function sculpture(root,kit,item) {
   const view=lens(scene,item,{ near:.1,far:9000,room:.94 });
   let want=Math.log10(REST*100), now=want, idle=true, free=0, begin=true, glow, seen='', frame=null, dusty=0, shut=0;
   return { width:5,height:7,dir:[0,.1,1],look:[0,1,0],halo:'#fff1d8',
+    *start() { for (const f of [...rotunda.pieces,...stock.pieces]) while (!f.step()) yield; const { figures:{ man,block:lump },tools:bag }=stock(); statue.geometry=man; block.geometry=lump; base.geometry=rotunda().plinth; kitbag.geometry=bag; room.fill(); },
+    *more() { for (const f of [...tuscany.pieces,...gevel.pieces]) { while (!f.step()) yield; yield; } far=hills(root,u); yield; town=city(root,u); yield; shellOut=outside(world,u,AIR); mist=puffs(); foot.geometry=stand(); for (const q of [far,town.group,shellOut]) q.visible=false; },
     set(n) { idle=!n; want=n?Math.log10(n):Math.log10(REST*100); if (begin) now=want; },
     update(t,dt) {
       glow??=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; u.time.value=t;
       const k=begin?1:glide(dt,3.4); now+=(want-now)*k; if (Math.abs(want-now)<.0008) now=want; const aim=idle?0:1; free+=(aim-free)*(begin?1:glide(dt,4.2)); if (Math.abs(aim-free)<.004) free=aim;
       const H=10**now/100, P=1.25*Math.max(1,H/2.6)**.72*(1-smooth(8e3,2e5,H)), W=Math.max(.80,.255*H), s=UNIT/H, ball=smooth(.50,.20,H)*free, out=smooth(15,20,H), lift=.185*H*ball;
       u.unit.value=s; u.tall.value=H; u.plinth.value=P; shut=H>23?1:0; /* heel of open, nooit half */ u.shut.value=shut; u.burst.value=smooth(15.4,17.2,H); room.wide.value=W;
-      world.scale.setScalar(s); room.group.visible=H<70; shellOut.visible=shut>0&&H<90; beam.see((1-smooth(12,17,H))*smooth(.12,.6,H)); sky.visible=far.visible=town.group.visible=H>1.6; town.foot.value=H>45?W*1.5:0; far.visible&&=H<5.5e3; town.group.visible&&=H<2.5e4;
+      world.scale.setScalar(s); room.group.visible=H<70; shellOut.visible=shut>0&&H<90; beam.see((1-smooth(12,17,H))*smooth(.12,.6,H)); const indoors=idle&&now===want&&view.dist/s<8, land=H>1.6&&!indoors; sky.near(H<120,land); far.visible=town.group.visible=land; for (const q of room.eye) q.visible=!indoors; /* vanaf de vloer zie je alleen muren */ town.foot.value=H>45?W*1.5:0; far.visible&&=H<5.5e3; town.group.visible&&=H<2.5e4;
       mist.see(smooth(220,700,H)*(1-smooth(9e3,3e4,H))); flock.see(smooth(24,60,H)*(1-smooth(2.5e3,7e3,H))); flock.at.value.set(.1,(P+.93*H)*s,.1); flock.span.value.set(1.25,.42,1.0); flock.size.value=.052;
       base.scale.set(W*s,P*s,W*s); base.visible=P/H>.004; man.position.y=(P+lift)*s; man.scale.setScalar(UNIT); man.rotation.y=-.34+.03*Math.sin(t*.22)*free;
       // Het blok brokkelt naar beneden weg zodra er een getal staat.
@@ -85,4 +86,4 @@ export function sculpture(root,kit,item) {
       view.near=Math.max(.02,view.dist*.03); view.far=Math.max(400,view.dist*60,60000*s*(H>1.6?1:0),60*s); begin=false;
     } };
 }
-sculpture.pieces=[grit,...earthPieces,...stock.pieces,...rotunda.pieces,...tuscany.pieces];
+sculpture.pieces=[grit,...earthPieces,...stock.pieces,...rotunda.pieces,...gevel.pieces,...tuscany.pieces];

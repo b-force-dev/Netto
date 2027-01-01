@@ -12,7 +12,7 @@ import { portions } from './portions.js';
 
 export const HALL=10, WALL=12, APEX=22, EYE=2.1;
 export const KEY=V(-.34,1,.40).normalize();
-const f=v=>v.toFixed(4), on=(a,r,y)=>[Math.sin(a)*r,y,-Math.cos(a)*r];
+const f=v=>v.toFixed(4), glf=v=>typeof v==='string'?v:f(v), on=(a,r,y)=>[Math.sin(a)*r,y,-Math.cos(a)*r];
 
 /* Marmer en stuc. kind: extra kleur in de shader; inside: de zon komt alleen door het oog van de koepel. */
 export const hallUniforms=()=>({ tall:{ value:1 },plinth:{ value:1 },shut:{ value:0 },burst:{ value:0 } });
@@ -30,11 +30,21 @@ export function stone(u,{ roughness=.5,kind='',inside=true,side=THREE.FrontSide,
     s.fragmentShader=`varying vec3 vM, vF; uniform sampler2D grain; uniform float time; ${BODY}
       vec4 tri(vec3 p,vec3 n){ n=pow(abs(n),vec3(4.)); n/=n.x+n.y+n.z+1e-4; return texture2D(grain,p.zy)*n.x+texture2D(grain,p.xz)*n.y+texture2D(grain,p.xy)*n.z; }
       float shaft(vec3 p){ float t=(${f(APEX-.2)}-p.y)/${f(KEY.y)}; return smoothstep(${f(EYE*1.12)},${f(EYE*.72)},length(p.xz+vec2(${f(KEY.x)},${f(KEY.z)})*t)); }\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      vec3 at=vM; vec4 cloud=tri(at*.17,vF), fineg=tri(at*1.7,vF); { vec4 bend=tri(at*.41+.3,vF); vec4 v=tri(at*.33+(bend.rgb-.5)*.62,vF); float line=1.-smoothstep(.0,.045,abs(v.r-.5)), hair=1.-smoothstep(.0,.022,abs(v.g-.47)); diffuseColor.rgb*=1.-${f(veins)}*(.34*line*smoothstep(.42,.62,cloud.g)+.20*hair*smoothstep(.40,.60,cloud.r)); diffuseColor.rgb*=.95+.10*cloud.r+.05*(fineg.g-.5); }
+      vec3 at=vM; vec4 cloud=tri(at*.17,vF), fineg=tri(at*1.7,vF); { vec4 bend=tri(at*.41+.3,vF); vec4 v=tri(at*.33+(bend.rgb-.5)*.62,vF); float line=1.-smoothstep(.0,.045,abs(v.r-.5)), hair=1.-smoothstep(.0,.022,abs(v.g-.47)); diffuseColor.rgb*=1.-${glf(veins)}*(.34*line*smoothstep(.42,.62,cloud.g)+.20*hair*smoothstep(.40,.60,cloud.r)); diffuseColor.rgb*=.95+.10*cloud.r+.05*(fineg.g-.5); }
       ${kind}`).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
-      ${inside?`{ float s=shaft(vM), near=.42*exp(-dot(vM.xz,vM.xz)*.035)*smoothstep(3.,.5,vM.y); reflectedLight.directDiffuse*=max(s,near); reflectedLight.directSpecular*=max(s,near); reflectedLight.indirectDiffuse*=${f(ambient)}*(1.34+.022*vM.y); }`:''}`);
+      ${inside?`${inside===true?'':'if ('+inside+'>.5) '}{ float s=shaft(vM), near=.42*exp(-dot(vM.xz,vM.xz)*.035)*smoothstep(3.,.5,vM.y); reflectedLight.directDiffuse*=max(s,near); reflectedLight.directSpecular*=max(s,near); reflectedLight.indirectDiffuse*=${glf(ambient)}*(1.34+.022*vM.y); }`:''}`);
   }; m.customProgramCacheKey=()=>'steen'+key+kind.length+inside+side+veins+move.length+ambient; return m;
 }
+/* Alles wat in de eerste zaal staat, deelt één shader: dat scheelt seconden wachten bij het openen. which zegt welk materiaal het is.
+   Daarvoor is elk stuk een rij van één (lone) en kijkt elke vorm naar voren (inward keert de binnenkant om). */
+const PLAIN=['wand','koepel','lijst','vak','vloer','beeld','ruw','sokkel'];
+export function marble(u,{ which,roughness,veins=.5,ambient=1,inside=true }) {
+  const m=matte({ roughness }), all=stone(u,{ veins:'uVeins',ambient:'uAmbient',inside:'uInside',kind:MARBLE }), base=all.onBeforeCompile, own={ uKind:{ value:PLAIN.indexOf(which) },uVeins:{ value:veins },uAmbient:{ value:ambient },uInside:{ value:inside?1:0 } };
+  m.onBeforeCompile=s=>{ base(s); Object.assign(s.uniforms,own); if (!s.uniforms.plinthR) s.uniforms.plinthR={ value:1 }; s.fragmentShader='uniform float uKind, uVeins, uAmbient, uInside, plinthR;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`if (uKind>4.5&&uKind<5.5) { /* glad wit marmer met een zachte gloed waar het dun is */ float g=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.); outgoingLight+=diffuseColor.rgb*vec3(.20,.150,.105)*pow(g,2.4); float l=dot(outgoingLight,vec3(.33)); outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.05,.99,.93),smoothstep(.55,.12,l)); }\n#include <opaque_fragment>`); };
+  m.customProgramCacheKey=()=>'zaal'; return m;
+}
+export const lone=(geo,m)=>{ const q=new THREE.InstancedMesh(geo,m,1); q.setMatrixAt(0,new THREE.Matrix4()); return q; };
+const inward=g=>{ const i=g.index.array, N=g.attributes.normal.array; for (let k=0; k<i.length; k+=3) { const t=i[k]; i[k]=i[k+1]; i[k+1]=t; } for (let k=0; k<N.length; k++) N[k]=-N[k]; return g; };
 const flipped=g=>{ const i=g.index.array; for (let k=0; k<i.length; k+=3) { const t=i[k]; i[k]=i[k+1]; i[k+1]=t; } g.computeVertexNormals(); return g; };
 const color=(g,fn)=>{ const P=g.attributes.position, c=new Float32Array(P.count*3), q=new THREE.Color(); for (let i=0; i<P.count; i++) { q.set(fn(P.getX(i),P.getY(i),P.getZ(i),i)); c.set([q.r,q.g,q.b],i*3); } g.setAttribute('color',new THREE.BufferAttribute(c,3)); g.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(P.count),1)); return g; };
 
@@ -46,7 +56,7 @@ function shell() {
   const w=us.length*8, h=ys.length; for (let j=0; j<h; j++) for (let b=0; b<8; b++) us.forEach((u,i)=>{ const y=ys[j], a=b*Math.PI/4+u*HALF/HALL; let d=0; const inner=i>=7&&i<32&&(b<2||b>6); if (inner&&j>2) { const v=Math.max(0,y-SPRING)/HALF, q=1-u*u-v*v; d=q>0?DEEP*Math.sqrt(q)+.10:(v<=0?.10:0); if (Math.abs(u)>=1) d=v<=0?.10:0; }
     pos.push(...on(a,HALL+d,y)); tone.push(inner&&d>0?1:0); });
   for (let j=0; j<h-1; j++) for (let i=0; i<w; i++) { const n=(i+1)%w, a=j*w+i, b=j*w+n, c=a+w, d=b+w; idx.push(a,c,b,b,c,d); }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return color(g,(x,y,z,i)=>tone[i]?'#b4c6ca':y>9.5?'#efe6d2':'#e6dac2');
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return inward(color(g,(x,y,z,i)=>tone[i]?'#b4c6ca':y>9.5?'#efe6d2':'#e6dac2'));
 }
 /* Versiering van één vak, recht achter het beeld gemaakt en daarna rondgedraaid. */
 const GOLD='#cfa24e', CREAM='#f3ead8';
@@ -80,23 +90,33 @@ const DOME=`{ vec3 q=normalize(vec3(at.x,at.y-${f(WALL)},at.z)); float lat=asin(
    for (int i=0; i<3; i++) { float e=.40-.085*float(i); float k=smoothstep(e+px,e-px,m)*inb; float edge=smoothstep(.028+px,.028-px,abs(m-e+.028))*inb; float dirl=abs(rx)>abs(ry)?sign(rx)*.45:-sign(ry)*.75; c=mix(c,cr*(.80-.11*float(i)),k); c=mix(c,c*(1.+.34*dirl)+.05*dirl,edge); }
    c=mix(c,vec3(.36,.47,.50),smoothstep(.225+px,.225-px,m)*inb); float pet=length(vec2(rx,ry)), an=atan(ry,rx); float rose=.115+.030*cos(an*8.); c=mix(c,vec3(.80,.55,.20)*(1.+.5*(ry-rx*.6)/.1*.4),smoothstep(rose+px,rose-px,pet)*inb); diffuseColor.rgb*=c; diffuseColor.rgb*=mix(.80,1.35,smoothstep(.2,1.5,lat)); }`;
 
-export function hall(root,u,key) {
-  const g=new THREE.Group(); root.add(g); const back={ side:THREE.BackSide }, L=[], add=(geo,m,o={})=>{ const q=new THREE.Mesh(geo,m); q.receiveShadow=o.catch!==false; g.add(q); L.push(q); return q; };
-  // Lijsten lopen niet door aan de kant van de kijker.
-  const cut=`{ if (torn(vM,grain)<0.) discard; }`, half='if (vM.z>3.4) discard;'+cut;
+const CUT=`{ if (torn(vM,grain)<0.) discard; }`, EDGE='if (vM.z>3.4) discard;'+CUT;
+const MARBLE=`if (uKind<.5) { ${CUT} { float a=atan(at.x,-at.z)/.7853982, b=fract(a+.5)-.5; if (at.y<9.5) { float pier=smoothstep(.30,.31,abs(b)); vec3 rose=mix(vec3(1.),vec3(.86,.66,.58),pier*step(.65,at.y)*step(at.y,8.1)); diffuseColor.rgb*=rose; } float line=min(min(abs(at.y-.62),abs(at.y-6.95)),abs(at.y-8.1)); diffuseColor.rgb*=1.-.30*smoothstep(.035,.0,line); } }
+  else if (uKind<1.5) { ${CUT} ${DOME} }
+  else if (uKind<2.5) { ${EDGE} }
+  else if (uKind<3.5) { ${CUT} if (vGloss>.5) diffuseColor.rgb=vec3(.72,.86,1.)*1.5; }
+  else if (uKind<4.5) { ${FLOOR} }
+  else if (uKind<5.5) diffuseColor.rgb*=vec3(1.,1.005,1.005);
+  else if (uKind<6.5) diffuseColor.rgb*=.90+.22*fineg.g;
+  else diffuseColor.rgb*=vec3(.90,.90,.89);`;
 
-  const S=rotunda(); sectors(add(S.shell,stone(u,{ roughness:.62,...back,ambient:1.02,key:'wand',veins:.35,kind:cut+`{ float a=atan(at.x,-at.z)/.7853982, b=fract(a+.5)-.5; if (at.y<9.5) { float pier=smoothstep(.30,.31,abs(b)); vec3 rose=mix(vec3(1.),vec3(.86,.66,.58),pier*step(.65,at.y)*step(at.y,8.1)); diffuseColor.rgb*=rose; } float line=min(min(abs(at.y-.62),abs(at.y-6.95)),abs(at.y-8.1)); diffuseColor.rgb*=1.-.30*smoothstep(.035,.0,line); }` })),slicesOf(12,1e9));
+// fill() zet de zware vormen erbij: de wand met nissen en de zuilen.
+export function hall(root,u) {
+  const g=new THREE.Group(); root.add(g); const L=[], add=(geo,m,o={})=>{ const q=(m.isShaderMaterial||m.side?new THREE.Mesh(geo,m):lone(geo,m)); q.receiveShadow=o.catch!==false; g.add(q); L.push(q); return q; };
+  // Lijsten lopen niet door aan de kant van de kijker.
+  const cut=CUT;
   const dome=[]; for (let i=0; i<=26; i++) { const t=i/26*(Math.PI/2-.2116); dome.push([Math.cos(t)*HALL,WALL+Math.sin(t)*HALL]); }
-  add(ring(dome,'#ffffff',112),stone(u,{ roughness:.8,...back,key:'koepel',veins:.12,ambient:1.05,kind:cut+DOME }));
-  add(ring([[HALL+.1,8.14],[HALL-1.52,8.14],[HALL-1.52,8.42],[HALL-1.46,8.46],[HALL-1.46,8.98],[HALL-1.54,9.04],[HALL-1.66,9.12],[HALL-1.72,9.30],[HALL-1.86,9.40],[HALL-1.88,9.56],[HALL-1.2,9.62],[HALL,9.64]],y=>y>9.02&&y<9.14||y<8.3?GOLD:CREAM),stone(u,{ roughness:.55,...back,key:'lijst',veins:.2,kind:half,ambient:1.05 }));
-  add(ring([[HALL,WALL-.42],[HALL-.16,WALL-.38],[HALL-.30,WALL-.18],[HALL-.34,WALL-.02],[HALL-.10,WALL+.10],[HALL,WALL+.12]],y=>y>WALL-.1?GOLD:CREAM),stone(u,{ roughness:.55,...back,key:'lijst',veins:.2,kind:half,ambient:1.05 }));
+  add(inward(ring(dome,'#ffffff',112)),marble(u,{ which:'koepel',roughness:.8,veins:.12,ambient:1.05 }));
+  add(inward(ring([[HALL+.1,8.14],[HALL-1.52,8.14],[HALL-1.52,8.42],[HALL-1.46,8.46],[HALL-1.46,8.98],[HALL-1.54,9.04],[HALL-1.66,9.12],[HALL-1.72,9.30],[HALL-1.86,9.40],[HALL-1.88,9.56],[HALL-1.2,9.62],[HALL,9.64]],y=>y>9.02&&y<9.14||y<8.3?GOLD:CREAM)),marble(u,{ which:'lijst',roughness:.55,veins:.2,ambient:1.05 }));
+  add(inward(ring([[HALL,WALL-.42],[HALL-.16,WALL-.38],[HALL-.30,WALL-.18],[HALL-.34,WALL-.02],[HALL-.10,WALL+.10],[HALL,WALL+.12]],y=>y>WALL-.1?GOLD:CREAM)),marble(u,{ which:'lijst',roughness:.55,veins:.2,ambient:1.05 }));
   // Het oog: een verguld kozijn met lucht erachter.
   const eye=add(ring([[EYE+.12,APEX-.42],[EYE-.06,APEX-.36],[EYE-.06,APEX+.1]],GOLD,64),stone(u,{ roughness:.4,side:THREE.DoubleSide,key:'oog',kind:cut })); const light=add(new THREE.CircleGeometry(EYE,48).rotateX(Math.PI/2).translate(0,APEX-.12,0),new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 vM; void main(){ vM=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',fragmentShader:`varying vec3 vM; uniform sampler2D grain; ${BODY} void main(){ if (torn(vM,grain)<0.) discard; float r=length(vM.xz)/${f(EYE)}, a=abs(fract(atan(vM.x,vM.z)/6.28318*8.)-.5); float bar=smoothstep(.0,.05,a*r-.012)*smoothstep(.02,.05,abs(r-.5)); gl_FragColor=vec4(mix(vec3(.50,.42,.30),vec3(1.,1.,.98)*1.1,bar),1.);
     #include <colorspace_fragment>
     }` }));
-  const trim=stone({ ...u },{ roughness:.5,key:'vak',veins:.9,kind:cut+'if (vGloss>.5) diffuseColor.rgb=vec3(.72,.86,1.)*1.5;',ambient:1.06 }), o=new THREE.Object3D(); for (const [plain,list] of [[false,[-1,0,1]],[true,[-2,2]]]) { const parts=new THREE.InstancedMesh(plain?S.plain:S.bay,trim,list.length); list.forEach((b,i)=>{ o.rotation.y=-b*Math.PI/4; o.updateMatrix(); parts.setMatrixAt(i,o.matrix); }); parts.receiveShadow=true; g.add(parts); let each=0; herds(parts,()=>each++); }
-  const wide={ value:1 }, floor=add(new THREE.CircleGeometry(HALL+1.6,96).rotateX(-Math.PI/2),stone({ ...u,plinthR:wide },{ roughness:.24,key:'vloer',veins:.6,ambient:1.0,kind:FLOOR })); color(floor.geometry,()=>'#ffffff'); { const was=floor.material.onBeforeCompile; floor.material.onBeforeCompile=s=>{ was(s); s.fragmentShader='uniform float plinthR;\n'+s.fragmentShader; }; }
-  return { group:g,wide,floor };
+  const wide={ value:1 }, floor=add(new THREE.CircleGeometry(HALL+1.6,96).rotateX(-Math.PI/2),marble({ ...u,plinthR:wide },{ which:'vloer',roughness:.24,veins:.6 })); color(floor.geometry,()=>'#ffffff');
+  const fill=()=>{ const S=rotunda(); sectors(add(S.shell,marble(u,{ which:'wand',roughness:.62,ambient:1.02,veins:.35 })),slicesOf(12,1e9),0,lone);
+    const trim=marble(u,{ which:'vak',roughness:.5,veins:.9,ambient:1.06 }), o=new THREE.Object3D(); for (const [plain,list] of [[false,[-1,0,1]],[true,[-2,2]]]) { const parts=new THREE.InstancedMesh(plain?S.plain:S.bay,trim,list.length); list.forEach((b,i)=>{ o.rotation.y=-b*Math.PI/4; o.updateMatrix(); parts.setMatrixAt(i,o.matrix); }); parts.receiveShadow=true; g.add(parts); let each=0; herds(parts,()=>each++); } };
+  return { group:g,wide,floor,fill,eye:[eye,light] };
 }
 /* Lichtbundel uit het oog: een kegelmantel die van opzij zacht uitloopt, met stof erin. */
 export function shaft(root,u) {
@@ -125,7 +145,7 @@ function facade() {
   });
 }
 export function outside(root,u,glsl) {
-  const Q=TILE, body=rotunda().facade;
+  const Q=TILE, body=gevel().facade;
   const cap=[]; for (let i=0; i<=24; i++) { const t=i/24*(Math.PI/2-.235); cap.push([Math.cos(t)*O,12.7+Math.sin(t)*O]); }
   const wear='diffuseColor.rgb*=.86+.24*cloud.r; diffuseColor.rgb*=mix(.72,1.,smoothstep(0.,1.6,at.y));', gate='{ float k=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.99,78.23)))*43758.5); if (k>=shut||torn(vM,grain)<0.) discard; }', rim='{ float e=torn(vM,grain); diffuseColor.rgb=mix(vec3(.30,.17,.11),diffuseColor.rgb,smoothstep(.0,.55,e)); }';
   const g=new THREE.Group(); root.add(g); const walls=new THREE.Mesh(body,stone(u,{ roughness:.8,inside:false,key:'gevel',veins:.15,kind:gate+wear })), roof=new THREE.Mesh(color(new THREE.LatheGeometry(cap.map(p=>new THREE.Vector2(...p)),96),()=>Q),stone(u,{ roughness:.82,inside:false,key:'dak',veins:0,side:THREE.DoubleSide,kind:gate+'if (!gl_FrontFacing) diffuseColor.rgb*=.4; else { float a=atan(at.x,at.z)*34., y=(at.y-12.7)*2.6; float row=floor(y); float t=abs(fract(a+row*.5)-.5); diffuseColor.rgb*=(.80+.45*t)*(.80+.24*fract(y))*(.86+.30*fract(sin(dot(vec2(floor(a+row*.5),row),vec2(12.9,78.2)))*437.)); }'+wear+rim }));
@@ -134,4 +154,4 @@ export function outside(root,u,glsl) {
 // Ronde sokkel in plaats van een blok: voet, dam, lijst. Hoogte en straal zijn 1.
 const plinth=()=>baking((g,{ box })=>{ box(g,'#e4ddd0',0,.05,0,2.0,.10,2.0,.012); box(g,'#efe9de',0,.135,0,1.86,.07,1.86,.02); box(g,'#f1ece2',0,.50,0,1.70,.68,1.70,.006); for (const s of [0,1,2,3]) { const a=s*Math.PI/2, x=Math.sin(a), z=Math.cos(a); for (const [w,h,dy,dx] of [[1.36,.018,.27,0],[1.36,.018,-.27,0]]) box(g,'#d9d1c2',x*.853,.50+dy,z*.853,s%2?.02:w,h,s%2?w:.02,.004); for (const q of [-.68,.68]) box(g,'#d9d1c2',x*.853+z*q,.50,z*.853+x*q,.022,.55,.022,.004); } box(g,'#efe9de',0,.865,0,1.84,.05,1.84,.012); box(g,'#f5f1e8',0,.945,0,2.0,.11,2.0,.012); });
 // Alle zware vormen van het gebouw, los te maken.
-export const rotunda=portions({ shell,bay:()=>bay(false),plain:()=>bay(true),facade,plinth });
+export const rotunda=portions({ shell,bay:()=>bay(false),plain:()=>bay(true),plinth }), gevel=portions({ facade });
