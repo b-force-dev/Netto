@@ -6,6 +6,7 @@ import { tau } from './kit.js';
 import { noise } from './anatomy.js';
 import { smooth } from './diorama.js';
 import { portions } from './portions.js';
+import { herds, real, slicesOf } from './sectors.js';
 import { air } from './earthview.js';
 
 export const SUN=V(-.50,.60,.62).normalize(), AIR=air(SUN);
@@ -53,8 +54,8 @@ function plots() { const L=[], T=[], free=(x,z,m)=>Math.hypot(x,z)>64+m&&Math.ab
     for (let i=-29; i<=29; i++) for (let j=-29; j<=29; j++) { const q=i*131+j*7, x=i*46+16*(rnd(q)-.5), z=j*46+16*(rnd(q*3)-.5), r=Math.hypot(x,z*1.12); if (r<372||r>CITY-60+240*(noise(x*.004,1,z*.004)-.5)||!free(x,z,20)) continue; for (let k=0; k<2; k++) L.push([x+(k?11:-11)+4*rnd(q+k),z+(k?-6:7),17+5*rnd(q*7+k),34*(.8+.3*rnd(q*11+k)),9+8*rnd(q*13+k),rnd(q*19+k)>.5?1.57:0,q+k]); }
     for (let i=0; i<420; i++) { const a=rnd(i*3+1)*tau, r=1150+2100*rnd(i*7+2), x=Math.sin(a)*r, z=Math.cos(a)*r; if (noise(x*.006,3,z*.006)>.44) T.push([x,z,11+8*rnd(i*11)]); } return { L,T }; }
 export function city(root,u) {
-  const g=new THREE.Group(), own={ ...u,foot:{ value:0 } }, S=tuscany(), { L,T }=S.plots; root.add(g); const o=new THREE.Object3D(), c=new THREE.Color(), tint=['#efd9ac','#e8c48c','#f3e6cc','#dca974','#eccfa4','#e3b98c','#f0dcc0'];
-  const fill=(geo,list,pose)=>{ const m=new THREE.InstancedMesh(geo,sunny(own,true),list.length); list.forEach((q,i)=>{ o.rotation.set(0,0,0); m.setColorAt(i,c.set(pose(q,i))); o.updateMatrix(); m.setMatrixAt(i,o.matrix); }); m.frustumCulled=false; g.add(m); return m; };
+  const g=real(new THREE.Group(),u), own={ ...u,foot:{ value:0 } }, S=tuscany(), { L,T }=S.plots; root.add(g); const o=new THREE.Object3D(), c=new THREE.Color(), tint=['#efd9ac','#e8c48c','#f3e6cc','#dca974','#eccfa4','#e3b98c','#f0dcc0'];
+  const fill=(geo,list,pose)=>{ const m=new THREE.InstancedMesh(geo,sunny(own,true),list.length); list.forEach((q,i)=>{ o.rotation.set(0,0,0); m.setColorAt(i,c.set(pose(q,i))); o.updateMatrix(); m.setMatrixAt(i,o.matrix); }); g.add(m); return herds(m,slicesOf(16)); };
   fill(S.home,L,([x,z,w,d,h,a,q])=>{ o.position.set(x,-.05,z); o.rotation.y=a; o.scale.set(w,h,d); return tint[Math.floor(7*rnd(q*23+5))]; }); fill(S.tree,T,([x,z,s],i)=>{ o.position.set(x,0,z); o.scale.setScalar(s); return i%3?'#ffffff':'#e4efc8'; });
   const church=new THREE.Mesh(S.dome.clone().rotateY(.24).translate(235,0,-560),sunny(own)); church.frustumCulled=false; g.add(church);
   return { group:g,foot:own.foot };
