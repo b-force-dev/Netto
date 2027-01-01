@@ -1,5 +1,5 @@
-/* Een langharige kat op het kleed, van neus tot staartpunt precies zo lang als de gok. Van één centimeter is hij een pluisje naast een bol wol; boven de
-   drie meter ligt hij buiten in de straat, het dorp schuift voor hem opzij, en bij miljarden slaapt hij over de aardbol heen. Zonder gok kijkt hij
+/* Een langharige kat op het kleed, van neus tot staartpunt precies zo lang als de gok. Een gewone kat is ongeveer 90 centimeter; eronder wordt hij een
+   kitten, van één centimeter een pluisje naast een bol wol. Erboven worden lijf en staart stap voor stap langer, dwars door de kamer. Boven de zeven meter ligt hij buiten in de straat, het dorp schuift voor hem opzij, en bij miljarden slaapt hij over de aardbol heen. Zonder gok kijkt hij
    ons recht aan, zodat je zijn lengte niet ziet. Eén eenheid is tien centimeter. */
 import * as THREE from 'three';
 import { bake } from '../craft.js';
@@ -13,7 +13,7 @@ import { HEX, dome, grit, lens } from './optics.js';
 import { drape, pane, planks } from './interior.js';
 import { earthBall } from './planets.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, OUT=Math.log10(700), ORBIT=7.0, SHY=62; // OUT en ORBIT: log10(cm) waar hij de straat en de ruimte in gaat
+const mix=(a,b,k)=>a+(b-a)*k, OUT=Math.log10(700), ORBIT=7.0, SHY=45, CAT=Math.log10(90); // OUT en ORBIT: log10(cm) waar hij de straat en de ruimte in gaat; CAT: een gewone kat
 const COAT='#b87c42', DARK='#3a2114', WARM='#dba868', CREAM='#fff3df', PINK='#dc9385', INSIDE=V(-.40,.56,-.72).normalize(), STREET=V(-.62,.50,.60).normalize();
 
 /* ---------- de kat ---------- : neus naar +z, staart naar -z, vloer op nul. Eén maat is 22 centimeter bij een kat van 90. */
@@ -48,7 +48,7 @@ function sculpt() {
 /* Vacht in lagen. uLong rekt het midden, uBend buigt de kat om een bol, uOff schuift de staart naar achteren. De strepen lopen in echte maten door. */
 const FN=`float fh(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
   float fn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(fh(i),fh(i+vec3(1,0,0)),f.x),mix(fh(i+vec3(0,1,0)),fh(i+vec3(1,1,0)),f.x),f.y),mix(mix(fh(i+vec3(0,0,1)),fh(i+vec3(1,0,1)),f.x),mix(fh(i+vec3(0,1,1)),fh(i+vec3(1,1,1)),f.x),f.y),f.z); }\n`;
-const SHAPE=kind=>`uniform float uLong, uBend, uMid, uOff, uWag; vec3 reach(vec3 p){ ${kind==='body'?'p.z+=(clamp((p.z+.1)/.5,0.,1.)-1.)*uLong;':kind==='tail'?'float w=clamp(-p.z,0.,2.); p.x+=uWag*w*w*.5; p.z+=uOff;':''} return p; }
+const SHAPE=kind=>`uniform float uLong, uBend, uMid, uOff, uWag, uTail, uBow; vec3 reach(vec3 p){ ${kind==='body'?'float w=1.-clamp((p.z+.1)/.5,0.,1.); p.z-=w*uLong; p.x+=uBow*(.5-.5*cos(w*6.2832));':kind==='tail'?'float w=clamp(-p.z,0.,2.); p.x+=uWag*w*w*.5; p.z=p.z*uTail+uOff;':''} return p; }
   vec3 curl(vec3 p){ if (uBend<1e-5) return p; float a=(p.z-uMid)*uBend, r=1./uBend+p.y; return vec3(p.x,r*cos(a)-1./uBend,uMid+r*sin(a)); } vec3 tip(vec3 n, float z){ float a=(z-uMid)*uBend; return vec3(n.x,n.y*cos(a)-n.z*sin(a),n.y*sin(a)+n.z*cos(a)); }\n`;
 function hair(u,kind,{ fluff,layers,grain,bare }) {
   const m=matte({ roughness:.88 }), base=m.onBeforeCompile;
@@ -104,21 +104,21 @@ export function sunCat(root,kit,item) {
   const add=(parent,g,m,...p)=>{ const o=new THREE.Mesh(g,m); if (p.length) o.position.set(...p); parent.add(o); return o; }, both=o=>{ o.castShadow=o.receiveShadow=true; return o; }, soft=matte({ roughness:.92 }), wood=matte({ roughness:.6 });
 
   /* de kat */
-  const lean={ uLong:{ value:0 },uBend:{ value:0 },uMid:{ value:0 },uOff:{ value:0 },uWag:{ value:0 } }, cat=group(root), neck=group(cat), feet='smoothstep(.02,.16,position.y)*(1.-smoothstep(1.02,1.30,position.z)*.85)';
+  const lean={ uLong:{ value:0 },uBend:{ value:0 },uMid:{ value:0 },uOff:{ value:0 },uWag:{ value:0 },uTail:{ value:1 },uBow:{ value:0 } }, cat=group(root), neck=group(cat), feet='smoothstep(.02,.16,position.y)*(1.-smoothstep(1.02,1.30,position.z)*.85)';
   const coats=[shell(cat,made.body,hair(lean,'body',{ fluff:.095,layers:8,grain:'70.,70.,17.',bare:feet })),shell(cat,made.tail,hair(lean,'tail',{ fluff:.14,layers:8,grain:'66.,66.,17.',bare:'smoothstep(-.02,.12,position.y)' })),shell(neck,made.head,hair(lean,'head',{ fluff:.055,layers:7,grain:'86.,86.,34.',bare:'smoothstep(.40,.27,position.z)*smoothstep(.055,.12,length(vec2(abs(position.x)-.133,position.y-.085))+step(position.z,.1))*(1.-.6*smoothstep(.3,.5,position.y))' }))]; shade(cat,made.body,lean,'body'); shade(cat,made.tail,lean,'tail');
   const face=both(add(neck,made.face,matte({ roughness:.6 }))), eyes=add(neck,made.eyes,matte({ roughness:.5 })), ghost=add(neck,made.head,new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false })); ghost.castShadow=true;
 
   /* de kamer */
   const room=group(root), BACK=-17, WX=-5.2, WY=11.6, S=4.1, plaster=new THREE.MeshStandardMaterial({ color:'#e6a58c',roughness:.95 }); plaster.shadowSide=2;
-  const boards=add(room,new THREE.PlaneGeometry(130,80).rotateX(-Math.PI/2),planks('#c98f5e',u,1.4),0,0,10); boards.receiveShadow=true;
-  { const s=new THREE.Shape([[-70,0],[70,0],[70,60],[-70,60]].map(q=>new THREE.Vector2(...q))), w=1.8*S, h=1.9*S; s.holes.push(new THREE.Path([[WX-w,WY-h],[WX-w,WY+h],[WX+w,WY+h],[WX+w,WY-h]].map(q=>new THREE.Vector2(...q)))); both(add(room,new THREE.ShapeGeometry(s),plaster,0,0,BACK)); }
-  both(add(room,bake((g,{ box })=>{ box(g,'#fff6e8',0,1.1,.2,140,2.2,.5,.08); box(g,'#fff6e8',0,2.3,.3,140,.25,.7,.08); }),wood,0,0,BACK));
+  const boards=add(room,new THREE.PlaneGeometry(260,190).rotateX(-Math.PI/2),planks('#c98f5e',u,1.4),0,0,65); boards.receiveShadow=true;
+  { const s=new THREE.Shape([[-130,0],[130,0],[130,90],[-130,90]].map(q=>new THREE.Vector2(...q))), w=1.8*S, h=1.9*S; s.holes.push(new THREE.Path([[WX-w,WY-h],[WX-w,WY+h],[WX+w,WY+h],[WX+w,WY-h]].map(q=>new THREE.Vector2(...q)))); both(add(room,new THREE.ShapeGeometry(s),plaster,0,0,BACK)); }
+  both(add(room,bake((g,{ box })=>{ box(g,'#fff6e8',0,1.1,.2,260,2.2,.5,.08); box(g,'#fff6e8',0,2.3,.3,260,.25,.7,.08); }),wood,0,0,BACK));
   const glassy=both(add(room,made.pane,wood,WX,WY,BACK)); glassy.scale.setScalar(S); const sheer=new THREE.MeshStandardMaterial({ color:'#fff1dc',roughness:1,side:2,emissive:'#ffcf9e',emissiveIntensity:.18 }), drapes=[add(room,made.left,sheer,WX-4.9,WY+8.9,BACK+1.4),add(room,made.right,sheer,WX+4.9,WY+8.9,BACK+1.4)]; for (const d of drapes) { d.scale.set(4.4,4.30,4); d.receiveShadow=true; }
-  const seat=both(add(room,made.chair,soft,14.5,0,-8.5)); seat.rotation.y=-.62; seat.scale.setScalar(1.05); const pot=both(add(room,made.plant,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.7,side:2 }),-20.5,0,-11)); pot.scale.setScalar(1.25);
+  const seat=both(add(room,made.chair,soft,14.5,0,-8.5)); seat.rotation.y=-.62; seat.scale.setScalar(1.05); const pot=both(add(room,made.plant,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.7,side:2 }),-21.5,0,-12.4)); pot.scale.setScalar(1.25);
   const picture=add(room,bake((g,{ box })=>{ box(g,'#7d4a2c',0,0,0,11,8.6,.5,.1); box(g,'#fff4e0',0,0,.2,10,7.6,.3); }),wood,12.5,18.5,BACK+.3); add(picture,new THREE.PlaneGeometry(7.6,5.4),new THREE.MeshStandardMaterial({ map:made.view,roughness:.8 }),0,0,.37);
   const mat=group(room), carpet=new THREE.MeshStandardMaterial({ map:made.rug,roughness:1 }); carpet.onBeforeCompile=s=>{ Object.assign(s.uniforms,u); s.vertexShader='varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;'); s.fragmentShader='varying vec3 vP; uniform sampler2D uGrit;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     { float w=length(fwidth(vP.xz)), fine=smoothstep(.10,.02,w), macro=smoothstep(.030,.008,w); vec2 k=vP.xz*vec2(11.,15.); k.x+=.5*mod(floor(k.y),2.); vec2 c=abs(fract(k)-.5); float tuft=texture2D(uGrit,vP.xz*vec2(1.9,.55)+.2).a, hairs=texture2D(uGrit,vP.xz*vec2(7.,1.6)).a; diffuseColor.rgb*=mix(1.,.80+.30*smoothstep(.62,.10,length(c*vec2(1.,1.3))),fine)*mix(1.,.55+.9*hairs,macro)*(.84+.30*texture2D(uGrit,vP.xz*.21).r)*(.80+.40*tuft); }`); };
-  const RW=15, RL=25; { const g=new THREE.PlaneGeometry(RW,RL).rotateX(-Math.PI/2); const r=add(mat,g,carpet,0,.05,0); r.receiveShadow=true; const f=[]; for (const s of [-1,1]) for (let i=0; i<74; i++) f.push([wire([[-RW/2+.12+i*(RW-.24)/73,.03,s*RL/2],[-RW/2+.12+i*(RW-.24)/73+.08*Math.sin(i*5),.03,s*(RL/2+.7)]],.045,4,2),'#f0dfbd']); add(mat,join(f),soft).receiveShadow=true; }
+  const RW=22, RL=38; { const g=new THREE.PlaneGeometry(RW,RL).rotateX(-Math.PI/2); const r=add(mat,g,carpet,0,.05,0); r.receiveShadow=true; const f=[]; for (const s of [-1,1]) for (let i=0; i<106; i++) f.push([wire([[-RW/2+.12+i*(RW-.24)/105,.03,s*RL/2],[-RW/2+.12+i*(RW-.24)/105+.08*Math.sin(i*5),.03,s*(RL/2+.7)]],.045,4,2),'#f0dfbd']); add(mat,join(f),soft).receiveShadow=true; }
   if (item.signs) [['+',-1.44,4.43],['×',-1.52,3.25],['=',-.20,4.68]].forEach(([m,x,z])=>{ const g=kit.sign(mat,'#f3e2c0',m,x,.065,z,.46,.04); g.rotation.x=-Math.PI/2; });
   const ball=both(add(room,made.yarn,soft));
 
@@ -144,29 +144,31 @@ export function sunCat(root,kit,item) {
       const lg=n?Math.log10(Math.max(1,n)):Math.log10(SHY), k=glide(dt,4.4); s.l+=(lg-s.l)*k; if (Math.abs(lg-s.l)<.0008) s.l=lg; s.idle+=((n?0:1)-s.idle)*glide(dt,5); if (s.idle<.004) s.idle=0; if (s.idle>.996) s.idle=1;
       const l=s.l, idle=s.idle, L=l===lg&&n?n:10**l, now=l>ORBIT?'space':l>OUT?'street':'room'; u.uTime.value=t; see.used=0;
       if (now!==stage) { stage=now; range=0; room.visible=now==='room'; street.visible=now==='street'; space.visible=now==='space'; u.uSpace.value=now==='space'?1:0; const [a,b,c,d,e,f,g]={ room:['#ffe9d8','#c98a68',1.35,'#ffdcac',6.4,'#fff0dc',1.25],street:['#eaf2ff','#b8b07c',1.55,'#ffe2b4',3.6,'#cfe2ff',.6],space:['#a08ad0','#4a2a4a',.9,'#fff0d8',4.0,'#ffb0a0',1.4] }[now]; hemi.color.set(a); hemi.groundColor.set(b); hemi.intensity=c; sun.color.set(d); sun.intensity=e; rim.color.set(f); rim.intensity=g; rim.position.set(...(now==='room'?[6,9,16]:[7,5,-6])); }
-      // De verhouding: lang groeit alles mee, pas ver boven elke echte kat wordt hij vooral langer.
-      const slim=smooth(Math.log10(260),3.6,l), a=now==='space'?3.1:1+3.7*slim, extra=BASE*(a-1), tiny=smooth(1.5,.6,l); let size=L/90/a*UNIT, bend=0;
-      // Binnen groeit de kamer half mee, zodat geen enkele lengte er 'gewoon' uitziet: het tapijt en de bol wol verraden niets.
-      if (now==='room') size/=10**(.5*.14*Math.log(1+Math.exp((l-1.5)/.14)));
+      // Tot 90 centimeter groeit hij van kitten tot gewone kat; daarboven blijft de kop bijna gelijk en worden lijf (drie kwart) en staart (een kwart) langer.
+      const grow=Math.max(0,l-CAT), tiny=smooth(CAT,.8,l)*(1-s.idle), a=now==='space'?3.1:now==='street'?mix(10**(.78*(OUT-CAT)),4.7,smooth(OUT,3.6,l)):10**(.78*grow)-.10*tiny, extra=BASE*(a-1), spine=extra*.74, brush=1+extra*.26/1.52; let size=L/90/a*UNIT, bend=0;
       if (now==='street'&&l>6) size*=10**((l-6)*-.62);
       if (now==='space') { const arc=1.5708*10**((l-9)*.30); size=arc*R/(BASE*a); bend=size/R; }
-      const tailAt=TAIL-extra, mid=(NOSE+tailAt-1.52)/2; lean.uLong.value=extra; lean.uOff.value=tailAt; lean.uBend.value=bend; lean.uMid.value=mid; lean.uWag.value=.10*Math.sin(t*.8)+.05*Math.sin(t*1.9);
+      const tailAt=TAIL-spine, tip=tailAt-1.52*brush, mid=(NOSE+tip)/2; lean.uLong.value=spine; lean.uTail.value=brush; lean.uBow.value=now==='room'?.11*Math.max(0,spine):0; lean.uOff.value=tailAt; lean.uBend.value=bend; lean.uMid.value=mid; lean.uWag.value=.10*Math.sin(t*.8)+.05*Math.sin(t*1.9);
       cat.scale.set(size,size*(1+.012*Math.sin(t*1.9)),size);
       const ang=(PIVOT[1]-mid)*bend, r=bend?1/bend+PIVOT[0]:0; neck.position.set(0,bend?r*Math.cos(ang)-1/bend:PIVOT[0],bend?mid+r*Math.sin(ang):PIVOT[1]); neck.scale.setScalar(1.10*(1+.34*tiny));
       const wide=clamp(see.wide,.25,1.7), broad=smooth(.7,1.35,wide);
       neck.rotation.set(ang+mix(.02,.06,idle)+.025*Math.sin(t*.8),mix(now==='room'?-mix(.30,.55,broad):-.35,-.06,idle)+.10*Math.sin(t*.42),.05*Math.sin(t*.53)+.05*idle,'YXZ'); const wink=t%5.3; eyes.scale.y=dt&&wink<.22?Math.max(.08,Math.abs(wink-.11)/.11):1; eyes.position.y=.085*(1-eyes.scale.y);
       const halfW=.42*size, high=1.42*size*(1+.2*tiny);
       if (now==='room') {
-        const strip=smooth(.7,.35,wide), turn=mix(mix(.62,1.02,broad)-.34*strip,.16,idle); cat.rotation.y=turn; cat.position.set(0,.06,0); const c=-mid*size; cat.position.x+=Math.sin(turn)*c*(1-idle); cat.position.z+=Math.cos(turn)*c*(1-idle); cat.updateMatrix(); mat.rotation.y=mix(turn,.16,idle); mat.position.set(0,0,mix(0,-3.0,idle));
-        // De bol wol ligt altijd naast zijn voorpoten.
-        put(.62,0,.55); ball.position.set(P.x+Math.cos(turn)*.52,.05,P.z-Math.sin(turn)*.52+mix(.35,-.05,tiny)); ball.rotation.y=.4; see.used=0;
-        see.turn=mix(.03,.06,idle)+.02*Math.sin(t*.15); see.tilt=mix(mix(.20,.27,smooth(1,1.9,l))+.10*strip,.13,idle); see.near=.06; see.far=700; see.room=mix(.93,.80,idle);
-        if (idle<1) { const e=1-idle; for (const q of [-.5,.5]) { put(q,0,NOSE); put(q*.8,.3,tailAt-1.5); } put(0,1.55,.95); const w=smooth(1.5,.5,l)*e; if (w) { const b=ball.position; for (const [x,y,z] of [[-.75,0,.42],[-.05,0,.40],[-.3,.42,.1]]) see.put(mix(cat.position.x,b.x+x,w),y*w,mix(cat.position.z,b.z+z,w)); } }
+        // Hoe langer, hoe meer hij dwars door de kamer ligt: de kop blijft in het zonlicht, de camera draait mee.
+        const strip=smooth(.7,.35,wide), long=smooth(0,.6,grow), side=mix(.62,1.02,broad)-.36*strip, turn=mix(mix(side,1.36,long),.16,idle), along=Math.min(-mid*size,6.2-NOSE*size)*(1-idle);
+        cat.rotation.y=turn; cat.position.set(Math.sin(turn)*along,.06,Math.cos(turn)*along); cat.updateMatrix(); mat.rotation.y=mix(mix(side,1.36,long),.16,idle); mat.position.set(0,0,mix(0,-3.0,idle));
+        // De bol wol (altijd even groot) ligt bij een kleintje naast zijn voorpoten, bij een grote kat ervoor.
+        const fore=smooth(1.2,1.6,l)*(1-idle); put(mix(.62,.30,fore),0,mix(.55,1.92,fore)); ball.position.set(P.x+Math.cos(turn)*.52,.05,P.z-Math.sin(turn)*.52+mix(.35,-.05,tiny)); ball.rotation.y=.4; see.used=0;
+        see.turn=mix(turn-side,.06,idle)+.02*Math.sin(t*.15); see.tilt=mix(.25+.07*long*broad+(.10+.12*long)*(1-broad)+.24*strip,.13,idle); see.near=.06; see.far=700; see.room=mix(.93,.80,idle);
+        // Een kleine kat vult minder van het beeld, een lange meer: zo zie je elke stap.
+        if (idle<1) { const pad=mix(10**(mix(.72,1,broad)*(.25*Math.max(0,2.6-Math.max(l,CAT))+.54*Math.max(0,CAT-Math.max(l,1.35))+.30*Math.max(0,1.35-Math.max(l,.5)))),1,idle), x0=cat.position.x+Math.sin(turn)*mid*size, z0=cat.position.z+Math.cos(turn)*mid*size, wider=(x,y,z)=>{ P.set(x,y,z).applyMatrix4(cat.matrix); see.put(x0+(P.x-x0)*pad,P.y*mix(1,pad,.55),z0+(P.z-z0)*pad); };
+          for (const q of [-.5,.5]) { wider(q,0,NOSE); wider(q*.8,.3,tip); } wider(0,1.55,.95); if (fore) see.put(ball.position.x+.5*fore,.4,ball.position.z); }
         if (idle) { put(-.72,0,NOSE+.05); put(.72,0,NOSE+.05); put(0,1.66,.9); }
-        sun.target.position.set(0,0,-2); sun.position.copy(sun.target.position).addScaledVector(INSIDE,60); const q=17; if (range!==q) { range=q; const c2=sun.shadow.camera; Object.assign(c2,{ left:-q,right:q,top:q,bottom:-q,near:10,far:110 }); c2.updateProjectionMatrix(); sun.shadow.normalBias=.03; }
+        const q=Math.max(17,BASE*a*size*.55+8); sun.target.position.set(Math.min(0,Math.sin(turn)*(along+mid*size)),0,-2); sun.position.copy(sun.target.position).addScaledVector(INSIDE,110); if (Math.abs(range/q-1)>.01) { range=q; const c2=sun.shadow.camera; Object.assign(c2,{ left:-q,right:q,top:q,bottom:-q,near:20,far:210 }); c2.updateProjectionMatrix(); sun.shadow.normalBias=.03*q/17; }
       } else if (now==='street') {
         const push=Math.max(0,halfW*1.25-52), len=BASE*a*size; cat.rotation.y=0; cat.position.set(0,.1,-mix(10,60,smooth(2.4,4,l))+0); cat.updateMatrix(); sides.forEach((g,i)=>{ g.position.x=(i?1:-1)*push; }); u.uRoad.value=1-smooth(5.0,5.8,l); u.uHaze.value=6000+len*1.6;
-        const over=smooth(2.85,3.25,l)*(1-smooth(4.05,4.45,l)); see.turn=mix(.62,.50,smooth(2.5,4,l))*mix(.62,1,broad)*(1-.52*over)+.015*Math.sin(t*.15); see.tilt=mix(.30,.36,smooth(2.6,4.5,l))+.30*over; see.room=.93; for (const q of [-.55,.55]) { put(q,0,NOSE); put(q*.7,.5,tailAt-1.5); } put(0,1.6,.9); see.near=Math.max(.5,see.dist*.02); see.far=900000;
+        const over=smooth(2.85,3.25,l)*(1-smooth(4.05,4.45,l)); see.turn=mix(.62,.50,smooth(2.5,4,l))*mix(.62,1,broad)*(1-.52*over)+.015*Math.sin(t*.15); see.tilt=mix(.30,.36,smooth(2.6,4.5,l))+.30*over; see.room=.93; for (const q of [-.55,.55]) { put(q,0,NOSE); put(q*.7,.5,tip); } put(0,1.6,.9); see.near=Math.max(.5,see.dist*.02); see.far=900000;
         const w=len*.62; patch.position.set(0,.25+len*.0004,cat.position.z+mid*size); patch.scale.set(w*2.4,1,w*2.4); sun.target.position.copy(patch.position); sun.position.copy(sun.target.position).addScaledVector(STREET,w*4); if (Math.abs(range/w-1)>.02) { range=w; const c2=sun.shadow.camera; Object.assign(c2,{ left:-w,right:w,top:w,bottom:-w,near:w*.5,far:w*8 }); c2.updateProjectionMatrix(); sun.shadow.normalBias=w*.0022; }
         const sky=smooth(5.0,5.7,l); puffs.visible=sky>.01; if (puffs.visible) { for (let i=0; i<54; i++) { const g=Math.floor(i/9), h=i%9, sd=g%2?1:-1, z=.9-4.2*rnd(g*7+1), x=sd*(1.25+1.5*rnd(g*3+1)), w=1-h/11; O.position.set((x+(rnd(i*5)-.5)*.72*(h?1:0)+.04*Math.sin(t*.1+g))*size,(.36+.16*rnd(g*5)+(h<3?.07*h:0))*size,(z*1.3+(rnd(i*7)-.5)*.42*(h?1:0))*size+cat.position.z); O.rotation.set(0,rnd(i)*6,0); const q=(.15+.12*rnd(i*9))*w*size*sky; O.scale.set(q*1.25,q*.74,q*1.1); O.updateMatrix(); puffs.setMatrixAt(i,O.matrix); } puffs.instanceMatrix.needsUpdate=true; }
       } else {
