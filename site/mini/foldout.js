@@ -148,7 +148,7 @@ export function longWord(root,kit) {
     const goal={ points,turn:mix(mix(mix(-.42,-.60,far),-1.32,narrow*(1-lone)*.75),mix(-1.42,-1.47,hallway),Math.max(hallway,smooth(100,300,n),strip*far*.9+strip*.4*(1-lone)*(1-far))),up:mix(mix(mix(.62,.50,far),.34,far*.8),.42,hallway),pad:.93,min:3.2,rise:.35*strip*(1-hallway) };
     while (hallway<=.5&&goal.turn>-1.44&&aside(goal,wide,h)>19.5) goal.turn-=.01;
     return goal;
-  },(P)=>{ P.x=Math.max(P.x,-56); P.y=clamp(P.y,.8,33); P.z=clamp(P.z,-20,20); });
+  },(P)=>{ P.x=Math.max(P.x,-74); P.y=clamp(P.y,.8,33); P.z=clamp(P.z,-20,20); });
   return {
     width:4,height:4,dir:[0,.4,1],look:[0,0,0],halo:'#ffb765',
     set(v) { want=v||0; walk.set(want); },
