@@ -83,24 +83,33 @@ export function glow(puzzle) {
   setColour(item.palette || worldColours[item.world]);
 }
 
-// Eerst een foto van het beeld, daarna hetzelfde beeld in 3D. Met next gaat het toneel straks mee het spel in.
+// Eerst een foto van het beeld, daarna hetzelfde beeld in 3D. Met next gaat het toneel straks mee het spel in, en staat die vraag vooraan.
 async function showDay(box, puzzle, at, signs, next) {
   const photo = box.querySelector('img'), canvas = box.querySelector('canvas');
   const item = puzzle.items[at], ours = () => canvas.isConnected && canvas.id !== 'c';
   setColour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return;
+  // Wie data spaart, laat zijn toestel ook niet vooruit werken.
+  const first = next >= 0 && !navigator.connection?.saveData;
   // Het startscherm heeft zijn eigen lijst: daarin krijgt één vraag rekentekens, het spel krijgt hem zonder.
   const own = { ...puzzle, items:[...puzzle.items] };
   const stage = { puzzle, box, side:document.querySelector('.intro-day'), colour:setColour, done:new Set() };
   stage.opening = photo.decode().catch(() => {}).then(() => {
-    if (next >= 0) new Image().src = picture(puzzle.id, next); // staat er meteen als iemand snel op Play drukt
+    if (first) new Image().src = picture(puzzle.id, next); // staat er meteen als iemand snel op Play drukt
     return loadScenes(puzzle);
   }).then(open => stage.scene = open(canvas, colour => stage.colour(colour), own));
   if (next != null) keep(stage);
+  async function prepare(i) {
+    await calmly();
+    if (!ours()) return;
+    await stage.scene.prepare(puzzle.items[i % 3]);
+    stage.done.add(i % 3);
+  }
   try {
     const scene = await stage.opening;
-    if (!ours()) return;
     canvas.addEventListener('webglcontextlost', () => { box.classList.remove('ready'); stage.puzzle = null; }, { once:true }); // dan begint het spel met een nieuw toneel
+    if (first) await prepare(next);
+    if (!ours()) return;
     const cover = stage.cover = own.items[at] = { ...item, signs }, look = scene.look(cover, 0);
     own.items[at] = item;
     await look;
@@ -108,13 +117,6 @@ async function showDay(box, puzzle, at, signs, next) {
     // Uit beeld gescrold staat het beeld stil.
     new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) delete canvas.dataset.away; else canvas.dataset.away = 1; }).observe(canvas);
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
-    // Wie data spaart, laat zijn toestel ook niet vooruit werken.
-    if (!(next >= 0) || navigator.connection?.saveData) return;
-    for (const i of [next, next + 1, next + 2]) {
-      await calmly();
-      if (!ours()) return;
-      await scene.prepare(puzzle.items[i % 3]);
-      stage.done.add(i % 3);
-    }
+    if (first) for (const i of [next + 1, next + 2]) await prepare(i);
   } catch { /* De foto blijft staan. */ }
 }
