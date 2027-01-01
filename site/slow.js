@@ -58,7 +58,7 @@ export const gently = (pieces = [], enough = () => false) => new Promise(done =>
 export function portions(stage) {
   const { r } = stage, whole = r.compileAsync.bind(r), { programs } = r.info, back = 4, front = 8;
   r.compileAsync = async (root, cam, scene = root) => {
-    const first = [], rest = [], known = new Set(), busy = new Set();
+    const first = [], rest = [], known = new Set(), busy = new Set(), jobs = [];
     root.traverse(o => {
       if (!o.material) return;
       // Dezelfde stof op hetzelfde soort voorwerp heeft dezelfde shader.
@@ -75,13 +75,15 @@ export function portions(stage) {
     };
     for (const o of first) {
       const before = programs.length, job = compile([o]);
+      jobs.push(job);
       if (programs.length === before) continue;
       busy.add(job);
       job.then(() => busy.delete(job));
       while (busy.size >= (stage.world?.scene === scene ? front : back)) await Promise.race(busy);
-      if (scene.userData.gone) return root;
+      if (scene.userData.gone) { await Promise.all(jobs); return root; }
     }
-    await compile([...first, ...rest]); // en wachten tot alles klaar is
+    // Wachten tot alles klaar is. Ook op de losse porties: die kijken zelf nog een keer, en dan mag de tekenmachine nog niet weg zijn.
+    await Promise.all([...jobs, compile([...first, ...rest])]);
     return root;
   };
 }

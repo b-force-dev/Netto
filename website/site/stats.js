@@ -181,10 +181,10 @@ function statistics(page) {
   const wild = all.at(-1), close = all[0], perfect = wild?.ratio === 1;
   page.innerHTML = !count ? `<section class="intro-day none"><h1>${names.stats}</h1><p>${t('Nog geen uitslagen.','No results yet.')}</p>
        <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${read('draft.daily.' + dateKey()) ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily')}</a></section>`
-    : title(names.stats) + (wild ? `<div class="split guesses">${perfect ? '' : guessCard(t('Je wildste gok','Your wildest guess'), wild)}${guessCard(t('Je beste gok','Your closest guess'), close)}</div>` : '') +
-     figures(figureList) + `<div class="split stats-body">
-       ${count > 2 ? `<section class="panel distribution"><h2>${t('Scores','Scores')}</h2>${graph(bands,data[0]?.score,t('Hoe vaak je elke score haalde','How often you got each score'),t('Laatste','Latest'))}</section>` : ''}
+    : title(names.stats) + figures(figureList) + `<div class="split stats-body">
+       ${count > 2 ? `<section class="panel distribution"><h2>${t('Scores','Scores')}</h2>${graph(bands,data[0]?.score,t('Hoe vaak je elke score haalde','How often you got each score'),t(`Laatste: ${data[0].score}`,`Latest: ${data[0].score}`))}</section>` : ''}
        ${count > 2 && all.length > 5 ? aim(all) : ''}
+       ${wild ? `<div class="split guesses">${perfect ? '' : guessCard(t('Je wildste gok','Your wildest guess'), wild)}${guessCard(t('Je beste gok','Your closest guess'), close)}</div>` : ''}
        <section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div>
          ${count > 6 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
      </div>`;

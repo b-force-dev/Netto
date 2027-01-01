@@ -215,7 +215,7 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 .aim p { margin:-6px 0 0; color:var(--light); font-weight:600 }
 .aim .graph { grid-template-columns:repeat(9,1fr) }
 .aim .graph .me::before { content:none }
-.stats-body .history, .guesses>:only-child { grid-column:1/-1 }
+.stats-body :is(.history,.guesses), .guesses>:only-child { grid-column:1/-1 }
 .history a { display:flex; gap:10px; align-items:center; min-height:46px; border-top:1px solid var(--line); font-weight:600 }
 .history a:first-child { border-top:0 }
 .history:not(.all) a:nth-child(n+7) { display:none }
@@ -650,7 +650,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 [data-page=stats][data-world=flight] { --fg:#10244a }
 [data-page=stats]:is([data-world=pups],[data-world=flight]) { --tile:#ffffff59; --tile-on:#ffffff80; --line:#00000024 }
 [data-page=stats] .figures { padding:24px; border-radius:22px; background:var(--tile) }
-[data-page=stats] .guesses+.figures { margin:20px 0 }
+[data-page=stats] .figures { margin:20px 0 }
 [data-page=stats]:has(.none) #content { margin-top:0 }
 [data-page=stats] .none { min-height:calc(100svh - 180px) }
 [data-page=stats] .none h1 { margin-bottom:12px; font-size:clamp(36px,4.6vw,58px) }
@@ -663,7 +663,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 .guesses .guess span { position:relative; z-index:1; text-wrap:balance }
 .guesses .guess small { display:block; margin-top:4px; font-size:1em; font-weight:500 }
 @media(max-width:859px) {
-  [data-page=stats] .guesses+.figures { margin:17px 0 }
+  [data-page=stats] .figures { margin:17px 0 }
   .guesses .guess { min-height:225px }
   [data-page=stats] .none { min-height:0; padding-top:calc(63svh - 63px) }
 }
