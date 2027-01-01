@@ -187,7 +187,9 @@
   [data-phase=done]:not(.open) #ask p button[data-i] { display:flex; justify-content:space-between; align-items:center; gap:22px; min-height:clamp(46px,8vh,70px); padding:8px 4px; border-top:1px solid #ffffff2e; background:none; color:var(--soft); text-align:left; text-wrap:pretty }
   #ask p button[data-i]:first-child { border-top:0 }
   #ask p button[data-i] b { flex:none; color:#fff; font-weight:700; font-variant-numeric:tabular-nums }
-  #ask p button[data-i]:hover { color:#fff }
+  #ask p button[data-i]:hover span { color:var(--light) }
+  #ask p button[data-i] span { color:#fff; font-weight:600 }
+  #ask p button[data-i] small { display:block; margin-top:3px; color:var(--light); font-size:.9em; font-weight:500 }
   .bars i { height:12px; border-radius:6px }
   [data-phase=done] #foot button { min-height:62px; font-size:20px }
 
