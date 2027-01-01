@@ -1,4 +1,4 @@
-/* Een blauwkeelkolibrie boven een stille poel in het regenwoud. Elke hartslag gloeit door zijn borst en stuurt één kring over het water:
+/* Een blauwkeelkolibrie boven een stille poel in het regenwoud. Je ziet zijn hart door de veren heen kloppen; elke slag stuurt één kring door de lucht en over het water:
    hoe sneller het hart, hoe dichter de kringen. Onder de vijftig slagen slaapt hij op de tak, zoals kolibries in een koude nacht echt doen.
    Bij een razend hart danst het water in druppels omhoog. */
 import * as THREE from 'three';
@@ -11,7 +11,7 @@ import { glide } from './flow.js';
 import { lens } from './optics.js';
 import { FOREST, POND, SUN, bead, dewForest, perch, pieces as woods, shared, wet } from './dewforest.js';
 
-const GREEN='#1f8f4e', BRONZE='#7f9a34', GREY='#c9ccd0', BLUE='#1236c8', DARK='#1d2230', WHITE='#fbf7ef', HEART=[0,.10,.34], BIG=1.5, HOME=V(.88,.47,.02), mix=(a,b,k)=>a+(b-a)*k;
+const clamp01=v=>Math.min(1,Math.max(0,v)), GREEN='#1f8f4e', BRONZE='#7f9a34', GREY='#c9ccd0', BLUE='#1236c8', DARK='#1d2230', WHITE='#fbf7ef', HEART=[0,.10,.34], BIG=1.5, HOME=V(.88,.47,.02), mix=(a,b,k)=>a+(b-a)*k;
 // Snavel naar +z, staart omlaag en naar achteren.
 function body() {
   const c=new Clay(GREEN,.12); c.limb([0,-.62,-.5],[0,.2,-.02],.25,.4).ball([0,.1,.1],[.4,.47,.4],{ k:.14 }).limb([0,.2,.02],[0,.74,.26],.33,.25,{ k:.12 }).ball([0,.83,.31],[.295,.27,.33],{ k:.09 }).ball([0,.79,.55],[.13,.105,.17],{ k:.1 }).limb([0,-.62,-.5],[0,-.95,-.72],.22,.1,{ k:.1 }).ball([.3,.24,-.12],[.15,.21,.24],{ both:true,k:.1 }).ball([.11,-.52,-.08],[.09,.1,.1],{ both:true,k:.05,c:WHITE,edge:.05 })
@@ -49,6 +49,20 @@ function plumage(u) {
   m.customProgramCacheKey=()=>'kolibrie'; return m;
 }
 
+/* Het hart zelf, dwars door de veren zichtbaar. Eén vlak naar de kijker: een bol rood hart, zijn gloed, en per slag een hartvormige kring. */
+function pulse() {
+  const u={ uBeat:{ value:0 },uPower:{ value:0 },uGap:{ value:1 },uPhase:{ value:0 },uRing:{ value:0 },uSize:{ value:1 } }, m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({ uniforms:u,transparent:true,depthTest:false,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+    vertexShader:'varying vec2 p; void main(){ p=position.xy*3.2; vec4 e=modelViewMatrix*vec4(0.,0.,0.,1.); e.xy+=position.xy*1.72; gl_Position=projectionMatrix*e; }',
+    fragmentShader:`varying vec2 p; uniform float uBeat,uPower,uGap,uPhase,uRing,uSize; float q2(vec2 v){ return dot(v,v); } float heart(vec2 v){ v.x=abs(v.x); return v.y+v.x>1.?sqrt(q2(v-vec2(.25,.75)))-.35355:sqrt(min(q2(v-vec2(0.,1.)),q2(v-.5*max(v.x+v.y,0.))))*sign(v.x-v.y); }
+      void main(){ float s=uSize*(1.+.24*uBeat), a=-.16; vec2 v=mat2(cos(a),sin(a),-sin(a),cos(a))*p/s+vec2(0.,.56); float d=heart(v), px=fwidth(d), core=smoothstep(px,-px,d), deep=clamp(-d*3.4,0.,1.);
+        vec3 n=normalize(vec3(-vec2(dFdx(d),dFdy(d))/max(px,1e-5)*-(1.-deep),.35+deep)); float lit=max(dot(n,normalize(vec3(-.45,.75,.6))),0.), hot=clamp(uPower*.7+uBeat*.3,0.,1.);
+        vec3 red=mix(vec3(.50,.004,.020),vec3(1.,.035,.030),.25+.75*lit); red=mix(red,vec3(1.,.30,.06),hot*deep*.85); red=mix(red,vec3(1.,.86,.50),smoothstep(.55,1.,hot)*deep); red*=.72+.5*uBeat+.5*uPower; red+=vec3(1.,.80,.70)*pow(lit,18.)*.75;
+        float aura=exp(-max(d,0.)*mix(7.,3.4,hot))*(.30+.50*uBeat+.35*uPower); vec3 glow=vec3(1.,.10,.05)*aura; float o=length(p), ring=0.; if (uRing>0.) { float w=fract(uPhase-max(d,0.)*s/uGap); ring=(smoothstep(.0,.10,w)*smoothstep(.34,.12,w))*smoothstep(3.1,1.2,o)*smoothstep(.02,.16,d)*exp(-d*.55); }
+        ring*=uRing; glow+=vec3(1.,.15,.10)*ring*.80; float fade=smoothstep(3.15,1.9,o)*(1.-core); gl_FragColor=vec4(glow*fade+red*core*.95,core*.95+fade*clamp(ring*.55+aura*.60,0.,.85));
+        #include <colorspace_fragment>
+      }` })); m.frustumCulled=false; m.renderOrder=12; return { m,u };
+}
+
 let shapes; const make={ body,eyes,lids,wing,tail,folded,trumpet,vine };
 // Hoe dicht de kringen op elkaar zitten en hoe vaak ze komen. Tot acht slagen per seconde klopt het tempo precies; daarna ziet een oog het niet meer.
 const gap=n=>n<=60?84/n:Math.max(.13,1.4*(60/n)**.46), pace=n=>{ const f=n/60; return f<8?f:8+3*(1-8/f); };
@@ -60,8 +74,9 @@ export function heartSpring(root,kit,item) {
   const plant=group(root); put(plant,shapes.vine,silk); const flower=group(plant,-2.55,1.62,.70); flower.scale.setScalar(1.12); put(flower,shapes.trumpet,silk);
   const bird=group(root), lean=group(bird), feathers=plumage(u); put(lean,shapes.body,feathers); const open=put(lean,shapes.eyes,glass,false), shut=put(lean,shapes.lids,pen,false), rudder=group(lean,0,-.86,-.66); put(rudder,shapes.tail,pen).rotation.z=.75;
   const rest=[-1,1].map(s=>{ const g=group(lean); g.scale.x=s; put(g,shapes.folded,pen); return g; }), wings=[-1,1].map(s=>{ const hold=group(lean,s*.27,.36,-.06); hold.scale.x=s; return Array.from({ length:6 },(_,i)=>{ const b=group(hold); const paint=i?new THREE.MeshStandardMaterial({ vertexColors:true,transparent:true,opacity:.17-.022*i,depthWrite:false,side:2,roughness:.6 }):pen; put(b,shapes.wing,paint,!i); return b; }); });
+  const heart=pulse(); root.add(heart.m);
   // Dauw op de bloem en de bladeren; de grote druppels aan de lobben beven mee met het hart.
-  const drop=new THREE.SphereGeometry(1,12,9), beads=new THREE.InstancedMesh(drop,bead(u),64), o=new THREE.Object3D(), spots=[]; beads.frustumCulled=false; flower.add(beads); for (let i=0; i<64; i++) { const a=rnd(i*3)*tau, lobe=Math.abs(Math.cos(a*2.5)), k=.66+.32*rnd(i*5+1), q=(k-.62)/.38, r=.1+.2*k**1.2+.66*q**1.35*(.58+.42*lobe**.55), z=1.5-.46*Math.max(0,q-.45)**1.5+.07*q*Math.sin(a*5+1); spots.push([Math.sin(a)*r,Math.cos(a)*r,z+.012,.012+.030*rnd(i*7)**2.4]); }
+  const drop=new THREE.SphereGeometry(1,10,8), beads=new THREE.InstancedMesh(drop,bead(u),64), o=new THREE.Object3D(), spots=[]; beads.frustumCulled=false; flower.add(beads); for (let i=0; i<64; i++) { const a=rnd(i*3)*tau, lobe=Math.abs(Math.cos(a*2.5)), k=.66+.32*rnd(i*5+1), q=(k-.62)/.38, r=.1+.2*k**1.2+.66*q**1.35*(.58+.42*lobe**.55), z=1.5-.46*Math.max(0,q-.45)**1.5+.07*q*Math.sin(a*5+1); spots.push([Math.sin(a)*r,Math.cos(a)*r,z+.012,.012+.030*rnd(i*7)**2.4]); }
   const spray=new THREE.InstancedMesh(drop,beads.material,420); spray.count=0; spray.frustumCulled=false; root.add(spray);
   if (item.signs) for (const [m,x,y,z,s,ry] of [['+',2.94,-1.55,-.54,.30,.1],['×',1.22,-1.64,-.40,.28,.0],['÷',.50,-1.60,-.46,.24,-.1]]) { const g=sign(root,'#9cc455',m,x,y,z,s,.05); g.rotation.set(-.35,ry,0); }
 
@@ -77,6 +92,7 @@ export function heartSpring(root,kit,item) {
       const q=((phase%1)+1)%1, knock=Math.exp(-q*Math.min(9,5/Math.max(f,.4)+1.5)*1.2)+.5*Math.exp(-(((q-.3)/.09)**2)), hum=1/(1+(f/6)**2), beat=mix(.62,knock,mix(.45,1,hum)); u.uGlow.value=n?(.30+1.05*smooth(0,3.5,l)+2.2*boil)*(.25+beat):.16+.10*Math.sin(t*1.4);
       const jit=boil*.022*(dt?1:0), hover=Math.sin(t*1.9)*.05*up; P.copy(HOME); P.y+=hover; P.x+=.05*Math.sin(t*1.1)*up+5.2*nap*up; Q.set(sit.x+.10,sit.y+.86*BIG+.13,sit.z+.05); bird.position.lerpVectors(P,Q,nap).add(P.set(jit*Math.sin(t*61),jit*Math.sin(t*73+1),0)); bird.rotation.set(0,mix(-Math.PI/2+.22,-Math.PI/2+.80,nap),0); u.uWho.value.set(bird.position.x-.1,bird.position.y,bird.position.z+.2);
       const puff=1+.012*knock*hum+.012*Math.sin(t*1.3)*nap; bird.scale.setScalar(BIG*puff); lean.scale.set(1+.13*nap,1-.02*nap,1+.09*nap); lean.rotation.set(mix(-.02+.025*Math.sin(t*1.3),-.20+.02*Math.sin(t*.9),nap),0,0); rudder.rotation.set(mix(-.95+.09*Math.sin(t*1.9+.8),-.62,nap),0,0); rudder.scale.x=mix(1,.55,nap); shut.visible=nap>.5||(t%4.3<.12&&dt>0); open.visible=!shut.visible; rest.forEach(g=>{ g.visible=nap>.5; });
+      lean.updateWorldMatrix(true,false); heart.m.position.set(.22,mix(.08,.16,nap),mix(.20,.16,nap)).applyMatrix4(lean.matrixWorld); { const v=heart.u, warm=clamp01((l-.3)/5.2); v.uBeat.value=n?beat:.5+.5*Math.sin(t*1.4); v.uPower.value=n?warm:.12; v.uSize.value=mix(.62,1.18,n?warm:.25)*mix(1,.86,nap); v.uGap.value=Math.max(.11,Math.min(2.4,1.1*G**.72)); v.uPhase.value=phase+.25; v.uRing.value=s.on*mix(1,.55,smooth(3.6,6.5,l)); }
       // De slag gaat zo snel dat je naast de vleugel zijn eigen spoor ziet.
       const sweep=.27+.27*Math.sin(t*23); for (const set of wings) set.forEach((b,i)=>{ b.visible=nap<=.5; const k=dt?Math.min(1,Math.max(0,i?(i-.5)/5:sweep)):i/5; b.rotation.set(.35-.5*k,.55-.75*k,1.05-1.35*k-.5*nap,'ZYX'); });
       flower.position.y=1.62+hover*.9;
@@ -87,7 +103,7 @@ export function heartSpring(root,kit,item) {
       // Dansende druppels: eerst een handvol op het water, op het laatst hangt de hele poel in de lucht.
       const many=n?Math.round(420*Math.min(1,Math.max(0,(l-3.75)/4.2))**1.3):0; spray.count=many; const T=dt?t:1.7; for (let i=0; i<many; i++) { const a=i*2.399963, r=.35+4.6*Math.sqrt((i+.5)/420)*(.4+.6*smooth(3.75,7,l)), e=rnd(i*3+1), h=mix(.25,1.1,smooth(3.75,6.4,l))*(.3+e)+boil*boil*5.2*rnd(i*5+2)**1.4, sp=1.1+1.9*rnd(i*7), k=((T*sp/Math.sqrt(1+h)+rnd(i*11))%1), y=4*k*(1-k)*h*(1-.45*boil)+boil*boil*.45*h, z=(.022+.058*rnd(i*13)**2)*(1+.5*boil); o.position.set(u.uWho.value.x+Math.sin(a)*r*1.35,POND+y,.1+Math.cos(a)*r*.95); const d=Math.hypot(o.position.x-bird.position.x,(o.position.y-bird.position.y)*.8,o.position.z); if (d<1.7&&o.position.z>-.8) o.scale.setScalar(1e-4); else o.scale.set(z*(1-.15*k),z*(1+.25*k),z*(1-.15*k)); o.updateMatrix(); spray.setMatrixAt(i,o.matrix); } spray.instanceMatrix.needsUpdate=true;
       // Kader: vogel, bloem en een stuk water; in een smalle strook vooral de vogel.
-      const slim=smooth(.95,.42,view.wide), wide=smooth(1.15,1.6,view.wide); view.turn=.03*Math.sin(t*.17)-.42*slim; view.tilt=mix(.25,.27,boil); view.used=0; view.put(mix(-3.3,mix(-1.25,.1,nap),slim),1.6,.7); view.put(mix(3.0,mix(2.05,3.4,nap),slim),.3,0); view.put(0,mix(2.75,2.35,wide),0); view.put(0,-3.15,mix(1.3,.6,slim)); was=n;
+      const slim=smooth(.95,.42,view.wide), wide=smooth(1.15,1.6,view.wide); view.turn=.03*Math.sin(t*.17)-.42*slim; view.tilt=mix(.25,.27,boil); view.used=0; view.put(mix(-3.3,mix(-1.25,.1,nap),slim),1.6,.7); view.put(mix(mix(3.0,4.0,nap),mix(2.05,3.4,nap),slim),.3,0); view.put(0,mix(2.75,2.35,wide),0); view.put(0,-3.15,mix(1.3,.6,slim)); was=n;
     } };
 }
 heartSpring.pieces=[...woods,...Object.keys(make).map(k=>()=>{ (shapes??={})[k]??=make[k](); })];

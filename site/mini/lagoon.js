@@ -52,8 +52,9 @@ export function sea(uniforms) {
         vec3 n=normalize(N+vec3(w.x,0.,w.y)*mix(.085,.05,uMist)), r=reflect(d,n); float up=dot(r,N); r+=N*(abs(up)-up);
         float fres=clamp(.17+.83*pow(1.-max(dot(-d,n),0.),3.),0.,1.);
         vec3 deep=mix(hex(10.,84.,98.),hex(44.,150.,140.),A.b*.9); deep=mix(deep,hex(196.,158.,96.),.10+.24*toward(d));
+        float below=smoothstep(.25,.62,-d.y); deep=mix(deep,mix(hex(8.,116.,128.),hex(40.,172.,164.),A.b),.72*below); fres*=1.-.45*below;
         vec3 sky=above(r,asin(clamp(dot(r,N),-1.,1.))*.58); sky=mix(sky,hex(58.,120.,140.)*.8,uHigh*.75);
-        vec2 s=vC.xy/vC.w*.5+.5; s+=vec2(w.x*.012,w.y*.030)*min(1.,9./far); vec4 m=texture2D(uMirror,clamp(s,.002,.998)); float on=uFlat*(1.-uHigh); sky=sky*(1.-m.a*on)+m.rgb*on*.94; fres=mix(fres,max(fres,.62),m.a*on);
+        vec2 s=vC.xy/vC.w*.5+.5; s+=vec2(w.x*.012,w.y*.030)*min(1.,9./far); vec4 m=texture2D(uMirror,clamp(s,.002,.998)); float on=uFlat*(1.-uHigh); sky=sky*(1.-m.a*on)+m.rgb*on*.94; fres=mix(fres,max(fres,mix(.62,.20,smoothstep(.22,.55,-d.y))),m.a*on);
         vec3 c=mix(deep,sky,fres);
         vec3 r2=reflect(d,normalize(N+vec3(w.x*.30+(C.r-.5)*.5,0.,w.y*.7+(C.g-.5)*1.3)*smoothstep(1.,9.,far))); float glint=pow(max(dot(r2,uSun),0.),170.)*mix(.30,.62,smoothstep(.45,.12,-d.y)), wide=pow(max(dot(normalize(r*vec3(1.,.42,1.)),uSun),0.),30.); c+=vec3(1.,.80,.46)*(glint*.85+wide*.34)*(1.-m.a*on)*(1.-uHigh);
         c+=hex(255.,196.,120.)*pow(max(dot(N,normalize(uSun+vec3(0.,.5,.6))),0.),2.)*.16*uHigh;
