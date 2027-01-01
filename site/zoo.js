@@ -13,7 +13,7 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 const flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color:c, ...o });
 
 const IDLE = 2.2, YAW = -.8, SPOT = V(1.05, 0, -.9);
-// Elke seconde een vast stukje slurf. Een gewone slurf is acht seconden, dus het lege beeld lijkt niet op het antwoord.
+// Elke seconde een vast stukje slurf. Een gewone slurf is maar een paar seconden, dus het lege beeld lijkt niet op het antwoord.
 // Al na een paar tellen ligt hij op de grond, en heel grote gokken passen altijd in de hoop.
 const reach = n => n <= 0 ? IDLE : .36 + 43 * n / (n + 100);
 
