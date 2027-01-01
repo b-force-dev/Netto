@@ -7,6 +7,7 @@ import { matte } from '../studio.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { noise } from './anatomy.js';
+import { herds, sectors, slicesOf } from './sectors.js';
 import { portions } from './portions.js';
 
 export const HALL=10, WALL=12, APEX=22, EYE=2.1;
@@ -80,11 +81,11 @@ const DOME=`{ vec3 q=normalize(vec3(at.x,at.y-${f(WALL)},at.z)); float lat=asin(
    c=mix(c,vec3(.36,.47,.50),smoothstep(.225+px,.225-px,m)*inb); float pet=length(vec2(rx,ry)), an=atan(ry,rx); float rose=.115+.030*cos(an*8.); c=mix(c,vec3(.80,.55,.20)*(1.+.5*(ry-rx*.6)/.1*.4),smoothstep(rose+px,rose-px,pet)*inb); diffuseColor.rgb*=c; diffuseColor.rgb*=mix(.80,1.35,smoothstep(.2,1.5,lat)); }`;
 
 export function hall(root,u,key) {
-  const g=new THREE.Group(); root.add(g); const back={ side:THREE.BackSide }, L=[], add=(geo,m,o={})=>{ const q=new THREE.Mesh(geo,m); q.receiveShadow=o.catch!==false; q.frustumCulled=false; g.add(q); L.push(q); return q; };
+  const g=new THREE.Group(); root.add(g); const back={ side:THREE.BackSide }, L=[], add=(geo,m,o={})=>{ const q=new THREE.Mesh(geo,m); q.receiveShadow=o.catch!==false; g.add(q); L.push(q); return q; };
   // Lijsten lopen niet door aan de kant van de kijker.
   const cut=`{ if (torn(vM,grain)<0.) discard; }`, half='if (vM.z>3.4) discard;'+cut;
 
-  const S=rotunda(); add(S.shell,stone(u,{ roughness:.62,...back,ambient:1.02,key:'wand',veins:.35,kind:cut+`{ float a=atan(at.x,-at.z)/.7853982, b=fract(a+.5)-.5; if (at.y<9.5) { float pier=smoothstep(.30,.31,abs(b)); vec3 rose=mix(vec3(1.),vec3(.86,.66,.58),pier*step(.65,at.y)*step(at.y,8.1)); diffuseColor.rgb*=rose; } float line=min(min(abs(at.y-.62),abs(at.y-6.95)),abs(at.y-8.1)); diffuseColor.rgb*=1.-.30*smoothstep(.035,.0,line); }` }));
+  const S=rotunda(); sectors(add(S.shell,stone(u,{ roughness:.62,...back,ambient:1.02,key:'wand',veins:.35,kind:cut+`{ float a=atan(at.x,-at.z)/.7853982, b=fract(a+.5)-.5; if (at.y<9.5) { float pier=smoothstep(.30,.31,abs(b)); vec3 rose=mix(vec3(1.),vec3(.86,.66,.58),pier*step(.65,at.y)*step(at.y,8.1)); diffuseColor.rgb*=rose; } float line=min(min(abs(at.y-.62),abs(at.y-6.95)),abs(at.y-8.1)); diffuseColor.rgb*=1.-.30*smoothstep(.035,.0,line); }` })),slicesOf(12,1e9));
   const dome=[]; for (let i=0; i<=26; i++) { const t=i/26*(Math.PI/2-.2116); dome.push([Math.cos(t)*HALL,WALL+Math.sin(t)*HALL]); }
   add(ring(dome,'#ffffff',112),stone(u,{ roughness:.8,...back,key:'koepel',veins:.12,ambient:1.05,kind:cut+DOME }));
   add(ring([[HALL+.1,8.14],[HALL-1.52,8.14],[HALL-1.52,8.42],[HALL-1.46,8.46],[HALL-1.46,8.98],[HALL-1.54,9.04],[HALL-1.66,9.12],[HALL-1.72,9.30],[HALL-1.86,9.40],[HALL-1.88,9.56],[HALL-1.2,9.62],[HALL,9.64]],y=>y>9.02&&y<9.14||y<8.3?GOLD:CREAM),stone(u,{ roughness:.55,...back,key:'lijst',veins:.2,kind:half,ambient:1.05 }));
@@ -93,7 +94,7 @@ export function hall(root,u,key) {
   const eye=add(ring([[EYE+.12,APEX-.42],[EYE-.06,APEX-.36],[EYE-.06,APEX+.1]],GOLD,64),stone(u,{ roughness:.4,side:THREE.DoubleSide,key:'oog',kind:cut })); const light=add(new THREE.CircleGeometry(EYE,48).rotateX(Math.PI/2).translate(0,APEX-.12,0),new THREE.ShaderMaterial({ uniforms:u,vertexShader:'varying vec3 vM; void main(){ vM=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',fragmentShader:`varying vec3 vM; uniform sampler2D grain; ${BODY} void main(){ if (torn(vM,grain)<0.) discard; float r=length(vM.xz)/${f(EYE)}, a=abs(fract(atan(vM.x,vM.z)/6.28318*8.)-.5); float bar=smoothstep(.0,.05,a*r-.012)*smoothstep(.02,.05,abs(r-.5)); gl_FragColor=vec4(mix(vec3(.50,.42,.30),vec3(1.,1.,.98)*1.1,bar),1.);
     #include <colorspace_fragment>
     }` }));
-  const trim=stone({ ...u },{ roughness:.5,key:'vak',veins:.9,kind:cut+'if (vGloss>.5) diffuseColor.rgb=vec3(.72,.86,1.)*1.5;',ambient:1.06 }), o=new THREE.Object3D(); for (const [plain,list] of [[false,[-1,0,1]],[true,[-2,2]]]) { const parts=new THREE.InstancedMesh(plain?S.plain:S.bay,trim,list.length); list.forEach((b,i)=>{ o.rotation.y=-b*Math.PI/4; o.updateMatrix(); parts.setMatrixAt(i,o.matrix); }); parts.receiveShadow=true; parts.frustumCulled=false; g.add(parts); }
+  const trim=stone({ ...u },{ roughness:.5,key:'vak',veins:.9,kind:cut+'if (vGloss>.5) diffuseColor.rgb=vec3(.72,.86,1.)*1.5;',ambient:1.06 }), o=new THREE.Object3D(); for (const [plain,list] of [[false,[-1,0,1]],[true,[-2,2]]]) { const parts=new THREE.InstancedMesh(plain?S.plain:S.bay,trim,list.length); list.forEach((b,i)=>{ o.rotation.y=-b*Math.PI/4; o.updateMatrix(); parts.setMatrixAt(i,o.matrix); }); parts.receiveShadow=true; g.add(parts); let each=0; herds(parts,()=>each++); }
   const wide={ value:1 }, floor=add(new THREE.CircleGeometry(HALL+1.6,96).rotateX(-Math.PI/2),stone({ ...u,plinthR:wide },{ roughness:.24,key:'vloer',veins:.6,ambient:1.0,kind:FLOOR })); color(floor.geometry,()=>'#ffffff'); { const was=floor.material.onBeforeCompile; floor.material.onBeforeCompile=s=>{ was(s); s.fragmentShader='uniform float plinthR;\n'+s.fragmentShader; }; }
   return { group:g,wide,floor };
 }
