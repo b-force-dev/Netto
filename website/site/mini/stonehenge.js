@@ -82,7 +82,7 @@ let shapes;
 export function stonehenge(root,kit,item) {
   shapes??={ stones:henge(),coin:coin() };
   const scene=root.parent, { group,mesh,batch,sign }=kit, w=weather(SKY,.0026); w.u.skin={ value:coins() };
-  const aim=sunlight(scene,{ from:SUN.toArray(),color:'#ffb877',power:6.5,size:9,sky:'#d9c4cc',ground:'#8a6c50',fill:2.1,rim:.9,rimColor:'#ffd0b0',map:1024,soft:4 }); scene.children.filter(o=>o.isLight)[2].position.set(5,6,9); // zacht weerlicht van de lucht achter je
+  const aim=sunlight(scene,{ from:SUN.toArray(),color:'#ffb877',power:6.5,size:9,sky:'#d9c4cc',ground:'#8a6c50',fill:2.1,rim:.9,rimColor:'#ffd0b0',map:1024,soft:4 }); scene.children.filter(o=>o.isLight)[2].position.set(5,6,9); scene.children.forEach(o=>{ if (o.castShadow&&o.shadow) o.shadow.intensity=.5; }); // de lange schaduw blijft zacht, anders staat er een rechte streep in het gras; zacht weerlicht van de lucht achter je
   firmament(root,w); scene.background=new THREE.Color('#5a3a5c');
   const hill=(x,z)=>{ const r=Math.hypot(x,z); return smooth(26,150,r)*(9*noise(x*.011+3,1,z*.011+5)+2.5*noise(x*.04,4,z*.04)-2.5)+smooth(150,600,r)*34*noise(x*.004+8,2,z*.004); };
   land(root,w,{ height:hill,key:'krijt',colour:`{ vec2 p=vAt.xz; float t=length(vSee), a=texture2D(grain,p*.031).r, b=texture2D(grain,p*.17+.3).g, c=mix(.5,texture2D(grain,p*.83).r,smoothstep(50.,8.,t)), d=mix(.5,texture2D(grain,p*3.1).g,smoothstep(16.,4.,t));

@@ -1,6 +1,7 @@
 // Gereedschap voor beelden met een eigen lucht en een eigen camera: passend kader, echte schaduwen en ruis op één plaatje.
 import * as THREE from 'three';
 import { V } from '../worlds.js';
+import { slow } from '../slow.js';
 
 /* De camera past zich om de punten die in beeld moeten. Elk punt legt een grens op aan afstand en midden; de strengste telt.
    Werkt breed, smal, naast de tekst en in de strook van de uitslag. turn en tilt zijn de kijkhoek. */
@@ -66,19 +67,18 @@ function plates(size, n, seed) {
   }
   return out;
 }
-const sheets={};
-function sheet(name, size, fill) {
-  if (sheets[name]) return sheets[name];
+// fill is een generator: elke laag ruis is een hapje.
+const sheet=(size, fill)=>slow(function*() {
   const data=new Uint8Array(size*size*4), put=v=>Math.max(0,Math.min(255,Math.round(v*255)));
-  const channels=fill(size); for (let i=0; i<size*size; i++) for (let k=0; k<4; k++) data[i*4+k]=put(channels[k][i]);
-  const t=sheets[name]=new THREE.DataTexture(data,size,size); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter; t.generateMipmaps=true; t.anisotropy=4; t.needsUpdate=true;
+  const channels=yield* fill(size); yield; for (let i=0; i<size*size; i++) for (let k=0; k<4; k++) data[i*4+k]=put(channels[k][i]);
+  const t=new THREE.DataTexture(data,size,size); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter; t.generateMipmaps=true; t.anisotropy=4; t.needsUpdate=true;
   return t;
-}
+});
 // r: grove wolken, g: andere wolken, b: naden tussen schollen, a: fijne korrel.
-export const grit=()=>sheet('grit',256,s=>[weave(s,[4,8,16,32,64],3),weave(s,[8,16,32,64],9),plates(s,9,5),weave(s,[64,128],17)]);
+export const grit=sheet(256,function*(s) { const r=weave(s,[4,8,16,32,64],3); yield; const g=weave(s,[8,16,32,64],9); yield; const b=plates(s,9,5); yield; return [r,g,b,weave(s,[64,128],17)]; });
 // rg: de helling van rimpelend water, b: hoogte, a: schuimdraden.
-export const ripples=()=>sheet('ripples',256,s=>{
-  const h=weave(s,[6,12,24,48],21), a=new Float32Array(s*s), b=new Float32Array(s*s);
+export const ripples=sheet(256,function*(s) {
+  const h=weave(s,[6,12,24,48],21); yield; const a=new Float32Array(s*s), b=new Float32Array(s*s);
   for (let j=0; j<s; j++) for (let i=0; i<s; i++) { const q=j*s+i; a[q]=.5+(h[j*s+(i+1)%s]-h[j*s+(i+s-1)%s])*5; b[q]=.5+(h[(j+1)%s*s+i]-h[(j+s-1)%s*s+i])*5; }
-  return [a,b,h,plates(s,7,31)];
+  yield; return [a,b,h,plates(s,7,31)];
 });

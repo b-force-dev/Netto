@@ -64,8 +64,8 @@ export const tvParts=slow(function* () {
     box(g,'#2c1410',0,.13,0,W-.25,.28,D-.2,.05);
     for (const s of [-1,1]) for (let i=0; i<3; i++) shine(box(g,'#d9a24e',s*(W/2+.012),1.0+i*.13,-.0,.03,.035,D-.5,.01),.8);
     // Sprietantenne op een voetje.
-    shine(disc(g,'#2a1c1c',0,H+.34,-.25,.36,.14,.26,28),.7); shine(ball(g,'#3a2624',0,H+.43,-.25,.14),.7);
-    for (const s of [-1,1]) { shine(rod(g,'#e8e2d6',[s*.03,H+.45,-.25],[s*1.02,H+1.62,-.4],.017),.9); shine(ball(g,'#e8e2d6',s*1.02,H+1.62,-.4,.04),.9); }
+    shine(disc(g,'#2a1c1c',0,H+.17,-.25,.36,.14,.26,28),.7); shine(ball(g,'#3a2624',0,H+.26,-.25,.14),.7);
+    for (const s of [-1,1]) { shine(rod(g,'#e8e2d6',[s*.03,H+.28,-.25],[s*1.02,H+1.45,-.4],.017),.9); shine(ball(g,'#e8e2d6',s*1.02,H+1.45,-.4,.04),.9); }
   });
   out.knobs=bake((g,{ disc,ring })=>{ for (const x of [-1.35,-.45,.45,1.35]) { shine(ring(g,'#e0aa55',x,0,.03,.185,.028),.85); shine(disc(g,'#3a1f19',x,0,.08,.165,.17,.145,30),.75).rotation.x=tau/4; } });
   out.slats=Array.from({ length:5 },(_,i)=>thick(panel(.13,1.13,.05),.1,.025,3).translate((i-2)*.52,0,0));

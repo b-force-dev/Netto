@@ -1,12 +1,12 @@
 // De hoek van een oude boerderij aan het eind van de middag: vuur in de haard, zon door het raam, een wollen deken op de planken.
-// Van dichtbij een kamer; van verder weg zie je dat het een doorsnede is, met het erf en de heuvels eromheen. In meters.
+// De kamer is rondom af: hoge wanden, een rechterwand en een vloer die doorloopt tot achter de kijker. Pas bij een zee van pups is het een doorsnede op het erf. In meters.
 import * as THREE from 'three';
 import { join, noise } from './clay.js';
 import { bake } from './craft.js';
 import { V, clamp, rnd } from './worlds.js';
 import { matte } from './studio.js';
 
-export const ROOM = { left:-2.1, back:-1.55, right:2.5, front:2.95 }, HEARTH = .52, WALL = 2.45;
+export const ROOM = { left:-2.1, back:-1.55, right:2.5, front:2.95, deep:12 }, HEARTH = .52, WALL = 2.45;
 export const SUN = V(-1, .72, .95).normalize();
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, tau = Math.PI * 2, C = new THREE.Color(), D = new THREE.Color();
 const canvas = (n, draw) => { const c = document.createElement('canvas'); c.width = c.height = n; draw(c.getContext('2d'), n); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -130,9 +130,12 @@ export function farmhouse(scene, time) {
   const lime = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:.95 }), W = right - left, L = front - back, tint = '#c9b08e';
   const dim = (x, y) => { const Y = y + WALL / 2; return .5 + .5 * smooth(0, .5, Y) - .12 * smooth(1.6, WALL, Y); };
   const rear = add(wall(W, WALL, tint, (x, y) => { const X = x + (left + right) / 2; return plaster(X, y, 0) * dim(x, y) * (.55 + .45 * smooth(left, left + .7, X)) * (1 - .55 * Math.exp(-(((X - HEARTH) / .55) ** 2)) * smooth(1.2, 1.5, y + WALL / 2) * smooth(2.3, 1.3, y + WALL / 2)); }), lime); rear.position.set((left + right) / 2, WALL / 2, back);
-  // Voor een hoge smalle strook: de achtermuur en de vloer lopen door, zodat het een kamer blijft.
-  const tall = new THREE.Group(), UP = 2.6, MORE = 5; tall.visible = false; inn.add(tall);
-  { const w = add(wall(W, UP, tint, (x, y) => plaster(x + (left + right) / 2, y + WALL + UP / 2, 0) * .88), lime, false, tall); w.position.set((left + right) / 2, WALL + UP / 2, back - .02); }
+  // Alles wat de doorsnede tot een hele kamer maakt: hogere wanden, schoorsteenmantel, rechterwand en meer vloer.
+  const tall = new THREE.Group(), UP = 4, MORE = ROOM.deep - front; tall.visible = false; inn.add(tall);
+  { const w = add(wall(W, UP, tint, (x, y) => plaster(x + (left + right) / 2, y + WALL + UP / 2, 0) * .88), lime, false, tall); w.position.set((left + right) / 2, WALL + UP / 2, back - .02);
+    const far = ROOM.deep - back, tone = (x, y) => plaster(4, y, x) * .9, flank = (wide, high, x, y, z, turn) => { const m = add(wall(wide, high, tint, tone, 20, 12), lime, false, tall); m.rotation.y = turn; m.position.set(x, y, z); };
+    flank(far, UP, left - .02, WALL + UP / 2, (back + ROOM.deep) / 2, Math.PI / 2); flank(MORE, WALL, left - .02, WALL / 2, front + MORE / 2, Math.PI / 2); flank(far, WALL + UP, right, (WALL + UP) / 2, (back + ROOM.deep) / 2, -Math.PI / 2);
+    add(bake((g, { box }) => { box(g, '#d3ba96', HEARTH, (WALL + UP + 1.21) / 2, back + .15, 1.17, WALL + UP - 1.21, .36, .01); box(g, '#5a3822', right - .1, WALL + .06, (back + ROOM.deep) / 2, .2, .16, far, .02); box(g, '#5a3822', left + .02, WALL + .06, (front + ROOM.deep) / 2, .12, .16, MORE, .02); box(g, '#5a3822', right - .015, .07, (back + ROOM.deep) / 2, .035, .14, far, .008); box(g, '#5a3822', left + .015, .07, (front + ROOM.deep) / 2, .035, .14, MORE, .008); for (const z of [1.3, 4.2, 7.1]) box(g, '#6b4429', right - .012, WALL / 2, z, .05, WALL, .14, .01); }), mat, false, tall); }
   // Linkermuur met een gat voor het raam: vier stukken.
   const y0 = 1.1, y1 = 2.22, z0 = 1.54, z1 = 2.66, side = (za, zb, ya, yb) => { const m = add(wall(zb - za, yb - ya, tint, (x, y) => plaster(9, y + (ya + yb) / 2, x + (za + zb) / 2) * dim(0, y + (ya + yb) / 2 - WALL / 2) * (.55 + .45 * smooth(back, back + .7, (za + zb) / 2 - x)), 14, 14), lime); m.rotation.y = Math.PI / 2; m.position.set(left, (ya + yb) / 2, (za + zb) / 2); };
   side(back, z0, 0, WALL); side(z1, front, 0, WALL); side(z0, z1, 0, y0); side(z0, z1, y1, WALL);

@@ -1,4 +1,4 @@
-// Een uil op een tak in de nacht. Hoe verder je gokt, hoe verder weg de muis op haar takje staat, en hoe verder de kop draait.
+// Een Amerikaanse oehoe op een tak in de nacht. Hoe verder je gokt, hoe verder weg de muis op haar takje staat, en hoe verder de kop draait.
 import * as THREE from 'three';
 import { Clay, join, orb, wire, noise } from '../clay.js';
 import { bake } from '../craft.js';
@@ -80,11 +80,11 @@ function face() {
 const talons=()=>{ const L=[]; for (const s of [-1,1]) { L.push([orb(s*.22,.2,.12,.115,.19,.12,[.1,0,0],14),'#ecd3aa']); for (let i=0;i<3;i++) { const x=s*.22+(i-1)*.085; L.push([wire([[x*.98,.1,.16],[x,.09,.27],[x+(i-1)*.012,.02,.345],[x+(i-1)*.014,-.08,.35]],.034,8,14),'#d9b685'],[wire([[x+(i-1)*.014,-.07,.352],[x+(i-1)*.015,-.14,.345],[x+(i-1)*.015,-.2,.31]],.019,7,8),'#2a2030',{ gloss:.8 }]); } } return join(L); };
 function bough() {
   const c=new Clay('#6f4a3f',.09), bark=(x,y,z)=>(noise(x*1.9,y*9,z*9)-.5)*.075+(noise(x*4,y*17+3,z*17)-.5)*.04;
-  c.tube([[-3.3,-.42,-.12],[-2.1,-.24,.02],[-.8,-.2,.12],[.6,-.19,.12],[1.7,-.06,.0],[2.7,.22,-.12]],[.3,.27,.24,.215,.17,.1]).tube([[-1.55,-.22,.06],[-2.0,.25,-.12],[-2.55,.52,-.2]],[.12,.08,.045]).tube([[1.45,-.1,.04],[1.9,-.42,.2],[2.5,-.55,.24]],[.1,.065,.035]).ball([-1.1,-.12,.24],[.12,.1,.08],{k:.06}).rough(bark);
+  c.tube([[-3.3,-.42,-.12],[-2.1,-.24,.02],[-.8,-.2,.12],[.6,-.19,.12],[1.15,-.1,.04],[1.55,.1,-.06]],[.3,.27,.24,.215,.17,.1]).tube([[-1.55,-.22,.06],[-2.0,.25,-.12],[-2.55,.52,-.2]],[.12,.08,.045]).tube([[.95,-.14,.08],[1.2,-.4,.2],[1.5,-.5,.24]],[.1,.065,.035]).ball([-1.1,-.12,.24],[.12,.1,.08],{k:.06}).rough(bark);
   for (let i=0;i<14;i++) c.paint([-3+.45*i,.02,.05],[.35,.12,.3],i%3?'#8d6354':'#54708a',{soft:1,power:.42});
   const L=[[c.build({ cell:.045,box:[-3.7,-.85,-.55,2.95,.75,.55],shade:.8 })]];
   const leaf=(x,y,z,a,s,color)=>{ const g=quill((u,v)=>v<.12?.75:1,.8); g.deleteAttribute('color'); g.applyMatrix4(new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(.5,a*.4,a)),V(s*.62,s,s))); L.push([g,color]); };
-  [[-2.55,.52,-.2,2.2,.42],[-2.42,.5,-.16,-2.6,.36],[-2.25,.4,-.12,3.0,.34],[2.68,.24,-.1,2.0,.4],[2.55,.18,-.05,2.9,.36],[2.5,-.55,.24,1.3,.4],[2.4,-.52,.26,.4,.34]].forEach(([x,y,z,a,s],i)=>leaf(x,y,z,a,s,i%2?'#5f8f6a':'#79a86f'));
+  [[-2.55,.52,-.2,2.2,.42],[-2.42,.5,-.16,-2.6,.36],[-2.25,.4,-.12,3.0,.34],[1.53,.12,-.05,2.0,.36],[1.44,.07,-.03,2.9,.32],[1.5,-.5,.24,1.3,.34],[1.42,-.48,.26,.4,.3]].forEach(([x,y,z,a,s],i)=>leaf(x,y,z,a,s,i%2?'#5f8f6a':'#79a86f'));
   return join(L);
 }
 const mouse=()=>{
@@ -123,6 +123,9 @@ export function owl(root,kit,item) {
   plumage(bird,kit,long,LONG(),feather);
   const head=kit.group(bird,0,2.02,.04); kit.mesh(head,shapes.head,plain); kit.mesh(head,shapes.face,plain,0,0,.03);
   plumage(head,kit,lay(shapes.h,[0,0,-.04],[-.34,.53,.085],.17,(p,q,i)=>{ const f=front(q); if (f<1.02&&p[1]<.36-.1*f||p[2]>.3&&p[1]<.3) return null; const k=rnd(i*7); return { s:[.145,.21],color:mixed(BROWN,k>.55?DARK:TAN,.25+k*.5),lift:.1,down:p[1]>.3?[p[0]*.6,-.25,p[2]<.1?-1:-.5]:undefined }; }),EDGED(),feather);
+  // Oorpluimen: de gevraagde uil is de Amerikaanse oehoe, en daaraan herken je hem.
+  const tufts=[]; for (const s of [-1,1]) for (let i=0;i<9;i++) { const k=i%5, back=i>4; tufts.push({ p:[s*(.2+.052*k),.4-.03*k-(back?.02:0),back?.02:.12],n:[s*.16,.25,back?-1:1],s:[.115,.56-.07*Math.abs(k-2)],color:i%3===1?TAN:i%2?DARK:BROWN,lift:0,down:[s*(.62-.13*k),1,-.12] }); }
+  plumage(head,kit,tufts,EDGED(),feather);
   if (item.signs) for (const [m,x,y,z,ry,rx] of [['+',-.15,1.33,.5,-.2,-.12],['×',.2,.98,.565,.24,.05],['−',-.2,.72,.53,-.26,.22]]) { const g=kit.sign(bird,'#6b3c22',m,x,y,z,.19,.03); g.rotation.set(rx,ry,0,'YXZ'); g.position.z+=.055; }
 
   const prey=kit.group(root), stick=kit.mesh(prey,shapes.twig,plain), nib=kit.mesh(prey,shapes.mouse,plain,0,.05,0); nib.rotation.y=-2.05; stick.scale.setScalar(1.05);

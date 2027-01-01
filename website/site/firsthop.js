@@ -98,7 +98,7 @@ export class HopWorld {
     const skin = airy(matte(), u, 'ding'), leaf = airy(matte({ side:THREE.DoubleSide, roughness:.9 }), u, 'blad'), put = (g, x, z, turn, k = K, y = -.012) => { const m = new THREE.Mesh(g, skin); m.scale.setScalar(k); m.position.set(x, high(x, z) + y, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; s.add(m); return m; };
     const E = Math.PI / 2; put(rail(), 0, 0, E); this.truck = put(truck(), -1.15, 0, E); put(shed(7, 11, true), -5.5, -3.5, .75); put(shed(5.4, 8, false), -8.6, -2.3, .6); // naast de startrail, zodat ze samen laten zien waar hij vandaan komt
     this.stakes(s, skin);
-    this.light = put(lighthouse(), 47, -5.4, .9, K * .55);
+    this.light = put(lighthouse(), 47, -6.4, .9, K * .42); this.top = V(47, this.light.position.y + 41 * K * .42, -6.4);
     const crowd = (g, list, mat = leaf) => { const m = new THREE.InstancedMesh(g, mat, list.length); list.forEach(([x, z, k, y = 0], i) => { O.position.set(x, high(x, z) - .03 + y, z); O.rotation.set(0, i * 2.4, 0); O.scale.setScalar(k); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.frustumCulled = false; s.add(m); return m; };
     const spots = []; for (let i = 0; i < 9000 && spots.length < 700; i++) { const x = -32 + 122 * rnd(i * 1.7), z = 4.5 + 20 * rnd(i * 2.3 + 4) ** 1.4; if (high(x, z) > .62 && noise(x * .4 + 8, 2, z * .35 + 3) > .42) spots.push([x, z, .16 + .18 * rnd(i + 6)]); } crowd(tuft(), spots, skin);
     const trees = []; for (let i = 0; i < 400 && trees.length < 34; i++) { const x = 316 + 95 * rnd(i * 3.1), z = -20 + 34 * rnd(i * 5.3); if (Math.abs(z) > 5.5 && noise(x * .09, 2, z * .09) > .45) trees.push([x, z, .8 + .5 * rnd(i)]); } this.palms = crowd(palm(), trees);
@@ -171,7 +171,13 @@ export class HopWorld {
     const beach = 1 - smooth(46, 72, X); this.light.traverse(o => { if (o.isMesh) o.castShadow = beach <= 0; }); if (beach > 0) {
       const m = Math.max(x, 0), swing = smooth(0, 11, m), p = mix(mix(.42, .92, slim), mix(1.0, 1.33, slim), swing), e = mix(mix(.27, .46, slim), mix(.36, .44, slim), swing), at = V(Math.sin(p) * Math.cos(e), Math.sin(e), Math.cos(p) * Math.cos(e)), L = 1.5, y = high(x, 0);
       const pts = [V(x + .95, y, L), V(x + .95, y, -L), V(x + .7, y + .95 + up, L), V(x - .7, y + .95 + up, -L), V(x - .4, y, 1.6), V(-4.4, .1, 0), V(0, .5, 1.72), V(-4.6, 1.1, -3), V(mix(-5.6, -6.2, swing), .3, -3.6)];
+      // Ruim voordat hij langs de vuurtoren komt, maakt het beeld daar al plaats voor: zo schuift die heel en rustig binnen.
+      const near = smooth(37, 47, m) * mix(1, .55, smooth(.62, .45, wide)); if (near > 0) for (const [h, a] of [[0, -1], [0, 2.2], [1, 0]]) pts.push(V(x + .95, y, -L).lerp(V(this.top.x, h ? this.top.y + .3 : 0, this.top.z - a), near));
       const f = this.fit(at, pts); this.pose.look = look.lerp(f.look, beach); this.pose.dir = dir.lerp(at, beach).normalize(); this.pose.d = mix(d, f.d, beach); }
+    // Steekt de top van de vuurtoren boven het beeld uit, dan kijkt de camera net zoveel verder omhoog.
+    if (X > 30 && !far) { const q = this.pose, f = q.dir.clone().negate(), R = V(-f.z, 0, f.x).normalize(), U = R.clone().cross(f), eye = q.look.clone().addScaledVector(q.dir, q.d), to = this.top.clone().sub(eye), deep = to.dot(f);
+      const v = to.dot(U) / deep, u = Math.abs(to.dot(R)) / deep / (T * g.w / g.h * (g.h / this.stage.H)), edge = T * .86 * g.h / this.stage.H, tip = (Math.atan(v) - Math.atan(edge)) * smooth(1.25, 1.02, u);
+      if (deep > 1 && tip > 0) { const a = Math.min(.16, tip); f.multiplyScalar(Math.cos(a)).addScaledVector(U, Math.sin(a)); q.look = eye.clone().addScaledVector(f, q.d); q.dir = f.negate(); } }
     for (const { m, list } of this.pegs) { let c = 0; while (c < list.length && way(list[c]) <= this.x * go + .03) c++; m.count = c; m.visible = c > 0; }
   }
   view() { return this.pose; }

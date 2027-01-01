@@ -2,44 +2,48 @@
    als kolos boven de stad en ten slotte op de planeet. Zonder gok zit hij nog half in een ruw blok marmer. */
 import * as THREE from 'three';
 import { matte } from '../studio.js';
-import { bake, shine } from '../craft.js';
+import { bake, baking, shine } from '../craft.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { Body, noise } from './anatomy.js';
 import { glide } from './flow.js';
 import { smooth } from './diorama.js';
-import { lens, shadows } from './optics.js';
-import { clouds, planet, shared } from './earthview.js';
-import { AIR, SOIL, SUN, birds, city, hills } from './tuscany.js';
-import { APEX, HALL, KEY, WALL, hall, hallUniforms, outside, plinth, shaft, stone } from './rotunda.js';
+import { grit, lens, shadows } from './optics.js';
+import { clouds, earthPieces, planet, shared } from './earthview.js';
+import { AIR, SOIL, SUN, birds, city, hills, tuscany } from './tuscany.js';
+import { APEX, HALL, KEY, WALL, hall, hallUniforms, outside, rotunda, shaft, stone } from './rotunda.js';
 import { david } from './marble.js';
+import { portions } from './portions.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, UNIT=4, REST=1.9;
 /* Het ruwe blok waar hij nog in vastzit: grof gehakt, met beitelsporen. Zelfde maat als het beeld (1 hoog). */
-function rough(s) {
+function* rough(s) {
   const c=new Body('#f6f2ea',.025); c.slab([.02,1.02,-.27],[.98,2.12,.44],.015,{ rot:[.03,.05,.015] }).slab([.27,1.16,-.16],[.50,1.10,.30],.015,{ rot:[.10,-.22,-.05] }).slab([-.30,1.02,-.19],[.36,1.02,.30],.015,{ rot:[.12,.25,.04] }).slab([.03,.36,-.04],[1.04,.86,.72],.015,{ rot:[-.05,.03,.0] }).slab([-.24,.62,.02],[.52,.62,.50],.015,{ rot:[-.20,.12,.16] }).slab([.27,.50,.05],[.48,.60,.50],.015,{ rot:[-.26,-.16,-.10] }).slab([.0,.02,-.03],[1.12,.16,.88],.02);
   c.slab([-.42,2.02,-.20],[.62,.36,.70],.01,{ cut:true,rot:[.2,.3,.62] }).slab([.60,1.0,.22],[.30,.9,.30],.01,{ cut:true,rot:[.1,.7,-.12] }).slab([-.60,.9,.24],[.30,.8,.30],.01,{ cut:true,rot:[.0,-.6,.14] });
   // Breukvlakken: elk stukje steen heeft zijn eigen schuine kant, met hier en daar beitelsporen.
-  const flake=(x,y,z,s,q)=>{ const u=x/s+.6*noise(x*4,y*4,z*4+q), v=y/s*.8+.6*noise(x*4+9,y*4,z*4+q), w=z/s, i=Math.floor(u), j=Math.floor(v), k=Math.floor(w), r=n=>noise(i*1.37+n+q,j*1.71+n,k*1.93+q)-.5; return s*((u-i-.5)*r(3)*1.1+(v-j-.5)*r(11)*1.1+(w-k-.5)*r(19)*1.1+r(27)*.30); };
-  return c.rough((x,y,z)=>{ const w=noise(x*2.2,y*2.2,z*2.2+5), marks=smooth(.50,.62,w)*(Math.abs(((x*.5+y+z*.3)*17+9)%1)-.5)*.012; const X=x*.80+y*.36-z*.48, Y=y*.88-x*.42+z*.10, Z=z*.86+x*.46+y*.2; return flake(X,Y,Z,.36,1)*.40+flake(Y,Z,X,.15,7)*.26+(noise(x*5,y*4,z*5)-.5)*.050+marks+(noise(x*19,y*19,z*19)-.5)*.007; }).build({ cell:.024,box:[-.66,-.10,-.56,.70,2.16,.50],shade:.62,reach:6 }).scale(s,s,s);
+  const chips=new Map(), chip=(i,j,k,q)=>{ const key=((i+64)*128+j+64)*128+k+64+q*4e6; let r=chips.get(key); if (!r) chips.set(key,r=[3,11,19,27].map(n=>noise(i*1.37+n+q,j*1.71+n,k*1.93+q)-.5)); return r; };
+  const flake=(x,y,z,s,q)=>{ const u=x/s+.6*noise(x*4,y*4,z*4+q), v=y/s*.8+.6*noise(x*4+9,y*4,z*4+q), w=z/s, i=Math.floor(u), j=Math.floor(v), k=Math.floor(w), r=chip(i,j,k,q); return s*((u-i-.5)*r[0]*1.1+(v-j-.5)*r[1]*1.1+(w-k-.5)*r[2]*1.1+r[3]*.30); };
+  return (yield* c.rough((x,y,z)=>{ const w=noise(x*2.2,y*2.2,z*2.2+5), marks=smooth(.50,.62,w)*(Math.abs(((x*.5+y+z*.3)*17+9)%1)-.5)*.012; const X=x*.80+y*.36-z*.48, Y=y*.88-x*.42+z*.10, Z=z*.86+x*.46+y*.2; return flake(X,Y,Z,.36,1)*.40+flake(Y,Z,X,.15,7)*.26+(noise(x*5,y*4,z*5)-.5)*.050+marks+(noise(x*19,y*19,z*19)-.5)*.007; }).sculpt({ cell:.024,box:[-.66,-.10,-.56,.70,2.16,.50],shade:.62,reach:6 })).scale(s,s,s);
 }
-const tools=()=>bake((g,{ box,rod,group })=>{ // beitel van 22 cm en een ijzeren vuisthamer, liggend
+const tools=()=>baking((g,{ box,rod,group })=>{ // beitel van 22 cm en een ijzeren vuisthamer, liggend
   const c=group(g,0,.010,0); shine(rod(c,'#7f868c',[-.02,0,0],[.15,0,0],.0085),.7); shine(box(c,'#a3aab0',-.045,0,0,.06,.007,.022,.003),.8); shine(rod(c,'#6d7378',[.148,0,0],[.176,0,0],.0115),.6); const m=group(g,.03,.028,-.115); m.rotation.y=.35; rod(m,'#a87443',[-.02,0,0],[.21,-.008,0],.0125); shine(box(m,'#565b61',-.045,0,0,.055,.054,.12,.008),.55);
   },Array.from({ length:26 },(_,i)=>{ // schilfers marmer met rechte breukvlakken
     const a=rnd(i*3)*tau, r=.085+.20*rnd(i*5), s=.004+.011*rnd(i*7)**2, b=new THREE.IcosahedronGeometry(1,1), p=b.attributes.position; for (let k=0; k<p.count; k++) { const x=p.getX(k), y=p.getY(k), z=p.getZ(k), q=.72+.55*noise(x*1.6+i*7,y*1.6,z*1.6); p.setXYZ(k,x*q*1.35,Math.max(-.35,y*q*.62),z*q); } b.computeVertexNormals(); return [b.rotateY(a*3).scale(s,s,s).translate(Math.cos(a)*r+.03,s*.35,Math.sin(a)*r*.8-.03),i%3?'#f4eee2':'#ddd4c4']; }));
 
-let shapes;
+// Het beeld en het blok op dezelfde maat: 1 hoog, voeten op 0.
+function* figures() { const man=yield* david(); man.computeBoundingBox(); const { min,max }=man.boundingBox, s=1/(max.y-min.y); man.translate(0,-min.y,0).scale(s,s,s); return { man,block:yield* rough(s) }; }
+const stock=portions({ figures,tools });
 export function sculpture(root,kit,item) {
   const scene=root.parent; for (const o of scene.children.filter(o=>o.isLight)) scene.remove(o); scene.fog=null;
-  shapes??=(()=>{ const g=david(); g.computeBoundingBox(); const { min,max }=g.boundingBox, s=1/(max.y-min.y); g.translate(0,-min.y,0).scale(s,s,s); return { man:g,block:rough(s),base:plinth(),tools:tools() }; })();
+  const { figures:{ man:figure,block:lump },tools:kitbags }=stock();
   const u={ ...shared(),...hallUniforms() }, hemi=new THREE.HemisphereLight('#eef3fb','#c9b79c',1.35), sun=new THREE.DirectionalLight('#fff1da',2.6), rim=new THREE.DirectionalLight('#d8e8ff',.9); rim.position.set(5,5,-6); scene.add(hemi,sun,sun.target,rim);
   sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0006; sun.shadow.normalBias=.016; sun.shadow.radius=4; sun.shadow.autoUpdate=false; Object.assign(sun.shadow.camera,{ left:-3.6,right:3.6,top:3.6,bottom:-3.6,near:1,far:40 });
   const sky=planet(root,u,{ glsl:AIR,soil:SOIL,at:[43.77,11.26] }), far=hills(root,u), town=city(root,u), world=kit.group(root), room=hall(world,u), beam=shaft(world,u), shellOut=outside(world,u,AIR);
   const mist=clouds(root,u,AIR,Array.from({ length:58 },(_,i)=>{ const a=rnd(i*3+2)*tau, r=1500+11000*rnd(i*7+1); return [Math.sin(a)*r,1250+1100*rnd(i*5),Math.cos(a)*r-1500,900+1500*rnd(i*11),i%4]; })), flock=birds(root,u);
   // Glad wit marmer met een zachte gloed waar het dun is.
   const skin=stone(u,{ roughness:.40,inside:false,key:'beeld',veins:.55,vary:'uniform float tall;\n',move:'',kind:'diffuseColor.rgb*=vec3(1.,1.005,1.005);' }); { const was=skin.onBeforeCompile; skin.onBeforeCompile=s=>{ was(s); s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`{ float g=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.); outgoingLight+=diffuseColor.rgb*vec3(.20,.150,.105)*pow(g,2.4); float l=dot(outgoingLight,vec3(.33)); outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.05,.99,.93),smoothstep(.55,.12,l)); }\n#include <opaque_fragment>`); }; } shadows(skin);
-  const raw=stone(u,{ roughness:.86,inside:false,key:'ruw',veins:.7,kind:'diffuseColor.rgb*=.90+.22*fineg.g;' }), man=kit.group(root), statue=new THREE.Mesh(shapes.man,skin), block=new THREE.Mesh(shapes.block,raw), base=new THREE.Mesh(shapes.base,stone(u,{ roughness:.42,inside:false,key:'sokkel',veins:.8,kind:'diffuseColor.rgb*=vec3(.90,.90,.89);' })); for (const m of [statue,block,base]) { m.castShadow=m.receiveShadow=true; m.frustumCulled=false; } man.add(statue,block); root.add(base);
-  const kitbag=new THREE.Mesh(shapes.tools,matte({ roughness:.6 })); kitbag.castShadow=kitbag.receiveShadow=true; world.add(kitbag);
+  const raw=stone(u,{ roughness:.86,inside:false,key:'ruw',veins:.7,kind:'diffuseColor.rgb*=.90+.22*fineg.g;' }), man=kit.group(root), statue=new THREE.Mesh(figure,skin), block=new THREE.Mesh(lump,raw), base=new THREE.Mesh(rotunda().plinth,stone(u,{ roughness:.42,inside:false,key:'sokkel',veins:.8,kind:'diffuseColor.rgb*=vec3(.90,.90,.89);' })); for (const m of [statue,block,base]) { m.castShadow=m.receiveShadow=true; m.frustumCulled=false; } man.add(statue,block); root.add(base);
+  const kitbag=new THREE.Mesh(kitbags,matte({ roughness:.6 })); kitbag.castShadow=kitbag.receiveShadow=true; world.add(kitbag);
   const marks=kit.group(world); if (item.signs) ['+','×','='].forEach((m,i)=>{ const q=kit.sign(marks,'#a08c6c',m,(i-1)*.44,0,0,.23,.020); q.rotation.z=0; });
   // Sneeuwbol: glas, voet en vlokken.
   const globe=kit.group(root), foot=new THREE.Mesh(bake((g,{ lathe })=>{ lathe(g,'#7a4a2c',[[0,0],[.66,0],[.68,.03],[.66,.07],[.58,.10],[.56,.17],[.52,.20],[0,.20]],56); shine(lathe(g,'#d0a24c',[[.565,.115],[.590,.13],[.575,.155]],56),.7); }),matte({ roughness:.45 })), glass=new THREE.Mesh(new THREE.SphereGeometry(.80,48,32).translate(0,.78,0),new THREE.ShaderMaterial({ transparent:true,depthWrite:false,uniforms:{ show:{ value:1 } },vertexShader:'varying vec3 n, v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',fragmentShader:`varying vec3 n, v; uniform float show; void main(){ vec3 N=normalize(n); float f=pow(1.-max(dot(N,normalize(v)),0.),3.); vec2 q=N.xy; float w=smoothstep(.02,.0,max(abs(q.x+.47)-.15,abs(q.y-.50)-.17))*(1.-smoothstep(.0,.02,.012-min(abs(q.x+.47),abs(q.y-.50)))); float c=smoothstep(.06,.0,abs(length(q-vec2(.12,-.10))-.80))*smoothstep(.1,.7,q.x)*smoothstep(.3,-.4,q.y); gl_FragColor=vec4(vec3(.93,.97,1.),(.05+.62*f+w*.55+c*.20)*show);
@@ -81,3 +85,4 @@ export function sculpture(root,kit,item) {
       view.near=Math.max(.02,view.dist*.03); view.far=Math.max(400,view.dist*60,60000*s*(H>1.6?1:0),60*s); begin=false;
     } };
 }
+sculpture.pieces=[grit,...earthPieces,...stock.pieces,...rotunda.pieces,...tuscany.pieces];

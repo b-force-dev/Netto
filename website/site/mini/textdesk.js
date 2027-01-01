@@ -1,5 +1,5 @@
-/* Een mobieltje op het bureau van een tiener, rond het jaar 2000, met zon door de luxaflex. Op het scherm staat een berichtje van precies zoveel tekens als de gok.
-   Past het er niet meer op, dan rollen de letters uit het scherm: eerst een plasje, dan een berg, en ten slotte een zee waar het mobieltje op dobbert.
+/* Een mobieltje op het bureau van een tiener, rond het jaar 2000, met zon door de luxaflex. Je typt een berichtje van precies zoveel tekens als de gok.
+   Op het scherm blijven de letters groot. Al na een paar woorden rollen de volgende letters er één voor één uit: eerst een plasje, dan een berg, en ten slotte een zee waar het mobieltje op dobbert.
    Eén eenheid is anderhalve centimeter; het bureaublad ligt op nul. */
 import * as THREE from 'three';
 import { join, wire } from '../clay.js';
@@ -14,7 +14,8 @@ import { glide } from './flow.js';
 import { HEX, grit, lens, shadows } from './optics.js';
 import { LCD, keys, labels, shell } from './oldphone.js';
 
-const FULL=2600, MANY=6400, WALL=-11, mix=(a,b,k)=>a+(b-a)*k, KEY=V(-.62,.66,.56).normalize();
+const FULL=54, MANY=6400, // FULL: zoveel tekens houdt het scherm vast, lang voor het antwoord
+  WALL=-11, mix=(a,b,k)=>a+(b-a)*k, KEY=V(-.62,.66,.56).normalize();
 
 /* ---------- letters ----------
    Vijf bij zeven beeldpunten, één getal per rij. */
@@ -23,17 +24,19 @@ const STORY=`HI! ARE YOU UP YET? MY LITTLE BROTHER PUT THE GOLDFISH IN THE BATH 
 // Alleen bij de onthulling: het berichtje dat zelf merkt dat het vol is.
 const FINALE="HI! ARE YOU UP YET? MY LITTLE BROTHER PUT THE GOLDFISH IN THE BATH AND NOW IT WON'T COME OUT. PLEASE BRING A NET. AND CRISPS. OH NO, I AM RUNNING OUT OF SPACE!!";
 const said=(i,real)=>real&&i<FINALE.length?FINALE[i]:STORY[i%STORY.length];
+// Wat er op het scherm staat: altijd hele woorden. Van een woord dat nog niet af is zie je alleen puntjes, één per teken, dus het aantal klopt.
+const shown=n=>{ if (n>FULL) return STORY.slice(0,FULL)+'...'; let k=n; if (STORY[n]!==' '&&STORY[n-1]!==' ') k=Math.max(0,STORY.lastIndexOf(' ',n-1)+1); return k?STORY.slice(0,k).trimEnd().padEnd(n,'.'):STORY.slice(0,n); };
 const MAIL=['0000000000000','1111111111111','1100000000011','1010000000101','1001000001001','1000100010001','1001011101001','1010001000101','1100000000011','1111111111111'];
 function display() {
   const W=872, H=648, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=4;
   // Er blijft altijd wat scherm over, zodat het bij geen enkel aantal precies vol is. Breek op hele woorden af; geeft de plek van elk teken, of niets als het niet past.
-  const wrap=(m,cols,rows,real)=>{ const at=[]; let r=0, k=0; for (let i=0; i<m;) { let e=i; while (e<m&&said(e,real)!==' ') e++; const long=e-i; if (k&&k+long>cols) { r++; k=0; } for (; i<e; i++) { if (k>=cols) { r++; k=0; } at.push([k++,r,i]); } if (i<m) { if (k<cols) k++; i++; } if (r>=rows) return null; } return at; };
+  const wrap=(m,cols,rows,say)=>{ const at=[]; let r=0, k=0; for (let i=0; i<m;) { let e=i; while (e<m&&say[e]!==' ') e++; const long=e-i; if (k&&k+long>cols) { r++; k=0; } for (; i<e; i++) { if (k>=cols) { r++; k=0; } at.push([k++,r,i]); } if (i<m) { if (k<cols) k++; i++; } if (r>=rows) return null; } return at; };
   return { map,write(n,real) {
     const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#cbe890'); g.addColorStop(1,'#a9cd6b'); x.fillStyle=g; x.fillRect(0,0,W,H); x.fillStyle='#0f2012';
     if (!n) { const p=26; MAIL.forEach((r,j)=>[...r].forEach((b,i)=>{ if (b==='1') x.fillRect(W/2-6.5*p+i*p,H/2-5*p+j*p,p-1,p-1); })); map.needsUpdate=true; return; }
-    const m=Math.min(n,FULL); let p=44, at=null; for (; p>1.1&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)*.84),real); p+=p>=8?1:.25; at??=[];
+    const say=real?Array.from({ length:n },(_,i)=>said(i,true)).join(''):shown(n), m=say.length; let p=44, at=null; for (; p>1.1&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)*.84),say); p+=p>=8?1:.25; at??=[];
     const rows=Math.max(0,...at.map(q=>q[1]))+1, wide=Math.max(0,...at.map(q=>q[0]))+1, left=rows<2?(W-wide*6*p+p)/2:(W-Math.floor((W-50)/(p*6))*6*p+p)/2, top=(H-rows*9*p+2*p)/2, dot=p>20?p-1:p*1.02;
-    for (const [u,v,i] of at) { const f=FONT[said(i,real)]; if (f) for (let j=0; j<7; j++) for (let k=0; k<5; k++) if (f[j]>>(4-k)&1) x.fillRect(left+(u*6+k)*p,top+(v*9+j)*p,dot,dot); }
+    for (const [u,v,i] of at) { const f=FONT[say[i]]; if (f) for (let j=0; j<7; j++) for (let k=0; k<5; k++) if (f[j]>>(4-k)&1) x.fillRect(left+(u*6+k)*p,top+(v*9+j)*p,dot,dot); }
     map.needsUpdate=true;
   } };
 }
@@ -96,35 +99,36 @@ export function textDesk(root,kit,item) {
   /* ---------- losse letters ----------
      Vijf lagen per letter geven dikte. De eerste blijven uit het scherm rollen, de rest ligt op de berg. */
   const sheet=atlas(), plate=new THREE.BufferGeometry(); { const P=[], U=[], C=[], N=[]; for (const [z,c] of [[-.10,.46],[-.065,.56],[-.03,.60],[.005,.66],[.04,1]]) for (const [a,b] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]) { P.push(a-.5,b-.5,z); U.push(a/GRID,b/GRID); C.push(c,c,c); N.push(0,0,1); } for (const [k,l,n] of [['position',P,3],['uv',U,2],['color',C,3],['normal',N,3]]) plate.setAttribute(k,new THREE.Float32BufferAttribute(l,n)); plate.setAttribute('spot',new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length:MANY },(_,i)=>{ let c=i; while (said(c)===' ') c++; const q=SIGNS.indexOf(said(c)); return [(q%GRID)/GRID,1-(Math.floor(q/GRID)+1)/GRID]; }).flat()),2)); }
-  const ink=new THREE.MeshStandardMaterial({ map:sheet,alphaTest:.5,vertexColors:true,roughness:.45,side:THREE.DoubleSide }); ink.onBeforeCompile=sh=>{ sh.vertexShader='attribute vec2 spot;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv+=spot;'); sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*.22;'); }; shadows(ink);
-  const loose=new THREE.InstancedMesh(plate,ink,MANY); loose.frustumCulled=false; loose.receiveShadow=true; loose.count=0; root.add(loose); const TONES=['#4f9140','#7fbd4a','#b6df68','#2f6e3e','#5fa85a'].map(c=>new THREE.Color(c)); for (let i=0; i<MANY; i++) loose.setColorAt(i,TONES[Math.floor(rnd(i*3+1)*5)]);
+  const ink=new THREE.MeshStandardMaterial({ map:sheet,alphaTest:.5,vertexColors:true,roughness:.45,side:THREE.DoubleSide }); ink.onBeforeCompile=sh=>{ sh.vertexShader='attribute vec2 spot;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv+=spot;'); sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*.34;'); }; shadows(ink);
+  const loose=new THREE.InstancedMesh(plate,ink,MANY); loose.frustumCulled=false; loose.receiveShadow=true; loose.count=0; root.add(loose); const TONES=['#3f8a3c','#7cc247','#c2ea70','#1f5c38','#57a552'].map(c=>new THREE.Color(c)); for (let i=0; i<MANY; i++) loose.setColorAt(i,TONES[Math.floor(rnd(i*3+1)*5)]);
   const NX=70, NZ=50, bed=new THREE.PlaneGeometry(84,56,NX,NZ).rotateX(-Math.PI/2).translate(0,0,WALL+28.05), BP=bed.attributes.position, BU=bed.attributes.uv; for (let i=0; i<BP.count; i++) BU.setXY(i,BP.getX(i)/9,BP.getZ(i)/9); const pile=lit(mesh(root,bed,new THREE.MeshStandardMaterial({ map:litterSkin(sheet),roughness:.7 })),false); pile.frustumCulled=false; pile.visible=false;
   const O=new THREE.Object3D(), Q=new THREE.Quaternion(), N=V(), UP=V(0,0,1), Y=V(0,1,0);
   // Hoogte van de letters op een plek: een berg voor het mobieltje, later een zee met golven.
   const state={ a:0,r:1,sea:0 }, high=(x,z)=>{ const h=state.a*Math.exp(-(x*x*.8+(z-2.6)**2)/(state.r*state.r)); return state.sea>0?Math.max(h,state.sea+.55*Math.sin(x*.42+1)*Math.cos(z*.36)+.25*Math.sin(x*.9+z*.7)):h; };
-  let key='', falls=0, count=0; const FALL=80;
+  let key='', falls=0, count=0; const FALL=48;
   function strew(l,extra) {
-    state.a=mix(.25,3.5,smooth(3.42,5.6,l)); state.r=mix(2.2,11,smooth(3.42,5.8,l)); state.sea=11.5*smooth(5.5,9,l); count=Math.min(MANY,Math.ceil(extra)); falls=Math.min(FALL,count); const s=mix(.62,1.25,smooth(4,7,l)), spread=mix(1,1,0);
-    for (let i=falls; i<count; i++) { let x, z; if (state.sea<=.6) { const q=Math.sqrt((i*.7548776662)%1)*Math.min(2.05,.75+(count/1500)), a=i*2.39996+rnd(i); x=Math.sin(a)*q*state.r*.92; z=2.6+Math.cos(a)*q*state.r*.84; } else { x=(((i*.7548776662)%1)-.5)*62; z=WALL+.6+((i*.5698402910)%1)*36; }
-      if (z<WALL+.6) z=2*(WALL+.6)-z; const inside=Math.abs(x)<1.9&&z>-1.6&&z<.95; if (inside) z=z>-.3?1.0+rnd(i)*.9:-1.7-rnd(i); if (state.sea<=0&&Math.abs(x)<4.8&&z<-1.9) z=-1.9+rnd(i)*.3; const h=high(x,z), e=.4, w=.9; N.set((high(x-e,z)-high(x+e,z))/(2*e)+(rnd(i+5)-.5)*w*Math.min(1,h),1,(high(x,z-e)-high(x,z+e))/(2*e)+(rnd(i+9)-.5)*w*Math.min(1,h)).normalize(); O.position.set(x,Math.max(.09,h+(rnd(i+3)-.3)*.35*Math.min(1,h*2)),z); O.quaternion.setFromUnitVectors(UP,N).multiply(Q.setFromAxisAngle(UP,(rnd(i+7)-.5)*(h>.5?tau:2.6))); O.scale.setScalar(s*(.85+.3*rnd(i+1))); O.updateMatrix(); loose.setMatrixAt(i,O.matrix); }
-    pile.visible=l>3.9; if (pile.visible) { for (let i=0; i<BP.count; i++) { const x=BP.getX(i), z=BP.getZ(i); BP.setY(i,high(x,z)-.22-(state.sea>0?0:.15)); } BP.needsUpdate=true; bed.computeVertexNormals(); }
+    // Een plasje wordt steeds breder; vanaf een paar honderd letters komt er hoogte bij. De meeste letters liggen met hun voet naar de kijker, dus leesbaar.
+    state.a=3.7*smooth(2.35,4.3,l); state.r=mix(mix(2.9,6.2,smooth(1.7,3.2,l)),11,smooth(3.3,5.8,l)); state.sea=11.5*smooth(5.2,9,l); count=Math.min(MANY,Math.ceil(extra)); falls=Math.min(FALL,Math.ceil(count*.2)); const s=mix(.95,1.25,smooth(3.6,7,l)), flat=smooth(1.2,.2,state.a);
+    for (let i=falls; i<count; i++) { let x, z; if (state.sea<=.6) { const q=Math.sqrt((i*.7548776662)%1)*mix(1.15,2.05,smooth(2.6,3.9,l)), a=i*2.39996+rnd(i); x=Math.sin(a)*q*state.r*.92; z=2.6+Math.cos(a)*q*state.r*.84; } else { x=(((i*.7548776662)%1)-.5)*62; z=WALL+.6+((i*.5698402910)%1)*36; }
+      if (z<WALL+.6) z=2*(WALL+.6)-z; const inside=Math.abs(x)<1.9&&z>-1.6&&z<.95; if (inside) z=z>-.3?1.0+rnd(i)*.9:-1.7-rnd(i); if (state.sea<=0&&Math.abs(x)<4.8&&z<-1.9) z=-1.9+rnd(i)*.3; const h=high(x,z), e=.4, w=.9; N.set((high(x-e,z)-high(x+e,z))/(2*e)+(rnd(i+5)-.5)*w*Math.min(1,h),1,(high(x,z-e)-high(x,z+e))/(2*e)+(rnd(i+9)-.5)*w*Math.min(1,h)).normalize(); O.position.set(x,Math.max(.09,h+(rnd(i+3)-.3)*.35*Math.min(1,h*2)),z); if (h>.3) N.z+=.35; N.normalize(); O.quaternion.setFromUnitVectors(UP,N).multiply(Q.setFromAxisAngle(UP,(rnd(i+7)-.5)*mix(2.6,1.5,flat))); O.scale.setScalar(s*(.85+.3*rnd(i+1))); O.updateMatrix(); loose.setMatrixAt(i,O.matrix); }
+    pile.visible=l>3.3; if (pile.visible) { for (let i=0; i<BP.count; i++) { const x=BP.getX(i), z=BP.getZ(i); BP.setY(i,high(x,z)-.22-(state.sea>0?0:.15)); } BP.needsUpdate=true; bed.computeVertexNormals(); }
     loose.count=count; loose.visible=count>0;
   }
-  const tumble=t=>{ for (let i=0; i<falls; i++) { const f=(i/FALL+t*.10)%1, side=(rnd(i*3)-.5)*1.7, q=Math.max(0,f-.10)/.90; O.position.set(side*(1+1.6*q),4.35-.9*f+raft.position.y,1.0+f*.9); const land=high(O.position.x,1.3+1.9*q); O.position.y=Math.max(land+.15,raft.position.y+4.0-1.2*f-6.2*q*q); O.position.z=.72+.35*Math.min(1,f*8)+2.0*q; O.rotation.set(-.25+q*(2+3*rnd(i)),(rnd(i+2)-.5)*q*4,(rnd(i+4)-.5)*(.3+q*4)); O.scale.setScalar(mix(.20,.62,smooth(0,.35,f))*smooth(0,.05,f)*smooth(1,.95,f)+.001); O.updateMatrix(); loose.setMatrixAt(i,O.matrix); } };
+  const tumble=t=>{ for (let i=0; i<falls; i++) { const f=(i/FALL+t*.10)%1, side=(rnd(i*3)-.5)*1.7, q=Math.max(0,f-.10)/.90; O.position.set(side*(1+1.6*q),4.35-.9*f+raft.position.y,1.0+f*.9); const land=high(O.position.x,1.3+1.9*q); O.position.y=Math.max(land+.15,raft.position.y+4.0-1.2*f-6.2*q*q); O.position.z=-.10+.95-(O.position.y-raft.position.y-3.62)*.215+.62*smooth(0,.22,f)+1.2*q*q; /* vlak voor het scherm beginnen en daarna vrij vóór de toetsen langs vallen */ O.rotation.set(-.25-q*1.1*rnd(i),(rnd(i+2)-.5)*q*1.2,(rnd(i+4)-.5)*(.3+q*3)); O.scale.setScalar(mix(.20,.85,smooth(0,.35,f))*smooth(0,.05,f)*smooth(1,.95,f)+.001); O.updateMatrix(); loose.setMatrixAt(i,O.matrix); } };
 
   const view=lens(scene,item,{ near:.8,far:300,room:.95 }), LEAN=-.20; let n=0, real=false, l=0, first=true;
   return { width:5,height:8,dir:[.2,.15,1],look:[0,0,0],
-    set(v,r) { n=v; real=!!r&&v===FINALE.length; screen.write(v,real); },
+    set(v,r) { n=v; real=!!r&&v===FINALE.length; screen.write(v,real); key=''; },
     update(t,dt) {
       if (first) { const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const aim=Math.log10(Math.max(1,n)); l+=(aim-l)*(first?1:glide(dt,5)); if (Math.abs(aim-l)<.003) l=aim; first=false; u.t.value=t;
-      const extra=n>FULL?Math.max(0,10**l-FULL):0, id=l.toFixed(2)+(extra>0); if (id!==key) { key=id; if (extra>0) strew(l,extra); else { loose.visible=pile.visible=false; loose.count=count=falls=0; state.sea=state.a=0; } }
+      const extra=n>FULL&&!real?Math.max(0,(l===aim?n:10**l)-FULL):0, id=l.toFixed(2)+(extra>0); if (id!==key) { key=id; if (extra>0) strew(l,extra); else { loose.visible=pile.visible=false; loose.count=count=falls=0; state.sea=state.a=0; } }
       const sea=state.sea, float=smooth(1.0,3.5,sea); raft.position.set(0,Math.max(0,sea-1.6)+float*.22*Math.sin(t*1.1),0); phone.rotation.set(LEAN*(1-float*.3)+float*.05*Math.sin(t*.9),float*.10*Math.sin(t*.6),float*(-.13+.07*Math.sin(t*.8))); phone.position.z=-.10;
       if (falls) tumble(t); if (loose.visible) loose.instanceMatrix.needsUpdate=true;
       // Kader: het mobieltje, dan de berg, dan de hele kamer.
-      const slim=smooth(1.05,.72,view.wide), far=smooth(3.42,5.4,l)*(extra>0?1:0), deep=smooth(1,9,sea), y=raft.position.y; view.used=0; view.turn=mix(.20,.05,deep)+.03*Math.sin(t*.19); view.tilt=mix(mix(.12,.26,far),.16,deep);
-      // Zolang alles op het scherm past, staat dat dichtbij: daar gebeurt het.
-      const w=mix(mix(2.5,1.62,slim),mix(8.6,mix(3.4,2.3,smooth(.62,.42,view.wide)),slim),far)+deep*mix(3,1,slim); view.put(-w,y+1,mix(.4,2,far)); view.put(w,y+1,mix(.4,2,far)); view.put(1.2,y+mix(7.75,8.6,far)+deep*3.4,-1.4); view.put(0,y+mix(mix(1.75,1.2,slim),-.3,far)-deep*.5,mix(1.1,5.5,far));
+      const slim=smooth(1.05,.72,view.wide), out=smooth(1.68,2.5,l)*(extra>0?1:0), far=smooth(2.5,4.6,l)*(extra>0?1:0), deep=smooth(1,9,sea), y=raft.position.y; view.used=0; view.turn=mix(.20,.05,deep)+.03*Math.sin(t*.19); view.tilt=mix(mix(mix(.12,.34,out),.38,far),.18,deep);
+      // Het mobieltje staat er altijd helemaal op; met de letters komt er tafel bij.
+      const w=mix(mix(mix(2.5,1.62,slim),mix(4.2,2.5,slim),out),mix(8.6,mix(4.2,2.3,smooth(.62,.42,view.wide)),slim),far)+deep*mix(3,1,slim); view.put(-w,y+1,mix(.4,2,far)); view.put(w,y+1,mix(.4,2,far)); view.put(1.2,y+mix(7.9,8.6,far)+deep*3.4,-1.4); view.put(0,y-.1-.2*far-deep*.5,mix(mix(1.1,4.4,out),6.5,far));
       const reach=mix(11,26,Math.max(far,deep)); if (sun.shadow.camera.right!==reach) { Object.assign(sun.shadow.camera,{ left:-reach,right:reach,top:reach,bottom:-reach,near:1,far:110 }); sun.shadow.camera.updateProjectionMatrix(); } sun.target.position.set(0,3+y,0); sun.position.copy(sun.target.position).addScaledVector(KEY,55);
     } };
 }

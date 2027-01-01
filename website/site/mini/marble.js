@@ -1,7 +1,7 @@
 // David van Michelangelo: contrapost, slinger over de schouder, hoofd opzij. Eén stuk marmer.
 import * as THREE from 'three';
 import { join, orb, wire } from '../clay.js';
-import { Body, noise, frame, neck, torso, leg, arm, hand, skull, headShape, eyes, place, lerp } from './anatomy.js';
+import { Body, noise, frame, neck, torso, leg, arm, hand, skull, headParts, eyes, place, lerp } from './anatomy.js';
 
 const STONE='#fdf8ee', DEEP='#f0e9dc', o={ gloss:.22 };
 /* Krullen: dikke kronkels in lagen over de schedel. */
@@ -18,13 +18,13 @@ function curls() {
   }
   return c.rough((x,y,z)=>.0012*Math.sin(x*210+Math.sin(z*90)*2)*Math.sin(y*190+z*120));
 }
-function davidHead() {
+function* davidHead() {
   const c=skull(new Body(STONE,.02),{ nose:1.1,jaw:1.08,brow:1.2 });
-  return [...headShape(c).map(g=>[g,null,o]),[curls().build({ cell:.0074,box:[-.135,-.09,-.155,.135,.178,.125],shade:.85,reach:7 }),null,o],...eyes({ lid:'#ece6da',white:DEEP,iris:null }),
+  return [...(yield* headParts(c)).map(g=>[g,null,o]),[yield* curls().sculpt({ cell:.0074,box:[-.135,-.09,-.155,.135,.178,.125],shade:.85,reach:7 }),null,o],...eyes({ lid:'#ece6da',white:DEEP,iris:null }),
     ...[-1,1].map(s=>[orb(s*.0315+.002,.0035,.0793,.0035,.004,.002,[0,0,0],10),'#a89c8a'])];
 }
 /* Een doek om de heupen, geknoopt op zijn linkerheup, met een punt die langs het dijbeen valt. Hoort bij hetzelfde blok. */
-function drape(P) {
+function* drape(P) {
   const c=new Body(STONE,.035), F=P, rows=[[.052,.150,.112],[.018,.158,.120],[-.020,.163,.125],[-.060,.165,.126],[-.100,.166,.124]];
   rows.forEach(([y,a,b],i)=>c.ball(F.p(0,y,-.002),[a+.012,.040,b+.012],{ k:.035,rot:F.rot([.0,.0,-.10+.03*i]) }));
   c.limb(F.p(-.02,-.10,.02),F.p(-.03,-.20,.03),.135,.115,{ k:.06 }).limb(F.p(.085,-.06,.02),F.p(.112,-.22,.055),.098,.088,{ k:.05 }).limb(F.p(-.088,-.06,.0),F.p(-.096,-.215,.012),.096,.090,{ k:.05 });
@@ -32,7 +32,7 @@ function drape(P) {
   c.ball(F.p(.165,.035,.045),[.032,.030,.030],{ k:.012 }).tube([F.p(.172,.03,.06),F.p(.196,-.05,.075),F.p(.204,-.15,.085),F.p(.210,-.27,.092)],[.022,.030,.036,.030],{ k:.02 }).tube([F.p(.158,.02,.07),F.p(.160,-.06,.105),F.p(.172,-.17,.118)],[.016,.022,.020],{ k:.018 });
   const inv=F.matrix().invert(), q=new THREE.Vector3();
   // Plooien waaieren uit vanaf de knoop.
-  return c.rough((x,y,z)=>{ q.set(x,y,z).applyMatrix4(inv); const dx=q.x-.20, dy=q.y-.05, a=Math.atan2(dy,dx*(q.z>-.02?1:-1)), r=Math.hypot(dx,dy), side=q.z>-.02?1:0; const fan=Math.sin(a*17+r*9+2.2*noise(q.x*9,q.y*7,q.z*7)), fall=Math.sin(q.x*74+q.z*40+q.y*7+2*noise(q.x*11,q.y*5,4)); const k=side*Math.min(1,r*7)*Math.max(0,Math.min(1,(q.y+.16)*9)); const hem=-.215+.030*Math.sin(q.x*11+1)+.010*Math.sin(q.x*74+q.z*40)-(q.x>.14&&q.z>.03?.06:0); return (.0105*fan*k+.0085*fall*(1-k*.8))*(1+.3*noise(x*8,y*8,z*8))-Math.max(0,Math.min(.14,(hem-q.y)*2.4)); }).build({ cell:.0098,box:[-.26,.64,-.20,.27,1.08,.24],shade:.85 });
+  return yield* c.rough((x,y,z)=>{ q.set(x,y,z).applyMatrix4(inv); const dx=q.x-.20, dy=q.y-.05, a=Math.atan2(dy,dx*(q.z>-.02?1:-1)), r=Math.hypot(dx,dy), side=q.z>-.02?1:0; const fan=Math.sin(a*17+r*9+2.2*noise(q.x*9,q.y*7,q.z*7)), fall=Math.sin(q.x*74+q.z*40+q.y*7+2*noise(q.x*11,q.y*5,4)); const k=side*Math.min(1,r*7)*Math.max(0,Math.min(1,(q.y+.16)*9)); const hem=-.215+.030*Math.sin(q.x*11+1)+.010*Math.sin(q.x*74+q.z*40)-(q.x>.14&&q.z>.03?.06:0); return (.0105*fan*k+.0085*fall*(1-k*.8))*(1+.3*noise(x*8,y*8,z*8))-Math.max(0,Math.min(.14,(hem-q.y)*2.4)); }).sculpt({ cell:.0098,box:[-.26,.64,-.20,.27,1.08,.24],shade:.85 });
 }
 /* De slinger loopt van de linkerhand over de schouder en de rug naar de rechterhand. */
 function sling(T,WL,WR) {
@@ -47,7 +47,7 @@ function rock() {
   c.tube([[-.15,.0,-.13],[-.165,.2,-.125],[-.145,.42,-.105],[-.135,.6,-.085]],[.092,.066,.056,.04],{ k:.05 }).limb([-.17,.36,-.12],[-.235,.5,-.15],.034,.024,{ k:.03 }).limb([-.16,.2,-.13],[-.27,.27,-.09],.032,.022,{ k:.03 }).limb([-.2,.02,-.1],[-.27,.0,.0],.05,.03,{ k:.04 });
   return c.rough((x,y,z)=>y>.05?.007*Math.sin(Math.atan2(x+.15,z+.12)*9+y*7)+(noise(x*24,y*9,z*24)-.5)*.012:(noise(x*15,y*22,z*15)-.5)*.026);
 }
-export function david() {
+export function* david() {
   const P=frame([-.026,.975,0],[.1,.995,.0],[-.04,0,1]), T=frame([-.004,1.275,-.004],[-.085,.99,-.03],[.06,.02,1]), c=new Body(STONE,.03);
   torso(c,P,T);
   leg(c,P.p(-.088,-.035,0),[-.112,.503,.02],[-.094,.105,-.022],[-.16,0,1],-1,{ toes:[-.22,0,1] });
@@ -56,13 +56,13 @@ export function david() {
   const SR=T.p(-.198,.18,-.012), SL=T.p(.198,.19,-.008), ER=[-.262,1.152,-.045], WR=[-.243,.898,.02], EL=[.292,1.2,.012], WL=[.222,1.43,.106];
   arm(c,SR,ER,WR,[-.25,0,1],-1,{ fat:1.12 }); arm(c,SL,EL,WL,[.1,.2,1],1,{ fat:1.12 });
   neck(c,T,{ p:(x,y,z)=>HF.p(x*1.16,y*1.16,z*1.16) },{ thick:1.08 });
-  const list=[[c.build({ cell:.0115,box:[-.36,.135,-.2,.4,1.62,.26],shade:.75 }),null,o],[c.build({ cell:.0092,box:[-.21,.0,-.13,.36,.166,.27],shade:.8 }),null,o]];
+  const list=[[yield* c.sculpt({ cell:.0115,box:[-.36,.135,-.2,.4,1.62,.26],shade:.75 }),null,o],[yield* c.sculpt({ cell:.0092,box:[-.21,.0,-.13,.36,.166,.27],shade:.8 }),null,o]];
   // Zijn rechterhand is groot en hangt ontspannen; de linker houdt de slinger vast.
   const h=new Body(STONE,.01), WF=frame(WR,[.03,-1,.1],[.95,.1,-.25]); hand(h,WF,1,{ size:1.16,stub:lerp(WR,ER,.2),curl:[.34,.42,.5,.55],thumb:[.35,.32],o:{} });
-  list.push([h.build({ cell:.0074,box:[-.33,.66,-.09,-.14,.95,.15],shade:.9 }),null,o]);
+  list.push([yield* h.sculpt({ cell:.0074,box:[-.33,.66,-.09,-.14,.95,.15],shade:.9 }),null,o]);
   const g=new Body(STONE,.01); hand(g,frame(WL,[-.42,.72,-.32],[-.35,-.45,-.7]),-1,{ size:1.14,stub:lerp(WL,EL,.2),curl:[.62,.66,.7,.74],thumb:[.5,.4] });
-  list.push([g.build({ cell:.0074,box:[.06,1.38,-.02,.32,1.62,.2],shade:.9 }),null,o]);
-  for (const [q,clr,k] of davidHead()) list.push([place(q,HF,1.16),clr,k]);
-  list.push([drape(P),null,o],...sling(T,WL,WR),[rock().build({ cell:.019,box:[-.42,-.06,-.34,.4,.72,.3],shade:.9 }),null,{ gloss:.1 }]);
-  return join(list);
+  list.push([yield* g.sculpt({ cell:.0074,box:[.06,1.38,-.02,.32,1.62,.2],shade:.9 }),null,o]);
+  for (const [q,clr,k] of yield* davidHead()) list.push([place(q,HF,1.16),clr,k]);
+  list.push([yield* drape(P),null,o],...sling(T,WL,WR),[yield* rock().sculpt({ cell:.019,box:[-.42,-.06,-.34,.4,.72,.3],shade:.9 }),null,{ gloss:.1 }]);
+  yield; return join(list);
 }

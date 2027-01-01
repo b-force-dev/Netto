@@ -33,7 +33,7 @@ export const POSES={
   drink:{ a:[0,.30,-.25],b:[0,.325,.11],h:[0,.345,.31],front:[0,.16,1],legs:[...pair([.08,.25,.12],[.10,.14,.17],[.095,.035,.11]),...pair([.085,.24,-.26],[.10,.14,-.25],[.105,.035,-.36])] },
   peek:{ a:[0,.20,-.07],b:[0,.47,.02],h:[0,.625,.13],front:[.05,-.10,1],legs:[...pair([.085,.45,.07],[.105,.50,.18],[.105,.43,.25]),...pair([.09,.16,-.04],[.10,.10,.04],[.09,.035,.0])] },
 };
-export function pig(name,rough=0) {
+export function* pig(name,rough=0) {
   const P=POSES[name], c=new Body(SKIN,.055), H=frame(P.h,P.up||[0,1,0],P.front), A=V(...P.a), B=V(...P.b), M=A.clone().lerp(B,.48).add(V(0,-.012,0)), ax=B.clone().sub(A).normalize(); c.bin=.15;
   c.limb(P.a,M.toArray(),.143,.163,{ k:.05 }).limb(M.toArray(),P.b,.163,.138,{ k:.05 }).limb(P.b,P.h,.128,.112,{ k:.07 });
   c.ball(P.h,[.122,.120,.135],{ rot:H.rot(),k:.05 }).limb(H.p(0,-.022,.07),H.p(0,-.042,.20),.082,.054,{ k:.05 }).limb(H.p(0,-.065,.04),H.p(0,-.083,.17),.056,.034,{ k:.03 });
@@ -42,7 +42,7 @@ export function pig(name,rough=0) {
   for (const [r,k,f] of P.legs) { const d=V(...f).sub(V(...k)).normalize().multiplyScalar(.030); c.limb(r,k,.066,rough?.05:.040,{ k:.045 }).limb(k,f,rough?.05:.038,rough?.045:.029,{ k:.018 }).limb(f,[f[0]+d.x,f[1]+d.y,f[2]+d.z],rough?.045:.031,rough?.04:.026,{ k:.006,c:HOOF,edge:.012 }); }
   c.paint(M.clone().add(V(0,-.12,0)).toArray(),[.13,.09,.24],PALE,{ soft:.8,power:.7 });
   const pts=[P.a,P.b,H.p(0,0,.2),...P.legs.flat()], lo=[0,1,2].map(i=>Math.min(...pts.map(p=>p[i]))-.21), hi=[0,1,2].map(i=>Math.max(...pts.map(p=>p[i]))+.21); lo[1]=Math.max(-.04,lo[1]);
-  const L=[[c.build({ cell:[.034,.068,.100][rough],box:[...lo,...hi],shade:.7,floor:-.01 })]];
+  const L=[[yield* c.sculpt({ cell:[.034,.068,.100][rough],box:[...lo,...hi],shade:.7,floor:-.01 })]];
   const seg=rough?5:12;
   for (const s of both) {
     if (P.nap) { if (!rough) L.push([wire([H.p(s*.074,.036,.108),H.p(s*.103,.020,.084),H.p(s*.122,.027,.045)],.0055,5,8),'#7a3f38']); }
@@ -60,7 +60,7 @@ export function pig(name,rough=0) {
 /* ---------- zeug ---------- */
 export const HEAD=frame([-1.22,.375,.17],[-.10,1,.16],[-.60,-.13,.80]);
 export const EYES=both.map(s=>HEAD.p(s*.158,.062,.194));
-export function sow(rough=false) {
+export function* sow(rough=false) {
   const c=new Body('#ecaea2',.12), F=HEAD, P='#f6c8bb'; c.bin=.17;
   c.ball([.88,.48,-.06],[.50,.51,.48]).ball([.20,.46,.01],[.80,.475,.57],{ k:.26 }).ball([-.48,.48,-.03],[.48,.51,.50],{ k:.24 }).limb([-.66,.46,-.02],[-1.08,.39,.06],.42,.30,{ k:.16 });
   // Kop: brede wangen, holle neusrug, dikke snuit.
@@ -79,8 +79,8 @@ export function sow(rough=false) {
   // Plooien bij hals, kaak, snuit en liezen, en een ruw vel.
   const inv=F.matrix().invert(), q=V();
   c.rough((x,y,z)=>{ q.set(x,y,z).applyMatrix4(inv); const snout=smooth(.24,.36,q.z)*smooth(.50,.44,q.z)*smooth(-.15,-.02,q.y), neck=smooth(-1.02,-.90,x)*smooth(-.52,-.70,x), fold=smooth(.35,.6,z);
-    return .0075*snout*Math.sin(q.z*88+q.x*q.x*60)+.010*neck*Math.sin(x*30+z*5+3*noise(x*2,y*3,z*3))+.008*fold*Math.sin(z*34+y*9)*smooth(.35,.5,Math.abs(x-.2))+(noise(x*7,y*7,z*7)-.5)*.016+(noise(x*21,y*21,z*21)-.5)*.006; });
-  const L=[[c.build({ cell:rough?.053:.0275,box:[-2.05,-.08,-.70,1.56,1.12,1.28],shade:.85,floor:-.02,reach:7 })]];
+    return .0075*snout*Math.sin(q.z*88+q.x*q.x*60)+(neck&&.010*neck*Math.sin(x*30+z*5+3*noise(x*2,y*3,z*3)))+.008*fold*Math.sin(z*34+y*9)*smooth(.35,.5,Math.abs(x-.2))+(noise(x*7,y*7,z*7)-.5)*.016+(noise(x*21,y*21,z*21)-.5)*.006; });
+  const L=[[yield* c.sculpt({ cell:rough?.053:.0275,box:[-2.05,-.08,-.70,1.56,1.12,1.28],shade:.85,floor:-.02,reach:7 })]];
   for (const s of both) L.push([pin(ear(.46,.36,{ cup:.55,droop:1.15,n:rough?6:12,m:rough?7:14 }),F,[s*.150,.190,-.055],[s*.72,.80,-.10],[s*.30,.0,1]),null,{ bone:1 }]);
   const curl=[]; for (let i=0; i<=22; i++) { const k=i/22, a=k*8.4; curl.push([1.33+.10*k,.58+.062*(1-Math.cos(a))-.05*k,-.06+.062*Math.sin(a)+.13*k]); } L.push([wire(curl,.021,7,44),'#e59a89']);
   for (const [i,s] of both.entries()) { L.push([orb(...EYES[i],.046,.036,.038,F.rot([0,s*.5,0]),18),'#2a1511',{ gloss:.35 }]); const rim=(y,r,w)=>wire([-1,-.6,0,.6,1].map(k=>{ const a=k*1.15+s*.5; return F.p(s*.158+Math.sin(a)*.047*w,.062+y*(1-k*k)-.006*Math.abs(k),.194+Math.cos(a)*.040*w); }),r,6,14); L.push([rim(-.030,.0070,.98),'#dc9488'],[orb(...F.p(s*.158+Math.sin(s*.5-.3)*.0475,.054,.194+Math.cos(s*.5-.3)*.0395),.0042,.0042,.003,[0,0,0],8),[2.2,2.1,1.9]]); }
@@ -126,12 +126,12 @@ export function hide({ bristles=false,time,count,wiggle='' }) {
 /* ---------- plaatjes voor ver weg ----------
    Elke tegel is dezelfde big, getekend zoals de camera hem van een afstand ziet: driehoeken van achter naar voren op een canvas. */
 export const TILES=[['stand',1.35],['loaf',2.2],['walk',-1.1],['side',.35],['sit',-.35],['stand',-2.2],['loaf',-.9],['walk',.55]];
-export function album(geos,sun) {
+export function* album(geos,sun) {
   const S=128, c=document.createElement('canvas'); c.width=S*TILES.length; c.height=S; const x=c.getContext('2d'), a=V(), b=V(), d=V(), n=V(), e=V();
-  TILES.forEach(([name,turn],k)=>{ const g=geos[name], P=g.attributes.position, K=g.attributes.color.array, I=g.index.array, Y=new THREE.Matrix4().makeRotationY(turn), M=new THREE.Matrix4().makeRotationX(.42).multiply(Y), list=[], spot=k===3||k===5;
-    for (let i=0; i<I.length; i+=3) { [a,b,d].forEach((v,j)=>v.fromBufferAttribute(P,I[i+j])); const my=(a.y+b.y)/2, mz=(a.z+b.z)/2, dark=spot&&noise(mz*5+k,my*6,3)>.56; n.copy(b).sub(a).cross(e.copy(d).sub(a)).normalize().applyMatrix4(Y); const lit=.40+.24*n.y+.62*Math.max(0,n.dot(sun)), q=[a,b,d].map(v=>{ v.applyMatrix4(M); return [S*(k+.5)+v.x*S*.86,S*.90-v.y*S*.86,v.z]; });
+  for (const [k,[name,turn]] of TILES.entries()) { const g=geos[name], P=g.attributes.position, K=g.attributes.color.array, I=g.index.array, Y=new THREE.Matrix4().makeRotationY(turn), M=new THREE.Matrix4().makeRotationX(.42).multiply(Y), list=[], spot=k===3||k===5;
+    for (let i=0; i<I.length; i+=3) { if (i%3600===3597) yield; [a,b,d].forEach((v,j)=>v.fromBufferAttribute(P,I[i+j])); const my=(a.y+b.y)/2, mz=(a.z+b.z)/2, dark=spot&&noise(mz*5+k,my*6,3)>.56; n.copy(b).sub(a).cross(e.copy(d).sub(a)).normalize().applyMatrix4(Y); const lit=.40+.24*n.y+.62*Math.max(0,n.dot(sun)), q=[a,b,d].map(v=>{ v.applyMatrix4(M); return [S*(k+.5)+v.x*S*.86,S*.90-v.y*S*.86,v.z]; });
       list.push([(q[0][2]+q[1][2]+q[2][2])/3,q,[0,1,2].map(j=>255*Math.min(1,Math.max(0,K[I[i]*3+j]*lit*(dark?.12:1)))**.4545)]); }
-    list.sort((p,q)=>p[0]-q[0]); x.lineWidth=1; x.lineJoin='round'; for (const [,q,t] of list) { x.fillStyle=x.strokeStyle=`rgb(${t.map(Math.round)})`; x.beginPath(); x.moveTo(q[0][0],q[0][1]); x.lineTo(q[1][0],q[1][1]); x.lineTo(q[2][0],q[2][1]); x.closePath(); x.fill(); x.stroke(); } });
+    list.sort((p,q)=>p[0]-q[0]); x.lineWidth=1; x.lineJoin='round'; let n1=0; for (const [,q,t] of list) { if (++n1%1200===0) yield; x.fillStyle=x.strokeStyle=`rgb(${t.map(Math.round)})`; x.beginPath(); x.moveTo(q[0][0],q[0][1]); x.lineTo(q[1][0],q[1][1]); x.lineTo(q[2][0],q[2][1]); x.closePath(); x.fill(); x.stroke(); } yield; }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t;
 }
 // Een tapijt van biggen dat naadloos herhaalt, voor de heuvels in de verte.

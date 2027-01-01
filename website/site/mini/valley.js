@@ -2,13 +2,16 @@
    Alles behalve de bergen herhaalt zich ongemerkt elke SPAN meter rond hold, zodat een vogel eindeloos rechtdoor kan vliegen.
    Langs de lijn x+z=0 blijft een strook open: daar vliegt hij. */
 import * as THREE from 'three';
-import { bake } from '../craft.js';
+import { baking } from '../craft.js';
 import { V, rnd } from '../worlds.js';
 import { tau } from './kit.js';
 import { noise } from './anatomy.js';
 import { smooth } from './diorama.js';
+import { portions } from './portions.js';
+import { whole } from '../slow.js';
 import { grit } from './optics.js';
 import { air } from './earthview.js';
+import { real, sectors, slicesOf } from './sectors.js';
 import { house } from './tuscany.js';
 
 export const SUN=V(-.66,.52,.54).normalize(), SPAN=2560, AIR=air(SUN,{ low:[190,212,228],warm:[250,230,196],mid:[104,166,216],top:[34,92,172] });
@@ -57,7 +60,7 @@ export function oak() { // stam met een kroon van bulten, 1 hoog
   for (let i=0; i<P.count; i++) { q.fromBufferAttribute(P,i).normalize(); const k=bump(q.x,q.y,q.z); P.setXYZ(i,q.x*k*.46,.54+q.y*k*(q.y<0?.30:.45),q.z*k*.46); } g.computeVertexNormals(); const N=g.attributes.normal; for (let i=0; i<P.count; i++) { q.set(P.getX(i),(P.getY(i)-.56),P.getZ(i)).normalize().multiplyScalar(1.1).add(V(N.getX(i),N.getY(i),N.getZ(i))).normalize(); N.setXYZ(i,q.x,q.y,q.z); }
   return merge([trunk(.046,.36),paint(g,(x,y,z)=>{ const r=Math.hypot(x,y-.53,z)/.48, l=.45+.65*r*r*(.5+.5*smooth(.25,.95,y)), n=.8+.4*noise(x*14,y*14,z*14); return [.105*l*n,.185*l*n,.045*l*n]; })]);
 }
-const church=()=>bake((g,{ box,lathe,plate })=>{ const w='#f2ece0', r='#5a4a44'; box(g,w,0,4.5,0,10,9,22); for (const s of [-1,1]) { const q=box(g,r,s*3.1,11.4,0,8.0,.5,23.4); q.rotation.z=-s*.82; } plate(g,w,[[-5,9],[5,9],[0,14.2]],1,0).position.z=10.4; box(g,w,0,11,14,6.4,22,6.4); lathe(g,r,[[5.2,22],[3.0,25],[1.2,33],[.1,41]],8).position.z=14; for (let i=0; i<4; i++) for (const s of [-1,1]) box(g,'#3c4650',s*5.02,5,-7.5+i*5,.12,3.6,1.3); for (const y of [9,17]) { box(g,'#3c4650',0,y,17.22,1.3,3,.12); box(g,'#3c4650',3.22,y,14,.12,3,1.3); box(g,'#3c4650',-3.22,y,14,.12,3,1.3); } });
+const church=()=>baking((g,{ box,lathe,plate })=>{ const w='#f2ece0', r='#5a4a44'; box(g,w,0,4.5,0,10,9,22); for (const s of [-1,1]) { const q=box(g,r,s*3.1,11.4,0,8.0,.5,23.4); q.rotation.z=-s*.82; } plate(g,w,[[-5,9],[5,9],[0,14.2]],1,0).position.z=10.4; box(g,w,0,11,14,6.4,22,6.4); lathe(g,r,[[5.2,22],[3.0,25],[1.2,33],[.1,41]],8).position.z=14; for (let i=0; i<4; i++) for (const s of [-1,1]) box(g,'#3c4650',s*5.02,5,-7.5+i*5,.12,3.6,1.3); for (const y of [9,17]) { box(g,'#3c4650',0,y,17.22,1.3,3,.12); box(g,'#3c4650',3.22,y,14,.12,3,1.3); box(g,'#3c4650',-3.22,y,14,.12,3,1.3); } });
 export function tuft(n,h,spread,wide) { // graspol: gebogen sprieten met een donkere voet
   const pos=[], col=[], nor=[], idx=[]; for (let i=0; i<n; i++) { const a=i*2.4+rnd(i), r=spread*Math.sqrt(rnd(i*5+1)), H=h*(.55+.6*rnd(i*7)), l=.45*H*(.3+rnd(i*11)), X=Math.sin(a)*r, Z=Math.cos(a)*r, dx=Math.cos(a+1), dz=-Math.sin(a+1), b=pos.length/3; [[0,0,1],[.55,.35,.75],[1,1,0]].forEach(([y,k,w])=>{ for (const s of w?[-1,1]:[0]) { pos.push(X+Math.sin(a)*l*k+dx*s*w*wide,H*y,Z+Math.cos(a)*l*k+dz*s*w*wide); const t=.35+.65*y; col.push(.20*t*(1+.4*y),.33*t*(1+.12*y),.070*t); nor.push(Math.sin(a)*.25,.95,Math.cos(a)*.25); } }); idx.push(b,b+1,b+2,b+1,b+3,b+2,b+2,b+3,b+4); }
   const g=new THREE.BufferGeometry(); for (const [k,l,s] of [['position',pos,3],['color',col,3],['normal',nor,3]]) g.setAttribute(k,new THREE.Float32BufferAttribute(l,s)); g.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(pos.length/3),1)); g.setIndex(idx); return g;
@@ -69,13 +72,15 @@ export function bloom() { // bloem: steel, zes blaadjes en een hart; de kleur ko
   const g=new THREE.BufferGeometry(); for (const [k,l,s] of [['position',pos,3],['color',col,3],['normal',nor,3]]) g.setAttribute(k,new THREE.Float32BufferAttribute(l,s)); g.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(pos.length/3),1)); g.setIndex(idx); return g;
 }
 
-let kept;
+// Waar alles staat in het dal.
+function* homeland() { const pines=[], oaks=[], homes=[], free=(x,z,m)=>lane(x,z)>34+m&&Math.abs(x-stream(z))>17+m&&Math.abs(z-road(x))>5+m, town=(x,z)=>Math.min(...TOWNS.map(([a,b])=>Math.hypot(wrap(x-a),wrap(z-b))));
+    for (let i=0; i<9000&&pines.length<1700; i++) { if (i%1500===1499) yield; const x=(rnd(i*3+1)-.5)*SPAN, z=(rnd(i*5+2)-.5)*SPAN, w=wood(x,z); if (!free(x,z,9)||town(x,z)<150) continue; if (w>.555) pines.push({ x,z,s:15+13*rnd(i*7),c:rnd(i*11)>.5?'#ffffff':'#d8e4d0' }); else if (oaks.length<460&&rnd(i*13)>(Math.abs(Math.abs(x-stream(z))-34)<16?.2:.90)) oaks.push({ x,z,s:9+8*rnd(i*7),c:['#ffffff','#f0f4c8','#dcecc4','#fff0c0'][i%4] }); }
+    yield; TOWNS.forEach(([a,b],q)=>{ for (let i=0,c=0; i<400&&c<44; i++) { const r=22+118*Math.sqrt(rnd(i*3+q*99)), t=rnd(i*5+q*77)*tau, x=a+Math.sin(t)*r, z=b+Math.cos(t)*r*.8; if (!free(x,z,8)||homes.some(h=>Math.hypot(h.x-x,h.z-z)<19)||(Math.abs(x-a)<13&&Math.abs(z-b)<24)) continue; c++; homes.push({ x,z,turn:.3*(rnd(i)-.5)+(rnd(i*9)>.5?1.571:0)+q*.5,s:[11+3*rnd(i*7),6+2.2*rnd(i*11),9+2*rnd(i*13)],c:['#f4eee2','#efe4d0','#f7f2ea','#e8dcc8'][i%4] }); } });
+    return { pines,oaks,homes }; }
+function home() { const dark=house().clone(), C=dark.attributes.color, R=dark.attributes.aGloss; for (let i=0; i<C.count; i++) if (R.getX(i)>.5) C.setXYZ(i,.115,.080,.066); return dark; }
+export const valleyStock=portions({ grit,homeland,home,spruce,oak,church,tuft:()=>tuft(9,.30,.17,.0085),bloom,range:()=>range(248,104) });
 export function valley(root,u,hold) {
-  kept??=(()=>{ const pines=[], oaks=[], homes=[], free=(x,z,m)=>lane(x,z)>34+m&&Math.abs(x-stream(z))>17+m&&Math.abs(z-road(x))>5+m, town=(x,z)=>Math.min(...TOWNS.map(([a,b])=>Math.hypot(wrap(x-a),wrap(z-b))));
-    for (let i=0; i<9000&&pines.length<1700; i++) { const x=(rnd(i*3+1)-.5)*SPAN, z=(rnd(i*5+2)-.5)*SPAN, w=wood(x,z); if (!free(x,z,9)||town(x,z)<150) continue; if (w>.555) pines.push({ x,z,s:15+13*rnd(i*7),c:rnd(i*11)>.5?'#ffffff':'#d8e4d0' }); else if (oaks.length<460&&rnd(i*13)>(Math.abs(Math.abs(x-stream(z))-34)<16?.2:.90)) oaks.push({ x,z,s:9+8*rnd(i*7),c:['#ffffff','#f0f4c8','#dcecc4','#fff0c0'][i%4] }); }
-    TOWNS.forEach(([a,b],q)=>{ for (let i=0,c=0; i<400&&c<44; i++) { const r=22+118*Math.sqrt(rnd(i*3+q*99)), t=rnd(i*5+q*77)*tau, x=a+Math.sin(t)*r, z=b+Math.cos(t)*r*.8; if (!free(x,z,8)||homes.some(h=>Math.hypot(h.x-x,h.z-z)<19)||(Math.abs(x-a)<13&&Math.abs(z-b)<24)) continue; c++; homes.push({ x,z,turn:.3*(rnd(i)-.5)+(rnd(i*9)>.5?1.571:0)+q*.5,s:[11+3*rnd(i*7),6+2.2*rnd(i*11),9+2*rnd(i*13)],c:['#f4eee2','#efe4d0','#f7f2ea','#e8dcc8'][i%4] }); } });
-    const dark=house().clone(), C=dark.attributes.color, R=dark.attributes.aGloss; for (let i=0; i<C.count; i++) if (R.getX(i)>.5) C.setXYZ(i,.115,.080,.066); return { pines,oaks,homes,spruce:spruce(),oak:oak(),home:dark,church:church(),tuft:tuft(9,.30,.17,.0085),bloom:bloom() }; })();
-  const K=kept, G=36, far=[planted(root,u,hold,K.spruce,K.pines,{ soft:.25,leaves:1 }),planted(root,u,hold,K.oak,K.oaks,{ soft:.15,leaves:2 }),planted(root,u,hold,K.home,K.homes,{ walls:true }),planted(root,u,hold,K.church,TOWNS.map(([x,z],i)=>({ x,z,turn:i*.5+.2,s:1 })))];
+  const all=valleyStock(), K={ ...all,...all.homeland }, G=36, far=[planted(root,u,hold,K.spruce,K.pines,{ soft:.25,leaves:1 }),planted(root,u,hold,K.oak,K.oaks,{ soft:.15,leaves:2 }),planted(root,u,hold,K.home,K.homes,{ walls:true }),planted(root,u,hold,K.church,TOWNS.map(([x,z],i)=>({ x,z,turn:i*.5+.2,s:1 })))];
   const lawn=[planted(root,u,hold,K.tuft,Array.from({ length:9500 },(_,i)=>({ x:(rnd(i*3+7)-.5)*G,z:(rnd(i*5+9)-.5)*G,s:[1.1,.75+.7*rnd(i*7),1.1],c:['#ffffff','#e6f0c0','#fff2b4','#d4ecc4'][i%4] })),{ span:G,sway:.5,soft:.55,reach:.49,fade:.9 }),
     planted(root,u,hold,K.bloom,Array.from({ length:900 },(_,i)=>{ const c=i%60, r=.2+1.5*rnd(i*9); return { x:(rnd(c*3+1)-.5)*G+Math.sin(i*2.4)*r,z:(rnd(c*5+2)-.5)*G+Math.cos(i*2.4)*r,s:[.36,.20+.16*rnd(i*7),.36],c:['#ffffff','#f4c22c','#d8432e','#8f7be0'][c%4] }; }),{ span:G,sway:.3,soft:.6,reach:.49,stem:true })];
   return { far:k=>far.forEach(q=>q.see(k)),lawn:k=>lawn.forEach(q=>q.see(k)) };
@@ -96,13 +101,13 @@ export function cloudsea(root,u,hold) {
 
 /* ---------- bergen ---------- : een kring voor de kijker uit, op vaste afstand van hold. */
 const alps={};
-function range(A,B) {
+function* range(A,B) {
   const pos=[], idx=[], ridge=(x,z)=>{ let s=0, a=1, w=1, f=1; for (let o=0; o<6; o++) { let n=1-Math.abs(2*noise(x*f+o*17.3,o*3.1,z*f+o*9.7)-1); n*=n*w; s+=n*a; w=Math.min(1,n*2.1); a*=.52; f*=2.07; } return s/1.75; };
-  for (let j=0; j<=B; j++) { const r=2700*(23)**(j/B); for (let i=0; i<=A; i++) { const a=(i/A-.5)*1.9, x=Math.sin(a)*r, z=-Math.cos(a)*r, wx=x+900*(noise(x/3000,8,z/3000)-.5), wz=z+900*(noise(x/3000,5,z/3000)-.5); const open=.50+.50*smooth(.02,.42,Math.abs(a-.05-.12*Math.sin(r/9000))), rise=smooth(4300,11500,r)*(1-smooth(42000,61000,r)), R=ridge(wx/7600+2.2,wz/7600+5.1); const h=smooth(2700,5600,r)*(260*noise(x/1300,2,z/1300)+420*noise(x/2700+4,1,z/2700)-190)*(1-.5*smooth(30000,61000,r))+rise*open*(5200*(1-Math.exp(-(7400*R**1.3+250)/5200))); pos.push(x,h-30*(1-smooth(2700,3300,r))-260*smooth(52000,61000,r),z); if (i<A&&j<B) { const p=j*(A+1)+i; idx.push(p,p+1,p+A+1,p+1,p+A+2,p+A+1); } } }
+  for (let j=0; j<=B; j++) { if (j%15===14) yield; const r=2700*(23)**(j/B); for (let i=0; i<=A; i++) { const a=(i/A-.5)*1.9, x=Math.sin(a)*r, z=-Math.cos(a)*r, wx=x+900*(noise(x/3000,8,z/3000)-.5), wz=z+900*(noise(x/3000,5,z/3000)-.5); const open=.50+.50*smooth(.02,.42,Math.abs(a-.05-.12*Math.sin(r/9000))), rise=smooth(4300,11500,r)*(1-smooth(42000,61000,r)), R=ridge(wx/7600+2.2,wz/7600+5.1); const h=smooth(2700,5600,r)*(260*noise(x/1300,2,z/1300)+420*noise(x/2700+4,1,z/2700)-190)*(1-.5*smooth(30000,61000,r))+rise*open*(5200*(1-Math.exp(-(7400*R**1.3+250)/5200))); pos.push(x,h-30*(1-smooth(2700,3300,r))-260*smooth(52000,61000,r),z); if (i<A&&j<B) { const p=j*(A+1)+i; idx.push(p,p+1,p+A+1,p+1,p+A+2,p+A+1); } } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 export function mountains(root,u,hold,A=248,B=104) {
-  const m=new THREE.Mesh(alps[A]??=range(A,B),new THREE.ShaderMaterial({ side:THREE.DoubleSide,transparent:true,uniforms:{ ...u,hold },vertexShader:`varying vec3 vM, vN; ${AIR} void main(){ vM=position; vN=normal; vec3 p=position; p.y-=dot(p.xz,p.xz)/12742000.; gl_Position=projectionMatrix*viewMatrix*vec4(p*unit+vec3(0.,origin.y,0.),1.); }`,fragmentShader:`varying vec3 vM, vN; ${AIR}
+  const m=new THREE.Mesh(A===248&&B===104?valleyStock().range:alps[A]??=whole(range(A,B)),new THREE.ShaderMaterial({ side:THREE.DoubleSide,transparent:true,uniforms:{ ...u,hold },vertexShader:`varying vec3 vM, vN; ${AIR} void main(){ vM=position; vN=normal; vec3 p=position; p.y-=dot(p.xz,p.xz)/12742000.; gl_Position=projectionMatrix*viewMatrix*vec4(p*unit+vec3(0.,origin.y,0.),1.); }`,fragmentShader:`varying vec3 vM, vN; ${AIR}
     uniform vec3 hold; ${SEA} float slab(vec2 p){ return texture2D(grain,p).r*.6+texture2D(grain,p*2.9+.3).r*.4; }
     void main(){ if (vM.y<-8.) discard; vec3 cam=vec3(cameraPosition.x,cameraPosition.y-origin.y,cameraPosition.z)/unit, v=vM-cam, n=normalize(vN); if (n.y<0.) n=-n; float t=length(v), px=length(fwidth(vM.xz)); vec2 p=vM.xz+vM.y*vec2(.35,.21);
       float e=26., h0=slab(p/1500.), sharp=smoothstep(150.,30.,px); vec2 g=vec2(slab((p+vec2(e,0.))/1500.)-h0,slab((p+vec2(0.,e))/1500.)-h0); float rocky=smoothstep(300.,1500.,vM.y); n=normalize(n-vec3(g.x,0.,g.y)*rocky*9.*sharp); vec4 a=texture2D(grain,vM.xz/5200.), b=texture2D(grain,p/620.);
@@ -112,5 +117,5 @@ export function mountains(root,u,hold,A=248,B=104) {
       float over=smoothstep(2700.,4200.,cam.y); if (over>0.) { vec4 s2=sea(vM.xz); c=mix(c,vec3(.80,.87,.95),smoothstep(s2.x+170.,s2.x-60.,vM.y)*s2.y*over*smoothstep(5.6e4,3.4e4,length(vM.xz))); }
       gl_FragColor=vec4(misty(c,v*.50,max(cam.y,0.)),smoothstep(6.0e4,4.2e4,length(vM.xz)));
       #include <colorspace_fragment>
-    }` })); m.frustumCulled=false; m.renderOrder=-1; root.add(m); return m;
+    }` })); m.renderOrder=-1; root.add(m); return real(sectors(m,slicesOf(36,1.6),400),u,V(0,1,0));
 }

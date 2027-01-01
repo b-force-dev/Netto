@@ -1,12 +1,13 @@
 // Een expeditieslee met sledehonden op het Antarctische ijs. De voorste hond staat altijd vooraan; elke hond erbij schuift de slee verder naar achteren, over het slingerende spoor.
 import * as THREE from 'three';
 import { Clay, join, orb, wire, noise } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { baking, shine } from '../craft.js';
 import { matte, blotGeo, blotMaterial } from '../studio.js';
 import { V, clamp } from '../worlds.js';
 import { mood } from './growth.js';
 import { glide, tamed } from './flow.js';
 import { smooth } from './diorama.js';
+import { portions } from './portions.js';
 
 /* ---------- hond ----------
    Voorkant naar +z, poten op y = 0. Kleur [vacht, licht]: 1 = eigen kleur, 0 = wit, daarboven donkerder.
@@ -88,7 +89,7 @@ function face(c,dy,dz,fine) {
 }
 const LOW=.12;
 /* detail 0 = van dichtbij, 1 = halverwege, 2 = ver weg. */
-function hound(sitting,detail) {
+function* hound(sitting,detail) {
   const c=new Clay(COAT,.09), fine=detail===0;
   (sitting?sit:stand)(c,fine);
   const dy=sitting?.05:-.05, dz=sitting?-.52:.03;
@@ -96,12 +97,13 @@ function hound(sitting,detail) {
     const far=Math.sqrt(x*x+(y-1.6-dy)**2+(z-1.25-dz)**2), calmer=smooth(.16,.42,far)*smooth(.12,.7,y);
     return calmer*((noise(x*9+7,y*9+3,z*4.5+3)-.45)*.030+(fine?(noise(x*22,y*19+9,z*9)-.5)*.018:0));
   });
-  const skin=c.build({ cell:[.031,.055,.105][detail],box:sitting?[-.6,-.06,-1.25,.8,2.2,1.05]:[-.6,-.06,-1.4,.6,2.2,1.6],floor:0,shade:.8,soft:.05 });
+  const skin=yield* c.sculpt({ cell:[.031,.055,.105][detail],box:sitting?[-.6,-.06,-1.25,.8,2.2,1.05]:[-.6,-.06,-1.4,.6,2.2,1.6],floor:0,shade:.8,soft:.05 });
+  yield;
   // Vachtkleur, lengte van het haar en "eigen kleur" per punt.
   const list=detail===2?harness(c,sitting,3):[...harness(c,sitting,fine?6:4),...face(c,dy,dz,fine)];
-  if (detail===2) list.push([new THREE.OctahedronGeometry(.05).translate(0,1.6+dy,1.44+dz),INK,{ bone:2 }]);
+  yield; if (detail===2) list.push([new THREE.OctahedronGeometry(.05).translate(0,1.6+dy,1.44+dz),INK,{ bone:2 }]);
   const g=join([[skin],...list]), { color:C,position:P,skinIndex:I,skinWeight:W }=g.attributes, n=P.count, own=skin.attributes.position.count, bend=new Float32Array(n*2), fur=new Float32Array(n*3);
-  for (let i=0;i<n;i++) {
+  for (let i=0;i<n;i++) { if (i%3000===2999) yield;
     for (let q=0;q<4;q++) { const b=I.getComponent(i,q); if (b) bend[i*2+b-1]+=W.getComponent(i,q); }
     if (i>=own) { fur[i*3+2]=1; continue; }
     const x=P.getX(i), y=P.getY(i), z=P.getZ(i), r=C.getX(i), l=C.getY(i), snout=Math.sqrt(x*x+(y-1.6-dy)**2+(z-1.32-dz)**2);
@@ -145,7 +147,11 @@ function pelt(time,layers,neck,key) {
 /* ---------- slee ----------
    Lange glijders met een opgekrulde neus, daarop kisten, zakken en ski's. Voorkant naar +z, neus op z = 0. */
 const ASH='#b98a55', PALE='#d8b27a', CANVAS='#a99a78', ROPE='#e2d3ae', CRATE='#c39a62';
-const sledge=()=>{ const sacks=[]; return bake((g,{ box,rod,curve,disc,ball,ring })=>{
+function* sledge() {
+  const sack=new Clay(CANVAS,.10); sack.ball([-.21,.83,-2.86],[.25,.30,.33]).ball([-.20,1.12,-2.80],[.09,.07,.09],{k:.09}).ball([-.20,1.21,-2.80],[.115,.05,.115],{k:.05}).rough((x,y,z)=>.016*Math.sin(x*17+y*6)+.012*Math.sin(z*14+y*11));
+  const two=new Clay('#8f7f62',.10); two.ball([.225,.81,-2.93],[.24,.27,.36]).ball([.235,1.07,-2.98],[.09,.07,.09],{k:.09}).ball([.235,1.15,-2.98],[.11,.05,.11],{k:.05}).rough((x,y,z)=>.016*Math.sin(x*15+y*8+1)+.012*Math.sin(z*16+y*9));
+  const sacks=[[yield* sack.sculpt({ cell:.045,box:[-.56,.45,-3.3,.12,1.35,-2.45],shade:.7 })],[yield* two.sculpt({ cell:.045,box:[-.1,.45,-3.4,.56,1.3,-2.5],shade:.7 })]];
+  return yield* baking((g,{ box,rod,curve,disc,ball,ring })=>{
   const s=m=>shine(m,.35), W=.46;
   for (const x of [-W,W]) {
     const run=s(curve(g,ASH,[[x,.035,-3.75],[x,.035,-2.6],[x,.035,-1.2],[x,.05,-.55],[x,.17,-.17],[x,.40,.02],[x*.96,.58,-.06]],.042)); run.scale.x=1;
@@ -162,9 +168,6 @@ const sledge=()=>{ const sacks=[]; return bake((g,{ box,rod,curve,disc,ball,ring
     shine(disc(g,'#c9ced2',x,.552+h,z,.135,.022),.75); shine(ring(g,'#8d949a',x,.565+h,z,.10,.008),.6).rotation.x=Math.PI/2;
   }
   // Achterop: zakken met een dichtgeknoopte hals, bovenop de opgerolde tent.
-  const sack=new Clay(CANVAS,.10); sack.ball([-.21,.83,-2.86],[.25,.30,.33]).ball([-.20,1.12,-2.80],[.09,.07,.09],{k:.09}).ball([-.20,1.21,-2.80],[.115,.05,.115],{k:.05}).rough((x,y,z)=>.016*Math.sin(x*17+y*6)+.012*Math.sin(z*14+y*11));
-  const two=new Clay('#8f7f62',.10); two.ball([.225,.81,-2.93],[.24,.27,.36]).ball([.235,1.07,-2.98],[.09,.07,.09],{k:.09}).ball([.235,1.15,-2.98],[.11,.05,.11],{k:.05}).rough((x,y,z)=>.016*Math.sin(x*15+y*8+1)+.012*Math.sin(z*16+y*9));
-  sacks.push([sack.build({ cell:.045,box:[-.56,.45,-3.3,.12,1.35,-2.45],shade:.7 })],[two.build({ cell:.045,box:[-.1,.45,-3.4,.56,1.3,-2.5],shade:.7 })]);
   ring(g,ROPE,-.20,1.165,-2.80,.088,.016).rotation.x=Math.PI/2; ring(g,ROPE,.235,1.105,-2.98,.088,.016).rotation.x=Math.PI/2;
   const roll=disc(g,'#4f6b5a',0,1.225,-1.98,.165,.98,.165,28); roll.rotation.z=Math.PI/2;
   for (const x of [-.40,.40]) { const r=ring(g,'#3d5447',x*1.225,1.225,-1.98,.10,.012); r.rotation.y=Math.PI/2; const t=ring(g,LEATHER,x*.72,1.225,-1.98,.168,.018); t.rotation.y=Math.PI/2; }
@@ -174,7 +177,8 @@ const sledge=()=>{ const sacks=[]; return bake((g,{ box,rod,curve,disc,ball,ring
   for (const [x,y] of [[.505,.72],[.505,.84]]) { shine(curve(g,'#8a5226',[[x,y,-3.55],[x,y,-2.2],[x,y,-1.0],[x,y+.02,-.55],[x,y+.13,-.28]],.022),.5).scale.y=1; }
   for (const x of [-W,W]) s(rod(g,ASH,[x,.06,-3.42],[x*.92,1.36,-3.72],.030));
   s(rod(g,ASH,[-W*.92,1.36,-3.72],[W*.92,1.36,-3.72],.036)); s(rod(g,PALE,[-W*.96,.86,-3.60],[W*.96,.86,-3.60],.022));
-},sacks); };
+},sacks);
+}
 
 /* ---------- ijsvlakte en spoor ----------
    u = plek op het scherm, d = afstand naar achteren. Zo blijft de slinger tot aan de horizon in beeld. */
@@ -192,9 +196,9 @@ const TRAIL=(()=>{
 const spot=(s,out=V())=>{ const { pts,step }=TRAIL, k=clamp(s/step,0,pts.length-1.001), i=Math.floor(k); return out.copy(pts[i]).lerp(pts[i+1],k-i); };
 const LONG=(TRAIL.pts.length-2)*TRAIL.step;
 
-function plain() {
+function* plain() {
   const U=96, D=140, pos=[], rgba=[], idx=[], c=new THREE.Color(), hi=new THREE.Color('#f7fbff'), lo=new THREE.Color('#a9cfe6'), far=new THREE.Color('#8fc4d6');
-  for (let j=0;j<=D;j++) for (let i=0;i<=U;i++) {
+  for (let j=0;j<=D;j++) for (let i=0;i<=U;i++) { if (!i&&j%8===7) yield;
     const q=j/D, d=-11+(FAR+11)*q**2.1, u=(i/U*2-1)*8.2, x=u*wide(d), y=lift(x,d);
     pos.push(x,y,NEAR-d);
     const slope=(lift(x+.12,d)-lift(x-.12,d))/.24+(lift(x,d+.12)-y)/.12*.4, n=noise(x*1.3,3,d*.8);
@@ -235,28 +239,28 @@ const COATS=['#4a4c55','#8b5a36','#2a2930','#c9b08a','#6c6a6b','#39363c','#a5744
 // Voorop loopt één hond, daarachter steeds twee naast elkaar.
 const row=i=>Math.ceil(i/2), seat=i=>i%9===3||i%14===11;
 
-let shapes;
-export function sledDogs(root,kit) {
+const stock=portions({ ice:plain,near:()=>hound(false,0),nearSit:()=>hound(true,0),mid:()=>hound(false,1),midSit:()=>hound(true,1),far:()=>hound(false,2),sled:sledge });
+export function* sledDogs(root,kit) {
   mood(root,{ sky:1.45,key:3.1,rim:2.2,skyColor:'#e6f4ff',groundColor:'#7fa6bd',keyColor:'#ffe2b8',rimColor:'#a9e2ff',from:[-8,6,5] });
-  shapes ??= { ice:plain(),near:hound(false,0),nearSit:hound(true,0),mid:hound(false,1),midSit:hound(true,1),far:hound(false,2),sled:sledge() };
+  const shapes=stock();
   const world=kit.group(root,0,-1.9,0), time={ value:0 };
   const ice=kit.mesh(world,shapes.ice,new THREE.MeshStandardMaterial({ vertexColors:true,transparent:true,roughness:.85,color:'#ccd8e4' })); ice.renderOrder=-2;
   const groove=new THREE.MeshStandardMaterial({ color:'#7fb0d2',transparent:true,opacity:.55,roughness:1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:THREE.DoubleSide });
-  const cuts=[-.46,.46].map(x=>{ const m=kit.mesh(world,strip([[x-.055,.012],[x+.055,.012]]),groove); m.renderOrder=-1; m.frustumCulled=false; return m; });
-  const rope=kit.mesh(world,strip(round(.026,.62),.1),matteRope()); rope.frustumCulled=false;
+  const cuts=[]; for (const x of [-.46,.46]) { const m=kit.mesh(world,strip([[x-.055,.012],[x+.055,.012]]),groove); m.renderOrder=-1; m.frustumCulled=false; cuts.push(m); yield; }
+  const rope=kit.mesh(world,strip(round(.026,.62),.1),matteRope()); rope.frustumCulled=false; yield;
   const team=[[shapes.near,CLOSE,FURS,[0,1.24,.78]],[shapes.nearSit,CLOSE,FURS,[0,1.40,.28]],[shapes.mid,MID,1,[0,1.24,.78]],[shapes.midSit,MID,1,[0,1.40,.28]],[shapes.far,MOST,1,[0,1.24,.78]]].map(([geo,most,layers,neck],i)=>{
     const g=geo.clone(), ids=new THREE.InstancedBufferAttribute(new Float32Array(most*layers),1); g.setAttribute('aDog',ids);
     const b=kit.batch(world,g,pelt(time,layers,neck,i),most*layers); b.mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(most*layers*3),3); return { ...b,ids,layers };
   });
   const shade=blotMaterial('#1d4a72',.42), shadows=kit.batch(world,blotGeo(),shade,MOST+1), tugs=kit.batch(world,new THREE.CylinderGeometry(1,1,1,5).translate(0,.5,0),new THREE.MeshStandardMaterial({ color:'#c9b083' }),MOST); shadows.mesh.renderOrder=1;
   const sled=kit.group(world), tilt=kit.group(sled); kit.mesh(tilt,shapes.sled,matte());
-  const loose=emptyLine(world,kit); drift(world,time);
+  yield; const loose=emptyLine(world,kit); yield; drift(world,time);
   let goal=0, now=0, first=true, drawn=-1;
   const a=V(), b=V(), c=V(), up=V(0,1,0);
   // Plek van hond i: op het spoor, iets naar links of rechts.
   const place=i=>{ const s=row(i)*STEP, side=i?(i%2?-1:1)*SIDE:0; spot(s,a); spot(Math.max(0,s-.6),b); if (!s) { spot(.6,b); b.sub(a).negate().add(a); } b.sub(a).normalize(); return { s,x:a.x-b.z*side,z:a.z+b.x*side,yaw:Math.atan2(b.x,b.z)+(i?.10*Math.sin(i*2.7):0),pitch:-Math.asin(clamp(b.y,-1,1)),size:(i?.93+.10*Math.abs(Math.sin(i*1.9)):1.04) }; };
   const spots=[...Array(MOST)].map((_,i)=>{ const p=place(i); p.y=height(p.x,p.z); return p; });
-  const bow=n=>n<1?STEP*.95:(n>=1?row(Math.floor(n)-1)+(row(Math.ceil(n)-1)-row(Math.floor(n)-1))*(n-Math.floor(n)):0)*STEP+STEP*.95;
+  yield; const bow=n=>n<1?STEP*.95:(n>=1?row(Math.floor(n)-1)+(row(Math.ceil(n)-1)-row(Math.floor(n)-1))*(n-Math.floor(n)):0)*STEP+STEP*.95;
   function build() {
     const list=team.map(()=>[]), show=Math.min(MOST,Math.ceil(now-.001)), grown=i=>smooth(0,1,clamp(now-i));
     for (let i=0;i<show;i++) list[i<CLOSE?(seat(i)?1:0):i<MID?(seat(i)?3:2):4].push(i);
@@ -301,3 +305,4 @@ function emptyLine(parent,kit) {
   }
   kit.mesh(g,join(L),matte()); return g;
 }
+sledDogs.pieces=stock.pieces;

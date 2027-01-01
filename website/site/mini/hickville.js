@@ -1,12 +1,13 @@
 // Na honderden jaren hik: eerst hupt het huis, dan de straat, dan het dorp, en ten slotte de hele planeet.
 import * as THREE from 'three';
 import { noise, wire } from '../clay.js';
-import { bake, shine } from '../craft.js';
+import { bake, baking, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { V, clamp, rnd } from '../worlds.js';
 import { mood } from './growth.js';
 import { smooth } from './diorama.js';
 import { HEX, dome, grit, shadows } from './optics.js';
+import { portions } from './portions.js';
 
 // De planeet heeft straal R en ligt met de top op y = 0; het huis staat op die top. Eén eenheid is een meter.
 const R=46, MID=V(0,-R,0), ROAD=8.2, tau=Math.PI*2, mix=(a,b,k)=>a+(b-a)*k;
@@ -22,7 +23,7 @@ const onRoad=(d,w)=>{ const v=Math.asin(d.z)*R, u=Math.atan2(d.x,d.y)*R, x=Math.
 const lit=(c,k)=>new THREE.MeshBasicMaterial({ color:new THREE.Color(c).multiplyScalar(k) });
 /* Een huis met vakwerk, pannen en een schoorsteen. rich: het huis van de hik, met alles erop en eraan. */
 function cottage({ w=7,d=5.6,h=4.6,roof=3.0,rich=false,tiles=5,style=0 }) {
-  return bake((g,{ box:B,rod,disc,ball })=>{
+  return baking((g,{ box:B,rod,disc,ball })=>{
     const box=(...a)=>B(...(rich?a:a.slice(0,8)));   // de buren hebben geen ronde kantjes nodig
     const wall='#f0dfc0', beam='#6a4028', glow=lit('#ffb45a',2.1), W=w/2, D=d/2, H=h, base=.55, slope=Math.atan2(roof,D+.45), len=Math.hypot(roof,D+.45), at=Math.PI/2;
     box(g,'#8d8580',0,base/2,0,w+.25,base,d+.25,.08); box(g,wall,0,base+(H-base)/2,0,w,H-base,d);
@@ -53,10 +54,10 @@ function cottage({ w=7,d=5.6,h=4.6,roof=3.0,rich=false,tiles=5,style=0 }) {
   });
 }
 const wood=['#5b7d45','#6d8f4c','#4c6e41','#86964a','#b07a3c'];
-const pine=()=>bake((g,{ disc,rod })=>{ rod(g,'#6a4430',[0,0,0],[0,.9,0],.16); for (const [y,r,h] of [[1.35,1.25,1.7],[2.35,.98,1.5],[3.25,.66,1.4]]) disc(g,'#ffffff',0,y,0,r,h,.03,9); });
-const bush=()=>bake((g,{ ball,rod })=>{ rod(g,'#6a4430',[0,0,0],[.05,1.5,0],.17); for (const [x,y,z,r] of [[0,2.5,0,1.15],[.75,2.1,.25,.75],[-.7,2.15,.1,.8],[.1,2.0,.75,.7],[0,2.1,-.7,.75]]) { const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),new THREE.MeshStandardMaterial({ color:'#ffffff' })); m.position.set(x,y,z); g.add(m); } });
-const lantern=()=>bake((g,{ rod,box,disc })=>{ rod(g,'#33343e',[0,0,0],[0,3.1,0],.055); disc(g,'#33343e',0,.12,0,.16,.24,.10,8); box(g,lit('#ffc979',3),0,3.32,0,.30,.42,.30); disc(g,'#33343e',0,3.62,0,.30,.20,.04,8); });
-const fence=()=>bake((g,{ box })=>{ for (const y of [.35,.75]) box(g,'#f3e8d2',0,y,0,2.2,.09,.05); for (let i=0; i<6; i++) box(g,'#f7eedc',-.92+i*.367,.53,.03,.13,1.02,.045,.01); });
+const pine=()=>baking((g,{ disc,rod })=>{ rod(g,'#6a4430',[0,0,0],[0,.9,0],.16); for (const [y,r,h] of [[1.35,1.25,1.7],[2.35,.98,1.5],[3.25,.66,1.4]]) disc(g,'#ffffff',0,y,0,r,h,.03,9); });
+const bush=()=>baking((g,{ ball,rod })=>{ rod(g,'#6a4430',[0,0,0],[.05,1.5,0],.17); for (const [x,y,z,r] of [[0,2.5,0,1.15],[.75,2.1,.25,.75],[-.7,2.15,.1,.8],[.1,2.0,.75,.7],[0,2.1,-.7,.75]]) { const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),new THREE.MeshStandardMaterial({ color:'#ffffff' })); m.position.set(x,y,z); g.add(m); } });
+const lantern=()=>baking((g,{ rod,box,disc })=>{ rod(g,'#33343e',[0,0,0],[0,3.1,0],.055); disc(g,'#33343e',0,.12,0,.16,.24,.10,8); box(g,lit('#ffc979',3),0,3.32,0,.30,.42,.30); disc(g,'#33343e',0,3.62,0,.30,.20,.04,8); });
+const fence=()=>baking((g,{ box })=>{ for (const y of [.35,.75]) box(g,'#f3e8d2',0,y,0,2.2,.09,.05); for (let i=0; i<6; i++) box(g,'#f7eedc',-.92+i*.367,.53,.03,.13,1.02,.045,.01); });
 
 const SKY=HEX+`uniform float uUp,uLow; float h2(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
   vec3 heaven(vec3 d){ float y=d.y+uLow; vec3 a=mix(hex(255.,196.,142.),hex(238.,132.,118.),smoothstep(-.08,.12,y)); a=mix(a,hex(132.,92.,158.),smoothstep(.08,.34,y)); a=mix(a,hex(40.,44.,104.),smoothstep(.28,.75,y));
@@ -77,17 +78,20 @@ function soil() {
       diffuseColor.rgb=c;`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.95,.28,wet);'); };
   shadows(m); m.customProgramCacheKey=()=>'hikgrond'; return m;
 }
-function globe() { const g=new THREE.SphereGeometry(1,220,150), p=g.attributes.position, a=new Float32Array(p.count), b=new Float32Array(p.count), d=V(); for (let i=0; i<p.count; i++) { d.fromBufferAttribute(p,i).normalize(); const h=height(d); a[i]=land(d); b[i]=h; d.multiplyScalar(R+h); p.setXYZ(i,d.x,d.y,d.z); } g.setAttribute('aLand',new THREE.BufferAttribute(a,1)); g.setAttribute('aHigh',new THREE.BufferAttribute(b,1)); g.computeVertexNormals(); const n=g.attributes.normal; for (let j=0; j<=150; j++) { const s=j*221, e=s+220; n.setXYZ(e,n.getX(s),n.getY(s),n.getZ(s)); } return g; }
+function* globe() { const g=new THREE.SphereGeometry(1,220,150), p=g.attributes.position, a=new Float32Array(p.count), b=new Float32Array(p.count), d=V(); for (let i=0; i<p.count; i++) { if (i%700===699) yield; d.fromBufferAttribute(p,i).normalize(); const h=height(d); a[i]=land(d); b[i]=h; d.multiplyScalar(R+h); p.setXYZ(i,d.x,d.y,d.z); } g.setAttribute('aLand',new THREE.BufferAttribute(a,1)); g.setAttribute('aHigh',new THREE.BufferAttribute(b,1)); yield; g.computeVertexNormals(); const n=g.attributes.normal; for (let j=0; j<=150; j++) { const s=j*221, e=s+220; n.setXYZ(e,n.getX(s),n.getY(s),n.getZ(s)); } return g; }
 
 // Hoe breed en hoe hoog het beeld is bij elke gok, en waar het midden ligt (nullen in de gok: half breed, half hoog, midden).
 const VIEW=[[2.8,6.3,5.9,5.0],[3.3,10,7.2,5.2],[4,20,11,4.5],[4.8,38,20,-3],[5.6,62,40,-26],[6.4,66,66,-R+2],[7.2,88,92,-R+13],[8.1,106,100,-R+6],[9,128,112,-R]];
 const read=(l,k)=>{ let i=1; while (i<VIEW.length-1&&VIEW[i][0]<l) i++; const a=VIEW[i-1], b=VIEW[i], t=clamp((l-a[0])/(b[0]-a[0])); return k<3?Math.exp(mix(Math.log(a[k]),Math.log(b[k]),t)):mix(a[k],b[k],t); };
-let made;
-export function hickville(root,kit) {
+const simple=portions({ ...Object.fromEntries([0,1,2].map(i=>['kind'+i,()=>cottage({ w:[6.6,7.4,6][i],h:[4.5,4.7,5.2][i],roof:[2.8,2.5,3.5][i],style:i })])),pine,bush });
+const stock=portions({ hero:()=>cottage({ rich:true,h:4.7,roof:3.1,tiles:9 }),globe,lamp:lantern,fence });
+export const grovePieces=simple.pieces, townPieces=[...simple.pieces,...stock.pieces];
+const plain=()=>{ const s=simple(); return { ...s,homes:[s.kind0,s.kind1,s.kind2] }; };
+export function* hickville(root,kit) {
   const { group,mesh,batch }=kit, all=group(root), ball=group(all), town=group(ball), up=V(0,1,0), O=new THREE.Object3D(), Q=V(), P=V(), q1=new THREE.Quaternion(), q2=new THREE.Quaternion(), uUp={ value:0 }, uLow={ value:0 };
-  made??={ hero:cottage({ rich:true,h:4.7,roof:3.1,tiles:9 }),kinds:[0,1,2].map(i=>cottage({ w:[6.6,7.4,6][i],h:[4.5,4.7,5.2][i],roof:[2.8,2.5,3.5][i],style:i })),globe:globe(),pine:pine(),bush:bush(),lamp:lantern(),fence:fence() };
+  const made={ ...stock(),...plain() };
   all.visible=false; const air=dome(all,SKY,{ uUp,uLow }); ball.position.copy(MID);
-  const skin=matte({ roughness:.85 }); const earth=mesh(ball,made.globe,soil()); earth.receiveShadow=true;
+  yield; const skin=matte({ roughness:.85 }); const earth=mesh(ball,made.globe,soil()); earth.receiveShadow=true;
   const steel=new THREE.MeshStandardMaterial({ color:'#c9d0d6',roughness:.35,metalness:.3 }), rope=new THREE.MeshStandardMaterial({ color:'#e2c68e',roughness:.8 });
   const hero=group(town), body=mesh(hero,made.hero,skin); body.castShadow=body.receiveShadow=true;
   // Achter het grote raam: dezelfde stoel, dezelfde lamp, dezelfde pluk haar.
@@ -97,20 +101,20 @@ export function hickville(root,kit) {
   const big=group(hero,-1.30,1.82,2.8); mesh(big,new THREE.PlaneGeometry(2.45,1.44),new THREE.MeshBasicMaterial({ map:inside }),0,0,.10); const frame=mesh(big,bake((g,{ box })=>{ for (const s of [-1,1]) { box(g,'#f7ecd4',s*1.28,0,.10,.14,1.62,.16,.02); box(g,'#f7ecd4',0,s*.77,.10,2.7,.14,.16,.02); box(g,'#f7ecd4',s*.42,0,.11,.05,1.44,.06); } }),skin); frame.castShadow=true;
 
   // Kavels: een straat, een rij erachter en de rest verspreid over de bol.
-  const lots=[], free=(d,r)=>lots.every(o=>o.d.dot(d)<Math.cos(r/R)), put=(d,yaw,s=1,kind=lots.length)=>lots.push({ d,yaw,s,kind:kind%3,far:Math.acos(clamp(d.y,-1,1))*R,seed:lots.length+1 });
+  yield; const lots=[], free=(d,r)=>lots.every(o=>o.d.dot(d)<Math.cos(r/R)), put=(d,yaw,s=1,kind=lots.length)=>lots.push({ d,yaw,s,kind:kind%3,far:Math.acos(clamp(d.y,-1,1))*R,seed:lots.length+1 });
   for (const [u,v] of [[13.2,.3],[-12.9,-.4],[25.6,0],[-30,.3],[38,.2],[6.5,-15],[-7.5,-15.6],[20,-14.5],[-32,-15],[33,-15.5],[-14,20],[13,21],[26,18.5],[-31,19]]) put(dirAt(u,v),v>10?Math.PI:0);
-  const green=dirAt(0,24); for (let i=0; i<420&&lots.length<100; i++) { const y=1-2*(i+.5)/420, a=i*2.39996, r=Math.sqrt(1-y*y), d=V(Math.sin(a)*r,y,Math.cos(a)*r); if (d.y>Math.cos(24/R)||d.dot(green)>Math.cos(14/R)||land(d)<.85||!bare(d)||height(d)>2.2||onRoad(d,6)||!free(d,9.5)) continue; const v=Math.asin(d.z)*R; put(d,v>ROAD?Math.PI:0,.95+.25*rnd(i)); }
-  const homes=made.kinds.map((g,k)=>batch(town,g,skin,lots.filter(o=>o.kind===k).length)); for (const b of homes) b.mesh.castShadow=b.mesh.receiveShadow=true;
-  const trees=[]; for (let i=0; i<900&&trees.length<300; i++) { const y=1-2*(i+.5)/900, a=i*2.39996+.7, r=Math.sqrt(1-y*y), d=V(Math.sin(a)*r,y,Math.cos(a)*r), h=height(d); if (land(d)<.85||!bare(d)||h>5.5||onRoad(d,3.4)||d.y>Math.cos(9/R)||!free(d,6.2)) continue; const v=Math.asin(d.z)*R, u=Math.atan2(d.x,d.y)*R; if (v>ROAD&&v<30&&Math.abs(u)<9&&d.y>.5) continue; trees.push({ d,h,k:h>1.4||rnd(i)<.45?0:1,s:.7+.55*rnd(i+5),c:wood[Math.floor(rnd(i+9)*5)] }); }
+  const green=dirAt(0,24); for (let i=0; i<420&&lots.length<100; i++) { if (i%60===59) yield; const y=1-2*(i+.5)/420, a=i*2.39996, r=Math.sqrt(1-y*y), d=V(Math.sin(a)*r,y,Math.cos(a)*r); if (d.y>Math.cos(24/R)||d.dot(green)>Math.cos(14/R)||land(d)<.85||!bare(d)||height(d)>2.2||onRoad(d,6)||!free(d,9.5)) continue; const v=Math.asin(d.z)*R; put(d,v>ROAD?Math.PI:0,.95+.25*rnd(i)); }
+  const homes=made.homes.map((g,k)=>batch(town,g,skin,lots.filter(o=>o.kind===k).length)); for (const b of homes) b.mesh.castShadow=b.mesh.receiveShadow=true;
+  const trees=[]; for (let i=0; i<900&&trees.length<300; i++) { if (i%100===99) yield; const y=1-2*(i+.5)/900, a=i*2.39996+.7, r=Math.sqrt(1-y*y), d=V(Math.sin(a)*r,y,Math.cos(a)*r), h=height(d); if (land(d)<.85||!bare(d)||h>5.5||onRoad(d,3.4)||d.y>Math.cos(9/R)||!free(d,6.2)) continue; const v=Math.asin(d.z)*R, u=Math.atan2(d.x,d.y)*R; if (v>ROAD&&v<30&&Math.abs(u)<9&&d.y>.5) continue; trees.push({ d,h,k:h>1.4||rnd(i)<.45?0:1,s:.7+.55*rnd(i+5),c:wood[Math.floor(rnd(i+9)*5)] }); }
   for (const [u,v,k,s] of [[-6.4,-3.6,1,1.05],[6.3,-5.2,0,1.15],[8.6,.4,1,.60],[-8.7,.6,0,.55]]) trees.push({ d:dirAt(u,v),h:0,k,s,c:wood[k?1:2] });
-  const stand=(o,d,h,yaw=0)=>{ o.position.copy(d).multiplyScalar(R+h); q1.setFromUnitVectors(up,d); q2.setFromAxisAngle(up,yaw); o.quaternion.copy(q1).multiply(q2); };
+  yield; const stand=(o,d,h,yaw=0)=>{ o.position.copy(d).multiplyScalar(R+h); q1.setFromUnitVectors(up,d); q2.setFromAxisAngle(up,yaw); o.quaternion.copy(q1).multiply(q2); };
   for (const [k,g] of [[0,made.pine],[1,made.bush]]) { const L=trees.filter(t=>t.k===k), b=batch(town,g,skin,L.length); b.mesh.castShadow=true; b.update(L.length,(o,i)=>{ stand(o,L[i].d,L[i].h-.08,i*1.7); o.scale.setScalar(L[i].s); return k?L[i].c:(i%3?'#4c7258':'#5f8357'); }); }
-  const posts=[]; for (let i=0; i<20; i++) { const u=(i-9.5)*14.4; const d=dirAt(0,ROAD+2.6), D=d.clone().applyAxisAngle(V(0,0,1),-u/R); if (land(D)>.7&&height(D)<3) posts.push([D,height(D)]); } { const b=batch(town,made.lamp,skin,posts.length); b.mesh.castShadow=true; b.update(posts.length,(o,i)=>stand(o,posts[i][0],posts[i][1])); }
+  yield; const posts=[]; for (let i=0; i<20; i++) { const u=(i-9.5)*14.4; const d=dirAt(0,ROAD+2.6), D=d.clone().applyAxisAngle(V(0,0,1),-u/R); if (land(D)>.7&&height(D)<3) posts.push([D,height(D)]); } { const b=batch(town,made.lamp,skin,posts.length); b.mesh.castShadow=true; b.update(posts.length,(o,i)=>stand(o,posts[i][0],posts[i][1])); }
   const rails=[]; for (const u of [-5.6,-3.4,-1.2,.9-1e-3,4.6]) if (u!==.9-1e-3) rails.push([dirAt(u,5.2),0]); for (const v of [4.1,1.9,-.3,-2.5]) for (const u of [-6.7,5.7]) rails.push([dirAt(u,v),Math.PI/2]); { const b=batch(town,made.fence,skin,rails.length); b.mesh.castShadow=true; b.update(rails.length,(o,i)=>stand(o,rails[i][0],-.02,rails[i][1])); }
 
   // Zeilbootjes op zee.
   const boats=[]; for (let i=0; i<260&&boats.length<9; i++) { const y=1-2*(i+.5)/260, a=i*2.39996+2, r=Math.sqrt(1-y*y), d=V(Math.sin(a)*r,y,Math.cos(a)*r); if (land(d)>.02||!bare(d)||d.z<-.2||boats.some(o=>o.dot(d)>Math.cos(13/R))) continue; boats.push(d); }
-  const fleet=batch(town,bake((g,{ box,rod })=>{ const hull=new THREE.SphereGeometry(1,14,6,0,tau,Math.PI/2,Math.PI/2).scale(1.7,.7,.62); g.add(new THREE.Mesh(hull,new THREE.MeshStandardMaterial({ color:'#a8433a' }))); box(g,'#d9b483',0,0,0,2.7,.10,.85); rod(g,'#6a4430',[0,0,0],[0,3.6,0],.05); const sail=(pts,c)=>{ const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p))); g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s,{ depth:.05,bevelEnabled:false }),new THREE.MeshStandardMaterial({ color:c }))); }; sail([[.12,.5],[1.5,.5],[.12,3.4]],'#fff6e2'); sail([[-.12,.5],[-1.2,.5],[-.12,2.9]],'#f3d9b0'); }),skin,Math.max(1,boats.length)); fleet.mesh.castShadow=true;
+  yield; const fleet=batch(town,bake((g,{ box,rod })=>{ const hull=new THREE.SphereGeometry(1,14,6,0,tau,Math.PI/2,Math.PI/2).scale(1.7,.7,.62); g.add(new THREE.Mesh(hull,new THREE.MeshStandardMaterial({ color:'#a8433a' }))); box(g,'#d9b483',0,0,0,2.7,.10,.85); rod(g,'#6a4430',[0,0,0],[0,3.6,0],.05); const sail=(pts,c)=>{ const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p))); g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s,{ depth:.05,bevelEnabled:false }),new THREE.MeshStandardMaterial({ color:c }))); }; sail([[.12,.5],[1.5,.5],[.12,3.4]],'#fff6e2'); sail([[-.12,.5],[-1.2,.5],[-.12,2.9]],'#f3d9b0'); }),skin,Math.max(1,boats.length)); fleet.mesh.castShadow=true;
   const coil=spring(), springs=batch(town,coil.g,steel,4+lots.length*2); springs.mesh.castShadow=true; steel.onBeforeCompile=coil.fix;
   const ties=batch(town,new THREE.CylinderGeometry(1,1,1,6),rope,4), pegs=batch(town,new THREE.CylinderGeometry(.10,.07,.7,7),new THREE.MeshStandardMaterial({ color:'#8a5a38' }),4); ties.mesh.castShadow=pegs.mesh.castShadow=true;
   const PEG=[[-7.7,3.9],[7.4,3.9],[-7.5,-4.4],[7.5,-4.4]], EAVE=[[-3.55,4.75,2.9],[3.55,4.75,2.9],[-3.55,4.75,-2.9],[3.55,4.75,-2.9]]; pegs.update(4,(o,i)=>{ stand(o,dirAt(...PEG[i]),.2); });
@@ -164,9 +168,8 @@ function spring() {
   return { g,fix:put('instanceMatrix'),big:put('modelMatrix') };
 }
 // Bomen, huisjes en lantaarns op de achterkant van een andere kleine planeet (de magnetron).
-let few;
 export function grove(root,kit,{ R:r,z }) {
-  few??={ homes:[0,1,2].map(i=>cottage({ w:[6.6,7.4,6][i],h:[4.5,4.7,5.2][i],roof:[2.8,2.5,3.5][i],style:i })),pine:pine(),bush:bush() };
+  const few=plain();
   const g=kit.group(root,0,-r,z), skin=matte({ roughness:.85 }), up=V(0,1,0), q=new THREE.Quaternion(), spots=[]; for (let i=0; i<700; i++) { const y=1-2*(i+.5)/700, a=i*2.39996, k=Math.sqrt(1-y*y), d=V(Math.sin(a)*k,y,Math.cos(a)*k); if (d.z>-.10||d.z<-.62||(y>.97&&d.z>-.3)||y<-.75) continue; spots.push(d); }
   const homes=spots.filter((d,i)=>i%11===3&&d.y>-.2), rest=spots.filter(d=>homes.every(h=>h.dot(d)<Math.cos(3.0/r))), size=.55;
   const put=(geo,L,f,s,color)=>{ const b=kit.batch(g,geo,skin,Math.max(1,L.length)); b.mesh.castShadow=true; b.update(L.length,(o,i)=>{ q.setFromUnitVectors(up,L[i]); o.position.copy(L[i]).multiplyScalar(r-.05); o.quaternion.copy(q); o.scale.setScalar(s*f(i)); return color(i); }); };

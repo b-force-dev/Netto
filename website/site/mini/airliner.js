@@ -1,15 +1,17 @@
-import { bake, loft, shine } from '../craft.js';
+import { baking, loft, shine } from '../craft.js';
+import { whole } from '../slow.js';
 import { tau } from './kit.js';
 
 // Tweemotorig passagiersvliegtuig, met een gestroomlijnde neus en een hoge staart.
-export function airliner(){
+export const airliner=()=>whole(airlining());
+export function airlining(){
   const ink='#133867',ice='#f3f6fc',grey='#b1c8de',red='#f4563f',dark='#13243c';
   const skin=loft([
     [-3.34,.274,.021],[-3.264,.254,.079],[-2.81,.172,.181],[-2.39,.071,.32],
     [-1.992,.025,.413],[-1.485,0,.444],[1.94,0,.444],[2.198,-.016,.428],
     [2.364,-.058,.389],[2.549,-.112,.314],[2.737,-.165,.228],[2.892,-.19,.114],[2.96,-.191,.023],
   ].map(([x,y,r])=>Array.from({length:28},(_,i)=>[x,y+Math.cos(i*tau/28)*r,Math.sin(i*tau/28)*r])));
-  return bake((jet,{group,box,disc,plate,ball,ring,rod})=>{
+  return baking((jet,{group,box,disc,plate,ball,ring,rod})=>{
     plate(jet,ink,[[-3.052,.24],[-3.341,1.623],[-3.004,1.632],[-2.322,.63],[-1.976,.301]],.113,.03);
     for(const s of [-1,1]){
       const tail=plate(jet,red,[[-3.174,.761],[-3.225,1.027],[-2.61,1.027],[-2.429,.761]],.014,.005);

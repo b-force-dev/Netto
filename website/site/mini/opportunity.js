@@ -103,10 +103,13 @@ function lander(parent,kit) {
   return platform;
 }
 
-const sidetrack=s=>2.79*Math.sin(.421*s);
-const slope=s=>1.175*Math.cos(.421*s);
-const craters=[[-2.385,4.52,1.96],[2.857,10.36,2.474],[-3.4,16.12,2.037],
-  [6.79,4.109,1.516],[-7,8.32,1.71],[-6.43,.57,1.186],[6.768,15.416,1.817]];
+// Het spoor slingert in steeds ruimere bochten van de wagen weg. Hoe verder, hoe groter bocht, krater en lander: zo blijft elke stap even goed te zien.
+const TURN=3.6, NEAR=6;
+const phase=s=>TURN*Math.log(Math.max(.2,1+s/NEAR));
+const sidetrack=s=>(2.1+.27*s)*Math.sin(phase(s));
+const slope=s=>.27*Math.sin(phase(s))+(2.1+.27*s)*Math.cos(phase(s))*TURN/Math.max(.2*NEAR,NEAR+s);
+const grown=s=>1+.022*Math.max(0,s);
+const craters=[[-2.385,4.52,1.96],[-3.9,-3.4,1.1],[6.9,2.1,1.516],[-8.2,9.6,2.3],[8.9,13.5,2.9],[1.2,18.5,2.6],[-15,21,4.4],[17,27,4.9],[-9.5,31,3.9],[-21,41,6.2],[34,52,7.4],[-8,62,7.5],[-36,74,9],[8,92,9.5],[44,88,11],[14,118,9]];
 
 function terrain(x,s) {
   let y=0;
@@ -114,33 +117,39 @@ function terrain(x,s) {
     const d=Math.sqrt((x-cx)**2+(s-cs)**2)/r;
     if(d<1.6)y+=r*(.18*Math.exp(-32*(d-.9)**2)-.312*Math.max(0,1-d*d));
   }
-  const bank=Math.min(1,Math.max(0,Math.abs(x-sidetrack(s))-1.45));
+  const far=grown(s), bank=Math.min(1,Math.max(0,Math.abs(x-sidetrack(s))/far-1.45));
   y+=bank*(.256*Math.sin(.574*x+.873*s)+.215*Math.cos(1.412*s-.641*x));
-  y+=Math.min(1,Math.max(0,(s-2)*.24))*(.21*Math.sin(s*1.384)+.056*Math.cos(x*2.561));
-  return y+Math.max(0,s-11.71)*(.188+.213*noise(x*.732,0,s*.531))-Math.max(0,s-16.82)**2*.67;
+  y+=Math.min(1,Math.max(0,s-10)*.02)*bank*(1.1*Math.sin(s*.16+x*.05)+.9*Math.cos(x*.13-s*.07));
+  return (y+.2)*Math.min(1,Math.max(0,(s+9)/3))-.2; // vooraan vlak, zodat het strand ervoor aansluit
 }
 
+// Voorbij de lander buigt het land weg, met heuvels op de horizon. Die plek schuift mee, zodat de lander er altijd voor staat.
+const edge={ value:20 };
+const BEND=`{ float d=-position.z/edge-1., w=position.x/edge; if(d>-.25) transformed.y+=edge*(.075*smoothstep(-.25,.25,d)*(.9+.55*sin(w*5.3+1.)+.45*sin(w*11.7+d*3.)+.22*sin(w*27.+2.))-.55*max(0.,d)*max(0.,d)); }`;
 // Het profiel op beide sporen zit in hetzelfde oppervlak als de kraters.
 // Zo volgen de afdrukken ook de hoogteverschillen in de bochten.
-function sand(distance,landing) {
+function sand(distance,landing) { // distance: tot waar het spoor loopt
   const mat=paint();
   mat.onBeforeCompile=shader=>{
     shader.uniforms.end=distance;
     shader.uniforms.landing=landing;
-    shader.vertexShader='varying vec2 ground;uniform vec3 landing;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\nground=vec2(position.x,-position.z);\ntransformed.y=mix(landing.y-.01,position.y,smoothstep(1.7,2.7,length(position.xz-landing.xz)));');
+    shader.uniforms.edge=edge;
+    shader.vertexShader='varying vec2 ground;uniform vec3 landing;uniform float edge;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nground=vec2(position.x,-position.z);\ntransformed.y=mix(landing.y-.01,position.y,smoothstep(1.7,2.7,length(position.xz-landing.xz)/(1.+.022*max(0.,-landing.z))));\n'+BEND);
     shader.fragmentShader='varying vec2 ground;uniform float end;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       float s=ground.y;
-      for(int i=0;i<3;i++){
-        float slope=1.175*cos(.421*s);
-        s+=((ground.x-2.79*sin(.421*s))*slope+ground.y-s)/(1.+slope*slope);
+      for(int i=0;i<4;i++){
+        float q=max(.2,1.+s/6.), p=3.6*log(q), a=2.1+.27*s, slope=.27*sin(p)+a*cos(p)*3.6/(6.*q);
+        s+=((ground.x-a*sin(p))*slope+ground.y-s)/(1.+slope*slope);
+        s=max(s,-4.);
       }
-      float offset=length(ground-vec2(2.79*sin(.421*s),s))-1.122;
-      float edge=abs(offset);
-      float stamp=abs(fract(4.8*s+.396*sin(.842*s)+.46*offset)-.5);
-      float tread=smoothstep(.12,.34,stamp);
-      float mask=(1.-smoothstep(.128,.207,edge))*step(.68,s)*step(s,end);
+      float far=1.+.022*max(0.,s);
+      float offset=length(ground-vec2((2.1+.27*s)*sin(3.6*log(max(.2,1.+s/6.))),s))/far-1.122;
+      float edge=abs(offset), soft=length(fwidth(ground))/far;
+      float stamp=abs(fract(4.8*s/far+.46*offset)-.5);
+      float tread=mix(smoothstep(.12,.34,stamp),.5,smoothstep(.05,.14,soft));
+      float mask=(1.-smoothstep(.128,.207+soft,edge))*step(.68,s)*step(s,end);
       float lip=1.-smoothstep(.016,.052,abs(edge-.214));
       diffuseColor.rgb*=1.+.33*lip*step(.68,s)*step(s,end)-mask*(.49+.36*tread);
     `);
@@ -148,17 +157,21 @@ function sand(distance,landing) {
   return mat;
 }
 
+// Waar het land en het strand ervoor elkaar raken, hebben ze dezelfde effen kleur.
+const EVEN=mix('#963926','#ee9148',.5);
+const mix1=(a,b,k)=>a+(b-a)*k;
 export function opportunity(root,kit) {
   const {group,mesh,batch,ball}=kit;
   mood(root,{keyColor:'#ffdfb4',skyColor:'#f6cecf',rimColor:'#ffd486',key:2.68,sky:1.04});
-  root.parent.fog=new THREE.FogExp2('#dc8872',.026); retreat(root.parent,11.5);
+  root.parent.fog=new THREE.FogExp2('#dc8872',.017); retreat(root.parent,11.5);
   const mars=group(root),car=rover(mars,kit),platform=lander(mars,kit),distance={value:0};
   car.rotation.y=Math.atan2(1,slope(0));
-  mesh(mars,surface(182,178,(u,v)=>{
-    const x=(u-.5)*36,s=-9+31*v;
+  mesh(mars,surface(144,150,(u,v)=>{
+    // Vooraan fijn, achteraan grof en breed: samen net zoveel vlakjes als nodig.
+    const s=-9+14*(Math.exp(2.5*v)-1)/(Math.exp(2.5)-1)*11.3,w=u*2-1,x=(70+1.1*(s+9))*(.22*w+.78*w**3);
     return [x,terrain(x,s)-.009,-s];
   },(u,v,x,y,z)=>{
-    const tint=mix('#963926','#ee9148',noise(x*1.8,4,z*2.7)*.477+.523*noise(x*.441,2,z*.776));
+    const tint=mix('#963926','#ee9148',noise(x*1.3,4,z*1.9)*.5+.5*noise(x*.2,2,z*.3)).lerp(EVEN,Math.max(0,Math.min(1,(z-3.5)/4)));
     for(const [cx,cs,r] of craters){
       const d=((x-cx)**2+(z+cs)**2)/(r*r);
       if(d<1.6)tint.multiplyScalar(1-.48*Math.max(0,1-d)+.32*Math.exp(-12*(d-.93)**2));
@@ -166,11 +179,13 @@ export function opportunity(root,kit) {
     return tint;
   }),sand(distance,{value:platform.position}));
   // Voor een hoge smalle strook loopt het zand naar voren door.
-  mesh(mars,surface(60,40,(u,v)=>[(u-.5)*80,-.2,46-37.4*v],(u,v,x,y,z)=>mix('#963926','#ee9148',noise(x*1.8,4,z*2.7)*.477+.523*noise(x*.441,2,z*.776))),paint());
-  const rocks=batch(mars,new THREE.DodecahedronGeometry(1,0),'#ffffff',346);
-  rocks.update(346,(o,i)=>{
-    const size=.04+.284*rnd(i+92)**4;
-    const s=rnd(i)*21-4,x=sidetrack(s)+(i%2?1:-1)*(2.39+7.82*rnd(i+83));
+  const dust=(x,z)=>mix('#963926','#ee9148',noise(x*1.3,4,z*1.9)*.5+.5*noise(x*.2,2,z*.3)).lerp(EVEN,Math.exp((8.6-z)/7));
+  mesh(mars,surface(50,26,(u,v)=>{ const w=u*2-1; return [190*(.3*w+.7*w**3),-.209,135-126.3*v**.4]; },(u,v,x,y,z)=>dust(x,z)),paint());
+  const stone=new THREE.MeshStandardMaterial({ roughness:.74 });
+  stone.onBeforeCompile=sh=>{ sh.uniforms.edge=edge; sh.vertexShader='uniform float edge;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed*=1.-smoothstep(-.32,-.24,-instanceMatrix[3].z/edge-1.);'); };
+  const rocks=batch(mars,new THREE.DodecahedronGeometry(1,0),stone,420);
+  rocks.update(420,(o,i)=>{
+    const s=-5+110*rnd(i)**2.1,far=grown(s)**1.3,size=(.04+.284*rnd(i+92)**4)*far,x=sidetrack(s)+(i%2?1:-1)*(2.39+8.6*rnd(i+83))*far;
     o.position.set(x,terrain(x,s)-.018,-s);
     o.scale.set(size*1.62,size*.83,size);
     o.rotation.set(i,.17*i,0);
@@ -179,25 +194,36 @@ export function opportunity(root,kit) {
   const sun=group(root);
   ball(sun,kit.flat('#ffecd1'),0,0,0,.941);
   light(sun,'#ffb974',0,0,1.14,8);
-  let progress=.334,goal=progress;
+  // Zonder gok staat de wagen nog op de lander en is er geen spoor. Elke stap erna is het spoor een kwart langer, ver voorbij elke redelijke gok.
+  const reach=n=>{ const l=Math.log10(Math.max(1,n)); return 2.8*10**(.415*Math.min(l,3.5)+.015*Math.max(0,l-3.5)); };
+  let way=0,goal=0;
+  // Kantelt en verkleint het land zo dat de wagen onderaan staat en de lander bovenaan, steeds een stukje hoger.
+  function view(f,s) {
+    const D=10.7,a=.34+.24*f,low=-1.55-.45*f,high=mix1(-.15,1.55,f),h=platform.position.y,x=platform.position.x,C=Math.cos(a),S=Math.sin(a);
+    const at=k=>(low+k*(h*C+s*S))*D/(D-1-k*(h*S-s*C));
+    let k0=.03,k1=.9; for(let i=0;i<22;i++){ const k=(k0+k1)/2; if(at(k)<high)k0=k; else k1=k; }
+    mars.scale.setScalar(k0); mars.rotation.x=a;
+    const persp=D/(D-1-k0*(h*S-s*C)),X=x*k0*persp;
+    mars.position.set(-.55*X*(1-.35*Math.exp(-s)),low,1);
+    edge.value=s*1.16+6.5;
+  }
   return {width:6.82,height:6.95,dir:[0,0,10],halo:'#ff9966',
-    set(n){goal=n?n/(n+150):.334;},
+    set(n){goal=n?reach(n):0;},
     update(t,dt) {
-      progress+=(goal-progress)*glide(dt);
-      const f=progress,s=3.07+17.1*f+Math.max(0,f-.74)*13;
+      way+=(goal-way)*glide(dt); if(Math.abs(goal-way)<.002)way=goal;
+      const s=way,far=grown(s),f=Math.min(1,Math.log(1+s/3.2)/Math.log(28)),on=Math.max(0,1-s/1.6);
       distance.value=s;
       platform.position.set(sidetrack(s),terrain(sidetrack(s),s),-s);
+      platform.scale.setScalar(far);
       // De uiteinden van de twee rijplaten sluiten aan op de wielsporen.
-      let run=2.28;
+      let run=2.28*far;
       for(let i=0;i<4;i++){
         const turn=(sidetrack(s)-sidetrack(s-run))/run;
         platform.rotation.y=-Math.atan(turn);
-        run=2.28*Math.cos(platform.rotation.y);
+        run=2.28*far*Math.cos(platform.rotation.y);
       }
-      platform.visible=s<21.32;
-      mars.position.set(-1.26+.89*f,-1.7-.541*f,1);
-      mars.scale.setScalar(.867-.563*Math.sqrt(f)+.084*f**4);
-      mars.rotation.x=.298+.561*f;
+      car.position.y=.44*on*on*(3-2*on);
+      view(f,s);
       sun.position.set(-5.448,6.334+1.12*f,-19);
     }};
 }

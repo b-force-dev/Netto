@@ -46,7 +46,7 @@ export const firstDay = dateKey() >= launch ? launch : trial;
 // Een nieuwe volgorde krijgt een eigen begindag, zodat gespeelde dagen niet veranderen.
 const orders = [
   // Vanaf de lancering: de sterkste eerst, en hetzelfde onderwerp of rekenteken niet vlak na elkaar.
-  [launch, [55, 52, 12, 3, 21, 10, 9, 1, 51, 48, 22, 11, 44, 27, 25, 2, 13, 35, 45, 50, 43, 24, 23, 17, 49, 47, 16, 37, 6, 36, 32, 46, 18, 4, 42, 39, 26, 54, 14, 30, 19, 5, 53, 40, 28, 7, 34, 33, 15, 20]],
+  [launch, [50, 16, 9, 3, 21, 6, 48, 2, 52, 44, 53, 19, 22, 54, 17, 30, 25, 33, 42, 39, 20, 5, 32, 36, 7, 34, 45, 14, 55, 28, 47, 12, 40, 1, 43, 46, 11, 37, 26, 27, 35, 49, 10, 23, 13, 18, 24, 51, 4, 15]],
   [trial, [1, 5, 13, 2, 6, 14, 3, 10, 17, 4, 15, 37, 11, 18, 12]],
 ];
 export function dailyId(key) {

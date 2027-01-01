@@ -127,10 +127,11 @@ async function share(button, text) {
 }
 
 // De andere spelers komen soms later binnen. Hun plek is al vrij, dus er verschuift niets.
+// Wie bij de onderste helft zit, ziet alleen het gemiddelde.
 function showOthers(data) {
   const better = beaten(data), lines = [];
   if (Number.isFinite(data.average)) lines.push(`${t('Gemiddelde score', 'Average score')} <b>${data.average}</b>`);
-  if (better) lines.push(t(`Beter dan ${better}% van de spelers`, `Better than ${better}% of players`));
+  if (better >= 50) lines.push(t(`Beter dan ${better}% van de spelers`, `Better than ${better}% of players`));
   $('#others').innerHTML = lines.map(line => `<span>${line}</span>`).join('');
 }
 
@@ -478,22 +479,23 @@ export async function play(key, puzzle) {
     detail();
   }
   addEventListener('keydown', e => { if (e.key === 'Escape' && chosen >= 0 && !document.querySelector('dialog[open]')) choose(chosen); });
+  // De bron staat er al als link achter.
+  const story = item => (item.src ? item.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : item.fact) || '';
   function detail() {
     const box = $('#ask p'), it = items[chosen];
     const friendButton = practice ? '' : `<button type="button" class="friend">${t('Vraag het een vriend', 'Challenge a friend')}</button>`;
     if (!it) {
       if (others) { box.innerHTML = graph(others.bands, current.result.score, t('Scores van alle spelers', 'Scores of all players'), t('Jij', 'You')) + friendButton; return; }
       // Nog geen andere spelers? Op een laptop staan hier dan de drie vragen zelf.
-      box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}">${esc(item.q)}<b>${amount(item, truth[i])}</b></button>`).join('') + friendButton;
+      box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}"><span>${esc(item.q)}<small>${esc(story(item))}</small></span><b>${amount(item, truth[i])}</b></button>`).join('') + friendButton;
       return;
     }
-    const fact = it.src ? it.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : it.fact; // de bron staat er al als link achter
     const source = it.src ? ` <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('Source')}</a>` : '';
     const guess = current.guesses[chosen], other = others?.middle?.[chosen];
     box.style.setProperty('--at', chosen);
     box.innerHTML = `<strong>${esc(it.q)}</strong>${bars(it, [
       [t('Antwoord', 'Answer'), truth[chosen], 'real'], ...guess ? [[t('Jij', 'You'), guess]] : [],
-      ...other > 0 ? [[t('Anderen', 'Others'), other]] : []])}<span class="fact">${esc(fact || '')}${source}</span>
+      ...other > 0 ? [[t('Anderen', 'Others'), other]] : []])}<span class="fact">${guess ? `<b>${difference(guess, truth[chosen])}.</b> ` : ''}${esc(story(it))}${source}</span>
       ${friendButton}`;
     box.scrollTop = 0;
   }
@@ -513,18 +515,22 @@ export async function play(key, puzzle) {
     const { result, guesses } = current, rival = practice ? null : challenge(key);
     const versus = rival ? [t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`)]
       : friend && guesses[friend.at] ? against(items[friend.at], missed(friend.at), friend.off) : null;
-    const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
+    // Je eigen record is leuker om te horen dan een vast zinnetje.
+    const when = read('result.daily.' + key)?.when, earlier = practice ? [] : results('daily').filter(r => r.key !== key && r.when < when);
+    const best = earlier.length > 2 && result.score >= 60 && result.score < 100 && earlier.every(r => r.score < result.score);
+    const usual = earlier.length > 2 ? `<span>${t('Je gemiddelde', 'Your average')} <b>${Math.round(earlier.reduce((sum, r) => sum + r.score, 0) / earlier.length)}</b></span>` : '';
+    const praise = best ? t('Je beste tot nu toe', 'Your best so far') : result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
       : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
         : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
     $('#say').innerHTML = `<b aria-label="${tr('# out of 100', result.score)}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
-      <span id="others">${(versus || [praise]).map(line => `<span>${esc(line)}</span>`).join('')}</span>`;
+      <span id="others">${versus ? versus.map(line => `<span>${esc(line)}</span>`).join('') : `<span>${praise}</span>${usual}`}</span>`;
     if (current.fresh) countUp($('#say i'), result.score);
     body.classList.toggle('fresh', Boolean(current.fresh));
     tiles.forEach((tile, i) => {
       fix(i, truth[i]);
       tile.classList.remove('on');
       tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items[i].name)}</b>`);
-      tile.querySelector('.lab').textContent = tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
+      tile.querySelector('.lab').textContent = guesses[i] === truth[i] ? t('Precies goed', 'Spot on') : tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
       tile.tabIndex = 0;
       tile.setAttribute('role','button');
       tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), guesses[i] ? difference(guesses[i], truth[i]) : ''].filter(Boolean).join(' · '));

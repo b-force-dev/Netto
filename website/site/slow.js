@@ -15,6 +15,9 @@ export function slow(make) {
   return f;
 }
 
+// Draait zo'n bouwer in één keer af, voor wie niet hoeft te wachten.
+export const whole = job => { for (;;) { const bit = job.next(); if (bit.done) return bit.value; } };
+
 const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout:80 }) : setTimeout(f, 16);
 
 // Maakt de onderdelen klaar in vrije momenten. enough() zegt dat het niet meer hoeft.
@@ -45,7 +48,13 @@ export function portions(stage) {
       (known.has(kind) ? rest : first).push(o);
       known.add(kind);
     });
-    const compile = list => whole({ traverse:f => list.forEach(f), traverseVisible() {} }, cam, scene);
+    // Een shader voor de schaduwkaart is een andere dan voor het scherm. Elke portie moet dus hetzelfde doel houden als bij de aanvraag.
+    const target = r.getRenderTarget();
+    const compile = list => {
+      const now = r.getRenderTarget();
+      r.setRenderTarget(target);
+      try { return whole({ traverse:f => list.forEach(f), traverseVisible() {} }, cam, scene); } finally { r.setRenderTarget(now); }
+    };
     for (const o of first) {
       const before = programs.length, job = compile([o]);
       if (programs.length === before) continue;

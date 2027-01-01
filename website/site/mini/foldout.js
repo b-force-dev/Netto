@@ -1,5 +1,6 @@
 /* Het langste woord: een oude bibliotheek bij lamplicht. In het open woordenboek staat een trefwoord met precies zoveel letters als de gok.
-   Past het niet op de bladzijde, dan vouwt het papier verder uit: over de lange leestafel, naar de vloer, tegen de kast op en in slingers door de zaal.
+   Past het niet op de bladzijde, dan vouwt het papier verder uit: over de lange leestafel heen en terug, over de rand naar de vloer, en daar in brede lussen
+   verder tot de hele zaal vol ligt. De strook blijft overal liggen; niets zweeft.
    Het woord is onzin en gaat eindeloos door; nergens staat hoeveel letters het echte woord heeft. */
 import * as THREE from 'three';
 import { V, clamp, rnd } from '../worlds.js';
@@ -13,7 +14,7 @@ import { tamed } from './flow.js';
 import { paint } from './viewpoint.js';
 import { closein } from './closein.js';
 
-const tau=Math.PI*2, mix=(a,b,k)=>a+(b-a)*k, FLOOR=-7.6, END=60, WALL=24, HALL=92, WIDE=.66, SIZE=.60, EXACT=15000, MOST=20000;
+const tau=Math.PI*2, mix=(a,b,k)=>a+(b-a)*k, FLOOR=-7.6, END=60, WALL=24, HALL=92, WIDE=.66, SIZE=.60, EXACT=7000, MOST=12000;
 const PAGE={ w:3.1,d:4.4 }, LINE=-.95; // halve breedte en diepte van het boek; de regel van het trefwoord
 const page=x=>{ const k=clamp(Math.abs(x)/PAGE.w); return .16+.30*Math.sin(Math.PI*Math.min(1,k*.84+.07))**.8*(1-.45*k); };
 
@@ -27,16 +28,24 @@ let sheet; const letters=()=>{ if (sheet) return sheet; const S=128, wide=[], ma
 const road=slow(function* () {
   const pts=[], add=(x,y,z,ux,uy,uz)=>pts.push([x,y,z,ux,uy,uz]);
   for (let x=.42;x<PAGE.w;x+=.1) add(x,page(x)+.012,LINE,0,0,-1);
-  for (let x=PAGE.w;x<END;x+=.2) { const k=smooth(PAGE.w,PAGE.w+1.0,x); add(x,mix(page(PAGE.w)+.012,.035+.05*(1+Math.sin(x*1.7+1))*smooth(4,8,x),k),LINE+1.5*Math.sin((x-3)*.105)*smooth(4,16,x),0,0,-1); }
-  const z0=pts.at(-1)[2]; for (let i=1;i<=6;i++) { const a=i/6*Math.PI/2; add(END+.35*Math.sin(a),.05-.35*(1-Math.cos(a)),z0,0,0,-1); }
-  for (let y=-.5;y>FLOOR+1.4;y-=.25) add(END+.38+.14*Math.sin(y),y,z0,0,0,-1); for (let i=1;i<=8;i++) { const a=i/8*Math.PI/2; add(END+.4+1.3*(1-Math.cos(a)),FLOOR+.06+1.3*(1-Math.sin(a)),z0,0,0,-1); }
-  for (let x=END+2;x<HALL-9;x+=.25) add(x,FLOOR+.06+.05*(1+Math.sin(x*1.5)),z0+4*smooth(END+2,HALL-9,x),0,0,-1);
-  // Vlak voor de eindwand draait de strook omhoog; daarna slingert hij heen en weer door de zaal, steeds dichter bij de lezer.
-  { const x0=HALL-9, z=z0+4; for (let i=1;i<=10;i++) { const a=i/10*Math.PI/2; add(x0+3*Math.sin(a),FLOOR+.06+3*(1-Math.cos(a)),z,0,0,-1); } for (let y=FLOOR+3.3;y<25;y+=.3) add(x0+3+.15*Math.sin(y),y,z,0,0,-1); for (let i=1;i<=14;i++) { const a=i/14; add(x0+3-2*a,25+3*Math.sin(a*1.57),mix(z,-WALL+3,a),0,Math.sin(a*1.57),-Math.cos(a*1.57)); } }
+  // Plat liggend: de bovenkant van de letters wijst altijd links van de looprichting.
+  let y=0; const wave=(x,z)=>.03*(1+Math.sin(x*1.3+z*.9)), flat=(x,z,dx,dz)=>{ const l=Math.hypot(dx,dz)||1; add(x,y+wave(x,z),z,dz/l,0,-dx/l); };
+  const straight=(x0,z0,x1,z1,bow=0)=>{ const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/.3), L=Math.hypot(x1-x0,z1-z0), nx=-(z1-z0)/L, nz=(x1-x0)/L; for (let i=1;i<=n;i++) { const u=i/n, s=bow*Math.sin(u*tau), d=bow*tau*Math.cos(u*tau)/L; flat(x0+(x1-x0)*u+nx*s,z0+(z1-z0)*u+nz*s,(x1-x0)/L+nx*d,(z1-z0)/L+nz*d); } };
+  const turn=(cx,cz,r,a,b,sx=1)=>{ const n=Math.max(5,Math.ceil(Math.abs(b-a)*r/.16)); for (let i=1;i<=n;i++) { const q=a+(b-a)*i/n, d=Math.sign(b-a); flat(cx+Math.cos(q)*r*sx,cz+Math.sin(q)*r,-Math.sin(q)*d*sx,Math.cos(q)*d); } };
+  // Heen over de tafel, langs de lampen.
+  y=.035; const A0=-.95, FAR=END-3.2; for (let x=PAGE.w;x<FAR;x+=.2) { const k=smooth(PAGE.w,PAGE.w+1.0,x), z=LINE+.45*Math.sin((x-3)*.16)*smooth(4,12,x)*smooth(FAR,FAR-8,x); add(x,mix(page(PAGE.w)+.012,y+wave(x,z),k),z,0,0,-1); }
+  // Terug en weer heen, tot de tafel vol ligt; de laatste baan komt vlak bij de lezer over de rand.
+  const LANES=[A0,1.0,2.7,4.4], NEAR=5.6; for (let i=1;i<LANES.length;i++) { const back=i%2, r=(LANES[i]-LANES[i-1])/2, c=(LANES[i]+LANES[i-1])/2; turn(back?FAR:NEAR,c,r,back?-Math.PI/2:-Math.PI/2,back?Math.PI/2:-Math.PI*1.5); straight(back?FAR:NEAR,LANES[i],back?NEAR:FAR,LANES[i],.22); if (i===LANES.length-1&&back) turn(NEAR,LANES[i]+.9,.9,-Math.PI/2,-Math.PI); }
+  // Over de zijkant van de tafel naar beneden en plat de vloer op.
+  const DROP=NEAR-.9, EDGE=6.62; straight(DROP,LANES.at(-1)+.9,DROP,EDGE-.3); for (let i=1;i<=6;i++) { const a=i/6*Math.PI/2; add(DROP,y-.34*(1-Math.cos(a))+.03,EDGE-.3+.38*Math.sin(a),1,0,0); } for (let h=-.5;h>FLOOR+1.3;h-=.3) add(DROP,h,EDGE+.10+.10*Math.sin(h*1.3),1,0,0); for (let i=1;i<=8;i++) { const a=i/8*Math.PI/2; add(DROP,FLOOR+.05+1.3*(1-Math.sin(a)),EDGE+.10+1.3*(1-Math.cos(a)),1,0,0); }
   yield;
-  let dir=1; for (let n=0;n<186;n++) { const lap=Math.floor(n/40), k=n%40, x=HALL-13-k*2.05-lap*.7, top=[29,38,22,17,34][lap]+3.2*rnd(n*3+1), sag=[7.5,6,5.5,4.5,8][lap]+3.5*rnd(n*5+2), a=dir>0?-WALL+2.6:WALL-2.6;
-    for (let i=0;i<=56;i++) { const u=i/56, z=a-2*a*u, s=4*u*(1-u); add(x+.8*Math.sin(u*5+n)-(u>.94?(u-.94)*16:0),top-sag*s+(1-s)*.3,z,.12*Math.sin(u*9+n),dir,0); }
-    dir=-dir; if (n%12===11) yield; }
+  /* Brede lussen dwars over de vloer. Van de tafel af staat de tekst rechtop voor wie vanaf het boek de zaal in kijkt. Eerst rechts van de tafel,
+     van dichtbij naar ver weg; dan onder het raam langs en links weer terug. Daarna nog lagen eroverheen, telkens een beetje gedraaid. */
+  const PITCH=1.06, serp=(x0,x1,za,zb,dir,sway)=>{ const r=PITCH/2, n=Math.floor(Math.abs(x1-x0)/PITCH), e=Math.sign(x1-x0); let x=x0, out=dir; for (let i=0;i<n;i++) { const p=out>0?za:zb, q=out>0?zb:za, s=Math.sign(q-p); straight(x,p+s*r,x,q-s*r,sway*Math.sin(i*1.7)); if (i<n-1) turn(x+e*r,q-s*r,r,e>0?Math.PI:0,e>0?Math.PI-Math.PI*s:Math.PI*s); x+=e*PITCH; out=-out; } return [x-e*PITCH,out]; };
+  const go=(x,z)=>{ const q=pts.at(-1); if (Math.hypot(x-q[0],z-q[2])>.05) straight(q[0],q[2],x,z); };
+  for (let lap=0;lap<3;lap++) {
+    const h=FLOOR+.05+.10*lap, o=.5*lap, x0=DROP+.3*lap, x1=HALL-6-o, near=7.6+o, far=18-.6*o, sway=.10+.16*lap, r=PITCH/2; y=h; if (lap) go(x0,near+r);
+    const [a,d]=serp(x0,x1,near,far,1,sway), z=d>0?near+r:far-r; y=h+.05; go(HALL-4,z); go(HALL-4,-near); go(x1,-near-r); y=h; serp(x1,-8+o,-near,-far,1,sway); y=h+.06; if (lap<2) { go(-12-lap,pts.at(-1)[2]); go(-12-lap,near); } yield; }
   // Afstand langs de strook, en daarop de plek van elke letter.
   const at=[0]; for (let i=1;i<pts.length;i++) at.push(at[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1],pts[i][2]-pts[i-1][2]));
   const total=at.at(-1), { wide }=letters(), T=V(), U=V(), N=V(), p=V(), spots=[], frame=(s,from)=>{ let i=from; while (i<at.length-2&&at[i+1]<s) i++; const k=clamp((s-at[i])/(at[i+1]-at[i]||1)), a=pts[i], b=pts[i+1]; p.set(mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)); T.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize(); U.set(mix(a[3],b[3],k),mix(a[4],b[4],k),mix(a[5],b[5],k)); U.addScaledVector(T,-U.dot(T)).normalize(); N.crossVectors(T,U); return i; };
@@ -125,15 +134,21 @@ export function longWord(root,kit) {
   function lay(v) {
     n=v; count=v?Math.min(R.count,Math.max(1,Math.round(tamed(v,EXACT,R.count)))):0; text.count=count; const end=count?R.stop[count-1]+.16:0, out=end>R.edge+.06; strip.visible=roll.visible=out;
     if (out) { let lo=0, hi=R.along.length-1; while (lo<hi) { const m=lo+hi+1>>1; if (R.along[m]<=end+.02) lo=m; else hi=m-1; } R.paper.setDrawRange(0,Math.max(1,lo)*6); const { p,T,U,N }=R.frame(R.along[lo]); M.makeBasis(T,U,N); roll.quaternion.setFromRotationMatrix(M); roll.position.copy(p).addScaledVector(N,size*.86); roll.children[0].rotation.y=-end/size; }
-    track=[]; for (let i=0;i<count;i+=Math.max(1,Math.floor(count/26))) track.push(R.spots[i]); if (count) { const p=R.spots[count-1]; track.push([p[0]+.5,p[1]+.3,p[2]],p); }
+    track=[]; for (let i=0;i<count;i+=Math.max(1,Math.floor(count/60))) track.push(R.spots[i]); if (count) { const p=R.spots[count-1]; track.push([p[0]+.5,p[1]+.3,p[2]],p); }
     const big=smooth(150,2200,v); hemi.intensity=mix(.8,1.1,big); up.intensity=170*big; pools.material.opacity=mix(.32,.20,big); key.shadow.needsUpdate=true;
   }
-  const lead=closein(scene,wide=>{
-    const far=smooth(20,220,n), hallway=smooth(150,330,n), lone=n&&n<7?1-smooth(1,7,n):0, narrow=smooth(.95,.45,wide), strip=smooth(.45,.25,wide);
+  /* Hoe ver de camera van de tafel af staat als hij onder deze hoek alles in beeld heeft. Voorbij de kast kan hij niet:
+     dan draait hij liever mee met de strook dan dat het eind buiten beeld valt. */
+  const aside=({ points,turn,up,pad },wide,h)=>{ const C=Math.cos(up), b=[Math.sin(turn)*C,Math.sin(up),Math.cos(turn)*C], r=[Math.cos(turn),0,-Math.sin(turn)], u=[-Math.sin(turn)*Math.sin(up),C,-Math.cos(turn)*Math.sin(up)], W=wide*h*pad, H=h*pad, dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2]; let l=-1e9,m=-1e9,t=-1e9,o=-1e9;
+    for (const p of points) { const x=dot(p,r), y=dot(p,u), z=dot(p,b); l=Math.max(l,x+W*z); m=Math.max(m,-x+W*z); t=Math.max(t,y+H*z); o=Math.max(o,-y+H*z); } return (l-m)/2*r[2]+(t-o)/2*u[2]+Math.max((l+m)/2/W,(t+o)/2/H)*b[2]; };
+  const lead=closein(scene,(wide,h)=>{
+    const far=smooth(20,220,n), hallway=smooth(560,760,n), lone=n&&n<7?1-smooth(1,7,n):0, narrow=smooth(.95,.45,wide), strip=smooth(.45,.25,wide);
     if (!n) return { points:[[-3.4,-.2,2.5],[3.2,0,2.2],[-2.2,.3,-2.3],[6.6,3.9,-3.4]],turn:mix(-1.20,-1.34,narrow),up:mix(.24,.27,narrow),pad:.96,rise:mix(.12,.30,strip) };
-    const points=hallway>.5?[[-3.3,0,2.6],[-3.3,0,-2.6],[HALL-8,2,-13],[HALL-8,2,13],[HALL-10,mix(28,40,smooth(1500,6000,n)),0]]:n<7?[[-.3,.2,1.2],[3.2,.2,1.2],[.2,.3,-2.2],[3.2,.3,-2.2]]:[...track,[-2.9,.1,2.2],[2.6,.2,2.1],[0,.3,-2.3],...(n>14?[[6.2,3.9,-3.4]]:[])];
-    return { points,turn:mix(mix(mix(-.42,-.60,far),-1.32,narrow*(1-lone)*.75),-1.42,Math.max(hallway,strip*far*.9+strip*.4*(1-lone)*(1-far))),up:mix(mix(mix(.62,.50,far),.34,far*.8),.10,hallway),pad:.93,min:3.2,rise:.35*strip*(1-hallway) };
-  },(P)=>{ P.x=Math.max(P.x,-56); P.y=clamp(P.y,.8,46); P.z=clamp(P.z,-20,20); });
+    const points=n<7?[[-.3,.2,1.2],[3.2,.2,1.2],[.2,.3,-2.2],[3.2,.3,-2.2]]:[...track,[-2.9,.1,2.2],[2.6,.2,2.1],[0,.3,-2.3],...(n>14?[[6.2,3.9,-3.4]]:[])];
+    const goal={ points,turn:mix(mix(mix(-.42,-.60,far),-1.32,narrow*(1-lone)*.75),mix(-1.42,-1.47,hallway),Math.max(hallway,smooth(100,300,n),strip*far*.9+strip*.4*(1-lone)*(1-far))),up:mix(mix(mix(.62,.50,far),.34,far*.8),.42,hallway),pad:.93,min:3.2,rise:.35*strip*(1-hallway) };
+    while (hallway<=.5&&goal.turn>-1.44&&aside(goal,wide,h)>19.5) goal.turn-=.01;
+    return goal;
+  },(P)=>{ P.x=Math.max(P.x,-74); P.y=clamp(P.y,.8,33); P.z=clamp(P.z,-20,20); });
   return {
     width:4,height:4,dir:[0,.4,1],look:[0,0,0],halo:'#ffb765',
     set(v) { want=v||0; walk.set(want); },

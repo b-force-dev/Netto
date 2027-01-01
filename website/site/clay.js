@@ -131,6 +131,7 @@ export class Clay {
     return d;
   }
   colorAt(x, y, z, out) {
+    if (this.plain) { out[0] = this.plain[0]; out[1] = this.plain[1]; out[2] = this.plain[2]; return; }
     let d = 1e3, r = 1, g = 1, b = 1;
     for (const p of this.near(x, y, z)) {
       if (p.cut) continue;
@@ -187,6 +188,9 @@ export class Clay {
     const [x0, y0, z0, x1, y1, z1] = box, B = 4;
     this.bin ||= cell * B;
     this.lone = null;
+    // Alles in één kleur: dan hoeft de kleur niet per punt gezocht te worden.
+    const solids = this.parts.filter(p => !p.cut), tint = solids[0]?.color;
+    this.plain = tint && !this.paints.length && solids.every(p => p.color[0] === tint[0] && p.color[1] === tint[1] && p.color[2] === tint[2]) ? tint.map(v => 1 + (v - 1)) : null;
     this.order = [...new Set(this.parts.filter(p => !p.cut).map(p => p.bone))]; // op volgorde van toevoegen
     this.joint = [0, 0, 0, 0]; this.share = [0, 0, 0, 0]; this.reach = new Float64Array(Math.max(0, ...this.order) + 1);
     const nx = Math.ceil((x1 - x0) / cell / B) * B, ny = Math.ceil((y1 - y0) / cell / B) * B, nz = Math.ceil((z1 - z0) / cell / B) * B;
@@ -194,16 +198,24 @@ export class Clay {
     const grid = new Float32Array(X * Y * (nz + 1)).fill(1), seen = new Uint8Array(grid.length);
     // Alleen blokken bij de huid, met hun buren, kunnen vlakken opleveren.
     const bx = nx / B, by = ny / B, live = new Uint8Array(bx * by * nz / B), block = (i, j, k) => (i >> 2) + bx * ((j >> 2) + by * (k >> 2));
-    const half = cell * B / 2, far = half * 1.733 * 1.45 + (this.bump ? cell : 0);
+    const half = cell * B / 2, far = half * 1.733 * 1.45 + (this.bump ? cell : 0), close = cell * 1.733 * 1.45;
     const fill = (a, b, c) => {
       const d = this.distance(x0 + a*cell + half, y0 + b*cell + half, z0 + c*cell + half);
       const skip = Math.abs(d) > far;
       if (skip && d > 0) return;
       if (!skip) for (let k = Math.max(0, c - B); k <= c + B && k < nz; k += B) for (let j = Math.max(0, b - B); j <= b + B && j < ny; j += B) for (let i = Math.max(0, a - B); i <= a + B && i < nx; i += B) live[block(i, j, k)] = 1;
-      for (let k = c; k <= c + B; k++) for (let j = b; j <= b + B; j++) for (let i = a; i <= a + B; i++) {
+      if (skip || this.bump) { nodes(a, b, c, B, skip); return; }
+      // Binnen een blok bij een gladde huid liggen vaak achtsten die er toch ver genoeg vanaf zijn: daar telt alleen binnen of buiten.
+      for (let k = c; k < c + B; k += 2) for (let j = b; j < b + B; j += 2) for (let i = a; i < a + B; i += 2) {
+        const e = this.distance(x0 + (i+1)*cell, y0 + (j+1)*cell, z0 + (k+1)*cell);
+        if (e <= close) nodes(i, j, k, 2, e < -close);
+      }
+    };
+    const nodes = (a, b, c, n, inside) => {
+      for (let k = c; k <= c + n; k++) for (let j = b; j <= b + n; j++) for (let i = a; i <= a + n; i++) {
         const q = at(i, j, k);
         if (seen[q]) continue;
-        if (skip) { grid[q] = -1; continue; }
+        if (inside) { grid[q] = -1; continue; }
         seen[q] = 1;
         grid[q] = this.distance(x0 + i*cell, y0 + j*cell, z0 + k*cell);
       }
