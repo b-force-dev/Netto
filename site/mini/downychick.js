@@ -5,9 +5,9 @@ import * as THREE from 'three';
 import { V, clamp } from '../worlds.js';
 import { smooth } from './diorama.js';
 import { glide } from './flow.js';
-import { dome, lens } from './optics.js';
+import { dome, grit, lens } from './optics.js';
 import { SKY, SUN, crowd, drift, polarAir, shore } from './polarshore.js';
-import { chick, colony, emperor, tuft } from './emperor.js';
+import { chick, colony, emperor, emperorPieces, tuft } from './emperor.js';
 import { earthBall } from './planets.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, SPACE=7.35;
@@ -15,10 +15,10 @@ const mix=(a,b,k)=>a+(b-a)*k, SPACE=7.35;
 const TALL=[[0,.20],[.7,.42],[1.3,.63],[1.78,1.02],[2.5,2.15],[3.2,3.60],[3.65,4.7],[4.0,6.6],[4.3,10.5],[4.6,17],[5,32],[5.5,60],[6.2,190],[7,600],[7.4,1000]];
 const tall=(()=>{ const X=TALL.map(p=>p[0]), Y=TALL.map(p=>Math.log(p[1])), d=X.slice(1).map((x,i)=>(Y[i+1]-Y[i])/(x-X[i])), m=X.map((_,i)=>i?i<d.length?2/(1/d[i-1]+1/d[i]):d.at(-1):d[0]); return l=>{ l=clamp(l,0,X.at(-1)); let i=0; while (i<d.length-1&&l>X[i+1]) i++; const h=X[i+1]-X[i], t=(l-X[i])/h, a=t*t*t, b=t*t; return Math.exp((2*a-3*b+1)*Y[i]+(a-2*b+t)*h*m[i]+(3*b-2*a)*Y[i+1]+(a-b)*h*m[i+1]); }; })();
 
-export function downyChick(root,kit,item) {
+export function* downyChick(root,kit,item) {
   const scene=root.parent, u=polarAir(); dome(root,SKY,{ uTime:u.uTime,uGrit:u.uGrit,uSpace:u.uSpace }); scene.fog=null;
   const [hemi,sun,rim]=scene.children.filter(o=>o.isLight), land=kit.group(root), space=kit.group(root); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-.0005; sun.shadow.radius=4; scene.add(sun.target);
-  shore(land,u); colony(land,u,crowd()); const snow=drift(land,u), dad=emperor(root,u), kid=chick(root,u), puff=tuft(dad.all), time=u.uTime, ball=earthBall(space,1.62,SUN,time);
+  yield* shore(land,u); yield; colony(land,u,crowd()); yield; const snow=drift(land,u), dad=emperor(root,u); yield; const kid=chick(root,u), puff=tuft(dad.all), time=u.uTime, ball=earthBall(space,1.62,SUN,time); yield;
   const see=lens(scene,item,{ near:.2,far:90000,room:.94 }), put=(x,y,z)=>see.put(x,y,z), D=V(), K=V(); let n=0, first=true, out=null, range=0; const s={ l:2.6,open:0 };
   return { width:7,height:6,dir:[.5,.1,1],look:[0,5,0],
     set(v) { n=v; },
@@ -50,3 +50,4 @@ export function downyChick(root,kit,item) {
       if (!orbit) dad.all.scale.setScalar(1);
     }};
 }
+downyChick.pieces=[grit,...emperorPieces];
