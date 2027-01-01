@@ -109,7 +109,7 @@ function signForm(box, mode, done) {
     ${secret('password', t('Wachtwoord', 'Password'), making ? 'new-password' : 'current-password')}
     <p>${making ? t('Iedereen kan je naam en score zien. We vragen geen e-mailadres, dus een vergeten wachtwoord kunnen we niet herstellen.',
       'Everyone can see your name and score. We don’t ask for an email address, so we can’t recover a lost password.')
-      : played && !old ? t('De uitslagen in deze browser komen bij je account.', 'The results in this browser will be added to your account.') : ''}</p>
+      : played && !old ? t('De uitslagen in deze browser komen bij je account. Speelde je een dag al eerder, dan telt je eerste uitslag.', 'The results in this browser will be added to your account. If you already played a day, your first result counts.') : ''}</p>
     <button class="action primary">${making ? t('Account maken', 'Create account') : t('Inloggen', 'Log in')}</button>
     <p class="wrong" data-form role="alert"></p>
     ${old ? `<button type="button" class="subtle" data-switch>${t(`Niet ${esc(old.name)}?`, `Not ${esc(old.name)}?`)}</button>` : ''}

@@ -78,11 +78,13 @@ export function unsaved(saved) {
     && (!known.has(r.key) || !known.get(r.key) && onTime(r)))
     .map(({ key, id, guesses:[g1, g2, g3], score, ...r }) => ({ day:key, puzzle:id, g1, g2, g3, score, own:onTime({ key, ...r }) }));
 }
-// Uitslagen van de server erbij. Wat hier al staat, blijft staan. Geeft de nieuwe dagen terug.
+// Uitslagen van de server erbij. Het account wint: daar staat je eerste uitslag van die dag, dezelfde als op de ranglijst.
+// Geeft de dagen terug die hier nieuw of anders zijn.
 export function fill(saved) {
   return saved.filter(({ day, puzzle, guesses, score, own }) => {
-    const path = 'result.daily.' + day;
-    if (!isDate(day) || read(path) || !Number.isInteger(score) || !Array.isArray(guesses)) return false;
+    const path = 'result.daily.' + day, here = read(path);
+    if (!isDate(day) || !Number.isInteger(score) || !Array.isArray(guesses)) return false;
+    if (here?.score === score && here.id === puzzle && String(here.guesses) === String(guesses)) return false;
     write(path, { id:puzzle, score, guesses, onTime:own, when:asDate(own ? day : shiftDay(day, 1)).getTime() });
     return true;
   }).map(r => r.day);

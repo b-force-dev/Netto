@@ -66,12 +66,14 @@ test('Een fout wachtwoord laat de browser zoals hij was', async () => {
   assert.equal(session.loggedIn(), false);
 });
 
-test('Een lokale uitslag wordt nooit overschreven, en op de server wint de eerste', async () => {
+test('Wie een dag nog eens speelt en dan inlogt, ziet overal zijn eerste uitslag', async () => {
   server.days.set(day(3), { day:day(3), puzzle:dailyId(day(3)), guesses:[1, 2, 3], score:50, own:true });
   play(day(3), 91);
   await session.login('Mila', 'lang genoeg');
-  assert.equal(read('result.daily.' + day(3)).score, 91);
   assert.equal(server.days.get(day(3)).score, 50);
+  const { score, guesses, onTime } = read('result.daily.' + day(3));
+  assert.deepEqual({ score, guesses, onTime }, { score:50, guesses:[1, 2, 3], onTime:true });
+  assert.deepEqual((await session.sync(true)).added, []); // daarna verandert er niets meer, anders blijft de pagina herladen
 });
 
 test('Een oude uitslag met alleen een tijdstip houdt zijn reeks na uitloggen en weer inloggen', async () => {
