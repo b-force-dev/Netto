@@ -14,7 +14,7 @@ import { glide } from './flow.js';
 import { HEX, grit, lens, shadows } from './optics.js';
 import { LCD, keys, labels, shell } from './oldphone.js';
 
-const FULL=48, MANY=6400, // FULL: zoveel tekens houdt het scherm vast, lang voor het antwoord
+const FULL=54, MANY=6400, // FULL: zoveel tekens houdt het scherm vast, lang voor het antwoord
   WALL=-11, mix=(a,b,k)=>a+(b-a)*k, KEY=V(-.62,.66,.56).normalize();
 
 /* ---------- letters ----------
@@ -24,17 +24,19 @@ const STORY=`HI! ARE YOU UP YET? MY LITTLE BROTHER PUT THE GOLDFISH IN THE BATH 
 // Alleen bij de onthulling: het berichtje dat zelf merkt dat het vol is.
 const FINALE="HI! ARE YOU UP YET? MY LITTLE BROTHER PUT THE GOLDFISH IN THE BATH AND NOW IT WON'T COME OUT. PLEASE BRING A NET. AND CRISPS. OH NO, I AM RUNNING OUT OF SPACE!!";
 const said=(i,real)=>real&&i<FINALE.length?FINALE[i]:STORY[i%STORY.length];
+// Wat er op het scherm staat: altijd hele woorden. Van een woord dat nog niet af is zie je alleen puntjes, één per teken, dus het aantal klopt.
+const shown=n=>{ if (n>FULL) return STORY.slice(0,FULL)+'...'; let k=n; if (STORY[n]!==' '&&STORY[n-1]!==' ') k=Math.max(0,STORY.lastIndexOf(' ',n-1)+1); return k?STORY.slice(0,k).trimEnd().padEnd(n,'.'):STORY.slice(0,n); };
 const MAIL=['0000000000000','1111111111111','1100000000011','1010000000101','1001000001001','1000100010001','1001011101001','1010001000101','1100000000011','1111111111111'];
 function display() {
   const W=872, H=648, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=4;
   // Er blijft altijd wat scherm over, zodat het bij geen enkel aantal precies vol is. Breek op hele woorden af; geeft de plek van elk teken, of niets als het niet past.
-  const wrap=(m,cols,rows,real)=>{ const at=[]; let r=0, k=0; for (let i=0; i<m;) { let e=i; while (e<m&&said(e,real)!==' ') e++; const long=e-i; if (k&&k+long>cols) { r++; k=0; } for (; i<e; i++) { if (k>=cols) { r++; k=0; } at.push([k++,r,i]); } if (i<m) { if (k<cols) k++; i++; } if (r>=rows) return null; } return at; };
+  const wrap=(m,cols,rows,say)=>{ const at=[]; let r=0, k=0; for (let i=0; i<m;) { let e=i; while (e<m&&say[e]!==' ') e++; const long=e-i; if (k&&k+long>cols) { r++; k=0; } for (; i<e; i++) { if (k>=cols) { r++; k=0; } at.push([k++,r,i]); } if (i<m) { if (k<cols) k++; i++; } if (r>=rows) return null; } return at; };
   return { map,write(n,real) {
     const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#cbe890'); g.addColorStop(1,'#a9cd6b'); x.fillStyle=g; x.fillRect(0,0,W,H); x.fillStyle='#0f2012';
     if (!n) { const p=26; MAIL.forEach((r,j)=>[...r].forEach((b,i)=>{ if (b==='1') x.fillRect(W/2-6.5*p+i*p,H/2-5*p+j*p,p-1,p-1); })); map.needsUpdate=true; return; }
-    const m=real?n:Math.min(n,FULL); let p=44, at=null; for (; p>1.1&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)*.84),real); p+=p>=8?1:.25; at??=[];
+    const say=real?Array.from({ length:n },(_,i)=>said(i,true)).join(''):shown(n), m=say.length; let p=44, at=null; for (; p>1.1&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)*.84),say); p+=p>=8?1:.25; at??=[];
     const rows=Math.max(0,...at.map(q=>q[1]))+1, wide=Math.max(0,...at.map(q=>q[0]))+1, left=rows<2?(W-wide*6*p+p)/2:(W-Math.floor((W-50)/(p*6))*6*p+p)/2, top=(H-rows*9*p+2*p)/2, dot=p>20?p-1:p*1.02;
-    for (const [u,v,i] of at) { const f=FONT[said(i,real)]; if (f) for (let j=0; j<7; j++) for (let k=0; k<5; k++) if (f[j]>>(4-k)&1) x.fillRect(left+(u*6+k)*p,top+(v*9+j)*p,dot,dot); }
+    for (const [u,v,i] of at) { const f=FONT[say[i]]; if (f) for (let j=0; j<7; j++) for (let k=0; k<5; k++) if (f[j]>>(4-k)&1) x.fillRect(left+(u*6+k)*p,top+(v*9+j)*p,dot,dot); }
     map.needsUpdate=true;
   } };
 }
@@ -112,7 +114,7 @@ export function textDesk(root,kit,item) {
     pile.visible=l>3.3; if (pile.visible) { for (let i=0; i<BP.count; i++) { const x=BP.getX(i), z=BP.getZ(i); BP.setY(i,high(x,z)-.22-(state.sea>0?0:.15)); } BP.needsUpdate=true; bed.computeVertexNormals(); }
     loose.count=count; loose.visible=count>0;
   }
-  const tumble=t=>{ for (let i=0; i<falls; i++) { const f=(i/FALL+t*.10)%1, side=(rnd(i*3)-.5)*1.7, q=Math.max(0,f-.10)/.90; O.position.set(side*(1+1.6*q),4.35-.9*f+raft.position.y,1.0+f*.9); const land=high(O.position.x,1.3+1.9*q); O.position.y=Math.max(land+.15,raft.position.y+4.0-1.2*f-6.2*q*q); O.position.z=.72+.35*Math.min(1,f*8)+2.0*q; O.rotation.set(-.25-q*1.1*rnd(i),(rnd(i+2)-.5)*q*1.2,(rnd(i+4)-.5)*(.3+q*3)); O.scale.setScalar(mix(.20,.85,smooth(0,.35,f))*smooth(0,.05,f)*smooth(1,.95,f)+.001); O.updateMatrix(); loose.setMatrixAt(i,O.matrix); } };
+  const tumble=t=>{ for (let i=0; i<falls; i++) { const f=(i/FALL+t*.10)%1, side=(rnd(i*3)-.5)*1.7, q=Math.max(0,f-.10)/.90; O.position.set(side*(1+1.6*q),4.35-.9*f+raft.position.y,1.0+f*.9); const land=high(O.position.x,1.3+1.9*q); O.position.y=Math.max(land+.15,raft.position.y+4.0-1.2*f-6.2*q*q); O.position.z=-.10+.95-(O.position.y-raft.position.y-3.62)*.215+.62*smooth(0,.22,f)+1.2*q*q; /* vlak voor het scherm beginnen en daarna vrij vóór de toetsen langs vallen */ O.rotation.set(-.25-q*1.1*rnd(i),(rnd(i+2)-.5)*q*1.2,(rnd(i+4)-.5)*(.3+q*3)); O.scale.setScalar(mix(.20,.85,smooth(0,.35,f))*smooth(0,.05,f)*smooth(1,.95,f)+.001); O.updateMatrix(); loose.setMatrixAt(i,O.matrix); } };
 
   const view=lens(scene,item,{ near:.8,far:300,room:.95 }), LEAN=-.20; let n=0, real=false, l=0, first=true;
   return { width:5,height:8,dir:[.2,.15,1],look:[0,0,0],

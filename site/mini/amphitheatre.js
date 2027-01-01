@@ -13,11 +13,11 @@ import { earthBall } from './planets.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, ORBIT=5.35, FOLK=170, IDLE=1.30, GLOBE=30;
 /* Alle maten volgen de gok zonder sprongen. Het blijft altijd een heel ovaal: meer ingangen maken het groter én zetten de bogen dichter op elkaar.
-   g is de maat van een verdieping en van de stenen; die groeit langzamer dan het hele bouwwerk, dus er komen ook verdiepingen bij. */
+   g is de maat van een verdieping en van de stenen; die groeit langzamer dan het hele bouwwerk. De verdieping aan de straat wordt naar verhouding steeds hoger: zo blijven de ingangen zelf te zien. */
 function plan(n) {
   const l=Math.log10(Math.max(1,n)), P=34+5*(Math.max(1,n)**.62-1), b=P/Math.max(1,n), size=(1+(P/130)**2)**.425, g=size**.6, open=mix(.56,.70,smooth(0,1.3,l));
-  const th=2.02*g, raw=(5.9+1.15*Math.max(0,Math.min(l,2.5)-.5)**1.45)*size/th, f=raw%1, top=(raw-f+smooth(.2,.8,f))*th, a=Math.min(open,b*.60);
-  return { l,P,b,g,top,H:top+1.57*g,th,a,spr:(.66+.40*smooth(0,1.4,l))*g,up:smooth(.35,1.0,l),lace:0,col:Math.max(.02,Math.min(.135*g,(b-a)*.40)),long:1.18 };
+  const th=2.02*g, raw=3.1+.9*smooth(.5,1.5,l), f=raw%1, lift=1.25*th*smooth(1.2,2.6,l), top=(raw-f+smooth(.2,.8,f))*th+lift, a=Math.min(open,b*.60);
+  return { l,P,b,g,top,lift,H:top+1.57*g,th,a,spr:(.66+.40*smooth(0,1.4,l)+.20*smooth(1.2,2.6,l))*g,up:smooth(.35,1.0,l),lace:0,col:Math.max(.02,Math.min(.135*g,(b-a)*.40)),long:1.18 };
 }
 const axes=(P,k)=>{ const h=((k-1)/(k+1))**2, B=P/(Math.PI*(k+1)*(1+3*h/(10+Math.sqrt(4-3*h)))); return [B*k,B]; };
 
@@ -108,7 +108,7 @@ export function amphitheatre(root,kit,item) {
   let n=0, first=true, shape='', key='', out=null, dressed=''; const s={ l:IDLE,idle:1 }, now={ C:[0,0] };
   function raise(count) { // muur, zitrijen en doeken op maat
     const p=plan(count), [A,B]=axes(p.P,p.long), D=[-1,0], o=oval(w,A,B,D,A); Object.assign(now,p,o,{ A,B });
-    const v=w.v; v.uN.value=count; v.uTh.value=p.th; v.uTop.value=p.top; v.uA.value=p.a; v.uSpr.value=p.spr; v.uUp.value=p.up; v.uLace.value=p.lace; v.uCol.value=p.col; v.uG.value=p.g; v.uGlow.value=mix(2.3,1.5,smooth(.2,1.6,p.l)); u.uLamp.value=p.g; w.profile(p.H,p.th,p.g,p.g);
+    const v=w.v; v.uN.value=count; v.uTh.value=p.th; v.uTop.value=p.top; v.uLift.value=p.lift; v.uA.value=p.a; v.uSpr.value=p.spr; v.uUp.value=p.up; v.uLace.value=p.lace; v.uCol.value=p.col; v.uG.value=p.g; v.uGlow.value=mix(2.3,1.5,smooth(.2,1.6,p.l)); u.uLamp.value=p.g; w.profile(p.H,p.th,p.g,p.g);
     u.uOval.value.set(o.C[0],o.C[1],A,B); u.uAxis.value.set(...D); arena.v.uDeep.value=Math.max(.2,mix(.62,.05,p.lace)*p.H); cloth.v.uTall.value=p.H+.42;
   }
   function dress(count) { // palen langs de rand van de doeken
@@ -136,7 +136,7 @@ export function amphitheatre(root,kit,item) {
         queue(shut>.5?0:count,t,(1-smooth(.1,.5,shut)));
         // Van wat hoger naarmate het bouwwerk groeit: zo blijf je de hele ring zien. De nevel rekent vanaf het bouwwerk.
         see.turn=-.20+.015*Math.sin(t*.13); see.tilt=mix(mix(.085,.15,smooth(.4,1.7,l)),.215,high)+.05*slim; const away=A*1.1/(.305*Math.min(1.3,see.wide)); u.uNear.value=Math.max(30,away*.75); u.uHaze.value=260*Math.max(1,away/75);
-        const side=A*mix(1.05,1.02,slim), lift=3.2*shut; for (const q of [-1,1]) { see.put(q*side,H*.95,-B); see.put(q*side*.9,0,-B*.6); } see.put(0,H+mix(.9,.5,smooth(0,1,l))+lift,-1); see.put(0,H+lift,-B*2); see.put(0,-.2,mix(5.2,3.5,smooth(.2,1.5,l))+1.2*slim);
+        const part=mix(mix(1.05,1.02,slim),mix(.28,.13,smooth(2.6,3.3,l)),smooth(1.35,3.6,l)), side=A*part, deep=part<1?B*(1-Math.sqrt(1-part*part)):B, lift=3.2*shut; /* veel ingangen: de camera komt dichter op de voormuur, de zijkanten lopen het beeld uit */ for (const q of [-1,1]) { see.put(q*side,H*.95,-deep); see.put(q*side*.9,0,-deep*.6); } see.put(0,H+mix(.9,.5,smooth(0,1,l))+lift,-1); see.put(0,H+lift,-B*2); see.put(0,-.2,mix(5.2,3.5,smooth(.2,1.5,l))+1.2*slim);
         if (l<1) { see.put(-8.6*(1-l),.2,4); see.put(8.6*(1-l),.2,4); }
         const R=Math.max(20,13+A*.95+H*.4), c=sun.shadow.camera; sun.target.position.set(-R*.12,0,-R*.28-Math.max(0,B-20)*.5); sun.position.copy(sun.target.position).addScaledVector(SUN,R*2.2); if (Math.abs(c.right-R)>.01) { Object.assign(c,{ left:-R,right:R,top:R,bottom:-R*.8,near:1,far:R*4.5 }); c.updateProjectionMatrix(); sun.shadow.normalBias=R*.0022; }
       } else {

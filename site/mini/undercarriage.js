@@ -24,14 +24,19 @@ const wheel=fine=>bake((g,{ lathe,disc })=>{
 });
 const leg=fine=>bake((g,{ rod,box })=>{ // van y = 0 (as) tot y = 1 (buik); breedte en diepte in wielstralen
   if (!fine) { box(g,'#8b94a3',0,.5,0,.30,1,.30); return; }
-  shine(rod(g,'#c2cad6',[0,0,-.95],[0,0,.95],.13),.5); shine(rod(g,'#eef1f6',[0,0,0],[0,.62,0],.17),.7); shine(rod(g,'#dfe5ee',[0,.5,0],[0,1.05,0],.27),.4); shine(rod(g,'#aab3c2',[.12,.2,0],[1.15,1,0],.10),.4); box(g,'#f3eee2',.35,.80,.98,2.0,.44,.07);
+  shine(rod(g,'#c2cad6',[0,0,-.95],[0,0,.95],.13),.5); shine(rod(g,'#eef1f6',[0,0,0],[0,.62,0],.17),.7); shine(rod(g,'#dfe5ee',[0,.5,0],[0,1.05,0],.27),.4); shine(rod(g,'#aab3c2',[.12,.2,0],[1.15,1,0],.10),.4); // de kleppen zitten aan de wielkast, zie hieronder
+});
+/* De wielkast: een donker gat met een rand in de huid van het toestel, met aan weerszijden een klep die eraan vastzit. Maten in wielstralen, de huid op y = 0. */
+const bay=fine=>bake((g,{ box })=>{
+  box(g,'#14161c',0,.14,0,1.50,.34,1.62); if (!fine) return;
+  for (const s of [-1,1]) { box(g,'#aab1bd',0,.10,s*.84,1.66,.34,.09); box(g,'#aab1bd',s*.79,.10,0,.09,.34,1.60); const door=box(g,'#e9e4d8',0,-.36,s*.97,1.50,.66,.06); door.rotation.x=-s*.30; }
 });
 /* Plek van elk wiel, vanaf de neus gemeten. Er passen er altijd meer bij: eerst onder de romp, dan ook onder de vleugels. */
 const between=(list,x)=>{ let i=1; while (i<list.length-1&&list[i][0]<x) i++; const a=list[i-1], b=list[i], k=Math.min(1,Math.max(0,(x-a[0])/(b[0]-a[0]))); return a.map((v,q)=>v+(b[q]-v)*k); };
 const WING=[[3,22,43.6,-3.1],[6,25,43.9,-2.9],[12.5,31.4,45.2,-2.0],[20,36.9,48.2,-.95],[28,42.6,51.2,.4],[35,47.6,53.6,1.8]], KEEL=[[5,-4.0],[9.5,-4.2],[44,-4.2],[48,-3.95],[53,-3.1],[58,-1.9],[64,-.2]];
 function belly(x,z) { // onderkant van het vliegtuig op deze plek, of niets
   const q=Math.abs(z); if (q<3.2) { const deep=-4.2*Math.sqrt(1-(Math.min(q,3.1)/3.57)**2)+(between(KEEL,x)[1]+4.2), e=1-((x-33)/14.5)**2-(z/3.75)**2; return x<5||x>62||q>2.45&&(x<23||x>43)?null:Math.min(deep,e>0?-3.3-1.75*Math.sqrt(e):0); }
-  if (q>34) return null; const [,from,to,y]=between(WING,q); return x>from+1&&x<to-1.5?y:null;
+  if (q>34) return null; const [,from,to,y]=between(WING,q), root=q<4?-1.05*(1-smooth(3.2,3.9,q))*smooth(25,30,x)*smooth(42.5,38.5,x):0; /* de ronde overgang van romp naar vleugel */ return x>from+1&&x<to-1.5?y+root:null;
 }
 function layout(n) {
   const wheels=[], legs=[]; if (!n) return { wheels,legs,r:1,span:6,from:MID-1,to:MID+1 };
@@ -66,19 +71,20 @@ const STRIP=`{ vec2 p=vAt.xz; float t=length(vSee), side=abs(p.x), a=texture2D(g
 
 let shapes;
 export function overhead(root,kit) {
-  shapes??={ wheels:[2,1,0].map(wheel),legs:[1,0].map(leg) };
+  shapes??={ wheels:[2,1,0].map(wheel),legs:[1,0].map(leg),bays:[1,0].map(bay) };
   const scene=root.parent, { group,mesh,batch }=kit, plane=jumbo(), w=weather(SKY,.00042); scene.background=new THREE.Color('#a8cce4');
   const aim=sunlight(scene,{ from:SUN.toArray(),color:'#fff0d4',power:3.6,size:44,sky:'#bcd8f4',ground:'#d9d2c2',fill:2.1,rim:1.0,rimColor:'#ffe9cf',map:2048,soft:3,far:160 }); aim(0,0,-6,44); scene.children.filter(o=>o.isLight)[2].position.set(-6,-3,9); // licht dat van het beton terugkaatst
   firmament(root,w); land(root,w,{ key:'baan',reach:3600,colour:STRIP,height:(x,z)=>{ const r=Math.hypot(x,z); return smooth(40,120,Math.abs(x))*smooth(450,520,r)*(10+5*Math.sin(x*.05)+4*Math.sin(z*.037+x*.09))+smooth(900,3000,r)*(90+60*Math.sin(Math.atan2(x,z)*9+1)+35*Math.sin(Math.atan2(x,z)*21)); } });
   const lamps=batch(root,new THREE.SphereGeometry(.17,8,6),new THREE.MeshBasicMaterial({ color:'#fff3cf' }),84); lamps.update(84,(o,i)=>{ o.position.set(i%2?29.4:-29.4,.22,40-15*Math.floor(i/2)); });
   const craft=group(root,0,LOW,0), body=group(craft,-MID,6.9,0), coat=outdoors(matte({ roughness:.5 }),w,{ colour:PAINT,key:'lak' }), metal=outdoors(matte({ roughness:.6 }),w,{ key:'wiel' }); craft.rotation.set(0,Math.PI/2,0,'YXZ');
   for (const g of [plane.shell,plane.lid]) { const o=mesh(body,g,coat); o.castShadow=o.receiveShadow=true; }
-  const sets=shapes.wheels.map((g,i)=>batch(body,g,metal,[90,420,MOST][i])), poles=shapes.legs.map((g,i)=>batch(body,g,metal,i?MOST/2:210)); for (const q of [...sets,...poles]) q.mesh.receiveShadow=true;
+  const sets=shapes.wheels.map((g,i)=>batch(body,g,metal,[90,420,MOST][i])), poles=shapes.legs.map((g,i)=>batch(body,g,metal,i?MOST/2:210)), bays=shapes.bays.map((g,i)=>batch(body,g,metal,i?MOST/2:210)); for (const q of [...sets,...poles,...bays]) q.mesh.receiveShadow=true;
   let plan=layout(0), want=0, far=1, out=0, spin=0, off=1, first=true; const s={ broad:6,from:MID-1,to:MID+1,r:1 }; // s: het stuk met wielen, dat rustig meegroeit
   function lay() {
     const { r,wheels,legs }=plan, k=Math.max(.001,out), drop=-6.9+r+(1-out)*2.4, kind=wheels.length<=90?0:wheels.length<=420?1:2;
     sets.forEach((q,i)=>q.update(i===kind?wheels.length:0,(o,j)=>{ o.position.set(wheels[j][0],drop,wheels[j][1]); o.rotation.z=spin+j; o.scale.setScalar(r*k); }));
     poles.forEach((q,e)=>q.update(e===(kind<2?0:1)?legs.length:0,(o,i)=>{ const [x,z,top]=legs[i]; o.position.set(x,drop,z); o.scale.set(r*k,Math.max(.05,top-drop+.25),r*k*(i===legs.length-1&&wheels.length%2?.55:1)); }));
+    bays.forEach((q,e)=>q.update(e===(kind<2?0:1)?legs.length:0,(o,i)=>{ const [x,z,top]=legs[i], e=.3, a=belly(x,z-e)??top, b=belly(x,z+e)??top; o.position.set(x,top-.02,z); o.rotation.x=-Math.atan((b-a)/(2*e)); o.scale.setScalar(r*k); }));
   }
   /* Je staat op de baan en kijkt schuin omhoog. Het toestel hangt met de neus omhoog, dus elke rij wielen zit in beeld onder de vorige.
      De camera loopt zo ver achteruit dat alle wielen er met ruimte omheen in passen. */
