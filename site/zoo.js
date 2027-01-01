@@ -14,8 +14,8 @@ const flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color:c, ...o });
 
 const IDLE = 2.2, YAW = -.8, SPOT = V(1.05, 0, -.9);
 // Elke seconde een vast stukje slurf. Een gewone slurf is acht seconden, dus het lege beeld lijkt niet op het antwoord.
-// Vanaf twaalf ligt hij op de grond, en heel grote gokken passen altijd in de hoop.
-const reach = n => n <= 0 ? IDLE : n <= 12 ? .36 + .23 * n : 3.12 + 43 * (n - 12) / (n + 175);
+// Al na een paar tellen ligt hij op de grond, en heel grote gokken passen altijd in de hoop.
+const reach = n => n <= 0 ? IDLE : .36 + 43 * n / (n + 100);
 
 // Een hek van ruwe palen en planken, met een paar rotsblokken ervoor. face = de plek op een paal waar een teken past.
 const line = x => -4.15 + .045 * (x - 1) ** 2, POSTS = [-7.1, -5.2, -3.3, -1.4, .5, 2.4, 4.3, 6.2, 8.1];
