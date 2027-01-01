@@ -11,7 +11,7 @@ import { lens, shadows } from './optics.js';
 import { EYES, FUZZ, HEAD, POSES, TILES, album, carpet, hide, lid, pig, sow } from './piglet.js';
 import { BALES, EAVE, FRONT, MID, PROPS, REAR, RIDGE, SIDE, SUN, barn, beams, bed, cards, land, shared, sky, straw, terrain, trees, yard } from './barnyard.js';
 
-const mix=(a,b,k)=>a+(b-a)*k, SIZE=.46, FINE=70, SOLID=460, MOST=9000, PINK='vec3(1.06,.82,.73)';
+const mix=(a,b,k)=>a+(b-a)*k, SIZE=.46, FINE=12, SOLID=300, MOST=9000, PINK='vec3(1.06,.82,.73)';
 
 /* ---------- plaatsen ----------
    Elk nummer heeft een vaste plek: eerst rond de moeder, dan de stal, de emmers, de balen en de halve deur, dan het erf. Niemand ligt door een ander heen. */
@@ -84,7 +84,7 @@ export function litter(root,kit,item) {
       glow??=scene.children.find(q=>q.isSprite); if (glow) glow.visible=false; u.time.value=t;
       const k=begin?1:glide(dt,4.2); now+=(want-now)*k; if (Math.abs(want-now)<.0012) now=want; const none=idle?1:0; calmness+=(none-calmness)*(begin?1:glide(dt,3.6)); if (Math.abs(none-calmness)<.003) calmness=none;
       const exact=now===want, n=idle&&now<.02?1-1:exact?Math.round(10**now):10**now, m=Math.min(spots.length,Math.ceil(n-1e-6)); count.value=idle?Math.max(0,(calmness<1?1-calmness:0)*0):n; const alone=!idle&&n<1.6?1:0; solo+=(alone-solo)*(begin?1:glide(dt,6)); if (Math.abs(alone-solo)<.004) solo=alone;
-      const shown=idle?0:m, close=n<=260, crowd=n>600; mother.geometry=close?S.mother:S.fuzz; fuzz.count=close?FUZZ:2; fuzz.visible=!crowd;
+      const shown=idle?0:m, close=n<=40, crowd=n>130; mother.geometry=close?S.mother:S.fuzz; fuzz.count=n<=FINE?FUZZ:close?3:2; fuzz.visible=!crowd;
       for (const { m:q,own,fine } of sets) { const on=[close,!crowd,!close&&!crowd,crowd][fine]; let c=0; if (on) while (c<own.length&&own[c]<shown) c++; q.count=c; q.visible=c>0; }
       first.visible=shown>0; first.position.y=spots[0].y+solo*.125; cushion.visible=solo>.01; cushion.scale.setScalar(Math.max(.001,solo*.86)); dark.count=Math.min(DARK,shown); if (solo>.5) dark.count=0; dark.visible=dark.count>0; many.show(Math.max(0,shown-SOLID));
       const x=idle?0:now, wild=smooth(3.9,8.6,x); u.flood.value=x>3.75?18+500*smooth(3.75,7.6,x)**1.6:0; u.heap.value=smooth(4.3,8.4,x); hills.show(Math.round(loose.length*smooth(3.95,5.4,x))); roof.show(Math.round(top.length*smooth(3.0,4.6,x)));
@@ -93,7 +93,7 @@ export function litter(root,kit,item) {
       const e=ahead(Math.max(1,shown)), out=smooth(2.1,3.0,x), slim=smooth(1.05,.72,view.wide), goal=[idle?-1.72:n<1.6?-2.28:mix(Math.max(-12.5,Math.min(-1.95,e[0])),-11,smooth(4,6,x)),idle?1.36:n<1.6?-.42:mix(Math.min(12.5,Math.max(1.5,e[1])),11,smooth(4,6,x)),idle?1.0:n<1.6?1.22:mix(Math.min(12,e[2]),13,smooth(4,6,x)),idle?1.42:n<1.6?1.02:Math.max(1.5,mix(1.5,e[3],smooth(.8,2.4,x))),mix(idle?-.36:-.24,-.02,smooth(.8,2.4,x)),mix(idle?.13:.17,.25,smooth(.6,2.2,x))-.03*smooth(3.4,4.6,x)-.055*wild,smooth(2.45,3.1,x),wild];
       frame??=goal.slice(); goal.forEach((v,i)=>{ frame[i]+=(v-frame[i])*(begin?1:glide(dt,4.4)); }); const [l,r,f,h,turn,tilt,o1,w1]=frame;
       // Kijkt de camera van buiten naar binnen, dan schuift het voorste dakvlak weg, tot de hele stal in beeld is.
-      u.cut.value=mix(FRONT+.7,MID+.12,idle?0:smooth(.75,1.15,x)*(1-smooth(2.0,2.23,x)));
+      u.cut.value=mix(FRONT+.7,MID+.12,idle?0:smooth(.15,.28,x)*(1-smooth(2.0,2.23,x)));
       view.turn=turn+.012*Math.sin(t*.16); view.tilt=tilt; view.used=0; const y=mix(h,RIDGE+.7,o1), tight=1-.30*slim*Math.min(1,o1+.0);
       for (const a of [l*tight,r*tight]) { view.put(a,0,f); view.put(a,0,-.5); view.put(a*mix(1,.8,o1),Math.min(h,1.1),0); } view.put(-.3,y,mix(0,-.2,o1)); view.put(0,-.06,f+.12);
       // Lucht hoort boven, niet onder: schuif het onderwerp naar beneden als er hoogte over is.
