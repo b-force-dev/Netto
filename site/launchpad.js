@@ -159,10 +159,10 @@ function fronds(count, split, y, reach, seed = 0) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(clr, 3)); g.computeVertexNormals(); return g;
 }
-const palm = fine => once('palm' + fine, () => { // 2 = dichtbij, 1 = een duim hoog in beeld, 0 = ver weg
-  const t = new THREE.CylinderGeometry(.17, .27, 7.2, [5, 6, 12][fine], [3, 5, 30][fine], true).translate(0, 3.6, 0), P = t.attributes.position;
+const palm = fine => once('palm' + fine, () => { // 2 = dichtbij, 1 = een duim hoog in beeld, 0 = ver weg, 3 = een stipje
+  const t = new THREE.CylinderGeometry(.17, .27, 7.2, [5, 6, 8, 3][fine], [3, 5, 30, 2][fine], true).translate(0, 3.6, 0), P = t.attributes.position;
   for (let i = 0; i < P.count; i++) { const y = P.getY(i), k = fine ? 1 + (fine > 1 ? .1 * Math.cos(y * 14) : 0) + (y > 6 ? .35 * (y - 6) : 0) : 1; P.setXYZ(i, P.getX(i) * k + .5 * (y / 7.2) ** 2, y, P.getZ(i) * k); } t.computeVertexNormals();
-  return join([[t, '#73614f'], [fronds([13, 24, 30][fine], [4, 6, 12][fine], 7.25, 2.5).translate(.5, 0, 0), null]]);
+  return join([[t, '#73614f'], [fronds([13, 24, 30, 9][fine], [4, 6, 9, 2][fine], 7.25, 2.5).translate(.5, 0, 0), null]]);
 });
 // Zaagpalm: lage waaiers uit één hart. Ook riet langs de oever, dan smal en hoog.
 const scrub = fine => once('scrub' + fine, () => {
@@ -188,7 +188,7 @@ const open = (x, z, room) => beside(x, z) > 1.15 + room * .3 && !(room > 1.5 && 
 const groves = () => once('groves', () => spots([[4.6, 260, 34], [2.3, 500, 50], [1.05, 900, 80], [.5, 900, 110]], 3, open));
 const bushes = () => once('bushes', () => spots([[2.2, 500, 30], [1, 900, 40], [.45, 900, 50], [.24, 700, 30]], 900, open));
 // Alles wat vooraf in hapjes klaar kan, zie slow.js.
-export const launchPieces = [...marshPieces, saturn, gantry, platform, mound, () => bus('#4f86a6'), () => bus('#b9573f'), wagon, guardhouse, mast, groves, bushes, () => palm(2), () => palm(1), () => palm(0), () => scrub(true), () => scrub(false)];
+export const launchPieces = [...marshPieces, saturn, gantry, platform, mound, () => bus('#4f86a6'), () => bus('#b9573f'), wagon, guardhouse, mast, groves, bushes, () => palm(2), () => palm(1), () => palm(0), () => palm(3), () => scrub(true), () => scrub(false)];
 
 /* ---------- raket, toren en platform als één geheel van 110,6 hoog ---------- */
 export function launchSet(scene) {
@@ -216,8 +216,10 @@ export function floodlight(scene, at = 0) {
 }
 
 /* ---------- de wereld ---------- */
-const SIZE = [[0, .72], [.3, 1.36], [.7, 3.1], [1.3, 5.7], [3, 9.9], [6, 10.2]]; // tiendemachten van de gok, hoogte in beeld
-const drawn = n => { const x = Math.log10(Math.max(1, n)); let i = 1; while (i < SIZE.length - 1 && SIZE[i][0] < x) i++; const [a, b] = [SIZE[i - 1], SIZE[i]]; return a[1] + (b[1] - a[1]) * clamp((x - a[0]) / (b[0] - a[0])); };
+// Elke keer dat de gok verdubbelt, wordt de raket in beeld evenveel groter, tot hij het beeld vult. Geen knik bij één getal; alleen een heel
+// klein raketje groeit sneller, want daar vertellen de busjes ernaast het verhaal.
+const part = x => .3 * Math.exp(.345 * (Math.min(x, 3.8) - 1) - .707 * Math.max(0, 1 - x) ** 1.6) + .035 * clamp((x - 3.8) / 5.2);
+const drawn = n => { const f = part(Math.log10(Math.max(1, n))), up = 9.6 * f; return up < 3 ? up : 7.9 * f / (1 - .5667 * f); }; // de camera gaat mee achteruit, zie view
 const EMPTY = 9.4, FOOT = .15, O = new THREE.Object3D();
 export class LaunchWorld {
   constructor(stage) {
@@ -252,15 +254,15 @@ export class LaunchWorld {
   }
   launch(dt, still) {
     if (this.go >= 0) this.go = still ? -1 : this.go + dt;
-    const go = Math.max(0, this.go), lift = 34 * Math.max(0, go - .4) ** 2, on = clamp(go / .3);
+    const go = Math.max(0, this.go), lift = 34 * Math.sqrt(8.9 / Math.max(1, this.up)) * Math.max(0, go - .4) ** 2, on = clamp(go / .3);
     this.rocket.position.y = lift; this.fire.position.y = lift + 1; this.fire.visible = on > 0; this.fire.scale.y = 13 * on;
     this.smoke.mesh.visible = on > 0; this.smoke.uniforms.power.value = on * (1 - .6 * smooth(1.6, 3.4, go)); this.smoke.uniforms.time.value = still ? 3 : go;
     this.smoke.mesh.scale.setScalar(13 * (.3 + .7 * smooth(0, 1.6, go))); this.cold.uniforms.power.value = 1 - on;
   }
   warm(r, cam) { return this.water.warm(r, cam); }
   nature(s) {
-    const plant = (list, shapes, far, wide) => { const skin = matte({ side:THREE.DoubleSide, roughness:.9 }); return [list.filter(p => p.room >= 2), list.filter(p => p.room < 2)].map((group, i) => { const m = new THREE.InstancedMesh(i ? far : shapes[0], skin, group.length); m.frustumCulled = false; s.add(m); return { m, group, wide, shapes:i ? [far] : shapes }; }); };
-    this.green = [...plant(groves(), [palm(2), palm(1), palm(0)], palm(0), 4.6), ...plant(bushes(), [scrub(true), scrub(false)], scrub(false), 2)];
+    const plant = (list, shapes, far, wide, small = far) => { const skin = matte({ side:THREE.DoubleSide, roughness:.9 }); return [list.filter(p => p.room >= 2), list.filter(p => p.room < 2)].map((group, i) => { const m = new THREE.InstancedMesh(i ? far : shapes[0], skin, group.length); m.frustumCulled = false; s.add(m); return { m, group, wide, shapes:i ? [far, small] : shapes }; }); };
+    this.green = [...plant(groves(), [palm(2), palm(1), palm(0)], palm(0), 4.6, palm(3)), ...plant(bushes(), [scrub(true), scrub(false)], scrub(false), 2)];
   }
   // plek: hoek rond de lanceerheuvel, met zoveel meter ruimte tot de rand
   things(s) {
@@ -279,19 +281,19 @@ export class LaunchWorld {
     // Alles ernaast krimpt als de raket groeit, maar groeit zelf ook een beetje mee: zo verraadt een palm of busje de maat niet. Een plant wijkt als hij niet meer tussen zijn buren past.
     const life = this.life; if (this.last !== s * 1e6 + life) {
       this.last = s * 1e6 + life;
-      for (const { m, group, wide, shapes } of this.green) { m.visible = life > .01 && s > 1e-4; if (!m.visible) continue; let i = 0; m.geometry = shapes[Math.min(shapes.length - 1, s > .16 ? 0 : s > .03 ? 1 : 2)]; for (const p of group) { const fit = 1 - smooth(p.room * .78, p.room * 1.12, wide * s), free = Math.hypot(p.x - .4, p.z) > 47 * q + .4 ? 1 : 0; const big = s * p.big * fit * free * life * (p.room < 2 ? smooth(.012, .034, s) : 1); if (big < 5e-4) continue; O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.turn, 0); O.scale.setScalar(big); O.updateMatrix(); m.setMatrixAt(i++, O.matrix); } m.count = i; m.visible = i > 0; m.instanceMatrix.needsUpdate = true; }
+      for (const { m, group, wide, shapes } of this.green) { m.visible = life > .01 && s > 1e-4; if (!m.visible) continue; let i = 0; m.geometry = shapes[Math.min(shapes.length - 1, s > (shapes.length > 2 ? .5 : .16) ? 0 : s > .03 ? 1 : 2)]; for (const p of group) { const fit = 1 - smooth(p.room * .78, p.room * 1.12, wide * s), free = Math.hypot(p.x - .4, p.z) > 47 * q + .4 ? 1 : 0; const big = s * p.big * fit * free * life * (p.room < 2 ? smooth(.012, .034, s) : 1); if (big < 5e-4) continue; O.position.set(p.x, p.y, p.z); O.rotation.set(0, p.turn, 0); O.scale.setScalar(big); O.updateMatrix(); m.setMatrixAt(i++, O.matrix); } m.count = i; m.visible = i > 0; m.instanceMatrix.needsUpdate = true; }
       for (const m of this.props) { const { a, gap, turn } = m.at, r = 46 * q + .25 + gap * Math.min(s, 1.05); m.visible = life > .01 && s > 1e-4; m.position.set(.35 + Math.sin(a) * r * 1.08, 0, Math.cos(a) * r); m.position.y = Math.max(.1, height(m.position.x, m.position.z)) + .01; m.rotation.y = turn; m.scale.setScalar(Math.max(1e-5, s * life)); }
     }
     this.cold.uniforms.time.value = this.low.uniforms.time.value = this.sky.time.value = this.water.uniforms.time.value = t; this.beams.aim(t);
     // Wolken hangen op zevenhonderd meter; wie veel hoger gokt, ziet ze als een laag onder zich.
-    const lg = empty ? 0 : this.h / Math.LN10, up = smooth(2.55, 2.95, lg) * life, far = smooth(3.2, 5.4, lg) * life; this.clouds.visible = up > .01; this.puffs.uniforms.power.value = up; this.clouds.position.set(still ? 0 : Math.sin(t * .04) * .7, Math.max(1.5, Math.min(8, 700 * this.up / metres)), 0); this.clouds.scale.setScalar(1);
-    this.sky.high.value = far * .92; this.sky.size.value = .0135 + .062 * smooth(4, 6, lg) * life; this.beams.power.value = 1 - .8 * far;
+    const lg = empty ? 0 : this.h / Math.LN10, up = smooth(2.55, 2.95, lg) * life, far = smooth(3.2, 7.2, lg) * life; this.clouds.visible = up > .01; this.puffs.uniforms.power.value = up; this.clouds.position.set(still ? 0 : Math.sin(t * .04) * .7, Math.max(1.5, Math.min(8, 700 * this.up / metres)), 0); this.clouds.scale.setScalar(1);
+    this.sky.high.value = far * .92; this.sky.size.value = .0135 + .1 * clamp((lg - 3.6) / 5.4) * life; this.beams.power.value = 1 - .8 * far;
   }
   view() {
     const e = this.empty, g = this.stage.rect, sway = calm() ? 0 : Math.sin(this.sky.time.value * .13) * .035, small = clamp((9 - this.up) / 6);
     const flat = Math.min(1, g.w / g.h / .54); // in een smalle strook staat de camera ver weg en zakt hij anders onder het water
-    this.sky.moon.value.set(-Math.min(.2, .16 * g.w / g.h), .4, -1).normalize(); // op een telefoon dichter bij de raket
+    this.sky.moon.value.set(-Math.min(.2, .16 * g.w / g.h), .4 - .11 * small, -1).normalize(); // op een telefoon dichter bij de raket
     if (e) return { look:V(.6, 5, 0), dir:V(-.03 + sway, -.15 * flat, 1), fitH:11.9, fitW:6.4, snap:4 };
-    return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, (-.15 + small * .11) * flat, 1), fitH:13 - small * 3.4, fitW:7 + small * 2.6, snap:5 };
+    return { look:V(.35 - small * .2, 4.85 - small * 1.5, 0), dir:V(-.03 + sway, (-.15 + small * .11) * flat, 1), fitH:13 - small * 3.4, fitW:7 + 2.6 * smooth(.9, .1, this.h / Math.LN10), snap:5 };
   }
 }
