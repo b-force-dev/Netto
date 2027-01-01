@@ -84,12 +84,12 @@ export function headlessHen(root,kit) {
   for (const o of [yard,hen]) o.traverse(m=>{ if (m.isMesh&&m.material!==chalk&&!m.material.transparent&&m.material.customProgramCacheKey?.().slice(0,3)!=='wei') m.castShadow=m.receiveShadow=true; });
   let drawn=-1;
   function tally(n) {
-    const count=Math.round(tamed(n,1000,MAXI)), groups=Math.max(1,Math.ceil(count/5)), W=3.45, H=2.3;
+    const count=Math.round(tamed(n,1000,MAXI)), groups=Math.max(1,Math.ceil(count/5)), W=3.6, H=2.78;
     // Zo groot als het bord toelaat, maar nooit groter dan een boer zou krassen.
     let cell=.98; while (Math.floor(W/cell)*Math.floor(H/(cell*.9))<groups) cell*=.97;
     const cols=Math.floor(W/cell), rows=Math.floor(H/(cell*.9));
     marks.update(count,(o,i)=>{
-      const q=Math.floor(i/5), k=i%5, x=-.8+(q%cols+.5)*cell+(W-cols*cell)*.5, y=3.52-(Math.floor(q/cols)+.5)*cell*.9, j=(rnd(i+3)-.5)*.16, thick=Math.max(.022,cell*.085);
+      const q=Math.floor(i/5), k=i%5, x=-1.02+(q%cols+.5)*cell+(W-cols*cell)*.5, y=3.76-(Math.floor(q/cols)+.5)*cell*.9, j=(rnd(i+3)-.5)*.16, thick=Math.max(.022,cell*.1);
       if (k<4) { o.position.set(x+(k-1.5)*cell*.19,y+(rnd(i)-.5)*cell*.06,-.46); o.rotation.z=j*.7; o.scale.set(thick,cell*.31,.02); }
       else { o.position.set(x,y,-.45); o.rotation.z=-1.12+j*.5; o.scale.set(thick,cell*.4,.02); }
     });
@@ -103,11 +103,12 @@ export function headlessHen(root,kit) {
     update(t,dt) {
       const n=walk.step(dt); if (n!==drawn) { drawn=n; tally(n?Math.max(1,n):0); }
       // Zij groeide echt: van klein kippetje tot flinke hen, in één vloeiende lijn. Bij een heel hoge gok groeit ze het hok voorbij.
-      const L=Math.min(4.6,Math.log10(1+n)), fat=1+.656*(L/4.6)**.85, size=1.85*(1+1.665*(L/4.6)**1.6);
-      const pace=1.15/Math.sqrt(size/1.85), rx=.34, rz=.42*Math.sqrt(size/1.85);
+      const L=Math.min(4.6,Math.log10(1+n)), fat=1+.656*(L/4.6)**.85, size=1.85*(1+1.665*(L/4.6)**2.2);
+      const pace=1.15/Math.sqrt(size/1.85);
       place+=dt*pace*.55; step+=dt*pace*7.6;
-      const a=place+5.5, mid=-2.3-.8*(size-1.85), x=mid+rx*Math.sin(a), z=2.75+rz*Math.cos(a)+.45*(size-1.85), vx=rx*Math.cos(a), vz=-rz*Math.sin(a);
-      hen.position.set(x,0,z); hen.scale.setScalar(size); hen.rotation.y=Math.atan2(vx,vz*1.6+.25);
+      // Ze paradeert op haar plaats en draait van het hok naar de kijker en terug: haar staart komt nooit voor de streepjes.
+      const a=place+5.5, mid=-2.3-.8*(size-1.85), x=mid+.10*Math.sin(a*.9), z=2.75+.45*(size-1.85)+.07*Math.sin(a*1.3);
+      hen.position.set(x,0,z); hen.scale.setScalar(size); hen.rotation.y=.98+.46*Math.sin(a*.7);
       const s=Math.sin(step), hop=Math.abs(Math.cos(step));
       body.position.set(.03*s,.02+.035*hop,0); body.scale.set(fat,1+(fat-1)*.55,1+(fat-1)*.45); body.rotation.set(-.05+.045*Math.sin(step*2),.07*s,-.07*s);
       crown.rotation.set(.16*Math.sin(step*2+.6),.1*s,0);

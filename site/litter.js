@@ -1,5 +1,5 @@
 // Het grootste nest ooit. Moeder ligt op haar deken bij het vuur; elke pup van de gok ligt er echt, zolang je ze nog kunt tellen.
-// Eén pup is een verwende pup op een kussen, tientallen worden een slapende hoop, duizenden vullen huis en erf,
+// Eén pup is een verwende pup op een kussen, tientallen worden een slapende hoop, duizenden vullen de kamer,
 // en daarna staat er een zee van pups, met moeder bovenop.
 import * as THREE from 'three';
 import { noise } from './clay.js';
@@ -9,7 +9,7 @@ import { V, calm, clamp, rnd } from './worlds.js';
 import { farmhouse, hill, ROOM, HEARTH, RUG, SUN } from './farmhouse.js';
 import { makeMother, newborn, morsel, pelt, plump, REST } from './mastino.js';
 
-const EXACT = 3000, FIRST = 320, LONG = .27, tau = Math.PI * 2, HOME = [.2, .46]; // HOME: het warmste plekje, tegen haar buik
+const EXACT = 3000, FIRST = 320, LONG = .27, tau = Math.PI * 2, HOME = [.2, .46], AROUND = [.02, .34]; // HOME: het warmste plekje, tegen haar buik; AROUND: het midden van de kring om haar heen
 const COATS = ['#c39a6c', '#4a4650', '#8a5f45', '#d8bd95', '#8f93a0', '#a9805a', '#5f4a42', '#e3d3b8'].map(c => new THREE.Color(c));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k;
 const O = new THREE.Object3D(), Q = new THREE.Quaternion(), UP = V(0, 1, 0), N = V();
@@ -37,14 +37,16 @@ class Heap {
 function settle(heap, count, { spread, high, floor, home = HOME, first = 0, bury = .02 }) {
   const list = [];
   for (let i = first; i < first + count; i++) {
+    // De eersten kruipen tegen haar buik; daarna zoekt elke pup een vrije plek in een steeds wijdere kring om haar heen.
+    const q = heap.ring ? smooth(5, 26, i) : 0, hx = home[0] + (AROUND[0] - home[0]) * q, hz = home[1] + (AROUND[1] - home[1]) * q;
     let best = null, cost = 1e9; const s = LONG * (.92 + .16 * rnd(i * 7 + 1)), tries = i < 400 ? 34 : 12;
     // Geen plek gevonden? Dan verder kijken: elke pup van de gok ligt er echt.
     for (let t = 0; t < tries || (!best && t < 600); t++) {
       const reach = spread(i) * (1 + .3 * Math.floor(t / tries));
-      const b = rnd(i * 31 + t * 7.7) * tau, r = reach * Math.sqrt(rnd(i * 17 + t * 3.3)), x = home[0] + Math.sin(b) * r * 1.15, z = home[1] + Math.cos(b) * r;
+      const b = rnd(i * 31 + t * 7.7) * tau, r = reach * Math.sqrt(rnd(i * 17 + t * 3.3)), x = hx + Math.sin(b) * r * 1.15, z = hz + Math.cos(b) * r;
       // De eersten liggen met hun kop naar haar buik; daarna ligt iedereen zoals hij viel.
       const a = i < 60 ? (rnd(i * 5 + t) - .5) * (i % 3 ? 2.6 : 1.8) + (i % 4 === 1 ? Math.PI : 0) : rnd(i * 13 + t * 1.9) * tau, p = heap.guard(x, z, i) ? null : heap.rest(x, z, a, s); if (!p || p.y > heap.lid(x, z)) continue;
-      const w = Math.hypot(x - home[0], z - home[1]) + (p.y - floor(x, z)) * high + (Math.abs(p.pitch) + Math.abs(p.roll)) * .45;
+      const w = Math.hypot(x - hx, z - hz) * (1 - .55 * q) + (p.y - floor(x, z)) * high + (Math.abs(p.pitch) + Math.abs(p.roll)) * .45;
       if (w < cost) { cost = w; best = { x, z, a, s, ...p }; }
     }
     if (!best) continue;
@@ -87,13 +89,13 @@ export class LitterWorld {
     const mum = this.mum = makeMother(); this.top = new THREE.Group(); this.top.add(mum.g); s.add(this.top); mum.g.position.y = .014; mum.g.updateMatrixWorld(true);
 
     // Plekken: eerst de kamer, dan het erf, met muren en haard als grens.
-    const { left, back, right, front } = ROOM, shut = (x, z) => z < back + .06 || (x < left + .05 && z < front + .1) || (z < back + .46 && (Math.abs(x - HEARTH) < .86 || Math.abs(x + .72) < .47)) || (Math.abs(x - HEARTH) < .8 && z < back + .72) || Math.hypot(x, z) > 8.6;
-    const ground = (x, z) => shut(x, z) ? 99 : x > right + .05 || z > front + .05 ? hill(x, z) : Math.abs(x) < 1 && Math.abs(z - RUG) < .61 ? .024 : 0;
+    const { left, back, right, front } = ROOM, shut = (x, z) => z < back + .06 || x < left + .05 || x > right - .05 || (z < back + .46 && (Math.abs(x - HEARTH) < .86 || Math.abs(x + .72) < .47)) || (Math.abs(x - HEARTH) < .8 && z < back + .72) || z > 8.4;
+    const ground = (x, z) => shut(x, z) ? 99 : Math.abs(x) < 1 && Math.abs(z - RUG) < .61 ? .024 : 0;
     const heap = new Heap(ground), face = (h, y) => { for (let x = -.21; x <= .21; x += .025) for (let z = -.12; z <= .5; z += .025) h.raise(REST.x + x + z * -.1, REST.z + z, y); };
     const press = h => { for (const m of [mum.trunk, mum.skull, mum.wag]) h.press(m.geometry, m.matrixWorld); };
-    press(heap); heap.guard = (x, z, i) => x > -.62 && x < .72 && z > -.42 && z < .17 && !(i % 9 === 7 && i < 90); heap.lid = (x, z) => Math.abs(x) < 1.25 && z > 0 && z < 2.2 ? .15 + .12 * smooth(-.3, .2, x) * smooth(1, .5, z) : .75; face(heap, 60); // haar gezicht blijft altijd vrij
-    const spread = i => .2 + .098 * Math.sqrt(i) + 1.5 * smooth(150, 3000, i), far = [0, 0, 0];
-    const more = (first, upto) => settle(heap, upto - first, { first, spread, high:2.6, floor:() => 0 }).map(p => { far[0] = Math.max(far[0], Math.abs(p.x) + .15); far[1] = Math.max(far[1], p.z + .16); far[2] = Math.max(far[2], p.y + .12); return { ...p, reach:[...far], m:matrixOf(p) }; }); // reach: hoe ver de hoop reikt, voor de camera
+    press(heap); heap.guard = (x, z, i) => x > -.62 && x < .72 && z > -.42 && z < .17 && !(i % 9 === 7 && i < 90); heap.lid = (x, z) => Math.abs(x) < 1.25 && z > 0 && z < 2.2 ? .15 + .12 * smooth(-.3, .2, x) * smooth(1, .5, z) : .75; heap.ring = AROUND; face(heap, 60); // haar gezicht blijft altijd vrij
+    const spread = i => .2 + .098 * Math.sqrt(i) + smooth(5, 26, i) * (.34 + .034 * Math.sqrt(i)) + 1.2 * smooth(400, 3000, i), far = [0, 0, 0];
+    const more = (first, upto) => settle(heap, upto - first, { first, spread, high:5, floor:() => 0 }).map(p => { far[0] = Math.max(far[0], Math.abs(p.x) + .15); far[1] = Math.max(far[1], p.z + .16); far[2] = Math.max(far[2], p.y + .12); return { ...p, reach:[...far], m:matrixOf(p) }; }); // reach: hoe ver de hoop reikt, voor de camera
     this.pups = more(0, FIRST);
     // De rest komt op een rustig moment, of zodra de gok erom vraagt.
     this.rest_ = () => { if (this.pups.length === FIRST) this.pups.push(...more(FIRST, EXACT)); };
@@ -161,7 +163,7 @@ export class LitterWorld {
     if (this.shown !== n) { if (n > FIRST) this.rest_(); if (n > EXACT) this.flood(); this.pose = this.frame(n); this.arrange(this.pose.eye); this.shown = n; }
     const sea = n > EXACT, lg = Math.log10(n + 1); this.rise += ((sea ? tide(n) : 0) - this.rise) * k(4); if (!sea && this.rise < .002) this.rise = 0;
     this.top.position.y = this.rise; this.room.position.y = this.rise; this.tide.value = sea ? this.rise : -99; this.sheet.visible = this.rise > .3 && sea; this.sheet.position.y = this.rise;
-    const near = this.pose.d < 4.2 || this.pose.strip; this.house.out.visible = !near; this.house.tall.visible = !!this.pose.strip; this.mum.hair.forEach(m => { m.visible = this.pose.d < 7; }); this.house.low.forEach(q => { q.visible = this.rise < 1.6; });
+    this.house.out.visible = sea; this.house.tall.visible = !sea; this.mum.hair.forEach(m => { m.visible = this.pose.d < 7; }); this.house.low.forEach(q => { q.visible = this.rise < 1.6; });
     const P = this.pillow, want = n === 1 ? 1 : 0; P.k = (P.k ?? 0) + (want - (P.k ?? 0)) * k(9); P.visible = P.k > .02; P.scale.setScalar(Math.max(.01, P.k));
     // Moeder: doezelt, kijkt op als er pups bij komen, en slaakt een diepe zucht bij het echte aantal.
     const m = this.mum, sigh = still ? 0 : Math.sin(clamp((now - this.joy) / 1.7) * Math.PI), t = still ? 0 : now, blink = still ? 0 : smooth(.93, .97, (t * .17) % 1) * smooth(1, .975, (t * .17) % 1);
@@ -176,11 +178,11 @@ export class LitterWorld {
     if (sea) { const y = tide(n), d = 4.6, dir = V(.12, .3, 1).normalize(), look = V(.05, y + .52, 0); return { look, dir, d, eye:look.clone().addScaledVector(dir, d), shade:6, snap:3.4 }; }
     const [w, z, h] = n > 1 ? this.pups[Math.min(n, this.pups.length) - 1].reach : [.5, .74, .4], q = smooth(1.5, 3.3, lg);
     const W = Math.max(.9, Math.min(w, 4.2)), F = Math.max(.72, Math.min(z, 4)), T = Math.max(.5, h), up = mix(.30, .52, q) + slim * .05, dir = V(mix(.1, .22, q), up, 1).normalize();
-    const look = V(mix(-.01, .2, q), mix(.3, .35, q) + (T - .5) * .4, mix(.1, (F - 1.2) * .42, q)), tan = Math.tan(18 * Math.PI / 180) * .93, half = Math.max(.84, W + .04), deep = (F + .5) * dir.y * .5 + T * .62;
+    // Liever wat pups buiten de rand dan honden die te klein worden om te zien.
+    const look = V(mix(-.01, .2, q), mix(.3, .35, q) + (T - .5) * .4, mix(.1, (F - 1.2) * .42, q)), tan = Math.tan(18 * Math.PI / 180) * .93, half = Math.max(.84, Math.min(W + .04, 1.0 + .19 * lg)), deep = (F + .5) * dir.y * .5 + T * .62;
     let dv = Math.max(half / (tan * g.w / this.stage.H), deep / (tan * g.h / this.stage.H)) + F * .62 * dir.z;
-    // In een smalle strook niet zo ver weg dat je de kamer als een doosje in het veld ziet staan.
-    const strip = g.w / g.h < .7 && dv > 5 && n <= 60; if (strip) dv = Math.min(dv, 9.5);
-    return { look, dir, strip, d:dv, eye:look.clone().addScaledVector(dir, dv), shade:clamp(half * 1.35, 1.5, 7), snap:3.4 };
+    dv = Math.min(dv, 9.5); // een smalle strook snijdt liever af
+    return { look, dir, d:dv, eye:look.clone().addScaledVector(dir, dv), shade:clamp(half * 1.35, 1.5, 7), snap:3.4 };
   }
   view() { const g = this.stage.rect, key = `${this.n}/${Math.round(g.w)}/${Math.round(g.h)}`; if (this.key !== key) { this.key = key; this.pose = this.frame(this.n); } return this.pose; }
 }
