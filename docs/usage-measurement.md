@@ -10,7 +10,7 @@ bezoek, de naam van de site waar iemand vandaan kwam. Er staat hiervoor niets in
   op de dag zelf af. Hoeveel mensen de volgende dag terugkomen, meten we niet.
 - Een fout stopt het tellen op die pagina. Spelen gaat altijd door.
 
-De oude meting (`supabase/usage_events.sql`, `netto_track`) gaf elke browser een nummer. De functie blijft op de
-server staan tot de nieuwe site live is; daarna kan hij met de oude gegevens weg, na toestemming van de eigenaar.
+De oude meting (`supabase/usage_events.sql`, `netto_track`) gaf elke browser een nummer. De functie staat
+sinds 1 januari 2027 dicht (`supabase/beveilig.sql`). De oude gegevens gaan pas weg na toestemming van de eigenaar.
 
 Controle: `node tests/usage.cjs` en `tests/accounts-db.mjs`.

@@ -20,7 +20,7 @@ declare f regprocedure;
 begin
   for f in select p.oid::regprocedure from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in (
     'live_rounds', 'live_rounds_results', 'netto_submit_daily', 'netto_daily_questions', 'leaderboard_dag', 'leaderboard_streaks',
-    'username_beschikbaar', 'admin_review_submission', 'netto_admin_daily_schedule', 'handle_new_user', 'rls_auto_enable')
+    'username_beschikbaar', 'admin_review_submission', 'netto_admin_daily_schedule', 'handle_new_user', 'rls_auto_enable', 'netto_track')
   loop execute format('revoke all on function %s from public, anon, authenticated', f); end loop;
 end $$;
 
@@ -40,8 +40,7 @@ alter default privileges for role postgres in schema public revoke all on tables
 alter default privileges for role postgres revoke execute on functions from public;
 alter default privileges for role postgres in schema public revoke execute on functions from anon, authenticated;
 
--- 6. Gebruikscijfers: netto_track remt per bezoekersnummer, maar dat nummer kan iemand steeds nieuw verzinnen.
---    Daarom ook een plafond voor iedereen samen. Daarboven telt die dag niets meer mee; spelen blijft gewoon werken.
+-- 6. De oude gebruikscijfers (netto_track) zijn bij punt 2 gesloten. Dit plafond blijft staan voor het geval de functie ooit weer opengaat.
 create or replace function netto_private.usage_cap()
 returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -54,7 +53,7 @@ create trigger usage_cap before insert on netto_private.usage_events for each ro
 commit;
 
 -- Controle: deze lijst hoort alleen is_admin, netto_account_*, netto_admin_*, netto_daily_compare, netto_inbox_*, netto_keur_*,
--- netto_leaderboard, netto_submit_question, netto_count, netto_news en netto_track te tonen.
+-- netto_leaderboard, netto_submit_question, netto_count en netto_news te tonen.
 select p.proname as functie, has_function_privilege('anon', p.oid, 'execute') as zonder_inloggen
 from pg_proc p where p.pronamespace = 'public'::regnamespace
   and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))
