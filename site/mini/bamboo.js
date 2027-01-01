@@ -82,7 +82,7 @@ export function bamboo(root,kit) {
   const all=group(root), frame=framing(all,view.dir,7.0,6.8), walk=follow(8), glow=farGlow(root), skin=matte(), two=matte({side:THREE.DoubleSide});
   const tone=new THREE.Color(), a=new THREE.Color('#2f7d4e'), b=new THREE.Color('#5aa85a');
   ground(all,{rx:330,rz:250,fade:.75,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.03+30,1,z*.03+30))});
-  // Panda links, 85 cm hoog.
+  // Panda links. Hij groeit een beetje mee met de scheut, zodat hij niet verraadt hoe hoog die is.
   const bear=group(all,-58,0,0); bear.scale.setScalar(48); bear.rotation.y=.42;
   mesh(bear,shapes.panda.body,skin); blot(bear,1.0,.95,'#0c2f26',.62,.012);
   const head=group(bear,0,1.38,.12); mesh(head,shapes.panda.head,skin);
@@ -104,18 +104,18 @@ export function bamboo(root,kit) {
     set(n) { walk.set(tamed(n,700,1500)); plant.visible=Boolean(n); },
     update(t,dt) {
       glow();
-      const n=walk.step(dt), show=n||60, wide=Math.min(9.5,Math.max(.6,1.35*show**.42)), top=Math.max(118,n*1.04);
-      grove(Math.max(190,Math.min(420,top*1.2)));
+      const n=walk.step(dt), show=n||60, wide=Math.min(9.5,Math.max(.6,1.35*show**.42)), k=.1*show**.42, top=Math.max(118,n*1.04);
+      bear.position.x=30-88*k; grove(Math.max(190,Math.min(420,top*1.2)));
       stalk.scale.set(wide,show,wide);
       const many=Math.min(26,Math.max(4,Math.round(5+show/42)));
       wraps.update(many,(o,i)=>{ const v=i/many, w=wide*(1-.24*v)*(v>.7?Math.sqrt(Math.max(.05,1-((v-.7)/.3)**2)):1), H=Math.min(show*.42,Math.max(show/many*1.35,wide*3.1)); o.position.set(0,v*(show-H*.86),0); o.rotation.y=i*2.62+.4; o.scale.set(w,H,w); return ['#ffffff','#f2e3cc','#e6efcf'][i%3]; });
       plant.rotation.z=.008*Math.sin(t*.8); soil.scale.set(wide*2.1,wide*.6,wide*2); shade.scale.set(wide*3.6,1,wide*3.2);
       // De panda kijkt naar de punt van de scheut.
-      const look=n?Math.atan2(n-66,95):.05;
+      const look=n?Math.atan2(n-66*k,95*k):.05;
       head.rotation.set(-Math.max(-.32,Math.min(.62,look*.62))+.03*Math.sin(t*.7),(n?.42:0)+.08*Math.sin(t*.5),.06*Math.sin(t*.43),'YXZ');
-      bear.scale.y=48*(1+.008*Math.sin(t*1.7)); snack.rotation.z=-.75+.05*Math.sin(t*2.6);
-      const box=[-108,-12,0,98,-20,45];
-      frame(n?[box,[24,66,-4,n+4,0,24],[-112,78,-6,60,-30,60]]:[[-112,0,-4,102,-20,50]],n&&[[-70,60,-6,96,0,30],.0,1]);
+      bear.scale.set(48*k,48*k*(1+.008*Math.sin(t*1.7)),48*k); snack.rotation.z=-.75+.05*Math.sin(t*2.6);
+      const X=bear.position.x, box=[X-50*k,X+46*k,0,98*k,-20*k,45*k];
+      frame(n?[box,[30-6*k,34+32*Math.min(1,k),-4*k,n+4*k,0,24],[X-54*k,30+48*k,-6*k,60*k,-30*k,60*k]]:[[X-54*k,X+58*k,-4*k,102*k,-20*k,50*k]],n&&[[X-12*k,60*k,-6*k,96*k,0,30*k],.0,1]);
     },
   };
 }
