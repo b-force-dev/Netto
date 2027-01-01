@@ -11,7 +11,7 @@ import { SUN, cloudsea, grove, littleearth } from './morninggrove.js';
 
 const mix=(a,b,k)=>a+(b-a)*k, HIGH=3.02, ROUND=5.02, R=5, BONE=.16, UP=V(0,1,0), YAW=Math.PI/2-.42, tau=Math.PI*2;
 // Lengte van de nek in meters per macht van tien. Van 4 tot 25 wervels oogt hij gewoon: de wervels zelf worden dan kleiner.
-const SPAN=[[0,.80],[.301,1.12],[.477,1.42],[.602,1.70],[1,1.92],[1.4,2.35],[1.7,8]];
+const SPAN=[[0,.80],[.301,1.12],[.477,1.36],[.602,1.50],[1,2.12],[1.4,3.10],[1.7,8]];
 const length=l=>{ if (l>=1.7) return BONE*10**l*(1-.30*smooth(2,HIGH,l)); let i=1; while (SPAN[i][0]<l) i++; const [a,p]=SPAN[i-1], [b,q]=SPAN[i]; return p*(q/p)**((l-a)/(b-a)); };
 let made;
 export function neckbones(root,kit,item) {
@@ -73,7 +73,7 @@ export function neckbones(root,kit,item) {
 
       // Kader.
       U.uHigh.value=mode===1?smooth(HIGH,ROUND,l):mode===2?.6:0; U.uDawn.value=mode===2?1:0; U.uThin.value=mode===0?mix(.016,.0045,smooth(.95,2.1,l)):mode===1?.002:.0; view.turn=.03*Math.sin(t*.13);
-      if (mode===0) { const top=Math.max(tip.p.y+.75*tip.size,box.y1+.4), high=smooth(4.8,9,top), wide=mix(1.75,.95,slim); U.uSea.value=-99; view.tilt=mix(.035,-.02,high); if (shy>.5) { view.put(-wide*1.35+slim*.9,0,.5); view.put(5.4-1.5*slim,0,.5); view.put(.8,5.6,-1); } else { view.put(Math.min(-1.65,box.x0-.6),0,.9); view.put(Math.max(1.75,tip.p.x+.75*tip.size,box.x1+.5),0,.9); view.put(0,-.15,1.6); view.put(tip.p.x,Math.max(4.7,top),Math.max(0,box.z1*.5)); if (box.y1>7) { view.put(box.x0-.4,8,box.z1); view.put(box.x1+.6,8,box.z1); } } }
+      if (mode===0) { const top=Math.max(tip.p.y+.75*tip.size,box.y1+.4), high=smooth(4.8,9,top), wide=mix(1.75,.95,slim); U.uSea.value=-99; view.tilt=mix(.035,-.02,high); if (shy>.5) { view.put(-wide*1.35+slim*.9,0,.5); view.put(5.4-1.5*slim,0,.5); view.put(.8,5.6,-1); } else { const foot=mix(1.95,0,smooth(1.38,1.62,l)); view.put(Math.min(-1.65,box.x0-.6),foot,.9); view.put(Math.max(1.75,tip.p.x+.75*tip.size,box.x1+.5),foot,.9); view.put(0,foot-.15,1.6); view.put(tip.p.x,Math.max(5.9,top),Math.max(0,box.z1*.5)); if (box.y1>7) { view.put(box.x0-.4,8,box.z1); view.put(box.x1+.6,8,box.z1); } } }
       else if (mode===1) { const k=smooth(HIGH,ROUND,l), w=mix(3.2,5.4,k)*mix(1,.55,slim); D=mix(4.4,6.5,k); U.uSea.value=-D-1.5; view.tilt=mix(.10,.20,k); view.put(-w,-D*.5,0); view.put(w,-D*.5,0); view.put(0,1.2,0); view.put(0,-D-.5,1); sea.sea.position.y=-D; }
       else { view.tilt=.10; for (let i=0; i<9; i++) { const f=i/9*Math.PI*2; view.put(Math.cos(f)*(R+.6),-R+Math.sin(f)*(R+.6),1.8); } U.uSea.value=-99; view.put(-1.2,3.4,.3); view.put(2.4,4.9,.3); view.put(tip.p.x,tip.p.y-1.5,tip.p.z); }
       const r=mode===0?Math.max(5.5,(box.x1-box.x0)*.75,box.y1*.62):mode===1?9:8.5, cam=sun.shadow.camera; if (Math.abs(cam.right-r)>.2) { Object.assign(cam,{ left:-r,right:r,top:r,bottom:-r,near:1,far:r*7 }); cam.updateProjectionMatrix(); sun.shadow.normalBias=.012+r*.0016; } sun.target.position.set(mode===0?(tip.p.x*.5):0,mode===0?box.y1*.42:mode===1?-3:-3,0); sun.position.copy(sun.target.position).addScaledVector(SUN,r*3.4);
