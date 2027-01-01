@@ -15,8 +15,8 @@ import { TOP, den, furniture, street } from './den.js';
 
 const CUBES=80, LAYERS=14, OUT=5.35, FEET=SY-SH/2+.36, mix=(a,b,k)=>a+(b-a)*k, once=f=>slow(function*(){ return f(); });
 const shapes={ tv:slow(television),stick:once(stick),decor:slow(furniture),street:slow(street),cat:once(cat) };
-// Hoe groot de kat is, in decimeters. Hij vult het scherm langzaam en groeit er pas bij gekke gokken uit.
-const size=l=>{ const n=10**l; return 3.0*n/(n+4.1)+5.6*smooth(1.95,OUT,l); };
+// Hoe groot de kat is, in decimeters. Elke stap is te zien; pas ver boven elk gewoon spelfiguur groeit hij uit het scherm.
+const size=l=>{ const n=10**l; return .25+1.5*n/(n+4)+.70*l+Math.max(0,l-1.9); };
 
 const NIGHT=`uniform sampler2D uGrit; uniform float uTime; ${HEX} vec3 heaven(vec3 d){ float y=max(0.,d.y); vec3 c=mix(hex(214.,112.,150.),hex(112.,72.,164.),smoothstep(0.,.20,y)); c=mix(c,hex(30.,32.,96.),smoothstep(.12,.62,y)); vec2 q=vec2(atan(d.x,-d.z)*.5,y*2.2); c=mix(c,hex(236.,150.,172.),.45*smoothstep(.55,.75,texture2D(uGrit,q*vec2(.7,1.4)).r*.6+texture2D(uGrit,q*2.3).g*.4)*smoothstep(.5,.05,y));
   vec3 m=normalize(vec3(.30,.34,-.9)); float a=distance(d,m); c+=hex(255.,220.,190.)*.34*exp(-a*7.); c=mix(c,hex(255.,242.,214.)*(.86+.2*texture2D(uGrit,(d.xy-m.xy)*1.4).r),smoothstep(.092,.089,a)); vec2 g=vec2(atan(d.x,-d.z),d.y)*46., id=floor(g); float b=fract(sin(dot(id,vec2(12.98,78.23)))*43758.5), e=fract(b*91.7); c+=vec3(1.,.95,.86)*smoothstep(.10,0.,length(fract(g)-.3-.4*vec2(e,fract(e*37.)))/(.4+b))*step(.78,b)*smoothstep(.1,.3,y)*step(.1,a)*(.7+.3*sin(uTime*1.3+b*60.)); return c; }\n`;

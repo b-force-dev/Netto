@@ -29,10 +29,10 @@ function display() {
   // Er blijft altijd wat scherm over, zodat het bij geen enkel aantal precies vol is. Breek op hele woorden af; geeft de plek van elk teken, of niets als het niet past.
   const wrap=(m,cols,rows,real)=>{ const at=[]; let r=0, k=0; for (let i=0; i<m;) { let e=i; while (e<m&&said(e,real)!==' ') e++; const long=e-i; if (k&&k+long>cols) { r++; k=0; } for (; i<e; i++) { if (k>=cols) { r++; k=0; } at.push([k++,r,i]); } if (i<m) { if (k<cols) k++; i++; } if (r>=rows) return null; } return at; };
   return { map,write(n,real) {
-    const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#cbe890'); g.addColorStop(1,'#a9cd6b'); x.fillStyle=g; x.fillRect(0,0,W,H); x.fillStyle='#20331f';
+    const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#cbe890'); g.addColorStop(1,'#a9cd6b'); x.fillStyle=g; x.fillRect(0,0,W,H); x.fillStyle='#0f2012';
     if (!n) { const p=26; MAIL.forEach((r,j)=>[...r].forEach((b,i)=>{ if (b==='1') x.fillRect(W/2-6.5*p+i*p,H/2-5*p+j*p,p-1,p-1); })); map.needsUpdate=true; return; }
-    const m=Math.min(n,FULL); let p=44, at=null; for (; p>1.6&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)*.84),real); p+=p>=8?1:.25; at??=[];
-    const rows=Math.max(0,...at.map(q=>q[1]))+1, wide=Math.max(0,...at.map(q=>q[0]))+1, left=rows<2?(W-wide*6*p+p)/2:(W-Math.floor((W-50)/(p*6))*6*p+p)/2, top=(H-rows*9*p+2*p)/2, dot=p>5?p-1:p*.98;
+    const m=Math.min(n,FULL); let p=44, at=null; for (; p>1.1&&!at; p-=p>8?1:.25) at=wrap(m,Math.floor((W-50)/(p*6)),Math.floor((H-44)/(p*9)*.84),real); p+=p>=8?1:.25; at??=[];
+    const rows=Math.max(0,...at.map(q=>q[1]))+1, wide=Math.max(0,...at.map(q=>q[0]))+1, left=rows<2?(W-wide*6*p+p)/2:(W-Math.floor((W-50)/(p*6))*6*p+p)/2, top=(H-rows*9*p+2*p)/2, dot=p>20?p-1:p*1.02;
     for (const [u,v,i] of at) { const f=FONT[said(i,real)]; if (f) for (let j=0; j<7; j++) for (let k=0; k<5; k++) if (f[j]>>(4-k)&1) x.fillRect(left+(u*6+k)*p,top+(v*9+j)*p,dot,dot); }
     map.needsUpdate=true;
   } };
@@ -123,7 +123,8 @@ export function textDesk(root,kit,item) {
       if (falls) tumble(t); if (loose.visible) loose.instanceMatrix.needsUpdate=true;
       // Kader: het mobieltje, dan de berg, dan de hele kamer.
       const slim=smooth(1.05,.72,view.wide), far=smooth(3.42,5.4,l)*(extra>0?1:0), deep=smooth(1,9,sea), y=raft.position.y; view.used=0; view.turn=mix(.20,.05,deep)+.03*Math.sin(t*.19); view.tilt=mix(mix(.12,.26,far),.16,deep);
-      const w=mix(mix(2.5,1.75,slim),mix(8.6,3.4,slim),far)+deep*mix(3,1,slim); view.put(-w,y+1,mix(.4,2,far)); view.put(w,y+1,mix(.4,2,far)); view.put(1.2,y+mix(7.75,8.6,far)+deep*3.4,-1.4); view.put(0,y+mix(-.35,-.3,far)-deep*.5,mix(1.1,5.5,far));
+      // Zolang alles op het scherm past, staat dat dichtbij: daar gebeurt het.
+      const w=mix(mix(2.5,1.62,slim),mix(8.6,mix(3.4,2.3,smooth(.62,.42,view.wide)),slim),far)+deep*mix(3,1,slim); view.put(-w,y+1,mix(.4,2,far)); view.put(w,y+1,mix(.4,2,far)); view.put(1.2,y+mix(7.75,8.6,far)+deep*3.4,-1.4); view.put(0,y+mix(mix(1.75,1.2,slim),-.3,far)-deep*.5,mix(1.1,5.5,far));
       const reach=mix(11,26,Math.max(far,deep)); if (sun.shadow.camera.right!==reach) { Object.assign(sun.shadow.camera,{ left:-reach,right:reach,top:reach,bottom:-reach,near:1,far:110 }); sun.shadow.camera.updateProjectionMatrix(); } sun.target.position.set(0,3+y,0); sun.position.copy(sun.target.position).addScaledVector(KEY,55);
     } };
 }
