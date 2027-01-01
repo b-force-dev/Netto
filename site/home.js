@@ -91,7 +91,7 @@ async function showDay(box, puzzle, at, signs, next) {
   if (!settings().worlds) return;
   // Het startscherm heeft zijn eigen lijst: daarin krijgt één vraag rekentekens, het spel krijgt hem zonder.
   const own = { ...puzzle, items:[...puzzle.items] };
-  const stage = { puzzle, box, side:document.querySelector('.intro-day'), colour:setColour };
+  const stage = { puzzle, box, side:document.querySelector('.intro-day'), colour:setColour, done:new Set() };
   stage.opening = photo.decode().catch(() => {}).then(() => {
     if (next >= 0) new Image().src = picture(puzzle.id, next); // staat er meteen als iemand snel op Play drukt
     return loadScenes(puzzle);
@@ -101,7 +101,7 @@ async function showDay(box, puzzle, at, signs, next) {
     const scene = await stage.opening;
     if (!ours()) return;
     canvas.addEventListener('webglcontextlost', () => { box.classList.remove('ready'); stage.puzzle = null; }, { once:true }); // dan begint het spel met een nieuw toneel
-    const cover = own.items[at] = { ...item, signs }, look = scene.look(cover, 0);
+    const cover = stage.cover = own.items[at] = { ...item, signs }, look = scene.look(cover, 0);
     own.items[at] = item;
     await look;
     if (!ours()) return;
@@ -114,6 +114,7 @@ async function showDay(box, puzzle, at, signs, next) {
       await calmly();
       if (!ours()) return;
       await scene.prepare(puzzle.items[i % 3]);
+      stage.done.add(i % 3);
     }
   } catch { /* De foto blijft staan. */ }
 }

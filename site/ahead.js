@@ -5,7 +5,7 @@ import { params } from './address.js';
 export const gameScreen = document.querySelector('#game-screen')?.content;
 
 let kept = null;
-// { puzzle, box, side, colour, scene, opening }: box is het vak met het canvas, side het vak met de tekst, opening belooft de scène.
+// { puzzle, box, side, colour, scene, opening, done }: box is het vak met het canvas, side het vak met de tekst, opening belooft de scène, done zijn de vragen die klaarstaan.
 export const keep = stage => { kept = stage; };
 export function take(puzzle) {
   const stage = kept?.puzzle === puzzle && kept.box.isConnected ? kept : null;
@@ -18,5 +18,7 @@ export function move(url) {
   for (const key of [...params.keys()]) params.delete(key);
   for (const [key, value] of new URLSearchParams(location.search)) params.set(key, value);
 }
+// Eerst tekent de pagina wat er nu staat.
+export const painted = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
 // Eén rustig moment van de pagina.
 export const calmly = () => new Promise(done => (window.requestIdleCallback || setTimeout)(done));

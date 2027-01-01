@@ -9,7 +9,7 @@ import { dailyRound, practiceRound } from './round.js';
 import { against, amount, asked, dare, tomorrow } from './invite.js';
 import { calculator } from './calculator.js';
 import { digits } from './keys.js';
-import { calmly, gameScreen, take } from './ahead.js';
+import { calmly, gameScreen, painted, take } from './ahead.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
@@ -69,7 +69,7 @@ function setup(label, backLink, stage) {
   $('#ask button:last-child').innerHTML = plus;
 }
 // Het toneel van het startscherm verhuist mee. Het haalt zijn maten uit dezelfde twee vakken, dus die krijgen hier hun nieuwe plek.
-function adopt({ box, side }) {
+function adopt({ box, side, scene, cover }) {
   const board = $('#board'), canvas = box.querySelector('canvas');
   side.id = 'board';
   side.className = '';
@@ -82,6 +82,7 @@ function adopt({ box, side }) {
   canvas.id = 'c';
   delete canvas.dataset.away;
   $('#stage').replaceWith(box);
+  if (cover) scene.forget(cover); // dat beeld blijft op het startscherm
 }
 // Een foto van het onderwerp: zonder 3D, en zolang het 3D-beeld nog niet klaar is.
 function makeArt(puzzle) {
@@ -186,7 +187,7 @@ export async function play(key, puzzle) {
   let at = [0, 1, 2].includes(active?.at) ? active.at : friend?.at ?? 0;
   let fresh = true; // het volgende cijfer begint een nieuw getal
   let phase, when, tiles = [], current, auto, chosen = -1, others, since = 0, typed = 0, working = false;
-  let scene = stage?.scene, illustrate = makeArt(puzzle);
+  let scene = stage?.done.has(at) ? stage.scene : null, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
   if (practice) $('#ask').insertAdjacentHTML('beforebegin', '<p id="hint" aria-live="polite"></p>');
@@ -622,12 +623,13 @@ export async function play(key, puzzle) {
         if (!scene || !canvas.isConnected || canvas.className !== 'wait') return;
         if (phase !== 'done' && changes.at(-1).oldValue === 'wait') return illustrate(items[at]);
         $('#picture').hidden = true;
-        if (phase !== 'done') soon = setTimeout(() => illustrate(items[at]), 120);
+        if (phase !== 'done') soon = setTimeout(() => { if (phase !== 'done') illustrate(items[at]); }, 120);
       }).observe(canvas, { attributeFilter:['class'], attributeOldValue:true });
       if (scene) return;
       const open = stage ? (await stage.opening, () => stage.scene) : await loadScenes(puzzle);
       // Wie al antwoordt terwijl het beeld nog laadt, krijgt de scène zodra de onthulling klaar is.
       while (canvas.isConnected && phase === 'reveal') await new Promise(done => setTimeout(done, 150));
+      await painted(); // bouwen houdt de pagina op; de vraag en de foto gaan voor
       if (!canvas.isConnected) return;
       scene = open(canvas, setColour);
       if (phase === 'done') {

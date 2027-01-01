@@ -29,7 +29,7 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 #labels .dim{background:#ffffff40;color:#fff}[data-phase=done] #labels{display:none}
 /* Zonder 3D: een foto op een rustige gloed. Dezelfde foto houdt de plek warm zolang het 3D-beeld laadt. */
 #picture{position:absolute;inset:0;display:grid;grid-template:100%/100%;place-items:center;container-type:size;background:radial-gradient(closest-side,#ffffff26,transparent)}
-#picture img{height:100%;width:auto;max-width:100%;object-fit:cover;animation:veil .3s ease-out;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
+#picture img{height:100%;width:auto;max-width:100%;object-fit:cover;animation:veil .15s ease-out;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 
 /* ---------- bord: de vraag, de som, min en plus, een knop ---------- */
 #board{flex:none;position:relative;z-index:2;background:var(--bg);transition:background-color .3s;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px var(--end) max(16px,env(safe-area-inset-bottom)) var(--side)}
