@@ -36,7 +36,7 @@ function stone(u,own,extra={}) {
         vec2 c=vec2(uCourse*1.9,uCourse), q=p/c; float row=floor(q.y); q.x+=row*.5+.37*fract(sin(row*12.98)*437.5); vec2 id=floor(q), f=abs(fract(q)-.5), w=fwidth(p)/c; float seam=max(smoothstep(.5-.045-w.x,.5,f.x),smoothstep(.5-.085-w.y,.5,f.y)), near=${key?'0.':'smoothstep(.55,.16,max(w.x,w.y))'}, tone=fract(sin(dot(id,vec2(12.98,78.23)))*43758.5);
         vec3 k=mix(hex(188.,172.,142.),hex(236.,224.,198.),g1.r*.45+g2.r*.55); k*=mix(1.,.86+.26*tone,near*step(a.y,.72)); k*=1.-.42*seam*near*step(a.y,.72); k*=.86+.28*g3.r;
         float rain=a.y>.72?0.:smoothstep(.50,.68,texture2D(grain,vec2(p.x*.21,p.y*.018)).r*.6+g2.g*.4); k=mix(k,hex(120.,112.,98.)*(.8+.5*g3.g),rain*.55);
-        float green=smoothstep(.54,.72,g1.g*.5+g2.r*.35+.15*(a.y>.72?1.:0.)+uMoss*.2); k=mix(k,hex(104.,118.,62.)*(.7+.6*g3.r),green*.45); diffuseColor.rgb*=k; }`).replace('#include <colorspace_fragment>',`{ float h=max(0.,(cameraPosition.y-origin.y)/unit); gl_FragColor.rgb=mix(gl_FragColor.rgb,misty(gl_FragColor.rgb,(vW-cameraPosition)/unit,h),.36*(1.-smoothstep(1.5e4,1.2e5,h))); }
+        float green=smoothstep(.54,.72,g1.g*.5+g2.r*.35+.15*(a.y>.72?1.:0.)+uMoss*.2); k=mix(k,hex(104.,118.,62.)*(.7+.6*g3.r),green*.45); diffuseColor.rgb*=k; }`).replace('#include <colorspace_fragment>',`{ float h=max(0.,(cameraPosition.y-origin.y)/unit); gl_FragColor.rgb=mix(gl_FragColor.rgb,misty(gl_FragColor.rgb,(vW-cameraPosition)/unit,h),.36*(1.-smoothstep(3e3,3e4,h))); }
       #include <colorspace_fragment>`); };
   m.customProgramCacheKey=()=>'maya'+key+!!extra.vertexColors+!!extra.map; return m;
 }
@@ -47,7 +47,7 @@ function green(u,holes) {
       vO=position*3.+vec3(float(gl_InstanceID%17)*.37); vW=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;`);
     s.fragmentShader=`varying vec3 vW, vO; ${AIR}\n`+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       ${holes?`{ vec4 a=texture2D(grain,vO.xy*.60+vO.zy*vec2(.21,.13)), b=texture2D(grain,vO.zy*1.1+vO.xx*vec2(.31,.0)); float m=clamp((a.a*.45+b.r*.55-.5)*3.2+.5,0.,1.), e=abs(dot(normalize(cross(dFdx(vW),dFdy(vW))),normalize(cameraPosition-vW))); if (e<(m-.32)*1.1) discard; diffuseColor.rgb*=.45+1.15*m; }`:''}`)
-      .replace('#include <opaque_fragment>',`{ float back=pow(max(0.,dot(normalize(vW-cameraPosition),SUN)*.5+.5),2.); outgoingLight+=diffuseColor.rgb*hex(190.,200.,90.)*back*.35; }
+      .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal), nonPerturbedNormal=normal;').replace('#include <opaque_fragment>',`{ float back=pow(max(0.,dot(normalize(vW-cameraPosition),SUN)*.5+.5),2.); outgoingLight+=diffuseColor.rgb*hex(190.,200.,90.)*back*.35; }
       #include <opaque_fragment>`).replace('#include <colorspace_fragment>',`{ float h=max(0.,(cameraPosition.y-origin.y)/unit); gl_FragColor.rgb=misty(gl_FragColor.rgb,(vW-cameraPosition)/unit,h); }
       #include <colorspace_fragment>`); };
   m.customProgramCacheKey=()=>'maya-groen'+holes; return m;
@@ -92,9 +92,9 @@ export function mayaSteps(root,kit,item) {
         const see=Math.cos(a-TURN); if (!tops&&see>.30&&S>Math.max(1.1,(r-9)*.10)*(q.size<1?.8:1)) continue; if (S>60&&see>-.2) continue;
         o.position.set(sx*r,-.02*S,cz*r); if (tops) { const q=74*rnd(i*5+1)**1.3-4, x=(rnd(i*11)-.5)*2*(24+q*.8); o.position.set(x*Math.cos(TURN)-q*Math.sin(TURN),S*.34,-x*Math.sin(TURN)-q*Math.cos(TURN)); if (Math.max(Math.abs(o.position.x),Math.abs(o.position.z))<BASE*1.45) continue; } o.rotation.set((rnd(i+3)-.5)*.16,rnd(i*9)*tau,(rnd(i+5)-.5)*.16); o.scale.set(S*(q.size>12?.95:1),S,S*(q.size>12?.95:1)); o.updateMatrix(); q.m.setMatrixAt(c,o.matrix); if (q.m.instanceColor) q.m.setColorAt(c,tint.set(['#ffffff','#e2f0c4','#f4ffd4','#d8eab4'][i%4])); c++; } q.m.count=c; q.m.visible=c>0; q.m.instanceMatrix.needsUpdate=true; if (q.m.instanceColor) q.m.instanceColor.needsUpdate=true; } };
   // Zonder gok ligt alles onder het groen.
-  const COVER=[]; for (let i=0; i<640; i++) { const y=TOP*.95*rnd(i*3+2)**1.1, lane=i%4===0, w=lane?FOOT-RUN*y/TOP+.1:FOOT-RUN*(Math.ceil(y/TOP*IDLE-.02)||1)/IDLE-.1-.5*rnd(i*17), k=(rnd(i*7+1)-.5)*2, x=lane?k*2.3:k*(w+.3); COVER.push(i%2?[w,y,-x]:[x,y,w]); }
+  const COVER=[]; for (let i=0; i<640; i++) { const y=TOP*.88*rnd(i*3+2)**1.1, lane=i%4===0, w=lane?FOOT-RUN*y/TOP+.1:FOOT-RUN*(Math.ceil(y/TOP*IDLE-.02)||1)/IDLE-.1-.5*rnd(i*17), k=(rnd(i*7+1)-.5)*2, x=lane?k*2.3:k*(w+.3); COVER.push(i%2?[w,y,-x]:[x,y,w]); }
   const over=(geo,mat,list,tints)=>{ const m=new THREE.InstancedMesh(geo,mat,list.length); m.frustumCulled=false; root.add(m); list.forEach((_,i)=>m.setColorAt(i,tint.set(tints[i%tints.length]))); return m; };
-  const vines=over(made.clump,leafy,COVER,['#ffffff','#e8f4c8','#cfe2b4','#f6f0b8','#ffffff']), shoots=COVER.filter((_,i)=>i%7<2), sprouts=over(made.broad,smoothy,shoots,['#f4ffb0','#ffffc8','#d8f49c'].map(c=>new THREE.Color(c).multiplyScalar(1.5))); vines.castShadow=vines.receiveShadow=true; 
+  const vines=over(made.clump,leafy,COVER,['#ffffff','#e8f4c8','#cfe2b4','#f6f0b8','#ffffff']), shoots=COVER.filter((_,i)=>i%7<2), sprouts=over(made.broad,smoothy,shoots,['#f4ffb0','#ffffc8','#d8f49c'].map(c=>new THREE.Color(c).multiplyScalar(.62))); vines.castShadow=vines.receiveShadow=true; 
   const drape=k=>{ vines.visible=sprouts.visible=k>.01; if (!vines.visible) return; for (const [m,list,size] of [[vines,COVER,1],[sprouts,shoots,0]]) { list.forEach(([x,y,z],i)=>{ const q=smooth(0,.55,k*1.55-rnd(i*13)*.55-.45*(y/TOP)*.5); o.position.set(x*(size?1:1.03),y-(1-q)*1.5,z*(size?1:1.03)); o.rotation.set(size?rnd(i)*3:(z>x?.5:0),rnd(i+1)*6,size?rnd(i+2)*3:(z>x?0:-.5)); const e=Math.max(.001,(size?.85+.95*rnd(i*5)**2:1.3+1.1*rnd(i*5))*q); o.scale.set(e*1.25,e*(size?.85:1),e*1.25); o.updateMatrix(); m.setMatrixAt(i,o.matrix); }); m.instanceMatrix.needsUpdate=true; } };
 
   const belt={ ...u,unit:{ value:1 },origin:{ value:V() } }, ring=clouds(root,belt,AIR,Array.from({ length:54 },(_,i)=>{ const a=i*2.39996, r=14.5+34*rnd(i*7+1)**1.3, q=3.2+4.6*rnd(i*11); return [Math.sin(a)*r,(rnd(i*5)-.5)*2.6,Math.cos(a)*r,q*(r<20?.8:1.15),i%4]; })); ring.soft.value=1.2;
@@ -117,7 +117,7 @@ export function mayaSteps(root,kit,item) {
         const h=TOP/T; own.uCourse.value=h/(T<3?7:4); let c=0; for (let i=0; i<T; i++) { const w=FOOT-RUN*(i+1)/T-.32; o.rotation.set(0,0,0); o.position.set(0,i*h,0); o.scale.set(w,h,w); o.updateMatrix(); tiers.setMatrixAt(i,o.matrix);
           if (T<=24) for (let side=0; side<2; side++) for (const e of [-1,1]) { const from=WIDE/2+.75, len=w-from-.35, m=Math.max(1,Math.min(4,Math.round(len/(h*1.5)))); for (let k=0; k<m; k++) { const x=e*(from+len*(k+.5)/m); const out=w*.992+.02; o.position.set(side?out:x,(i+.43)*h,side?x:out); o.scale.set(side?.42:len/m*.74,h*.54,side?len/m*.74:.42); o.updateMatrix(); panels.setMatrixAt(c++,o.matrix); } } }
         tiers.count=T; panels.count=c; panels.visible=c>0; tiers.instanceMatrix.needsUpdate=panels.instanceMatrix.needsUpdate=true;
-        const fine=n>MOST; for (const m of borders) m.visible=n>3; for (const m of treads) { m.visible=!fine; m.count=Math.min(n,MOST); } for (const m of ramps) m.visible=fine; if (fine) { const r=Math.min(n,2600)/32; map.repeat.set(1,r); } else { const a=TOP/n, d=RUN/n; for (let i=0; i<n; i++) { o.rotation.set(0,0,0); o.position.set(0,i*a,FOOT-i*d); o.scale.set(n<4?WIDE+1.04:WIDE,a,d); o.updateMatrix(); treads[0].setMatrixAt(i,o.matrix); } treads[0].instanceMatrix.needsUpdate=true; } }
+        const fine=n>MOST; for (const m of borders) m.visible=n>3; for (const m of treads) { m.visible=!fine; m.count=Math.min(n,MOST); } for (const m of ramps) m.visible=fine; if (fine) { const r=Math.min(n,420)/32; map.repeat.set(1,r); } else { const a=TOP/n, d=RUN/n; for (let i=0; i<n; i++) { o.rotation.set(0,0,0); o.position.set(0,i*a,FOOT-i*d); o.scale.set(n<4?WIDE+1.04:WIDE,a,d); o.updateMatrix(); treads[0].setMatrixAt(i,o.matrix); } treads[0].instanceMatrix.needsUpdate=true; } }
       all.scale.set(kx,1,kx); chapel.scale.x=chapel.scale.z=1;
       if (Math.abs(s/wood-1)>.004) { wood=s; if (l<4.4) plant(s); for (const q of KINDS) if (l>=4.4) q.m.visible=false; } drape(bare);
       const globe=H>1.2e5; ball.visible=globe; cellar.visible=globe; if (globe) { const r=R*s; ball.scale.setScalar(r*.9995); ball.position.y=-r; const e=half*1.42; cellar.scale.y=Math.max(.01,r-Math.sqrt(Math.max(0,r*r-e*e))+.02*r); }
@@ -125,8 +125,8 @@ export function mayaSteps(root,kit,item) {
 
       // Camera: laag bij een kleine piramide met lucht eromheen, steeds strakker bij een grote, en ten slotte de hele aarde erbij.
       const air0=mix(1.22,1,smooth(0,2.4,l)), far=smooth(6.3,8.4,l), thin=clamp((view.wide-.30)/.75), W=mix(4.4,BASE*.98,thin)*air0, Y=TOP+3.1;
-      view.turn=TURN+.015*Math.sin(t*.14)*(t?1:0); view.tilt=mix(mix(.115,.085,smooth(0,2.5,l)),.16,far); view.used=0;
-      for (const x of [-W,W]) { view.put(x*mix(1,kx,far),0,BASE*.6); view.put(x*.5,Y*mix(1.10,1.02,smooth(0,2.4,l)),0); } view.put(0,-.5,FOOT+1.2); if (far>0) { const r=R*s; for (const x of [-1,1]) view.put(x*r*far*mix(.55,1.04,thin),-r,0); view.put(0,-r-r*1.02*far,0); }
+      view.turn=TURN+.015*Math.sin(t*.14)*(t?1:0); view.tilt=mix(mix(.115,.085,smooth(0,2.5,l)),.27,far); view.used=0;
+      for (const x of [-W,W]) { view.put(x*mix(1,kx,far),0,BASE*.6); view.put(x*.5,Y*mix(1.10,1.02,smooth(0,2.4,l)),0); } view.put(0,-.5,FOOT+1.2); if (far>0) { const r=R*s; for (const x of [-1,1]) view.put(x*r*far*mix(.55,1.04,thin),-r*far,0); view.put(0,-2.02*r*far,0); }
       begin=false;
     } };
 }
