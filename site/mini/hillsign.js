@@ -102,7 +102,7 @@ export function hillSign(root,kit,item) {
   const rowsOf=n=>Math.max(1,Math.round((n/20)**.62)), spot=V(), tilt=new THREE.Euler();
   const seat=(i,n,R)=>{ const r=Math.floor(i*R/n), from=Math.ceil(r*n/R), to=Math.ceil((r+1)*n/R), x=(i-from-(to-from-1)/2)*PITCH, z=1.2+r*DOWN+1.3*Math.sin(x*.045+r*.9); return spot.set(x,height(x,z)+.42,z); };
   const write=(n,word)=>{ const flat=n>SOLID, set=flat?far:near, R=rowsOf(n), c=Array(8).fill(0); for (const m of near) m.visible=!flat; for (const m of far) m.visible=flat;
-    for (let i=0; i<n; i++) { seat(i,n,R); const k=KINDS.indexOf(word?word[i]:letterAt(i)); o.position.copy(spot); o.rotation.set(-.03,.10*(rnd(i*5)-.5),.05*(rnd(i*9)-.5)); const s=HIGH*(1+.05*(rnd(i*3)-.5)); o.scale.set(s*1.08,s,s); o.updateMatrix(); const m=set[k]; if (c[k]<m.instanceMatrix.count) m.setMatrixAt(c[k]++,o.matrix); if (i<240) { const [dx,w]=KINDS[k]==='L'?[-.12,.55]:KINDS[k]==='Y'?[0,.4]:[0,1]; o.position.x+=dx*s; o.scale.x*=w; o.updateMatrix(); frames.setMatrixAt(i,o.matrix); }
+    for (let i=0; i<n; i++) { seat(i,n,R); const k=KINDS.indexOf(word?.[i]??letterAt(i)); o.position.copy(spot); o.rotation.set(-.03,.10*(rnd(i*5)-.5),.05*(rnd(i*9)-.5)); const s=HIGH*(1+.05*(rnd(i*3)-.5)); o.scale.set(s*1.08,s,s); o.updateMatrix(); const m=set[k]; if (c[k]<m.instanceMatrix.count) m.setMatrixAt(c[k]++,o.matrix); if (i<240) { const [dx,w]=KINDS[k]==='L'?[-.12,.55]:KINDS[k]==='Y'?[0,.4]:[0,1]; o.position.x+=dx*s; o.scale.x*=w; o.updateMatrix(); frames.setMatrixAt(i,o.matrix); }
       if (i<SOLID&&!flat) { const z=spot.z+1.5, x=spot.x, e=.5; o.position.set(x,height(x,z)+.16,z); const dy=(height(x,z+e)-height(x,z-e))/(2*e), dx=(height(x+e,z)-height(x-e,z))/(2*e); o.up.set(0,0,-1); o.lookAt(x-dx,o.position.y+1,z-dy); o.scale.set(4.6,4.4,1); o.updateMatrix(); pool.setMatrixAt(i,o.matrix); o.up.set(0,1,0); if (i<120) { o.position.set(x+.9*(rnd(i)-.5),height(x,z+.9)+.12,z+.9); o.rotation.set(0,0,0); o.scale.setScalar(1); o.updateMatrix(); lamps.setMatrixAt(i,o.matrix); } } }
     set.forEach((m,k)=>{ m.count=c[k]; m.instanceMatrix.needsUpdate=true; }); frames.count=n<=240?n:0; lamps.count=n<=120?n:0; pool.count=flat?0:n; for (const m of [frames,lamps,pool]) m.instanceMatrix.needsUpdate=true; };
 
@@ -125,6 +125,6 @@ export function hillSign(root,kit,item) {
       // Camera: net boven de kam uit, zodat de stad achter de letters ligt. In een smal beeld loopt de rij schuin weg.
       const m=Math.max(1,10**l), R=Math.max(1,(m/20)**.62), aim=Math.max(1.6,m/rowsOf(m)/2)*PITCH+1.6, W=half=half&&dt?half+(aim-half)*glide(dt,6):aim, Z=(R-1)*DOWN, low=height(0,Z+2);
       view.turn=mix(.92,.24,thin)*(1-.5*smooth(2,4,l))+.02*Math.sin(t*.13)*(t?1:0); view.tilt=.115+.10*smooth(1.8,3.6,l); const top=crest(0)+HIGH+mix(1.9,.5,smooth(0,1.5,l))+W*mix(.16,.05,smooth(1,3,l));
-      for (const s of [-1,1]) { const x=s*W*mix(.80,1,thin); view.put(x*1.03,crest(x)+1.5,2); const e=x*mix(.94,1.05,smooth(1,3,l)); view.put(e,height(e,Z)+.5,Z+1); } view.put(0,top+W*mix(.75,.42,thin)*(1-.6*smooth(2,4,l)),0); view.put(0,low-.4,Z+2); begin=false;
+      for (const s of [-1,1]) { const x=s*W*mix(.92,1,thin); view.put(x*1.03,crest(x)+1.5,2); const e=x*mix(.94,1.05,smooth(1,3,l)); view.put(e,height(e,Z)+.5,Z+1); } view.put(0,top+W*mix(.75,.42,thin)*(1-.6*smooth(2,4,l)),0); view.put(0,low-.4,Z+2); begin=false;
     } };
 }
