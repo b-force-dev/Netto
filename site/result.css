@@ -197,8 +197,8 @@
   [data-phase=done]:has(#tomorrow) #view { bottom:var(--strip) }
   [data-phase=done]:has(#tomorrow) #stage::after { content:''; position:absolute; inset:auto 0 0; height:90px; background:linear-gradient(transparent,var(--blue)); pointer-events:none }
   #tomorrow { position:absolute; left:calc(var(--panel) + 32px); right:0; bottom:0; height:var(--strip); display:grid; grid-template-columns:auto minmax(0,1fr) clamp(140px,14.5vw,215px); grid-template-areas:"guess words scene"; gap:24px; align-items:center; padding:0 0 clamp(14px,3vh,30px) }
-  #tomorrow .words { grid-area:words; display:grid; gap:9px }
-  #tomorrow h2 { font-size:clamp(21px,2vw,29px) }
+  #tomorrow .words { grid-area:words; display:grid; gap:min(9px,.9vh) }
+  #tomorrow h2 { font-size:clamp(18px,min(2vw,2.8vh),29px) }
   #tomorrow p { font-size:17px }
   #tomorrow .when .icon { width:17px; height:17px }
   #tomorrow :is(.guess button,.keep,.opener) { display:none }
@@ -228,7 +228,7 @@
   [data-phase=done].open #ask p { gap:9px; padding:14px 20px 15px; font-size:15px; line-height:1.36 }
   #ask p>strong { font-size:18px }
   .bars { font-size:14.5px; gap:3px 12px }
-  #tomorrow h2 { font-size:clamp(18px,1.65vw,23px) }
+  #tomorrow h2 { font-size:clamp(18px,min(1.65vw,2.8vh),23px) }
   #tomorrow .words { gap:6px }
   [data-phase=done] #foot button { min-height:50px; font-size:18px }
 }
