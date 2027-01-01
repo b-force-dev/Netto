@@ -1,5 +1,5 @@
 /* Tomaten in ketchup: een kas vol rijpe tomaten in de ochtendzon, en op de werkbank een flesje met precies 100 gram ketchup.
-   Alles staat in decimeters en klopt op ware grootte: naast het flesje ligt precies zoveel gram tomaat als de gok.
+   Alles staat in decimeters. Naast het flesje ligt precies zoveel gram tomaat als de gok, in gewone kleine tomaten van zo'n twintig gram: je ziet het aantal groeien.
    Past het niet meer op de bank, dan groeit buiten één reuzentomaat met de rest van het gewicht: een pompoen, een huis, een planeet. */
 import * as THREE from 'three';
 import { V, clamp, rnd } from '../worlds.js';
@@ -11,7 +11,7 @@ import { surface } from './contour.js';
 import { smooth, follow } from './diorama.js';
 import { lens, pan, paint } from './viewpoint.js';
 
-const tau=Math.PI*2, mix=(a,b,k)=>a+(b-a)*k, SUN=V(-.76,.60,.02).normalize(), FLOOR=-8.2, BACK=-74, CUT=-19.6, MOST=340, FINE=7, MID=60;
+const tau=Math.PI*2, mix=(a,b,k)=>a+(b-a)*k, SUN=V(-.76,.60,.02).normalize(), FLOOR=-8.2, BACK=-74, CUT=-19.6, MOST=315, FINE=10, MID=28, CAST=60;
 const HEX=(r,g,b)=>`vec3(${[r,g,b].map(q=>(q/255)**2.2).map(q=>q.toFixed(4)).join()})`;
 
 /* ---------- materiaal ----------
@@ -43,26 +43,26 @@ function tomato(N,M,crown=1) {
   { const n=skin.attributes.normal; for (let j=0;j<=M;j++) { const p=j*(N+1), q=p+N, w=V(n.getX(p)+n.getX(q),n.getY(p)+n.getY(q),n.getZ(p)+n.getZ(q)).normalize(); n.setXYZ(p,w.x,w.y,w.z); n.setXYZ(q,w.x,w.y,w.z); } for (let i=0;i<=N;i++) { n.setXYZ(i,0,1,0); n.setXYZ(M*(N+1)+i,0,-1,0); } }
   let vol=0; const P=skin.attributes.position, I=skin.index.array, A=V(), B=V(), C=V(); for (let i=0;i<I.length;i+=3) { A.fromBufferAttribute(P,I[i]); B.fromBufferAttribute(P,I[i+1]); C.fromBufferAttribute(P,I[i+2]); vol+=A.dot(B.cross(C))/6; }
   const L=[[skin,null,{ gloss:1 }]];
-  if (crown) { const rows=crown>1?7:3; for (let k=0;k<5;k++) { const a=k*tau/5+.3*(rnd(k*7)-.5), len=.62+.16*rnd(k*3+1), curl=.10+.22*rnd(k*5); for (const side of crown>1?[0,1]:[0]) L.push([surface(2,rows,(u,v)=>{ const w=(u-.5)*.21*Math.sin(Math.PI*Math.min(1,.16+v*.86))*(side?-1:1), r=len*v; return [r*Math.cos(a)-w*Math.sin(a),.655+.17*Math.sin(Math.min(1,v*2.2)*1.57)-.34*v*v+curl*Math.max(0,v-.55)**2*3+.035*Math.abs(u-.5),r*Math.sin(a)+w*Math.cos(a)]; },(u,v)=>v>.8?'#6f8a3a':k%2?'#3f6b2c':'#4c7a33'),null,{ gloss:.06 }]); }
+  if (crown) { const rows=crown>1?7:crown<1?2:3; for (let k=0;k<5;k++) { const a=k*tau/5+.3*(rnd(k*7)-.5), len=.62+.16*rnd(k*3+1), curl=.10+.22*rnd(k*5); for (const side of crown>1?[0,1]:[0]) L.push([surface(2,rows,(u,v)=>{ const w=(u-.5)*.21*Math.sin(Math.PI*Math.min(1,.16+v*.86))*(side?-1:1), r=len*v; return [r*Math.cos(a)-w*Math.sin(a),.655+.17*Math.sin(Math.min(1,v*2.2)*1.57)-.34*v*v+curl*Math.max(0,v-.55)**2*3+.035*Math.abs(u-.5),r*Math.sin(a)+w*Math.cos(a)]; },(u,v)=>v>.8?'#6f8a3a':k%2?'#3f6b2c':'#4c7a33'),null,{ gloss:.06 }]); }
     L.push([wire([[0,.62,0],[.02,.86,.01],[.09,1.06,.05]],crown>1?.052:.07,crown>1?7:4,crown>1?8:2),'#55803a',{ gloss:.1 }]); if (crown>1) L.push([new THREE.SphereGeometry(.078,8,6).translate(.045,.95,.03),'#6d9446',{ gloss:.1 }]); }
   const g=join(L); g.userData.vol=Math.abs(vol); return g;
 }
-const mould=slow(function* () { const out={}; out.fine=tomato(40,26,2); yield; out.mid=tomato(20,13,1); yield; out.low=tomato(11,7,1); yield; out.big=tomato(72,44,2); return out; });
-const VOL=4.05, size=g=>Math.cbrt(g/1000/VOL); // 1 gram is 1 kubieke centimeter
+const mould=slow(function* () { const out={}; out.fine=tomato(28,18,2); yield; out.mid=tomato(20,13,1); yield; out.low=tomato(9,6,.5); yield; out.big=tomato(72,44,2); return out; });
+const VOL=2.08, size=g=>Math.cbrt(g/1000/VOL); // een kwart dikker getekend dan echt, dan blijven ze goed te zien
 
 /* ---------- plek van elke tomaat ----------
    Eén voor één neergelegd op de laagste plek dicht bij de fles; zwaardere en lichtere door elkaar, zoals van de struik. */
-const mass=i=>i?[96,58,121,74,44,88,136,67][i%8]*(.86+.3*rnd(i*3+2)):71, BOTTLE=.30;
+const mass=i=>(i?[22,16,26,19,15,23,29,17][i%8]*(.9+.2*rnd(i*3+2)):20)*(1+i/62), BOTTLE=.30; // achteraan liggen de grotere
 const crowd=slow(function* () {
   const list=[], grid=new Map(), key=(x,z)=>Math.floor(x/.7)*1000+Math.floor(z/.7);
   const rest=(x,z,r,own)=>{ let y=r*.86; const gx=Math.floor(x/.7), gz=Math.floor(z/.7); for (let i=-1;i<2;i++) for (let j=-1;j<2;j++) for (const q of grid.get((gx+i)*1000+gz+j)||[]) { if (q.i>=own) continue; const d=(x-q.x)**2+(z-q.z)**2, R=(r+q.r)*.97; if (d<R*R) y=Math.max(y,q.y+Math.sqrt(R*R-d)*.90); } return y; };
   let sum=0;
   for (let i=0;i<MOST;i++) {
-    const m=mass(i), r=size(m); let best=null, low=1e9; const reach=.9+Math.sqrt(i)*.17;
+    const m=mass(i), r=size(m); let best=null, low=1e9; const reach=.45+Math.sqrt(i)*.26;
     if (!i) best=[.47,.30,r*.86]; else for (let k=0;k<70;k++) {
       const a=rnd(i*31.7+k*3.1)*tau, d=BOTTLE+r+rnd(i*17.3+k*7.7)**.7*reach, x=Math.sin(a)*d*1.35+.12, z=Math.cos(a)*d-.12; if (z>(Math.abs(x)<1.6?1.0:1.5)-r||z<-3.3+r||Math.abs(x)>7.5) continue;
-      if (Math.hypot(x,z)<BOTTLE+r) continue; const y=rest(x,z,r,i), front=z>.1&&Math.abs(x)<.42+r?9:0; if (front) continue; if (z>-.3&&Math.abs(x)<1.5&&y>.36||z>.2&&y>.8) continue; if (Math.hypot(x+2.35,z+2.0)<.62+r) continue;
-      const s=y*1.5+Math.hypot(x*.62-.1,z*.9)*.62+(z>.55?.35*(z-.55):0); if (s<low) { low=s; best=[x,z,y]; } }
+      if (Math.hypot(x,z)<BOTTLE+r) continue; const y=rest(x,z,r,i), front=z>.1&&Math.abs(x)<.42+r?9:0; if (front) continue; if (z>-.3&&Math.abs(x)<.7&&y>.5||z>.2&&y>.8) continue; if (Math.hypot(x+2.35,z+2.0)<.62+r) continue;
+      const s=y*.80+Math.hypot(x*.95-.1,z*.9)*.62+(z>.55?.35*(z-.55):0); if (s<low) { low=s; best=[x,z,y]; } }
     best??=[(rnd(i)-.5)*16,-2.5,r]; const q={ i,x:best[0],z:best[1],y:best[2],r,m,from:sum }; sum+=m; list.push(q); const id=key(q.x,q.z); (grid.get(id)||grid.set(id,[]).get(id)).push(q); if (i%40===39) yield;
   }
   let a=-.24,b=.24,h=0; for (const q of list) { a=Math.min(a,q.x-q.r); b=Math.max(b,q.x+q.r); h=Math.max(h,q.y+q.r); q.a=a; q.b=b; q.high=h; }
@@ -151,7 +151,7 @@ export function ketchup(root,kit) {
   both(mesh(bottle,bake((g,{ lathe,box })=>{ shine(lathe(g,'#d8a848',[[.128,1.075],[.134,1.08],[.134,1.215],[.126,1.235],[.05,1.243],[0,1.243]],48),.75); for (let i=0;i<40;i++) { const a=i*tau/40; shine(box(g,'#b98528',.134*Math.sin(a),1.142,.134*Math.cos(a),.006,.112,.010),.6).rotation.y=a; } }),gleam(new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.38 }),{ power:2.4,key:'dop' }))); bottle.rotation.y=-.10;
 
   // De tomaten op de bank, in drie finesses.
-  const rack=(g,n)=>{ const m=new THREE.InstancedMesh(g,wx,n); m.count=0; m.frustumCulled=false; both(m); all.add(m); m.setColorAt(0,tint.set('#fff')); return m; }, racks=[rack(M.fine,FINE),rack(M.mid,MID),rack(M.low,MOST)], TINT=['#ffffff','#ffe2cc','#f2dcd6','#ffd2b4','#fff1ea'];
+  const rack=(g,n)=>{ const m=new THREE.InstancedMesh(g,wx,n); m.count=0; m.frustumCulled=false; both(m); all.add(m); m.setColorAt(0,tint.set('#fff')); return m; }, racks=[rack(M.fine,FINE),rack(M.mid,MID),rack(M.low,CAST),rack(M.low,MOST)], TINT=['#ffffff','#ffe2cc','#f2dcd6','#ffd2b4','#fff1ea']; racks[3].castShadow=false;
   const giant=mesh(all,M.big,gleam(new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.5,fog:false }),{ juice:.75,power:.8,key:'reus' })); giant.visible=false;
   // Wolken rond de planeet.
   const cloudy=[], cp=new THREE.BufferGeometry(), NC=30; for (let i=0;i<NC;i++) { const a=i*2.4+rnd(i), y=[.02,.34,-.22][i%3]+.13*(rnd(i*3)-.5), r=Math.sqrt(1-y*y)*(1.07+.05*rnd(i*5)); cloudy.push(Math.cos(a)*r,y,Math.sin(a)*r); } cp.setAttribute('position',new THREE.Float32BufferAttribute(cloudy,3)); const cloud=new THREE.Points(cp,new THREE.PointsMaterial({ map:puff(),color:'#fffaf0',transparent:true,opacity:0,depthWrite:false,fog:false,size:1 })); cloud.frustumCulled=false; cloud.renderOrder=4; cloud.visible=false; all.add(cloud);
@@ -161,7 +161,7 @@ export function ketchup(root,kit) {
   function stand() { const r=shot.r||0, flat=!rear.visible, tall=smooth(1.05,.6,shot.wide), strip=smooth(.45,.2,shot.wide); if (!r) return; const z=flat?-30-r*(4.1+1.9*tall+8*strip):BACK-6-r*3.1; giant.position.set(flat?mix(-.10*r,-z*.105,strip)+.10*r*tall:.8,FLOOR+r*mix(.83,mix(.52,.70,strip),smooth(18,40,r)),z); cloud.position.copy(giant.position); }
   function lay(n) {
     const g=Math.min(n,C.sum); let i=0; racks.forEach(m=>{ m.count=0; });
-    for (;i<MOST;i++) { const q=C.list[i], part=Math.min(q.m,g-q.from); if (part<=1e-6) break; const m=racks[i<FINE?0:i<FINE+MID?1:2], r=size(part), full=part>=q.m;
+    for (;i<MOST;i++) { const q=C.list[i], part=Math.min(q.m,g-q.from); if (part<=1e-6) break; const m=racks[i<FINE?0:i<FINE+MID?1:i<FINE+MID+CAST?2:3], r=size(part), full=part>=q.m;
       // Een kleine tomaat ligt dichter bij de fles; de eerste kijkt naar de fles op.
       let x=q.x, z=q.z; if (!i) { const k=r/q.r; x=mix(.33,q.x,k); z=mix(.17,q.z,k); }
       const y=full?q.y:C.rest(x,z,r,i); O.position.set(x,y,z); if (!i) O.rotation.set(-.62,.75,.10,'YXZ'); else O.rotation.set(1.5*(rnd(i*3)-.5),i*2.4,1.5*(rnd(i*7)-.5)); O.scale.setScalar(r); O.updateMatrix(); m.setMatrixAt(m.count,O.matrix); m.setColorAt(m.count++,tint.set(TINT[i%5])); }
@@ -172,9 +172,9 @@ export function ketchup(root,kit) {
   function aim(n,i) {
     const strip=smooth(.45,.2,shot.wide), tall=smooth(1.05,.7,shot.wide);
     if (n<=0) { goal.look.set(mix(-.16,0,tall),.74+.42*strip,-.1); Object.assign(goal,{ turn:-.16,up:.115,w:mix(1.4,.66,strip),h:1.80 }); return; }
-    const k=Math.max(0,i-1), q=C.list[k], p=C.list[Math.max(0,k-1)], s=k?1-(1-clamp((Math.min(n,C.sum)-q.from)/q.m))**4:0, a=k?mix(p.a,q.a,s):-.24, b=k?mix(p.b,q.b,s):.28+.55*smooth(1,71,n), H=Math.max(1.28,q.high), W=(b-a)/2, tiny=1-smooth(1,60,n), big=smooth(5,9,Math.log10(n));
-    const w=Math.min(b-a+.36+.12*W,6.2), h=mix(1.62,1.46,tiny)+.50*smooth(.9,2.2,W)+1.1*smooth(2,4,W)+.9*big;
-    goal.look.set((a+b)/2*(1-smooth(1.6,3,W)),h/2-.15-.06*smooth(.4,.8,W),.35*smooth(1,4,W)); Object.assign(goal,{ turn:mix(-.10,-.16,tiny),up:mix(.13,.08,tiny)+.12*smooth(1,3,W)-.21*big,w:w*mix(1,mix(.86,.62,smooth(2,4,W)),strip),h }); goal.look.y+=strip*mix(1.2,3.6,smooth(1,3,W));
+    const k=Math.max(0,i-1), q=C.list[k], p=C.list[Math.max(0,k-1)], s=k?1-(1-clamp((Math.min(n,C.sum)-q.from)/q.m))**4:0, a=k?mix(p.a,q.a,s):-.24, b=k?mix(p.b,q.b,s):.28+.42*smooth(1,20,n), H=Math.max(1.28,q.high), W=(b-a)/2, tiny=1-smooth(1,40,n), big=smooth(5,9,Math.log10(n));
+    const w=Math.min((b-a)*1.02+.28+.10*W,6.2), h=mix(1.62,1.46,tiny)+.50*smooth(.9,2.2,W)+1.1*smooth(2,4,W)+.9*big;
+    goal.look.set((a+b)/2*(1-smooth(1.6,3,W)),h/2-.15-.06*smooth(.4,.8,W),.35*smooth(1,4,W)); Object.assign(goal,{ turn:mix(-.10,-.16,tiny),up:mix(.13,.08,tiny)+.12*smooth(1,3,W)-.21*big,w:w*mix(1,mix(.62,.52,smooth(2,4,W)),strip),h }); goal.look.y+=strip*mix(.5,3.0,smooth(1,3,W))+.42*tall*(1-strip)*smooth(.6,2.2,W);
   }
   return {
     width:4,height:4,dir:[0,.1,1],look:[0,0,0],halo:'#ffdf9a',

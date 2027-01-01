@@ -9,7 +9,7 @@ import { changed, view } from './float.js';
 export function show(message) {
   const options = settings(), me = account();
   const switches = [
-    ['motion', t('Animaties', 'Animations'), t('Beweging in beelden en pagina’s.', 'Movement in pictures and pages.')],
+    ['motion', t('Animaties', 'Animations'), t('Beweging in beelden en pagina’s.', 'Movement in pictures and on pages.')],
     ['worlds', t('3D-beelden', '3D pictures'), t('Uit: een foto bij elke vraag.', 'Off: a still picture for each question.')],
     ['calculator', t('Rekenmachine', 'Calculator'), t('Rechtsonder tijdens het spelen.', 'At the bottom right while you play.')],
     ['keys', t('Cijfers op het scherm', 'Number keys on screen'), t('Handig op een aanraakscherm.', 'Handy on a touchscreen.')],
@@ -38,7 +38,7 @@ export function show(message) {
       clearProgress();
       // Een spel dat openstaat, begint ook opnieuw.
       if (document.body.classList.contains('playing')) location.reload();
-      else { changed('account'); show(t('Je voortgang is gewist.', 'Your progress is cleared.')); }
+      else { changed('account'); show(t('Je voortgang is gewist.', 'Your progress has been cleared.')); }
       return null;
     },
   });

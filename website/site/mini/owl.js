@@ -1,4 +1,5 @@
-// Een Amerikaanse oehoe op een tak in de nacht. Hoe verder je gokt, hoe verder weg de muis op haar takje staat, en hoe verder de kop draait.
+// Een Amerikaanse oehoe op een tak in de nacht. Hoe verder je gokt, hoe verder de muis op haar takje langs het hek de heuvel op staat, en hoe verder de kop draait.
+// Aan de paaltjes en de sparren zie je de afstand.
 import * as THREE from 'three';
 import { Clay, join, orb, wire, noise } from '../clay.js';
 import { bake } from '../craft.js';
@@ -80,11 +81,11 @@ function face() {
 const talons=()=>{ const L=[]; for (const s of [-1,1]) { L.push([orb(s*.22,.2,.12,.115,.19,.12,[.1,0,0],14),'#ecd3aa']); for (let i=0;i<3;i++) { const x=s*.22+(i-1)*.085; L.push([wire([[x*.98,.1,.16],[x,.09,.27],[x+(i-1)*.012,.02,.345],[x+(i-1)*.014,-.08,.35]],.034,8,14),'#d9b685'],[wire([[x+(i-1)*.014,-.07,.352],[x+(i-1)*.015,-.14,.345],[x+(i-1)*.015,-.2,.31]],.019,7,8),'#2a2030',{ gloss:.8 }]); } } return join(L); };
 function bough() {
   const c=new Clay('#6f4a3f',.09), bark=(x,y,z)=>(noise(x*1.9,y*9,z*9)-.5)*.075+(noise(x*4,y*17+3,z*17)-.5)*.04;
-  c.tube([[-3.3,-.42,-.12],[-2.1,-.24,.02],[-.8,-.2,.12],[.6,-.19,.12],[1.15,-.1,.04],[1.55,.1,-.06]],[.3,.27,.24,.215,.17,.1]).tube([[-1.55,-.22,.06],[-2.0,.25,-.12],[-2.55,.52,-.2]],[.12,.08,.045]).tube([[.95,-.14,.08],[1.2,-.4,.2],[1.5,-.5,.24]],[.1,.065,.035]).ball([-1.1,-.12,.24],[.12,.1,.08],{k:.06}).rough(bark);
+  c.tube([[-3.3,-.42,-.12],[-2.1,-.24,.02],[-.8,-.2,.12],[.5,-.19,.12],[1.15,-.10,.03],[1.72,.10,-.08]],[.3,.27,.24,.215,.16,.085]).tube([[-1.55,-.22,.06],[-2.0,.25,-.12],[-2.55,.52,-.2]],[.12,.08,.045]).ball([-1.1,-.12,.24],[.12,.1,.08],{k:.06}).rough(bark);
   for (let i=0;i<14;i++) c.paint([-3+.45*i,.02,.05],[.35,.12,.3],i%3?'#8d6354':'#54708a',{soft:1,power:.42});
   const L=[[c.build({ cell:.045,box:[-3.7,-.85,-.55,2.95,.75,.55],shade:.8 })]];
   const leaf=(x,y,z,a,s,color)=>{ const g=quill((u,v)=>v<.12?.75:1,.8); g.deleteAttribute('color'); g.applyMatrix4(new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(.5,a*.4,a)),V(s*.62,s,s))); L.push([g,color]); };
-  [[-2.55,.52,-.2,2.2,.42],[-2.42,.5,-.16,-2.6,.36],[-2.25,.4,-.12,3.0,.34],[1.53,.12,-.05,2.0,.36],[1.44,.07,-.03,2.9,.32],[1.5,-.5,.24,1.3,.34],[1.42,-.48,.26,.4,.3]].forEach(([x,y,z,a,s],i)=>leaf(x,y,z,a,s,i%2?'#5f8f6a':'#79a86f'));
+  [[-2.55,.52,-.2,2.2,.42],[-2.42,.5,-.16,-2.6,.36],[-2.25,.4,-.12,3.0,.34],[1.72,.12,-.07,2.0,.4],[1.60,.06,-.03,2.9,.36]].forEach(([x,y,z,a,s],i)=>leaf(x,y,z,a,s,i%2?'#5f8f6a':'#79a86f'));
   return join(L);
 }
 const mouse=()=>{
@@ -96,21 +97,26 @@ const mouse=()=>{
 const twig=()=>bake((g,{ curve })=>{ curve(g,'#a47455',[[-.5,.02,.12],[-.15,.045,.05],[.2,.03,.02],[.62,.06,-.1]],.03); curve(g,'#a47455',[[.2,.03,.02],[.4,.1,.12],[.55,.13,.2]],.017); });
 const pine=k=>bake((g,{ mesh,rod })=>{ rod(g,'#3b2f6d',[0,0,0],[0,1.2,0],.07); for (let i=0;i<5;i++) mesh(g,new THREE.ConeGeometry(.78-.13*i,.95,9,1),i%2?'#3f3f8f':'#383786',0,.95+i*.52,0).rotation.y=i+k; });
 
+// Het pad slingert van onder de tak de heuvel op; s: eenheden langs het pad.
+const PATH=new THREE.CatmullRomCurve3([V(1.55,0,1.9),V(1.95,0,.2),V(2.75,0,-4),V(3.1,0,-10),V(3.0,0,-16),V(4.9,0,-24),V(5.2,0,-34),V(8.4,0,-48),V(8.0,0,-62),V(11.5,0,-80)]), TRAIL=Array.from({ length:61 },(_,i)=>PATH.getPointAt(i/60));
+const off=(x,z)=>TRAIL.reduce((d,p)=>Math.min(d,Math.hypot(p.x-x,p.z-z)),99);
+const post=()=>bake((g,{ rod,ball,box })=>{ rod(g,'#8b74c4',[0,-.2,0],[0,.92,0],.085); ball(g,'#e6dcff',0,.93,0,.10,.05,.10); });
+
 let shapes;
 export function owl(root,kit,item) {
   mood(root,{ sky:1.2,key:2.5,rim:3.3,skyColor:'#cfd2ff',groundColor:'#4b3a86',keyColor:'#ffe9cd',rimColor:'#a9b8ff',from:[-3.5,6,8] });
-  if (!shapes) { const b=trunk(), h=skullForm(); shapes={ b,h,body:join([[b.build({ cell:.055,box:[-.85,.0,-.7,.85,2.1,.7],shade:.7 })]]),head:join([[h.build({ cell:.05,box:[-.75,-.6,-.65,.75,.65,.6],shade:.6 })]]),face:face(),feet:talons(),bough:bough(),mouse:mouse(),twig:twig(),pine:pine(0) }; }
+  if (!shapes) { const b=trunk(), h=skullForm(); shapes={ b,h,body:join([[b.build({ cell:.055,box:[-.85,.0,-.7,.85,2.1,.7],shade:.7 })]]),head:join([[h.build({ cell:.05,box:[-.75,-.6,-.65,.75,.65,.6],shade:.6 })]]),face:face(),feet:talons(),bough:bough(),mouse:mouse(),twig:twig(),pine:pine(0),post:post() }; }
   const plain=matte(), feather=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.8,side:THREE.DoubleSide });
   // Maan met zachte vlekken en een paar sterren.
-  const moon=kit.group(root,-2.16,2.2,-5.5), disc=kit.mesh(moon,new THREE.CircleGeometry(1.75,64),new THREE.MeshBasicMaterial({ color:'#ffdc9c' }));
+  const moon=kit.group(root,-14.5,11.6,-92), disc=kit.mesh(moon,new THREE.CircleGeometry(1.75,64),new THREE.MeshBasicMaterial({ color:'#ffdc9c' }));
   for (const [x,y,r] of [[-.5,.45,.42],[.35,.7,.26],[.55,-.2,.36],[-.35,-.6,.3],[.1,.1,.2],[-.95,-.15,.2]]) kit.mesh(moon,new THREE.CircleGeometry(r,28),new THREE.MeshBasicMaterial({ color:'#e8b970',transparent:true,opacity:.6 }),x,y,.01);
-  const shine=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),color:'#ffdf9a',transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false })); shine.position.z=-1; shine.scale.set(8.5,8.5,1); moon.add(shine); moon.scale.setScalar(.92); disc.renderOrder=0;
-  kit.batch(root,new THREE.SphereGeometry(1,6,4),kit.flat('#fff4da'),70).update(70,(o,i)=>{ o.position.set((rnd(i*3)-.5)*22,-.5+7.5*rnd(i*5),-13); if (Math.hypot(o.position.x+4.2,o.position.y-3.4)<3.6) o.position.y=-9; o.scale.setScalar(.018+.035*rnd(i*7)); });
+  const shine=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),color:'#ffdf9a',transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false })); shine.position.z=-1; shine.scale.set(8.5,8.5,1); moon.add(shine); moon.scale.setScalar(4.95); disc.renderOrder=0;
+  kit.batch(root,new THREE.SphereGeometry(1,6,4),kit.flat('#fff4da'),70).update(70,(o,i)=>{ o.position.set((rnd(i*3)-.5)*100,4+28*rnd(i*5),-110); if (Math.hypot(o.position.x+17,o.position.y-13)<13) o.position.y=-9; o.scale.setScalar(.08+.15*rnd(i*7)); });
   // Bosgrond die naar achteren oploopt.
-  const wood=kit.group(root), a=new THREE.Color('#4a3aa6'), b=new THREE.Color('#6b57c4'), tone=new THREE.Color(), rise=z=>-2.95+.088*Math.max(0,2-z), floor=(x,z)=>rise(z)+.16*noise(x*.6+3,1,z*.6);
-  ground(wood,{ rx:13,rz:19,fade:.5,rings:50,height:(x,z)=>floor(x,z),color:(x,z)=>tone.copy(a).lerp(b,noise(x*.8,2,z*.8)) });
-  const far=[]; for (let i=0;i<46;i++) { const x=(rnd(i*3)-.5)*24, z=-9-7*rnd(i*7); far.push([x,z,i]); }
-  kit.batch(wood,shapes.pine,plain,far.length).update(far.length,(o,i)=>{ const [x,z,k]=far[i]; o.position.set(x,floor(x,z)-.1,z); if (x>.8&&x<5.2&&z>-15.5) o.position.y=-30; o.rotation.y=k; o.scale.setScalar(.75+.5*rnd(k)); return ['#ffffff','#dcd8ff','#c4c2f4'][k%3]; });
+  const wood=kit.group(root), a=new THREE.Color('#4a3aa6'), b=new THREE.Color('#6b57c4'), tone=new THREE.Color(), rise=z=>-3.05+.044*(2-z+Math.hypot(2-z,5))-.00018*Math.max(0,-20-z)**2, floor=(x,z)=>rise(z)+.16*noise(x*.6+3,1,z*.6);
+  ground(wood,{ rx:70,rz:96,fade:.30,rings:90,sides:96,height:(x,z)=>floor(x,z),color:(x,z)=>tone.copy(a).lerp(b,noise(x*.8,2,z*.8)) });
+  const far=[]; for (let i=0;i<150;i++) { const q=i<46?0:rnd(i*7), z=i<46?-9-7*rnd(i*7):-18-62*q, x=(rnd(i*3)-.5)*(i<46?24:30+75*q); if (off(x,z)>(i<46?1.9:2.6)) far.push([x,z,i]); }
+  kit.batch(wood,shapes.pine,plain,far.length).update(far.length,(o,i)=>{ const [x,z,k]=far[i]; o.position.set(x,floor(x,z)-.1,z); o.rotation.y=k; o.scale.setScalar((.75+.5*rnd(k))*(k<46?1:1.35)); return ['#ffffff','#dcd8ff','#c4c2f4'][k%3]; });
 
   const perch=kit.group(root,-.35,-1.45,0); kit.mesh(perch,shapes.bough,plain);
   const bird=kit.group(perch,0,.02,.0); bird.scale.setScalar(1.24); bird.rotation.y=.1;
@@ -130,18 +136,22 @@ export function owl(root,kit,item) {
 
   const prey=kit.group(root), stick=kit.mesh(prey,shapes.twig,plain), nib=kit.mesh(prey,shapes.mouse,plain,0,.05,0); nib.rotation.y=-2.05; stick.scale.setScalar(1.05);
   const patch=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({ map:glowTexture(),color:'#a79bff',transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending })); patch.position.y=.04; patch.scale.set(3.4,1,2.6); patch.renderOrder=1; prey.add(patch);
-  const path=new THREE.CatmullRomCurve3([V(1.5,0,1.7),V(2.05,0,.2),V(2.75,0,-3),V(3.6,0,-8),V(4.5,0,-14)]), idle=item.signs?.62:0, spot=V();
+  // Een hek langs het pad: paaltjes op gelijke afstand met twee latten ertussen.
+  const POSTS=34, fence=Array.from({ length:POSTS },(_,i)=>{ const s=.012+.985*i/(POSTS-1), p=PATH.getPointAt(s), d=PATH.getTangentAt(s); return V(p.x-d.z*1.25,0,p.z+d.x*1.25); }).map(p=>(p.y=floor(p.x,p.z),p));
+  kit.batch(wood,shapes.post,plain,POSTS).update(POSTS,(o,i)=>{ o.position.copy(fence[i]); o.rotation.set(.08*(rnd(i)-.5),i,.10*(rnd(i+5)-.5)); o.scale.setScalar(.9+.15*rnd(i*3)); return '#ffffff'; });
+  kit.batch(wood,new THREE.BoxGeometry(.045,.10,1),kit.flat('#a793dc'),POSTS*2).update(POSTS*2-2,(o,i)=>{ const a=fence[i>>1], b=fence[(i>>1)+1], y=i%2?.66:.34; o.position.copy(a).lerp(b,.5); o.position.y+=y; o.lookAt(b.x,b.y+y,b.z); o.scale.set(1,1,a.distanceTo(b)); });
+  const way=n=>.012+.96*n**.8/(n**.8+130), idle=item.signs?way(18):0, spot=V();
   let want=idle, now=idle, seen=item.signs?1:0, show=seen, first=true;
   return {
     height:6.3,width:5.3,dir:[.5,1.35,10],look:[0,-.15,0],halo:'#a08bff',
-    set(n) { want=n?.03+.97*n/(n+34):idle; show=n||item.signs?1:0; if (n&&!seen) now=want; },
+    set(n) { want=n?way(n):idle; show=n||item.signs?1:0; if (n&&!seen) now=want; },
     update(t,dt) {
       const k=first?1:glide(dt,3.6); first=false;
       now+=(want-now)*k; seen+=(show-seen)*k;
-      path.getPoint(now,spot); prey.visible=seen>.02; prey.position.set(spot.x,floor(spot.x,spot.z)-.02,spot.z); prey.scale.setScalar(Math.max(.01,seen)*(1.32-.32*now));
+      PATH.getPointAt(now,spot); const turn=Math.min(1,1.35*Math.sqrt(now)), deep=Math.max(0,-4-spot.z); prey.visible=seen>.02; prey.position.set(spot.x,floor(spot.x,spot.z)-.02,spot.z); prey.scale.setScalar(Math.max(.01,seen)*(1.45+.050*deep));
       nib.position.y=.05+.012*Math.abs(Math.sin(t*3)); nib.rotation.y=-2.05+.12*Math.sin(t*.8);
-      const yaw=seen*(.4+.68*now), pitch=seen*(.34-.36*now);
-      head.rotation.set(pitch+.02*Math.sin(t*.7),yaw+.05*Math.sin(t*.45)*(1-.6*seen),.06*Math.sin(t*.33)+.1*seen*(1-now),'YXZ');
+      const yaw=seen*(.4+.68*turn), pitch=seen*(.34-.36*turn);
+      head.rotation.set(pitch+.02*Math.sin(t*.7),yaw+.05*Math.sin(t*.45)*(1-.6*seen),.06*Math.sin(t*.33)+.1*seen*(1-turn),'YXZ');
       const breath=.006*Math.sin(t*1.4); bird.scale.set(1.24*(1+breath),1.24,1.24*(1+breath));
     },
   };

@@ -118,6 +118,16 @@ const tonearm=()=>bake((g,{curve,box,disc,rod,group,ball})=>{
   shine(curve(head,metal,[[.14,.02,.4],[.3,.03,.44],[.42,.09,.47]],.022),1); ball(head,metal,.42,.09,.47,.028);
 });
 
+/* Vegen die de snelheid laten zien: lichte banen die met de plaat meedraaien. Hun lengte is de weg van een vast moment, dus elke toer erbij maakt ze langer. */
+function streaks(u) {
+  return new THREE.Mesh(new THREE.RingGeometry(1.34,3.5,150,1).rotateX(-Math.PI/2),new THREE.ShaderMaterial({ transparent:true,depthWrite:false,side:2,uniforms:u,vertexShader:'varying vec2 p; void main(){ p=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader:`varying vec2 p; uniform float turn, reach, show, tail; uniform vec2 snail; float h(float n){ return fract(sin(n*12.9898)*43758.5453); }
+      void main(){ float r=length(p), a=-atan(p.y,p.x), q=(r-1.34)*6.4, id=floor(q), f=fract(q), s=0.; for (int i=0; i<2; i++) { float k=id+17.*float(i), L=min(6.1,reach*(.45+1.1*h(k+3.))), b=mod(a+turn-h(k)*6.2832,6.2832); s=max(s,(1.-smoothstep(0.,1.,b/L))*smoothstep(0.,.05,b)*(.35+.65*h(k+7.))); }
+        float edge=smoothstep(.0,.25,f)*smoothstep(1.,.55,f)*smoothstep(3.05,2.6,r); float b=mod(a+snail.x,6.2832), d=(r-snail.y)/.30, own=(1.-smoothstep(.2,1.,b/min(6.1,reach*1.5+.01)))*smoothstep(.0,.12,b)*exp(-d*d)*(.55+.45*sin(r*34.))*tail; gl_FragColor=vec4(1.,.93,.76,max(s*edge,own)*show);
+        #include <colorspace_fragment>
+      }` }));
+}
+
 let shapes;
 const U=1/.035, STAND=3.11, LEAVE=5.25, ORBIT=7.2; // U: eenheden per meter; STAND: hoogte van het dek boven het dressoir; LEAVE en ORBIT: vanaf welke macht van tien de plaat boven de wijk en boven de aarde vliegt
 export function turntable(root,kit) {
@@ -133,6 +143,7 @@ export function turntable(root,kit) {
   const shade=blot(body,1,1,'#120a18',.6,.38); shade.position.set(MID[0],.385,MID[1]);
   const u={ art:{ value:shapes.art },smear:{ value:0 },turn:{ value:0 },warp:{ value:0 },roll:{ value:0 } }, tilt=group(root), record=shadow(mesh(tilt,shapes.disc,vinyl(u))); record.frustumCulled=false;
   const clip=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.5,transparent:true }), hub=mesh(tilt,shapes.adapter,clip), haze=mesh(tilt,new THREE.RingGeometry(.09,HOLE,48).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ color:'#c9952c',roughness:.6,transparent:true,depthWrite:false }),0,-.005,0);
+  const dash={ turn:{ value:0 },reach:{ value:0 },show:{ value:0 },tail:{ value:0 },snail:{ value:new THREE.Vector2() } }, veeg=streaks(dash); veeg.position.y=.05; veeg.renderOrder=3; tilt.add(veeg);
   const arm=group(body,PIVOT.x,PIVOT.y-.2,PIVOT.z), swing=group(arm); shadow(mesh(swing,shapes.arm,paint)); swing.rotation.order='YXZ';
   const drop=blot(body,.16,.5,'#0a0510',.5,TOP+.03), slak=group(root), crawl=shadow(mesh(slak,snail(),matte({ roughness:.6 }))); 
   const out=suburb(root,kit), space=heaven(root,kit,{ uTime:out.u.uTime,uGrit:out.u.uGrit }), see=lens(scene,{},{ near:.5,far:2400,room:.96 }), REST=.065, ON=-.485, OFF=.2, P=V(); // stand van de arm: in de steun, op de plaat, weggeslingerd
@@ -152,6 +163,7 @@ export function turntable(root,kit) {
       inside.visible=body.visible=!away; out.all.visible=away&&!far; space.all.visible=far; lamp.color.set(away?'#ffd0a0':'#ffcf94'); hemi.intensity=away?1.25:.95; glow.visible=!away;
       if (away) { tilt.position.set(.25*Math.sin(t*.9),.18*Math.sin(t*1.3),0); tilt.rotation.set(.10+.07*Math.sin(t*1.1),0,-.16+.07*Math.cos(t*.9)); }
       else { tilt.position.set(MID[0],up,MID[1]); tilt.rotation.set(lean*Math.sin(beat)*(1-.6*smooth(4.1,5,wild))+.34*smooth(4.1,5,wild),0,lean*Math.cos(beat)); }
+      dash.turn.value=angle; dash.reach.value=pace*.021; dash.show.value=on*(away?0:.85*smooth(.15,1.2,wild)); veeg.visible=dash.show.value>.01;
       hub.rotation.y=-angle; const soft=smooth(.7,2.6,u.smear.value); clip.opacity=1-soft; hub.visible=soft<.99; haze.material.opacity=.62*soft; haze.visible=soft>.01;
       const ring=smooth(4.4,5.2,wild); lights.update(ring>.01?14:0,(o,i)=>{ const a=i/14*tau+t*1.5; o.position.set(Math.cos(a)*(R+.02),0,Math.sin(a)*(R+.02)); o.scale.setScalar(ring*(.8+.35*Math.sin(t*6+i*2.1))); return i%2?'#ffcf6a':'#ff7a4a'; });
       shade.scale.set(R*(1.08+.16*lift),1,R*(1.08+.16*lift)); shade.material.opacity=.7-.4*lift;
@@ -160,17 +172,17 @@ export function turntable(root,kit) {
       const hop=shake*(.16*Math.abs(Math.sin(beat*.8))+.05*Math.abs(Math.sin(beat*2.1))), over=smooth(REST-.1,ON+.05,yaw), rise=want?.075+hop+.22*gone+.1*shake:.085;
       swing.rotation.set(-rise+.075,yaw,.25*gone*Math.sin(beat*.6)); drop.position.set(PIVOT.x+Math.sin(yaw)*ARM,TOP+.03,PIVOT.z+Math.cos(yaw)*ARM); drop.rotation.y=yaw; drop.material.opacity=.5*over*(1-gone)/(1+hop*9);
       body.position.set(.035*shake*shake*Math.sin(t*31),.02*shake*shake*Math.sin(t*37),0); body.rotation.z=.006*shake*shake*Math.sin(t*23);
-      /* De slak kruipt met de draairichting mee en is dus sneller dan de naald. Gaat het hem te hard, dan zit hij liever op de hoek van het dek. */
-      const ride=on*(1-smooth(.80,1.12,wild)); if (ride<.02) walk=.1; walk=(walk+(pace+1.6)/60*tau*dt)%tau; const wx=MID[0]+Math.cos(walk)*1.80, wz=MID[1]+Math.sin(walk)*1.80, spin=smooth(2.2,2.9,wild);
+      /* De slak kruipt met de draairichting mee en is dus sneller dan de naald. Hoe harder het gaat, hoe verder hij naar de rand glijdt: kop naar het midden, lijf uitgerekt naar buiten, tot hij ten slotte loslaat. */
+      const ride=on, flee=smooth(.55,2.45,wild); walk=(walk+(pace+1.6*(1-flee))/60*tau*dt)%tau; const grip=mix(1.80,2.62,flee), wx=MID[0]+Math.cos(walk)*grip, wz=MID[1]+Math.sin(walk)*grip, spin=smooth(2.45,3.0,wild); dash.snail.value.set(walk,grip+.25*flee); dash.tail.value=1-spin;
       // Alles wat los ligt, tilt op en draait mee; elk ding heeft zijn eigen beurt.
-      sweep+=dt*(away?.5:mix(.8,2.6,smooth(2.4,5,wild))); attic.blow.uTime.value=t; attic.blow.uBlow.value=smooth(2.2,3.9,wild)*(1+.06*Math.sin(t*5));
+      sweep+=dt*(away?.5:mix(.8,2.6,smooth(2.4,5,wild))); attic.blow.uTime.value=t; attic.blow.uBlow.value=(.55*smooth(.5,2.9,wild)+.45*smooth(2.2,3.9,wild))*(1+.06*Math.sin(t*5));
       swarm.scale.setScalar(U); swarm.position.y=away?0:-STAND;
       attic.fly.forEach((m,i)=>{ const [,at,turn,size,layer,from]=LOOSE[i], f=away?1:smooth(from,from+.75,wild), a=(sweep+i/LOOSE.length*tau)%tau;
-        if (!f) { m.position.set(...at); m.rotation.set(...turn); m.scale.setScalar(1); return; }
+        m.castShadow=Math.abs(at[0])<.6&&i<9&&i!==1&&i!==2; if (!f) { m.position.set(...at); m.rotation.set(...turn); m.scale.setScalar(1); return; }
         // Een kringloop achter de plaat langs, zodat die vrij blijft.
         if (away) P.set(Math.cos(a)*.27,.035+.045*layer+.010*Math.sin(t*1.3+i),Math.sin(a)*.12-.27); else P.set(Math.cos(a)*.56,.21+.135*layer+.02*Math.sin(t*2.3+i),Math.sin(a)*.24-.44);
         m.position.set(...at).lerp(P,f); m.position.y+=.12*Math.sin(f*Math.PI); m.scale.setScalar(mix(1,size,f)*(away?.27:1)); m.rotation.set(turn[0]*(1-f)+f*(.5+.7*Math.sin(t*1.4+i)),turn[1]-a*f,turn[2]*(1-f)+f*.7*Math.cos(t*1.7+i*2)); });
-      slak.visible=!away; slak.position.set(mix(-3.45,wx,ride),mix(.075,TOP+.012,smooth(.0,.35,ride)),mix(2.75,wz,ride)); slak.rotation.set(0,mix(-.55,-walk-Math.PI/2,ride),0); if (spin>0) { const a=2.4+sweep*1.1; slak.position.lerp(P.set(Math.cos(a)*9.2,5.2+.5*Math.sin(t*2),Math.sin(a)*5-6),spin); slak.rotation.set(.6*spin*Math.sin(t*2),-a-Math.PI/2,.5*spin*Math.cos(t*1.6)); } crawl.scale.set(1.24*(1+.05*Math.sin(t*2.2)),1.24,1.24);
+      slak.visible=!away; slak.position.set(mix(-3.45,wx,ride),mix(.075,TOP+.012,smooth(.0,.35,ride)),mix(2.75,wz,ride)); slak.rotation.set(0,mix(-.55,-walk-Math.PI/2-Math.PI/2*flee,ride),0); crawl.rotation.set(0,0,-.62*flee*ride+.10*flee*Math.sin(t*9)*ride); crawl.position.y=.42*flee*ride; if (spin>0) { const a=2.4+sweep*1.1; slak.position.lerp(P.set(Math.cos(a)*9.2,5.2+.5*Math.sin(t*2),Math.sin(a)*5-6),spin); slak.rotation.set(.6*spin*Math.sin(t*2),-a-Math.PI/2,.5*spin*Math.cos(t*1.6)); } crawl.rotation.z*=1-spin; { const k=flee*ride*(1-spin); const q=1.24+.34*on; crawl.scale.set(q*(1+.05*Math.sin(t*2.2)+.42*k),q*(1-.14*k),q*(1-.10*k)); }
       if (away) {
         // Boven de wijk: hoe gekker de gok, hoe kleiner de huizen.
         const g=mix(1.75,.62,high), low=-mix(9.5,11.5,high), X=2.2, Z=-9; out.u.uTime.value=t; out.u.uHigh.value=high; out.town.scale.setScalar(g); out.town.position.set(X,low,Z-2.1*g); out.beam.position.set(X,low+1.3*g,Z); out.beam.scale.y=Math.hypot(low+1.3*g,X,Z); out.beam.material.uniforms.uLow.value=.55*g; out.beam.material.uniforms.uWide.value=2.1; out.beam.quaternion.setFromUnitVectors(P.set(0,1,0),V(-X,-low-1.3*g,-Z).normalize()); out.moon.position.set(44,14,-150); out.moon.scale.setScalar(9);
@@ -179,7 +191,7 @@ export function turntable(root,kit) {
       // Kijker: van boven op de plaat, met de kamer erachter.
       see.used=0; const thin=smooth(.85,.45,see.wide);
       if (away) { see.turn=.10*Math.sin(t*.2); see.tilt=.21; const w=mix(4.8,3.0,thin); see.put(-w,0,0); see.put(w,0,0); see.put(0,5.0,-1); see.put(0,-4.8,-1.5); }
-      else { const wide=smooth(2.5,3.6,wild)*(1-.4*thin); see.turn=.16+.03*Math.sin(t*.16); see.tilt=mix(.33,.42,thin)-.05*wide; const l=mix(5.0,3.5,thin), r=mix(5.0,2.7,thin); see.put(-l-3*wide,-2.4,3.7); see.put(r+3*wide,-2.4,3.7); see.put(-l+.4,.4,-3.4); see.put(r-.4,.4,-3.4); see.put(0,mix(5.4,2.4,thin)+5.4*wide+.6*smooth(4.3,5.2,wild),-4); }
+      else { const wide=smooth(2.5,3.6,wild)*(1-.4*thin); see.turn=.16+.03*Math.sin(t*.16); see.tilt=mix(.33,.42,thin)+.15*on-.17*wide; const near=on*(1-wide), l=mix(5.0,3.5,thin)-mix(.9,.35,thin)*near, r=mix(5.0,2.7,thin)-mix(.9,.25,thin)*near, low=-2.4+1.5*near; see.put(-l-3*wide,low,3.7); see.put(r+3*wide,low,3.7); see.put(-l+.4,.4,-3.4); see.put(r-.4,.4,-3.4); see.put(0,mix(5.4,2.4,thin)+5.4*wide+.6*smooth(4.3,5.2,wild),-4); }
     },
   };
 }

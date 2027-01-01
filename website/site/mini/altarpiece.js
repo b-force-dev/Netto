@@ -1,7 +1,6 @@
-// Het oude altaarstuk zelf: het geschilderde doek, de gouden lijsten, de altaartafel en de kandelaars. De kerk staat in nightchurch.js.
+// Het oude altaarstuk zelf: het geschilderde doeken de gouden lijsten. De diefstal staat in heist.js.
 import * as THREE from 'three';
 import { rnd } from '../worlds.js';
-import { bake } from '../craft.js';
 import { slow } from '../slow.js';
 import { tau } from './kit.js';
 
@@ -86,7 +85,3 @@ export function gilt(w,h,t=.1,fine=true) {
   for (let s=0; s<4; s++) for (let i=0; i<n; i++) { const b=pos.length/3; for (const e of [0,1]) for (const j of [i,i+1]) { const [o,z]=pro[j], c=[[-1,-1],[1,-1],[1,1],[-1,1]][(s+e)%4]; pos.push(c[0]*(w/2+o),c[1]*(h/2+o),z); } idx.push(b,b+1,b+2,b+1,b+3,b+2); }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
-// Altaartafel van steen met een linnen kleed, en twee koperen kandelaars met kaarsen.
-export const table=()=>bake((g,{ box,curve })=>{ box(g,'#cfc6b4',0,.62,0,5.3,1.24,1.15,.03); for (const x of [-1.72,0,1.72]) { box(g,'#b5ab98',x,.62,.565,1.45,.86,.04,.02); box(g,'#dcd4c4',x,.62,.58,1.25,.68,.04,.02); } box(g,'#dcd4c4',0,.07,0,5.55,.14,1.4,.03); box(g,'#e6dfd0',0,1.29,0,5.6,.13,1.4,.03); box(g,'#fbf7ee',0,1.375,.02,5.0,.035,1.42,.015); box(g,'#fbf7ee',0,1.2,.725,5.0,.36,.025,.01); for (let i=0; i<26; i++) box(g,'#efe6d2',-2.4+i*.192,1.0,.727,.11,.10,.012); });
-export const steps=()=>bake((g,{ box })=>{ box(g,'#c9bfae',0,.14,.55,8.4,.28,4.4,.03); box(g,'#d6ccba',0,.40,.25,7.2,.28,3.2,.03); });
-export const candle=()=>bake((g,{ lathe })=>{ lathe(g,'#c08f3c',[[.2,0],[.2,.04],[.07,.1],[.05,.3],[.09,.36],[.05,.42],[.05,.66],[.14,.72],[.14,.76],[.0,.77]],20); lathe(g,'#f6ecd2',[[.055,.76],[.055,1.38],[.02,1.41],[0,1.41]],14); });

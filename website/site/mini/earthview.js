@@ -20,9 +20,10 @@ export const air=(sun,{ low=[186,208,222],warm=[246,232,204],mid=[112,170,216],t
   // v = van oog naar punt in meters, h = hoogte van het oog. Hoog in de lucht is de nevel dunner.
   vec3 misty(vec3 c,vec3 v,float h){ float t=length(v); float k=t/(15000.+7.*clamp(h,0.,20000.)); return mix(c,haze(v/t),1.-exp(-k-k*k)); }\n`;
 
-export function planet(root,u,{ glsl,soil,at:[lat,lon],night=0 }) {
+/* Met near erbij komt er een tweede, lichtere lucht voor een oog lager dan 600 meter: zelfde plaatje, zonder alles wat je pas van hoog ziet. near(true) kiest die. */
+export function planet(root,u,{ glsl,soil,at:[lat,lon],night=0,near=false }) {
   const f=lat*Math.PI/180, l=lon*Math.PI/180, up=[Math.cos(f)*Math.cos(l),Math.cos(f)*Math.sin(l),Math.sin(f)], east=[-Math.sin(l),Math.cos(l),0], south=[Math.sin(f)*Math.cos(l),Math.sin(f)*Math.sin(l),-Math.cos(f)];
-  const m=dome(root,`uniform sampler2D world; ${glsl}\n${soil}
+  const full=`uniform sampler2D world; ${glsl}\n${soil}
     float veil(vec2 p){ float a=texture2D(grain,p).r*.55+texture2D(grain,p*2.7+.31).g*.28+texture2D(grain,p*7.1+.7).r*.17; return a; }
     vec3 heaven(vec3 d){ vec3 cam=(cameraPosition-origin)/unit, P=vec3(cam.x/R,1.+cam.y/R,cam.z/R); float C=max(cam.y,.3)/R*(2.+cam.y/R)+dot(cam.xz/R,cam.xz/R), q=C/(1.+sqrt(1.+C)), h=q*R, dip=sqrt(1.-1./((1.+q)*(1.+q))), e=dot(d,normalize(P))+dip, high=smoothstep(9e3,9e4,h), rise=smoothstep(3e3,2.6e4,h);
       vec3 c=heaven(d,max(e,0.)); c=mix(c,mix(haze(d),hex(22.,58.,138.),smoothstep(.0,.22,e)),rise*.75); float s=toward(d), disc=dot(d,SUN);
@@ -30,10 +31,16 @@ export function planet(root,u,{ glsl,soil,at:[lat,lon],night=0 }) {
       vec2 cl=vec2(atan(d.x,-d.z)*1.1,e*3.2)+vec2(time*.0009,0.); float n=texture2D(grain,cl*vec2(.42,.9)+.13).r*.6+texture2D(grain,cl*vec2(1.3,2.2)+.4).g*.28+texture2D(grain,cl*vec2(3.7,5.1)).r*.12, lit=texture2D(grain,(cl+vec2(-.03,.05))*vec2(.42,.9)+.13).r;
       float k=smoothstep(.50,.60,n-.16*smoothstep(.16,.46,e))*smoothstep(.0,.05,e)*(1.-rise); c=mix(c,mix(hex(172.,190.,212.),hex(255.,252.,244.),smoothstep(.12,-.10,lit-n+.02)),k*.88);
       c+=hex(255.,236.,196.)*(pow(max(disc,0.),900.)*.8+pow(max(disc,0.),22.)*.10); c=mix(c,vec3(1.6),smoothstep(.99985,.99992,disc));
+      #ifndef NEAR
       if (high>0.) { vec3 g=d*170., id=floor(g); float r=fract(sin(dot(id,vec3(12.98,78.23,37.72)))*43758.5), star=step(.984,r)*smoothstep(.46,.05,length(fract(g)-.5))*(.35+.65*fract(r*77.));
         float b=dot(P,d), lo=(sqrt(max((1.+q)*(1.+q)-b*b,0.))-1.)*R/(2.2e4+.018*min(h,1.4e7)); lo=b>0.?min(h,1.4e7)/(2.2e4+.018*min(h,1.4e7))+b*14.:max(lo,0.); vec3 rim=hex(96.,168.,255.)*exp(-lo*.9)*.85+hex(214.,238.,255.)*exp(-lo*3.2)*.9; float day=.25+.75*smoothstep(-.35,.5,dot(normalize(P-d*b),SUN)); c=mix(c,hex(5.,9.,30.)+star*vec3(.9,.95,1.)+rim*day,high); }
+      #endif
       float B=dot(P,d), D=B*B-C;
       if (B<0.&&D>0.) { float t=C/(-B+sqrt(D)); vec3 N=normalize(P+d*t); float far=t*R, graze=max(dot(N,-d),1e-3); vec2 p=cam.xz+d.xz*far; float px=far*fwidth(d.x)*1.2+far*2e-4, away=length(p);
+        #ifdef NEAR
+        vec3 g=soil(p,px/max(graze,.25));
+        float dust=min(far,8000./max(graze,.012))/(12000.+5.5*h); g=mix(g,haze(d),1.-exp(-dust-dust*dust*dust)); c=g; }
+        #else
         float globe=smoothstep(9e4,3.4e5,max(away,h*.7)*(N.y>0.?1.:9.)); vec3 g=globe<1.?soil(p,px/max(graze,.25)):vec3(0.);
         // Van hoog wordt het land een deken van velden, bossen en heuvels.
         float wide=smoothstep(2.0e3,2.4e4,h); if (globe<1.&&wide>0.) { vec4 a=texture2D(grain,p/9.1e4), b2=texture2D(grain,p/2.3e4+.3); g=mix(g,g*(.62+.76*a.r)*mix(vec3(1.),vec3(.80,.92,.84),smoothstep(.45,.65,b2.g)),wide); }
@@ -44,7 +51,9 @@ export function planet(root,u,{ glsl,soil,at:[lat,lon],night=0 }) {
         // Wolken onder je: een laag met licht van de zon.
         float over=smoothstep(2600.,6500.,h); if (over>0.) { vec2 za=p/1.25e5+time*.00012, zb=N.xz*1.9+time*.00012, oa=SUN.xz*.006, ob=SUN.xz*.012; /* meng de wolken zelf, niet hun plek: dat rekt ze uit tot strepen */ float a=mix(veil(za),veil(zb),globe), a2=mix(veil(za+oa),veil(zb+ob),globe), flank=globe*smoothstep(.78,.50,N.y); if (flank>0.) { vec2 zf=N.xy*1.9+vec2(.37,.12)+time*.00012; a=mix(a,veil(zf),flank); a2=mix(a2,veil(zf+vec2(mix(oa.x,ob.x,globe),.010)),flank); } float cover=smoothstep(.50-cloudy,.62-cloudy,a); float under=mix(veil(za+oa*1.4),veil(zb+ob*1.4),globe); g*=1.-.38*smoothstep(.50,.62,under)*over*(1.-cover)*(1.-flank); vec3 white=mix(hex(160.,184.,214.),hex(255.,253.,248.),clamp(.62+(a-a2)*7.,0.,1.)); g=mix(g,white,cover*.93*over); }
         g*=mix(.035,1.,day); float dust=min(far,8000./max(graze,.012))/(12000.+5.5*min(h,4e4)); vec3 fog=mix(haze(d),hex(120.,176.,236.)*(.15+.95*day),high); g=mix(g,fog,(1.-exp(-dust-dust*dust*(1.-high)))*mix(1.,.62,high)); c=g; }
-      return c; }`,{ ...u });
+        #endif
+      return c; }`, m=dome(root,full,{ ...u });
+  if (near) { const low=dome(root,'\n#define NEAR\n'+full,{ ...u }); m.near=(k,on=true)=>{ low.visible=on&&k; m.visible=on&&!k; }; m.near(true); }
   return m;
 }
 

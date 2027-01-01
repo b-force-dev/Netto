@@ -17,7 +17,7 @@ export function asked(day) {
 const words = { sec:'seconds', min:'minutes', 'beats/min':'beats per minute' };
 function unit(item, n) {
   const word = item.u || words[item.lab] || item.lab || '';
-  return n === 1 ? item.one || { children:'child', people:'person', 'beats per minute':'beat per minute', teeth:'tooth' }[word] || word.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : word;
+  return n === 1 ? item.one || { children:'child', people:'person', 'beats per minute':'beat per minute', teeth:'tooth', volcanoes:'volcano', calories:'calorie', patches:'patch' }[word] || word.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : word;
 }
 export const amount = (item, n) => fmt(n) + ' ' + unit(item, n);
 // Zegt hoe ver iemand ernaast zat, maar niet of het te hoog of te laag was. Dat zou het antwoord verklappen.
@@ -32,7 +32,7 @@ export function dare(item, off, friend = false) {
 
 // Wie zat er dichter bij? Beiden hebben deze vraag al gespeeld.
 export function against(item, mine, theirs) {
-  const off = n => n ? t(`${gap(item, n)} ernaast`, `${gap(item, n)} off`) : t('precies goed', 'spot on');
+  const off = n => n ? t(`${gap(item, n)} ernaast`, `${gap(item, n)} off`) : t('precies goed', 'exactly right');
   return [t(`Jij: ${off(mine)}`, `You: ${off(mine)}`), t(`Je vriend: ${off(theirs)}`, `Your friend: ${off(theirs)}`)];
 }
 

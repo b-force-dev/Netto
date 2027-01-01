@@ -100,7 +100,7 @@ export function lawn(scene, hazy, shared) {
         diffuseColor.rgb*=1.-.62*smoothstep(1.25,.45,length(c-ax*u)/wide);`)
       .replace('#include <normal_fragment_maps>', `normal=normalize(normal+(vec3(viewMatrix*vec4(a-.5,0.,b-.5,0.))*.9+vec3(viewMatrix*vec4(d-.5,0.,oct(c+77.,32.,w)-.5,0.))*.5)*mix(.55,1.5,soil));`);
   };
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(260, 270, 130, 180).rotateX(-Math.PI / 2).translate(0, 0, -120), m);
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(260, 270, 70, 84).rotateX(-Math.PI / 2).translate(0, 0, -120), m);
   plane.receiveShadow = true;
   plane.renderOrder = 1; // na het gras en het konijn, dan hoeft er veel minder grond getekend te worden
   scene.add(plane);
@@ -127,17 +127,17 @@ const tuft = (count, wide, U = 4) => join(Array.from({ length:count }, (_, i) =>
     u => blend('#2f6128', i % 3 ? '#96bd4b' : '#b9c765', u * .95), U, 1), null];
 }));
 const clover = () => { // drie hartjes met de lichte vlek van klaver, op een steel van 1 hoog
-  const list = [[wire([[0, 0, 0], [.03, .5, .02], [0, 1, 0]], .022, 4, 6), '#6d9a48']];
+  const list = [[wire([[0, 0, 0], [.03, .5, .02], [0, 1, 0]], .022, 3, 2), '#6d9a48']];
   for (let i = 0; i < 3; i++) {
     const a = i * TAU / 3;
     list.push([sheet((u, w) => { const q = w * 1.02, R = .52 * Math.cos(q * .9) ** .35 * (1 - .17 * Math.exp(-w * w * 26)), x = Math.sin(q) * R * u, z = Math.cos(q) * R * u + .02, y = 1 + .05 * u + .13 * Math.abs(w) * u - .1 * u * u;
-      return [Math.sin(a) * z + Math.cos(a) * x, y, Math.cos(a) * z - Math.sin(a) * x]; }, (u, w) => blend('#418f3d', '#c4dfa2', smooth(.13, .04, Math.abs(u - .62 + .16 * Math.abs(w))) * .5), 7, 8), null]);
+      return [Math.sin(a) * z + Math.cos(a) * x, y, Math.cos(a) * z - Math.sin(a) * x]; }, (u, w) => blend('#418f3d', '#c4dfa2', smooth(.19, .03, Math.abs(u - .70 + .12 * Math.abs(w))) * .62), 3, 6), null]);
   }
   return join(list);
 };
 const bloom = () => { // witte klaverbloem
-  const list = [[wire([[0, 0, 0], [.02, .5, .03], [0, .94, 0]], .02, 4, 6), '#7aa24f']];
-  for (let i = 0; i < 60; i++) { const y = 1 - 2 * (i + .5) / 60, r = Math.sqrt(1 - y * y), a = i * 2.4; list.push([orb(Math.sin(a) * r * .13, 1 + y * .13, Math.cos(a) * r * .13, .022, .07, .022, [y > 0 ? .5 : 1.2, a, 0], 5), y < -.4 ? '#d9b7a8' : '#fff4ea']); }
+  const list = [[wire([[0, 0, 0], [.02, .5, .03], [0, .94, 0]], .02, 3, 3), '#7aa24f']];
+  for (let i = 0; i < 34; i++) { const y = 1 - 2 * (i + .5) / 34, r = Math.sqrt(1 - y * y), a = i * 2.4; list.push([orb(Math.sin(a) * r * .13, 1 + y * .13, Math.cos(a) * r * .13, .026, .07, .026, [y > 0 ? .5 : 1.2, a, 0], 4), y < -.4 ? '#d9b7a8' : '#fff4ea']); }
   return join(list);
 };
 // Een kool van zo'n 40 breed: een ronde krop van bladeren die om elkaar heen liggen, in een krans van losse bladeren.
@@ -148,26 +148,26 @@ const cabbage = () => {
     list.push([sheet((u, w) => {
       const p = 2.75 - u * (2.45 - lift * 2), wide = 1.15 * Math.sin(Math.PI * (.2 + .72 * u)) ** .5, q = a + w * wide, r = R + 1.5 * lift * 6 * u ** 4 + .55 * Math.abs(w) ** 3 + Math.sin(w * 5 + u * 6 + i) * .16;
       return [Math.sin(q) * Math.sin(p) * r, 9 + Math.cos(p) * r * .95, Math.cos(q) * Math.sin(p) * r];
-    }, (u, w) => blend(blend('#7fb566', '#c2dd95', u * .8 + .2 * rnd(i)), '#eaf3cf', veins(u, w) * .75), 10, 10), null]);
+    }, (u, w) => blend(blend('#7fb566', '#c2dd95', u * .8 + .2 * rnd(i)), '#eaf3cf', veins(u, w) * .75), 5, 8), null]);
   }
   for (let i = 0; i < 9; i++) { // de krans
     const a = i * 2.4 + .5, S = 19 + 3 * rnd(i + 2), tilt = 1 + .25 * rnd(i);
     list.push([sheet((u, w) => {
       const wide = S * .5 * Math.sin(Math.PI * (.14 + .82 * u)) ** .6, x = w * wide, out = 2 + S * Math.sin(tilt) * u, up = 2 + S * (Math.cos(tilt) * u * 1.25 - .42 * u ** 3) + w * w * wide * .32 + Math.sin(w * 5 + u * 3 + i) * .7 * u * Math.abs(w);
       return [Math.sin(a) * out + Math.cos(a) * x, up, Math.cos(a) * out - Math.sin(a) * x];
-    }, (u, w) => blend(blend('#3f8060', '#7db585', u * .7 + Math.abs(w) * .3), '#d9ebc4', veins(u, w) * .8), 10, 10), null]);
+    }, (u, w) => blend(blend('#3f8060', '#7db585', u * .7 + Math.abs(w) * .3), '#d9ebc4', veins(u, w) * .8), 5, 6), null]);
   }
-  list.push([orb(0, 9, 0, 7.9, 7.6, 7.9, [0, 0, 0], 20), '#8fbd6e']);
+  list.push([orb(0, 9, 0, 7.9, 7.6, 7.9, [0, 0, 0], 10), '#8fbd6e']);
   return join(list);
 };
-const greens = (n = 7, h = 24) => { // wortelloof: fijne geveerde stelen
+const greens = (n = 7, h = 24, K = 9, fat = 1) => { // wortelloof: fijne geveerde stelen
   const list = [];
   for (let i = 0; i < n; i++) {
     const a = i * 2.4, lean = .25 + .4 * rnd(i * 5), H = h * (.7 + .3 * rnd(i)), at = u => [Math.sin(a) * lean * H * u * u, H * u * (1 - .18 * u), Math.cos(a) * lean * H * u * u];
-    list.push([wire([at(0), at(.5), at(1)], .26, 4, 6), '#6f9b45']);
-    for (let k = 0; k < 9; k++) for (const s of [-1, 1]) {
-      const u = .34 + k * .072, p = at(u), l = (1.12 - u) * H * .30;
-      list.push([sheet((q, w) => { const t = q * l, y = w * l * .17 * Math.sin(Math.PI * Math.min(1, q * .9 + .1)); return [p[0] + Math.cos(a) * s * t + Math.sin(a) * (t * .3 + y), p[1] + t * .35 - q * q * l * .2, p[2] - Math.sin(a) * s * t + Math.cos(a) * (t * .3 + y)]; }, q => blend('#3d7f33', '#86b94c', q), 3, 2), null]);
+    list.push([wire([at(0), at(.5), at(1)], .26, 3, K > 6 ? 5 : 3), '#6f9b45']);
+    for (let k = 0; k < K; k++) for (const s of [-1, 1]) {
+      const u = .34 + k * .072 * 9 / K, p = at(u), l = (1.12 - u) * H * .30;
+      list.push([sheet((q, w) => { const t = q * l, y = w * l * .17 * fat * Math.sin(Math.PI * Math.min(1, q * .9 + .1)); return [p[0] + Math.cos(a) * s * t + Math.sin(a) * (t * .3 + y), p[1] + t * .35 - q * q * l * .2, p[2] - Math.sin(a) * s * t + Math.cos(a) * (t * .3 + y)]; }, q => blend('#3d7f33', '#86b94c', q), K > 6 ? 3 : 2, 1), null]);
     }
   }
   return join(list);
@@ -182,19 +182,19 @@ const carrot = bitten => { // 19 lang, liggend langs +x met de punt naar -x; de 
 /* ---------- dingen in de tuin ---------- */
 const can = () => bake((g, { disc, lathe, curve, rod }) => { // zinken gieter, 34 hoog
   const zinc = '#a9b7bd', dark = '#74848c';
-  shine(lathe(g, zinc, [[0, 0], [11.4, 0], [11.8, .8], [11.3, 1.6], [11.3, 6], [11.6, 6.5], [11.3, 7], [11.2, 20], [11.5, 20.6], [11, 21.2], [9.4, 24.4], [8.7, 25.4], [8.9, 26], [8.4, 26], [8.2, 24.6], [0, 24]], 56), .5);
-  shine(disc(g, dark, 0, 24.2, 0, 8.3, .3, 8.3, 40), .3);
+  shine(lathe(g, zinc, [[0, 0], [11.4, 0], [11.8, .8], [11.3, 1.6], [11.3, 6], [11.6, 6.5], [11.3, 7], [11.2, 20], [11.5, 20.6], [11, 21.2], [9.4, 24.4], [8.7, 25.4], [8.9, 26], [8.4, 26], [8.2, 24.6], [0, 24]], 32), .5);
+  shine(disc(g, dark, 0, 24.2, 0, 8.3, .3, 8.3, 32), .3);
   const spout = shine(rod(g, zinc, [-10, 5, 0], [-29, 25.5, 0], 1.7), .5); spout.geometry = new THREE.CylinderGeometry(.72, 1.35, 1, 24);
   const rose = shine(disc(g, zinc, -30.6, 27.2, 0, 1.5, 4.4, 4.4, 32), .5); rose.rotation.z = .75;
   const holes = disc(g, dark, -32.2, 28.95, 0, 4.2, .3, 4.2, 32); holes.rotation.z = .75;
   shine(rod(g, zinc, [-8.6, 21.5, 0], [-22.4, 18.6, 0], .5), .4);
-  shine(curve(g, zinc, [[-5.5, 25, 0], [-4, 33, 0], [2, 37, 0], [9, 34, 0], [15.5, 25, 0], [16.4, 15, 0], [11.4, 8, 0]], .85), .5);
+  const grip = [[-5.5, 25, 0], [-4, 33, 0], [2, 37, 0], [9, 34, 0], [15.5, 25, 0], [16.4, 15, 0], [11.4, 8, 0]]; shine(curve(g, zinc, grip, .85), .5).geometry = wire(grip, .85, 8, 28);
 });
 const hutch = () => bake((g, { box, rod }) => { // 118 breed, 104 hoog, voorkant naar +z
   const pine = ['#a8683c', '#b57444', '#9d6036'], dark = '#5d3a26';
   for (const x of [-54, 54]) for (const z of [-24, 24]) box(g, '#8a5533', x, 38, z, 6, 76, 6, .8);
   box(g, dark, 0, 58, -3, 106, 48, 44);
-  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) box(g, pine[i % 3], s * 56.5, 38 + i * 8.6, 0, 2, 8.2, 52, .5);
+  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) box(g, pine[i % 3], s * 56.5, 38 + i * 8.6, 0, 2, 8.2, 52);
   // Links een plankendeur, rechts gaas met stro erachter.
   for (let i = 0; i < 6; i++) box(g, pine[(i + 1) % 3], -48 + i * 8.2, 58, 24, 7.9, 44, 2.4, .5);
   for (const y of [42, 74]) box(g, '#c98a55', -27.5, y, 26, 46, 5, 1.8, .5);
@@ -202,8 +202,8 @@ const hutch = () => bake((g, { box, rod }) => { // 118 breed, 104 hoog, voorkant
   for (const [x, y, w, h] of [[26, 82, 58, 5], [26, 34, 58, 5], [-1.5, 58, 5, 52], [53, 58, 5, 52]]) box(g, '#c98a55', x, y, 25.5, w, h, 3.4, .6);
   for (let i = 0; i < 12; i++) shine(rod(g, '#aeb4ad', [2 + i * 4.3, 36, 25], [2 + i * 4.3, 80, 25], .22), .4);
   for (let i = 0; i < 10; i++) shine(rod(g, '#aeb4ad', [1, 38.5 + i * 4.3, 25], [51, 38.5 + i * 4.3, 25], .22), .4);
-  for (let i = 0; i < 90; i++) { const x = 3 + rnd(i) * 46, y = 36.5 + rnd(i + 5) * 7, a = rnd(i + 9) * 3; rod(g, ['#e2bd62', '#cfa24a', '#f0d284'][i % 3], [x, y, 18 + rnd(i + 2) * 4], [x + Math.cos(a) * 9, y + Math.sin(a) * 3.5, 19 + rnd(i + 3) * 4], .32); }
-  for (const s of [-1, 1]) for (const z of [-26.5, 26.5]) box(g, '#8a5533', 0, 32.5, z * .96, 114, 5, 3, .6);
+  for (let i = 0; i < 44; i++) { const x = 3 + rnd(i) * 46, y = 36.5 + rnd(i + 5) * 7, a = rnd(i + 9) * 3; rod(g, ['#e2bd62', '#cfa24a', '#f0d284'][i % 3], [x, y, 18 + rnd(i + 2) * 4], [x + Math.cos(a) * 9, y + Math.sin(a) * 3.5, 19 + rnd(i + 3) * 4], .32); }
+  for (const s of [-1, 1]) for (const z of [-26.5, 26.5]) box(g, '#8a5533', 0, 32.5, z * .96, 114, 5, 3);
   // Schuin dak met oud, groenig vilt en een lichte daklijst.
   const roof = box(g, '#4e5a52', 0, 92, 0, 130, 3, 66, 1); roof.rotation.x = .13;
   const lip = box(g, '#c98a55', 0, 86.4, 33, 130, 5, 2, .6); lip.rotation.x = .13;
@@ -235,11 +235,11 @@ const church = () => bake((g, { box, plate, mesh, rod }) => { // toren van 46 me
   for (const x of [700, 1300, 1900, 2400]) box(g, '#5b6f8c', x, 640, 530, 170, 620, 20); box(g, '#3f4c63', 0, 2100, 384, 210, 460, 20); box(g, '#5f3b28', 0, 260, 384, 300, 520, 20);
 });
 const tree = (seed, fine) => { // 1 hoog, een volle kroon van losse bladwolken
-  const list = [[wire([[0, 0, 0], [.02, .2, .01], [0, .5, 0]], .035, 7, 6), '#6a4a34']];
-  const many = fine ? 13 : 5;
+  const list = [[wire([[0, 0, 0], [.02, .2, .01], [0, .5, 0]], .035, fine ? 7 : 4, fine ? 6 : 2), '#6a4a34']];
+  const many = fine ? 13 : 4;
   for (let i = 0; i < many; i++) {
-    const a = i * 2.4 + seed, y = .42 + .46 * (i / many), r = .24 * Math.sin(Math.PI * (.2 + .72 * i / many)), g = fine ? new THREE.SphereGeometry(1, 22, 16) : new THREE.SphereGeometry(1, 8, 6), P = g.attributes.position;
-    const size = (fine ? .17 : .23) - .05 * i / many;
+    const a = i * 2.4 + seed, y = .42 + .46 * (i / many), r = .24 * Math.sin(Math.PI * (.2 + .72 * i / many)), g = fine ? new THREE.SphereGeometry(1, 11, 7) : new THREE.SphereGeometry(1, 7, 5), P = g.attributes.position;
+    const size = (fine ? .17 : .25) - .05 * i / many;
     for (let k = 0; k < P.count; k++) { const x = P.getX(k), y = P.getY(k), z = P.getZ(k), q = 1 + (noise(x * 2.2 + i, y * 2.2, z * 2.2 + seed) - .5) * .5 + (fine ? (noise(x * 6 + i, y * 6, z * 6) - .5) * .3 : 0); P.setXYZ(k, P.getX(k) * q, P.getY(k) * q, P.getZ(k) * q); }
     g.computeVertexNormals(); g.scale(size, size * .84, size).translate(Math.sin(a) * r, y, Math.cos(a) * r);
     list.push([g, blend('#2f6a37', '#7ea648', i / many * .8 + .1 * rnd(i + seed))]);
@@ -259,7 +259,7 @@ const lit = m => {
 /* ---------- alles op zijn plek ---------- */
 let shapes;
 export function garden(root, kit, hazy, shared) {
-  shapes ??= { fine:tuft(7, .055), rough:tuft(9, .04), thin:tuft(7, .055, 2), coarse:tuft(9, .04, 2), clover:clover(), bloom:bloom(), cabbage:cabbage(), greens:greens(), carrot:carrot(false), bitten:carrot(true), can:can(), hutch:hutch(), picket:picket(), cottage:cottage(), house:house(), church:church(), trees:[tree(1, true), tree(4, true), tree(1), tree(4)] };
+  shapes ??= { fine:tuft(7, .055, 3), thin:tuft(6, .068, 2), coarse:tuft(6, .062, 2), clover:clover(), bloom:bloom(), cabbage:cabbage(), greens:greens(6), wisp:greens(5, 24, 6, 1.7), carrot:carrot(false), bitten:carrot(true), can:can(), hutch:hutch(), picket:picket(), cottage:cottage(), house:house(), church:church(), trees:[tree(1, true), tree(4, true), tree(1), tree(4)] };
   // Planten buigen opzij voor het liggende lijf en wuiven een beetje. Voor de neus blijft het gras laag, anders zit het voor de lens.
   const plant = (far = 400) => hazy(lit(matte({ roughness:.72, side:THREE.DoubleSide }, { key:'tuin', uniforms:{ ...shared, far:{ value:far } }, head:'uniform vec4 lying; uniform float time, far;\n',
     body:`{ vec3 at=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz; vec2 ax=vec2(${AX.toFixed(4)},${AZ.toFixed(4)}); float n=lying.x, u=clamp(dot(at.xz,ax),0.,n*.99), wide=n*mix(.05,.19,smoothstep(.02,.5,u/n)), d=length(at.xz-ax*u)-wide;
@@ -293,42 +293,42 @@ export function garden(root, kit, hazy, shared) {
   const ring = (n, R, pow, make) => Array.from({ length:n }, (_, i) => { const a = i * 2.39996, r = R * ((i + .5) / n) ** pow; return make(Math.sin(a) * r + (rnd(i) - .5) * R * .05, Math.cos(a) * r * .9 + (rnd(i + 8) - .5) * R * .05, i); }).filter(Boolean);
   const tint = i => ['#ffffff', '#e6f0d2', '#d6e8c0', '#fff6d8'][i % 4];
   const small = [
-    spread(shapes.fine, plant(), ring(1900, 95, .85, (x, z, i) => !inBed(x + 14, z - 6, 0) && [x + 14, z - 6, (2.6 + 3.4 * rnd(i + 2)) * (1 - .7 * i / 1900), rnd(i) * 6.3, tint(i)])),
-    spread(shapes.clover, plant(), ring(300, 34, .8, (x, z, i) => !inBed(x, z - 6) && [x - 2, z - 11, 2.8 + 3 * rnd(i + 4), rnd(i) * 6.3, tint(i + 1)])),
-    spread(shapes.fine, plant(40), ring(1500, 20, .6, (x, z, i) => [x + 2, z - 1, .7 + 1.1 * rnd(i + 2), rnd(i) * 6.3, tint(i + 2)])),
-    spread(shapes.bloom, plant(), ring(26, 40, .7, (x, z, i) => !inBed(x, z) && [x - 5, z - 14, 5 + 3 * rnd(i + 4), rnd(i) * 6.3, '#ffffff'])),
+    spread(shapes.fine, plant(), ring(1000, 95, .85, (x, z, i) => !inBed(x + 14, z - 6, 0) && [x + 14, z - 6, (2.8 + 3.7 * rnd(i + 2)) * (1 - .7 * i / 1000), rnd(i) * 6.3, tint(i)])),
+    spread(shapes.clover, plant(270), ring(215, 34, .8, (x, z, i) => !inBed(x, z - 6) && [x - 2, z - 11, 3.1 + 3.2 * rnd(i + 4), rnd(i) * 6.3, tint(i + 1)])),
+    spread(shapes.fine, plant(40), ring(720, 20, .6, (x, z, i) => [x + 2, z - 1, .8 + 1.25 * rnd(i + 2), rnd(i) * 6.3, tint(i + 2)])),
+    spread(shapes.bloom, plant(270), ring(24, 40, .7, (x, z, i) => !inBed(x, z) && [x - 5, z - 14, 5 + 3 * rnd(i + 4), rnd(i) * 6.3, '#ffffff'])),
   ];
-  const wide = spread(shapes.rough, plant(1150), ring(3000, 520, .86, (x, z, i) => !inBed(x + 50, z - 20, 3) && [x + 50, z - 20, 5 + 5.5 * rnd(i + 2), rnd(i) * 6.3, tint(i)]));
+  const wide = spread(shapes.coarse, plant(1150), ring(3000, 520, .86, (x, z, i) => !inBed(x + 50, z - 20, 3) && [x + 50, z - 20, 5 + 5.5 * rnd(i + 2), rnd(i) * 6.3, tint(i)]));
 
   // Losse dingen: [plek, maat, straal om zich heen]. Wat onder het konijn komt, gaat plat.
   const solid = hazy(matte({ roughness:.7 })), leafy = hazy(lit(matte({ roughness:.62, side:THREE.DoubleSide })), true), sets = [];
-  const crowd = (geo, material, list, flat = .16, splay = 1.3, from = 0) => {
+  const crowd = (geo, material, list, flat = .16, splay = 1.3, from = 0, upto = Infinity) => {
     const m = new THREE.InstancedMesh(geo, material, list.length);
     m.frustumCulled = false; m.castShadow = m.receiveShadow = true; root.add(m);
     list.forEach((q, i) => m.setColorAt(i, C.set(q.color || '#ffffff')));
-    sets.push({ m, list, flat, splay, from });
+    sets.push({ m, list, flat, splay, from, upto, deep:Math.min(...list.map(q => Math.abs(q.z))) });
     return m;
   };
   const cabbages = [];
   for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) cabbages.push({ x:40 + i * 45 + r * 20 + rnd(i + r * 9) * 6, z:-68 - r * 30 + rnd(i * 3 + r) * 5, s:.82 + .3 * rnd(i * 5 + r), a:rnd(i + r * 7) * 6.3, r:15, color:['#ffffff', '#eef7e2', '#dff0e6'][i % 3] });
-  crowd(shapes.cabbage, leafy, cabbages, .17, 1.28);
-  crowd(shapes.greens, leafy, Array.from({ length:34 }, (_, i) => ({ x:-20 + (i % 17) * 20 + rnd(i) * 6, z:-150 - (i / 17 | 0) * 26 + rnd(i + 5) * 6, s:.85 + .4 * rnd(i + 3), a:rnd(i) * 6.3, r:8 })), .1, 1.4);
+  crowd(shapes.cabbage, leafy, cabbages, .17, 1.28, 0, 2500).castShadow = false;
+  crowd(shapes.wisp, leafy, Array.from({ length:34 }, (_, i) => ({ x:-20 + (i % 17) * 20 + rnd(i) * 6, z:-150 - (i / 17 | 0) * 26 + rnd(i + 5) * 6, s:.85 + .4 * rnd(i + 3), a:rnd(i) * 6.3, r:8 })), .1, 1.4, 0, 2500).castShadow = false;
   // Losse dingen zijn ook een rijtje, van één: dan delen ze hun shader met de rest.
   const single = (parent, geo, material, x = 0, y = 0, z = 0) => { const m = new THREE.InstancedMesh(geo, material, 1); m.setMatrixAt(0, lens.identity()); m.setColorAt(0, C.set('#ffffff')); m.position.set(x, y, z); m.frustumCulled = false; parent.add(m); return m; };
   // Vers gerooide wortels bij zijn neus, met loof.
-  const pulled = [[-23, 3.5, 3.0, 1, 0], [-28, -7, 3.5, .92, 1], [-30, 11, 2.7, 1.05, 1]];
+  const loose = [], pulled = [[-23, 3.5, 3.0, 1, 0], [-28, -7, 3.5, .92, 1], [-30, 11, 2.7, 1.05, 1]];
   for (const [x, z, a, s, whole] of pulled) {
     const g = kit.group(root, x, 0, z); g.rotation.y = a; g.scale.setScalar(s);
     const c = single(g, join([[whole ? shapes.carrot : shapes.bitten, null, { gloss:.25 }]]), solid);
     const top = single(g, shapes.greens, leafy, -.4, 1.75, 0); top.rotation.z = -1.42; top.scale.set(.62, .8, .62);
-    c.castShadow = c.receiveShadow = top.castShadow = top.receiveShadow = true;
+    c.castShadow = c.receiveShadow = top.receiveShadow = true; loose.push(g);
   }
   const alone = (geo, x, z, a, s = 1) => { const m = single(root, geo, solid, x, 0, z); m.rotation.y = a; m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return m; };
-  alone(shapes.can, -34, -30, .35);
-  crowd(shapes.hutch, solid, [{ x:172, z:-236, s:1, a:-.2, r:50 }], .05, 1);
+  const pourer = alone(shapes.can, -34, -30, .35); loose.push(pourer);
+  crowd(shapes.hutch, solid, [{ x:172, z:-236, s:1, a:-.2, r:50 }], .05, 1, 0, 8000).castShadow = false;
   const pickets = [], y = -330;
   for (let i = 0; i < 121; i++) pickets.push({ x:-640 + i * 13, z:y + 8 * Math.sin(i * .11), s:1 + .03 * rnd(i), a:(rnd(i) - .5) * .06, r:4, color:['#ffffff', '#f3ead8', '#fbf5ea'][i % 3] });
-  crowd(shapes.picket, solid, pickets, .04, 1);
+  crowd(shapes.picket, solid, pickets, .04, 1, 0, 12000).castShadow = false;
   crowd(join([[new THREE.BoxGeometry(132, 7, 3).translate(0, 26, -3), '#d8c8aa'], [new THREE.BoxGeometry(132, 7, 3).translate(0, 62, -3), '#d8c8aa']]), solid, Array.from({ length:12 }, (_, i) => ({ x:-640 + 65 + i * 130, z:y + 8 * Math.sin((i * 10 + 5) * .11), s:1, a:-.02, r:6 })), .04, 1);
   crowd(shapes.cottage, solid, [{ x:-560, z:-1500, s:1, a:.42, r:350 }], .02, 1);
 
@@ -337,8 +337,8 @@ export function garden(root, kit, hazy, shared) {
   [[-90, -760, 480], [330, -820, 560], [700, -900, 520], [1050, -760, 600], [-1150, -1250, 720], [120, -1900, 760], [900, -2200, 820], [-1500, -2300, 900], [1900, -1700, 800]].forEach(([x, z, s], i) => add(x, z, s, i));
   const homes = [];
   for (let i = 0; i < 64; i++) { const a = i * 2.4, r = 9200 * Math.sqrt((i + 1) / 64), x = -9200 + Math.sin(a) * r * 1.05, z = -2400 + Math.cos(a) * r * .62; if (Math.hypot(x + 9200, (z + 2400) * 1.4) > 2600 && Math.hypot(x + 560, z + 1500) > 1500) homes.push({ x, z, s:1.1 + .35 * rnd(i), a:rnd(i + 2) * 6.3, r:500, color:['#ffffff', '#ffe9d6', '#f1efe4', '#ffdcc4'][i % 4] }); }
-  for (let i = 0; i < 620; i++) { const x = -36000 + rnd(i) * 80000, z = -26000 + rnd(i + 91) * 56000; if (Math.hypot(x, z) > 3300 && Math.hypot(x + 9200, (z + 2400) * 1.4) > 3400) add(x, z, 902 + 700 * rnd(i + 4), i); }
-  trees.forEach((list, i) => { crowd(shapes.trees[i], solid, list.filter(q => q.s < 901), .02, 1); crowd(shapes.trees[i + 2], solid, list.filter(q => q.s > 901), .02, 1, 900); });
+  for (let i = 0; i < 415; i++) { const x = -36000 + rnd(i) * 80000, z = -26000 + rnd(i + 91) * 56000; if (Math.hypot(x, z) > 3300 && Math.hypot(x + 9200, (z + 2400) * 1.4) > 3400) add(x, z, 902 + 700 * rnd(i + 4), i); }
+  trees.forEach((list, i) => { crowd(shapes.trees[i], solid, list.filter(q => q.s < 901), .02, 1).castShadow = false; crowd(shapes.trees[i + 2], solid, list.filter(q => q.s > 901), .02, 1, 900).castShadow = false; });
   crowd(shapes.house, solid, homes, .02, 1, 900);
   crowd(shapes.church, solid, [{ x:-9200, z:-2300, s:1, a:-.35, r:1500 }], .02, 1, 900);
 
@@ -347,10 +347,10 @@ export function garden(root, kit, hazy, shared) {
     if (n === last) return;
     last = n;
     const scale = shared.spot.value.z;
-    small.forEach((m, i) => { m.visible = n < (i === 2 ? 40 : 400); }); wide.visible = n < 1200;
-    const far = n > 110; small[0].geometry = far ? shapes.thin : shapes.fine; wide.geometry = far ? shapes.coarse : shapes.rough;
-    for (const { m, list, flat, splay, from } of sets) {
-      if (!(m.visible = n > from)) continue;
+    small.forEach((m, i) => { m.visible = n < [400, 270, 40, 270][i]; }); wide.visible = n < 1200;
+    const far = n > 60; small[0].geometry = far ? shapes.thin : shapes.fine;
+    for (const { m, list, flat, splay, from, upto, deep } of sets) {
+      if (!(m.visible = n > from && n < upto && deep * scale < 85)) continue; // wat helemaal in de nevel staat, hoeft niet
       list.forEach(({ x, z, s, a, r }, i) => {
         // Afstand tot de as van het lijf. Bij de neus is het smal, want de kop hangt boven de grond.
         const u = clamp((x * AX + z * AZ) / n), d = Math.hypot(x - AX * u * n, z - AZ * u * n), half = n * .19 * smooth(.05, .45, u);
@@ -361,5 +361,5 @@ export function garden(root, kit, hazy, shared) {
       m.instanceMatrix.needsUpdate = true;
     }
   };
-  return { settle, cull };
+  return { settle, cull, can:pourer, loose };
 }

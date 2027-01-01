@@ -1,7 +1,7 @@
 import { t } from './taal.js';
 import { dateKey, firstDay, isDate } from './rules.js';
 import { read, settings } from './store.js';
-import { covers, loadScenes, picture, puzzleOf } from './catalog.js';
+import { covers, loadScenes, photoOf, puzzleOf } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
 import { resend } from './others.js';
@@ -95,7 +95,7 @@ async function showDay(box, puzzle, at, signs, next) {
   const own = { ...puzzle, items:[...puzzle.items] };
   const stage = { puzzle, box, side:document.querySelector('.intro-day'), colour:setColour, done:new Set() };
   stage.opening = photo.decode().catch(() => {}).then(() => {
-    if (first) new Image().src = picture(puzzle.id, next); // staat er meteen als iemand snel op Play drukt
+    if (first) new Image().src = photoOf(puzzle.id, next); // staat er meteen als iemand snel op Play drukt
     return loadScenes(puzzle);
   }).then(open => stage.scene = open(canvas, colour => stage.colour(colour), own));
   if (next != null) keep(stage);

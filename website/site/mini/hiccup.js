@@ -16,6 +16,7 @@ import { grit, lens, shadows } from './optics.js';
 import { hickville, townPieces } from './hickville.js';
 import { refit } from './narrow.js';
 import { portions } from './portions.js';
+import { bits } from '../slow.js';
 
 // Eén eenheid is een meter. Vloer op y = 0, de muur met de haard staat op z = WALL.
 const WALL=-2.35, BREAST=.34, FIRE=-1.32, OUT=2.8, BEAT=3.6;   // OUT: vanaf hier (nullen in de gok) kijk je van buiten
@@ -215,9 +216,9 @@ function* things() {
   const gear=(part,born,mid,build)=>L.push({ build,part,born,mid }), four=(x,z)=>[[-x,-z],[x,-z],[-x,z],[x,z]];
   const brass='#d6a251', steel='#aeb6bd', rope='#d9bd8a', tape='#e6dcc0';
   L.push({ build:shell,part:0 },{ g:curtains(),part:0 });
-  const chair=add({ at:[CHAIR[0],0,CHAIR[1]],turn:CHAIR[2],hop:1.0,spring:.30,feet:four(.33,.32),r:.066,crook:.045 },yield* armchair()); L.push({ g:yield* sitter(),part:chair });
+  const chair=add({ at:[CHAIR[0],0,CHAIR[1]],turn:CHAIR[2],hop:1.0,spring:.95,feet:four(.33,.32),r:.066,crook:.045 },yield* armchair()); L.push({ g:yield* sitter(),part:chair });
   const front=(x,y,z)=>{ const c=Math.cos(CHAIR[2]), s=Math.sin(CHAIR[2]); return [CHAIR[0]+x*c+z*s,y,CHAIR[1]-x*s+z*c]; };
-  const pouf=add({ at:front(0,0,1.02),turn:CHAIR[2],hop:1.0,spring:.30,feet:four(.17,.13),r:.050,crook:.045 },(g,{ box,disc })=>{ box(g,'#a34724',0,.29,0,.50,.19,.38,.07); box(g,'#8a3a1e',0,.215,0,.47,.05,.35,.02); for (const [x,z] of four(.19,.13)) shine(disc(g,'#4a2716',x,.10,z,.017,.20,.026,10),.5); });
+  const pouf=add({ at:front(0,0,1.02),turn:CHAIR[2],hop:1.0,spring:.95,feet:four(.17,.13),r:.050,crook:.045 },(g,{ box,disc })=>{ box(g,'#a34724',0,.29,0,.50,.19,.38,.07); box(g,'#8a3a1e',0,.215,0,.47,.05,.35,.02); for (const [x,z] of four(.19,.13)) shine(disc(g,'#4a2716',x,.10,z,.017,.20,.026,10),.5); });
   const slof=yield* slipper(), slip=[-1,1].map((s,i)=>add({ at:front(s*.098,.462,1.135),ride:chair,turn:CHAIR[2],hop:.55,on:.02,lag:.05+.03*i,lean:s*.10 },slof));
   const lamp=add({ at:[1.70,0,.24],hop:.75,on:.05,lag:.05,spring:.24,feet:[[0,0]],r:.10,crook:.10,sway:.10 },(g,{ disc,rod,ball })=>{ shine(disc(g,'#5a3420',0,.02,0,.165,.04,.15,30),.5); shine(rod(g,brass,[0,.03,0],[0,1.50,0],.014),.9); for (const y of [.10,.72,1.36]) shine(ball(g,brass,0,y,0,.030,.024,.030),.9); });
   const table=add({ at:[1.38,0,-.52],hop:.7,on:.08,lag:.07,spring:.22,feet:four(.13,.13),r:.036,crook:.06 },(g,{ disc,rod,box })=>{ shine(disc(g,'#7a4527',0,.56,0,.25,.028,.25,40),.5); shine(disc(g,'#5f331c',0,.535,0,.21,.03,.23,36),.3); for (const [x,z] of four(.15,.15)) shine(rod(g,'#5f331c',[x,.0,z],[x*.72,.54,z*.72],.014),.4); disc(g,'#5f331c',0,.20,0,.13,.018,.13,24); });
@@ -262,19 +263,23 @@ function ivy() { // de plant in de hoek krijgt alle tijd: over de schouw, om het
   return { line,g,N,S,leaf };
 }
 
+// Effen dingen met de stof van het kattengezicht: dat scheelt een eigen shader.
+const plain=g=>{ const n=g.attributes.position.count; g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(3*n).fill(1),3)); g.setAttribute('aGloss',new THREE.BufferAttribute(new Float32Array(n),1)); return g; };
+
 const HAIR=['#99602f','#b9b2a8','#fbf7ee'].map(c=>new THREE.Color(c));
 const stock=portions({ room:things,cat,tuft,coil,ivy });
 export function* hiccups(root,kit,item) {
   const scene=root.parent, u={ uAge:{ value:0 },uRig:{ value:Array.from({ length:PARTS },()=>new THREE.Matrix4()) } };
   const parts=stock(), made={ ...parts,...parts.room };
-  const { P,id }=made, { group,mesh,lathe,batch }=kit, inside=group(root), town=yield* hickville(root,kit); yield;
-  const [hemi,sun,rim]=scene.children.filter(o=>o.isLight), lampLight=new THREE.PointLight('#ffb062',0,7,1.7), fire=new THREE.PointLight('#ff7a30',0,5,1.6); inside.add(lampLight,fire); fire.position.set(FIRE,.42,WALL+BREAST+.45);
-  sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=5; scene.add(sun.target);
+  const { P,id }=made, { group,mesh,lathe,batch }=kit, inside=group(root); let town=null; yield;
+  const [hemi,sun,rim]=scene.children.filter(o=>o.isLight), lampLight=new THREE.PointLight('#ffb062',0,7,1.7), fire=new THREE.PointLight('#ff7a30',0,5,1.6); scene.add(lampLight,fire); fire.position.set(FIRE,.42,WALL+BREAST+.45);
+  // Meteen met schaduw: gaat die pas onderweg aan, dan worden de eerste shaders twee keer gemaakt.
+  scene.userData.shadows=THREE.PCFSoftShadowMap; sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=5; scene.add(sun.target);
 
   const paper=wallpaper(); paper.wrapS=paper.wrapT=THREE.RepeatWrapping; yield; const harm=damage(); yield; const wallMat=oldWall(u,paper,harm); shadows(wallMat);
   mesh(inside,new THREE.PlaneGeometry(18,2.9),wallMat,0,1.45,WALL).receiveShadow=true; mesh(inside,new THREE.BoxGeometry(1.9,1.82,BREAST),wallMat,FIRE,1.99,WALL+BREAST/2).receiveShadow=true; mesh(inside,new THREE.BoxGeometry(.25,1.1,BREAST),wallMat,FIRE-.82,.55,WALL+BREAST/2); mesh(inside,new THREE.BoxGeometry(.25,1.1,BREAST),wallMat,FIRE+.82,.55,WALL+BREAST/2);
   const floor=planks(); yield; floor.wrapS=floor.wrapT=THREE.RepeatWrapping; floor.repeat.set(8,20); mesh(inside,new THREE.PlaneGeometry(24,36).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({ map:floor,roughness:.5 }),0,0,WALL+18).receiveShadow=true;
-  mesh(inside,new THREE.PlaneGeometry(24,36).rotateX(Math.PI/2),'#cdb79a',0,2.9,WALL+18);
+  mesh(inside,plain(new THREE.PlaneGeometry(24,36).rotateX(Math.PI/2)),matte({ color:'#cdb79a',roughness:.74 }),0,2.9,WALL+18);
   const woven=carpet(); yield; const rug=mesh(inside,new THREE.BoxGeometry(3.05,.016,2.02),new THREE.MeshStandardMaterial({ map:woven,roughness:.98 }),-.22,.009,-.02); rug.receiveShadow=true; { const uv=rug.geometry.attributes.uv; for (let i=0; i<uv.count; i++) if (i<8||i>11) uv.setXY(i,.5,.004); }
   mesh(inside,new THREE.PlaneGeometry(.98,1.36),new THREE.MeshBasicMaterial({ map:dusk() }),1.22,1.72,WALL+.012);
   const [skin,dark]=rigged(u); shadows(skin); const all=mesh(inside,made.geo,skin); all.customDepthMaterial=dark; all.castShadow=all.receiveShadow=true; all.frustumCulled=false;
@@ -284,7 +289,7 @@ export function* hiccups(root,kit,item) {
   yield;
   // Lampenkap, vuur en hun schijnsel.
   const lampAt=group(inside), shade=mesh(lampAt,new THREE.CylinderGeometry(.155,.285,.30,48,4,true),new THREE.MeshBasicMaterial({ side:THREE.DoubleSide,vertexColors:true }),0,1.60,0); { const a=shade.geometry.attributes, c=[]; for (let i=0; i<a.position.count; i++) { const y=a.position.getY(i)/.3+.5, x=Math.atan2(a.position.getX(i),a.position.getZ(i)), f=(.93+.07*Math.cos(x*24))*(1-.30*Math.abs(y-.42)); c.push(1.0*f,.70*f*f,.36*f**3); } shade.geometry.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); }
-  for (const y of [1.45,1.75]) { const r=mesh(lampAt,new THREE.TorusGeometry(y<1.6?.286:.156,.006,6,44).rotateX(Math.PI/2),'#a5482f',0,y,0); r.castShadow=false; }
+  const hoop=matte({ color:'#a5482f',roughness:.74 }); for (const y of [1.45,1.75]) { const r=mesh(lampAt,plain(new THREE.TorusGeometry(y<1.6?.286:.156,.006,6,44).rotateX(Math.PI/2)),hoop,0,y,0); r.castShadow=false; }
   const spot=plaatje(128,128,x=>{ const g=x.createRadialGradient(64,64,0,64,64,64); for (let i=0; i<=8; i++) { const v=Math.round(255*(1-i/8)**2.2); g.addColorStop(i/8,`rgb(${v},${v},${v})`); } x.fillStyle=g; x.fillRect(0,0,128,128); }), glow=(w,h,c,...p)=>{ const m=mesh(inside,new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({ map:spot,color:c,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false }),...p); m.renderOrder=4; return m; };
   const halo=glow(1.5,1.5,'#8a5426',0,0,0), warm=glow(1.6,1.3,'#7a3212',FIRE,.30,WALL+BREAST+.22), clockT={ value:0 };
   const flame=mesh(inside,new THREE.PlaneGeometry(.78,.66),new THREE.ShaderMaterial({ transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{ t:clockT,g:{ value:grit() } },vertexShader:'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -292,15 +297,15 @@ export function* hiccups(root,kit,item) {
       #include <colorspace_fragment>
     }` }),FIRE,.38,WALL+BREAST+.02); flame.renderOrder=3;
 
-  // Het haar groeit van een bruine kuif tot een witte sleep.
-  const lengthen={ value:0 }, swing={ value:0 }, hairMat=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.55 }), headAt=group(inside); hairMat.onBeforeCompile=s=>{ Object.assign(s.uniforms,{ uLong:lengthen,uSwing:swing }); s.vertexShader='attribute vec3 aFar,aHalf; uniform float uLong,uSwing;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=mix(mix(position,aHalf,smoothstep(0.,.4,uLong)),aFar,smoothstep(.4,1.,uLong)); float hi=max(0.,position.y-1.26); transformed.y+=uSwing*(hi*.35*(1.-uLong)+.05*uLong); transformed.z-=uLong*uSwing*max(0.,1.3-transformed.y)*.14;'); };
+  // Het haar groeit van een bruine kuif tot een witte sleep: eerst over de leuning, dan tot de grond en steeds verder over het kleed.
+  const lengthen={ value:0 }, swing={ value:0 }, train={ value:new THREE.Vector2() }, hairMat=new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.55 }), headAt=group(inside); hairMat.onBeforeCompile=s=>{ Object.assign(s.uniforms,{ uLong:lengthen,uSwing:swing,uTrain:train }); s.vertexShader='attribute vec3 aFar,aHalf; uniform float uLong,uSwing; uniform vec2 uTrain;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=mix(mix(position,aHalf,smoothstep(0.,.4,uLong)),aFar,smoothstep(.4,1.,uLong)); float hi=max(0.,position.y-1.26); transformed.y+=uSwing*(hi*.35*(1.-uLong)+.05*uLong); transformed.z-=uLong*uSwing*max(0.,1.3-transformed.y)*.14; transformed.y-=uTrain.x*clamp((1.2-transformed.y)/.8,0.,1.1); { float under=max(0.,uTrain.y+.02+.05*fract(position.x*91.)-transformed.y); transformed.y+=under; under=1.3*(1.-exp(-under/1.3)); transformed.z-=under*(.45+.25*sin(under*3.)); transformed.x+=under*(.80+1.6*position.x); }'); };
   const locks=mesh(headAt,made.tuft,hairMat); locks.frustumCulled=false; locks.castShadow=true;
   // Het glas in zijn hand.
   const cup=group(headAt,...GLASS), GM=new THREE.MeshPhongMaterial({ color:'#dff2f4',transparent:true,opacity:.26,shininess:160,specular:'#ffffff',depthWrite:false,side:THREE.DoubleSide }), glassGeo=lathe(cup,GM,[[0,-.055],[.029,-.055],[.036,.075]],26); glassGeo.renderOrder=6; mesh(cup,new THREE.TorusGeometry(.036,.0022,6,28).rotateX(Math.PI/2),GM.clone(),0,.075,0).material.opacity=.8;
   const drink=group(cup,0,-.05,0), wet=new THREE.MeshPhongMaterial({ color:'#8fd2de',shininess:120,transparent:true,opacity:.66 }), water=lathe(drink,wet,[[0,0],[.027,0],[.0325,.085],[.026,.0855],[.018,.0850],[.009,.0855],[0,.085]],26); water.renderOrder=5; const flat=water.geometry.attributes.position.array.slice();
   const drops=batch(inside,new THREE.SphereGeometry(1,10,8),new THREE.MeshPhongMaterial({ color:'#c4eef4',shininess:140,transparent:true,opacity:.85 }),14); drops.mesh.renderOrder=6;
 
-  const pet=group(inside,CAT[0],0,CAT[1]), fur=o=>pelt({ grain:[120,40,120],comb:[0,-.9,-.2],layers:6,...o }); pet.rotation.y=.42; pet.scale.setScalar(.265);
+  const pet=group(inside,CAT[0],0,CAT[1]), fur=o=>pelt({ same:'hik',grain:[120,40,120],comb:[0,-.9,-.2],layers:3,...o }); pet.rotation.y=.42; pet.scale.setScalar(.265);
   coat(pet,made.cat.body,fur({ fluff:.036 })).receiveShadow=true; const face=group(pet,0,1.5,.17); face.scale.setScalar(1.06); coat(face,made.cat.head,fur({ fluff:.018,grain:[130,100,60],comb:[0,-.2,-.6] })); mesh(face,made.cat.face,matte()); const hat=mesh(face,made.cat.hat,matte({ metalness:.1,roughness:.5 })); hat.castShadow=true;
   const ghost=new THREE.MeshBasicMaterial({ colorWrite:false,depthWrite:false }); for (const [g,p] of [[made.cat.body,pet],[made.cat.head,face]]) { const m=new THREE.Mesh(g,ghost); m.castShadow=true; p.add(m); }
 
@@ -310,7 +315,7 @@ export function* hiccups(root,kit,item) {
   // Tuidraden van de lamp naar de ogen in de vloer.
   const wires=batch(inside,new THREE.CylinderGeometry(1,1,1,6),new THREE.MeshStandardMaterial({ color:'#d9bd8a',roughness:.8 }),3); wires.mesh.castShadow=true;
 
-  const vine=made.ivy, stem=mesh(inside,vine.g,new THREE.MeshStandardMaterial({ color:'#5b6b34',roughness:.8 })); stem.frustumCulled=false; stem.castShadow=true; const LEAVES=250, leafMat=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.55,side:THREE.DoubleSide }), leaves=batch(inside,vine.leaf,leafMat,LEAVES+26); leaves.mesh.castShadow=true; let green=-1;
+  const vine=made.ivy, stem=mesh(inside,plain(vine.g),matte({ color:'#5b6b34',roughness:.8 })); stem.frustumCulled=false; stem.castShadow=true; const LEAVES=250, leafMat=new THREE.MeshStandardMaterial({ color:'#ffffff',roughness:.55,side:THREE.DoubleSide }), leaves=batch(inside,vine.leaf,leafMat,LEAVES+26); leaves.mesh.castShadow=true; let green=-1;
   function sprout(a) { // a: hoe ver de rank is
     if (Math.abs(a-green)<.002) return; green=a; const far=.10+.90*a; vine.g.setDrawRange(0,Math.floor(far*vine.N)*vine.S*6);
     leaves.update(LEAVES+26,(o,i)=>{ if (i>=LEAVES) { const k=i-LEAVES, b=k*2.4, r=.03+.10*rnd(k), s=(.12+.07*rnd(k+3)); o.position.set(-2.42+Math.sin(b)*r,.29+.30*rnd(k+1),-1.62+Math.cos(b)*r); o.rotation.set(.5+.9*rnd(k+5),b,0,'YXZ'); o.scale.setScalar(s); return k%3?'#5f7f42':'#7f9a4e'; }
@@ -326,7 +331,7 @@ export function* hiccups(root,kit,item) {
   function pose(age,x) {
     const lift=(.030+.30*age**1.25)*s.on;
     P.forEach((p,i)=>{
-      const join=p.on?smooth(p.on,p.on+.45,age):1, soft=smooth(.12,.5,age)*(p.spring?1:0), h=p.spring*smooth(.10,1,age)*s.on, y=bounce(x-p.lag,lift*p.hop*join,soft), k=y/(lift||1), wob=Math.exp(-Math.max(0,x-p.lag)*1.5)*Math.sin((x-p.lag)*7.5)*(x>p.lag?1:0)*join*s.on, side=i%2?1:-1;
+      const join=p.on?smooth(p.on,p.on+.45,age):1, soft=smooth(.12,.5,age)*(p.spring?1:0), h=p.spring*clamp((age-.10)/.9)**1.1*s.on, y=bounce(x-p.lag,lift*p.hop*join,soft), k=y/(lift||1), wob=Math.exp(-Math.max(0,x-p.lag)*1.5)*Math.sin((x-p.lag)*7.5)*(x>p.lag?1:0)*join*s.on, side=i%2?1:-1;
       O.position.set(...p.at); O.rotation.set(0,p.turn,0,'YXZ'); let up=y+Math.max(0,h);
       if (p.ride) { up+=P[p.ride-1].up; const b=P[p.ride-1].at; O.position.x+=(P[p.ride-1].tip||0)*-(p.at[1]); }
       O.position.y+=up; p.up=up;
@@ -335,13 +340,15 @@ export function* hiccups(root,kit,item) {
     });
   }
   return { width:4,height:4,dir:[0,.2,1],look:[0,1,0],
+    // Tot en met 630 jaar blijf je binnen. Het dorp en de planeet worden pas daarna gemaakt.
+    *more() { yield 10**OUT; yield* bits(townPieces); town=yield* hickville(root,kit); },
     set(v,real) { if (v!==n&&(since>1.1||!n)||real) born=1; n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
       const lg=Math.log10(Math.max(1,n)), k=glide(dt,5); s.l+=(lg-s.l)*k; if (Math.abs(lg-s.l)<.001) s.l=lg; s.on+=((n?1:0)-s.on)*glide(dt,6); if (Math.abs((n?1:0)-s.on)<.003) s.on=n?1:0;
       // Zonder beweging staat alles midden in de sprong stil.
       if (born) { born=0; since=-.12; } since=dt?since+dt:.24; clock+=dt; if (since>BEAT) since=0; const x=since, l=s.l, out=l>OUT, age=clamp(l/OUT);
-      if (out!==was) { was=out; inside.visible=!out; town.group.visible=out;
+      if (out!==was) { was=out; inside.visible=!out; if (town) town.group.visible=out; if (out) lampLight.intensity=fire.intensity=0; // de lampen blijven wel in de scène: een lamp minder is voor elke shader een nieuwe versie
         if (out) town.light(hemi,sun,rim);
         else { mood(root,{ sky:.80,skyColor:'#bfb0da',groundColor:'#7a4430',key:1.55,keyColor:'#ffd9ab',rim:.9,rimColor:'#7f9be8' }); rim.position.set(3,3.2,-1.5); sun.position.set(3.4,4.6,4.4); sun.target.position.set(-.2,.6,-.7); Object.assign(sun.shadow.camera,{ left:-3.6,right:3.6,top:2.8,bottom:-2.6,near:.5,far:14 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias=-.0006; sun.shadow.normalBias=.018; lampLight.intensity=11; fire.intensity=5; scene.fog=null; } }
       see.used=0;
@@ -352,13 +359,13 @@ export function* hiccups(root,kit,item) {
       views.forEach((m,i)=>{ const h=ART[i][3]; m.matrix.copy(M[id.pics[i]]).multiply(N.makeTranslation(0,-h/2-.03,.012)); m.matrixWorldNeedsUpdate=true; });
       Q.set(0,1.60,0).applyMatrix4(M[id.lamp]); lampLight.position.copy(Q).add(Q2.set(0,-.05,.05)); halo.position.copy(Q).add(Q2.set(0,0,.03)); fire.intensity=5+.5*Math.sin(t*2.1)+.35*Math.sin(t*3.7+1); warm.material.color.setRGB(.20+.015*Math.sin(t*2.1),.032,.006);
       const jump=P[id.chair-1].up, ch=bounce(x,1,0);
-      lengthen.value=clamp((a-.22)/.78); swing.value=s.on?clamp(ch,0,1)*(.5+.9*a)*(x<.9?1:0)+.04*Math.sin(t*1.3):.05*Math.sin(t*1.1); hairMat.color.copy(HAIR[0]).lerp(HAIR[1],smooth(.12,.62,a)).lerp(HAIR[2],smooth(.5,1,a));
+      lengthen.value=clamp((a-.16)/.50); train.value.set(4.9*Math.max(0,a-.31),-P[id.chair-1].up); swing.value=s.on?clamp(ch,0,1)*(.5+.9*a)*(x<.9?1:0)+.04*Math.sin(t*1.3):.05*Math.sin(t*1.1); hairMat.color.copy(HAIR[0]).lerp(HAIR[1],smooth(.12,.62,a)).lerp(HAIR[2],smooth(.5,1,a));
       // Rimpels in het glas, en vanaf een paar jaar gaat er water overheen.
       const puls=s.on?Math.exp(-Math.max(0,x)*1.5)*(x>0?1:0):.18+.12*Math.sin(t*.8), W=water.geometry.attributes.position; for (let i=0; i<W.count; i++) { const X=flat[i*3], Z=flat[i*3+2], r=Math.hypot(X,Z), top=flat[i*3+1]>.08; W.array[i*3+1]=flat[i*3+1]+(top?.0055*puls*Math.sin(r*330-x*16)+X*.5*puls*Math.sin(x*12)*a:0); } W.needsUpdate=true;
       const spill=smooth(.02,.35,a), go=x>0&&x<.95&&spill>.02; drops.update(go?Math.ceil(3+11*spill):0,(o,i)=>{ const q=x/.95, b=i*2.4, f=(.5+.8*rnd(i))*(.45+.9*spill); Q.set(GLASS[0],GLASS[1]+.06,GLASS[2]).applyMatrix4(M[id.chair]); o.position.set(Q.x+Math.sin(b)*q*.26*f,Q.y-jump*.6+(1.75*q-2.35*q*q)*.62*f,Q.z+Math.cos(b)*q*.26*f); o.scale.setScalar(.0115*(.6+.6*rnd(i+4))*(1-q*.6)); });
       // De kat springt later, hoger en met een ernstig gezicht.
       const c=bounce(x-.07,(.05+.42*a**1.1)*s.on*smooth(.0,.1,a+.03),0), air=clamp(c*5); pet.position.y=.018+c; pet.scale.set(.265*(1-.06*air),.265*(1+.10*air),.265*(1-.06*air)); pet.rotation.z=.10*air*a; face.rotation.set(.04+.02*Math.sin(t*.7)-.10*air,-.30+.10*Math.sin(t*.33)*(1-s.on*.5),.03*Math.sin(t*.5),'YXZ'); const hats=smooth(.42,.50,a); hat.visible=hats>.01; hat.scale.setScalar(Math.max(.01,hats)); hat.position.y=.03*air;
-      springs.update(legs.length,(o,i)=>{ const [p,fx,fz]=legs[i], q=P[p], y=q.up; if (y<.004||a<.10) { o.scale.setScalar(1e-4); return; } Q.set(fx,0,fz).applyMatrix4(M[p+1]); const r=q.r*smooth(.10,.2,a); o.position.set(Q.x,.014,Q.z); o.rotation.y=i; o.scale.set(r,Math.max(.01,Q.y-.014),r); });
+      springs.mesh.visible=a>=.10; springs.update(legs.length,(o,i)=>{ const [p,fx,fz]=legs[i], q=P[p], y=q.up; if (y<.004||a<.10) { o.scale.setScalar(1e-4); return; } Q.set(fx,0,fz).applyMatrix4(M[p+1]); const r=q.r*smooth(.10,.2,a); o.position.set(Q.x,.014,Q.z); o.rotation.y=i; o.scale.set(r,Math.max(.01,Q.y-.014),r); });
       const tied=smooth(.42,.55,a); wires.update(tied>.01?3:0,(o,i)=>{ const b=[.4,2.5,4.4][i]; Q.set(0,1.02,0).applyMatrix4(M[id.lamp]); Q2.set(1.70+Math.sin(b)*.44,.05,.24+Math.cos(b)*.44); const d=Q.distanceTo(Q2); o.position.copy(Q).lerp(Q2,.5); quat.setFromUnitVectors(upright,Q.sub(Q2).normalize()); o.quaternion.copy(quat); o.scale.set(.0045*tied,d,.0045*tied); });
       sprout(s.on?smooth(.05,1,a):0); rug.position.y=.009+.25*bounce(x-.02,.05*a,0);
       aim=()=>{ see.used=0;

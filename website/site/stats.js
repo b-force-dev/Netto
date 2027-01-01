@@ -1,12 +1,10 @@
 import { $, seeResult, setupPage, title, href, names, icon, params, dateText, nextDaily, esc } from './ui.js';
 import { fmt, t } from './taal.js';
 import { dateKey, asDate, firstDay, isDate, near, shiftDay, valid } from './rules.js';
-import { read, results, settings, dailyStreak, dailyDays } from './store.js';
+import { read, results, dailyStreak, dailyDays } from './store.js';
 import { gameLink, graph } from './game.js';
-import { backdrop, glow, setColour } from './home.js';
-import { amount } from './invite.js';
-import { covers, loadScenes, picture, puzzleOf } from './catalog.js';
-import { worldColours } from './puzzles.js';
+import { glow, poster, setColour } from './home.js';
+import { covers, photoOf, picture, puzzleOf } from './catalog.js';
 
 const figures = data => `<dl class="figures">${data.map(([label, value]) =>
   `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
@@ -138,7 +136,7 @@ function calendar(page) {
   nextDaily($('#countdown'), () => location.reload());
 }
 
-// Alle gokken van de gespeelde dagen, van dichtbij naar ver ernaast. De wildste gok is het grappigst, dus die staat groot in beeld.
+// Alle gokken van de gespeelde dagen, van dichtbij naar ver ernaast. De wildste en de beste staan bovenaan, naast elkaar.
 // De puzzel van vandaag telt pas mee als hij gespeeld is: hij kan een eerdere Daily zijn, en dan zou het antwoord hier staan.
 function guesses(data) {
   const today = dateKey(), open = data.some(r => r.key === today) ? 0 : puzzleOf(today)?.id;
@@ -147,41 +145,23 @@ function guesses(data) {
     return puzzle?.id === r.id ? puzzle.items.map((item, i) => ({ item, i, day:r.key, puzzle, guess:r.guesses[i], ratio:near(r.guesses[i], item.truth) })) : [];
   }).sort((a, b) => b.ratio - a.ratio || b.item.truth - a.item.truth); // bij gelijk spel telt het grootste getal: dat was knapper
 }
-const said = ({ item, guess, ratio }) => ratio === 1 ? [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t('Precies goed.', 'Spot on.')]
-  : [t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`), t(`Het antwoord is ${esc(amount(item, item.truth))}.`, `The answer is ${esc(amount(item, item.truth))}.`)];
+// Een gok met het beeld van de vraag. De vraag noemt de eenheid al, dus hier staan alleen de getallen.
+const guessCard = (label, { item, i, puzzle, day, guess, ratio }) => `<section class="panel guess"><h2>${label}</h2><a href="${gameLink(day,{from:'stats'})}"><img src="${photoOf(puzzle.id, i)}" alt="" decoding="async">
+  <span>${esc(item.q)}<small>${t(`Jij zei ${fmt(guess)}.`, `You said ${fmt(guess)}.`)} ${ratio === 1 ? t('Precies goed.', 'Exactly right.') : t(`Het antwoord is ${fmt(item.truth)}.`, `The answer is ${fmt(item.truth)}.`)}</small></span></a></section>`;
 
-// Gok je te laag of te hoog? Negen balken, van ver te laag naar ver te hoog. In het midden zat je er hooguit een zevende naast.
+// Gok je te laag of te hoog? Negen balken, van ver te laag naar ver te hoog. Het midden is alleen voor precies goed.
 function aim(all) {
   const bars = Array(9).fill(0), low = all.filter(g => g.guess < g.item.truth).length, high = all.filter(g => g.guess > g.item.truth).length;
   for (const { guess, item } of all) {
-    const off = Math.log2(guess / item.truth), step = [.2, .6, 1.1, 1.8].filter(edge => Math.abs(off) > edge).length;
+    const off = Math.log2(guess / item.truth), step = [0, .25, .7, 1.5].filter(edge => Math.abs(off) > edge).length;
     bars[4 + Math.sign(off) * step]++;
   }
   const most = Math.max(...bars);
   const exact = all.length - low - high;
-  const says = [t(`${low} te laag`, `${low} too low`), exact && t(`${exact} precies goed`, `${exact} spot on`), t(`${high} te hoog`, `${high} too high`)].filter(Boolean).join(', ');
+  const says = [t(`${low} te laag`, `${low} too low`), exact && t(`${exact} precies goed`, `${exact} exactly right`), t(`${high} te hoog`, `${high} too high`)].filter(Boolean).join(', ');
   return `<section class="panel distribution aim"><h2>${t('Te laag of te hoog?', 'Too low or too high?')}</h2><p>${says}</p>
     <span class="graph" aria-hidden="true">${bars.map((n, i) => `<i ${i === 4 ? 'class="me"' : ''} style="--n:${n / most}"></i>`).join('')}</span>
-    <span class="scale" aria-hidden="true"><span>${t('Te laag', 'Too low')}</span><span>${t('Dichtbij', 'Close')}</span><span>${t('Te hoog', 'Too high')}</span></span></section>`;
-}
-
-// Het beeld van de vraag met de gok van de speler erin. Zonder 3D staat er de gewone foto.
-async function showGuess(box, { item, i, puzzle, guess }) {
-  const canvas = box.querySelector('canvas');
-  const photo = () => {
-    box.classList.remove('ready');
-    if (canvas.isConnected) canvas.replaceWith(Object.assign(new Image(), { src:picture(puzzle.id, i), alt:'' }));
-  };
-  setColour(item.palette || worldColours[item.world]);
-  if (!settings().worlds) return photo();
-  canvas.addEventListener('webglcontextlost', photo, { once:true });
-  try {
-    const scene = (await loadScenes(puzzle))(canvas, setColour);
-    await scene.look(item, guess);
-    // Uit beeld gescrold staat het beeld stil.
-    new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) delete canvas.dataset.away; else canvas.dataset.away = 1; }).observe(canvas);
-    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
-  } catch { photo(); }
+    <span class="scale" aria-hidden="true"><span>${t('Te laag', 'Too low')}</span><span>${t('Precies goed', 'Exactly right')}</span><span>${t('Te hoog', 'Too high')}</span></span></section>`;
 }
 
 function statistics(page) {
@@ -191,7 +171,7 @@ function statistics(page) {
     [t('Gespeeld','Played'),count],
     count > 1 && [t('Gemiddeld','Average'),count ? Math.round(data.reduce((sum,r) => sum+r.score,0)/count) : 0],
     count > 1 && [t('Beste score','Best score'),Math.max(...data.map(r => r.score))],
-    [t('Precies goed','Spot on'),all.filter(g => g.ratio === 1).length],
+    [t('Precies goed','Exactly right'),all.filter(g => g.ratio === 1).length],
   ].filter(Boolean);
   // Dezelfde grafiek als na een Daily, maar dan met al je eigen scores.
   const bands = Array(10).fill(0);
@@ -199,33 +179,22 @@ function statistics(page) {
   const history = [...data].sort((a,b) => b.key.localeCompare(a.key)).map(r => `<a href="${gameLink(r.key,{from:'stats'})}"><span>${dateText(r.key,{day:'numeric',month:'long',year:'numeric'})}</span>
     <strong>${r.score}/100</strong>${icon('next')}</a>`).join('');
   const wild = all.at(-1), close = all[0], perfect = wild?.ratio === 1;
-  const link = guess => gameLink(guess.day,{from:'stats'});
-  if (wild) document.body.insertAdjacentHTML('afterbegin','<div class="day" aria-hidden="true"><canvas></canvas><div id="labels"></div></div>');
   page.innerHTML = !count ? `<section class="intro-day none"><h1>${names.stats}</h1><p>${t('Nog geen uitslagen.','No results yet.')}</p>
        <a class="play" href="${gameLink(dateKey(),{from:'stats'})}">${icon('play')}${read('draft.daily.' + dateKey()) ? t('Speel verder','Continue') : t('Speel de Daily','Play the Daily')}</a></section>`
-    : (wild ? `<section class="intro-day"><h1>${names.stats}</h1>
-       <h2>${perfect ? t('Je beste gok','Your best guess') : t('Je wildste gok','Your wildest guess')}</h2>
-       <p>${esc(wild.item.q)}</p>
-       <p class="said"><b>${said(wild)[0]}</b> ${said(wild)[1]}</p>
-       <a class="subtle" href="${link(wild)}">${dateText(wild.day,{day:'numeric',month:'long',year:'numeric'})}${icon('next')}</a></section>` : title(names.stats)) +
+    : title(names.stats) + (wild ? `<div class="split guesses">${perfect ? '' : guessCard(t('Je wildste gok','Your wildest guess'), wild)}${guessCard(t('Je beste gok','Your closest guess'), close)}</div>` : '') +
      figures(figureList) + `<div class="split stats-body">
        ${count > 2 ? `<section class="panel distribution"><h2>${t('Scores','Scores')}</h2>${graph(bands,data[0]?.score,t('Hoe vaak je elke score haalde','How often you got each score'),t('Laatste','Latest'))}</section>` : ''}
        ${count > 2 && all.length > 5 ? aim(all) : ''}
        <section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div>
-         ${count > 5 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
-       ${wild && !perfect ? `<section class="panel guess"><h2>${t('Dichtstbij','Your closest guess')}</h2><a href="${link(close)}"><img src="${picture(close.puzzle.id, close.i)}" alt="" width="390" height="520" loading="lazy" decoding="async">
-         <span>${esc(close.item.q)}<small>${said(close).join(' ')}</small></span></a></section>` : ''}
+         ${count > 6 ? `<button class="subtle" id="all-results">${t('Toon alles','Show all')}${icon('down')}</button>` : ''}</section>
      </div>`;
-  if (wild) showGuess($('.day'), wild);
-  if (!count) { // het beeld van vandaag, net als op het startscherm
-    const puzzle = puzzleOf(dateKey());
-    backdrop(puzzle, covers[puzzle.id]);
-  }
+  poster('stats'); // de schietschijf: bijna alles net ernaast
+  setColour('field');
   if ($('#all-results')) $('#all-results').onclick = e => {
     const list = $('.history');
     list.classList.add('all');
     e.currentTarget.remove();
-    list.querySelector('a:nth-child(6)').focus({ preventScroll:true });
+    list.querySelector('a:nth-child(7)').focus({ preventScroll:true });
   };
 }
 

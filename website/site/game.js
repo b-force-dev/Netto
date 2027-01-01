@@ -3,7 +3,7 @@ import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, dateKey, shiftDay, firstDay } from './rules.js';
 import { read, results, settings, coarse } from './store.js';
 import { worldColours } from './puzzles.js';
-import { loadScenes, picture } from './catalog.js';
+import { loadScenes, photoOf } from './catalog.js';
 import { beaten } from './others.js';
 import { dailyRound, practiceRound } from './round.js';
 import { against, amount, asked, dare, tomorrow } from './invite.js';
@@ -88,13 +88,15 @@ function adopt({ box, side, scene, cover }) {
 function makeArt(puzzle) {
   let shown;
   const container = $('#picture');
+  // Alle foto's liggen klaar, zodat er bij de volgende vraag geen leeg vak is. Samen zijn ze kleiner dan één gewone foto.
+  const photos = puzzle.items.map((item, i) => Object.assign(new Image(), { src:photoOf(puzzle.id, i), alt:'' }));
   return item => {
     container.hidden = false;
-    const next = picture(puzzle.id, puzzle.items.indexOf(item));
+    const next = photos[puzzle.items.indexOf(item)];
     if (shown === next) return;
     shown = next;
     setColour(item.palette || worldColours[item.world] || 'marine');
-    container.innerHTML = `<img src="${next}" alt="">`;
+    next.decode().catch(() => {}).then(() => { if (shown === next) container.replaceChildren(next); });
   };
 }
 function setColour(colour) {
@@ -108,7 +110,7 @@ const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
 function difference(guess, truth) {
   const delta = guess - truth;
-  if (!delta) return t('Precies goed', 'Spot on');
+  if (!delta) return t('Precies goed', 'Exactly right');
   return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
 }
 
@@ -192,6 +194,8 @@ export async function play(key, puzzle) {
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
   if (practice) $('#ask').insertAdjacentHTML('beforebegin', '<p id="hint" aria-live="polite"></p>');
+  // Met eigen cijfers springt de cursor niet naar het vakje. Een schermlezer leest de nieuwe vraag dan hierdoor voor.
+  if (!saved && tapping) $('#ask p').setAttribute('aria-live', 'polite');
   const updatePhase = p => { phase = body.dataset.phase = p; when = performance.now(); };
   const save = () => {
     if (phase === 'play') round.keep({ guesses:values, at });
@@ -208,7 +212,11 @@ export async function play(key, puzzle) {
     for (const field of document.querySelectorAll('.tile input')) field.enterKeyHint = values.every(Boolean) ? 'done' : 'next';
   }
   function look() {
-    if (scene) return scene.look(items[at], values[at])?.then(ahead);
+    if (scene) {
+      const ready = scene.look(items[at], values[at])?.then(ahead);
+      if (phase === 'play' && $('#c').className === 'wait') illustrate(items[at]); // ook als het vorige beeld nog niet klaar was
+      return ready;
+    }
     illustrate(items[at]);
   }
   // De volgende beelden worden een voor een gebouwd terwijl je deze vraag bekijkt. Dan staan ze er straks meteen.
@@ -222,7 +230,6 @@ export async function play(key, puzzle) {
       await calmly();
       while (phase === 'play' && !quiet()) await new Promise(done => setTimeout(done, 120));
       if (phase !== 'play' || !scene) break;
-      new Image().src = picture(puzzle.id, i % 3);
       await scene.prepare(items[i % 3]);
     }
     working = false;
@@ -352,7 +359,8 @@ export async function play(key, puzzle) {
     const filled = values.every(Boolean), ok = filled && fits(puzzle, values);
     const rest = values.some((x, i) => i !== at && !x);
     $('#sum').className = ok ? 'fit' : filled ? 'bad' : '';
-    say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum doesn’t fit'));
+    // Met eigen cijfers blijft de cursor op de knop staan: een schermlezer hoort het getal dan alleen zo.
+    say((tapping && values[at] ? fmt(values[at]) + '. ' : '') + (!filled ? '' : tr(ok ? 'The sum fits' : 'The sum doesn’t fit')));
     if (!filled) {
       if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
       else go(tr('Enter a number'), false);
@@ -478,6 +486,12 @@ export async function play(key, puzzle) {
     else look();
     detail();
   }
+  // Een tablet met een los toetsenbord: geen vakje heeft de cursor, dus de cijfers komen hier binnen.
+  addEventListener('keydown', e => {
+    if (!tapping || phase !== 'play' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, #calculator, dialog')) return;
+    if (/^\d$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace') press('');
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && chosen >= 0 && !document.querySelector('dialog[open]')) choose(chosen); });
   // De bron staat er al als link achter.
   const story = item => (item.src ? item.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : item.fact) || '';
@@ -510,6 +524,7 @@ export async function play(key, puzzle) {
     if (phase !== 'reveal') return;
     clearTimeout(auto);
     updatePhase('done');
+    $('#ask p').removeAttribute('aria-live');
     setColour(body.dataset.world);
     $('#sum').className = '';
     const { result, guesses } = current, rival = practice ? null : challenge(key);
@@ -530,7 +545,7 @@ export async function play(key, puzzle) {
       fix(i, truth[i]);
       tile.classList.remove('on');
       tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items[i].name)}</b>`);
-      tile.querySelector('.lab').textContent = guesses[i] === truth[i] ? t('Precies goed', 'Spot on') : tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
+      tile.querySelector('.lab').textContent = guesses[i] === truth[i] ? t('Precies goed', 'Correct') : tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
       tile.tabIndex = 0;
       tile.setAttribute('role','button');
       tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), guesses[i] ? difference(guesses[i], truth[i]) : ''].filter(Boolean).join(' · '));
@@ -628,6 +643,7 @@ export async function play(key, puzzle) {
         clearTimeout(soon);
         if (!scene || !canvas.isConnected || canvas.className !== 'wait') return;
         if (phase !== 'done' && changes.at(-1).oldValue === 'wait') return illustrate(items[at]);
+        if (phase === 'play') return illustrate(items[at]); // de foto is hetzelfde beeld, dus die mag er meteen staan
         $('#picture').hidden = true;
         if (phase !== 'done') soon = setTimeout(() => { if (phase !== 'done') illustrate(items[at]); }, 120);
       }).observe(canvas, { attributeFilter:['class'], attributeOldValue:true });

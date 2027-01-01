@@ -90,8 +90,8 @@ export function fortress(root,kit,item) {
       u.uTime.value=t; u.uBack.value=Math.max(60,see.dist-DEEP); own.uNow.value=now; const orbit=H>SKY, h=orbit?5000:H, l=Math.log10(H); land.visible=!orbit; space.visible=orbit; u.uDrop.value=Math.max(0,H-LOW); u.uHigh.value=orbit?2:smooth(3.7,4.75,l)*.95; twin.visible=town.lake.visible=H<900;
       const long=Math.min(h-FOOT,5200); own.uLong.value=long; tower.scale.y=long; tower.position.y=h-long; top.position.y=h; base.visible=!orbit&&H<4000; if (twin.visible) { wet.scale.y=long; wet.position.y=h-long; cap.position.y=h; }
       // De camera ziet eerst het hele fort en klimt daarna mee met de omloop, met de stad steeds dieper onder zich.
-      const up=smooth(1.55,2.7,l), away=smooth(2.1,3.4,l), show=Math.min(h,mix(LOW,72,smooth(1.4,2.2,l))), slim=smooth(.8,.4,see.wide), sky=smooth(1.15,.8,see.wide)*mix(26,58,slim)*(1-away), w=mix(37,35.5,slim)*(1+.34*smooth(1.15,.8,see.wide)*smooth(4.4,4.9,l)); see.near=orbit||H>300?8:2; see.far=orbit?2e4:3e6; see.turn=mix(.20,.36,up)+.010*Math.sin(t*.12); see.tilt=mix(mix(.085,.20,smooth(1.38,1.9,l)),.46,away); see.used=0;
-      see.put(-w,h-show*.5,DEEP+R); see.put(w,h-show*.5,DEEP+R); see.put(10,h+mix(11.6,9,away)+sky,DEEP); see.put(0,h-show-mix(3,0,up),mix(DEEP+27,DEEP+R,up));
+      const up=smooth(1.55,2.7,l), away=smooth(2.1,3.4,l), show=Math.min(h,mix(LOW,72,smooth(1.4,2.2,l))), slim=smooth(.8,.4,see.wide), sky=smooth(1.15,.8,see.wide)*mix(26,58,slim)*(1-away), near=now>0?smooth(1.42,.98,Math.log10(Math.max(1,now)))*(level===LEVELS[0]?1:0):0, w=mix(mix(37,35.5,slim),17.4,near)*(1+.34*smooth(1.15,.8,see.wide)*smooth(4.4,4.9,l)); see.near=orbit||H>300?8:2; see.far=orbit?2e4:3e6; see.turn=mix(.20,.36,up)+.010*Math.sin(t*.12); see.tilt=mix(mix(.085,.20,smooth(1.38,1.9,l)),.46,away); see.used=0;
+      see.put(-w,h-show*.5,DEEP+R); see.put(w,h-show*.5,DEEP+R); see.put(10,h+mix(mix(11.6,2.4,near),9,away)+sky*(1-near*.6),DEEP); see.put(0,h-show-mix(3,0,up),mix(mix(DEEP+27,DEEP+10,near),DEEP+R,up));
       const C=Math.cos(see.tilt); F.set(Math.sin(see.turn)*C,Math.sin(see.tilt),Math.cos(see.turn)*C); X.set(Math.cos(see.turn),0,-Math.sin(see.turn)); U.crossVectors(F,X); const far=(o,x,y,d)=>o.set(0,h,0).addScaledVector(F,-d).addScaledVector(X,x*.36*Math.min(1.3,see.wide)*(d+190)).addScaledVector(U,y*.32*(d+190));
       const o=smooth(4.7,8.2,l); if (orbit) { const d=mix(1100,4200,o); far(globe.all.position,mix(.2,.62,o),mix(-2.4,-.78,o),d); globe.all.rotation.set(.3,t*.004+2.2,.2); globe.sync(); }
       moon.visible=l>4.4; if (moon.visible) { far(moon.position,-.66,mix(1.15,.62,o),2600); moon.scale.setScalar(mix(110,235,o)*Math.min(1,see.wide+.2)*smooth(4.4,4.8,l)); }
@@ -99,6 +99,6 @@ export function fortress(root,kit,item) {
       first=false;
     } };
 }
-// De volgorde van de eerste cellen: verspreid over de gevel, zoals gevangenen nu eenmaal zitten (rij × 7 + muurdeel).
-const FIRST=[9,4,14,19,13,25,1,22,11,2,20,7,16,26,5,23,0,10,12,6,18,21,3,8,27,15];
+// De volgorde van de eerste cellen: eerst rond de poort, waar de camera dichtbij staat, dan steeds verder opzij (rij × 7 + muurdeel).
+const FIRST=[9,11,3,25,16,4,18,2,23,10,12,8,5,15,19,1,22,26,13,7,20,0,14,6,27,21];
 fortress.pieces=[parts];

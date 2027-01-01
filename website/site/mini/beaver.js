@@ -62,7 +62,7 @@ export function merge(list) {
 }
 /* Vijf keer hetzelfde, steeds eenvoudiger. fur = alleen de vacht, voor de losse haarlagen. */
 export const LAYERS=[8,4,2,0,0,0];
-export const drop=rang=>{ const [g,y,z]=rider([.027,.043,.066,.088,.135,.18][rang]), face=details(y,z,[12,9,7,6,5,4][rang]); return { whole:merge([[g,null,0],...(rang>4?face.slice(0,1):rang>3?face.filter(q=>q[2]===4):face),...crate(rang),...chute(rang)]),fur:LAYERS[rang]?merge([[g,null,0]]):null }; };
+export function* drop(rang) { const [g,y,z]=rider([.027,.043,.066,.088,.135,.18][rang]); yield; const face=details(y,z,[12,9,7,6,5,4][rang]); yield; const load=crate(rang); yield; load.push(...chute(rang)); yield; const whole=merge([[g,null,0],...(rang>4?face.slice(0,1):rang>3?face.filter(q=>q[2]===4):face),...load]); yield; return { whole,fur:LAYERS[rang]?merge([[g,null,0]]):null }; }
 
 /* ---------- stof ---------- */
 const SWING=`\n#ifdef USE_INSTANCING

@@ -41,7 +41,7 @@ export function rabbit(root, kit) {
   dawn(scene, air);
   const floor = lawn(scene, hazy, shared), world = kit.group(root), animal = kit.group(world), bunny = flemish(animal, kit, hazy, light);
   animal.rotation.y = -Math.PI / 2 + LEAN;
-  const { settle, cull } = garden(world, kit, hazy, shared);
+  const { settle, cull, can, loose } = garden(world, kit, hazy, shared);
   let frame = 0, drawn = 0, seen = '';
   scene.onBeforeRender = (r, s, cam) => {
     const now = [shared.lying.value.x, ...cam.position, cam.aspect, cam.view?.offsetX, cam.view?.offsetY].map(v => (v || 0).toFixed(3)).join();
@@ -52,7 +52,7 @@ export function rabbit(root, kit) {
     light.behind.value.copy(back).normalize().transformDirection(cam.matrixWorldInverse);
   };
 
-  let aim = IDLE, now = IDLE, near = 1, close = 1; // close: zonder gok staat de camera dichter bij zijn kop
+  let aim = IDLE, now = IDLE, near = 1, close = 1; // close: zonder gok zie je alleen zijn kop van dichtbij, zonder iets om hem aan af te meten
   return {
     ...view,
     set(n) { aim = reach(n); near = n > 0 ? 0 : 1; },
@@ -60,18 +60,20 @@ export function rabbit(root, kit) {
       now = dt ? now * (aim / now) ** (1 - Math.exp(-dt * 7)) : aim;
       if (Math.abs(now / aim - 1) < .001) now = aim;
       close += (near - close) * (dt ? 1 - Math.exp(-dt * 7) : 1);
-      const n = now, wide = (10.5 + 1.57 * n) * (1 - .28 * close), s = 8 / wide, mid = (.41 - .1 * close) * n + .6;
+      const n = now, wide = (10.5 + 1.57 * n) * (1 - .66 * close), s = 8 / wide, mid = (.41 - .29 * close) * n + .6 * (1 - close);
       bunny.grow(smooth(Math.log(7), Math.log(70), Math.log(n)));
       bunny.pose(t);
       animal.scale.setScalar(n);
       world.scale.setScalar(s);
-      world.position.set(-mid * AX * s, -(.26 * n + 1) * s, -mid * AZ * s * .5);
+      world.position.set(-mid * AX * s, -(.26 * n + 1) * s * (1 + .12 * close), -mid * AZ * s * .5);
       floor.position.y = world.position.y;
       shared.spot.value.set(world.position.x, world.position.z, s);
       shared.lying.value.x = n;
       shared.time.value = t;
       shared.hills.value = smooth(1500, 9000, n);
       settle(n);
+      for (const o of loose) o.visible = n < 2500;
+      if (close >= .5) can.visible = false; // een gieter in de hoek zou alsnog een maat geven
     },
   };
 }

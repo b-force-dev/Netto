@@ -22,6 +22,16 @@ export const world=()=>openair('wijk',SUN,`uniform float uHigh, uDrop; uniform v
     if (uHigh>.02) { vec3 sp=d*38., id=floor(sp); float b=fract(sin(dot(id,vec3(12.9898,78.233,37.719)))*43758.5453), e=fract(b*91.7), st=smoothstep(.085,.0,length(fract(sp)-.3-.4*vec3(e,fract(e*37.),fract(e*71.)))/(.25+.6*b*b*b))*step(.5,b); c+=vec3(.95,.97,1.)*st*smoothstep(.35,1.,uHigh)*max(smoothstep(.02,.2,h),step(1.5,uHigh)); }
     return c; }`,{ uHigh:{ value:0 },uDrop:{ value:0 },uShift:{ value:new THREE.Vector2() } });
 
+// Hout, het huis en gladde dingen delen één shader. kind: 0 hout, 1 het huis, 2 alleen de eigen kleur. mirror: zie openair.js.
+export const firm=(W,kind,mirror,options)=>W.paint({ key:'vast',mirror:'uMirror',options,head:'uniform float uKind, uMirror;',own:{ uKind:{ value:kind },uMirror:{ value:mirror } },
+  color:`if (uKind<.5) { float a=texture2D(uGrit,vec2(vW.x+vW.z,vL.y*.12)*1.9).r, b=texture2D(uGrit,vec2(vL.x+vL.z,vL.y)*1.3).a; diffuseColor.rgb*=.66+.42*a+.22*b; } else if (uKind<1.5) { float n=texture2D(uGrit,vL.xy*.8+vL.z*vec2(.6,.3)).a; diffuseColor.rgb*=.86+.26*n; if (vL.y>2.8&&diffuseColor.r>.9&&diffuseColor.b>.9) { float row=fract(vL.z*3.1), id=floor(vL.z*3.1); float s=vL.x*2.6+.37*id, t=fract(sin(dot(vec2(floor(s),id),vec2(12.98,78.23)))*437.5); diffuseColor.rgb=mix(hex(150.,98.,66.),hex(206.,150.,104.),t)*(.62+.4*row)*(.85+.3*n)*(1.-.3*smoothstep(.12,.0,fract(s))); } }` });
+
+// Alles wat vaak voorkomt deelt ook één shader. kind: 0 gras, 1 palm, 2 boom, 3 een huis van de buren met een eigen dakkleur.
+const grown=(W,kind,options)=>W.paint({ key:'veel',leafy:true,options:{ side:2,...options },vary:'uniform float uSort; varying float vTone;',own:{ uSort:{ value:kind } },
+  vert:`if (uSort<.5) { vec4 f=instanceMatrix*vec4(0.,0.,0.,1.); float h=max(0.,position.y); transformed.x+=h*h*3.*sin(uTime*1.7+f.x*1.5+f.z); } else if (uSort<1.5) { float h=max(0.,position.y-9.); vec4 f=instanceMatrix*vec4(0.,0.,0.,1.); transformed.x+=h*.10*sin(uTime*1.1+f.x+position.z*2.); }
+    vTone=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453);`,
+  color:`if (uSort>2.5) { if (vL.y>2.59&&max(vColor.r,max(vColor.g,vColor.b))<.4||vL.y>2.75) { vec3 k=vTone<.25?hex(178.,98.,68.):vTone<.5?hex(130.,112.,100.):vTone<.75?hex(208.,188.,162.):hex(112.,118.,128.); diffuseColor.rgb=k*(.80+.3*texture2D(uGrit,vW.xz*.23).r); } } else if (uSort>1.5) { float g=texture2D(uGrit,vL.xz*1.3+vL.y*vec2(.9,.6)).a; if (vColor.g>vColor.r) diffuseColor.rgb*=.5+1.4*g*g*1.3; }` });
+
 /* ---------- kavels ---------- */
 const BX=84, BZ=62, LOT=14.4, SETBACK=14.5;
 const own=(i,j,k,r)=>!i&&!j&&k===2&&!r;
@@ -84,7 +94,7 @@ function blades(parent,W,free) {
   const pos=[], nor=[], rgb=[]; for (let i=0; i<7; i++) { const a=i*2.4, r=.085*Math.sqrt((i+.5)/7), x=Math.sin(a)*r, z=Math.cos(a)*r, h=.050+.040*rnd(i+2), b=a+1.2+rnd(i), lx=x+Math.sin(b)*h*.5, lz=z+Math.cos(b)*h*.5, wx=Math.cos(b)*.0075, wz=-Math.sin(b)*.0075; for (const [q,t] of [[[x-wx,0,z-wz],.6],[[x+wx,0,z+wz],.6],[[lx,h,lz],1.35]]) { pos.push(...q); nor.push(Math.sin(b)*.25,.95,Math.cos(b)*.25); rgb.push(.215*t,.37*t,.075*t); } }
   const g=new THREE.BufferGeometry(); for (const [k,v] of [['position',pos],['normal',nor],['color',rgb]]) g.setAttribute(k,new THREE.Float32BufferAttribute(v,3));
   const L=[]; for (let i=0; i<30000&&L.length<5200; i++) { const r=.05+8.5*rnd(i*3+1)**.9, a=rnd(i*5+2)*tau, x=Math.sin(a)*r, z=Math.cos(a)*r*.9; if (!free(x,z)||z>5.5) continue; const s=(1+r*.10)*(.8+.5*rnd(i+7)); L.push([x,0,z,rnd(i+9)*tau,s,s*(.8+.5*rnd(i+4)),s,['#ffffff','#e9f6c8','#d6eeb0','#fff3c0'][i%4]]); }
-  return many(parent,g,W.paint({ key:'gras',leafy:true,options:{ side:2 },vert:'{ vec4 f=instanceMatrix*vec4(0.,0.,0.,1.); float h=max(0.,position.y); transformed.x+=h*h*3.*sin(uTime*1.7+f.x*1.5+f.z); }' }),L,false);
+  return many(parent,g,grown(W,0),L,false);
 }
 
 /* ---------- ons huis en de tuin ---------- */
@@ -110,30 +120,31 @@ const home=()=>bake((g,{ box,rod,disc,group,ball })=>{
 });
 const planks=()=>bake((g,{ box })=>{ const T=['#b98e62','#c79c6e','#a97f56','#d0a679']; const run=(x0,z0,x1,z1)=>{ const L=Math.hypot(x1-x0,z1-z0), n=Math.round(L/.21), a=Math.atan2(x1-x0,z1-z0); for (let i=0; i<n; i++) { const k=(i+.5)/n, b=box(g,T[Math.floor(rnd(i*3+x0*7+z1)*4)],x0+(x1-x0)*k,.92+.03*(rnd(i+5)-.5),z0+(z1-z0)*k,.03,1.8,.195); b.rotation.y=a; } }; run(-7.2,-17,-7.2,12); run(7.2,-17,7.2,12); });
 function pool(parent,W) {
+  const wet=(on,options)=>W.paint({ key:'bad',options,head:'uniform float uWet;',own:{ uWet:{ value:on } },color:`if (uWet<.5) { float n=texture2D(uGrit,vL.xz*.9).r, k=texture2D(uGrit,vL.xz*.55).b; diffuseColor.rgb*=(.80+.3*n)*(.72+.28*smoothstep(.02,.16,k)); } else { vec2 p=vL.xz; vec2 a=texture2D(uGrit,p*.16+uTime*vec2(.012,.008)).rg, b=texture2D(uGrit,p*.31-uTime*vec2(.010,.014)).gr; float c=1.-abs(a.x+b.x-1.)*7., d=1.-abs(a.y+b.y-1.)*8.; diffuseColor.rgb=mix(hex(22.,150.,190.),hex(76.,206.,222.),.35+.5*a.x)+vec3(.55,.75,.7)*(pow(max(0.,c),2.)*.55+pow(max(0.,d),2.)*.35); }` });
   const ringAt=grow=>Array.from({ length:72 },(_,i)=>{ const a=-i/72*tau; let r=.2; while (bean(POOL[0]+Math.cos(a)*r,POOL[1]+Math.sin(a)*r,grow)<0&&r<6) r+=.01; return new THREE.Vector2(POOL[0]+Math.cos(a)*r,-(POOL[1]+Math.sin(a)*r)); }), flat=(outer,hole,y)=>{ const s=new THREE.Shape(outer); if (hole) s.holes=[new THREE.Path(hole)]; const g=new THREE.ShapeGeometry(s,1).rotateX(-Math.PI/2).translate(0,y,0); g.deleteAttribute('uv'); return g; };
-  const inner=ringAt(0), outer=ringAt(.42), rim=new THREE.Mesh(join([[flat(outer,inner,.05),'#e9d9bd']]),W.paint({ key:'rand',color:'float n=texture2D(uGrit,vL.xz*.9).r, k=texture2D(uGrit,vL.xz*.55).b; diffuseColor.rgb*=(.80+.3*n)*(.72+.28*smoothstep(.02,.16,k));' })); rim.receiveShadow=true;
-  const w=new THREE.Mesh(join([[flat(inner,null,.02),'#ffffff']]),W.paint({ key:'bad',options:{ roughness:.12 },color:`vec2 p=vL.xz; vec2 a=texture2D(uGrit,p*.16+uTime*vec2(.012,.008)).rg, b=texture2D(uGrit,p*.31-uTime*vec2(.010,.014)).gr; float c=1.-abs(a.x+b.x-1.)*7., d=1.-abs(a.y+b.y-1.)*8.; diffuseColor.rgb=mix(hex(22.,150.,190.),hex(76.,206.,222.),.35+.5*a.x)+vec3(.55,.75,.7)*(pow(max(0.,c),2.)*.55+pow(max(0.,d),2.)*.35);` })); w.receiveShadow=true;
+  const inner=ringAt(0), outer=ringAt(.42), rim=new THREE.Mesh(join([[flat(outer,inner,.05),'#e9d9bd']]),wet(0)); rim.receiveShadow=true;
+  const w=new THREE.Mesh(join([[flat(inner,null,.02),'#ffffff']]),wet(1,{ roughness:.12 })); w.receiveShadow=true;
   parent.add(rim,w); return [rim,w];
 }
 
 /* De hele wijk. near: alleen in beeld zolang de stoel laag hangt. */
 export function suburbia(parent,W) {
-  const near=new THREE.Group(), town=new THREE.Group(); parent.add(near,town); ground(parent,W);
-  const add=(p,g,m)=>{ const o=new THREE.Mesh(g,m); o.castShadow=o.receiveShadow=true; p.add(o); return o; }, timber=W.paint({ key:'hout',mirror:.10,color:'float a=texture2D(uGrit,vec2(vW.x+vW.z,vL.y*.12)*1.9).r, b=texture2D(uGrit,vec2(vL.x+vL.z,vL.y)*1.3).a; diffuseColor.rgb*=.66+.42*a+.22*b;' });
+  const near=new THREE.Group(), town=new THREE.Group(); ground(parent,W); parent.add(near,town);   // de grond eerst: zijn shader duurt het langst
+  const add=(p,g,m)=>{ const o=new THREE.Mesh(g,m); o.castShadow=o.receiveShadow=true; p.add(o); return o; }, timber=firm(W,0,.10);
   add(near,planks(),timber); pool(near,W); const turf=blades(near,W,lawnFree);
-  add(town,home(),W.paint({ key:'huis',mirror:.16,color:`float n=texture2D(uGrit,vL.xy*.8+vL.z*vec2(.6,.3)).a; diffuseColor.rgb*=.86+.26*n; if (vL.y>2.8&&diffuseColor.r>.9&&diffuseColor.b>.9) { float row=fract(vL.z*3.1), id=floor(vL.z*3.1); float s=vL.x*2.6+.37*id, t=fract(sin(dot(vec2(floor(s),id),vec2(12.98,78.23)))*437.5); diffuseColor.rgb=mix(hex(150.,98.,66.),hex(206.,150.,104.),t)*(.62+.4*row)*(.85+.3*n)*(1.-.3*smoothstep(.12,.0,fract(s))); }` }));
+  add(town,home(),firm(W,1,.16));
   // De buren.
   const skin=W.paint({ key:'buur' }), list=[[],[]], walls=['#f3e4c8','#e9cfae','#d9e2dc','#f4ece0','#e8c4a4','#cfdbe4','#f1dc9c'], green=[[],[]], fronds=[]; lots(305,(x,z,s,q)=>{ if (Math.abs(x)<20&&z>2&&z<34) return; list[q%2].push([x,0,z,s>0?0:Math.PI,1,1,1,walls[Math.floor(rnd(q*3+1)*7)]]); const near=Math.hypot(x,z)<245; if (near&&rnd(q+5)<.62) { const e=1.3+1.1*rnd(q+6); green[q%2].push([x+(rnd(q+7)-.5)*11,-.1,z-s*(7.5+4*rnd(q+8)),q,e,e*(.8+.5*rnd(q+9)),e,['#ffffff','#e4f0c0','#fff0c8','#cfe0b8'][q%4]]); } if (near&&rnd(q+15)<.34) { const e=.9+.5*rnd(q+16); green[(q+1)%2].push([x+(rnd(q+17)-.5)*9,-.1,z+s*8.6,q,e,e,e,'#ffffff']); } if (near&&rnd(q+25)<.42) { const e=.9+.65*rnd(q+26); fronds.push([x+(rnd(q+27)<.5?-6.6:6.6),-.1,z+s*9.6,q,1,e,1]); } });
   // Dak van een andere kleur dan de muur: een vast patroon per huis.
-  const tiled=W.paint({ key:'buurdak',vary:'varying float vTone;',color:`if (vL.y>2.59&&max(vColor.r,max(vColor.g,vColor.b))<.4||vL.y>2.75) { vec3 k=vTone<.25?hex(178.,98.,68.):vTone<.5?hex(130.,112.,100.):vTone<.75?hex(208.,188.,162.):hex(112.,118.,128.); diffuseColor.rgb=k*(.80+.3*texture2D(uGrit,vW.xz*.23).r); }`,vert:'vTone=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453);' }); void skin;
-  list.forEach((l,i)=>many(town,bungalow(11.2,i),tiled,l,false)); const leaf=W.paint({ key:'blad',leafy:true,options:{ roughness:1 },color:'float g=texture2D(uGrit,vL.xz*1.3+vL.y*vec2(.9,.6)).a; if (vColor.g>vColor.r) diffuseColor.rgb*=.5+1.4*g*g*1.3;' });
-  many(town,bush(7,1.05,true),leaf,[[-9.6,-.1,-9.8,2,1.9,1.7,1.9],[10.6,-.1,-6.4,4,1.7,1.5,1.7]]); green.forEach((l,i)=>many(town,bush(i*4+1,i?1.2:.9),leaf,l,false));
-  const fan=W.paint({ key:'palm',leafy:true,options:{ side:2,roughness:.8 },vert:'{ float h=max(0.,position.y-9.); vec4 f=instanceMatrix*vec4(0.,0.,0.,1.); transformed.x+=h*.10*sin(uTime*1.1+f.x+position.z*2.); }' }), big=[[-6.0,-.1,-21.5,.3,1.1,1.25,1.1],[-2.9,-.1,-24.6,2.1,1.1,1.02,1.1],[9.4,-.1,-23.5,1.2,1.1,1.42,1.1],[13.6,-.1,-20.5,4,1.1,1.08,1.1],[-13.4,-.1,-22.8,5,1.1,1.36,1.1],[24,-.1,-36,.6,1.1,1.5,1.1],[-24,-.1,-35,3,1.1,1.45,1.1]]; many(town,palm(true,3),fan,big); many(town,palm(false,8),fan,fronds.filter(f=>Math.hypot(f[0],f[2]+20)>18),false);
+  const tiled=grown(W,3); void skin;
+  list.forEach((l,i)=>many(town,bungalow(11.2,i),tiled,l,false)); const leaf=grown(W,2,{ roughness:1,shadowSide:THREE.BackSide });
+  many(town,bush(7,1.05,true),leaf,[[-9.6,-.1,-9.8,2,1.9,1.7,1.9,'#ffffff'],[10.6,-.1,-6.4,4,1.7,1.5,1.7,'#ffffff']]); green.forEach((l,i)=>many(town,bush(i*4+1,i?1.2:.9),leaf,l,false));
+  const fan=grown(W,1,{ roughness:.8 }), big=[[-6.0,-.1,-21.5,.3,1.1,1.25,1.1],[-2.9,-.1,-24.6,2.1,1.1,1.02,1.1],[9.4,-.1,-23.5,1.2,1.1,1.42,1.1],[13.6,-.1,-20.5,4,1.1,1.08,1.1],[-13.4,-.1,-22.8,5,1.1,1.36,1.1],[24,-.1,-36,.6,1.1,1.5,1.1],[-24,-.1,-35,3,1.1,1.45,1.1]]; many(town,palm(true,3),fan,big); many(town,palm(false,8),fan,fronds.filter(f=>Math.hypot(f[0],f[2]+20)>18),false);
   // Auto's langs de stoep, en de stationwagen op onze oprit.
   lacquer.uHigh.value.set('#4f8fd0'); lacquer.uLow.value.set('#dfe9ee'); lacquer.uSun.value.copy(SUN); lacquer.uGold.value.set('#fff2d8'); lacquer.uLamp.value=.35; const coat=enamel(), rides=[]; for (let i=0; i<1500&&rides.length<30; i++) { const j=Math.floor(rnd(i*3)*7)-3, x=(rnd(i*7+2)-.5)*420, z=-29+62*j+(i%2?3.9:-3.9), s=((x%84)+126)%84-42; if (Math.abs(s)>33||rides.some(r=>Math.hypot(r[0]-x,r[2]-z)<7)) continue; rides.push([x,0,z,i%2?Math.PI/2:-Math.PI/2,1,1,1,['#c9a45e','#7e2f26','#3f6b8a','#e9e2d2','#5a7048','#b8572e','#8a8f98'][i%7]]); }
   many(town,car('wagon',false),coat,rides,false); many(town,car('wagon'),coat,[[3.4,0,-20.6,Math.PI,1,1,1,'#b9793c']]);
   // Houten stroompalen met draden, midden tussen de blokken.
   const wood=[], pole=bake((g,{ box,rod })=>{ rod(g,'#6a4e3a',[0,0,0],[0,9.6,0],.14); for (const y of [8.4,9.2]) box(g,'#5b4231',0,y,0,2.5,.13,.13); }), f=new Float32Array(3*2*8*400); let n=0; for (let j=-3; j<=3; j++) for (let i=-6; i<=6; i++) { const x=i*42+21, z=-23.6+62*j; wood.push([x,0,z,Math.PI/2]); if (i<6) for (const [y,o] of [[8.5,-1.1],[8.5,1.1],[9.3,-1.1],[9.3,1.1]]) for (let k=0; k<8; k++) for (const e of [k/8,(k+1)/8]) if (n<f.length) { f[n++]=x+42*e; f[n++]=y-3.0*e*(1-e)*1.4; f[n++]=z+o; } }
-  many(town,pole,timber,wood,false); const line=new THREE.BufferGeometry(); line.setAttribute('position',new THREE.BufferAttribute(f.slice(0,n),3)); const cord=new THREE.LineSegments(line,new THREE.LineBasicMaterial({ color:'#3b3a44',transparent:true,opacity:.55 })); cord.frustumCulled=false; town.add(cord);
+  { const poles=new THREE.Mesh(join(wood.map(([x,y,z,a])=>[pole.clone().rotateY(a).translate(x,y,z)])),timber); poles.frustumCulled=false; poles.receiveShadow=true; town.add(poles); } const line=new THREE.BufferGeometry(); line.setAttribute('position',new THREE.BufferAttribute(f.slice(0,n),3)); const cord=new THREE.LineSegments(line,new THREE.LineBasicMaterial({ color:'#3b3a44',transparent:true,opacity:.55 })); cord.frustumCulled=false; town.add(cord);
   return { near,town,cord,turf };
 }

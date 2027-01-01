@@ -10,12 +10,12 @@ import { glide } from './flow.js';
 import { HEX, dome, grit, lens, ripples, shadows } from './optics.js';
 import { BEND, SKY, SUN, bricola, gondola, mist, plaque, poles, sea } from './lagoon.js';
 
-const NEAR=260, MAX=2400, STEP=.93, KEY=V(.70,.50,.62).normalize(), mix=(a,b,k)=>a+(b-a)*k;
+const NEAR=260, MAX=2400, STEP=1.25, KEY=V(.70,.50,.62).normalize(), mix=(a,b,k)=>a+(b-a)*k;
 const WALLS=['#e9b876','#d98a5f','#f0dcb4','#c8674c','#e5a56c','#f3e6cb','#df9a86','#d2745a','#eccb8e'], ROOFS=['#a9593e','#b86e4c','#955039','#ae6547','#c08058'], STONE='#f4ead6';
 
 /* ---------- plattegrond ----------
    Vaste middelpunten in een spiraal, een beetje verschoven zodat de stad gegroeid lijkt. */
-const centre=i=>{ const r=STEP*Math.sqrt(i+.35), a=i*2.39996; return [Math.sin(a)*r+(rnd(i*2.3)-.5)*.62,Math.cos(a)*r+(rnd(i*4.1+3)-.5)*.62]; };
+const centre=i=>{ const r=STEP*Math.sqrt(i+.35), a=i*2.39996; return [Math.sin(a)*r+(rnd(i*2.3)-.5)*.74,Math.cos(a)*r+(rnd(i*4.1+3)-.5)*.74]; };
 // Het Canal Grande slingert door de stad, hoe groot die ook wordt.
 const bank=(x,z)=>x-.75-1.7*Math.sin(z*.42+.5)>0;
 // Elk eiland is het gebied dat het dichtst bij zijn middelpunt ligt, min de breedte van een kanaal.
@@ -27,7 +27,7 @@ function lots(from,count) {
     for (let a=-1; a<=1; a++) for (let b=-1; b<=1; b++) for (const j of grid.get(key(x+a*2,z+b*2))||[]) {
       if (j===i) continue;
       const dx=points[j][0]-x, dz=points[j][1]-z, d=Math.hypot(dx,dz), nx=dx/d, nz=dz/d; if (j<i&&d<best) { best=d; near=j; }
-      const cut=d/2-.130-(bank(...points[j])!==shore?.22:rnd(Math.min(i,j)*7+Math.max(i,j))>.8?.05:0), next=[];
+      const cut=d/2-.32-(bank(...points[j])!==shore?.24:rnd(Math.min(i,j)*7+Math.max(i,j))>.8?.05:0), next=[];
       for (let q=0; q<shape.length; q++) { const A=shape[q], B=shape[(q+1)%shape.length], p=A[0]*nx+A[1]*nz-cut, r=B[0]*nx+B[1]*nz-cut; if (p<=0) next.push(A); if (p<0!==r<0) { const k=p/(p-r); next.push([A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k]); } }
       shape=next; if (!shape.length) break;
     }
@@ -76,7 +76,7 @@ function city(from,to) {
   for (const [q0,lot] of lots(from,to).entries()) {
     const i=q0+from, { x,z,shape,near }=lot, quay=.062, mid=i<NEAR, fine=i<150, world=shape.map(([a,b])=>[x+a,z+b]); id=i; starts.push(index.length);
     for (let q=0; q<world.length; q++) { const A=world[(q+1)%world.length], B=world[q], l=Math.hypot(A[0]-B[0],A[1]-B[1]); if (l<.02) continue; let n=[(B[1]-A[1])/l,0,(A[0]-B[0])/l]; const s=n[0]*(A[0]-x)+n[2]*(A[1]-z)<0?-1:1; n=n.map(v=>v*s); const P=[[A[0],-.012,A[1]],[B[0],-.012,B[1]],[B[0],quay,B[1]],[A[0],quay,A[1]]]; face(s>0?P:P.reverse(),n,'#e6d3b0',6,(s>0?[[0,0],[l,0],[l,1],[0,1]]:[[0,1],[l,1],[l,0],[0,0]])); }
-    const up=world.map(([a,b])=>[a,quay,b]); face(up.reverse(),[0,1,0],mid?'#d9c3a0':['#c9ab84','#7f8f5c','#b7a078','#96995f'][i%4],10,world.slice().reverse());
+    const up=world.map(([a,b])=>[a,quay,b]); face(up.reverse(),[0,1,0],mid?'#eddcbc':['#c9ab84','#7f8f5c','#b7a078','#96995f'][i%4],10,world.slice().reverse());
     const radius=Math.min(...shape.map((A,q)=>{ const B=shape[(q+1)%shape.length], l=Math.hypot(B[0]-A[0],B[1]-A[1]); return l<.02?9:Math.abs(A[0]*(B[1]-A[1])-A[1]*(B[0]-A[0]))/l; }));
     const dice=rnd(i*9.7+2), special=i===0?'first':i===3?'salute':i===7||dice<.045?'church':i===1||dice<.10?'tower':dice<.19?'garden':'';
     if (special==='first') { // het eerste eiland: één palazzo met een tuin, een put en een steiger
@@ -93,7 +93,7 @@ function city(from,to) {
     const holy=special==='church'||special==='salute', want=holy?0:99; let made=0;
     for (let q=0; q<shape.length&&made<want; q++) {
       const A=shape[q], B=shape[(q+1)%shape.length], l=Math.hypot(B[0]-A[0],B[1]-A[1]); if (l<.2) continue;
-      const ux=(B[0]-A[0])/l, uz=(B[1]-A[1])/l, sign=(-uz)*A[0]+ux*A[1]>0?1:-1, nx=-uz*sign, nz=ux*sign, deep=Math.min(.125,radius*.30), count=mid?Math.max(1,Math.floor((l-.10)/.20)):1, w=(l-.13)/count/2;
+      const ux=(B[0]-A[0])/l, uz=(B[1]-A[1])/l, sign=(-uz)*A[0]+ux*A[1]>0?1:-1, nx=-uz*sign, nz=ux*sign, deep=Math.min(.125,radius*.30), count=mid?Math.max(1,Math.floor((l-.10)/(i<30?.20:i<90?.31:.44))):1, w=(l-.13)/count/2;
       for (let k=0; k<count; k++) {
         const seed=i*31+q*7+k; if (special==='garden'&&rnd(seed)<.6) continue;
         const off=.065+(k+.5)*2*w, edge=.030+.035*rnd(seed+9), px=A[0]+ux*off-nx*(deep+edge), pz=A[1]+uz*off-nz*(deep+edge), a=Math.atan2(nx,nz), h=.19+.24*rnd(seed+1)**1.4, wall=WALLS[Math.floor(rnd(seed+5)*9)], tint=ROOFS[Math.floor(rnd(seed*3+1)*5)], W=w*(.93+.06*rnd(seed+4)), D=deep*(.86+.2*rnd(seed+2)), r=rnd(seed+13);
@@ -107,7 +107,7 @@ function city(from,to) {
     if (special==='garden') for (let k=0; k<(mid?7:2); k++) { const a=k*2.4, r=.05+radius*.42*rnd(i+k); tree(x+Math.sin(a)*r,z+Math.cos(a)*r,quay,.20+.16*rnd(k+i),.040+.02*rnd(k),k%2?'#55773f':'#3f6340'); }
     // Een boogbrug naar het dichtstbijzijnde eiland dat er al ligt. De boog zelf is open: je kijkt eronderdoor.
     if (near!==null) {
-      const T=centre(near), dx=T[0]-x, dz=T[1]-z, l=Math.hypot(dx,dz), nx=dx/l, nz=dz/l, mx=(x+T[0])/2, mz=(z+T[1])/2, big=bank(x,z)!==bank(...T), half=big?.30:.17, w=big?.050:.030, parts=fine?9:3, rise=big?.15:.085;
+      const T=centre(near), dx=T[0]-x, dz=T[1]-z, l=Math.hypot(dx,dz), nx=dx/l, nz=dz/l, mx=(x+T[0])/2, mz=(z+T[1])/2, big=bank(x,z)!==bank(...T), half=big?.63:.385, w=big?.085:.055, parts=fine?9:3, rise=big?.24:.13;
       const p=(k,s,y)=>{ const u=-half+2*half*k; return [mx+nx*u-nz*s*w,quay+y+rise*Math.sin(Math.PI*k)**.8,mz+nz*u+nx*s*w]; }, low=(k,s)=>{ const q=p(k,s,-.028), e=Math.min(1,Math.abs(k*2-1)); q[1]=Math.max(-.005,q[1]-.07*e**4); return q; };
       for (let k=0; k<parts; k++) { const a=k/parts, b=(k+1)/parts; face([p(a,1,.004),p(b,1,.004),p(b,-1,.004),p(a,-1,.004)],[0,1,0],'#e8d8b8',2); if (big) face([p(a+.1*(.5-a),.72,.055),p(b+.1*(.5-b),.72,.055),p(b+.1*(.5-b),-.72,.055),p(a+.1*(.5-a),-.72,.055)],[0,1,0],'#c06a48',1,[[a,0],[b,0],[b,.1],[a,.1]]);
         for (const s of [-1,1]) { face([low(a,s),low(b,s),p(b,s,.030),p(a,s,.030)],[-nz*s,0,nx*s],STONE,2); if (big) face([p(a+.1*(.5-a),s*.72,.025),p(b+.1*(.5-b),s*.72,.025),p(b+.1*(.5-b),s*.72,.055),p(a+.1*(.5-a),s*.72,.055)],[-nz*s,0,nx*s],STONE,8,[[0,0],[1,0],[1,1],[0,1]],.5,1,1); } }
@@ -204,6 +204,7 @@ export function venice(root,kit,item) {
   const view=lens(scene,item,{ near:.2,far:1400,room:.95,after:reflect });
   let n=0, first=true; const s={ n:0,l:0,on:0,x:bounds[0][0],z:bounds[0][1],r:bounds[0][2] }, at=V(), round=(x,y,z)=>{ const R=U.uR.value, r=Math.hypot(x,z), a=r/R, q=r>1e-5?(R+y)*Math.sin(a)/r:0; return at.set(x*q,(R+y)*Math.cos(a)-R,z*q); };
   return { width:6,height:4,dir:[.2,.3,1],look:[0,.4,0],
+    *more() { yield NEAR; if (parts.length===1) build(NEAR,MAX); },
     set(v) { n=v; },
     update(t,dt) {
       if (first) { first=false; const pool=scene.children.find(q=>q.isSprite); if (pool) pool.visible=false; }
@@ -219,15 +220,15 @@ export function venice(root,kit,item) {
       if (parts[1]) { const co=Math.cos(turn), si=Math.sin(turn), E=U.uEye.value, eh=Math.hypot(E.x,E.y+ball,E.z)||1, edge=ball/eh; for (const c of parts[1].cells) { let q=0, near=false; c.front=c.spots.some(([x,z],i)=>c.ids[i]<s.n&&co*(z-s.z)-si*(x-s.x)>s.r*.55); while (q<c.ids.length&&c.ids[q]<s.n) { if (!near) { const u=c.spots[q][0]-s.x, v=c.spots[q][1]-s.z, r=Math.hypot(u,v), a=r*zoom/ball; near=(Math.sin(a)*((co*u+si*v)*E.x+(co*v-si*u)*E.z)/r+Math.cos(a)*(E.y+ball))/eh>edge-.06; } q++; } c.mesh.visible=near; c.geo.setDrawRange(0,c.at[q]); } }
 
       // De gondel: eerst groot midden in beeld, daarna kleiner op de voorgrond.
-      const g=mix(1,mix(.33,.30,smooth(.3,1.6,l)),on), front=span*(mix(1.06,.98,smooth(0,1.2,l))+.14*smooth(2.3,3.1,l)), px=mix(0,mix(.75,-.12*span,smooth(0,1,l)),on)*(1-.55*slim*on), pz=mix(0,front+.55,on), bob=.018*Math.sin(t*.9)*g;
+      const g=mix(1,mix(.33,.30,smooth(.3,1.6,l)),on), front=span*(mix(1.48,.98,smooth(0,.8,l))+.14*smooth(2.3,3.1,l)), px=mix(0,mix(.75,-.12*span,smooth(0,1,l)),on)*(1-.55*slim*on), pz=mix(0,front+.55,on), bob=.018*Math.sin(t*.9)*g;
       moor.position.copy(round(px,0,pz)); moor.scale.setScalar(Math.max(1e-4,g*(1-smooth(3.10,3.32,l)))); moor.visible=l<3.32||high>.02; boat.position.set(.05*Math.sin(t*.31),bob/g-.01,.03*Math.sin(t*.23)); boat.rotation.set(.018*Math.sin(t*.8),mix(-.24,-.20,on)+.02*Math.sin(t*.27),.010*Math.sin(t*.66)); posts.visible=high<.02; rope.forEach(m=>{ m.visible=high<.02; });
 
-      const tilt=mix(.105,mix(.125,.30,smooth(0,1.9,l))+.05*smooth(1.25,.9,view.wide)*smooth(.6,1.9,l)+.06*smooth(2.4,3.38,l)+.10*high+.16*slim*smooth(.2,1.5,l),on); view.tilt=tilt; view.turn=mix(.05,0,on)*Math.cos(t*.05); view.used=0;
+      const tilt=mix(.105,mix(.125,.60,smooth(0,1.7,l))+.05*smooth(1.25,.9,view.wide)*smooth(.6,1.9,l)+.06*smooth(2.4,3.38,l)+.10*high+.10*slim*smooth(.2,1.5,l),on); view.tilt=tilt; view.turn=mix(.05,0,on)*Math.cos(t*.05); view.used=0;
       const put=(x,y,z)=>{ const p=round(x,y,z); view.put(p.x,p.y,p.z); };
       if (on<.999||l<3.10) { // de voorgrond blijft in beeld
         const w=mix(mix(3.15,2.55,slim),2.5,on)*g; view.put(px-w,.5*g,pz); view.put(px+w,1.2*g,pz); view.put(px,mix(-.75,-.9,on)*g,pz+.8*g); if (on<.999) view.put(px,mix(2.75,3.7,slim)*g*(1-on)+.5*on,pz-.9*g); }
       if (on>.001) {
-        const e=on, wide=Math.min(span*mix(.98,.90,smooth(.8,1.8,l)),ball*.74)*mix(1,.76,smooth(.64,.42,view.wide)*smooth(.6,1.6,l)); if (high<.999) for (let i=0; i<12; i++) { const a=i/12*tau, x=Math.sin(a)*wide, z=Math.cos(a)*wide, y=(z<.2*wide?.80:.45)*zoom*mix(1.05,.9,smooth(0,1,l)); put(x*e,y*e,z*e+pz*(1-e)); }
+        const e=on, wide=Math.min(span*mix(.98,.90,smooth(.8,1.8,l)),ball*.74)/(1-.10*smooth(.5,1.4,l)+.62*smooth(1.4,2.7,l)*(1-smooth(3.2,3.6,l)))*mix(1,.76,smooth(.64,.42,view.wide)*smooth(.6,1.6,l)); if (high<.999) for (let i=0; i<12; i++) { const a=i/12*tau, x=Math.sin(a)*wide, z=Math.cos(a)*wide, y=(z<.2*wide?.80:.45)*zoom*mix(1.05,.9,smooth(0,1,l)); put(x*e,y*e,z*e+pz*(1-e)); }
         if (s.n>1.5&&l<1.6) { const [x,z]=centre(1), a=(x-s.x)*zoom, b=(z-s.z)*zoom, c=Math.cos(turn), q=Math.sin(turn); view.put((c*a+q*b)*e,1.66*zoom*clamp(s.n-1)*e,(c*b-q*a)*e); }
         if (high>0) { const C=Math.cos(tilt), S=Math.sin(tilt), big=ball*mix(.3,1.17,high); for (let i=0; i<8; i++) { const a=i/8*tau, x=Math.cos(a)*big, y=Math.sin(a)*big; view.put(x,mix(-ball*.12,-ball,high)+y*C,-y*S); } }
       }

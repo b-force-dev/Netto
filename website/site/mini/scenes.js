@@ -31,11 +31,15 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     pool.scale.set(18,18,1);
     scene.add(pool);
     const view = { look,dir,fitW:model.width || 8,fitH:model.height || 8,snap:6 };
-    let shown = null, revealed = false;
+    let shown = null, revealed = false, held = null;
     return {
-      scene, labels:[], still:true, warm:model.warm,
+      scene, labels:[], still:true, warm:model.warm, start:model.start, more:model.more,
       view:() => view,
+      // Zolang de rest nog gemaakt wordt, wacht een getypt getal boven reach even; zo hapert er niets en verschijnt alles tegelijk.
+      release() { if (held) this.set(...held); },
       set(n, real) {
+        held = null;
+        if (this.hold && (real || n > this.reach)) { held = [n, real]; this.rush = true; return; }
         if (shown === n && revealed === real) return;
         shown = n;
         revealed = real;
@@ -48,12 +52,19 @@ export function scenes(puzzle, canvas, setColour, subjects) {
       },
     };
   }
+  function* finish(world) { if (world.start) yield* world.start(); if (world.more) yield* world.more(); }
   // Het resultaat is klaar zodra een nieuw beeld er staat.
   function show(item, n, real=false) {
     let world = made.get(item);
     const fresh = !world || world !== stage.world;
     if (fresh) setColour(item.palette);
-    if (!world) { world = whole(building(item)); made.set(item,world); }
+    if (!world) {
+      world = whole(building(item));
+      made.set(item,world);
+      // Zonder getal is er nog veel verstopt: dat komt na het eerste beeld (zie premiere in worlds.js).
+      world.split = !n && !real && !!world.more;
+      if (!world.split) whole(finish(world));
+    }
     world.set(n,real);
     if (fresh) return stage.show(world);
   }
@@ -63,8 +74,12 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     const build = slow(function* () {
       const colour = document.body.appendChild(document.createElement('i'));
       colour.dataset.world = item.palette;
-      try { return yield* building(item, colour); } finally { colour.remove(); }
+      let world;
+      try { world = yield* building(item, colour); } finally { colour.remove(); }
+      yield* finish(world);
+      return world;
     });
+    if (stage.world?.hold) await stage.world.compiling; // eerst het beeld waar de speler naar kijkt helemaal af
     await gently([...pieces || [], build], () => made.has(item));
     if (made.has(item)) return;
     const world = build();

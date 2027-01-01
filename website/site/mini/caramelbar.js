@@ -34,6 +34,19 @@ export function crumb() {
   const g=new THREE.SphereGeometry(.5,34,22), P=g.attributes.position, pos=[], code=[], ring=[]; for (let i=0; i<P.count; i++) { const p=V().fromBufferAttribute(P,i), a=noise(p.x*3+4,p.y*3,p.z*3), b=noise(p.x*8,p.y*8+3,p.z*8), m=Math.max(Math.abs(p.x),Math.abs(p.y)*1.15,Math.abs(p.z)); p.multiplyScalar((.74+.26*(.5/Math.max(m,.25)-.6))*(.82+.34*a+.12*b)); pos.push(p.x*1.15,p.y*.86,p.z*.95); code.push(4); ring.push(0); } return skin(pos,code,ring,Array.from(g.index.array));
 }
 
+// Een afgebroken brok chocolade: geen vaste maat, dus je ziet er niet aan hoe groot de reep ernaast is.
+export function chunk() {
+  const g=new THREE.BoxGeometry(1,.56,.82,7,4,6), P=g.attributes.position, pos=[], n=P.count; for (let i=0; i<n; i++) { const p=V().fromBufferAttribute(P,i), cut=Math.max(0,p.x*.8+p.z*.9-.48), a=noise(p.x*2.4+6,p.y*2.4,p.z*2.4), b=noise(p.x*7,p.y*7+3,p.z*7); p.x-=cut*.7; p.z-=cut*.8; const k=.80+.30*a+.07*b-.16*Math.hypot(p.x,p.y*1.3,p.z)**2; pos.push(p.x*k,p.y*k,p.z*k); } return skin(pos,new Array(n).fill(1),new Array(n).fill(1),Array.from(g.index.array));
+}
+// Een wikkel zonder merk. torn: alleen het achterste stuk, met een gescheurde rand waar de reep uit komt; anders de hele reep ingepakt.
+export function wrapper(torn) {
+  const N=56, M=96, pos=[], clr=[], idx=[], red=new THREE.Color('#c4283a').toArray(), cream=new THREE.Color('#fff0d2').toArray(), gold=new THREE.Color('#eab54e').toArray();
+  for (let i=0; i<=M; i++) for (let j=0; j<=N; j++) { const a=j/N*tau, jag=torn?.055*Math.abs(((a*3.5)%1+1)%1-.5)*2+.03*noise(Math.cos(a)*3,Math.sin(a)*3,1):0, x0=-.62, x1=torn?-.03+jag:.62, u=i/M, x=x0+(x1-x0)*u, end=torn?smooth(-.50,-.575,x):smooth(.50,.575,Math.abs(x)), near=torn?smooth(-.36,-.52,x):smooth(.36,.52,Math.abs(x)), flare=torn?smooth(-.13,-.01,x):0; let [y,z]=outline(a);
+    const fold=(noise(x*9,Math.cos(a)*2.2,Math.sin(a)*2.2+4)-.5)*.022+near*(1-end)*.012*Math.sin(a*11+x*20); y=(y-HIGH*.44)*(1.10+fold*5+flare*.20)*mix(1,.035,end)+HIGH*.48; z=z*(1.10+fold*4+flare*.16)*mix(1,1.22,end); y+=end*.006*Math.sin(x*520); pos.push(x,Math.max(.002+.001*Math.abs(z),y),z);
+    const band=Math.abs(x+.10+z*.35)<.075||Math.abs(x+.10+z*.35)>.095&&Math.abs(x+.10+z*.35)<.107, c=end>.55?gold:band&&!torn?cream:Math.abs(x+.34+z*.3)<.035&&torn?cream:red; clr.push(...c); if (i<M&&j<N) { const p=i*(N+1)+j, q=p+N+1; idx.push(p,q,p+1,q,q+1,p+1); } }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(clr,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+
 /* ---------- chocolade, karamel en nougat ----------
    Licht van een groot raam spiegelt in alles wat glimt. */
 export const SHEEN=`${HEX} uniform sampler2D uGrit; uniform float uOut;
